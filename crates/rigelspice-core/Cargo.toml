@@ -1,0 +1,18 @@
+[package]
+name = "rigelspice-core"
+description = "GUI-free core of RigelSpice: schematic model, netlists, ngspice integration"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = "1"
+thiserror = "2"
+
+[features]
+# End-to-end tests that run a real ngspice from PATH.
+ngspice-tests = []

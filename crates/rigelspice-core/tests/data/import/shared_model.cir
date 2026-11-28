@@ -1,0 +1,15 @@
+two switches sharing one model that is also used elsewhere
+V1 c 0 DC 2
+V2 s 0 DC 1
+S1 s a c 0 smod
+S2 s b c 0 smod
+Ra a 0 1k
+Rb b 0 1k
+.model smod SW(VT=1 RON=1 ROFF=1meg)
+.param uses_smod=1
+* smod is referenced by a non-switch line:
+.control
+echo model in use: smod
+.endc
+.op
+.end

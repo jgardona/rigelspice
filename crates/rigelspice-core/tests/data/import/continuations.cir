@@ -1,0 +1,10 @@
+continuation lines, inline comments and mixed case
+* a full-line comment
+VIN IN GND DC
++ 1
+r1 IN out
++ 2k ; load resistor
+C1 OUT gnd 1u $ filter cap
+.TRAN 10u
++ 5m
+.end

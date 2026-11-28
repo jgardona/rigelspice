@@ -1,0 +1,6 @@
+hand-written resistor reference
+V1 in 0 DC 1
+R1 in out 1k tc1 = 1e-3
+R2 out 0 1k
+.dc V1 0 2 0.5
+.end

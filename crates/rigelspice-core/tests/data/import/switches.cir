@@ -1,0 +1,13 @@
+voltage- and current-controlled switches driven by a sine
+Vdrive ctl 0 DC 0 SIN(0 2 1k)
+Vsense ctl sense DC 0
+Rsense sense 0 1k
+Vsupply sup 0 DC 5
+S1 sup a ctl 0 smod OFF
+.model smod SW(VT=1 VH=0.1 RON=1 ROFF=1meg)
+Ra a 0 1k
+W1 sup b Vsense wmod
+.model wmod CSW(IT=1m IH=0.1m RON=1 ROFF=1meg)
+Rb b 0 1k
+.tran 10u 3m
+.end

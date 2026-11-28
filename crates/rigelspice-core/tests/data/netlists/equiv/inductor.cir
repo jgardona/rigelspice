@@ -1,0 +1,6 @@
+hand-written inductor reference
+V1 in 0 1
+R1 in out 1k
+L1 out 0 100m IC=1m
+.tran 10u 1m uic
+.end

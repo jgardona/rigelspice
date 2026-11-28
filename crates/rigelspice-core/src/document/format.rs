@@ -1,0 +1,525 @@
+//! The RigelSpice file format (contracts/file-format.md): a plain ngspice netlist whose drawing
+//! is kept in `*@rigel {json}` comment lines. Pure text ↔ schematic; no file access.
+
+use std::collections::{HashMap, HashSet};
+use std::fmt;
+
+use serde_json::{Value as Json, json};
+use thiserror::Error;
+
+use crate::geometry::{GridPoint, Orientation, Rotation};
+use crate::netlist::import::{Converted, ImportError, ImportReport, convert, import};
+use crate::netlist::layout;
+use crate::netlist::reader::{ANNOTATION_PREFIX, read};
+use crate::netlist::writer::generate_lenient;
+use crate::schematic::edit::{add_junction, add_label, add_text_block, add_wire};
+use crate::schematic::{
+    Component, ComponentId, ComponentKind, ComponentParams, NodeName, Schematic, TextOrigin,
+};
+
+/// Highest file format version this build reads and the version it writes.
+pub const FORMAT_VERSION: u64 = 1;
+
+/// Errors that make a file unreadable.
+#[derive(Clone, Debug, PartialEq, Eq, Error)]
+pub enum FormatError {
+    /// The file was written by a newer RigelSpice.
+    #[error(
+        "file format version {found} is newer than this RigelSpice supports ({FORMAT_VERSION})"
+    )]
+    UnsupportedVersion {
+        /// Version found in the header.
+        found: u64,
+    },
+    /// The file has no RigelSpice header and could not be imported.
+    #[error(transparent)]
+    Import(#[from] ImportError),
+}
+
+/// A non-fatal problem found while loading.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LoadWarning {
+    /// 1-based line number, when the problem is tied to a line.
+    pub line_no: Option<usize>,
+    /// Description.
+    pub message: String,
+}
+
+impl fmt::Display for LoadWarning {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self.line_no {
+            Some(n) => write!(f, "line {n}: {}", self.message),
+            None => f.write_str(&self.message),
+        }
+    }
+}
+
+/// The result of parsing a file.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ParsedDocument {
+    /// The schematic.
+    pub schematic: Schematic,
+    /// Non-fatal problems.
+    pub warnings: Vec<LoadWarning>,
+    /// Present when the text was a foreign netlist that went through import.
+    pub import_report: Option<ImportReport>,
+}
+
+fn annotation(value: &Json) -> String {
+    format!("{ANNOTATION_PREFIX}{value}")
+}
+
+fn point(p: GridPoint) -> Json {
+    json!([p.x, p.y])
+}
+
+/// Serializes a schematic (rule 6 of the file format contract).
+pub fn to_text(s: &Schematic) -> String {
+    let netlist = generate_lenient(s);
+    let mut out: Vec<String> = Vec::new();
+    out.push(netlist.title.clone());
+    out.push(annotation(
+        &json!({"format": "rigelspice", "version": FORMAT_VERSION}),
+    ));
+
+    let orientation = |o: Orientation| (o.rotation.degrees(), o.mirrored);
+    let mut placed: Vec<&Component> = s
+        .components
+        .iter()
+        .filter(|c| c.designator.is_some())
+        .collect();
+    placed.sort_by_key(|c| {
+        c.designator
+            .as_ref()
+            .map(|d| d.as_str().to_ascii_lowercase())
+    });
+    for c in placed {
+        let (rot, mir) = orientation(c.orientation);
+        out.push(annotation(&json!({
+            "c": c.designator.as_ref().map(ToString::to_string),
+            "at": point(c.position), "rot": rot, "mir": mir
+        })));
+    }
+    let mut grounds: Vec<&Component> = s
+        .components
+        .iter()
+        .filter(|c| c.kind() == ComponentKind::Ground)
+        .collect();
+    grounds.sort_by_key(|c| (c.position.y, c.position.x));
+    for (k, c) in grounds.iter().enumerate() {
+        let (rot, mir) = orientation(c.orientation);
+        out.push(annotation(&json!({
+            "c": format!("#gnd{}", k + 1), "at": point(c.position), "rot": rot, "mir": mir
+        })));
+    }
+    for w in &s.wires {
+        let pts: Vec<Json> = w.points().iter().map(|&p| point(p)).collect();
+        out.push(annotation(&json!({ "w": pts })));
+    }
+    for &j in &s.junctions {
+        out.push(annotation(&json!({ "j": point(j) })));
+    }
+    for l in &s.labels {
+        out.push(annotation(
+            &json!({ "l": l.name.as_str(), "at": point(l.anchor) }),
+        ));
+    }
+    for e in &netlist.elements {
+        out.push(e.line.clone());
+    }
+    out.extend(netlist.models.iter().cloned());
+    for (k, section) in netlist.text_sections.iter().enumerate() {
+        let mut begin = json!({ "text_begin": k + 1, "at": point(section.position) });
+        if section.origin == TextOrigin::Imported {
+            begin["origin"] = json!("imported");
+        }
+        out.push(annotation(&begin));
+        out.extend(section.lines.iter().cloned());
+        out.push(annotation(&json!({ "text_end": k + 1 })));
+    }
+    out.push(".end".to_owned());
+    let mut text = out.join("\n");
+    text.push('\n');
+    text
+}
+
+fn parse_point(v: &Json) -> Option<GridPoint> {
+    let a = v.as_array()?;
+    if a.len() != 2 {
+        return None;
+    }
+    Some(GridPoint::new(
+        i32::try_from(a[0].as_i64()?).ok()?,
+        i32::try_from(a[1].as_i64()?).ok()?,
+    ))
+}
+
+struct Placement {
+    at: GridPoint,
+    orientation: Orientation,
+    line_no: usize,
+}
+
+fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
+    let at = parse_point(obj.get("at")?)?;
+    let rotation = Rotation::from_degrees(obj.get("rot").and_then(Json::as_i64).unwrap_or(0))?;
+    let mirrored = obj.get("mir").and_then(Json::as_bool).unwrap_or(false);
+    Some(Placement {
+        at,
+        orientation: Orientation { rotation, mirrored },
+        line_no,
+    })
+}
+
+/// Parses file text. Text without a RigelSpice header is imported as a foreign netlist.
+///
+/// # Errors
+///
+/// Returns [`FormatError::UnsupportedVersion`] for files from a newer format version and
+/// [`FormatError::Import`] when a foreign netlist cannot be imported.
+pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
+    let physical: Vec<&str> = text.lines().collect();
+    let header = physical.iter().skip(1).find_map(|l| {
+        let json = l.strip_prefix(ANNOTATION_PREFIX)?;
+        let v: Json = serde_json::from_str(json).ok()?;
+        (v.get("format").and_then(Json::as_str) == Some("rigelspice")).then_some(v)
+    });
+    let Some(header) = header else {
+        let (schematic, report) = import(text)?;
+        return Ok(ParsedDocument {
+            schematic,
+            warnings: Vec::new(),
+            import_report: Some(report),
+        });
+    };
+    let version = header.get("version").and_then(Json::as_u64).unwrap_or(0);
+    if version > FORMAT_VERSION {
+        return Err(FormatError::UnsupportedVersion { found: version });
+    }
+
+    let title = physical.first().map_or("", |t| t.trim_end());
+    let mut schematic = Schematic::new(title);
+    let mut warnings = Vec::new();
+    let mut placements: HashMap<String, Placement> = HashMap::new();
+    let mut body: Vec<&str> = vec![title];
+    let mut text_block: Option<(u64, GridPoint, TextOrigin, Vec<&str>)> = None;
+
+    for (i, line) in physical.iter().enumerate().skip(1) {
+        let line_no = i + 1;
+        let annotation_json = line.strip_prefix(ANNOTATION_PREFIX);
+        if let Some((id, at, origin, lines)) = text_block.as_mut() {
+            let end = annotation_json
+                .and_then(|j| serde_json::from_str::<Json>(j).ok())
+                .and_then(|v| v.get("text_end").and_then(Json::as_u64));
+            if end == Some(*id) {
+                add_text_block(&mut schematic, *at, lines.join("\n"), *origin);
+                text_block = None;
+            } else {
+                lines.push(line);
+            }
+            continue;
+        }
+        let Some(json_text) = annotation_json else {
+            body.push(line);
+            continue;
+        };
+        let v: Json = match serde_json::from_str(json_text) {
+            Ok(v) => v,
+            Err(e) => {
+                warnings.push(LoadWarning {
+                    line_no: Some(line_no),
+                    message: format!("malformed annotation ignored ({e})"),
+                });
+                continue;
+            }
+        };
+        let bad = |what: &str| LoadWarning {
+            line_no: Some(line_no),
+            message: format!("malformed {what} annotation ignored"),
+        };
+        if v.get("format").is_some() {
+            continue;
+        } else if let Some(name) = v.get("c").and_then(Json::as_str) {
+            match parse_placement(&v, line_no) {
+                Some(p) => {
+                    placements.insert(name.to_ascii_lowercase(), p);
+                }
+                None => warnings.push(bad("component")),
+            }
+        } else if let Some(points) = v.get("w").and_then(Json::as_array) {
+            let pts: Option<Vec<GridPoint>> = points.iter().map(parse_point).collect();
+            match pts.map(|p| add_wire(&mut schematic, &p)) {
+                Some(Ok(_)) => {}
+                _ => warnings.push(bad("wire")),
+            }
+        } else if let Some(j) = v.get("j") {
+            match parse_point(j) {
+                Some(p) => add_junction(&mut schematic, p),
+                None => warnings.push(bad("junction")),
+            }
+        } else if let Some(name) = v.get("l").and_then(Json::as_str) {
+            match (NodeName::new(name), v.get("at").and_then(parse_point)) {
+                (Ok(name), Some(at)) => {
+                    add_label(&mut schematic, at, name);
+                }
+                _ => warnings.push(bad("label")),
+            }
+        } else if let Some(id) = v.get("text_begin").and_then(Json::as_u64) {
+            let at = v.get("at").and_then(parse_point).unwrap_or_default();
+            let origin = if v.get("origin").and_then(Json::as_str) == Some("imported") {
+                TextOrigin::Imported
+            } else {
+                TextOrigin::User
+            };
+            text_block = Some((id, at, origin, Vec::new()));
+        }
+        // Unknown annotation kinds are ignored (forward compatibility).
+    }
+    if let Some((_, at, origin, lines)) = text_block {
+        warnings.push(LoadWarning {
+            line_no: None,
+            message: "a text block was not closed; its text was kept".to_owned(),
+        });
+        add_text_block(&mut schematic, at, lines.join("\n"), origin);
+    }
+
+    // Ground symbols come from annotations only.
+    let mut ground_keys: Vec<&String> = placements
+        .keys()
+        .filter(|k| k.starts_with("#gnd"))
+        .collect();
+    ground_keys.sort();
+    for key in ground_keys {
+        let p = &placements[key];
+        let id = ComponentId(schematic.allocate_id());
+        schematic.components.push(Component {
+            id,
+            designator: None,
+            position: p.at,
+            orientation: p.orientation,
+            params: ComponentParams::defaults(ComponentKind::Ground),
+        });
+    }
+
+    // Electrical content from the netlist body.
+    let body_text = body.join("\n");
+    let read_netlist = read(&body_text);
+    let Converted {
+        elements,
+        verbatim,
+        report,
+    } = convert(&read_netlist.lines, &HashSet::new());
+    let mut unplaced = Vec::new();
+    let mut used: HashSet<String> = HashSet::new();
+    for el in elements {
+        let key = el.designator.as_str().to_ascii_lowercase();
+        match placements.get(&key) {
+            Some(p) => {
+                used.insert(key);
+                let id = ComponentId(schematic.allocate_id());
+                schematic.components.push(Component {
+                    id,
+                    designator: Some(el.designator),
+                    position: p.at,
+                    orientation: p.orientation,
+                    params: el.params,
+                });
+            }
+            None => unplaced.push(el),
+        }
+    }
+    let mut dropped: Vec<(&String, &Placement)> = placements
+        .iter()
+        .filter(|(k, _)| !k.starts_with("#gnd") && !used.contains(*k))
+        .collect();
+    dropped.sort_by_key(|(_, p)| p.line_no);
+    for (name, p) in dropped {
+        warnings.push(LoadWarning {
+            line_no: Some(p.line_no),
+            message: format!("placement of '{name}' has no element line and was dropped"),
+        });
+    }
+    let below = content_bottom(&schematic) + 4;
+    if !unplaced.is_empty() {
+        let n = unplaced.len();
+        warnings.push(LoadWarning {
+            line_no: None,
+            message: format!("{n} element(s) without placement were arranged automatically"),
+        });
+        let origin = GridPoint::new(0, below);
+        layout::place(&mut schematic, unplaced, origin);
+    }
+    let has_content = verbatim.iter().any(|l| !l.trim().is_empty());
+    if has_content {
+        let y = content_bottom(&schematic) + 4;
+        add_text_block(
+            &mut schematic,
+            GridPoint::new(0, y),
+            verbatim.join("\n"),
+            TextOrigin::Imported,
+        );
+        for note in report.notes {
+            warnings.push(LoadWarning {
+                line_no: None,
+                message: note,
+            });
+        }
+    }
+    Ok(ParsedDocument {
+        schematic,
+        warnings,
+        import_report: None,
+    })
+}
+
+fn content_bottom(s: &Schematic) -> i32 {
+    let ys = s
+        .components
+        .iter()
+        .map(|c| c.position.y + 3)
+        .chain(s.wires.iter().flat_map(|w| w.points().iter().map(|p| p.y)))
+        .chain(s.labels.iter().map(|l| l.anchor.y))
+        .chain(
+            s.text_blocks
+                .iter()
+                .map(|t| t.position.y + t.text.lines().count() as i32 + 1),
+        );
+    ys.max().unwrap_or(0)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::schematic::edit::{place_component, set_param};
+    use crate::units::Value;
+
+    fn p(x: i32, y: i32) -> GridPoint {
+        GridPoint::new(x, y)
+    }
+
+    fn sample() -> Schematic {
+        let mut s = Schematic::new("sample circuit");
+        let v = place_component(
+            &mut s,
+            ComponentKind::DcVoltageSource,
+            p(0, 0),
+            Orientation::default(),
+        );
+        let r = place_component(
+            &mut s,
+            ComponentKind::Resistor,
+            p(6, -4),
+            Orientation {
+                rotation: Rotation::R90,
+                mirrored: true,
+            },
+        );
+        set_param(&mut s, r, "r", Value::new("{rval}"));
+        place_component(
+            &mut s,
+            ComponentKind::Ground,
+            p(0, 2),
+            Orientation::default(),
+        );
+        let w = place_component(
+            &mut s,
+            ComponentKind::CurrentSwitch,
+            p(20, 0),
+            Orientation::default(),
+        );
+        set_param(&mut s, w, "control", Value::new("V1"));
+        place_component(
+            &mut s,
+            ComponentKind::VoltageSwitch,
+            p(30, 0),
+            Orientation::default(),
+        );
+        place_component(
+            &mut s,
+            ComponentKind::AcVoltageSource,
+            p(40, 0),
+            Orientation::default(),
+        );
+        add_wire(&mut s, &[p(0, -2), p(0, -6), p(6, -6)]).unwrap();
+        add_junction(&mut s, p(0, -4));
+        add_label(&mut s, p(6, -2), NodeName::new("out").unwrap());
+        add_text_block(
+            &mut s,
+            p(0, 10),
+            ".param rval=2k\n.tran 1u 1m",
+            TextOrigin::User,
+        );
+        add_text_block(
+            &mut s,
+            p(0, 20),
+            "* imported\n.options reltol=1e-4",
+            TextOrigin::Imported,
+        );
+        let _ = v;
+        s
+    }
+
+    #[test]
+    fn round_trip_in_memory() {
+        let s = sample();
+        let text = to_text(&s);
+        let parsed = from_text(&text).unwrap();
+        assert!(parsed.warnings.is_empty(), "{:?}", parsed.warnings);
+        assert!(parsed.import_report.is_none());
+        assert!(s.content_eq(&parsed.schematic), "{text}");
+    }
+
+    #[test]
+    fn each_annotation_kind_is_written() {
+        let text = to_text(&sample());
+        for needle in [
+            "*@rigel {\"format\":\"rigelspice\",\"version\":1}",
+            "{\"at\":[6,-4],\"c\":\"R1\",\"mir\":true,\"rot\":90}",
+            "\"c\":\"#gnd1\"",
+            "{\"w\":[[0,-2],[0,-6],[6,-6]]}",
+            "{\"j\":[0,-4]}",
+            "{\"at\":[6,-2],\"l\":\"out\"}",
+            "\"text_begin\":1",
+            "\"origin\":\"imported\"",
+            "{\"text_end\":2}",
+        ] {
+            assert!(text.contains(needle), "missing {needle} in\n{text}");
+        }
+        assert!(text.ends_with(".end\n"));
+    }
+
+    #[test]
+    fn unknown_keys_ignored_malformed_lines_warned() {
+        let text = "t\n*@rigel {\"format\":\"rigelspice\",\"version\":1}\n\
+                    *@rigel {\"future\":true}\n*@rigel {not json\nR1 a b 1k\n.end\n";
+        let parsed = from_text(text).unwrap();
+        assert_eq!(parsed.warnings[0].line_no, Some(4));
+        // R1 had no placement: it is auto-placed.
+        assert_eq!(
+            parsed
+                .schematic
+                .components
+                .iter()
+                .filter(|c| c.designator.is_some())
+                .count(),
+            1
+        );
+    }
+
+    #[test]
+    fn newer_version_is_rejected() {
+        let text = "t\n*@rigel {\"format\":\"rigelspice\",\"version\":99}\n.end\n";
+        assert_eq!(
+            from_text(text),
+            Err(FormatError::UnsupportedVersion { found: 99 })
+        );
+    }
+
+    #[test]
+    fn foreign_text_goes_through_import() {
+        let parsed = from_text("t\nR1 a 0 1k\n.op\n").unwrap();
+        let report = parsed.import_report.unwrap();
+        assert_eq!(report.placed_elements, 1);
+        assert_eq!(report.verbatim_lines, 1);
+    }
+}

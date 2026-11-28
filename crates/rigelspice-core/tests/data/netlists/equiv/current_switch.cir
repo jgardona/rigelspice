@@ -1,0 +1,10 @@
+hand-written current-controlled switch reference
+V1 d 0 0 SIN(0 2 1k)
+V2 d e 0
+R1 e 0 1k
+V3 sup 0 5
+W1 sup a V2 mycsw
+.model mycsw csw it=1m ih=0.2m ron=1 roff=1meg
+R2 a 0 1k
+.tran 10u 3m
+.end

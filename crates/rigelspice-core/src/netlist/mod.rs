@@ -1,0 +1,11 @@
+//! ngspice netlists: generation from a schematic, line reading, element parsing, and import of
+//! hand-written netlists with automatic placement.
+
+pub mod elements;
+pub mod import;
+pub mod layout;
+pub mod reader;
+pub mod writer;
+
+pub use import::{ImportError, ImportReport, import};
+pub use writer::{GenerateError, Netlist, generate, generate_lenient};

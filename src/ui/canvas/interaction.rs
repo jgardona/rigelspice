@@ -1,0 +1,907 @@
+//! Canvas tools and input handling (contracts/ui.md, "Canvas interactions").
+
+use eframe::egui::{
+    self, Align2, Color32, FontId, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Ui,
+    Vec2, vec2,
+};
+use rigelspice_core::document::Document;
+use rigelspice_core::geometry::{GridPoint, Orientation, Segment};
+use rigelspice_core::schematic::edit::{
+    self, Selection, add_junction, add_label, add_text_block, add_wire, place_component,
+};
+use rigelspice_core::schematic::{
+    ComponentId, ComponentKind, LabelId, NodeName, Schematic, TextBlockId, TextOrigin, WireId,
+};
+
+use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
+use super::text_block::TextEditState;
+use super::{View, gv};
+
+/// What the place tool puts down.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PlaceKind {
+    /// A component.
+    Component(ComponentKind),
+    /// A text block.
+    TextBlock,
+}
+
+impl PlaceKind {
+    /// Label shown in the component bar.
+    pub fn label(self) -> &'static str {
+        match self {
+            PlaceKind::Component(k) => k.display_name(),
+            PlaceKind::TextBlock => "Text Block",
+        }
+    }
+}
+
+/// The active canvas tool.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Tool {
+    /// Select, move, open.
+    Select,
+    /// Place items of a kind with an orientation; stays active until Esc.
+    Place {
+        /// What to place.
+        kind: PlaceKind,
+        /// Orientation of the next placement.
+        orientation: Orientation,
+    },
+    /// Draw a wire; `points` holds the corners placed so far.
+    Wire {
+        /// Corners so far.
+        points: Vec<GridPoint>,
+    },
+    /// Place node labels.
+    Label,
+}
+
+/// A hit-testable item.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Item {
+    /// A component.
+    Component(ComponentId),
+    /// A wire.
+    Wire(WireId),
+    /// A node label.
+    Label(LabelId),
+    /// A text block.
+    TextBlock(TextBlockId),
+    /// A junction.
+    Junction(GridPoint),
+}
+
+#[derive(Clone, Debug)]
+enum Drag {
+    Move {
+        before: Box<Schematic>,
+        last: GridPoint,
+    },
+    RubberBand {
+        start: Pos2,
+    },
+    WireFromTerminal {
+        start: GridPoint,
+    },
+    Pan,
+}
+
+/// Pending node label name prompt.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct LabelPrompt {
+    /// Where the label goes.
+    pub at: GridPoint,
+    /// Name typed so far.
+    pub text: String,
+    /// Validation message.
+    pub error: Option<String>,
+}
+
+/// Canvas state kept across frames.
+#[derive(Debug, Default)]
+pub struct CanvasState {
+    /// View transform.
+    pub view: View,
+    /// Active tool.
+    pub tool: ToolState,
+    /// Selected items.
+    pub selection: Selection,
+    drag: Option<Drag>,
+    /// Grid point under the pointer.
+    pub hover: Option<GridPoint>,
+    /// Text block being edited.
+    pub text_edit: Option<TextEditState>,
+    /// Node label name prompt.
+    pub label_prompt: Option<LabelPrompt>,
+    /// Fit the view to the content on the next frame.
+    pub fit_request: bool,
+    /// Screen rectangle of the canvas in the last frame.
+    pub canvas_rect: Option<Rect>,
+}
+
+/// Wrapper giving [`Tool`] a default.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ToolState(pub Tool);
+
+impl Default for ToolState {
+    fn default() -> Self {
+        Self(Tool::Select)
+    }
+}
+
+/// What the canvas asks the application to do.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CanvasOutput {
+    /// Open the parameter popup of this component (FR-012).
+    pub open_params: Option<ComponentId>,
+}
+
+impl CanvasState {
+    /// Selects the place tool.
+    pub fn start_placing(&mut self, kind: PlaceKind) {
+        self.tool = ToolState(Tool::Place {
+            kind,
+            orientation: Orientation::default(),
+        });
+    }
+
+    /// Returns to the select tool, committing a wire in progress.
+    pub fn cancel_tool(&mut self, doc: &mut Document) {
+        if let Tool::Wire { points } = &self.tool.0 {
+            let points = points.clone();
+            commit_wire(doc, &points);
+        }
+        self.tool = ToolState(Tool::Select);
+    }
+
+    /// Rotates the pending placement, or the selection.
+    pub fn rotate(&mut self, doc: &mut Document) {
+        if let Tool::Place { orientation, .. } = &mut self.tool.0 {
+            *orientation = orientation.rotated();
+        } else if !self.selection.components.is_empty() {
+            let sel = self.selection.clone();
+            doc.apply(|s| edit::rotate_items(s, &sel));
+        }
+    }
+
+    /// Mirrors the pending placement, or the selection.
+    pub fn mirror(&mut self, doc: &mut Document) {
+        if let Tool::Place { orientation, .. } = &mut self.tool.0 {
+            *orientation = orientation.mirrored_on_screen();
+        } else if !self.selection.components.is_empty() {
+            let sel = self.selection.clone();
+            doc.apply(|s| edit::mirror_items(s, &sel));
+        }
+    }
+
+    /// Drops selected items that no longer exist (after undo, delete or open).
+    pub fn prune_selection(&mut self, s: &Schematic) {
+        let sel = &mut self.selection;
+        sel.components
+            .retain(|id| s.components.iter().any(|c| c.id == *id));
+        sel.wires.retain(|id| s.wires.iter().any(|w| w.id == *id));
+        sel.labels.retain(|id| s.labels.iter().any(|l| l.id == *id));
+        sel.text_blocks
+            .retain(|id| s.text_blocks.iter().any(|t| t.id == *id));
+        sel.junctions.retain(|j| s.junctions.contains(j));
+        if let Some(edit) = &self.text_edit
+            && !s.text_blocks.iter().any(|t| t.id == edit.id)
+        {
+            self.text_edit = None;
+        }
+    }
+
+    /// Places an item at `at` (used by clicks and drag-and-drop).
+    pub fn place(
+        &mut self,
+        doc: &mut Document,
+        kind: PlaceKind,
+        at: GridPoint,
+        orientation: Orientation,
+    ) {
+        match kind {
+            PlaceKind::Component(kind) => {
+                let id = doc.apply(|s| place_component(s, kind, at, orientation));
+                self.selection = Selection {
+                    components: [id].into(),
+                    ..Selection::default()
+                };
+            }
+            PlaceKind::TextBlock => {
+                let id = doc.apply(|s| add_text_block(s, at, ".tran 1u 1m", TextOrigin::User));
+                self.selection = Selection {
+                    text_blocks: [id].into(),
+                    ..Selection::default()
+                };
+                self.text_edit = Some(TextEditState::new(id, ".tran 1u 1m"));
+                self.tool = ToolState(Tool::Select);
+            }
+        }
+    }
+}
+
+/// Builds an orthogonal path from `last` to `target`: straight when aligned, otherwise with one
+/// corner (horizontal first).
+pub fn orthogonal_path(last: GridPoint, target: GridPoint) -> Vec<GridPoint> {
+    if last == target {
+        Vec::new()
+    } else if last.x == target.x || last.y == target.y {
+        vec![target]
+    } else {
+        vec![GridPoint::new(target.x, last.y), target]
+    }
+}
+
+/// Adds a wire through `points` and junctions where its ends land on another wire's interior.
+pub fn commit_wire(doc: &mut Document, points: &[GridPoint]) {
+    if points.len() < 2 {
+        return;
+    }
+    let points = points.to_vec();
+    doc.apply(|s| {
+        let ends = [points[0], points[points.len() - 1]];
+        let on_interior = |s: &Schematic, p: GridPoint| {
+            s.wires
+                .iter()
+                .any(|w| w.segments().iter().any(|seg| seg.contains_interior(p)))
+        };
+        let junctions: Vec<GridPoint> = ends
+            .iter()
+            .copied()
+            .filter(|&p| on_interior(s, p))
+            .collect();
+        if add_wire(s, &points).is_ok() {
+            for j in junctions {
+                add_junction(s, j);
+            }
+        }
+    });
+}
+
+fn dist_to_segment(p: Vec2, seg: &Segment) -> f32 {
+    let a = gv(seg.a());
+    let b = gv(seg.b());
+    let ab = b - a;
+    let t = ((p - a).dot(ab) / ab.length_sq()).clamp(0.0, 1.0);
+    (a + ab * t - p).length()
+}
+
+/// Finds the topmost item at grid position `g`.
+pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
+    for l in s.labels.iter().rev() {
+        let a = gv(l.anchor);
+        let width = l.name.as_str().chars().count() as f32 * 0.6 + 0.6;
+        let in_text =
+            g.x >= a.x - 0.4 && g.x <= a.x + width && g.y >= a.y - 1.4 && g.y <= a.y + 0.4;
+        if in_text {
+            return Some(Item::Label(l.id));
+        }
+    }
+    for c in s.components.iter().rev() {
+        let half = symbol_half_extent(c.kind(), c.orientation) + vec2(0.2, 0.2);
+        let center = gv(c.position) + symbol_center(c.kind(), c.orientation);
+        let d = g - center;
+        if d.x.abs() <= half.x && d.y.abs() <= half.y {
+            return Some(Item::Component(c.id));
+        }
+    }
+    for &j in s.junctions.iter().rev() {
+        if (g - gv(j)).length() <= 0.4 {
+            return Some(Item::Junction(j));
+        }
+    }
+    for w in s.wires.iter().rev() {
+        if w.segments()
+            .iter()
+            .any(|seg| dist_to_segment(g, seg) <= 0.4)
+        {
+            return Some(Item::Wire(w.id));
+        }
+    }
+    for t in s.text_blocks.iter().rev() {
+        let min = gv(t.position);
+        let max = min + text_block_size(t);
+        if g.x >= min.x && g.x <= max.x && g.y >= min.y && g.y <= max.y {
+            return Some(Item::TextBlock(t.id));
+        }
+    }
+    None
+}
+
+fn item_selection(item: Item) -> Selection {
+    let mut sel = Selection::default();
+    match item {
+        Item::Component(id) => {
+            sel.components.insert(id);
+        }
+        Item::Wire(id) => {
+            sel.wires.insert(id);
+        }
+        Item::Label(id) => {
+            sel.labels.insert(id);
+        }
+        Item::TextBlock(id) => {
+            sel.text_blocks.insert(id);
+        }
+        Item::Junction(p) => {
+            sel.junctions.insert(p);
+        }
+    }
+    sel
+}
+
+fn is_selected(sel: &Selection, item: Item) -> bool {
+    match item {
+        Item::Component(id) => sel.components.contains(&id),
+        Item::Wire(id) => sel.wires.contains(&id),
+        Item::Label(id) => sel.labels.contains(&id),
+        Item::TextBlock(id) => sel.text_blocks.contains(&id),
+        Item::Junction(p) => sel.junctions.contains(&p),
+    }
+}
+
+/// Selects every item whose points all lie inside the grid rectangle `[min, max]`.
+pub fn select_in_rect(s: &Schematic, min: Vec2, max: Vec2) -> Selection {
+    let inside = |p: GridPoint| {
+        let v = gv(p);
+        v.x >= min.x && v.x <= max.x && v.y >= min.y && v.y <= max.y
+    };
+    Selection {
+        components: s
+            .components
+            .iter()
+            .filter(|c| inside(c.position))
+            .map(|c| c.id)
+            .collect(),
+        wires: s
+            .wires
+            .iter()
+            .filter(|w| w.points().iter().all(|&p| inside(p)))
+            .map(|w| w.id)
+            .collect(),
+        labels: s
+            .labels
+            .iter()
+            .filter(|l| inside(l.anchor))
+            .map(|l| l.id)
+            .collect(),
+        text_blocks: s
+            .text_blocks
+            .iter()
+            .filter(|t| inside(t.position))
+            .map(|t| t.id)
+            .collect(),
+        junctions: s.junctions.iter().copied().filter(|&j| inside(j)).collect(),
+    }
+}
+
+fn terminal_at(s: &Schematic, p: GridPoint) -> bool {
+    s.components
+        .iter()
+        .any(|c| c.terminal_points().contains(&p))
+}
+
+/// Grid bounds of the whole schematic, for fit-to-view.
+pub fn content_bounds(s: &Schematic) -> Option<(Vec2, Vec2)> {
+    let mut points: Vec<Vec2> = Vec::new();
+    for c in &s.components {
+        let half = symbol_half_extent(c.kind(), c.orientation);
+        let center = gv(c.position) + symbol_center(c.kind(), c.orientation);
+        points.push(center - half);
+        points.push(center + half);
+    }
+    for w in &s.wires {
+        points.extend(w.points().iter().map(|&p| gv(p)));
+    }
+    for l in &s.labels {
+        points.push(gv(l.anchor));
+    }
+    for t in &s.text_blocks {
+        points.push(gv(t.position));
+        points.push(gv(t.position) + text_block_size(t));
+    }
+    let first = *points.first()?;
+    Some(
+        points
+            .iter()
+            .fold((first, first), |(lo, hi), &p| (lo.min(p), hi.max(p))),
+    )
+}
+
+/// Shows the canvas and handles its input.
+pub fn show(
+    ui: &mut Ui,
+    state: &mut CanvasState,
+    doc: &mut Document,
+    palette: &Palette,
+) -> CanvasOutput {
+    let mut out = CanvasOutput::default();
+    let (response, painter) = ui.allocate_painter(ui.available_size(), Sense::click_and_drag());
+    let rect = response.rect;
+    state.canvas_rect = Some(rect);
+    painter.rect_filled(rect, 0.0, palette.background);
+
+    if state.fit_request {
+        state.fit_request = false;
+        if let Some((min, max)) = content_bounds(&doc.schematic) {
+            state.view.fit(rect, min, max);
+        }
+    }
+    let view_before = state.view;
+
+    // --- Input -----------------------------------------------------------------------------
+    let pointer = response.hover_pos();
+    state.hover = pointer.map(|p| state.view.screen_to_grid_snapped(rect, p));
+    let (shift, space, scroll) = ui.input(|i| {
+        (
+            i.modifiers.shift,
+            i.key_down(Key::Space),
+            i.smooth_scroll_delta.y,
+        )
+    });
+    let keyboard_free = !ui.ctx().egui_wants_keyboard_input()
+        && state.text_edit.is_none()
+        && state.label_prompt.is_none();
+
+    if response.hovered()
+        && scroll != 0.0
+        && let Some(p) = pointer
+    {
+        state.view.zoom_around(rect, p, (scroll * 0.0015).exp());
+    }
+
+    if let Some(payload) = response.dnd_release_payload::<PlaceKind>()
+        && let Some(at) = state.hover
+    {
+        state.place(doc, *payload, at, Orientation::default());
+    }
+
+    if keyboard_free {
+        let (esc, w, l) = ui.input(|i| {
+            (
+                i.key_pressed(Key::Escape),
+                i.key_pressed(Key::W) && i.modifiers.is_none(),
+                i.key_pressed(Key::L) && i.modifiers.is_none(),
+            )
+        });
+        if esc {
+            state.cancel_tool(doc);
+        }
+        if w {
+            state.cancel_tool(doc);
+            state.tool = ToolState(Tool::Wire { points: Vec::new() });
+        }
+        if l {
+            state.cancel_tool(doc);
+            state.tool = ToolState(Tool::Label);
+        }
+    }
+
+    // Panning: middle drag, or Space + primary drag.
+    if response.dragged_by(PointerButton::Middle)
+        || (space && response.dragged_by(PointerButton::Primary))
+    {
+        state.view.offset += response.drag_delta();
+        state.drag = Some(Drag::Pan);
+    } else if matches!(state.drag, Some(Drag::Pan)) && response.drag_stopped() {
+        state.drag = None;
+    }
+
+    let grid_of = |p: Pos2, view: &View| view.screen_to_grid_snapped(rect, p);
+    let tool = state.tool.0.clone();
+    match tool {
+        Tool::Place { kind, orientation } => {
+            if response.clicked_by(PointerButton::Primary)
+                && let Some(at) = state.hover
+            {
+                state.place(doc, kind, at, orientation);
+            }
+        }
+        Tool::Wire { mut points } => {
+            if response.double_clicked() {
+                commit_wire(doc, &points);
+                state.tool = ToolState(Tool::Select);
+            } else if response.clicked_by(PointerButton::Primary)
+                && let Some(at) = state.hover
+            {
+                match points.last() {
+                    None => points.push(at),
+                    Some(&last) => points.extend(orthogonal_path(last, at)),
+                }
+                state.tool = ToolState(Tool::Wire { points });
+            }
+        }
+        Tool::Label => {
+            if response.clicked_by(PointerButton::Primary)
+                && let Some(at) = state.hover
+            {
+                state.label_prompt = Some(LabelPrompt {
+                    at,
+                    text: String::new(),
+                    error: None,
+                });
+            }
+        }
+        Tool::Select => {
+            if response.drag_started_by(PointerButton::Primary) && !space {
+                let origin = ui
+                    .input(|i| i.pointer.press_origin())
+                    .or(pointer)
+                    .unwrap_or(rect.center());
+                let g_exact = state.view.to_grid(rect, origin);
+                let g_snap = grid_of(origin, &state.view);
+                let hit = hit_test(&doc.schematic, g_exact);
+                let on_terminal =
+                    (g_exact - gv(g_snap)).length() < 0.45 && terminal_at(&doc.schematic, g_snap);
+                let hit_selected = hit.is_some_and(|h| is_selected(&state.selection, h));
+                if on_terminal && !hit_selected {
+                    state.drag = Some(Drag::WireFromTerminal { start: g_snap });
+                } else if let Some(h) = hit {
+                    if !hit_selected {
+                        state.selection = item_selection(h);
+                    }
+                    state.drag = Some(Drag::Move {
+                        before: Box::new(doc.schematic.clone()),
+                        last: g_snap,
+                    });
+                } else {
+                    state.drag = Some(Drag::RubberBand { start: origin });
+                }
+            }
+            if response.dragged_by(PointerButton::Primary)
+                && let (Some(Drag::Move { last, .. }), Some(p)) = (state.drag.as_mut(), pointer)
+            {
+                let current = state.view.screen_to_grid_snapped(rect, p);
+                let delta = current - *last;
+                if delta != GridPoint::default() {
+                    let sel = state.selection.clone();
+                    edit::move_items(&mut doc.schematic, &sel, delta);
+                    *last = current;
+                }
+            }
+            if response.drag_stopped() {
+                match state.drag.take() {
+                    Some(Drag::Move { before, .. }) => doc.commit_snapshot(*before),
+                    Some(Drag::RubberBand { start }) => {
+                        if let Some(end) = pointer.or(ui.input(|i| i.pointer.latest_pos())) {
+                            let a = state.view.to_grid(rect, start);
+                            let b = state.view.to_grid(rect, end);
+                            let found = select_in_rect(&doc.schematic, a.min(b), a.max(b));
+                            if shift {
+                                state.selection.extend(&found);
+                            } else {
+                                state.selection = found;
+                            }
+                        }
+                    }
+                    Some(Drag::WireFromTerminal { start }) => {
+                        if let Some(end) = pointer.or(ui.input(|i| i.pointer.latest_pos())) {
+                            let end = grid_of(end, &state.view);
+                            let mut points = vec![start];
+                            points.extend(orthogonal_path(start, end));
+                            commit_wire(doc, &points);
+                        }
+                    }
+                    Some(Drag::Pan) | None => {}
+                }
+            }
+            if response.double_clicked()
+                && let Some(p) = pointer
+            {
+                match hit_test(&doc.schematic, state.view.to_grid(rect, p)) {
+                    Some(Item::Component(id)) => {
+                        let is_ground = doc
+                            .schematic
+                            .component(id)
+                            .is_some_and(|c| c.kind() == ComponentKind::Ground);
+                        if !is_ground {
+                            out.open_params = Some(id);
+                        }
+                    }
+                    Some(Item::TextBlock(id)) => {
+                        if let Some(t) = doc.schematic.text_blocks.iter().find(|t| t.id == id) {
+                            state.text_edit = Some(TextEditState::new(id, &t.text));
+                        }
+                    }
+                    _ => {}
+                }
+            } else if response.clicked_by(PointerButton::Primary)
+                && let Some(p) = pointer
+            {
+                match hit_test(&doc.schematic, state.view.to_grid(rect, p)) {
+                    Some(h) if shift => {
+                        let mut sel = state.selection.clone();
+                        sel.extend(&item_selection(h));
+                        state.selection = sel;
+                    }
+                    Some(h) => state.selection = item_selection(h),
+                    None if !shift => state.selection = Selection::default(),
+                    None => {}
+                }
+            }
+        }
+    }
+    if state.view != view_before {
+        ui.ctx().request_repaint();
+    }
+
+    // --- Drawing ---------------------------------------------------------------------------
+    draw_grid(&painter, &state.view, rect, palette);
+    let view = state.view;
+    let s = &doc.schematic;
+    let sel = &state.selection;
+    for t in &s.text_blocks {
+        if state.text_edit.as_ref().is_some_and(|e| e.id == t.id) {
+            continue;
+        }
+        symbols::draw_text_block(
+            &painter,
+            view,
+            rect,
+            t,
+            palette,
+            sel.text_blocks.contains(&t.id),
+        );
+    }
+    for w in &s.wires {
+        symbols::draw_wire(&painter, view, rect, w, palette, sel.wires.contains(&w.id));
+    }
+    for j in implicit_junctions(s)
+        .into_iter()
+        .chain(s.junctions.iter().copied())
+    {
+        let color = if sel.junctions.contains(&j) {
+            palette.selected
+        } else {
+            palette.wire
+        };
+        symbols::draw_junction(&painter, view, rect, j, color);
+    }
+    for c in &s.components {
+        symbols::draw_component(
+            &painter,
+            view,
+            rect,
+            c,
+            palette,
+            sel.components.contains(&c.id),
+        );
+    }
+    for l in &s.labels {
+        symbols::draw_label(&painter, view, rect, l, palette, sel.labels.contains(&l.id));
+    }
+
+    // Previews.
+    match (&state.tool.0, state.hover) {
+        (
+            Tool::Place {
+                kind: PlaceKind::Component(kind),
+                orientation,
+            },
+            Some(at),
+        ) => {
+            let ghost = rigelspice_core::schematic::Component {
+                id: ComponentId(0),
+                designator: None,
+                position: at,
+                orientation: *orientation,
+                params: rigelspice_core::schematic::ComponentParams::defaults(*kind),
+            };
+            let faded = Palette {
+                symbol: palette.symbol.gamma_multiply(0.5),
+                text: Color32::TRANSPARENT,
+                ..*palette
+            };
+            symbols::draw_component(&painter, view, rect, &ghost, &faded, false);
+        }
+        (Tool::Wire { points }, hover) if !points.is_empty() => {
+            let mut preview = points.clone();
+            if let (Some(&last), Some(h)) = (points.last(), hover) {
+                preview.extend(orthogonal_path(last, h));
+            }
+            symbols::draw_preview(&painter, view, rect, &preview, palette.wire);
+        }
+        _ => {}
+    }
+    match &state.drag {
+        Some(Drag::RubberBand { start }) => {
+            if let Some(p) = pointer {
+                let r = Rect::from_two_pos(*start, p);
+                painter.rect_filled(r, 0.0, palette.selected.gamma_multiply(0.08));
+                painter.rect_stroke(
+                    r,
+                    0.0,
+                    Stroke::new(1.0, palette.selected),
+                    StrokeKind::Inside,
+                );
+            }
+        }
+        Some(Drag::WireFromTerminal { start }) => {
+            if let Some(h) = state.hover {
+                let mut preview = vec![*start];
+                preview.extend(orthogonal_path(*start, h));
+                symbols::draw_preview(&painter, view, rect, &preview, palette.wire);
+            }
+        }
+        _ => {}
+    }
+    if let Some(h) = state.hover
+        && !matches!(state.tool.0, Tool::Select)
+    {
+        let p = view.point_to_screen(rect, h);
+        painter.line_segment(
+            [p - vec2(5.0, 0.0), p + vec2(5.0, 0.0)],
+            Stroke::new(1.0, palette.selected),
+        );
+        painter.line_segment(
+            [p - vec2(0.0, 5.0), p + vec2(0.0, 5.0)],
+            Stroke::new(1.0, palette.selected),
+        );
+    }
+    let hint = match &state.tool.0 {
+        Tool::Select => None,
+        Tool::Place { kind, .. } => Some(format!(
+            "Placing {} — click to place, R rotate, M mirror, Esc to stop",
+            kind.label()
+        )),
+        Tool::Wire { .. } => {
+            Some("Wire — click to add corners, double-click or Esc to finish".to_owned())
+        }
+        Tool::Label => Some("Label — click where the node label goes, Esc to stop".to_owned()),
+    };
+    if let Some(hint) = hint {
+        painter.text(
+            rect.left_top() + vec2(8.0, 6.0),
+            Align2::LEFT_TOP,
+            hint,
+            FontId::proportional(13.0),
+            palette.text,
+        );
+    }
+
+    super::text_block::show_editor(ui, state, doc, rect);
+    show_label_prompt(ui, state, doc, rect);
+    out
+}
+
+/// Points where a wire end lands on another wire's interior (drawn as junction dots).
+fn implicit_junctions(s: &Schematic) -> Vec<GridPoint> {
+    let mut out = Vec::new();
+    for w in &s.wires {
+        let (a, b) = w.ends();
+        for p in [a, b] {
+            if s.wires
+                .iter()
+                .any(|o| o.id != w.id && o.segments().iter().any(|seg| seg.contains_interior(p)))
+            {
+                out.push(p);
+            }
+        }
+    }
+    out
+}
+
+fn draw_grid(painter: &egui::Painter, view: &View, rect: Rect, palette: &Palette) {
+    let step = if view.zoom >= 8.0 {
+        1
+    } else if view.zoom >= 4.0 {
+        5
+    } else {
+        10
+    };
+    let min = view.to_grid(rect, rect.min);
+    let max = view.to_grid(rect, rect.max);
+    let (x0, x1) = (min.x.floor() as i32, max.x.ceil() as i32);
+    let (y0, y1) = (min.y.floor() as i32, max.y.ceil() as i32);
+    let start_x = x0 - x0.rem_euclid(step);
+    let start_y = y0 - y0.rem_euclid(step);
+    let mut y = start_y;
+    while y <= y1 {
+        let mut x = start_x;
+        while x <= x1 {
+            let p = view.point_to_screen(rect, GridPoint::new(x, y));
+            let r = if x % (step * 5) == 0 && y % (step * 5) == 0 {
+                1.5
+            } else {
+                0.8
+            };
+            painter.circle_filled(p, r, palette.grid);
+            x += step;
+        }
+        y += step;
+    }
+}
+
+fn show_label_prompt(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, rect: Rect) {
+    let Some(prompt) = state.label_prompt.as_mut() else {
+        return;
+    };
+    let pos = state.view.point_to_screen(rect, prompt.at) + vec2(10.0, 10.0);
+    let mut commit = false;
+    let mut cancel = false;
+    egui::Window::new("Node label")
+        .id(egui::Id::unique("node_label_prompt"))
+        .fixed_pos(pos)
+        .collapsible(false)
+        .resizable(false)
+        .show(ui.ctx(), |ui| {
+            let edit = ui.add(egui::TextEdit::singleline(&mut prompt.text).hint_text("node name"));
+            if !edit.has_focus() && prompt.text.is_empty() {
+                edit.request_focus();
+            }
+            if edit.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter)) {
+                commit = true;
+            }
+            if let Some(err) = &prompt.error {
+                ui.colored_label(Color32::RED, err);
+            }
+            ui.horizontal(|ui| {
+                if ui.button("OK").clicked() {
+                    commit = true;
+                }
+                if ui.button("Cancel").clicked() {
+                    cancel = true;
+                }
+            });
+        });
+    if ui.input(|i| i.key_pressed(Key::Escape)) {
+        cancel = true;
+    }
+    if cancel {
+        state.label_prompt = None;
+    } else if commit {
+        match NodeName::new(&prompt.text) {
+            Ok(name) => {
+                let at = prompt.at;
+                doc.apply(|s| add_label(s, at, name));
+                state.label_prompt = None;
+            }
+            Err(e) => prompt.error = Some(e.to_string()),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rigelspice_core::schematic::edit::place_component;
+
+    fn p(x: i32, y: i32) -> GridPoint {
+        GridPoint::new(x, y)
+    }
+
+    #[test]
+    fn orthogonal_paths() {
+        assert_eq!(orthogonal_path(p(0, 0), p(5, 0)), vec![p(5, 0)]);
+        assert_eq!(orthogonal_path(p(0, 0), p(5, 3)), vec![p(5, 0), p(5, 3)]);
+        assert!(orthogonal_path(p(1, 1), p(1, 1)).is_empty());
+    }
+
+    #[test]
+    fn hit_testing_and_rubber_band() {
+        let mut s = Schematic::default();
+        let r = place_component(
+            &mut s,
+            ComponentKind::Resistor,
+            p(0, 0),
+            Orientation::default(),
+        );
+        add_wire(&mut s, &[p(2, 0), p(8, 0)]).unwrap();
+        assert_eq!(hit_test(&s, vec2(0.3, 0.2)), Some(Item::Component(r)));
+        assert!(matches!(hit_test(&s, vec2(6.0, 0.1)), Some(Item::Wire(_))));
+        assert_eq!(hit_test(&s, vec2(20.0, 20.0)), None);
+        let sel = select_in_rect(&s, vec2(-1.0, -1.0), vec2(9.0, 1.0));
+        assert_eq!(sel.components.len(), 1);
+        assert_eq!(sel.wires.len(), 1);
+    }
+
+    #[test]
+    fn committing_a_wire_onto_another_adds_a_junction() {
+        let mut doc = Document::new();
+        commit_wire(&mut doc, &[p(0, 0), p(10, 0)]);
+        commit_wire(&mut doc, &[p(5, 5), p(5, 0)]);
+        assert_eq!(doc.schematic.junctions, vec![p(5, 0)]);
+        assert_eq!(implicit_junctions(&doc.schematic), vec![p(5, 0)]);
+    }
+}

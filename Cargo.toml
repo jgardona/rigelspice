@@ -1,0 +1,37 @@
+[workspace]
+members = ["crates/rigelspice-core"]
+default-members = [".", "crates/rigelspice-core"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.95"
+
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[package]
+name = "rigelspice"
+description = "A schematic editor and frontend for the ngspice circuit simulator"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+rigelspice-core = { path = "crates/rigelspice-core" }
+eframe = { version = "0.37", features = ["persistence"] }
+egui_plot = "0.38"
+rfd = "0.18"
+serde = { version = "1.0.229", features = ["derive"] }
+
+[dev-dependencies]
+egui_kittest = "0.37"

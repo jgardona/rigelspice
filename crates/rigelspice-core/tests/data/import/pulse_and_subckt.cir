@@ -1,0 +1,12 @@
+pulse source, subcircuit and control block
+V1 in 0 PULSE(0 1 0 1u 1u 1m 2m)
+X1 in out rc
+.subckt rc a b
+R1 a b 1k
+C1 b 0 1u
+.ends
+R9 out 0 10k
+.control
+tran 10u 4m
+.endc
+.end

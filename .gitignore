@@ -1,0 +1,19 @@
+# Rust
+/target
+debug/
+release/
+**/*.rs.bk
+*.rlib
+*.prof*
+*.log
+.env*
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+*.tmp
+.DS_Store
+Thumbs.db
+.specify/
+.claude/

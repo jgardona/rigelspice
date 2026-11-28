@@ -1,0 +1,8 @@
+rc low-pass with a clamp diode
+V1 in 0 DC 1
+R1 in out 1k
+C1 out 0 1u ic=0
+D1 out 0 dclamp
+.model dclamp D(IS=1e-14)
+.tran 10u 5m uic
+.end

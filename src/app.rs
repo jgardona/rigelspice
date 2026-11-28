@@ -1,0 +1,516 @@
+//! The application: wires the document, canvas, plot pane, menus, dialogs and simulator.
+
+use std::path::Path;
+use std::sync::Arc;
+use std::time::Duration;
+
+use eframe::egui::{self, CentralPanel, Panel, Ui, ViewportCommand};
+use rigelspice_core::check::check;
+use rigelspice_core::connectivity::Connectivity;
+use rigelspice_core::document::Document;
+use rigelspice_core::document::io::{load, save};
+use rigelspice_core::geometry::GridPoint;
+use rigelspice_core::netlist::writer::text_tokens;
+use rigelspice_core::netlist::{generate, generate_lenient};
+use rigelspice_core::schematic::edit::{self, ClipboardContent};
+use rigelspice_core::sim::{RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
+
+use crate::platform::file_dialogs::FileDialogs;
+use crate::settings::Settings;
+use crate::ui::canvas::symbols::Palette;
+use crate::ui::canvas::{self, CanvasState};
+use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDialog};
+use crate::ui::menu::{self, Command, MenuState};
+use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
+use crate::ui::plot_pane::{self, PlotView};
+use crate::ui::{component_bar, dock};
+
+/// State of the last simulation, shown in the status bar.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub enum RunState {
+    /// No simulation yet.
+    #[default]
+    Idle,
+    /// A simulation is running.
+    Running,
+    /// The last simulation succeeded.
+    Succeeded,
+    /// The last simulation failed, with the reason.
+    Failed(String),
+    /// The last simulation was stopped by the user.
+    Stopped,
+}
+
+/// The RigelSpice application.
+pub struct RigelApp {
+    /// The open document.
+    pub doc: Document,
+    /// Persisted settings.
+    pub settings: Settings,
+    /// Canvas state (view, tool, selection).
+    pub canvas: CanvasState,
+    /// Plot pane state.
+    pub plot: PlotView,
+    /// Output of the last successful run, which holds its results. Kept behind the shared
+    /// pointer so that large results are never copied.
+    pub last_success: Option<Arc<RunOutput>>,
+    /// Output of the last finished run.
+    pub last_output: Option<Arc<RunOutput>>,
+    /// State of the last run.
+    pub run_state: RunState,
+    /// Transient status message (for example a refused Run).
+    pub status_message: Option<String>,
+    /// The open dialog, if any.
+    pub dialog: Option<Dialog>,
+    /// The open parameter popup, if any.
+    pub param_dialog: Option<ParamDialog>,
+    /// Internal clipboard.
+    pub clipboard: ClipboardContent,
+    /// Set when the user confirmed leaving the application.
+    pub exit_confirmed: bool,
+    simulator: Box<dyn Simulator>,
+    file_dialogs: Box<dyn FileDialogs>,
+    run: Option<Box<dyn RunHandle>>,
+    title: String,
+    shown_plot_once: bool,
+}
+
+impl RigelApp {
+    /// Creates the application with injected services.
+    pub fn new(
+        simulator: Box<dyn Simulator>,
+        file_dialogs: Box<dyn FileDialogs>,
+        settings: Settings,
+    ) -> Self {
+        Self {
+            doc: Document::new(),
+            settings,
+            canvas: CanvasState::default(),
+            plot: PlotView::default(),
+            last_success: None,
+            last_output: None,
+            run_state: RunState::Idle,
+            status_message: None,
+            dialog: None,
+            param_dialog: None,
+            clipboard: ClipboardContent::default(),
+            exit_confirmed: false,
+            simulator,
+            file_dialogs,
+            run: None,
+            title: String::new(),
+            shown_plot_once: false,
+        }
+    }
+
+    /// Whether a simulation is running.
+    pub fn is_running(&self) -> bool {
+        self.run.is_some()
+    }
+
+    /// Window title: `RigelSpice — <name>[*]` (FR-006).
+    pub fn window_title(&self) -> String {
+        format!(
+            "RigelSpice — {}{}",
+            self.doc.display_name(),
+            if self.doc.is_dirty() { "*" } else { "" }
+        )
+    }
+
+    /// Status bar text.
+    pub fn status_text(&self) -> String {
+        if let Some(m) = &self.status_message {
+            return m.clone();
+        }
+        match &self.run_state {
+            RunState::Idle => "Ready".to_owned(),
+            RunState::Running => "Simulation running…".to_owned(),
+            RunState::Succeeded => "Simulation succeeded".to_owned(),
+            RunState::Failed(reason) => format!("Simulation failed: {reason}"),
+            RunState::Stopped => "Simulation stopped".to_owned(),
+        }
+    }
+
+    /// Draws one frame and handles its input.
+    pub fn show(&mut self, ui: &mut Ui) {
+        let ctx = ui.ctx().clone();
+        self.handle_close_request(&ctx);
+        self.poll_run(&ctx);
+        let title = self.window_title();
+        if title != self.title {
+            ctx.send_viewport_cmd(ViewportCommand::Title(title.clone()));
+            self.title = title;
+        }
+
+        let modal_open = self.dialog.is_some() || self.param_dialog.is_some();
+        let mut commands = Vec::new();
+        if !modal_open {
+            let text_focus = ctx.egui_wants_keyboard_input()
+                || self.canvas.text_edit.is_some()
+                || self.canvas.label_prompt.is_some();
+            commands.extend(menu::shortcuts(&ctx, text_focus));
+        }
+
+        let menu_state = MenuState {
+            can_undo: self.doc.can_undo(),
+            can_redo: self.doc.can_redo(),
+            has_selection: !self.canvas.selection.is_empty(),
+            can_paste: !self.clipboard.is_empty(),
+            running: self.is_running(),
+            plot_visible: self.settings.plot_visible,
+        };
+        Panel::top("menu_bar").show(ui, |ui| {
+            commands.extend(menu::menu_bar(ui, menu_state));
+        });
+        let status = self.status_text();
+        let hover = self.canvas.hover;
+        Panel::bottom("status_bar").show(ui, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(status);
+                if let Some(h) = hover {
+                    ui.separator();
+                    ui.label(format!("x {} y {}", h.x, h.y));
+                }
+            });
+        });
+        Panel::right("component_bar")
+            .resizable(false)
+            .default_size(190.0)
+            .show(ui, |ui| component_bar::show(ui, &mut self.canvas));
+        {
+            let results = self.last_success.as_ref().and_then(|o| o.results.as_ref());
+            let plot = &mut self.plot;
+            dock::show_plot_panel(ui, &mut self.settings, |ui| {
+                plot_pane::show(ui, results, plot)
+            });
+        }
+        let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
+        let out = CentralPanel::no_frame()
+            .show(ui, |ui| {
+                canvas::interaction::show(ui, &mut self.canvas, &mut self.doc, &palette)
+            })
+            .inner;
+        if let Some(id) = out.open_params {
+            self.param_dialog = ParamDialog::open(&self.doc.schematic, id);
+        }
+
+        for command in commands {
+            self.execute(&ctx, command);
+        }
+
+        if let Some(dlg) = self.param_dialog.as_mut() {
+            match param_dialog::show(&ctx, dlg, &mut self.doc) {
+                ParamOutcome::Open => {}
+                ParamOutcome::Applied | ParamOutcome::Cancelled => self.param_dialog = None,
+            }
+        }
+        self.show_dialog(&ctx);
+    }
+
+    fn handle_close_request(&mut self, ctx: &egui::Context) {
+        let requested = ctx.input(|i| i.viewport().close_requested());
+        if requested && self.doc.is_dirty() && !self.exit_confirmed {
+            ctx.send_viewport_cmd(ViewportCommand::CancelClose);
+            self.dialog = Some(Dialog::Unsaved(PendingAction::Exit));
+        }
+    }
+
+    fn poll_run(&mut self, ctx: &egui::Context) {
+        let Some(handle) = self.run.as_mut() else {
+            return;
+        };
+        match handle.poll() {
+            RunStatus::Running => ctx.request_repaint_after(Duration::from_millis(50)),
+            RunStatus::Succeeded(out) => {
+                self.run = None;
+                if let Some(results) = &out.results {
+                    self.plot.on_new_results(results);
+                    self.last_success = Some(Arc::clone(&out));
+                }
+                if !self.shown_plot_once {
+                    self.settings.plot_visible = true;
+                    self.shown_plot_once = true;
+                }
+                self.last_output = Some(out);
+                self.run_state = RunState::Succeeded;
+            }
+            RunStatus::Failed(out, err) => {
+                self.run = None;
+                self.last_output = Some(out);
+                self.run_state = RunState::Failed(err.to_string());
+                if self.dialog.is_none() {
+                    self.dialog = Some(Dialog::Log);
+                }
+            }
+            RunStatus::Stopped(out) => {
+                self.run = None;
+                self.last_output = Some(out);
+                self.run_state = RunState::Stopped;
+            }
+        }
+    }
+
+    /// Executes a menu or shortcut command.
+    pub fn execute(&mut self, ctx: &egui::Context, command: Command) {
+        self.status_message = None;
+        match command {
+            Command::New => self.guard_unsaved(ctx, PendingAction::New),
+            Command::Open => self.guard_unsaved(ctx, PendingAction::Open),
+            Command::Exit => self.guard_unsaved(ctx, PendingAction::Exit),
+            Command::Save => {
+                self.save();
+            }
+            Command::SaveAs => {
+                self.save_as();
+            }
+            Command::Undo => {
+                self.doc.undo();
+                self.canvas.prune_selection(&self.doc.schematic);
+            }
+            Command::Redo => {
+                self.doc.redo();
+                self.canvas.prune_selection(&self.doc.schematic);
+            }
+            Command::Copy => {
+                self.clipboard = edit::copy_items(&self.doc.schematic, &self.canvas.selection);
+            }
+            Command::Cut => {
+                self.clipboard = edit::copy_items(&self.doc.schematic, &self.canvas.selection);
+                self.delete_selection();
+            }
+            Command::Paste => {
+                if !self.clipboard.is_empty() {
+                    let clip = self.clipboard.clone();
+                    let sel = self
+                        .doc
+                        .apply(|s| edit::paste(s, &clip, GridPoint::new(2, 2)));
+                    // Successive pastes keep moving down-right.
+                    self.clipboard = edit::copy_items(&self.doc.schematic, &sel);
+                    self.canvas.selection = sel;
+                }
+            }
+            Command::Delete => self.delete_selection(),
+            Command::SelectAll => self.canvas.selection = edit::select_all(&self.doc.schematic),
+            Command::Rotate => self.canvas.rotate(&mut self.doc),
+            Command::Mirror => self.canvas.mirror(&mut self.doc),
+            Command::FitView => self.canvas.fit_request = true,
+            Command::Run => self.run_simulation(),
+            Command::Stop => {
+                if let Some(h) = self.run.as_mut() {
+                    h.cancel();
+                }
+            }
+            Command::ShowNetlist => {
+                self.dialog = Some(Dialog::Netlist(
+                    generate_lenient(&self.doc.schematic).text(),
+                ));
+            }
+            Command::ShowLog => self.dialog = Some(Dialog::Log),
+            Command::TogglePlot => self.settings.plot_visible = !self.settings.plot_visible,
+            Command::Dock(side) => {
+                self.settings.dock_side = side;
+                self.settings.plot_visible = true;
+            }
+            Command::Settings => {
+                self.dialog = Some(Dialog::Settings(SettingsDialog {
+                    path: self
+                        .settings
+                        .ngspice_path
+                        .as_ref()
+                        .map(|p| p.display().to_string())
+                        .unwrap_or_default(),
+                }));
+            }
+        }
+    }
+
+    fn delete_selection(&mut self) {
+        let sel = std::mem::take(&mut self.canvas.selection);
+        self.doc.apply(|s| edit::delete_items(s, &sel));
+    }
+
+    fn guard_unsaved(&mut self, ctx: &egui::Context, action: PendingAction) {
+        if self.doc.is_dirty() {
+            self.dialog = Some(Dialog::Unsaved(action));
+        } else {
+            self.perform(ctx, action);
+        }
+    }
+
+    fn perform(&mut self, ctx: &egui::Context, action: PendingAction) {
+        match action {
+            PendingAction::New => self.replace_document(Document::new()),
+            PendingAction::Open => self.open_file(),
+            PendingAction::Exit => {
+                self.exit_confirmed = true;
+                ctx.send_viewport_cmd(ViewportCommand::Close);
+            }
+        }
+    }
+
+    fn replace_document(&mut self, doc: Document) {
+        self.doc = doc;
+        self.canvas.selection = Default::default();
+        self.canvas.text_edit = None;
+        self.canvas.fit_request = true;
+        self.param_dialog = None;
+    }
+
+    /// Opens a file chosen with the file dialog. Errors leave the current document unchanged.
+    pub fn open_file(&mut self) {
+        let Some(path) = self.file_dialogs.pick_open() else {
+            return;
+        };
+        self.open_path(&path);
+    }
+
+    /// Opens `path` (FR-031, FR-031a, FR-033).
+    pub fn open_path(&mut self, path: &Path) {
+        match load(path) {
+            Ok(outcome) => {
+                let warnings: Vec<String> =
+                    outcome.warnings.iter().map(ToString::to_string).collect();
+                self.replace_document(outcome.document);
+                self.dialog = match outcome.import_report {
+                    Some(report) => Some(Dialog::ImportReport { report, warnings }),
+                    None if !warnings.is_empty() => Some(Dialog::LoadWarnings(warnings)),
+                    None => None,
+                };
+            }
+            Err(e) => {
+                self.dialog = Some(Dialog::Error {
+                    title: "Cannot open the file".to_owned(),
+                    message: e.to_string(),
+                });
+            }
+        }
+    }
+
+    /// Saves to the current path, or asks for one (FR-031). Returns `true` on success.
+    pub fn save(&mut self) -> bool {
+        match self.doc.path().map(Path::to_path_buf) {
+            Some(path) => self.save_to(&path),
+            None => self.save_as(),
+        }
+    }
+
+    /// Asks for a path and saves there. Returns `true` on success.
+    pub fn save_as(&mut self) -> bool {
+        let suggested = match self.doc.path() {
+            Some(_) => self.doc.display_name(),
+            None => "untitled.cir".to_owned(),
+        };
+        let Some(mut path) = self.file_dialogs.pick_save(&suggested) else {
+            return false;
+        };
+        if path.extension().is_none() {
+            path.set_extension("cir");
+        }
+        self.save_to(&path)
+    }
+
+    fn save_to(&mut self, path: &Path) -> bool {
+        match save(&mut self.doc, path) {
+            Ok(()) => true,
+            Err(e) => {
+                self.dialog = Some(Dialog::Error {
+                    title: "Cannot save the file".to_owned(),
+                    message: e.to_string(),
+                });
+                false
+            }
+        }
+    }
+
+    /// Simulation → Run: checks, then starts ngspice (FR-027, FR-030).
+    pub fn run_simulation(&mut self) {
+        if self.is_running() {
+            self.status_message =
+                Some("A simulation is already running; stop it first.".to_owned());
+            return;
+        }
+        let s = &self.doc.schematic;
+        let conn = Connectivity::build(s, &text_tokens(s));
+        let warnings = check(s, &conn);
+        if warnings.is_empty() {
+            self.start_run();
+        } else {
+            self.dialog = Some(Dialog::Warnings(warnings));
+        }
+    }
+
+    fn start_run(&mut self) {
+        let netlist = match generate(&self.doc.schematic) {
+            Ok(n) => n,
+            Err(e) => {
+                self.dialog = Some(Dialog::Error {
+                    title: "Cannot generate the netlist".to_owned(),
+                    message: e.to_string(),
+                });
+                return;
+            }
+        };
+        let request = RunRequest {
+            netlist: netlist.text(),
+            working_dir_hint: self
+                .doc
+                .path()
+                .and_then(Path::parent)
+                .map(Path::to_path_buf),
+            ngspice_path: self.settings.ngspice_path.clone(),
+        };
+        match self.simulator.start(request) {
+            Ok(handle) => {
+                self.run = Some(handle);
+                self.run_state = RunState::Running;
+            }
+            Err(e) => {
+                self.run_state = RunState::Failed(e.to_string());
+                self.dialog = Some(Dialog::Error {
+                    title: "Cannot run ngspice".to_owned(),
+                    message: e.to_string(),
+                });
+            }
+        }
+    }
+
+    fn show_dialog(&mut self, ctx: &egui::Context) {
+        let Some(dialog) = self.dialog.as_mut() else {
+            return;
+        };
+        let log = self.last_output.as_deref();
+        let outcome = dialogs::show(ctx, dialog, log, self.file_dialogs.as_mut());
+        match outcome {
+            DialogOutcome::Open => {}
+            DialogOutcome::Close => self.dialog = None,
+            DialogOutcome::RunAnyway => {
+                self.dialog = None;
+                self.start_run();
+            }
+            DialogOutcome::Save(action) => {
+                self.dialog = None;
+                if self.save() {
+                    self.perform(ctx, action);
+                }
+            }
+            DialogOutcome::Discard(action) => {
+                self.dialog = None;
+                self.perform(ctx, action);
+            }
+            DialogOutcome::SettingsOk(path) => {
+                self.settings.ngspice_path = path;
+                self.dialog = None;
+            }
+        }
+    }
+}
+
+impl eframe::App for RigelApp {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.show(ui);
+    }
+
+    fn save(&mut self, storage: &mut dyn eframe::Storage) {
+        self.settings.save(storage);
+    }
+}

@@ -2,6 +2,7 @@
 
 use std::sync::Arc;
 
+use eframe::egui::Rect;
 use egui_plot::PlotTransform;
 use rigelspice_core::measure::{Feature, Unavailable};
 use rigelspice_core::signal::unit::Unit;
@@ -9,7 +10,11 @@ use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
 
 use super::axes::{AxisAssignment, RightView, YCursor, retain_on_panes, secondary_axis};
 use super::cursors::{CursorRef, XCursor};
+use super::export::ExportRequest;
+use super::math::MathSignal;
+use super::math_dialog::MathDialog;
 use super::measurements::{MeasureKey, MeasuredSignal, Measurements};
+use super::spectrum_view::SpectrumView;
 use super::traces::{PlotX, PointsCache, Trace, TraceCache, axis_scale};
 
 /// How AC data is shown.
@@ -32,6 +37,16 @@ pub enum Layout {
     Combined,
     /// A plot for each unit, one above the other, sharing the X axis.
     Stacked,
+}
+
+/// What the pane shows of a transient result.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Mode {
+    /// The signals against time.
+    #[default]
+    Waveform,
+    /// Their amplitude spectrum.
+    Spectrum,
 }
 
 /// One plot of the pane as last drawn.
@@ -62,6 +77,20 @@ pub struct PlotView {
     pub(super) snap_controls_open: bool,
     /// Y cursors.
     pub y_cursors: [Option<YCursor>; 2],
+    /// What the user asked to export, to be taken by the application.
+    pub export_request: Option<ExportRequest>,
+    /// Set while a picture of the plot is being taken: what follows the pointer is left out.
+    pub(crate) capturing: bool,
+    /// The part of the screen that the plots took.
+    pub(super) plot_area: Option<Rect>,
+    /// What is shown of a transient result (spec 003, FR-030).
+    pub mode: Mode,
+    /// Settings and cursors of the spectrum view.
+    pub spectrum: SpectrumView,
+    /// Signals defined by expressions (spec 003, FR-026).
+    pub math: Vec<MathSignal>,
+    /// The **Math…** dialog, when open.
+    pub math_dialog: Option<MathDialog>,
     /// Per plot of the results, what its DC sweep sweeps, when known.
     pub(super) sweep_sources: Vec<Option<String>>,
     /// How signals of different units are arranged (spec 003, FR-024).
@@ -106,6 +135,13 @@ impl Default for PlotView {
             message: None,
             snap_controls_open: false,
             y_cursors: [None; 2],
+            export_request: None,
+            capturing: false,
+            plot_area: None,
+            mode: Mode::default(),
+            spectrum: SpectrumView::default(),
+            math: Vec::new(),
+            math_dialog: None,
             sweep_sources: Vec::new(),
             layout: Layout::default(),
             right_view: RightView::default(),
@@ -136,16 +172,20 @@ impl PlotView {
     pub fn on_new_results(&mut self, results: &ResultSet) {
         self.generation += 1;
         self.sweep_sources.clear();
+        self.math_dialog = None;
         self.x_cache = None;
         self.trace_cache = None;
         self.points_cache = None;
         if self.plot_index >= results.plots.len() {
             self.plot_index = 0;
         }
-        let names: Vec<&str> = results
+        // The signals that exist: those of the results, and the math signals, which are kept
+        // even while they cannot be calculated.
+        let names: Vec<String> = results
             .plots
             .iter()
-            .flat_map(|p| p.vectors.iter().map(|v| v.name.as_str()))
+            .flat_map(|p| p.vectors.iter().map(|v| v.name.clone()))
+            .chain(self.math.iter().map(|m| m.name.clone()))
             .collect();
         self.selected
             .retain(|s| names.iter().any(|n| n.eq_ignore_ascii_case(s)));

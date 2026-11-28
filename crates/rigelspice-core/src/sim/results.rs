@@ -1,5 +1,7 @@
 //! Simulation result data read from ngspice raw files.
 
+use std::ops::{Add, Div, Mul, Neg, Sub};
+
 /// A complex number (kept in-house to avoid a dependency).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Complex64 {
@@ -23,6 +25,62 @@ impl Complex64 {
     /// Argument in radians.
     pub fn arg(self) -> f64 {
         self.im.atan2(self.re)
+    }
+}
+
+impl Add for Complex64 {
+    type Output = Self;
+
+    fn add(self, other: Self) -> Self {
+        Self::new(self.re + other.re, self.im + other.im)
+    }
+}
+
+impl Sub for Complex64 {
+    type Output = Self;
+
+    fn sub(self, other: Self) -> Self {
+        Self::new(self.re - other.re, self.im - other.im)
+    }
+}
+
+impl Mul for Complex64 {
+    type Output = Self;
+
+    fn mul(self, other: Self) -> Self {
+        Self::new(
+            self.re * other.re - self.im * other.im,
+            self.re * other.im + self.im * other.re,
+        )
+    }
+}
+
+impl Div for Complex64 {
+    type Output = Self;
+
+    /// Smith's method, which does not square the divisor and so keeps very small and very large
+    /// values. Division by zero gives parts that are not finite.
+    fn div(self, other: Self) -> Self {
+        let (a, b, c, d) = (self.re, self.im, other.re, other.im);
+        if c == 0.0 && d == 0.0 {
+            Self::new(a / c, b / c)
+        } else if c.abs() >= d.abs() {
+            let ratio = d / c;
+            let scale = c + d * ratio;
+            Self::new((a + b * ratio) / scale, (b - a * ratio) / scale)
+        } else {
+            let ratio = c / d;
+            let scale = c * ratio + d;
+            Self::new((a * ratio + b) / scale, (b * ratio - a) / scale)
+        }
+    }
+}
+
+impl Neg for Complex64 {
+    type Output = Self;
+
+    fn neg(self) -> Self {
+        Self::new(-self.re, -self.im)
     }
 }
 
@@ -169,4 +227,46 @@ impl PlotData {
 pub struct ResultSet {
     /// Plots.
     pub plots: Vec<PlotData>,
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Complex64;
+
+    const fn c(re: f64, im: f64) -> Complex64 {
+        Complex64::new(re, im)
+    }
+
+    /// Within 1e-12 of the magnitude of `expected` (analytical values).
+    fn close(value: Complex64, expected: Complex64) {
+        let tolerance = 1e-12 * expected.abs().max(f64::MIN_POSITIVE);
+        assert!(
+            (value.re - expected.re).abs() <= tolerance
+                && (value.im - expected.im).abs() <= tolerance,
+            "{value:?} != {expected:?}"
+        );
+    }
+
+    #[test]
+    fn complex_arithmetic() {
+        close(c(1.0, 2.0) + c(3.0, -5.0), c(4.0, -3.0));
+        close(c(1.0, 2.0) - c(3.0, -5.0), c(-2.0, 7.0));
+        close(c(1.0, 2.0) * c(3.0, -5.0), c(13.0, 1.0));
+        close(c(13.0, 1.0) / c(3.0, -5.0), c(1.0, 2.0));
+        close(c(0.0, 1.0) / c(0.0, 2.0), c(0.5, 0.0));
+        close(-c(1.0, -2.0), c(-1.0, 2.0));
+    }
+
+    #[test]
+    fn division_keeps_its_accuracy_far_from_one() {
+        // The square of the divisor would underflow or overflow.
+        close(c(1e-200, 0.0) / c(1e-200, 1e-200), c(0.5, -0.5));
+        close(c(1e200, 1e200) / c(1e200, 0.0), c(1.0, 1.0));
+    }
+
+    #[test]
+    fn division_by_zero_is_not_finite() {
+        let q = c(1.0, 1.0) / c(0.0, 0.0);
+        assert!(!q.re.is_finite() && !q.im.is_finite(), "{q:?}");
+    }
 }

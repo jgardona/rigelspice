@@ -95,8 +95,14 @@ pub(super) fn show(ui: &mut Ui, blocks: &[Measurements]) {
                     ui.end_row();
                 }
             });
-        if block.skipped > 0 {
-            ui.label(format!("{} samples left out", block.skipped));
+        match block.skipped {
+            0 => {}
+            1 => {
+                ui.label("1 sample left out");
+            }
+            n => {
+                ui.label(format!("{n} samples left out"));
+            }
         }
         if ui.button("Copy").clicked() {
             ui.ctx().copy_text(block.text());

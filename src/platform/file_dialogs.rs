@@ -2,7 +2,26 @@
 
 use std::path::PathBuf;
 
-/// File pickers used by the File menu and the simulation settings.
+/// What is exported from the plot pane.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ExportKind {
+    /// Data as comma-separated text.
+    Csv,
+    /// An image.
+    Png,
+}
+
+impl ExportKind {
+    /// The file extension.
+    pub fn extension(self) -> &'static str {
+        match self {
+            ExportKind::Csv => "csv",
+            ExportKind::Png => "png",
+        }
+    }
+}
+
+/// File pickers used by the File menu, the simulation settings and the plot export.
 pub trait FileDialogs {
     /// Asks for a netlist to open (`*.cir` filter).
     fn pick_open(&mut self) -> Option<PathBuf>;
@@ -10,6 +29,8 @@ pub trait FileDialogs {
     fn pick_save(&mut self, suggested: &str) -> Option<PathBuf>;
     /// Asks for an executable (no filter).
     fn pick_executable(&mut self) -> Option<PathBuf>;
+    /// Asks where to export to, suggesting `suggested` as the file name.
+    fn pick_export(&mut self, suggested: &str, kind: ExportKind) -> Option<PathBuf>;
 }
 
 /// Native dialogs through `rfd`.
@@ -33,5 +54,16 @@ impl FileDialogs for RfdDialogs {
 
     fn pick_executable(&mut self) -> Option<PathBuf> {
         rfd::FileDialog::new().pick_file()
+    }
+
+    fn pick_export(&mut self, suggested: &str, kind: ExportKind) -> Option<PathBuf> {
+        let name = match kind {
+            ExportKind::Csv => "Comma-separated values",
+            ExportKind::Png => "PNG image",
+        };
+        rfd::FileDialog::new()
+            .add_filter(name, &[kind.extension()])
+            .set_file_name(suggested)
+            .save_file()
     }
 }

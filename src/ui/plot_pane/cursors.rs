@@ -121,6 +121,7 @@ fn change_lines(traces: &[Trace], x1: f64, x2: f64, span: &Span) -> Vec<(String,
             interpolate(&t.xs, &t.ys, x1)
                 .zip(interpolate(&t.xs, &t.ys, x2))
                 .map(|(a, b)| b - a)
+                .filter(|change| change.is_finite())
                 .ok_or(Unavailable::NoData)
         };
         let unit = t.unit.symbol();
@@ -187,7 +188,10 @@ impl PlotView {
                     ));
                     continue;
                 }
-                let value = cursor.and_then(|x| interpolate(&t.xs, &t.ys, x));
+                // A value that is not finite, such as a division by zero, is none.
+                let value = cursor
+                    .and_then(|x| interpolate(&t.xs, &t.ys, x))
+                    .filter(|v| v.is_finite());
                 lines.push((
                     format!("  {} @X{}", t.name, i + 1),
                     fmt(value, t.unit.symbol()),
@@ -430,8 +434,10 @@ impl PlotView {
         pointer_coord: Option<PlotPoint>,
         pane: Unit,
     ) {
-        // Cursor placement with keys 1/2 and Shift+1/2.
+        // Cursor placement with keys 1/2 and Shift+1/2, unless the keys are being typed into
+        // a field.
         if response.hovered()
+            && !ui.ctx().egui_wants_keyboard_input()
             && let Some(pc) = pointer_coord
         {
             let (k1, k2, shift) = ui.input(|i| {

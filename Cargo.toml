@@ -31,6 +31,8 @@ rigelspice-core = { path = "crates/rigelspice-core" }
 eframe = { version = "0.37", features = ["persistence"] }
 egui_plot = "0.38"
 rfd = "0.18"
+# Image export. MIT OR Apache-2.0; already built as a dependency of egui's text rendering.
+png = "0.18"
 serde = { version = "1.0.229", features = ["derive"] }
 
 [features]

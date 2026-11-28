@@ -15,6 +15,7 @@ use rigelspice_core::schematic::edit::{
     Selection, add_text_block, add_wire, move_items, place_component,
 };
 use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+use rigelspice_core::spectrum::{WindowFunction, spectrum};
 use rigelspice_core::units::Value;
 
 /// 200 components of every kind in a 20 × 10 grid; 300 wires chain neighbors horizontally and
@@ -154,4 +155,23 @@ fn measuring_a_million_points_is_fast() {
     assert!(a.peak_to_peak > 1.9 && t.period.is_ok());
     // SC-006: measurements follow a dragged cursor, within a fraction of the 100 ms allowed.
     assert!(elapsed < Duration::from_millis(30), "{elapsed:?}");
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release -p rigelspice-core --test performance"
+)]
+fn the_spectrum_of_a_million_points_is_fast() {
+    let n = 1_000_000;
+    let xs: Vec<f64> = (0..n).map(|i| i as f64 * 1e-8).collect();
+    let ys: Vec<f64> = xs.iter().map(|x| (x * 1e5).sin()).collect();
+    let start = Instant::now();
+    let series = Series::new(&xs, &ys).unwrap();
+    let window = Window::new(0.0, xs[n - 1], &series).unwrap();
+    let s = spectrum(&series, window, WindowFunction::Hann).unwrap();
+    let elapsed = start.elapsed();
+    assert!(s.amplitudes.len() > 1_000_000);
+    // SC-007.
+    assert!(elapsed < Duration::from_secs(2), "{elapsed:?}");
 }

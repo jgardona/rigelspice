@@ -1,15 +1,18 @@
 //! Building the traces of the selected signals and reducing them to what can be drawn. Both are
 //! cached, so that large results are not copied on every frame.
 
+use std::borrow::Cow;
 use std::ops::Range;
 use std::sync::Arc;
 
 use rigelspice_core::measure::{AxisScale, XOrder, decimate, monotonic_runs, to_db, to_phase_deg};
+use rigelspice_core::signal::math::Expression;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
 use super::axes::{AxisAssignment, RightView, secondary_axis};
 use super::cursors::settle_attachments;
+use super::math::MathSignal;
 use super::view::{AcMode, PlotView};
 
 /// Inputs that determine the traces.
@@ -19,6 +22,7 @@ struct TraceKey {
     plot_index: usize,
     selected: Vec<String>,
     ac_mode: AcMode,
+    math: Vec<MathSignal>,
 }
 
 /// Traces, their overviews and axis assignment, rebuilt only when the [`TraceKey`] changes, so
@@ -139,11 +143,35 @@ fn decimate_run(
     decimate(&t.xs[run.clone()], &t.ys[run], range, columns)
 }
 
+/// A signal of a plot: one of the results, or a calculated one.
+struct Signal<'a> {
+    /// Its place among all signals, result signals first.
+    index: usize,
+    name: &'a str,
+    unit: Unit,
+    data: Cow<'a, VectorData>,
+}
+
+/// The parts of a line between values that are not finite: those are gaps (spec 003, edge
+/// cases).
+fn unbroken(points: Vec<[f64; 2]>) -> TraceLines {
+    if points.iter().all(|p| p[1].is_finite()) {
+        return vec![points];
+    }
+    points
+        .split(|p| !p[1].is_finite())
+        .filter(|part| !part.is_empty())
+        .map(<[_]>::to_vec)
+        .collect()
+}
+
 /// A plotted series in plot coordinates.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Trace {
     /// Legend name.
     pub name: String,
+    /// The place of its signal among all signals, result signals first; it gives the color.
+    pub signal: usize,
     /// Unit of the y values.
     pub unit: Unit,
     /// X values in plot coordinates (log10 for AC), shared by every trace of a plot and
@@ -193,6 +221,7 @@ impl PlotView {
             plot_index: self.plot_index,
             selected: self.selected.clone(),
             ac_mode: self.ac_mode,
+            math: self.math.clone(),
         };
         if let Some(cache) = &self.trace_cache
             && cache.key == key
@@ -265,7 +294,9 @@ impl PlotView {
                     .unwrap_or_default();
                 t.runs
                     .iter()
-                    .map(|run| decimate_run(t, run.clone(), overview, range, columns))
+                    .flat_map(|run| {
+                        unbroken(decimate_run(t, run.clone(), overview, range, columns))
+                    })
                     .collect()
             })
             .collect();
@@ -297,24 +328,48 @@ impl PlotView {
                     .collect(),
             }
         };
+        let shown = |name: &str| self.selected.iter().any(|s| s.eq_ignore_ascii_case(name));
+        let results = plot
+            .vectors
+            .iter()
+            .enumerate()
+            .filter(|(_, v)| shown(&v.name))
+            .map(|(index, v)| Signal {
+                index,
+                name: &v.name,
+                unit: Unit::from(&v.quantity),
+                data: Cow::Borrowed(&v.data),
+            });
+        // Math signals are calculated only when shown; one that cannot be has no trace.
+        let calculated = self
+            .math
+            .iter()
+            .enumerate()
+            .filter(|(_, m)| shown(&m.name))
+            .filter_map(|(k, m)| {
+                let (data, unit) = Expression::parse(&m.expression).ok()?.evaluate(plot).ok()?;
+                Some(Signal {
+                    index: plot.vectors.len() + k,
+                    name: &m.name,
+                    unit,
+                    data: Cow::Owned(data),
+                })
+            });
         let mut out = Vec::new();
-        for v in &plot.vectors {
-            if !self
-                .selected
-                .iter()
-                .any(|s| s.eq_ignore_ascii_case(&v.name))
-            {
-                continue;
-            }
-            match &v.data {
-                VectorData::Real(ys) => out.push(Trace {
-                    name: v.name.clone(),
-                    unit: Unit::from(&v.quantity),
-                    xs: Arc::clone(xs),
-                    ys: x.arrange(select(ys)),
-                    order: x.order,
-                    runs: Arc::clone(&x.runs),
-                }),
+        for signal in results.chain(calculated) {
+            let trace = |name: String, unit: Unit, ys: Vec<f64>| Trace {
+                name,
+                signal: signal.index,
+                unit,
+                xs: Arc::clone(xs),
+                ys: x.arrange(ys),
+                order: x.order,
+                runs: Arc::clone(&x.runs),
+            };
+            match signal.data.as_ref() {
+                VectorData::Real(ys) => {
+                    out.push(trace(signal.name.to_owned(), signal.unit, select(ys)));
+                }
                 VectorData::Complex(values) => {
                     let kept: Vec<_> = values
                         .iter()
@@ -323,24 +378,18 @@ impl PlotView {
                         .map(|(_, c)| *c)
                         .collect();
                     if matches!(self.ac_mode, AcMode::MagDb | AcMode::Both) {
-                        out.push(Trace {
-                            name: format!("{} dB", v.name),
-                            unit: Unit::Decibel,
-                            xs: Arc::clone(xs),
-                            ys: x.arrange(kept.iter().map(|&c| to_db(c)).collect()),
-                            order: x.order,
-                            runs: Arc::clone(&x.runs),
-                        });
+                        out.push(trace(
+                            format!("{} dB", signal.name),
+                            Unit::Decibel,
+                            kept.iter().map(|&c| to_db(c)).collect(),
+                        ));
                     }
                     if matches!(self.ac_mode, AcMode::Phase | AcMode::Both) {
-                        out.push(Trace {
-                            name: format!("{} phase", v.name),
-                            unit: Unit::Degree,
-                            xs: Arc::clone(xs),
-                            ys: x.arrange(kept.iter().map(|&c| to_phase_deg(c)).collect()),
-                            order: x.order,
-                            runs: Arc::clone(&x.runs),
-                        });
+                        out.push(trace(
+                            format!("{} phase", signal.name),
+                            Unit::Degree,
+                            kept.iter().map(|&c| to_phase_deg(c)).collect(),
+                        ));
                     }
                 }
             }

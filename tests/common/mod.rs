@@ -12,7 +12,7 @@ use eframe::egui::{self, Key, Modifiers, Pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use rigelspice::app::RigelApp;
-use rigelspice::platform::file_dialogs::FileDialogs;
+use rigelspice::platform::file_dialogs::{ExportKind, FileDialogs};
 use rigelspice::settings::Settings;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::schematic::edit::{add_text_block, place_component};
@@ -93,6 +93,8 @@ pub struct FakeDialogs {
     pub save: Arc<Mutex<VecDeque<PathBuf>>>,
     /// Paths returned by `pick_executable`.
     pub executable: Arc<Mutex<VecDeque<PathBuf>>>,
+    /// Paths returned by `pick_export`.
+    pub export: Arc<Mutex<VecDeque<PathBuf>>>,
     /// Number of save dialogs shown.
     pub save_asked: Arc<AtomicU64>,
 }
@@ -107,6 +109,9 @@ impl FileDialogs for FakeDialogs {
     }
     fn pick_executable(&mut self) -> Option<PathBuf> {
         self.executable.lock().unwrap().pop_front()
+    }
+    fn pick_export(&mut self, _suggested: &str, _kind: ExportKind) -> Option<PathBuf> {
+        self.export.lock().unwrap().pop_front()
     }
 }
 

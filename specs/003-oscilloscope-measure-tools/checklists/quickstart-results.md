@@ -161,3 +161,83 @@ Added on request. The axis of a DC sweep read `v(v-sweep) (V)`; it now reads, fo
 A cut-off right axis label was also reported. It does not happen: in the application the label
 ends inside the visible area with the plot docked top, bottom, left or right. The screenshot was
 cropped there, and an earlier offscreen reproduction was an effect of the bare test window.
+
+## User Stories 7 to 9 and polish (T071 to T095, T097), 2026-11-28
+
+On top of commit `2a1d489`; version `0.2.5`. In each story the tests were written first and failed.
+
+### Final gates (T097)
+
+| Gate | Result |
+|------|--------|
+| `cargo fmt --all --check` | pass |
+| `cargo clippy --all-targets --all-features -- -D warnings` | pass |
+| `cargo test --all-features` | pass (455 tests; 5 timing tests ignored in debug) |
+| `cargo test` | pass (419 tests; 5 timing tests ignored in debug) |
+| release performance tests, core (including SC-007) | pass (4 tests) |
+| release performance test, plot (SC-006) | pass |
+
+### The quickstart circuits in the application, headless
+
+A scratch program, not part of the repository, opened each netlist in the application, ran it with
+ngspice 47 and read the results from the drawn frame. It does not replace T096.
+
+| Case | Read |
+|------|------|
+| 3 Y cursor units | 500 mV left, 500 µA right; cursor removed when the voltage was hidden |
+| 4 sine | peak-to-peak 2 V, RMS 707.1 mV, 1 kHz |
+| 5 pulse | duty cycle 25 % |
+| 6 RC step | rise time 219.7 µs |
+| 7 peak to peak | ΔX 1 ms |
+| 8 RLC step | overshoot 72.93 %, settling time 3.838 ms |
+| 9 RC low-pass | upper cutoff 1.592 kHz, lower cutoff not available |
+| 10 stacked plots | two plots |
+| 11 math signal | 629.4 mV at the peak, the same after a new run |
+| 12 spectrum | 0.00 dB at 1 kHz, -20.00 dB at 5 kHz |
+| 13 export | 10 008 rows for 10 008 samples; PNG written; unwritable path reported by name |
+| 14 descending sweep | 3.5 V read at 3.5 V when zoomed; axis `V1 sweep (V)` |
+
+### Found and fixed on the way
+
+| Problem | Test |
+|---------|------|
+| An exported image contained the open **Export** menu | `the_image_is_the_plot_area_of_the_screen` |
+| After a failed export the status bar still reported an earlier success | `a_failed_export_does_not_keep_the_message_of_an_earlier_success` |
+
+### Differences from the design documents
+
+| Design | Built |
+|--------|-------|
+| A synthetic screenshot passed to the image handler (T086) | The test harness delivers real screenshots, so the export is tested end to end; exact cropping is a unit test of `write_png` |
+| `Unit::mul` and `Unit::div` (T012) | `Unit::dimension` and `from_dimension`: expressions keep exponents, so that an unknown unit stays unknown |
+| Shortest text for numbers (export contract) | Shortest digits, as plain decimals for ordinary sizes (contract updated) |
+
+### Still open (T096)
+
+| Check | Why it needs a person |
+|-------|-----------------------|
+| SC-001 on a real screen capture at 100 % and 200 % | the pixel tests render offscreen |
+| Quickstart cases 1, 2 and 15 by hand | look and feel in the running application |
+| One image export with the native file dialog | the tests use a scripted dialog |
+| SC-005 timing by a user | a human measure |
+
+### Known limits
+
+- The spectrum's highest frequency can exceed half the simulator's sampling rate; small
+  components there (about -120 dB in the rectifier) come from resampling.
+- `cargo doc` reports two warnings, one of them from before this feature.
+
+## Math dialog size and instructions, 2026-11-28
+
+Reported in the running application: the dialog was so small that its fields held a few
+characters (the name field was 40 points wide). The UI tests filled the fields directly and did
+not check their size. The dialog is now 440 points wide, explains what a math signal is, inserts
+signal names with a click and shows operators and examples.
+
+Tests written first: `the_math_dialog_is_wide_enough_to_write_in`,
+`the_math_dialog_says_how_to_use_it`, `signals_are_inserted_into_the_expression_with_a_click`
+(these three failed) and `the_math_dialog_fits_the_smallest_window`.
+
+`cargo clippy --all-targets --all-features -- -D warnings` and `cargo test --all-features` pass
+(459 tests; 5 timing tests ignored in debug). In the application with ngspice 47, headless, the
+expression and name were typed with keyboard events and the signal was added and plotted.

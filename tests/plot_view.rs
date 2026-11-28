@@ -1,13 +1,18 @@
-//! US6: stacked plots and zooming one axis alone.
+//! US6 to US9: stacked plots, axis zoom, math signals, the spectrum and export.
 
 mod common;
 
-use common::{Fixture, drawn_texts, fixture, simulate, tran_results};
+use common::{Fixture, TempDir, drawn_texts, fixture, fixture_with_size, simulate, tran_results};
+use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, MouseWheelUnit, Pos2, Rect, TouchPhase, pos2, vec2};
 use egui_kittest::kittest::Queryable;
-use rigelspice::ui::plot_pane::{Layout, RightView};
+use rigelspice::ui::dialogs::Dialog;
+use rigelspice::ui::plot_pane::{Layout, Mode, RightView};
 use rigelspice_core::signal::unit::Unit;
-use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
+use rigelspice_core::sim::{
+    AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
+};
+use rigelspice_core::spectrum::WindowFunction;
 
 /// The application showing the voltage `v(in)` and the current `i(v1)`.
 fn voltage_and_current() -> Fixture {
@@ -297,4 +302,626 @@ fn stacked_plot_areas_line_up_whatever_their_axis_labels() {
             "{volts} V, {amperes} A: {upper:?} and {lower:?}"
         );
     }
+}
+
+/// Ten samples of `v(a)`, `v(b)` and `i(v1)`; with `with_b` false, `v(b)` is missing.
+fn circuit(scale: f64, with_b: bool) -> ResultSet {
+    let t: Vec<f64> = (0..10).map(|i| f64::from(i) * 1e-3).collect();
+    let signal = |name: &str, quantity: Quantity, factor: f64| Vector {
+        name: name.into(),
+        quantity,
+        data: VectorData::Real((0..10).map(|i| factor * f64::from(i)).collect()),
+    };
+    let mut vectors = vec![
+        signal("v(a)", Quantity::Voltage, 3.0 * scale),
+        signal("i(v1)", Quantity::Current, 2.0 * scale),
+    ];
+    if with_b {
+        vectors.push(signal("v(b)", Quantity::Voltage, scale));
+    }
+    ResultSet {
+        plots: vec![PlotData {
+            name: "Transient Analysis".into(),
+            analysis: AnalysisKind::Transient,
+            scale: Vector {
+                name: "time".into(),
+                quantity: Quantity::Time,
+                data: VectorData::Real(t),
+            },
+            vectors,
+        }],
+    }
+}
+
+/// Opens **Math…**, fills the fields and confirms with the button `button`.
+fn math(f: &mut Fixture, name: &str, expression: &str, button: &str) {
+    if f.app().plot.math_dialog.is_none() {
+        f.harness.get_by_label("Math…").click();
+        f.frames(3);
+    }
+    let dialog = f.app_mut().plot.math_dialog.as_mut().expect("dialog open");
+    dialog.name = name.into();
+    dialog.expression = expression.into();
+    f.frames(2);
+    f.harness.get_by_label(button).click();
+    f.frames(3);
+}
+
+fn close_math(f: &mut Fixture) {
+    f.harness.get_by_label("Close").click();
+    f.frames(4);
+}
+
+/// The value of the signal at X cursor 1, from the readout.
+fn at_x1(f: &Fixture, signal: &str) -> Option<String> {
+    let texts = drawn_texts(f);
+    let key = format!("  {signal} @X1");
+    let at = texts.iter().find(|(t, _)| *t == key)?.1;
+    texts
+        .iter()
+        .filter(|(_, p)| (p.y - at.y).abs() < 3.0 && p.x > at.x)
+        .min_by(|a, b| a.1.x.total_cmp(&b.1.x))
+        .map(|(t, _)| t.clone())
+}
+
+#[test]
+fn a_math_signal_is_added_plotted_read_and_measured() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    math(&mut f, "", "v(a) - v(b)", "Add");
+    // The name defaults to the expression, and the new signal is shown.
+    assert_eq!(f.app().plot.math.len(), 1);
+    assert_eq!(f.app().plot.math[0].name, "v(a) - v(b)");
+    assert!(f.app().plot.selected.iter().any(|s| s == "v(a) - v(b)"));
+    close_math(&mut f);
+    f.app_mut().plot.place_x(0, 4e-3);
+    f.app_mut()
+        .plot
+        .set_measured("v(a) - v(b)", true, &AnalysisKind::Transient);
+    f.frames(4);
+    // 3·4 − 4 = 8 volts at the fifth sample.
+    assert_eq!(at_x1(&f, "v(a) - v(b)").as_deref(), Some("8 V"));
+    assert!(
+        drawn_texts(&f)
+            .iter()
+            .any(|(t, _)| t == "v(a) - v(b), visible range")
+    );
+}
+
+#[test]
+fn a_product_of_volts_and_amperes_is_in_watts() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    math(&mut f, "power", "v(a) * i(v1)", "Add");
+    close_math(&mut f);
+    f.app_mut().plot.selected = vec!["power".into()];
+    f.app_mut().plot.place_x(0, 2e-3);
+    f.frames(4);
+    assert_eq!(at_x1(&f, "power").as_deref(), Some("24 W"));
+}
+
+#[test]
+fn a_bad_expression_or_name_adds_nothing_and_says_why() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    for (name, expression, message) in [
+        ("x", "v(a) +", "unexpected end"),
+        ("x", "v(zz)", "unknown signal 'v(zz)'"),
+        ("v(a)", "v(b)", "already in use"),
+        ("V(B)", "v(a)", "already in use"),
+        ("", "", "empty"),
+    ] {
+        math(&mut f, name, expression, "Add");
+        assert!(f.app().plot.math.is_empty(), "{expression}");
+        assert!(
+            drawn_texts(&f).iter().any(|(t, _)| t.contains(message)),
+            "{expression}: {message}"
+        );
+    }
+    math(&mut f, "x", "v(a)", "Add");
+    math(&mut f, "X", "v(b)", "Add");
+    assert_eq!(
+        f.app().plot.math.len(),
+        1,
+        "names are unique among math signals"
+    );
+}
+
+#[test]
+fn math_signals_are_edited_and_removed() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    math(&mut f, "x", "v(a) - v(b)", "Add");
+    f.harness.get_by_label("Edit x").click();
+    f.frames(3);
+    assert_eq!(
+        f.app().plot.math_dialog.as_ref().unwrap().expression,
+        "v(a) - v(b)"
+    );
+    math(&mut f, "y", "v(a) + v(b)", "Apply");
+    assert_eq!(f.app().plot.math.len(), 1);
+    assert_eq!(f.app().plot.math[0].name, "y");
+    // The renamed signal stays shown under its new name.
+    assert!(f.app().plot.selected.iter().any(|s| s == "y"));
+    assert!(!f.app().plot.selected.iter().any(|s| s == "x"));
+    f.harness.get_by_label("Remove y").click();
+    f.frames(3);
+    assert!(f.app().plot.math.is_empty());
+    assert!(!f.app().plot.selected.iter().any(|s| s == "y"));
+}
+
+#[test]
+fn math_signals_are_recalculated_and_kept_when_an_operand_is_missing() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    math(&mut f, "d", "v(a) - v(b)", "Add");
+    close_math(&mut f);
+    f.app_mut().plot.place_x(0, 4e-3);
+    f.frames(3);
+    assert_eq!(at_x1(&f, "d").as_deref(), Some("8 V"));
+    simulate(&mut f, circuit(10.0, true));
+    assert_eq!(at_x1(&f, "d").as_deref(), Some("80 V"));
+    simulate(&mut f, circuit(1.0, false));
+    assert_eq!(f.app().plot.math.len(), 1);
+    assert!(drawn_texts(&f).iter().any(|(t, _)| t == "d (unavailable)"));
+    assert_eq!(at_x1(&f, "d"), None);
+    // It returns with its operand.
+    simulate(&mut f, circuit(1.0, true));
+    assert_eq!(at_x1(&f, "d").as_deref(), Some("8 V"));
+}
+
+#[test]
+fn a_division_by_zero_leaves_a_gap_and_no_value() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    // v(b) is zero at the first sample.
+    math(&mut f, "q", "v(a) / v(b)", "Add");
+    close_math(&mut f);
+    f.app_mut().plot.selected = vec!["q".into()];
+    f.app_mut().plot.place_x(0, 0.0);
+    f.app_mut()
+        .plot
+        .set_measured("q", true, &AnalysisKind::Transient);
+    f.frames(4);
+    assert_eq!(at_x1(&f, "q").as_deref(), Some("no data"));
+    assert!(
+        drawn_texts(&f)
+            .iter()
+            .any(|(t, _)| t == "1 sample left out")
+    );
+}
+
+/// 1 V at 1 kHz plus 0.1 V at 5 kHz over 10 ms, on `v(out)`.
+fn two_tones(samples: u32) -> ResultSet {
+    let t: Vec<f64> = (0..=samples)
+        .map(|i| 10e-3 * f64::from(i) / f64::from(samples))
+        .collect();
+    let tau = std::f64::consts::TAU;
+    let v = t
+        .iter()
+        .map(|t| (tau * 1000.0 * t).sin() + 0.1 * (tau * 5000.0 * t).sin())
+        .collect();
+    let signal = |name: &str, quantity: Quantity, data: Vec<f64>| Vector {
+        name: name.into(),
+        quantity,
+        data: VectorData::Real(data),
+    };
+    ResultSet {
+        plots: vec![PlotData {
+            name: "Transient Analysis".into(),
+            analysis: AnalysisKind::Transient,
+            scale: signal("time", Quantity::Time, t),
+            vectors: vec![signal("v(out)", Quantity::Voltage, v)],
+        }],
+    }
+}
+
+/// The value shown beside `label` in a readout.
+fn beside(f: &Fixture, label: &str) -> Option<String> {
+    let texts = drawn_texts(f);
+    // The readout is the right column: buttons and cursor labels of the same name are left of
+    // it.
+    let at = texts
+        .iter()
+        .filter(|(t, _)| t == label)
+        .max_by(|a, b| a.1.x.total_cmp(&b.1.x))?
+        .1;
+    texts
+        .iter()
+        .filter(|(_, p)| (p.y - at.y).abs() < 3.0 && p.x > at.x)
+        .min_by(|a, b| a.1.x.total_cmp(&b.1.x))
+        .map(|(t, _)| t.clone())
+}
+
+fn spectrum_of_two_tones() -> Fixture {
+    let mut f = fixture();
+    simulate(&mut f, two_tones(10_000));
+    f.harness.get_by_label("Spectrum").click();
+    f.frames(5);
+    f
+}
+
+#[test]
+fn the_spectrum_is_offered_for_transient_results_only() {
+    let mut f = fixture();
+    simulate(&mut f, two_tones(1000));
+    assert!(f.harness.query_by_label("Spectrum").is_some());
+    let mut ac = two_tones(1000);
+    ac.plots[0].analysis = AnalysisKind::Ac;
+    ac.plots[0].scale.quantity = Quantity::Frequency;
+    simulate(&mut f, ac);
+    assert!(f.harness.query_by_label("Spectrum").is_none());
+}
+
+#[test]
+fn the_spectrum_states_its_resolution_and_offers_its_settings() {
+    let mut f = spectrum_of_two_tones();
+    assert_eq!(f.app().plot.mode, Mode::Spectrum);
+    assert_eq!(f.app().plot.spectrum.window, WindowFunction::Hann);
+    assert!(!f.app().plot.spectrum.log_frequency);
+    // 10 ms: 100 Hz; 10 001 samples give 16 384 points, so up to 819.2 kHz.
+    assert_eq!(beside(&f, "Resolution").as_deref(), Some("100 Hz"));
+    assert_eq!(
+        beside(&f, "Maximum frequency").as_deref(),
+        Some("819.2 kHz")
+    );
+    assert!(drawn_texts(&f).iter().any(|(t, _)| t == "dB re 1 V"));
+    f.harness.get_by_label("Window").click();
+    f.frames(3);
+    f.harness.get_by_label("None").click();
+    f.frames(3);
+    assert_eq!(f.app().plot.spectrum.window, WindowFunction::Rectangular);
+    f.harness.get_by_label("Log frequency").click();
+    f.frames(4);
+    assert!(f.app().plot.spectrum.log_frequency);
+}
+
+#[test]
+fn spectrum_cursors_read_frequency_and_amplitude() {
+    let mut f = spectrum_of_two_tones();
+    f.app_mut().plot.spectrum.x_cursors = [Some(1000.0), Some(5000.0)];
+    f.frames(3);
+    assert_eq!(beside(&f, "X1").as_deref(), Some("1 kHz"));
+    assert_eq!(beside(&f, "X2").as_deref(), Some("5 kHz"));
+    assert_eq!(beside(&f, "ΔX").as_deref(), Some("4 kHz"));
+    for (key, expected) in [("  v(out) @X1", 0.0), ("  v(out) @X2", -20.0)] {
+        let text = beside(&f, key).expect(key);
+        let value: f64 = text
+            .strip_suffix(" dB")
+            .expect("in decibels")
+            .parse()
+            .unwrap();
+        assert!((value - expected).abs() < 0.5, "{key}: {text}");
+    }
+    // The buttons place cursors too.
+    f.harness.get_by_label("Clear cursors").click();
+    f.frames(2);
+    f.harness.get_by_label("X1").click();
+    f.harness.get_by_label("Y1").click();
+    f.frames(3);
+    assert!(f.app().plot.spectrum.x_cursors[0].is_some());
+    assert!(f.app().plot.spectrum.y_cursors[0].is_some());
+}
+
+#[test]
+fn the_x_cursors_of_the_waveform_limit_the_analyzed_range() {
+    let mut f = fixture();
+    simulate(&mut f, two_tones(10_000));
+    f.app_mut().plot.place_x(0, 2e-3);
+    f.app_mut().plot.place_x(1, 7e-3);
+    f.frames(2);
+    f.harness.get_by_label("Spectrum").click();
+    f.frames(5);
+    // 5 ms.
+    assert_eq!(beside(&f, "Resolution").as_deref(), Some("200 Hz"));
+}
+
+#[test]
+fn the_waveform_is_unchanged_after_the_spectrum() {
+    let mut f = fixture();
+    simulate(&mut f, two_tones(10_000));
+    f.app_mut().plot.zoom_x(2e-3, 4e-3);
+    f.app_mut().plot.place_x(0, 2.5e-3);
+    f.frames(4);
+    let before = (
+        bounds(&f, 0),
+        f.app().plot.x_cursors.clone(),
+        f.app().plot.selected.clone(),
+    );
+    f.harness.get_by_label("Spectrum").click();
+    f.frames(4);
+    f.app_mut().plot.spectrum.x_cursors = [Some(1000.0), None];
+    f.frames(2);
+    f.harness.get_by_label("Spectrum").click();
+    f.frames(5);
+    assert_eq!(f.app().plot.mode, Mode::Waveform);
+    assert!(same(bounds(&f, 0).0, before.0.0), "{:?}", bounds(&f, 0));
+    assert_eq!(f.app().plot.x_cursors, before.1);
+    assert_eq!(f.app().plot.selected, before.2);
+}
+
+#[test]
+fn too_few_samples_are_explained() {
+    let mut f = fixture();
+    simulate(&mut f, two_tones(10));
+    f.harness.get_by_label("Spectrum").click();
+    f.frames(4);
+    assert!(
+        drawn_texts(&f)
+            .iter()
+            .any(|(t, _)| t.contains("too few samples")),
+        "{:?}",
+        drawn_texts(&f)
+    );
+    f.harness.try_run().expect("settles");
+}
+
+/// Opens the **Export** menu and chooses `entry`.
+fn export(f: &mut Fixture, entry: &str) {
+    f.harness.get_by_label("Export").click();
+    f.frames(2);
+    f.harness.get_by_label(entry).click();
+    f.frames(4);
+}
+
+#[test]
+fn data_is_exported_with_every_sample_and_math_signals() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    math(&mut f, "d", "v(a) - v(b)", "Add");
+    close_math(&mut f);
+    let dir = TempDir::new("export");
+    let path = dir.path().join("data.csv");
+    f.dialogs.export.lock().unwrap().push_back(path.clone());
+    export(&mut f, "Data (whole result)…");
+    let text = std::fs::read_to_string(&path).expect("written");
+    let lines: Vec<&str> = text.lines().collect();
+    // The displayed signals: v(a), the default, and d.
+    assert_eq!(lines[0], "time (s),v(a) (V),d (V)");
+    assert_eq!(lines.len(), 11);
+    assert_eq!(lines[3], "0.002,6,4");
+    assert!(f.app().status_text().contains("data.csv"));
+    // The window between the cursors, without an extension given.
+    f.app_mut().plot.place_x(0, 2e-3);
+    f.app_mut().plot.place_x(1, 4e-3);
+    f.frames(2);
+    f.dialogs
+        .export
+        .lock()
+        .unwrap()
+        .push_back(dir.path().join("part"));
+    export(&mut f, "Data (measurement window)…");
+    let text = std::fs::read_to_string(dir.path().join("part.csv")).expect("written");
+    assert_eq!(text.lines().count(), 4, "{text}");
+}
+
+#[test]
+fn ac_data_is_exported_as_the_columns_shown() {
+    let mut f = fixture();
+    let ac = ResultSet {
+        plots: vec![PlotData {
+            name: "AC Analysis".into(),
+            analysis: AnalysisKind::Ac,
+            scale: Vector {
+                name: "frequency".into(),
+                quantity: Quantity::Frequency,
+                data: VectorData::Complex(vec![
+                    Complex64::new(10.0, 0.0),
+                    Complex64::new(100.0, 0.0),
+                ]),
+            },
+            vectors: vec![Vector {
+                name: "v(out)".into(),
+                quantity: Quantity::Voltage,
+                data: VectorData::Complex(vec![
+                    Complex64::new(1.0, 0.0),
+                    Complex64::new(0.0, 10.0),
+                ]),
+            }],
+        }],
+    };
+    simulate(&mut f, ac);
+    f.harness.get_by_label("Both").click();
+    f.frames(3);
+    let dir = TempDir::new("export-ac");
+    let path = dir.path().join("ac.csv");
+    f.dialogs.export.lock().unwrap().push_back(path.clone());
+    export(&mut f, "Data (whole result)…");
+    let text = std::fs::read_to_string(&path).expect("written");
+    assert_eq!(
+        text,
+        "frequency (Hz),v(out) magnitude (dB),v(out) phase (°)\n10,0,0\n100,20,90\n"
+    );
+}
+
+#[test]
+fn an_unwritable_place_is_reported_with_the_file_name() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    let dir = TempDir::new("export-fail");
+    for (entry, name) in [("Data (whole result)…", "x.csv"), ("Image…", "x.png")] {
+        let path = dir.path().join("missing").join(name);
+        f.dialogs.export.lock().unwrap().push_back(path);
+        export(&mut f, entry);
+        // An image waits for the picture of the screen.
+        f.frames(10);
+        match &f.app().dialog {
+            Some(Dialog::Error { message, .. }) => {
+                assert!(
+                    message.contains(name) && message.len() > name.len() + 20,
+                    "{message}"
+                );
+            }
+            other => panic!("no error: {other:?}"),
+        }
+        f.app_mut().dialog = None;
+        f.frames(2);
+    }
+}
+
+/// Reads a PNG file: its width, height and RGBA bytes.
+fn read_png(path: &std::path::Path) -> (u32, u32, Vec<u8>) {
+    let file = std::fs::File::open(path).expect("written");
+    let decoder = png::Decoder::new(std::io::BufReader::new(file));
+    let mut reader = decoder.read_info().expect("a PNG");
+    let mut pixels = vec![0; reader.output_buffer_size().expect("size")];
+    let info = reader.next_frame(&mut pixels).expect("pixels");
+    (info.width, info.height, pixels)
+}
+
+#[test]
+fn the_image_is_the_plot_area_of_the_screen() {
+    let mut f = stacked();
+    f.app_mut().plot.place_x(0, 2e-3);
+    f.frames(4);
+    let dir = TempDir::new("export-image");
+    let path = dir.path().join("plot.png");
+    f.dialogs.export.lock().unwrap().push_back(path.clone());
+    export(&mut f, "Image…");
+    // The picture of the screen is taken once the menu is gone, and arrives a frame later.
+    f.frames(10);
+    assert!(f.app().status_text().contains("plot.png"));
+    let area = f.app().plot.plot_area().expect("plot drawn");
+    // Both plots, with their axes.
+    assert!(
+        area.contains_rect(frame(&f, 0)) && area.contains_rect(frame(&f, 1)),
+        "{area:?}"
+    );
+    assert!(
+        area.left() < frame(&f, 0).left() - 20.0,
+        "with the left axis"
+    );
+    let (width, height, pixels) = read_png(&path);
+    let (left, top) = (area.left().round() as u32, area.top().round() as u32);
+    assert_eq!(width, area.right().round() as u32 - left);
+    assert_eq!(height, area.bottom().round() as u32 - top);
+    // It is what the screen shows there.
+    f.harness.event(egui::Event::PointerMoved(pos2(5.0, 800.0)));
+    f.frames(4);
+    let screen = f.harness.render().expect("offscreen rendering");
+    let same = (0..height)
+        .flat_map(|y| (0..width).map(move |x| (x, y)))
+        .filter(|&(x, y)| {
+            let at = 4 * (y * width + x) as usize;
+            screen.get_pixel(left + x, top + y).0 == pixels[at..at + 4]
+        })
+        .count();
+    assert!(
+        same as f64 >= 0.995 * f64::from(width * height),
+        "{same} of {} pixels match the screen",
+        width * height
+    );
+}
+
+#[test]
+fn a_failed_export_does_not_keep_the_message_of_an_earlier_success() {
+    // Regression: the status bar still said "Exported …" beside the error.
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    let dir = TempDir::new("export-then-fail");
+    for path in [
+        dir.path().join("good.csv"),
+        dir.path().join("missing/bad.csv"),
+    ] {
+        f.dialogs.export.lock().unwrap().push_back(path);
+        export(&mut f, "Data (whole result)…");
+    }
+    assert!(matches!(f.app().dialog, Some(Dialog::Error { .. })));
+    assert!(
+        !f.app().status_text().contains("good.csv"),
+        "{}",
+        f.app().status_text()
+    );
+}
+
+#[test]
+fn a_cancelled_dialog_exports_nothing() {
+    let mut f = fixture();
+    simulate(&mut f, circuit(1.0, true));
+    export(&mut f, "Data (whole result)…");
+    export(&mut f, "Image…");
+    assert!(f.app().dialog.is_none());
+    assert_eq!(f.app().status_text(), "Simulation succeeded");
+}
+
+/// The application with the **Math…** dialog open over a result with `v(a)`, `i(v1)` and `v(b)`.
+fn math_dialog_open(mut f: Fixture) -> Fixture {
+    simulate(&mut f, circuit(1.0, true));
+    f.harness.get_by_label("Math…").click();
+    f.frames(8);
+    f
+}
+
+#[test]
+fn the_math_dialog_is_wide_enough_to_write_in() {
+    // Regression: the fields were squeezed to a few characters.
+    let mut f = math_dialog_open(fixture());
+    for label in ["Name", "Expression"] {
+        let field = f
+            .harness
+            .get_by_role_and_label(Role::TextInput, label)
+            .rect();
+        assert!(field.width() >= 380.0, "{label}: {field:?}");
+    }
+    // And it stays that wide with a signal listed and with an error shown.
+    math(&mut f, "difference", "v(a) - v(b)", "Add");
+    math(&mut f, "x", "v(zz)", "Add");
+    let field = f
+        .harness
+        .get_by_role_and_label(Role::TextInput, "Expression")
+        .rect();
+    assert!(field.width() >= 380.0, "{field:?}");
+}
+
+#[test]
+fn the_math_dialog_fits_the_smallest_window() {
+    let f = math_dialog_open(fixture_with_size(640.0, 420.0));
+    let screen = Rect::from_min_size(pos2(0.0, 0.0), vec2(640.0, 420.0));
+    for label in ["Add", "Close"] {
+        let button = f.harness.get_by_label(label).rect();
+        assert!(screen.contains_rect(button), "{label}: {button:?}");
+    }
+}
+
+#[test]
+fn the_math_dialog_says_how_to_use_it() {
+    let f = math_dialog_open(fixture());
+    let texts: Vec<String> = drawn_texts(&f).into_iter().map(|(t, _)| t).collect();
+    for part in [
+        "Make a new signal",
+        "abs(",
+        "v(a) - v(b)",
+        "v(a) * i(v1)",
+        "Insert a signal",
+    ] {
+        assert!(texts.iter().any(|t| t.contains(part)), "{part}: {texts:?}");
+    }
+}
+
+#[test]
+fn signals_are_inserted_into_the_expression_with_a_click() {
+    let mut f = math_dialog_open(fixture());
+    let expression = |f: &Fixture| {
+        f.app()
+            .plot
+            .math_dialog
+            .as_ref()
+            .unwrap()
+            .expression
+            .clone()
+    };
+    f.harness.get_by_label("+ v(a)").click();
+    f.frames(3);
+    assert_eq!(expression(&f), "v(a)");
+    f.app_mut().plot.math_dialog.as_mut().unwrap().expression = "v(a) -".into();
+    f.frames(2);
+    f.harness.get_by_label("+ v(b)").click();
+    f.frames(3);
+    assert_eq!(expression(&f), "v(a) - v(b)");
+    // No space after an opening parenthesis.
+    f.app_mut().plot.math_dialog.as_mut().unwrap().expression = "abs(".into();
+    f.frames(2);
+    f.harness.get_by_label("+ i(v1)").click();
+    f.frames(3);
+    assert_eq!(expression(&f), "abs(i(v1)");
 }

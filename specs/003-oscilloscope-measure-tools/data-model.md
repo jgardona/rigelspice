@@ -12,8 +12,9 @@ Nothing here is written to circuit files; view state lasts for the session.
 
 - Declaration order of the Y units is the axis priority of research R4.
 - `Percent` is used only by measurement values (duty cycle, overshoot).
-- Multiplication and division are defined over volt and ampere exponents; any result outside the
-  table above is `None`.
+- Products and quotients work on volt and ampere exponents; any result outside the table above
+  is `None`. Expressions keep the exponents of every part and look the unit up at the end, so
+  that an unknown combination stays unknown and V·V/V is volts again.
 - Replaces the `&'static str` unit of a trace.
 
 ### XOrder

@@ -5,8 +5,8 @@ RigelSpice is a desktop schematic editor and frontend for the
 [egui](https://github.com/emilk/egui).
 
 You draw a circuit, set component values, add simulation commands in text blocks, and run
-ngspice. The results appear in an oscilloscope-style plot pane with X and Y cursors for
-measurements.
+ngspice. The results appear in an oscilloscope-style plot pane with cursors, automatic
+measurements, math signals and a spectrum view.
 
 ## Features
 
@@ -27,7 +27,20 @@ measurements.
 - **Plot pane**: docks at the top (the default), bottom, left or right. It has:
   - a signal selection
   - dB and phase display for AC results, on a logarithmic frequency axis
-  - two X and two Y cursors, with ΔX, 1/ΔX and ΔY readouts
+  - waveforms drawn from the samples themselves: nothing is smoothed, spikes and noise stay
+    visible at every zoom level, and samples are marked when zoomed in
+  - one plot with a left and a right axis, or stacked plots with one per unit; each axis can be
+    zoomed alone by dragging or scrolling over it
+  - **Cursors**: two X and two Y cursors with differences and slopes, a readout under the
+    pointer, and snapping to samples, peaks, valleys and zero crossings
+  - **Measure**: minimum, maximum, peak-to-peak, mean, RMS, period, frequency, duty cycle, rise
+    and fall time, overshoot and settling time; delay and phase between two signals; peak gain,
+    cutoff frequencies and bandwidth of AC results. They apply between the X cursors, or to the
+    visible range
+  - **Math…**: signals computed from others, such as `v(a) - v(b)` or `v(out) * i(r1)`, with
+    `+ - * /`, parentheses, `abs` and SPICE number suffixes
+  - **Spectrum**: the amplitude spectrum of transient signals, in dB, with a Hann or no window
+  - **Export**: the displayed signals as CSV with every sample, and the plot as a PNG image
 - **Files are plain ngspice netlists**: the drawing is stored in `*@rigel` comment lines, so every
   saved file also runs directly with `ngspice -b`. Hand-written netlists can be opened too; their
   elements are placed automatically, and lines that no component can hold stay as text. Files
@@ -55,6 +68,9 @@ cargo run --release
 - A resistance, capacitance or inductance named by a parameter that only an included file defines
   needs braces (`{rload}`).
 - Transformers, JFETs, transmission lines and other elements are written in text blocks.
+- Cursors, measurements, math signals and the plot layout last until the application closes.
+- The spectrum shows amplitude only. Its highest frequency can lie above half the simulator's
+  sampling rate; small components there come from resampling, not from the circuit.
 
 ## Tests and quality gates
 
@@ -63,8 +79,12 @@ cargo fmt --all --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features      # includes end-to-end tests against ngspice (needs ngspice on PATH)
 cargo test --release -p rigelspice-core --test performance -- --include-ignored
+cargo test --release --test plot_perf -- --include-ignored
 cargo test                     # without ngspice: unit, fixture and UI tests only
 ```
+
+`--all-features` also runs pixel tests of the plot, which need a graphics adapter (hardware or
+software).
 
 ## Layout
 
@@ -72,13 +92,14 @@ The project is a Cargo workspace with two crates:
 
 - `crates/rigelspice-core`: GUI-free core. It holds the schematic model, connectivity, netlist
   generation and import, the file format, pre-simulation checks, the ngspice adapter, the raw file
-  reader and measurements.
+  reader, measurements, math signals, spectra and data export.
 - `rigelspice` (the repository root): the egui application, with a thin binary.
 
 The specifications, plans and validation guides are in
-[`specs/001-ngspice-circuit-editor/`](specs/001-ngspice-circuit-editor/) and
-[`specs/002-icon-panel-components/`](specs/002-icon-panel-components/). Their `quickstart.md`
-files list the manual validation scenarios.
+[`specs/001-ngspice-circuit-editor/`](specs/001-ngspice-circuit-editor/),
+[`specs/002-icon-panel-components/`](specs/002-icon-panel-components/) and
+[`specs/003-oscilloscope-measure-tools/`](specs/003-oscilloscope-measure-tools/). Their
+`quickstart.md` files list the manual validation scenarios.
 
 Parts of the schematic symbols are translated from
 [Qucs-S](https://github.com/ra3xdh/qucs_s) (GPL-2.0-or-later); the source files under

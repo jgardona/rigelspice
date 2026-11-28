@@ -1,10 +1,10 @@
 //! The application: wires the document, canvas, plot pane, menus, dialogs and simulator.
 
 use std::path::Path;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use eframe::egui::{self, CentralPanel, Panel, Ui, ViewportCommand};
+use eframe::egui::{self, CentralPanel, ColorImage, Panel, Ui, ViewportCommand};
 use rigelspice_core::check::check;
 use rigelspice_core::connectivity::Connectivity;
 use rigelspice_core::document::Document;
@@ -25,6 +25,10 @@ use crate::ui::menu::{self, Command, MenuState};
 use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
 use crate::ui::plot_pane::{self, PlotView};
 use crate::ui::{component_bar, dock};
+
+mod export;
+
+use export::ImageExport;
 
 /// State of the last simulation, shown in the status bar.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -74,6 +78,9 @@ pub struct RigelApp {
     run: Option<Box<dyn RunHandle>>,
     /// The netlist given to the running or last simulation.
     run_netlist: String,
+    /// The image export under way, and where the picture of the screen arrives.
+    image_export: Option<ImageExport>,
+    screenshot: Arc<Mutex<Option<Arc<ColorImage>>>>,
     title: String,
     shown_plot_once: bool,
 }
@@ -102,6 +109,8 @@ impl RigelApp {
             file_dialogs,
             run: None,
             run_netlist: String::new(),
+            image_export: None,
+            screenshot: Arc::default(),
             title: String::new(),
             shown_plot_once: false,
         }
@@ -146,7 +155,8 @@ impl RigelApp {
             self.title = title;
         }
 
-        let modal_open = self.dialog.is_some() || self.param_dialog.is_some();
+        let modal_open =
+            self.dialog.is_some() || self.param_dialog.is_some() || self.plot.math_dialog.is_some();
         let mut commands = Vec::new();
         if !modal_open {
             let text_focus = ctx.egui_wants_keyboard_input()
@@ -199,6 +209,7 @@ impl RigelApp {
                 canvas::interaction::show(ui, &mut self.canvas, &mut self.doc, &palette)
             })
             .inner;
+        self.export(&ctx);
         if let Some(id) = out.open_params {
             self.param_dialog = ParamDialog::open(&self.doc.schematic, id);
         }

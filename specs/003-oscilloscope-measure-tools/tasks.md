@@ -259,16 +259,16 @@ FR-013).
 
 ### Tests
 
-- [ ] T071 [P] [US7] Add `add`, `sub`, `mul`, `div`, `neg` to `Complex64` in `crates/rigelspice-core/src/sim/results.rs`, tests first (analytical values; division by zero gives non-finite parts)
-- [ ] T072 [P] [US7] Create `crates/rigelspice-core/src/signal/math.rs` with `Expression::parse(&str) -> Result<Expression, MathError>` and `Expression::evaluate(&PlotData) -> Result<(VectorData, Unit), MathError>` stubbed, and tests for every grammar rule (precedence, unary minus, `abs`, SPICE suffixes, `v(a,b)`, quoted names, case and space handling), every unit rule of the contract, complex evaluation, and each error with its position: "empty expression, unexpected character, unexpected end, missing parenthesis, invalid number, unknown signal"
-- [ ] T073 [P] [US7] Add to `tests/plot_view.rs`: **Math…** adds `v(a) - v(b)` (name defaults to the expression), shown in volts, plottable, read by cursors and measured; `v(a) * i(v1)` shows watts; a syntax error, unknown signal or "name already in use" shows a message and adds nothing; **Edit** and **Remove** work; after a new run values are recalculated; a missing operand keeps the signal marked `(unavailable)`
+- [X] T071 [P] [US7] Add `add`, `sub`, `mul`, `div`, `neg` to `Complex64` in `crates/rigelspice-core/src/sim/results.rs`, tests first (analytical values; division by zero gives non-finite parts)
+- [X] T072 [P] [US7] Create `crates/rigelspice-core/src/signal/math.rs` with `Expression::parse(&str) -> Result<Expression, MathError>` and `Expression::evaluate(&PlotData) -> Result<(VectorData, Unit), MathError>` stubbed, and tests for every grammar rule (precedence, unary minus, `abs`, SPICE suffixes, `v(a,b)`, quoted names, case and space handling), every unit rule of the contract, complex evaluation, and each error with its position: "empty expression, unexpected character, unexpected end, missing parenthesis, invalid number, unknown signal"
+- [X] T073 [P] [US7] Add to `tests/plot_view.rs`: **Math…** adds `v(a) - v(b)` (name defaults to the expression), shown in volts, plottable, read by cursors and measured; `v(a) * i(v1)` shows watts; a syntax error, unknown signal or "name already in use" shows a message and adds nothing; **Edit** and **Remove** work; after a new run values are recalculated; a missing operand keeps the signal marked `(unavailable)`
 
 ### Implementation
 
-- [ ] T074 [US7] Implement the parser and evaluator in `crates/rigelspice-core/src/signal/math.rs` (recursive descent, numbers through `units::parse_spice_number`, refer to result signals only, non-finite samples kept as gaps). `Unit::mul` and `div` treat `Unit::None` as a plain number, so the evaluator must itself remember that a sub-expression has an unknown unit: `(v(a)*v(b))*i(r)` has no unit, not amperes
-- [ ] T075 [US7] In `src/ui/plot_pane/view.rs` add `math: Vec<MathSignal { name, expression }>` with names "unique, also against result signals", kept when unavailable and re-evaluated on new results
-- [ ] T076 [US7] In `src/ui/plot_pane/traces.rs` build traces from a combined signal list (result vectors with their `Unit`, then math signals), apply AC dB and phase to complex math signals, assign colors by position in that list, break lines at non-finite samples, and include the math list in the trace cache key
-- [ ] T077 [US7] Create `src/ui/plot_pane/math_dialog.rs` with fields **Name** and **Expression**, **Add**, **Edit**, **Remove** and error text; open it from a **Math…** header button in `mod.rs`; confirm T071 to T073 pass and run the gates
+- [X] T074 [US7] Implement the parser and evaluator in `crates/rigelspice-core/src/signal/math.rs` (recursive descent, numbers through `units::parse_spice_number`, refer to result signals only, non-finite samples kept as gaps). `Unit::mul` and `div` treat `Unit::None` as a plain number, so the evaluator must itself remember that a sub-expression has an unknown unit: `(v(a)*v(b))*i(r)` has no unit, not amperes
+- [X] T075 [US7] In `src/ui/plot_pane/view.rs` add `math: Vec<MathSignal { name, expression }>` with names "unique, also against result signals", kept when unavailable and re-evaluated on new results
+- [X] T076 [US7] In `src/ui/plot_pane/traces.rs` build traces from a combined signal list (result vectors with their `Unit`, then math signals), apply AC dB and phase to complex math signals, assign colors by position in that list, break lines at non-finite samples, and include the math list in the trace cache key
+- [X] T077 [US7] Create `src/ui/plot_pane/math_dialog.rs` with fields **Name** and **Expression**, **Add**, **Edit**, **Remove** and error text; open it from a **Math…** header button in `mod.rs`; confirm T071 to T073 pass and run the gates
 
 **Checkpoint**: Story 7 complete.
 
@@ -282,15 +282,15 @@ FR-013).
 
 ### Tests
 
-- [ ] T078 [P] [US8] Create `crates/rigelspice-core/src/spectrum.rs` (register `pub mod spectrum`) with `spectrum(&Series, Window, WindowFunction) -> Result<Spectrum { frequencies, amplitudes, resolution, max_frequency, window }, SpectrumError>` stubbed, and tests: the FFT matches a direct DFT on 64 points; 1 V at 1 kHz plus 0.1 V at 5 kHz read 0 dB and −20 dB within 0.5 dB, with both window functions and for a frequency halfway between bins; uneven sampling gives the same result; resolution = 1 / window length, maximum = N / (2 × window length); fewer than 16 samples gives `TooFewSamples`
-- [ ] T079 [P] [US8] Add to `crates/rigelspice-core/tests/performance.rs`: spectrum of 1 000 000 samples under 2 s (release, SC-007)
-- [ ] T080 [P] [US8] Add to `tests/plot_view.rs`: **Spectrum** appears for transient results only; **Window** offers `Hann` (default) and `None`; **Log frequency** is off by default; the readout states **Resolution** and **Maximum frequency**; both X cursors limit the analyzed range; cursors in the spectrum read frequency and amplitude; returning to the waveform keeps zoom, cursors and selection; too few samples shows an explanation
+- [X] T078 [P] [US8] Create `crates/rigelspice-core/src/spectrum.rs` (register `pub mod spectrum`) with `spectrum(&Series, Window, WindowFunction) -> Result<Spectrum { frequencies, amplitudes, resolution, max_frequency, window }, SpectrumError>` stubbed, and tests: the FFT matches a direct DFT on 64 points; 1 V at 1 kHz plus 0.1 V at 5 kHz read 0 dB and −20 dB within 0.5 dB, with both window functions and for a frequency halfway between bins; uneven sampling gives the same result; resolution = 1 / window length, maximum = N / (2 × window length); fewer than 16 samples gives `TooFewSamples`
+- [X] T079 [P] [US8] Add to `crates/rigelspice-core/tests/performance.rs`: spectrum of 1 000 000 samples under 2 s (release, SC-007)
+- [X] T080 [P] [US8] Add to `tests/plot_view.rs`: **Spectrum** appears for transient results only; **Window** offers `Hann` (default) and `None`; **Log frequency** is off by default; the readout states **Resolution** and **Maximum frequency**; both X cursors limit the analyzed range; cursors in the spectrum read frequency and amplitude; returning to the waveform keeps zoom, cursors and selection; too few samples shows an explanation
 
 ### Implementation
 
-- [ ] T081 [US8] Implement `crates/rigelspice-core/src/spectrum.rs`: linear resampling to N points ("the next power of two at or above the sample count (limits 1 024 and 2^20)"), Hann or rectangular window, zero padding to 4 N, in-house radix-2 FFT, amplitude `2·|X| / Σw` (DC without the factor 2); if T079 fails, reduce padding for the largest size while T078 still passes and record it in `research.md`
-- [ ] T082 [US8] In `src/ui/plot_pane/view.rs` add `mode: Mode { Waveform (default), Spectrum }` and `spectrum_view { window function, log frequency, own X and Y cursors }`, with results cached by results, signal, window and window function; the analyzed window is `measurement_window` of the waveform state
-- [ ] T083 [US8] Create `src/ui/plot_pane/spectrum_view.rs`: header controls, one trace per displayed signal in dB re one unit of the signal (axis label `dB re 1 V` and so on), reduced with `decimate`, frequency and amplitude cursor readouts, resolution and maximum, and the too-few-samples message; wire the **Spectrum** toggle in `mod.rs`; confirm T078 to T080 pass and run the gates
+- [X] T081 [US8] Implement `crates/rigelspice-core/src/spectrum.rs`: linear resampling to N points ("the next power of two at or above the sample count (limits 1 024 and 2^20)"), Hann or rectangular window, zero padding to 4 N, in-house radix-2 FFT, amplitude `2·|X| / Σw` (DC without the factor 2); if T079 fails, reduce padding for the largest size while T078 still passes and record it in `research.md`
+- [X] T082 [US8] In `src/ui/plot_pane/view.rs` add `mode: Mode { Waveform (default), Spectrum }` and `spectrum_view { window function, log frequency, own X and Y cursors }`, with results cached by results, signal, window and window function; the analyzed window is `measurement_window` of the waveform state
+- [X] T083 [US8] Create `src/ui/plot_pane/spectrum_view.rs`: header controls, one trace per displayed signal in dB re one unit of the signal (axis label `dB re 1 V` and so on), reduced with `decimate`, frequency and amplitude cursor readouts, resolution and maximum, and the too-few-samples message; wire the **Spectrum** toggle in `mod.rs`; confirm T078 to T080 pass and run the gates
 
 **Checkpoint**: Story 8 complete.
 
@@ -304,18 +304,18 @@ FR-013).
 
 ### Tests
 
-- [ ] T084 [P] [US9] Create `crates/rigelspice-core/src/export.rs` (register `pub mod export`) with `write_csv(out: &mut impl io::Write, x: (&str, &[f64]), columns: &[(String, &[f64])], range: Option<(f64, f64)>) -> io::Result<()>` stubbed, and tests: header quoting of `v(a,b)`, shortest round-trip numbers, empty cells for non-finite values, original row order, range filtering without added rows, a failing writer returns its error
-- [ ] T085 [P] [US9] Create `crates/rigelspice-core/tests/export.rs`: write a result read from `tests/data/raw/tran_binary.raw`, parse the CSV back and compare every value bit for bit (SC-008); a descending sweep exports in simulator order
-- [ ] T086 [P] [US9] Add to `tests/plot_view.rs`: **Export** menu with **Data (whole result)…**, **Data (measurement window)…** and **Image…**; AC columns named `v(out) magnitude (dB)` and `v(out) phase (°)`; math signals included; success shows a status message; an unwritable path shows an error naming the file and reason; a synthetic screenshot passed to the image handler produces a PNG of exactly the plot area in physical pixels
-- [ ] T087 [US9] Extend the trait in `src/platform/file_dialogs.rs` with `pick_export(&mut self, suggested: &str, kind: ExportKind { Csv, Png }) -> Option<PathBuf>`, implement it for `RfdDialogs` with matching filters, and add a queue for it to `FakeDialogs` in `tests/common/mod.rs`
+- [X] T084 [P] [US9] Create `crates/rigelspice-core/src/export.rs` (register `pub mod export`) with `write_csv(out: &mut impl io::Write, x: (&str, &[f64]), columns: &[(String, &[f64])], range: Option<(f64, f64)>) -> io::Result<()>` stubbed, and tests: header quoting of `v(a,b)`, shortest round-trip numbers, empty cells for non-finite values, original row order, range filtering without added rows, a failing writer returns its error
+- [X] T085 [P] [US9] Create `crates/rigelspice-core/tests/export.rs`: write a result read from `tests/data/raw/tran_binary.raw`, parse the CSV back and compare every value bit for bit (SC-008); a descending sweep exports in simulator order
+- [X] T086 [P] [US9] Add to `tests/plot_view.rs`: **Export** menu with **Data (whole result)…**, **Data (measurement window)…** and **Image…**; AC columns named `v(out) magnitude (dB)` and `v(out) phase (°)`; math signals included; success shows a status message; an unwritable path shows an error naming the file and reason; a synthetic screenshot passed to the image handler produces a PNG of exactly the plot area in physical pixels
+- [X] T087 [US9] Extend the trait in `src/platform/file_dialogs.rs` with `pick_export(&mut self, suggested: &str, kind: ExportKind { Csv, Png }) -> Option<PathBuf>`, implement it for `RfdDialogs` with matching filters, and add a queue for it to `FakeDialogs` in `tests/common/mod.rs`
 
 ### Implementation
 
-- [ ] T088 [US9] Implement `crates/rigelspice-core/src/export.rs`
-- [ ] T089 [US9] Create `src/ui/plot_pane/export.rs`: the **Export** menu sets `PlotView::export_request`; build CSV columns from the signal data in the simulator's order (not the reversed or reduced traces); record the plot area rectangle (all stacked plots, without header and readout)
-- [ ] T090 [US9] In `src/app.rs` handle the data request: ask `pick_export`, add the extension if missing, write through a buffered file, report success in the status bar and failure in `Dialog::Error` with the file name and reason
-- [ ] T091 [US9] Add `png = "0.18"` to `[dependencies]` in `Cargo.toml` with a comment (image export, MIT OR Apache-2.0, already in the tree through `epaint`; research R9) and update `Cargo.lock`
-- [ ] T092 [US9] In `src/app.rs` and `src/ui/plot_pane/export.rs` handle the image request: `ctx.request_screenshot` with a callback that stores the image, then crop it to the recorded rectangle × `pixels_per_point`, encode with `png` and report as in T090; confirm T084 to T086 pass and run the gates
+- [X] T088 [US9] Implement `crates/rigelspice-core/src/export.rs`
+- [X] T089 [US9] Create `src/ui/plot_pane/export.rs`: the **Export** menu sets `PlotView::export_request`; build CSV columns from the signal data in the simulator's order (not the reversed or reduced traces); record the plot area rectangle (all stacked plots, without header and readout)
+- [X] T090 [US9] In `src/app.rs` handle the data request: ask `pick_export`, add the extension if missing, write through a buffered file, report success in the status bar and failure in `Dialog::Error` with the file name and reason
+- [X] T091 [US9] Add `png = "0.18"` to `[dependencies]` in `Cargo.toml` with a comment (image export, MIT OR Apache-2.0, already in the tree through `epaint`; research R9) and update `Cargo.lock`
+- [X] T092 [US9] In `src/app.rs` and `src/ui/plot_pane/export.rs` handle the image request: `ctx.request_screenshot` with a callback that stores the image, then crop it to the recorded rectangle × `pixels_per_point`, encode with `png` and report as in T090; confirm T084 to T086 pass and run the gates
 
 **Checkpoint**: all stories complete.
 
@@ -323,11 +323,11 @@ FR-013).
 
 ## Phase 13: Polish
 
-- [ ] T093 [P] Update the feature list in `README.md` with the cursors, measurements, stacked plots, math signals, spectrum and export
-- [ ] T094 [P] Compare the final controls and readout labels with `specs/003-oscilloscope-measure-tools/contracts/ui.md` and update the contract where the labels differ
-- [ ] T095 [P] Check that no source file under `src/ui/plot_pane/` or `crates/rigelspice-core/src/measure/` mixes two responsibilities or exceeds about 600 lines without tests, and split any that does
+- [X] T093 [P] Update the feature list in `README.md` with the cursors, measurements, stacked plots, math signals, spectrum and export
+- [X] T094 [P] Compare the final controls and readout labels with `specs/003-oscilloscope-measure-tools/contracts/ui.md` and update the contract where the labels differ
+- [X] T095 [P] Check that no source file under `src/ui/plot_pane/` or `crates/rigelspice-core/src/measure/` mixes two responsibilities or exceeds about 600 lines without tests, and split any that does
 - [ ] T096 Run every manual case of `specs/003-oscilloscope-measure-tools/quickstart.md` in the release build and record the results in `specs/003-oscilloscope-measure-tools/checklists/quickstart-results.md`, including the SC-001 check on a real screen capture at 100 % and 200 % and one real image export
-- [ ] T097 Run all gates, including `cargo test --release --test plot_perf -- --include-ignored`, and add that command to the gates in `specs/003-oscilloscope-measure-tools/quickstart.md`
+- [X] T097 Run all gates, including `cargo test --release --test plot_perf -- --include-ignored`, and add that command to the gates in `specs/003-oscilloscope-measure-tools/quickstart.md`
 
 ---
 

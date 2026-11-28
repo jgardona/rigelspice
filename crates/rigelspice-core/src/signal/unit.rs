@@ -50,24 +50,10 @@ impl Unit {
         }
     }
 
-    /// The unit of a product. [`Unit::None`] counts as a plain number here; a result outside the
-    /// units above, or one involving decibels, degrees, seconds, hertz or percent, has no unit.
-    ///
-    /// Because "no unit" is also what an unknown combination yields, a caller that combines more
-    /// than two signals and must remember that a unit is unknown has to track that itself.
-    #[allow(clippy::should_implement_trait)] // reason: a lossy table lookup, not arithmetic.
-    pub fn mul(self, other: Unit) -> Unit {
-        Self::combine(self, other, 1)
-    }
-
-    /// The unit of a quotient, by the same rules as [`Unit::mul`].
-    #[allow(clippy::should_implement_trait)] // reason: a lossy table lookup, not arithmetic.
-    pub fn div(self, other: Unit) -> Unit {
-        Self::combine(self, other, -1)
-    }
-
-    /// Exponents of volt and ampere, for the units that are made of them.
-    fn exponents(self) -> Option<(i8, i8)> {
+    /// The exponents of volt and ampere that make up the unit, for products and quotients of
+    /// signals (V·A = W, V/A = Ω, A/V = S). [`Unit::None`] is a plain number; decibels, degrees,
+    /// seconds, hertz and percent take no part.
+    pub fn dimension(self) -> Option<(i32, i32)> {
         match self {
             Unit::Volt => Some((1, 0)),
             Unit::Ampere => Some((0, 1)),
@@ -79,11 +65,9 @@ impl Unit {
         }
     }
 
-    fn combine(a: Unit, b: Unit, sign: i8) -> Unit {
-        let (Some(a), Some(b)) = (a.exponents(), b.exponents()) else {
-            return Unit::None;
-        };
-        let result = (a.0 + sign * b.0, a.1 + sign * b.1);
+    /// The unit with these exponents of volt and ampere; [`Unit::None`] when none of the units
+    /// has them.
+    pub fn from_dimension(dimension: (i32, i32)) -> Unit {
         [
             Unit::Volt,
             Unit::Ampere,
@@ -92,7 +76,7 @@ impl Unit {
             Unit::Siemens,
         ]
         .into_iter()
-        .find(|u| u.exponents() == Some(result))
+        .find(|u| u.dimension() == Some(dimension))
         .unwrap_or(Unit::None)
     }
 }
@@ -136,37 +120,27 @@ mod tests {
     }
 
     #[test]
-    fn products_and_quotients_of_volts_and_amperes() {
-        assert_eq!(Volt.mul(Ampere), Watt);
-        assert_eq!(Ampere.mul(Volt), Watt);
-        assert_eq!(Volt.div(Ampere), Ohm);
-        assert_eq!(Ampere.div(Volt), Siemens);
-        for u in [Volt, Ampere, Watt, Ohm, Siemens] {
-            assert_eq!(u.div(u), None, "{u:?}");
-            assert_eq!(u.mul(None), u, "{u:?} times a number");
-            assert_eq!(None.mul(u), u, "a number times {u:?}");
-            assert_eq!(u.div(None), u, "{u:?} by a number");
+    fn dimensions_of_volts_and_amperes() {
+        for u in [Volt, Ampere, Watt, Ohm, Siemens, None] {
+            let d = u.dimension().expect("has a dimension");
+            assert_eq!(Unit::from_dimension(d), u, "{u:?}");
         }
-        // Derived relations of the same table.
-        assert_eq!(Watt.div(Volt), Ampere);
-        assert_eq!(Watt.div(Ampere), Volt);
-        assert_eq!(Ohm.mul(Ampere), Volt);
-        assert_eq!(Siemens.mul(Volt), Ampere);
-        assert_eq!(None.div(Ohm), Siemens);
+        let product = |a: Unit, b: Unit| {
+            let (a, b) = (a.dimension().unwrap(), b.dimension().unwrap());
+            Unit::from_dimension((a.0 + b.0, a.1 + b.1))
+        };
+        assert_eq!(product(Volt, Ampere), Watt);
+        assert_eq!(product(Ohm, Ampere), Volt);
+        assert_eq!(product(Siemens, Volt), Ampere);
+        assert_eq!(product(Volt, Volt), None);
+        assert_eq!(Unit::from_dimension((1, -1)), Ohm);
+        assert_eq!(Unit::from_dimension((2, 0)), None);
     }
 
     #[test]
-    fn every_other_combination_has_no_unit() {
-        assert_eq!(Volt.mul(Volt), None);
-        assert_eq!(Watt.mul(Watt), None);
-        assert_eq!(None.div(Volt), None);
-        for odd in [Decibel, Degree, Second, Hertz, Percent] {
-            for u in ALL {
-                assert_eq!(odd.mul(u), None, "{odd:?} * {u:?}");
-                assert_eq!(u.mul(odd), None, "{u:?} * {odd:?}");
-                assert_eq!(odd.div(u), None, "{odd:?} / {u:?}");
-                assert_eq!(u.div(odd), None, "{u:?} / {odd:?}");
-            }
+    fn other_units_take_no_part() {
+        for u in [Decibel, Degree, Second, Hertz, Percent] {
+            assert_eq!(u.dimension(), Option::None, "{u:?}");
         }
     }
 

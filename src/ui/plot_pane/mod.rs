@@ -7,8 +7,16 @@ mod axes;
 mod cursor_controls;
 mod cursors;
 mod draw;
+mod export;
+mod gestures;
+mod labels;
+mod markers;
+mod math;
+mod math_dialog;
 mod measure_panel;
 mod measurements;
+mod spectrum_plot;
+mod spectrum_view;
 mod traces;
 mod view;
 
@@ -21,12 +29,21 @@ use rigelspice_core::units::format_engineering;
 
 pub use axes::{AxisAssignment, AxisMap, RightView, YCursor, secondary_axis};
 pub use cursors::{Attach, Snap, XCursor};
+pub use export::{ExportRequest, Table, write_png};
+pub use math::MathSignal;
+pub use math_dialog::MathDialog;
 pub use measurements::MeasuredSignal;
+pub use spectrum_view::SpectrumView;
 pub use traces::{OVERVIEW_THRESHOLD, PlotX, Trace, TraceCache, axis_scale, plot_x};
-pub use view::{AcMode, Layout, Pane, PlotView};
+pub use view::{AcMode, Layout, Mode, Pane, PlotView};
 
 use draw::{COLORS, draw_plot};
 use measurements::Measurements;
+
+/// Whether the spectrum is on show: it is chosen, and the result is a transient one.
+fn shows_spectrum(view: &PlotView, plot: &PlotData) -> bool {
+    view.mode == Mode::Spectrum && plot.analysis == AnalysisKind::Transient
+}
 
 /// Room in points that the plot keeps beside two readout columns.
 const MIN_PLOT: f32 = 400.0;
@@ -83,13 +100,49 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
                 view.reset = true;
             }
         }
+        for (k, m) in view.math.clone().iter().enumerate() {
+            let mut on = view.selected.contains(&m.name);
+            let color = COLORS[(plot.vectors.len() + k) % COLORS.len()];
+            let label = if m.available(plot) {
+                RichText::new(&m.name).color(color)
+            } else {
+                RichText::new(format!("{} (unavailable)", m.name)).weak()
+            };
+            if ui.checkbox(&mut on, label).changed() {
+                if on {
+                    view.selected.push(m.name.clone());
+                } else {
+                    view.selected.retain(|s| *s != m.name);
+                }
+                view.reset = true;
+            }
+        }
+        if ui.button("Math…").clicked() {
+            view.math_dialog = Some(MathDialog::default());
+        }
         if plot.analysis == AnalysisKind::Ac {
             ui.separator();
             ui.selectable_value(&mut view.ac_mode, AcMode::MagDb, "dB");
             ui.selectable_value(&mut view.ac_mode, AcMode::Phase, "Phase");
             ui.selectable_value(&mut view.ac_mode, AcMode::Both, "Both");
         }
+        if plot.analysis == AnalysisKind::Transient {
+            let mut spectrum = view.mode == Mode::Spectrum;
+            if ui.toggle_value(&mut spectrum, "Spectrum").changed() {
+                view.mode = if spectrum {
+                    Mode::Spectrum
+                } else {
+                    Mode::Waveform
+                };
+            }
+        }
         ui.separator();
+        if shows_spectrum(view, plot) {
+            // The controls of the waveform view do not apply to a spectrum.
+            spectrum_view::header(ui, view);
+            export::menu(ui, view, false);
+            return;
+        }
         if ui.button("Reset view").clicked() {
             view.reset = true;
             view.last_x_range = None;
@@ -145,6 +198,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             ui.checkbox(&mut view.markers, "Sample markers");
         });
         measure_panel::menu(ui, view, plot);
+        export::menu(ui, view, true);
     });
 
     let plot = &results.plots[view.plot_index];
@@ -152,8 +206,13 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
         show_operating_point(ui, plot);
         return;
     }
+    math_dialog::show(ui, view, plot);
     let cache = view.cached_traces(plot);
     let traces = &cache.traces;
+    if shows_spectrum(view, plot) {
+        spectrum_view::show(ui, view, plot, &cache);
+        return;
+    }
     // The layout decides which plots there are, and may have changed since the traces were built.
     view.retain_y_cursors(traces);
     let readout = view.readout(plot, traces);

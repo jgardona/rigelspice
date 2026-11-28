@@ -4,6 +4,7 @@
 pub mod elements;
 pub mod import;
 pub mod layout;
+pub mod names;
 pub mod reader;
 pub mod writer;
 

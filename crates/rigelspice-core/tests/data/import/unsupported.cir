@@ -1,0 +1,41 @@
+forms that no component can hold stay as text
+V1 in 0 DC 1
+R1 in a 1k
+* area factor
+D1 a 0 dm area=2
+* substrate node
+Q1 in a 0 0 qm
+* pulse count
+V2 b 0 PULSE(0 1 0 1u 1u 1m 2m 3)
+R2 b 0 1k
+* repeat option
+V3 c 0 PWL(0 0 1m 1) r=0
+R3 c 0 1k
+E1 d 0 value={v(a)*2}
+R4 d 0 1k
+E2 e 0 poly(2) a 0 b 0 0 1 1
+R5 e 0 1k
+B1 f 0 V=v(a) tc1=0
+R6 f 0 1k
+* controlled by a real source
+F1 0 g V1 2
+R7 g 0 1k
+* sense source shared with a switch
+R8 in h 1k
+Vs h 0 0
+H1 i 0 Vs 1k
+W1 in j Vs wm
+R9 j 0 1k
+R10 i 0 1k
+* transistor model only in an included file
+Q2 in a 0 qinc
+X1 a 0 load
+.subckt load p n
+R1 p n 10k
+.ends
+.include unsupported_models.inc
+.model dm D
+.model qm NPN
+.model wm CSW it=0.5m
+.dc V1 0 2 0.5
+.end

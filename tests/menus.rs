@@ -143,7 +143,8 @@ fn invalid_file_shows_an_error_and_keeps_the_document() {
 fn opening_a_foreign_netlist_shows_the_import_report() {
     let dir = TempDir::new("foreign");
     let path = dir.path().join("rc.cir");
-    std::fs::write(&path, "rc\nV1 in 0 1\nR1 in out 1k\nC1 out 0 1u\nD1 out 0 dmod\n.model dmod D\n.tran 1u 1m\n.end\n").unwrap();
+    // X1 stands for an unsupported element; feature 002 made diodes supported.
+    std::fs::write(&path, "rc\nV1 in 0 1\nR1 in out 1k\nC1 out 0 1u\nX1 out 0 clamp\n.model dmod D\n.tran 1u 1m\n.end\n").unwrap();
     let mut f = fixture();
     f.dialogs.open.lock().unwrap().push_back(path);
     f.key(Key::O, Modifiers::COMMAND);

@@ -1,0 +1,10 @@
+hand-written cmos inverter reference
+V1 vdd 0 DC 5
+V2 in 0 DC 0
+R1 out 0 100k
+M1 out in 0 0 nref W=10u L=1u
+M2 out in vdd vdd pref W=10u L=1u
+.model nref NMOS(LEVEL=1 VTO=1 KP=200u LAMBDA=0)
+.model pref PMOS(LEVEL=1 VTO=-1 KP=100u LAMBDA=0)
+.dc V2 0 5 0.05
+.end

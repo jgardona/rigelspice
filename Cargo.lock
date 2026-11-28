@@ -2776,7 +2776,7 @@ dependencies = [
 
 [[package]]
 name = "rigelspice"
-version = "0.1.0"
+version = "0.2.5"
 dependencies = [
  "eframe",
  "egui_kittest",
@@ -2788,7 +2788,7 @@ dependencies = [
 
 [[package]]
 name = "rigelspice-core"
-version = "0.1.0"
+version = "0.2.5"
 dependencies = [
  "serde_json",
  "thiserror 2.0.21",

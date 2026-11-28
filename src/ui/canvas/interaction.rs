@@ -279,8 +279,8 @@ pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
         }
     }
     for c in s.components.iter().rev() {
-        let half = symbol_half_extent(c.kind(), c.orientation) + vec2(0.2, 0.2);
-        let center = gv(c.position) + symbol_center(c.kind(), c.orientation);
+        let half = symbol_half_extent(&c.params, c.orientation) + vec2(0.2, 0.2);
+        let center = gv(c.position) + symbol_center(&c.params, c.orientation);
         let d = g - center;
         if d.x.abs() <= half.x && d.y.abs() <= half.y {
             return Some(Item::Component(c.id));
@@ -386,8 +386,8 @@ fn terminal_at(s: &Schematic, p: GridPoint) -> bool {
 pub fn content_bounds(s: &Schematic) -> Option<(Vec2, Vec2)> {
     let mut points: Vec<Vec2> = Vec::new();
     for c in &s.components {
-        let half = symbol_half_extent(c.kind(), c.orientation);
-        let center = gv(c.position) + symbol_center(c.kind(), c.orientation);
+        let half = symbol_half_extent(&c.params, c.orientation);
+        let center = gv(c.position) + symbol_center(&c.params, c.orientation);
         points.push(center - half);
         points.push(center + half);
     }

@@ -11,22 +11,38 @@ use rigelspice_core::connectivity::Connectivity;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::measure::decimate_min_max;
 use rigelspice_core::netlist::generate_lenient;
-use rigelspice_core::schematic::edit::{Selection, add_wire, move_items, place_component};
-use rigelspice_core::schematic::{ComponentKind, Schematic};
+use rigelspice_core::schematic::edit::{
+    Selection, add_text_block, add_wire, move_items, place_component,
+};
+use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+use rigelspice_core::units::Value;
 
-/// 200 resistors in a 20 × 10 grid; 300 wires chain neighbors horizontally and vertically.
+/// 200 components of every kind in a 20 × 10 grid; 300 wires chain neighbors horizontally and
+/// vertically.
 fn big_schematic() -> Schematic {
     let mut s = Schematic::new("perf");
+    // Every kind in turn, so that models, sense sources, subcircuits and expressions are all
+    // generated (feature 002, SC-008). Terminals of the horizontal kinds stay on the rows that
+    // the wires below connect.
     for row in 0..10 {
         for col in 0..20 {
-            place_component(
+            let kind = ComponentKind::ALL[(row * 20 + col) as usize % ComponentKind::ALL.len()];
+            let id = place_component(
                 &mut s,
-                ComponentKind::Resistor,
+                kind,
                 GridPoint::new(col * 10, row * 10),
                 Orientation::default(),
             );
+            let params = &mut s.component_mut(id).unwrap().params;
+            params.set("expr", Value::new("v(top) * v(bottom) + 1"));
         }
     }
+    add_text_block(
+        &mut s,
+        GridPoint::new(0, 200),
+        ".param rval=2k\n.model dpart D\n.tran 1u 1m",
+        TextOrigin::User,
+    );
     let mut wires = 0;
     'outer: for row in 0..10 {
         for col in 0..19 {
@@ -87,7 +103,18 @@ fn editing_round_trip_is_fast_for_200_components() {
     move_items(&mut s, &sel, GridPoint::new(0, 1));
     let elapsed = start.elapsed();
     assert!(!conn.nets.is_empty());
-    assert_eq!(netlist.elements.len(), 200);
+    // Ground has no line; each current-controlled source adds its sense source.
+    let count = |kinds: &[ComponentKind]| {
+        s.components
+            .iter()
+            .filter(|c| kinds.contains(&c.kind()))
+            .count()
+    };
+    assert_eq!(
+        netlist.elements.len(),
+        200 - count(&[ComponentKind::Ground]) + count(&[ComponentKind::Cccs, ComponentKind::Ccvs])
+    );
+    assert!(!netlist.definitions.is_empty());
     // SC-009: visible within 100 ms; the model work must leave room for drawing.
     assert!(elapsed < Duration::from_millis(20), "{elapsed:?}");
 }

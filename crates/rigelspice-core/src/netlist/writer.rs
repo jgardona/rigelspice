@@ -6,8 +6,12 @@ use thiserror::Error;
 
 use crate::connectivity::Connectivity;
 use crate::geometry::GridPoint;
-use crate::schematic::{Component, ComponentParams, Schematic, TextBlockId, TextOrigin};
+use crate::schematic::{
+    Component, ComponentParams, Designator, Schematic, TextBlockId, TextOrigin,
+};
 use crate::units::Value;
+
+use super::names::{DefinedNames, NameAllocator};
 
 /// Errors of strict netlist generation.
 #[derive(Clone, Debug, PartialEq, Eq, Error)]
@@ -59,8 +63,8 @@ pub struct Netlist {
     pub title: String,
     /// Element lines in output order.
     pub elements: Vec<ElementLine>,
-    /// `.model` lines required by switches.
-    pub models: Vec<String>,
+    /// Definitions that components need: switch models, then device models, then subcircuits.
+    pub definitions: Vec<String>,
     /// Text block sections in reading order.
     pub text_sections: Vec<TextSection>,
     /// Non-fatal remarks (for example text dropped after `.end`).
@@ -77,8 +81,8 @@ impl Netlist {
             out.push_str(&e.line);
             out.push('\n');
         }
-        for m in &self.models {
-            out.push_str(m);
+        for definition in &self.definitions {
+            out.push_str(definition);
             out.push('\n');
         }
         for section in &self.text_sections {
@@ -92,16 +96,21 @@ impl Netlist {
     }
 }
 
-/// Returns every identifier-like token used in text blocks. Generated node names avoid them.
+/// Returns every identifier-like token used in text blocks and behavioral expressions.
+/// Generated names avoid them, so that a name written by the user never refers to a node or
+/// definition that RigelSpice happened to name.
 pub fn text_tokens(s: &Schematic) -> HashSet<String> {
-    s.text_blocks
+    let texts = s.text_blocks.iter().map(|t| t.text.as_str());
+    let expressions = s
+        .components
         .iter()
-        .flat_map(|t| {
-            t.text
-                .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
+        .filter_map(|c| c.params.expression().map(Value::as_str));
+    texts
+        .chain(expressions)
+        .flat_map(|text| {
+            text.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
                 .filter(|w| !w.is_empty())
                 .map(str::to_ascii_lowercase)
-                .collect::<Vec<_>>()
         })
         .collect()
 }
@@ -120,16 +129,27 @@ pub fn generate(s: &Schematic) -> Result<Netlist, GenerateError> {
         });
     }
     for c in &s.components {
-        for (meta, value) in c.params.meta().iter().zip(c.params.values()) {
-            if meta.required && value.is_empty() {
-                return Err(GenerateError::InvalidValue {
-                    designator: c
-                        .designator
-                        .as_ref()
-                        .map_or_else(String::new, ToString::to_string),
-                    param: meta.key.to_owned(),
-                });
-            }
+        let missing = c
+            .params
+            .meta()
+            .into_iter()
+            .zip(c.params.values())
+            .find(|(meta, value)| meta.required && value.is_empty())
+            .map(|(meta, _)| meta.key);
+        let short_waveform = c.params.points().is_some_and(|points| {
+            points.len() < 2
+                || points
+                    .iter()
+                    .any(|p| p.time.is_empty() || p.value.is_empty())
+        });
+        if let Some(param) = missing.or(short_waveform.then_some("points")) {
+            return Err(GenerateError::InvalidValue {
+                designator: c
+                    .designator
+                    .as_ref()
+                    .map_or_else(String::new, ToString::to_string),
+                param: param.to_owned(),
+            });
         }
     }
     Ok(build(s, &conn))
@@ -142,8 +162,11 @@ pub fn generate_lenient(s: &Schematic) -> Netlist {
     build(s, &conn)
 }
 
+/// The order of element letters in a netlist.
+const LETTER_ORDER: &str = "RCLVSWIBEFGHDQMX";
+
 fn prefix_rank(letter: char) -> usize {
-    "RCLVSW".find(letter).unwrap_or(6)
+    LETTER_ORDER.find(letter).unwrap_or(LETTER_ORDER.len())
 }
 
 fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
@@ -166,25 +189,35 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
         key(da).cmp(&key(db))
     });
 
+    let defined = DefinedNames::of(s);
+    let mut names = NameAllocator::new(s);
     let mut elements = Vec::new();
-    let mut models = Vec::new();
+    let mut switch_models = Vec::new();
+    let mut device_models = Vec::new();
+    let mut subcircuits = Vec::new();
     for c in components {
         let designator = c
             .designator
             .as_ref()
             .map_or_else(String::new, ToString::to_string);
-        let nodes: Vec<String> = (0..c.kind().terminals().len())
+        let nodes: Vec<String> = (0..c.params.terminals().len())
             .map(|i| {
                 conn.terminal_name(c.id, i)
                     .map_or_else(|| format!("_unconnected_{designator}_{i}"), str::to_owned)
             })
             .collect();
-        let (line, model) = element_line(&designator, &nodes, &c.params);
-        elements.push(ElementLine { designator, line });
-        if let Some(model) = model {
-            models.push(model);
-        }
+        let lines = component_lines(&designator, &nodes, &c.params, &defined, &mut names);
+        elements.extend(lines.elements.into_iter().map(|line| ElementLine {
+            designator: designator.clone(),
+            line,
+        }));
+        switch_models.extend(lines.switch_model);
+        device_models.extend(lines.device_model);
+        subcircuits.extend(lines.subcircuit);
     }
+    let mut definitions = switch_models;
+    definitions.extend(device_models);
+    definitions.extend(subcircuits);
 
     let mut blocks: Vec<_> = s.text_blocks.iter().collect();
     blocks.sort_by_key(|t| (t.position.y, t.position.x));
@@ -222,7 +255,7 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
             s.title.clone()
         },
         elements,
-        models,
+        definitions,
         text_sections,
         warnings,
     }
@@ -236,68 +269,290 @@ fn opt(key: &str, v: &Value) -> String {
     }
 }
 
-/// Builds the element line (and the model line for switches) of one component.
-pub fn element_line(
+/// The value of a resistor, capacitor or inductor. A parameter name needs the `key=` form, since
+/// ngspice reads a bare name in this position as a model reference.
+fn passive_value(key: &str, v: &Value, defined: &DefinedNames) -> String {
+    if defined.is_parameter(v) {
+        format!("{key}={v}")
+    } else {
+        v.to_string()
+    }
+}
+
+/// The small-signal specification of a source. ngspice accepts a parameter name as magnitude
+/// only in the `acmag=` form.
+fn ac_spec(mag: &Value, phase: &Value) -> String {
+    if mag.is_name() {
+        format!(" acmag={mag}{}", opt("acphase", phase))
+    } else if phase.is_empty() {
+        format!(" AC {mag}")
+    } else {
+        format!(" AC {mag} {phase}")
+    }
+}
+
+/// The DC and AC specification before a waveform, where both are optional.
+fn optional_spec(dc: &Value, mag: &Value, phase: &Value) -> String {
+    let dc = if dc.is_empty() {
+        String::new()
+    } else {
+        format!(" DC {dc}")
+    };
+    if mag.is_empty() {
+        dc
+    } else {
+        format!("{dc}{}", ac_spec(mag, phase))
+    }
+}
+
+/// A transient function call. ngspice needs a space before a first argument that is a parameter
+/// name.
+fn function(name: &str, args: &[&Value]) -> String {
+    let space = if args.first().is_some_and(|v| v.is_name()) {
+        " "
+    } else {
+        ""
+    };
+    let args: Vec<&str> = args.iter().map(|v| v.as_str()).collect();
+    format!(" {name}({space}{})", args.join(" "))
+}
+
+/// The netlist lines of one component.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ComponentLines {
+    /// Element lines in order; none for ground.
+    pub elements: Vec<String>,
+    /// The `.model` line of a switch.
+    pub switch_model: Option<String>,
+    /// The `.model` line of a semiconductor.
+    pub device_model: Option<String>,
+    /// The lines of a subcircuit definition.
+    pub subcircuit: Vec<String>,
+}
+
+impl ComponentLines {
+    fn element(line: String) -> Self {
+        Self {
+            elements: vec![line],
+            ..Self::default()
+        }
+    }
+}
+
+/// Builds the netlist lines of one component. `defined` holds the names of the text blocks,
+/// which decide how a parameter name is written, and `names` allocates the names of generated
+/// definitions.
+pub fn component_lines(
     designator: &str,
     nodes: &[String],
     params: &ComponentParams,
-) -> (String, Option<String>) {
+    defined: &DefinedNames,
+    names: &mut NameAllocator,
+) -> ComponentLines {
     let n = nodes.join(" ");
     match params {
-        ComponentParams::Resistor(p) => (
-            format!(
-                "{designator} {n} {}{}{}",
-                p.r,
-                opt("tc1", &p.tc1),
-                opt("tc2", &p.tc2)
-            ),
-            None,
-        ),
-        ComponentParams::Capacitor(p) => (
-            format!("{designator} {n} {}{}", p.c, opt("ic", &p.ic)),
-            None,
-        ),
-        ComponentParams::Inductor(p) => (
-            format!("{designator} {n} {}{}", p.l, opt("ic", &p.ic)),
-            None,
-        ),
-        ComponentParams::DcVoltageSource(p) => (format!("{designator} {n} DC {}", p.dc), None),
-        ComponentParams::AcVoltageSource(p) => (
-            format!(
-                "{designator} {n} DC {} AC {} {} SIN({} {} {} {} {} {})",
+        ComponentParams::Resistor(p) => ComponentLines::element(format!(
+            "{designator} {n} {}{}{}",
+            passive_value("r", &p.r, defined),
+            opt("tc1", &p.tc1),
+            opt("tc2", &p.tc2)
+        )),
+        ComponentParams::Capacitor(p) => ComponentLines::element(format!(
+            "{designator} {n} {}{}",
+            passive_value("c", &p.c, defined),
+            opt("ic", &p.ic)
+        )),
+        ComponentParams::Inductor(p) => ComponentLines::element(format!(
+            "{designator} {n} {}{}",
+            passive_value("l", &p.l, defined),
+            opt("ic", &p.ic)
+        )),
+        ComponentParams::DcVoltageSource(p) | ComponentParams::DcCurrentSource(p) => {
+            ComponentLines::element(format!("{designator} {n} DC {}", p.dc))
+        }
+        ComponentParams::AcVoltageSource(p) | ComponentParams::AcCurrentSource(p) => {
+            ComponentLines::element(format!(
+                "{designator} {n} DC {}{}{}",
                 p.dc,
-                p.ac_mag,
-                p.ac_phase,
-                p.sin_offset,
-                p.sin_ampl,
-                p.sin_freq,
-                p.sin_delay,
-                p.sin_damping,
-                p.sin_phase
-            ),
-            None,
-        ),
+                ac_spec(&p.ac_mag, &p.ac_phase),
+                function(
+                    "SIN",
+                    &[
+                        &p.sin_offset,
+                        &p.sin_ampl,
+                        &p.sin_freq,
+                        &p.sin_delay,
+                        &p.sin_damping,
+                        &p.sin_phase,
+                    ]
+                )
+            ))
+        }
+        ComponentParams::PulseVoltageSource(p) | ComponentParams::PulseCurrentSource(p) => {
+            // The trailing times that are not set are left to ngspice.
+            let mut args = vec![&p.initial, &p.pulsed];
+            args.extend(
+                [&p.delay, &p.rise, &p.fall, &p.width, &p.period]
+                    .into_iter()
+                    .take_while(|v| !v.is_empty()),
+            );
+            ComponentLines::element(format!(
+                "{designator} {n}{}{}",
+                optional_spec(&p.dc, &p.ac_mag, &p.ac_phase),
+                function("PULSE", &args)
+            ))
+        }
+        ComponentParams::PwlVoltageSource(p) | ComponentParams::PwlCurrentSource(p) => {
+            let args: Vec<&Value> = p
+                .points
+                .iter()
+                .flat_map(|point| [&point.time, &point.value])
+                .collect();
+            ComponentLines::element(format!(
+                "{designator} {n}{}{}",
+                optional_spec(&p.spec.dc, &p.spec.ac_mag, &p.spec.ac_phase),
+                function("PWL", &args)
+            ))
+        }
         ComponentParams::VoltageSwitch(p, state) => {
-            let model = format!("sw_{designator}");
-            (
-                format!("{designator} {n} {model} {}", state.keyword()),
-                Some(format!(
-                    ".model {model} SW(VT={} VH={} RON={} ROFF={})",
+            let model = names.allocate(&format!("sw_{designator}"));
+            ComponentLines {
+                switch_model: Some(format!(
+                    ".model {model} SW VT={} VH={} RON={} ROFF={}",
                     p.vt, p.vh, p.ron, p.roff
                 )),
-            )
+                ..ComponentLines::element(format!("{designator} {n} {model} {}", state.keyword()))
+            }
         }
         ComponentParams::CurrentSwitch(p, state) => {
-            let model = format!("csw_{designator}");
-            (
-                format!("{designator} {n} {} {model} {}", p.control, state.keyword()),
-                Some(format!(
-                    ".model {model} CSW(IT={} IH={} RON={} ROFF={})",
+            let model = names.allocate(&format!("csw_{designator}"));
+            ComponentLines {
+                switch_model: Some(format!(
+                    ".model {model} CSW IT={} IH={} RON={} ROFF={}",
                     p.it, p.ih, p.ron, p.roff
                 )),
-            )
+                ..ComponentLines::element(format!(
+                    "{designator} {n} {} {model} {}",
+                    p.control,
+                    state.keyword()
+                ))
+            }
         }
-        ComponentParams::Ground => (String::new(), None),
+        ComponentParams::Ground => ComponentLines::default(),
+        ComponentParams::Diode(_)
+        | ComponentParams::ZenerDiode(_)
+        | ComponentParams::SchottkyDiode(_)
+        | ComponentParams::Led(_)
+        | ComponentParams::Npn(_)
+        | ComponentParams::Pnp(_)
+        | ComponentParams::Nmos(_)
+        | ComponentParams::Pmos(_) => device_lines(designator, nodes, params, names),
+        ComponentParams::Vcvs(p) => ComponentLines::element(format!("{designator} {n} {}", p.gain)),
+        ComponentParams::Vccs(p) => ComponentLines::element(format!("{designator} {n} {}", p.gain)),
+        ComponentParams::Cccs(p) => {
+            sensed_lines(designator, nodes, &p.gain.gain, params.sense_name(), names)
+        }
+        ComponentParams::Ccvs(p) => {
+            sensed_lines(designator, nodes, &p.gain.gain, params.sense_name(), names)
+        }
+        ComponentParams::OpAmp(p) => {
+            let subcircuit = names.allocate(&format!("opamp_{designator}"));
+            ComponentLines {
+                subcircuit: vec![
+                    format!(".subckt {subcircuit} inp inn out"),
+                    format!("Rin inp inn r={}", p.input_resistance),
+                    format!("E1 int 0 inp inn {}", p.gain),
+                    format!("Rout int out r={}", p.output_resistance),
+                    format!(".ends {subcircuit}"),
+                ],
+                ..ComponentLines::element(format!("{designator} {n} {subcircuit}"))
+            }
+        }
+        ComponentParams::BehavioralVoltageSource(p) => {
+            ComponentLines::element(format!("{designator} {n} V={}", p.expr))
+        }
+        ComponentParams::BehavioralCurrentSource(p) => {
+            ComponentLines::element(format!("{designator} {n} I={}", p.expr))
+        }
+    }
+}
+
+/// The default name of the sense source of the current-controlled source `designator`.
+pub fn default_sense_name(designator: &str) -> String {
+    format!("V_{designator}")
+}
+
+/// A current-controlled source: its element line, naming the sense source, followed by that
+/// zero-volt source between the control pins.
+fn sensed_lines(
+    designator: &str,
+    nodes: &[String],
+    gain: &Value,
+    kept: Option<&Designator>,
+    names: &mut NameAllocator,
+) -> ComponentLines {
+    let sense = kept.map_or_else(
+        || names.allocate(&default_sense_name(designator)),
+        ToString::to_string,
+    );
+    let (output, control) = nodes.split_at(nodes.len().min(2));
+    ComponentLines {
+        elements: vec![
+            format!("{designator} {} {sense} {gain}", output.join(" ")),
+            format!("{sense} {} DC 0", control.join(" ")),
+        ],
+        ..ComponentLines::default()
+    }
+}
+
+/// The lines of a diode or transistor: its element line and, for a built-in model, the `.model`
+/// definition.
+fn device_lines(
+    designator: &str,
+    nodes: &[String],
+    params: &ComponentParams,
+    names: &mut NameAllocator,
+) -> ComponentLines {
+    let mut nodes = nodes.to_vec();
+    // A MOS transistor without a bulk terminal has its bulk on the source.
+    if params.bulk_exposed() == Some(false)
+        && let Some(source) = nodes.last().cloned()
+    {
+        nodes.push(source);
+    }
+    let external = params.external_model();
+    let model = external.map_or_else(
+        || {
+            let letter = params.kind().letter().unwrap_or('D');
+            names.allocate(&format!("{}_{designator}", letter.to_ascii_lowercase()))
+        },
+        ToString::to_string,
+    );
+    let meta = params.meta();
+    let values = params.values();
+    let instance_fields = meta.len() - params.model_field_count();
+    let pairs = |range: std::ops::Range<usize>| -> String {
+        meta[range.clone()]
+            .iter()
+            .zip(&values[range])
+            .map(|(m, v)| opt(m.key, v))
+            .collect()
+    };
+    let element = format!(
+        "{designator} {} {model}{}",
+        nodes.join(" "),
+        pairs(0..instance_fields)
+    );
+    let device_model = external.is_none().then(|| {
+        format!(
+            ".model {model} {}{}",
+            params.model_type().unwrap_or("D"),
+            pairs(instance_fields..meta.len())
+        )
+    });
+    ComponentLines {
+        device_model,
+        ..ComponentLines::element(element)
     }
 }
 
@@ -306,7 +561,7 @@ mod tests {
     use super::*;
     use crate::geometry::Orientation;
     use crate::schematic::edit::{add_label, add_text_block, place_component, set_param};
-    use crate::schematic::{ComponentKind, NodeName};
+    use crate::schematic::{ComponentKind, Designator, ModelName, NodeName, PwlPoint};
 
     fn p(x: i32, y: i32) -> GridPoint {
         GridPoint::new(x, y)
@@ -328,7 +583,7 @@ mod tests {
     fn body(s: &Schematic) -> Vec<String> {
         let n = generate(s).unwrap();
         let mut v: Vec<String> = n.elements.iter().map(|e| e.line.clone()).collect();
-        v.extend(n.models.iter().cloned());
+        v.extend(n.definitions.iter().cloned());
         v
     }
 
@@ -349,7 +604,7 @@ mod tests {
             body(&single(ComponentKind::VoltageSwitch)),
             [
                 "S1 a 0 0 0 sw_S1 OFF",
-                ".model sw_S1 SW(VT=0.5 VH=0 RON=1 ROFF=1meg)"
+                ".model sw_S1 SW VT=0.5 VH=0 RON=1 ROFF=1meg"
             ]
         );
         let mut w = single(ComponentKind::CurrentSwitch);
@@ -359,7 +614,7 @@ mod tests {
             body(&w),
             [
                 "W1 a 0 V9 csw_W1 OFF",
-                ".model csw_W1 CSW(IT=1m IH=0 RON=1 ROFF=1meg)"
+                ".model csw_W1 CSW IT=1m IH=0 RON=1 ROFF=1meg"
             ]
         );
     }
@@ -382,6 +637,350 @@ mod tests {
         let id = s.components[0].id;
         set_param(&mut s, id, "r", Value::new("{2 * rval}"));
         assert_eq!(body(&s), ["R1 a 0 {2 * rval}"]);
+    }
+
+    /// `single(kind)` with `key` set to `value` and `directives` in a text block.
+    fn with_value(kind: ComponentKind, key: &str, value: &str, directives: &str) -> Vec<String> {
+        let mut s = single(kind);
+        let id = s.components[0].id;
+        assert!(set_param(&mut s, id, key, Value::new(value)), "{key}");
+        add_text_block(&mut s, p(0, 9), directives, TextOrigin::User);
+        body(&s)
+    }
+
+    #[test]
+    fn defined_parameter_names_use_the_keyword_form() {
+        use ComponentKind::*;
+        let mut s = single(Resistor);
+        let id = s.components[0].id;
+        set_param(&mut s, id, "r", Value::new("rval"));
+        set_param(&mut s, id, "tc1", Value::new("1e-3"));
+        add_text_block(&mut s, p(0, 9), ".PARAM RVal=2k", TextOrigin::User);
+        assert_eq!(body(&s), ["R1 a 0 r=rval tc1=1e-3"]);
+        assert_eq!(
+            with_value(Capacitor, "c", "cval", ".param x=1\n+ cval=1u"),
+            ["C1 a 0 c=cval"]
+        );
+        assert_eq!(
+            with_value(Inductor, "l", "lval", ".param lval = {2*1m}"),
+            ["L1 a 0 l=lval"]
+        );
+    }
+
+    #[test]
+    fn model_references_and_undefined_names_stay_positional() {
+        use ComponentKind::Resistor;
+        for directives in [
+            ".param rmod=1\n.model rmod R(rsh=1)",
+            ".model rmod R(rsh=1)",
+            ".op",
+        ] {
+            assert_eq!(
+                with_value(Resistor, "r", "rmod", directives),
+                ["R1 a 0 rmod"],
+                "{directives}"
+            );
+        }
+    }
+
+    #[test]
+    fn parameter_names_in_source_fields() {
+        use ComponentKind::AcVoltageSource;
+        assert_eq!(
+            with_value(AcVoltageSource, "ac_mag", "mag", ".param mag=1"),
+            ["V1 a 0 DC 0 acmag=mag acphase=0 SIN(0 1 1k 0 0 0)"]
+        );
+        assert_eq!(
+            with_value(AcVoltageSource, "sin_offset", "off", ".param off=1"),
+            ["V1 a 0 DC 0 AC 1 0 SIN( off 1 1k 0 0 0)"]
+        );
+    }
+
+    fn external(name: &str) -> ModelName {
+        ModelName::new(name).unwrap()
+    }
+
+    /// `single(kind)` after changing its parameters.
+    fn changed(kind: ComponentKind, change: impl FnOnce(&mut ComponentParams)) -> Vec<String> {
+        let mut s = single(kind);
+        change(&mut s.components[0].params);
+        body(&s)
+    }
+
+    #[test]
+    fn golden_semiconductor_lines() {
+        use ComponentKind::*;
+        for (kind, element, model) in [
+            (
+                Diode,
+                "D1 a 0 d_D1",
+                ".model d_D1 D is=10f rs=0 n=1 cjo=0 tt=0",
+            ),
+            (
+                ZenerDiode,
+                "D1 a 0 d_D1",
+                ".model d_D1 D is=10f rs=0 n=1 cjo=0 tt=0 bv=5.1 ibv=1m",
+            ),
+            (
+                SchottkyDiode,
+                "D1 a 0 d_D1",
+                ".model d_D1 D is=1u rs=0.5 n=1.05 cjo=0 tt=0",
+            ),
+            (
+                Led,
+                "D1 a 0 d_D1",
+                ".model d_D1 D is=1e-20 rs=2 n=2 cjo=0 tt=0",
+            ),
+            (Npn, "Q1 a 0 0 q_Q1", ".model q_Q1 NPN is=10f bf=100 br=1"),
+            (Pnp, "Q1 a 0 0 q_Q1", ".model q_Q1 PNP is=10f bf=100 br=1"),
+            (
+                Nmos,
+                "M1 a 0 0 0 m_M1 w=10u l=1u",
+                ".model m_M1 NMOS vto=1 kp=200u lambda=0",
+            ),
+            (
+                Pmos,
+                "M1 a 0 0 0 m_M1 w=10u l=1u",
+                ".model m_M1 PMOS vto=-1 kp=100u lambda=0",
+            ),
+        ] {
+            assert_eq!(body(&single(kind)), [element, model], "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn external_models_have_no_definition() {
+        let lines = changed(ComponentKind::Diode, |p| {
+            p.set_external_model(Some(external("1N4148")));
+        });
+        assert_eq!(lines, ["D1 a 0 1N4148"]);
+        let lines = changed(ComponentKind::Nmos, |p| {
+            p.set_external_model(Some(external("bsim")));
+        });
+        assert_eq!(lines, ["M1 a 0 0 0 bsim w=10u l=1u"]);
+    }
+
+    #[test]
+    fn empty_model_parameters_are_omitted() {
+        let lines = changed(ComponentKind::Diode, |p| {
+            for value in p.values_mut() {
+                *value = Value::new("");
+            }
+        });
+        assert_eq!(lines, ["D1 a 0 d_D1", ".model d_D1 D"]);
+        let lines = changed(ComponentKind::Nmos, |p| {
+            p.set("w", Value::new(""));
+            p.set("vto", Value::new(""));
+        });
+        assert_eq!(
+            lines,
+            ["M1 a 0 0 0 m_M1 l=1u", ".model m_M1 NMOS kp=200u lambda=0"]
+        );
+    }
+
+    #[test]
+    fn mosfet_bulk_follows_the_source_unless_exposed() {
+        let mut s = Schematic::new("bulk");
+        let id = place_component(&mut s, ComponentKind::Nmos, p(0, 0), Orientation::default());
+        for (name, at) in [("d", p(0, -2)), ("g", p(-2, 0)), ("s", p(0, 2))] {
+            add_label(&mut s, at, NodeName::new(name).unwrap());
+        }
+        assert_eq!(body(&s)[0], "M1 d g s s m_M1 w=10u l=1u");
+        s.component_mut(id).unwrap().params.set_bulk_exposed(true);
+        add_label(&mut s, p(2, 0), NodeName::new("sub").unwrap());
+        assert_eq!(body(&s)[0], "M1 d g s sub m_M1 w=10u l=1u");
+    }
+
+    #[test]
+    fn devices_keep_their_own_values_and_order() {
+        let mut s = Schematic::new("two");
+        let a = place_component(
+            &mut s,
+            ComponentKind::Diode,
+            p(0, 0),
+            Orientation::default(),
+        );
+        place_component(
+            &mut s,
+            ComponentKind::Diode,
+            p(9, 0),
+            Orientation::default(),
+        );
+        set_param(&mut s, a, "is", Value::new("2f"));
+        let n = generate(&s).unwrap();
+        assert_eq!(
+            n.definitions,
+            [
+                ".model d_D1 D is=2f rs=0 n=1 cjo=0 tt=0",
+                ".model d_D2 D is=10f rs=0 n=1 cjo=0 tt=0"
+            ]
+        );
+    }
+
+    #[test]
+    fn external_names_are_never_generated_names() {
+        let mut s = Schematic::new("clash");
+        place_component(
+            &mut s,
+            ComponentKind::Diode,
+            p(0, 0),
+            Orientation::default(),
+        );
+        let b = place_component(
+            &mut s,
+            ComponentKind::Diode,
+            p(9, 0),
+            Orientation::default(),
+        );
+        s.component_mut(b)
+            .unwrap()
+            .params
+            .set_external_model(Some(external("d_D1")));
+        let n = generate(&s).unwrap();
+        assert!(n.definitions[0].starts_with(".model d_D1_2 D "), "{n:?}");
+    }
+
+    #[test]
+    fn golden_new_source_lines() {
+        use ComponentKind::*;
+        for (kind, line) in [
+            (DcCurrentSource, "I1 a 0 DC 1m"),
+            (AcCurrentSource, "I1 a 0 DC 0 AC 1 0 SIN(0 1m 1k 0 0 0)"),
+            (PulseVoltageSource, "V1 a 0 PULSE(0 5 0 1n 1n 500u 1m)"),
+            (PulseCurrentSource, "I1 a 0 PULSE(0 1m 0 1n 1n 500u 1m)"),
+            (PwlVoltageSource, "V1 a 0 PWL(0 0 1m 5)"),
+            (PwlCurrentSource, "I1 a 0 PWL(0 0 1m 1m)"),
+        ] {
+            assert_eq!(body(&single(kind)), [line], "{kind:?}");
+        }
+    }
+
+    #[test]
+    fn optional_waveform_fields() {
+        let lines = changed(ComponentKind::PulseVoltageSource, |p| {
+            for key in ["td", "tr", "tf", "pw", "per"] {
+                p.set(key, Value::new(""));
+            }
+            p.set("dc", Value::new("1"));
+            p.set("ac_mag", Value::new("2"));
+        });
+        assert_eq!(lines, ["V1 a 0 DC 1 AC 2 PULSE(0 5)"]);
+        let lines = changed(ComponentKind::PwlCurrentSource, |p| {
+            p.set("dc", Value::new("0"));
+            p.set("ac_mag", Value::new("1"));
+            p.set("ac_phase", Value::new("90"));
+        });
+        assert_eq!(lines, ["I1 a 0 DC 0 AC 1 90 PWL(0 0 1m 1m)"]);
+    }
+
+    #[test]
+    fn parameter_names_in_waveforms() {
+        let lines = changed(ComponentKind::PulseVoltageSource, |p| {
+            p.set("v1", Value::new("low"));
+            p.set("ac_mag", Value::new("mag"));
+        });
+        assert_eq!(lines, ["V1 a 0 acmag=mag PULSE( low 5 0 1n 1n 500u 1m)"]);
+        let lines = changed(ComponentKind::PwlVoltageSource, |p| {
+            if let Some(points) = p.points_mut() {
+                points[0] = PwlPoint::new("start", "0");
+            }
+        });
+        assert_eq!(lines, ["V1 a 0 PWL( start 0 1m 5)"]);
+    }
+
+    #[test]
+    fn piecewise_linear_sources_need_two_complete_points() {
+        for points in [
+            vec![PwlPoint::new("0", "0")],
+            vec![PwlPoint::new("0", "0"), PwlPoint::new("1m", "")],
+        ] {
+            let mut s = single(ComponentKind::PwlVoltageSource);
+            if let Some(list) = s.components[0].params.points_mut() {
+                *list = points;
+            }
+            assert_eq!(
+                generate(&s),
+                Err(GenerateError::InvalidValue {
+                    designator: "V1".into(),
+                    param: "points".into()
+                })
+            );
+        }
+    }
+
+    /// `kind` at the origin with each terminal labeled by its own name.
+    fn labeled(kind: ComponentKind) -> Schematic {
+        let mut s = Schematic::new("labeled");
+        let id = place_component(&mut s, kind, p(0, 0), Orientation::default());
+        let c = s.component(id).unwrap().clone();
+        for (terminal, point) in c.params.terminals().iter().zip(c.terminal_points()) {
+            add_label(&mut s, point, NodeName::new(terminal.name).unwrap());
+        }
+        s
+    }
+
+    #[test]
+    fn golden_controlled_lines() {
+        use ComponentKind::*;
+        assert_eq!(body(&labeled(Vcvs)), ["E1 p n cp cn 1"]);
+        assert_eq!(body(&labeled(Vccs)), ["G1 p n cp cn 1m"]);
+        assert_eq!(body(&labeled(Cccs)), ["F1 p n V_F1 1", "V_F1 cp cn DC 0"]);
+        assert_eq!(body(&labeled(Ccvs)), ["H1 p n V_H1 1k", "V_H1 cp cn DC 0"]);
+        assert_eq!(
+            body(&labeled(OpAmp)),
+            [
+                "X1 inp inn out opamp_X1",
+                ".subckt opamp_X1 inp inn out",
+                "Rin inp inn r=10meg",
+                "E1 int 0 inp inn 100k",
+                "Rout int out r=10",
+                ".ends opamp_X1"
+            ]
+        );
+        assert_eq!(body(&single(BehavioralVoltageSource)), ["B1 a 0 V=0"]);
+        let mut b = single(BehavioralCurrentSource);
+        let id = b.components[0].id;
+        set_param(&mut b, id, "expr", Value::new("v(a) * 2m"));
+        assert_eq!(body(&b), ["B1 a 0 I=v(a) * 2m"]);
+    }
+
+    #[test]
+    fn preserved_and_colliding_sense_names() {
+        let mut s = labeled(ComponentKind::Cccs);
+        s.components[0]
+            .params
+            .set_sense(Some(Designator::new("Vsense", 'V').unwrap()));
+        assert_eq!(body(&s), ["F1 p n Vsense 1", "Vsense cp cn DC 0"]);
+        let mut s = labeled(ComponentKind::Cccs);
+        add_text_block(&mut s, p(0, 9), ".save i(v_f1)", TextOrigin::User);
+        assert_eq!(body(&s), ["F1 p n V_F1_2 1", "V_F1_2 cp cn DC 0"]);
+    }
+
+    #[test]
+    fn automatic_node_names_skip_expression_words() {
+        let mut s = Schematic::new("t");
+        let b = place_component(
+            &mut s,
+            ComponentKind::BehavioralVoltageSource,
+            p(0, 0),
+            Orientation::default(),
+        );
+        set_param(&mut s, b, "expr", Value::new("v(n001)+V(N003)"));
+        let line = generate(&s).unwrap().elements[0].line.clone();
+        assert!(line.starts_with("B1 n002 n004 V="), "{line}");
+    }
+
+    #[test]
+    fn generated_model_names_never_shadow_user_models() {
+        let mut s = single(ComponentKind::VoltageSwitch);
+        add_text_block(&mut s, p(0, 9), ".model sw_S1 SW VT=2", TextOrigin::User);
+        assert_eq!(
+            body(&s),
+            [
+                "S1 a 0 0 0 sw_S1_2 OFF",
+                ".model sw_S1_2 SW VT=0.5 VH=0 RON=1 ROFF=1meg"
+            ]
+        );
     }
 
     #[test]

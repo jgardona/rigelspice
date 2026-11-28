@@ -7,10 +7,14 @@ use thiserror::Error;
 use crate::geometry::GridPoint;
 use crate::schematic::designator::is_ground_name;
 use crate::schematic::edit::add_text_block;
-use crate::schematic::{NodeName, Schematic, TextOrigin};
+use crate::schematic::{ComponentParams, NodeName, Schematic, TextOrigin};
 
-use super::elements::{Model, ParsedElement, parse_element, parse_model};
+pub use super::elements::{ConvertOptions, PlacementHint};
+use super::elements::{
+    Model, ParsedElement, absorb_model, parse_element, parse_model, parse_opamp_subcircuit,
+};
 use super::layout;
+use super::names;
 use super::reader::{Line, read};
 
 /// Summary of an import, shown to the user.
@@ -52,20 +56,189 @@ fn nodes_ok(nodes: &[String]) -> bool {
         .all(|n| is_ground_name(n) || NodeName::new(n).is_ok())
 }
 
+/// Why an element line did not become a symbol.
+fn verbatim_reason(text: &str, models: &HashMap<String, Model>) -> &'static str {
+    let transistor = text.starts_with(['q', 'Q', 'm', 'M']);
+    let names_a_model = text
+        .split_whitespace()
+        .any(|word| models.contains_key(&word.to_ascii_lowercase()));
+    if transistor && !names_a_model {
+        "its model is not in the netlist, kept as text"
+    } else {
+        "not supported as a symbol, kept as text"
+    }
+}
+
+/// The model types that components can refer to.
+const MODEL_TYPES: [&str; 7] = ["SW", "CSW", "D", "NPN", "PNP", "NMOS", "PMOS"];
+
+/// Whether `text` mentions the name `name` as a word.
+fn mentions(text: &str, name: &str) -> bool {
+    let identifiers = text.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'));
+    // Model names may also hold characters such as `-` or `.`.
+    let words = text.split(|c: char| c.is_whitespace() || "(),={}@[]".contains(c));
+    identifiers
+        .chain(words)
+        .any(|word| word.eq_ignore_ascii_case(name))
+}
+
+/// The words of a controlled element line after its output nodes, where it names the sources
+/// that control it.
+fn control_words(text: &str) -> impl Iterator<Item = &str> {
+    text.split(|c: char| c.is_whitespace() || "(),={}".contains(c))
+        .filter(|w| !w.is_empty())
+        .skip(3)
+}
+
+/// Whether the element line `text`, of one of the `letters`, names `source` as a control.
+fn controlled_by(text: &str, letters: &str, source: &str) -> bool {
+    text.chars()
+        .next()
+        .is_some_and(|c| letters.contains(c.to_ascii_lowercase()))
+        && control_words(text).any(|w| w.eq_ignore_ascii_case(source))
+}
+
+/// Turns the zero-volt source that controls a current-controlled source into the control
+/// terminals of that component. A current-controlled source without such a source stays text.
+///
+/// A source qualifies when it is a zero DC value only, exactly one `F` or `H` line names it, and
+/// in a foreign netlist no `W` line does. In a RigelSpice file it must also have no placement.
+fn merge_sense_sources(
+    lines: &[Line],
+    options: &ConvertOptions,
+    parsed: &mut [Option<ParsedElement>],
+    absorbed: &mut HashSet<usize>,
+    notes: &mut Vec<String>,
+) {
+    let element_text = |line: &Line| match line {
+        Line::Element { text, .. } => Some(text.clone()),
+        _ => None,
+    };
+    let texts: Vec<String> = lines.iter().filter_map(element_text).collect();
+    let controlled: Vec<(usize, String)> = parsed
+        .iter()
+        .enumerate()
+        .filter_map(|(i, p)| Some((i, p.as_ref()?.control.clone()?)))
+        .collect();
+    for (i, control) in controlled {
+        let source = parsed.iter().position(|p| {
+            p.as_ref().is_some_and(|p| {
+                p.designator.eq_ignore_case(&control)
+                    && matches!(&p.params, ComponentParams::DcVoltageSource(v)
+                        if v.dc.numeric() == Some(0.0))
+            })
+        });
+        let users = texts
+            .iter()
+            .filter(|t| controlled_by(t, "fh", &control))
+            .count();
+        let shared = options.foreign && texts.iter().any(|t| controlled_by(t, "w", &control));
+        let placed = !options.foreign && options.hints.contains_key(&control.to_ascii_lowercase());
+        match source.filter(|_| users == 1 && !shared && !placed) {
+            Some(j) => {
+                if let Some(source) = parsed[j].take() {
+                    absorbed.insert(j);
+                    if let Some(element) = parsed[i].as_mut() {
+                        element.nodes.extend(source.nodes);
+                        element.params.set_sense(Some(source.designator));
+                    }
+                }
+            }
+            None => {
+                if let Some(element) = parsed[i].take() {
+                    notes.push(format!(
+                        "{}: its control source is not a dedicated zero-volt source, kept as text",
+                        element.designator
+                    ));
+                }
+            }
+        }
+    }
+}
+
+/// Consumes the subcircuit of each op-amp that nothing else mentions; an op-amp whose
+/// subcircuit is also used elsewhere stays text.
+fn absorb_op_amps(
+    lines: &[Line],
+    parsed: &mut [Option<ParsedElement>],
+    absorbed: &mut HashSet<usize>,
+    notes: &mut Vec<String>,
+) {
+    let op_amps: Vec<(usize, String)> = parsed
+        .iter()
+        .enumerate()
+        .filter_map(|(i, p)| {
+            let p = p.as_ref()?;
+            matches!(p.params, ComponentParams::OpAmp(_)).then_some((i, p.model.clone()?))
+        })
+        .collect();
+    for (i, name) in op_amps {
+        let mut block = None;
+        let mut used_elsewhere = false;
+        for (j, line) in lines.iter().enumerate() {
+            match line {
+                _ if j == i => {}
+                Line::Block { raw, .. }
+                    if parse_opamp_subcircuit(raw)
+                        .is_some_and(|(n, _)| n.eq_ignore_ascii_case(&name)) =>
+                {
+                    used_elsewhere |= block.replace(j).is_some();
+                }
+                Line::Element { text, .. } | Line::Directive { text, .. } => {
+                    used_elsewhere |= mentions(text, &name);
+                }
+                Line::Block { raw, .. } => used_elsewhere |= mentions(raw, &name),
+                _ => {}
+            }
+        }
+        match block.filter(|_| !used_elsewhere) {
+            Some(j) => {
+                absorbed.insert(j);
+            }
+            None => {
+                if let Some(element) = parsed[i].take() {
+                    notes.push(format!(
+                        "{}: its subcircuit is used elsewhere, kept as text",
+                        element.designator
+                    ));
+                }
+            }
+        }
+    }
+}
+
 /// Splits logical lines into placeable elements and verbatim text.
 ///
-/// Annotation lines are ignored here. A switch model is consumed only when every switch using
-/// it maps cleanly and no other line refers to it; otherwise the model and all its users are
-/// kept verbatim.
-pub fn convert(lines: &[Line], taken_designators: &HashSet<String>) -> Converted {
-    // Models.
+/// Annotation lines are ignored here. A `.model` line is consumed only when every element using
+/// it can hold its values and no other line mentions it. Otherwise the model line is kept; the
+/// switches using it are then kept verbatim too, while diodes and transistors stay symbols that
+/// refer to the model by name.
+pub fn convert(
+    lines: &[Line],
+    taken_designators: &HashSet<String>,
+    options: &ConvertOptions,
+) -> Converted {
+    // Models, and how often each name is defined.
     let mut models: HashMap<String, Model> = HashMap::new();
+    let mut definitions: HashMap<String, usize> = HashMap::new();
     for line in lines {
         if let Line::Directive { text, .. } = line
             && let Some(m) = parse_model(text)
-            && (m.kind == "SW" || m.kind == "CSW")
+            && MODEL_TYPES.contains(&m.kind.as_str())
         {
-            models.insert(m.name.to_ascii_lowercase(), m);
+            let key = m.name.to_ascii_lowercase();
+            *definitions.entry(key.clone()).or_default() += 1;
+            models.insert(key, m);
+        }
+    }
+
+    // Subcircuits that hold an op-amp.
+    let mut options = options.clone();
+    for line in lines {
+        if let Line::Block { raw, .. } = line
+            && let Some((name, params)) = parse_opamp_subcircuit(raw)
+        {
+            options.op_amps.insert(name.to_ascii_lowercase(), params);
         }
     }
 
@@ -79,7 +252,7 @@ pub fn convert(lines: &[Line], taken_designators: &HashSet<String>) -> Converted
     for line in lines {
         let result = match line {
             Line::Element { text, .. } => {
-                let p = parse_element(text, &models).filter(|p| nodes_ok(&p.nodes));
+                let p = parse_element(text, &models, &options).filter(|p| nodes_ok(&p.nodes));
                 match p {
                     Some(p) if !seen.insert(p.designator.as_str().to_ascii_lowercase()) => {
                         notes.push(format!(
@@ -96,47 +269,87 @@ pub fn convert(lines: &[Line], taken_designators: &HashSet<String>) -> Converted
         parsed.push(result);
     }
 
+    // Lines whose content became part of a component: sense sources and op-amp subcircuits.
+    let mut absorbed_lines: HashSet<usize> = HashSet::new();
+    merge_sense_sources(
+        lines,
+        &options,
+        &mut parsed,
+        &mut absorbed_lines,
+        &mut notes,
+    );
+    absorb_op_amps(lines, &mut parsed, &mut absorbed_lines, &mut notes);
+
     // Which models can be consumed?
     let mut users: HashMap<String, Vec<usize>> = HashMap::new();
     for (i, p) in parsed.iter().enumerate() {
-        if let Some(model) = p.as_ref().and_then(|p| p.model.as_ref()) {
+        if let Some(model) = p
+            .as_ref()
+            .filter(|p| !matches!(p.params, ComponentParams::OpAmp(_)))
+            .and_then(|p| p.model.as_ref())
+        {
             users.entry(model.to_ascii_lowercase()).or_default().push(i);
         }
     }
     let mut consumed: HashSet<String> = HashSet::new();
     for (name, user_indices) in &users {
-        let mut referenced_elsewhere = false;
-        for (i, line) in lines.iter().enumerate() {
+        let Some(model) = models.get(name) else {
+            continue;
+        };
+        let referenced_elsewhere = lines.iter().enumerate().any(|(i, line)| {
             if user_indices.contains(&i) {
-                continue;
+                return false;
             }
-            let text = match line {
-                Line::Element { text, .. } | Line::Directive { text, .. } => text.as_str(),
-                Line::Block { raw, .. } => raw.as_str(),
-                _ => continue,
-            };
-            if let Line::Directive { text: t, .. } = line
-                && parse_model(t).is_some_and(|m| m.name.eq_ignore_ascii_case(name))
-            {
-                continue;
+            match line {
+                Line::Directive { text, .. }
+                    if parse_model(text).is_some_and(|m| m.name.eq_ignore_ascii_case(name)) =>
+                {
+                    false
+                }
+                Line::Element { text, .. } | Line::Directive { text, .. } => mentions(text, name),
+                Line::Block { raw, .. } => mentions(raw, name),
+                _ => false,
             }
-            let mentions = text
-                .split(|c: char| !(c.is_ascii_alphanumeric() || c == '_'))
-                .any(|word| word.eq_ignore_ascii_case(name));
-            if mentions {
-                referenced_elsewhere = true;
-                break;
-            }
+        });
+        if referenced_elsewhere {
+            continue;
         }
-        if !referenced_elsewhere {
+        // Every user must be able to hold the model's values.
+        let mut absorbed = Vec::new();
+        let all_fit = user_indices.iter().all(|&i| {
+            let Some(element) = parsed[i].as_ref() else {
+                return false;
+            };
+            if element.params.model_type().is_none() {
+                // A switch was only parsed because its model fits it.
+                return true;
+            }
+            if definitions.get(name) != Some(&1) {
+                return false;
+            }
+            match absorb_model(&element.params, model) {
+                Some(params) => {
+                    absorbed.push((i, params));
+                    true
+                }
+                None => false,
+            }
+        });
+        if all_fit {
             consumed.insert(name.clone());
+            for (i, params) in absorbed {
+                if let Some(element) = parsed[i].as_mut() {
+                    element.params = params;
+                }
+            }
         }
     }
     for p in parsed.iter_mut() {
         let keep = p.as_ref().is_none_or(|p| {
-            p.model
-                .as_ref()
-                .is_none_or(|m| consumed.contains(&m.to_ascii_lowercase()))
+            p.params.switch_state().is_none()
+                || p.model
+                    .as_ref()
+                    .is_none_or(|m| consumed.contains(&m.to_ascii_lowercase()))
         });
         if !keep && let Some(el) = p.take() {
             notes.push(format!(
@@ -148,7 +361,10 @@ pub fn convert(lines: &[Line], taken_designators: &HashSet<String>) -> Converted
 
     // Second pass: build the output.
     let mut converted = Converted::default();
-    for (line, p) in lines.iter().zip(parsed) {
+    for (i, (line, p)) in lines.iter().zip(parsed).enumerate() {
+        if p.is_none() && absorbed_lines.contains(&i) {
+            continue;
+        }
         match (line, p) {
             (_, Some(el)) => {
                 converted.report.placed_elements += 1;
@@ -157,7 +373,7 @@ pub fn convert(lines: &[Line], taken_designators: &HashSet<String>) -> Converted
             (Line::Element { text, raw, .. }, None) => {
                 let first = text.split_whitespace().next().unwrap_or("?");
                 if !notes.iter().any(|n| n.starts_with(&format!("{first}:"))) {
-                    notes.push(format!("{first}: not supported as a symbol, kept as text"));
+                    notes.push(format!("{first}: {}", verbatim_reason(text, &models)));
                 }
                 converted.report.verbatim_lines += 1;
                 converted.verbatim.push(raw.clone());
@@ -182,6 +398,23 @@ pub fn convert(lines: &[Line], taken_designators: &HashSet<String>) -> Converted
     converted
 }
 
+/// The options for a hand-written netlist, with the parameters it defines.
+fn foreign_options(lines: &[Line]) -> ConvertOptions {
+    let params = lines
+        .iter()
+        .filter_map(|line| match line {
+            Line::Directive { text, .. } => Some(names::param_names(text)),
+            _ => None,
+        })
+        .flatten()
+        .collect();
+    ConvertOptions {
+        foreign: true,
+        params,
+        ..ConvertOptions::default()
+    }
+}
+
 /// Imports a netlist without RigelSpice drawing data.
 ///
 /// # Errors
@@ -193,7 +426,11 @@ pub fn import(text: &str) -> Result<(Schematic, ImportReport), ImportError> {
     }
     let netlist = read(text);
     let mut schematic = Schematic::new(netlist.title.clone());
-    let mut converted = convert(&netlist.lines, &HashSet::new());
+    let mut converted = convert(
+        &netlist.lines,
+        &HashSet::new(),
+        &foreign_options(&netlist.lines),
+    );
     if netlist.after_end > 0 {
         converted.report.notes.push(format!(
             "{} line(s) after .end were ignored",
@@ -212,6 +449,7 @@ pub fn import(text: &str) -> Result<(Schematic, ImportReport), ImportError> {
             TextOrigin::Imported,
         );
     }
+    names::normalize_sense_names(&mut schematic);
     Ok((schematic, converted.report))
 }
 

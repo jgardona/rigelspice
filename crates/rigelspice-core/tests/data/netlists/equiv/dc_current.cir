@@ -1,0 +1,7 @@
+hand-written dc current reference
+I1 0 a DC 1m
+R1 a 0 1k
+R2 a b 1k
+R3 b 0 1k
+.dc I1 0 2m 0.25m
+.end

@@ -1,0 +1,6 @@
+hand-written piecewise-linear voltage reference
+V1 in 0 PWL(0 0 1m 5)
+R1 in out 1k
+C1 out 0 100n
+.tran 5u 3m
+.end

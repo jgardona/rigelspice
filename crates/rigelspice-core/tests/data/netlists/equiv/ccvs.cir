@@ -1,0 +1,8 @@
+hand-written current-controlled voltage source reference
+V1 in 0 DC 1
+R1 in s 1k
+H1 out 0 V_H1 1k
+V_H1 s 0 DC 0
+R2 out 0 1k
+.dc V1 0 2 0.5
+.end

@@ -1,0 +1,25 @@
+semiconductor import: built-in, shared and external models, separate bulk
+V1 in 0 DC 0 SIN(0 5 1k)
+V2 vcc 0 DC 12
+V3 sub 0 DC -1
+R1 in a 1k
+* two diodes sharing a model the popup can hold
+D1 a 0 dshared
+D2 0 a dshared
+R2 in b 1k
+D3 b 0 dext
+R3 vcc c 4.7k
+R4 vcc base 470k
+Q1 c base 0 qn
+R5 vcc d 1k
+M1 d vcc s sub nm W=20u L=2u
+R6 s 0 100
+R7 vcc e 1k
+M2 e vcc 0 0 nbody
+.model dshared D(IS=2e-14 RS=1)
+.model dext D(IS=1e-14 EG=1.11)
+.model qn NPN(BF=80 IS=1e-15)
+.model nm NMOS(LEVEL=1 VTO=1 KP=100u)
+.model nbody NMOS(VTO=0.8 KP=50u GAMMA=0.4)
+.tran 10u 2m
+.end

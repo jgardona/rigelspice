@@ -1,0 +1,7 @@
+hand-written behavioral voltage source reference
+V1 a 0 DC 2
+V2 b 0 DC 4
+B1 out 0 V=v(a)*v(b) + v(a,b)
+R1 out 0 1k
+.dc V1 0 2 0.5
+.end

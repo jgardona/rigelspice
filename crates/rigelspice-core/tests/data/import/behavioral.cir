@@ -1,0 +1,12 @@
+behavioral source import
+V1 a 0 DC 2
+V2 b 0 DC 4
+B1 m 0 V=v(a)*v(b)
+R1 m 0 1k
+B2 0 n I = v(a,b) < 0 ? 1m : 2m
+R2 n 0 1k
+B3 p 0 v = i(V1)*1k + v(m)
+R3 p 0 1k
+R4 a 0 1k
+.dc V1 0 2 0.5
+.end

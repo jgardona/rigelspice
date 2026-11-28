@@ -1,0 +1,12 @@
+hand-written common-emitter amplifier reference
+V1 vcc 0 DC 12
+V2 in 0 DC 0 AC 1 0 SIN(0 10m 1k 0 0 0)
+C1 in b 1u
+R1 vcc b 47k
+R2 b 0 10k
+R3 vcc c 4.7k
+R4 e 0 1k
+Q1 c b e qref
+.model qref NPN(IS=10f BF=100 BR=1)
+.ac dec 10 10 1meg
+.end

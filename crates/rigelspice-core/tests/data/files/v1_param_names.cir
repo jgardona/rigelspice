@@ -1,0 +1,26 @@
+parameter names
+*@rigel {"format":"rigelspice","version":1}
+*@rigel {"at":[20,0],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[10,0],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[30,0],"c":"S1","mir":false,"rot":0}
+*@rigel {"at":[0,0],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[22,0],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[32,0],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[0,2],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[28,2],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[32,2],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[0,-2],"l":"in"}
+*@rigel {"at":[8,0],"l":"in"}
+*@rigel {"at":[12,0],"l":"out"}
+*@rigel {"at":[18,0],"l":"out"}
+*@rigel {"at":[28,0],"l":"out"}
+R1 in out rval
+C1 out 0 cval
+V1 in 0 DC 1
+S1 out 0 0 0 sw_S1 OFF
+.model sw_S1 SW(VT=0.5 VH=0 RON=1 ROFF=offval)
+*@rigel {"at":[0,15],"text_begin":1}
+.param rval=2k cval=1u offval=1meg
+.tran 10u 2m
+*@rigel {"text_end":1}
+.end

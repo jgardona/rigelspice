@@ -24,6 +24,9 @@ pub enum NameError {
     /// The node name contains a character ngspice does not accept in node names.
     #[error("node name '{0}' contains whitespace or one of ( ) = ,")]
     InvalidNodeName(String),
+    /// A device model name is empty or contains a character that ends a name.
+    #[error("model name '{0}' must not be empty or contain spaces or any of ( ) = , {{ }} ;")]
+    InvalidModelName(String),
     /// The node name is reserved for ground.
     #[error("'{0}' is reserved for ground; use a ground symbol instead")]
     ReservedNodeName(String),

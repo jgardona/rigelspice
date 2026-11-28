@@ -1,0 +1,17 @@
+controlled source import with dedicated sense sources
+V1 in 0 DC 1
+R1 in a 1k
+Vs1 a 0 DC 0
+F1 0 f Vs1 2
+R2 f 0 1k
+R3 in b 1k
+H1 h 0 Vs2 1k
+Vs2 b 0 0
+R4 h 0 1k
+E1 e 0 in 0 3
+R5 e 0 1k
+G1 0 g in 0 2m
+R6 g 0 1k
+.save v(f) v(h) v(e) v(g) i(vs1) i(vs2)
+.dc V1 0 2 0.5
+.end

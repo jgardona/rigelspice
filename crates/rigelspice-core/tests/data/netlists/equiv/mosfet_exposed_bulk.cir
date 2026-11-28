@@ -1,0 +1,9 @@
+hand-written nmos with separate bulk reference
+V1 sup 0 DC 5
+V2 g 0 DC 0
+V3 sub 0 DC -1
+R1 sup d 1k
+M1 d g 0 sub nref W=10u L=1u
+.model nref NMOS(LEVEL=1 VTO=1 KP=200u LAMBDA=0)
+.dc V2 0 5 0.25
+.end

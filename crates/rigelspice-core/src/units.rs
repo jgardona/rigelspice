@@ -26,6 +26,14 @@ impl Value {
         self.0.is_empty()
     }
 
+    /// Returns `true` when the value is a bare parameter name such as `rload`: neither a number
+    /// nor a brace expression, an ASCII letter or `_` followed by letters, digits or `_`.
+    pub fn is_name(&self) -> bool {
+        let mut chars = self.0.chars();
+        matches!(chars.next(), Some(c) if c.is_ascii_alphabetic() || c == '_')
+            && chars.all(|c| c.is_ascii_alphanumeric() || c == '_')
+    }
+
     /// Returns `true` when the value is a brace expression such as `{rload}` or `{2*rload}`.
     pub fn is_brace_expression(&self) -> bool {
         self.0.starts_with('{') && self.0.ends_with('}') && braces_balanced(&self.0)
@@ -200,6 +208,16 @@ mod tests {
 
     fn close(a: f64, b: f64) -> bool {
         (a - b).abs() <= 1e-12 * b.abs().max(1.0)
+    }
+
+    #[test]
+    fn parameter_names() {
+        for text in ["rload", "_x", "R_1"] {
+            assert!(Value::new(text).is_name(), "{text}");
+        }
+        for text in ["", "1k", "1meg", "{rload}", "a-b", "-a", "a b"] {
+            assert!(!Value::new(text).is_name(), "{text}");
+        }
     }
 
     #[test]

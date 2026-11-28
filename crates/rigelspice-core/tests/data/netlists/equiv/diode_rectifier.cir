@@ -1,0 +1,7 @@
+hand-written half-wave rectifier reference
+V1 in 0 DC 0 AC 1 0 SIN(0 5 1k 0 0 0)
+D1 in out dref
+R1 out 0 1k
+.model dref D(IS=10f RS=0 N=1 CJO=0 TT=0)
+.tran 10u 3m
+.end

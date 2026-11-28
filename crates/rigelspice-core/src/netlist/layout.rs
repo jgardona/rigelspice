@@ -72,7 +72,7 @@ pub fn place(
             params: element.params,
         };
         let terminals: Vec<(GridPoint, GridPoint)> = component
-            .kind()
+            .params
             .terminals()
             .iter()
             .map(|t| (position + t.offset, outward(t.offset)))

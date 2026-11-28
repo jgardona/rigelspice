@@ -1,0 +1,16 @@
+hand-written diode, zener, schottky and led reference
+V1 in 0 DC 0
+R1 in a 100
+D1 a 0 dsi
+R2 in z 100
+D2 0 z dzener
+R3 in s 100
+D3 s 0 dschottky
+R4 in l 100
+D4 l 0 dled
+.model dsi D(IS=10f RS=0 N=1 CJO=0 TT=0)
+.model dzener D(IS=10f RS=0 N=1 CJO=0 TT=0 BV=5.1 IBV=1m)
+.model dschottky D(IS=1u RS=0.5 N=1.05 CJO=0 TT=0)
+.model dled D(IS=1e-20 RS=2 N=2 CJO=0 TT=0)
+.dc V1 0 10 0.25
+.end

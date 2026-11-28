@@ -1,54 +1,243 @@
-//! The component bar on the right (FR-007, FR-008).
+//! The component panel on the right: every component and tool as an icon, in named groups
+//! (feature 002, FR-001 to FR-008; contracts/ui.md).
 
-use eframe::egui::{self, Sense, Ui};
+use eframe::egui::{self, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
 use rigelspice_core::schematic::ComponentKind;
 
 use super::canvas::PlaceKind;
 use super::canvas::interaction::{CanvasState, Tool, ToolState};
+use super::icons;
 
-/// Items offered by the bar, in display order.
-pub fn items() -> Vec<PlaceKind> {
-    ComponentKind::ALL
-        .iter()
-        .map(|&k| PlaceKind::Component(k))
-        .chain(std::iter::once(PlaceKind::TextBlock))
-        .collect()
+/// Side of a panel button, in points.
+pub const BUTTON_SIZE: f32 = 40.0;
+
+/// Gap between panel buttons, in points.
+const GAP: f32 = 4.0;
+
+/// A tool that places nothing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ToolKind {
+    /// Select, move and open.
+    Select,
+    /// Draw wires.
+    Wire,
+    /// Place node labels.
+    Label,
 }
 
-/// Shows the bar. Clicking an item selects the place tool; dragging it onto the canvas places
-/// it where it is dropped.
-pub fn show(ui: &mut Ui, canvas: &mut CanvasState) {
-    ui.heading("Components");
-    ui.separator();
-    egui::ScrollArea::vertical().show(ui, |ui| {
-        for kind in items() {
-            let selected = matches!(&canvas.tool.0, Tool::Place { kind: k, .. } if *k == kind);
-            let response = ui
-                .selectable_label(selected, kind.label())
-                .interact(Sense::click_and_drag())
-                .on_hover_text("Click, then click on the canvas; or drag onto the canvas");
-            response.dnd_set_drag_payload(kind);
-            if response.clicked() {
-                if selected {
+/// An entry of the panel.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PanelItem {
+    /// Switches the canvas tool.
+    Tool(ToolKind),
+    /// Places something, by click or drag.
+    Place(PlaceKind),
+}
+
+impl PanelItem {
+    /// The name shown in the tooltip and given to assistive technology.
+    pub fn name(self) -> &'static str {
+        match self {
+            PanelItem::Tool(ToolKind::Select) => "Select",
+            PanelItem::Tool(ToolKind::Wire) => "Wire",
+            PanelItem::Tool(ToolKind::Label) => "Node Label",
+            PanelItem::Place(kind) => kind.label(),
+        }
+    }
+
+    /// The keyboard shortcut, if the item has one.
+    pub fn shortcut(self) -> Option<&'static str> {
+        match self {
+            PanelItem::Tool(ToolKind::Select) => Some("Esc"),
+            PanelItem::Tool(ToolKind::Wire) => Some("W"),
+            PanelItem::Tool(ToolKind::Label) => Some("L"),
+            PanelItem::Place(_) => None,
+        }
+    }
+
+    /// The tooltip: the name and the shortcut.
+    pub fn tooltip(self) -> String {
+        match self.shortcut() {
+            Some(key) => format!("{} ({key})", self.name()),
+            None => self.name().to_owned(),
+        }
+    }
+
+    /// Whether the canvas tool is the one this item stands for.
+    pub fn is_active(self, tool: &Tool) -> bool {
+        match (self, tool) {
+            (PanelItem::Tool(ToolKind::Select), Tool::Select)
+            | (PanelItem::Tool(ToolKind::Wire), Tool::Wire { .. })
+            | (PanelItem::Tool(ToolKind::Label), Tool::Label) => true,
+            (PanelItem::Place(wanted), Tool::Place { kind, .. }) => wanted == *kind,
+            _ => false,
+        }
+    }
+
+    /// Makes the canvas use this item. Choosing the placed item again returns to Select.
+    fn choose(self, canvas: &mut CanvasState) {
+        match self {
+            PanelItem::Tool(ToolKind::Select) => canvas.tool = ToolState(Tool::Select),
+            PanelItem::Tool(ToolKind::Wire) => {
+                canvas.tool = ToolState(Tool::Wire { points: Vec::new() });
+            }
+            PanelItem::Tool(ToolKind::Label) => canvas.tool = ToolState(Tool::Label),
+            PanelItem::Place(kind) => {
+                if self.is_active(&canvas.tool.0) {
                     canvas.tool = ToolState(Tool::Select);
                 } else {
                     canvas.start_placing(kind);
                 }
             }
         }
-        ui.separator();
-        ui.label("Tools");
-        let wire = matches!(canvas.tool.0, Tool::Wire { .. });
-        if ui.selectable_label(wire, "Wire (W)").clicked() {
-            canvas.tool = ToolState(Tool::Wire { points: Vec::new() });
+    }
+}
+
+/// A named group of panel items.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PanelGroup {
+    /// Select, wire, node label and text block.
+    Tools,
+    /// Passive elements and ground.
+    Passives,
+    /// Independent and behavioral sources.
+    Sources,
+    /// Diodes and transistors.
+    Semiconductors,
+    /// Controlled sources, switches and the op-amp.
+    Controlled,
+}
+
+/// The group of a component kind and its position within the group.
+fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
+    use PanelGroup::*;
+    match kind {
+        ComponentKind::Resistor => (Passives, 0),
+        ComponentKind::Capacitor => (Passives, 1),
+        ComponentKind::Inductor => (Passives, 2),
+        ComponentKind::Ground => (Passives, 3),
+        ComponentKind::DcVoltageSource => (Sources, 0),
+        ComponentKind::AcVoltageSource => (Sources, 1),
+        ComponentKind::PulseVoltageSource => (Sources, 2),
+        ComponentKind::PwlVoltageSource => (Sources, 3),
+        ComponentKind::DcCurrentSource => (Sources, 4),
+        ComponentKind::AcCurrentSource => (Sources, 5),
+        ComponentKind::PulseCurrentSource => (Sources, 6),
+        ComponentKind::PwlCurrentSource => (Sources, 7),
+        ComponentKind::BehavioralVoltageSource => (Sources, 8),
+        ComponentKind::BehavioralCurrentSource => (Sources, 9),
+        ComponentKind::Vcvs => (Controlled, 0),
+        ComponentKind::Vccs => (Controlled, 1),
+        ComponentKind::Cccs => (Controlled, 2),
+        ComponentKind::Ccvs => (Controlled, 3),
+        ComponentKind::OpAmp => (Controlled, 6),
+        ComponentKind::VoltageSwitch => (Controlled, 4),
+        ComponentKind::CurrentSwitch => (Controlled, 5),
+        ComponentKind::Diode => (Semiconductors, 0),
+        ComponentKind::ZenerDiode => (Semiconductors, 1),
+        ComponentKind::SchottkyDiode => (Semiconductors, 2),
+        ComponentKind::Led => (Semiconductors, 3),
+        ComponentKind::Npn => (Semiconductors, 4),
+        ComponentKind::Pnp => (Semiconductors, 5),
+        ComponentKind::Nmos => (Semiconductors, 6),
+        ComponentKind::Pmos => (Semiconductors, 7),
+    }
+}
+
+impl PanelGroup {
+    /// Every group, in display order.
+    pub const ALL: [PanelGroup; 5] = [
+        PanelGroup::Tools,
+        PanelGroup::Passives,
+        PanelGroup::Sources,
+        PanelGroup::Semiconductors,
+        PanelGroup::Controlled,
+    ];
+
+    /// The heading of the group.
+    pub fn title(self) -> &'static str {
+        match self {
+            PanelGroup::Tools => "Tools",
+            PanelGroup::Passives => "Passives",
+            PanelGroup::Sources => "Sources",
+            PanelGroup::Semiconductors => "Semiconductors",
+            PanelGroup::Controlled => "Controlled",
         }
-        let label = matches!(canvas.tool.0, Tool::Label);
-        if ui.selectable_label(label, "Node Label (L)").clicked() {
-            canvas.tool = ToolState(Tool::Label);
+    }
+
+    /// The items of the group, in display order.
+    pub fn items(self) -> Vec<PanelItem> {
+        if self == PanelGroup::Tools {
+            return vec![
+                PanelItem::Tool(ToolKind::Select),
+                PanelItem::Tool(ToolKind::Wire),
+                PanelItem::Tool(ToolKind::Label),
+                PanelItem::Place(PlaceKind::TextBlock),
+            ];
         }
-        let select = matches!(canvas.tool.0, Tool::Select);
-        if ui.selectable_label(select, "Select (Esc)").clicked() {
-            canvas.tool = ToolState(Tool::Select);
-        }
-    });
+        let mut kinds: Vec<(u8, ComponentKind)> = ComponentKind::ALL
+            .into_iter()
+            .filter_map(|kind| {
+                let (group, position) = slot(kind);
+                (group == self).then_some((position, kind))
+            })
+            .collect();
+        kinds.sort_by_key(|&(position, _)| position);
+        kinds
+            .into_iter()
+            .map(|(_, kind)| PanelItem::Place(PlaceKind::Component(kind)))
+            .collect()
+    }
+}
+
+/// One icon button. Clicking chooses the item; a placeable item can also be dragged onto the
+/// canvas.
+fn button(ui: &mut Ui, canvas: &mut CanvasState, item: PanelItem) {
+    let (rect, response) =
+        ui.allocate_exact_size(vec2(BUTTON_SIZE, BUTTON_SIZE), Sense::click_and_drag());
+    if let PanelItem::Place(kind) = item {
+        response.dnd_set_drag_payload(kind);
+    }
+    if response.clicked() {
+        item.choose(canvas);
+    }
+    let selected = item.is_active(&canvas.tool.0);
+    response
+        .widget_info(|| WidgetInfo::selected(Role::Button, ui.is_enabled(), selected, item.name()));
+    if ui.is_rect_visible(rect) {
+        // The theme's widget colors keep the icon legible in every state (FR-007).
+        let visuals = ui.style().interact_selectable(&response, selected);
+        ui.painter().rect(
+            rect,
+            visuals.corner_radius,
+            visuals.weak_bg_fill,
+            visuals.bg_stroke,
+            StrokeKind::Inside,
+        );
+        icons::draw(ui.painter(), rect, item, visuals.fg_stroke.color);
+    }
+    response.on_hover_text(item.tooltip());
+}
+
+/// Shows the panel.
+pub fn show(ui: &mut Ui, canvas: &mut CanvasState) {
+    ui.heading("Components");
+    ui.separator();
+    egui::ScrollArea::vertical()
+        .auto_shrink([false, false])
+        .show(ui, |ui| {
+            for group in PanelGroup::ALL {
+                let items = group.items();
+                if items.is_empty() {
+                    continue;
+                }
+                ui.label(group.title());
+                ui.horizontal_wrapped(|ui| {
+                    ui.spacing_mut().item_spacing = vec2(GAP, GAP);
+                    for item in items {
+                        button(ui, canvas, item);
+                    }
+                });
+            }
+        });
 }

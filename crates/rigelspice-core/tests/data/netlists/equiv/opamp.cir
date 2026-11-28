@@ -1,0 +1,12 @@
+hand-written ideal op-amp reference
+V1 in 0 DC 0 AC 1 0 SIN(0 0.1 1k 0 0 0)
+R1 in inv 1k
+R2 inv out 10k
+X1 0 inv out amp
+.subckt amp inp inn out
+Rin inp inn 10meg
+E1 int 0 inp inn 100k
+Rout int out 10
+.ends amp
+.tran 10u 3m
+.end

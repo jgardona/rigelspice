@@ -1,0 +1,193 @@
+//! Feature 002, US1: the icon component panel (contracts/ui.md, "Component panel").
+
+mod common;
+
+use common::{Fixture, fixture, fixture_with_size};
+use eframe::egui::accesskit::Toggled;
+use eframe::egui::{self, Key, Modifiers, Rect, vec2};
+use egui_kittest::kittest::{NodeT, Queryable};
+use rigelspice::ui::canvas::{PlaceKind, Tool};
+use rigelspice::ui::component_bar::{PanelGroup, PanelItem};
+use rigelspice_core::geometry::GridPoint;
+use rigelspice_core::schematic::ComponentKind;
+
+/// Every item of the panel, in display order.
+fn all_items() -> Vec<PanelItem> {
+    PanelGroup::ALL.iter().flat_map(|g| g.items()).collect()
+}
+
+fn rect_of(f: &Fixture, name: &str) -> Rect {
+    f.harness.get_by_label(name).rect()
+}
+
+/// The names of the items shown as selected.
+fn selected(f: &Fixture) -> Vec<&'static str> {
+    all_items()
+        .into_iter()
+        .map(PanelItem::name)
+        .filter(|name| {
+            let node = f.harness.get_by_label(name);
+            node.accesskit_node().toggled() == Some(Toggled::True)
+        })
+        .collect()
+}
+
+fn click_item(f: &mut Fixture, name: &str) {
+    let center = rect_of(f, name).center();
+    f.click_at(center);
+}
+
+#[test]
+fn every_kind_is_offered_exactly_once() {
+    let items = all_items();
+    for kind in ComponentKind::ALL {
+        let wanted = PanelItem::Place(PlaceKind::Component(kind));
+        assert_eq!(
+            items.iter().filter(|i| **i == wanted).count(),
+            1,
+            "{kind:?}"
+        );
+    }
+    assert_eq!(items.len(), ComponentKind::ALL.len() + 4, "plus 4 tools");
+}
+
+#[test]
+fn items_are_icons_with_accessible_names_under_group_headings() {
+    let f = fixture();
+    for group in PanelGroup::ALL {
+        let shown = f.harness.query_by_label(group.title()).is_some();
+        assert_eq!(shown, !group.items().is_empty(), "{}", group.title());
+    }
+    for item in all_items() {
+        let rect = rect_of(&f, item.name());
+        assert_eq!(rect.size(), vec2(40.0, 40.0), "{}", item.name());
+    }
+    // No written names beside the icons: each name belongs to its button only.
+    assert_eq!(f.harness.query_all_by_label("Resistor").count(), 1);
+}
+
+#[test]
+fn groups_are_in_order_and_items_wrap_four_per_row() {
+    let f = fixture();
+    let names: Vec<&str> = PanelGroup::Tools
+        .items()
+        .into_iter()
+        .map(PanelItem::name)
+        .collect();
+    assert_eq!(names, ["Select", "Wire", "Node Label", "Text Block"]);
+    let tops: Vec<f32> = names.iter().map(|n| rect_of(&f, n).top()).collect();
+    assert!(tops.iter().all(|&y| y == tops[0]), "one row: {tops:?}");
+    assert!(rect_of(&f, "Resistor").top() > tops[0]);
+}
+
+#[test]
+fn all_items_are_visible_without_scrolling_at_1280_by_720() {
+    let f = fixture_with_size(1280.0, 720.0);
+    // The status bar takes the bottom of the window.
+    let window = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1280.0, 695.0));
+    assert_eq!(all_items().len(), 33, "29 components and 4 tools (SC-001)");
+    for item in all_items() {
+        let rect = rect_of(&f, item.name());
+        assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
+    }
+}
+
+#[test]
+fn click_then_canvas_click_places_the_component() {
+    let mut f = fixture();
+    click_item(&mut f, "Capacitor");
+    assert_eq!(selected(&f), ["Capacitor"]);
+    let at = GridPoint::new(14, 10);
+    let pos = f.grid_to_screen(at);
+    f.click_at(pos);
+    let c = f.app().doc.schematic.component_by_designator("C1");
+    assert_eq!(c.expect("C1 placed").position, at);
+}
+
+#[test]
+fn dragging_an_icon_places_the_component_where_dropped() {
+    let mut f = fixture();
+    let from = rect_of(&f, "Inductor").center();
+    let at = GridPoint::new(16, 12);
+    let to = f.grid_to_screen(at);
+    f.drag(from, to, Modifiers::NONE);
+    let l = f.app().doc.schematic.component_by_designator("L1");
+    assert_eq!(l.expect("L1 placed").position, at);
+}
+
+#[test]
+fn exactly_one_item_is_selected_and_it_follows_the_tool() {
+    let mut f = fixture();
+    assert_eq!(selected(&f), ["Select"]);
+    click_item(&mut f, "Resistor");
+    assert_eq!(selected(&f), ["Resistor"]);
+    click_item(&mut f, "Resistor");
+    assert_eq!(selected(&f), ["Select"], "clicking again cancels");
+    assert_eq!(f.app().canvas.tool.0, Tool::Select);
+    f.key(Key::W, Modifiers::NONE);
+    assert_eq!(selected(&f), ["Wire"]);
+    f.key(Key::L, Modifiers::NONE);
+    assert_eq!(selected(&f), ["Node Label"]);
+    f.key(Key::Escape, Modifiers::NONE);
+    assert_eq!(selected(&f), ["Select"]);
+    click_item(&mut f, "Wire");
+    assert_eq!(selected(&f), ["Wire"]);
+    click_item(&mut f, "Node Label");
+    assert_eq!(selected(&f), ["Node Label"]);
+    click_item(&mut f, "Select");
+    assert_eq!(selected(&f), ["Select"]);
+}
+
+#[test]
+fn a_focused_item_activates_from_the_keyboard() {
+    let mut f = fixture();
+    f.harness.get_by_label("Ground").focus();
+    f.frames(2);
+    f.key(Key::Enter, Modifiers::NONE);
+    assert_eq!(selected(&f), ["Ground"]);
+}
+
+#[test]
+fn hovering_shows_the_name_and_shortcut() {
+    let mut f = fixture();
+    for (name, tooltip) in [
+        ("Wire", "Wire (W)"),
+        ("Node Label", "Node Label (L)"),
+        ("Select", "Select (Esc)"),
+        ("Resistor", "Resistor"),
+    ] {
+        let before = f.harness.query_all_by_label(tooltip).count();
+        let center = rect_of(&f, name).center();
+        f.harness.event(egui::Event::PointerMoved(center));
+        f.frames(60);
+        assert!(
+            f.harness.query_all_by_label(tooltip).count() > before,
+            "{tooltip}"
+        );
+        // Move away so that the tooltip closes.
+        f.harness
+            .event(egui::Event::PointerMoved(egui::pos2(300.0, 500.0)));
+        f.frames(30);
+    }
+}
+
+#[test]
+fn the_last_item_is_reachable_in_the_smallest_window() {
+    let mut f = fixture_with_size(640.0, 420.0);
+    let last = all_items().last().expect("items").name();
+    let over = rect_of(&f, "Resistor").center();
+    f.harness.event(egui::Event::PointerMoved(over));
+    for _ in 0..20 {
+        f.harness.event(egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: vec2(0.0, -100.0),
+            phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Wheel,
+            modifiers: Modifiers::NONE,
+        });
+        f.frames(2);
+    }
+    f.frames(30);
+    let rect = rect_of(&f, last);
+    assert!(rect.bottom() <= 400.0 && rect.top() >= 0.0, "{rect:?}");
+}

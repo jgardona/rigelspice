@@ -1,13 +1,16 @@
 //! Drawing of schematic symbols, wires, labels, junctions and text-block frames (FR-011).
 
-use std::f32::consts::PI;
+mod controlled;
+mod passive;
+mod semiconductor;
+mod source;
 
 use eframe::egui::{
     Align2, Color32, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2,
 };
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
 use rigelspice_core::schematic::{
-    Component, ComponentKind, NodeLabel, TextBlock, TextOrigin, Wire,
+    Component, ComponentKind, ComponentParams, NodeLabel, TextBlock, TextOrigin, Wire,
 };
 
 use super::{View, gv};
@@ -74,20 +77,37 @@ pub fn orient(o: Orientation, v: Vec2) -> Vec2 {
     }
 }
 
-/// Draws in symbol-local grid units.
-struct Pen<'a> {
+/// Draws in symbol-local grid units, at any screen position and scale, so that the canvas and
+/// the component panel share one drawing of each symbol.
+pub struct Pen<'a> {
     painter: &'a Painter,
-    view: View,
-    canvas: Rect,
-    origin: Vec2,
+    origin: Pos2,
+    scale: f32,
     orientation: Orientation,
     stroke: Stroke,
 }
 
-impl Pen<'_> {
+impl<'a> Pen<'a> {
+    /// Creates a pen whose symbol origin is at the screen position `origin`, with `scale` points
+    /// per grid unit.
+    pub fn new(
+        painter: &'a Painter,
+        origin: Pos2,
+        scale: f32,
+        orientation: Orientation,
+        stroke: Stroke,
+    ) -> Self {
+        Self {
+            painter,
+            origin,
+            scale,
+            orientation,
+            stroke,
+        }
+    }
+
     fn p(&self, local: Vec2) -> Pos2 {
-        self.view
-            .to_screen(self.canvas, self.origin + orient(self.orientation, local))
+        self.origin + orient(self.orientation, local) * self.scale
     }
 
     fn line(&self, a: (f32, f32), b: (f32, f32)) {
@@ -105,13 +125,51 @@ impl Pen<'_> {
     fn circle(&self, center: (f32, f32), radius: f32) {
         self.painter.circle_stroke(
             self.p(vec2(center.0, center.1)),
-            radius * self.view.zoom,
+            radius * self.scale,
             self.stroke,
         );
     }
 
+    /// A line from `from` to `tip` with a filled arrowhead at `tip`.
+    fn arrow(&self, from: (f32, f32), tip: (f32, f32)) {
+        self.line(from, tip);
+        let tip = vec2(tip.0, tip.1);
+        let along = (tip - vec2(from.0, from.1)).normalized();
+        let across = vec2(-along.y, along.x) * 0.22;
+        let base = tip - along * 0.45;
+        self.painter.add(Shape::convex_polygon(
+            [tip, base + across, base - across]
+                .into_iter()
+                .map(|p| self.p(p))
+                .collect(),
+            self.stroke.color,
+            Stroke::NONE,
+        ));
+    }
+
+    /// A fainter line, for outlines that frame a symbol.
+    fn thin_polyline(&self, points: &[(f32, f32)]) {
+        let pts: Vec<Pos2> = points.iter().map(|&(x, y)| self.p(vec2(x, y))).collect();
+        let stroke = Stroke::new(
+            self.stroke.width * 0.6,
+            self.stroke.color.gamma_multiply(0.55),
+        );
+        self.painter.add(Shape::line(pts, stroke));
+    }
+
+    /// Upright text centered at `at`, whatever the orientation; `size` is in grid units.
+    fn text(&self, at: (f32, f32), size: f32, text: &str) {
+        self.painter.text(
+            self.p(vec2(at.0, at.1)),
+            Align2::CENTER_CENTER,
+            text,
+            FontId::proportional(size * self.scale),
+            self.stroke.color,
+        );
+    }
+
     fn dashed(&self, a: (f32, f32), b: (f32, f32)) {
-        let dash = (self.view.zoom * 0.25).max(2.0);
+        let dash = (self.scale * 0.25).max(2.0);
         self.painter.extend(Shape::dashed_line(
             &[self.p(vec2(a.0, a.1)), self.p(vec2(b.0, b.1))],
             Stroke::new(self.stroke.width * 0.7, self.stroke.color),
@@ -121,29 +179,65 @@ impl Pen<'_> {
     }
 }
 
-/// Half extent of a component symbol in grid units, used for hit testing and text placement.
-pub fn symbol_half_extent(kind: ComponentKind, o: Orientation) -> Vec2 {
-    let local = match kind {
-        ComponentKind::Resistor | ComponentKind::Capacitor | ComponentKind::Inductor => {
-            vec2(2.0, 0.9)
+/// Half extent and center (from the symbol origin) of a symbol's box before orientation.
+fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
+    let centered = |x: f32, y: f32| (vec2(x, y), Vec2::ZERO);
+    match params {
+        ComponentParams::Resistor(_)
+        | ComponentParams::Capacitor(_)
+        | ComponentParams::Inductor(_) => centered(2.0, 0.9),
+        ComponentParams::DcVoltageSource(_)
+        | ComponentParams::AcVoltageSource(_)
+        | ComponentParams::DcCurrentSource(_) => centered(1.0, 2.0),
+        // A waveform mark sits to the right of the circle.
+        ComponentParams::PulseVoltageSource(_)
+        | ComponentParams::AcCurrentSource(_)
+        | ComponentParams::PulseCurrentSource(_) => (vec2(1.65, 2.0), vec2(0.65, 0.0)),
+        ComponentParams::PwlVoltageSource(_) | ComponentParams::PwlCurrentSource(_) => {
+            (vec2(2.1, 2.0), vec2(1.1, 0.0))
         }
-        ComponentKind::DcVoltageSource | ComponentKind::AcVoltageSource => vec2(1.0, 2.0),
-        ComponentKind::VoltageSwitch => vec2(2.0, 2.4),
-        ComponentKind::CurrentSwitch => vec2(2.0, 1.0),
-        ComponentKind::Ground => vec2(0.8, 1.3),
-    };
-    let r = orient(o, local);
+        ComponentParams::BehavioralVoltageSource(_)
+        | ComponentParams::BehavioralCurrentSource(_) => (vec2(1.55, 2.0), vec2(0.55, 0.0)),
+        ComponentParams::Vcvs(_)
+        | ComponentParams::Vccs(_)
+        | ComponentParams::Cccs(_)
+        | ComponentParams::Ccvs(_) => centered(2.0, 2.0),
+        ComponentParams::OpAmp(_) => centered(2.0, 1.7),
+        ComponentParams::VoltageSwitch(..) => (vec2(2.0, 2.4), vec2(0.0, 1.0)),
+        ComponentParams::CurrentSwitch(..) => centered(2.0, 1.0),
+        ComponentParams::Ground => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
+        ComponentParams::Diode(_)
+        | ComponentParams::ZenerDiode(_)
+        | ComponentParams::SchottkyDiode(_) => centered(2.0, 0.9),
+        ComponentParams::Led(_) => (vec2(2.0, 1.15), vec2(0.0, -0.35)),
+        ComponentParams::Npn(_) | ComponentParams::Pnp(_) => (vec2(1.0, 2.0), vec2(-1.0, 0.0)),
+        ComponentParams::Nmos(p) | ComponentParams::Pmos(p) => {
+            if p.bulk_exposed {
+                centered(2.0, 2.0)
+            } else {
+                (vec2(1.0, 2.0), vec2(-1.0, 0.0))
+            }
+        }
+    }
+}
+
+/// Half extent of a component symbol in grid units, used for hit testing and text placement.
+pub fn symbol_half_extent(params: &ComponentParams, o: Orientation) -> Vec2 {
+    let r = orient(o, bounds(params).0);
     vec2(r.x.abs(), r.y.abs())
 }
 
 /// Center offset of a symbol's hit box from its origin (in grid units).
-pub fn symbol_center(kind: ComponentKind, o: Orientation) -> Vec2 {
-    let local = match kind {
-        ComponentKind::VoltageSwitch => vec2(0.0, 1.0),
-        ComponentKind::Ground => vec2(0.0, 0.7),
-        _ => vec2(0.0, 0.0),
-    };
-    orient(o, local)
+pub fn symbol_center(params: &ComponentParams, o: Orientation) -> Vec2 {
+    orient(o, bounds(params).1)
+}
+
+/// Whether the designator and value go above a symbol, which suits leads along the x axis;
+/// otherwise they go to its right. A box that is only slightly wider than tall, as a waveform
+/// mark makes a source, still counts as upright.
+fn text_above(params: &ComponentParams, o: Orientation) -> bool {
+    let half = symbol_half_extent(params, o);
+    half.x > half.y + 0.25
 }
 
 /// Draws a component with its designator and main value.
@@ -160,15 +254,14 @@ pub fn draw_component(
     } else {
         palette.symbol
     };
-    let pen = Pen {
+    let pen = Pen::new(
         painter,
-        view,
-        canvas,
-        origin: gv(c.position),
-        orientation: c.orientation,
-        stroke: Stroke::new((view.zoom * 0.12).clamp(1.0, 3.0), color),
-    };
-    draw_shape(&pen, c.kind());
+        view.to_screen(canvas, gv(c.position)),
+        view.zoom,
+        c.orientation,
+        Stroke::new((view.zoom * 0.12).clamp(1.0, 3.0), color),
+    );
+    draw_shape(&pen, &c.params);
     // Terminal markers.
     for t in c.terminal_points() {
         painter.circle_stroke(
@@ -181,10 +274,9 @@ pub fn draw_component(
         return;
     }
     let font = FontId::proportional((view.zoom * 0.95).clamp(8.0, 28.0));
-    let half = symbol_half_extent(c.kind(), c.orientation);
-    let center = gv(c.position) + symbol_center(c.kind(), c.orientation);
-    let horizontal = half.x >= half.y;
-    let (anchor_pos, align) = if horizontal {
+    let half = symbol_half_extent(&c.params, c.orientation);
+    let center = gv(c.position) + symbol_center(&c.params, c.orientation);
+    let (anchor_pos, align) = if text_above(&c.params, c.orientation) {
         (center - vec2(0.0, half.y + 0.3), Align2::CENTER_BOTTOM)
     } else {
         (center + vec2(half.x + 0.4, 0.0), Align2::LEFT_CENTER)
@@ -207,92 +299,38 @@ pub fn draw_component(
     );
 }
 
-fn draw_shape(pen: &Pen<'_>, kind: ComponentKind) {
-    match kind {
-        ComponentKind::Resistor => {
-            pen.line((-2.0, 0.0), (-1.2, 0.0));
-            pen.polyline(&[
-                (-1.2, 0.0),
-                (-1.0, -0.5),
-                (-0.6, 0.5),
-                (-0.2, -0.5),
-                (0.2, 0.5),
-                (0.6, -0.5),
-                (1.0, 0.5),
-                (1.2, 0.0),
-            ]);
-            pen.line((1.2, 0.0), (2.0, 0.0));
-        }
-        ComponentKind::Capacitor => {
-            pen.line((-2.0, 0.0), (-0.25, 0.0));
-            pen.line((-0.25, -0.8), (-0.25, 0.8));
-            pen.line((0.25, -0.8), (0.25, 0.8));
-            pen.line((0.25, 0.0), (2.0, 0.0));
-        }
-        ComponentKind::Inductor => {
-            pen.line((-2.0, 0.0), (-1.5, 0.0));
-            for i in 0..3 {
-                let x0 = -1.5 + i as f32;
-                let arc: Vec<(f32, f32)> = (0..=10)
-                    .map(|k| {
-                        let a = PI * k as f32 / 10.0;
-                        (x0 + 0.5 - 0.5 * a.cos(), -0.5 * a.sin())
-                    })
-                    .collect();
-                pen.polyline(&arc);
-            }
-            pen.line((1.5, 0.0), (2.0, 0.0));
-        }
-        ComponentKind::DcVoltageSource | ComponentKind::AcVoltageSource => {
-            pen.line((0.0, -2.0), (0.0, -0.9));
-            pen.circle((0.0, 0.0), 0.9);
-            pen.line((0.0, 0.9), (0.0, 2.0));
-            if kind == ComponentKind::DcVoltageSource {
-                pen.line((-0.25, -0.45), (0.25, -0.45));
-                pen.line((0.0, -0.7), (0.0, -0.2));
-                pen.line((-0.25, 0.45), (0.25, 0.45));
-            } else {
-                let wave: Vec<(f32, f32)> = (0..=16)
-                    .map(|k| {
-                        let x = -0.55 + 1.1 * k as f32 / 16.0;
-                        (x, -0.3 * (2.0 * PI * k as f32 / 16.0).sin())
-                    })
-                    .collect();
-                pen.polyline(&wave);
-                pen.line((-0.15, -0.65), (0.15, -0.65));
-                pen.line((0.0, -0.8), (0.0, -0.5));
-            }
-        }
-        ComponentKind::VoltageSwitch | ComponentKind::CurrentSwitch => {
-            pen.line((-2.0, 0.0), (-0.9, 0.0));
-            pen.circle((-0.9, 0.0), 0.12);
-            pen.line((-0.8, -0.05), (0.9, -0.7));
-            pen.circle((0.9, 0.0), 0.12);
-            pen.line((0.9, 0.0), (2.0, 0.0));
-            if kind == ComponentKind::VoltageSwitch {
-                pen.line((-2.0, 2.0), (-0.6, 2.0));
-                pen.line((0.6, 2.0), (2.0, 2.0));
-                pen.polyline(&[
-                    (-0.6, 1.6),
-                    (0.6, 1.6),
-                    (0.6, 2.4),
-                    (-0.6, 2.4),
-                    (-0.6, 1.6),
-                ]);
-                pen.dashed((0.0, 1.6), (0.0, -0.35));
-            } else {
-                // A small current arrow under the contact.
-                pen.line((-0.5, 0.8), (0.5, 0.8));
-                pen.polyline(&[(0.25, 0.6), (0.5, 0.8), (0.25, 1.0)]);
-                pen.dashed((0.0, 0.8), (0.0, -0.35));
-            }
-        }
-        ComponentKind::Ground => {
-            pen.line((0.0, 0.0), (0.0, 0.6));
-            pen.line((-0.7, 0.6), (0.7, 0.6));
-            pen.line((-0.45, 0.9), (0.45, 0.9));
-            pen.line((-0.2, 1.2), (0.2, 1.2));
-        }
+/// Draws the symbol of a component, without designator, value or terminal markers.
+pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
+    match params {
+        ComponentParams::Resistor(_) => passive::resistor(pen),
+        ComponentParams::Capacitor(_) => passive::capacitor(pen),
+        ComponentParams::Inductor(_) => passive::inductor(pen),
+        ComponentParams::DcVoltageSource(_) => source::dc_voltage(pen),
+        ComponentParams::AcVoltageSource(_) => source::ac_voltage(pen),
+        ComponentParams::VoltageSwitch(..) => passive::voltage_switch(pen),
+        ComponentParams::CurrentSwitch(..) => passive::current_switch(pen),
+        ComponentParams::Ground => passive::ground(pen),
+        ComponentParams::Diode(_) => semiconductor::diode(pen),
+        ComponentParams::ZenerDiode(_) => semiconductor::zener(pen),
+        ComponentParams::SchottkyDiode(_) => semiconductor::schottky(pen),
+        ComponentParams::Led(_) => semiconductor::led(pen),
+        ComponentParams::Npn(_) => semiconductor::bjt(pen, true),
+        ComponentParams::Pnp(_) => semiconductor::bjt(pen, false),
+        ComponentParams::Nmos(p) => semiconductor::mosfet(pen, true, p.bulk_exposed),
+        ComponentParams::Pmos(p) => semiconductor::mosfet(pen, false, p.bulk_exposed),
+        ComponentParams::PulseVoltageSource(_) => source::pulse_voltage(pen),
+        ComponentParams::PwlVoltageSource(_) => source::pwl_voltage(pen),
+        ComponentParams::DcCurrentSource(_) => source::dc_current(pen),
+        ComponentParams::AcCurrentSource(_) => source::ac_current(pen),
+        ComponentParams::PulseCurrentSource(_) => source::pulse_current(pen),
+        ComponentParams::PwlCurrentSource(_) => source::pwl_current(pen),
+        ComponentParams::Vcvs(_) => controlled::vcvs(pen),
+        ComponentParams::Vccs(_) => controlled::vccs(pen),
+        ComponentParams::Cccs(_) => controlled::cccs(pen),
+        ComponentParams::Ccvs(_) => controlled::ccvs(pen),
+        ComponentParams::OpAmp(_) => controlled::op_amp(pen),
+        ComponentParams::BehavioralVoltageSource(_) => source::behavioral_voltage(pen),
+        ComponentParams::BehavioralCurrentSource(_) => source::behavioral_current(pen),
     }
 }
 
@@ -457,9 +495,30 @@ mod tests {
     }
 
     #[test]
+    fn text_goes_beside_upright_symbols() {
+        use ComponentKind::*;
+        let above = |kind, rotation| {
+            text_above(
+                &ComponentParams::defaults(kind),
+                Orientation {
+                    rotation,
+                    mirrored: false,
+                },
+            )
+        };
+        assert!(above(Resistor, Rotation::R0));
+        assert!(!above(Resistor, Rotation::R90));
+        assert!(above(Diode, Rotation::R180));
+        for kind in [PulseVoltageSource, PwlVoltageSource, PwlCurrentSource, Nmos] {
+            assert!(!above(kind, Rotation::R0), "{kind:?}");
+        }
+    }
+
+    #[test]
     fn extents_are_positive() {
         for kind in ComponentKind::ALL {
-            let e = symbol_half_extent(kind, Orientation::default());
+            let params = ComponentParams::defaults(kind);
+            let e = symbol_half_extent(&params, Orientation::default());
             assert!(e.x > 0.0 && e.y > 0.0);
         }
     }

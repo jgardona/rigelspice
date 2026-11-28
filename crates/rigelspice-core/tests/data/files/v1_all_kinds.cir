@@ -1,0 +1,31 @@
+every kind
+*@rigel {"format":"rigelspice","version":1}
+*@rigel {"at":[10,0],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[20,0],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[0,0],"c":"R1","mir":true,"rot":0}
+*@rigel {"at":[50,0],"c":"S1","mir":false,"rot":270}
+*@rigel {"at":[30,0],"c":"V1","mir":true,"rot":270}
+*@rigel {"at":[40,0],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[60,0],"c":"W1","mir":true,"rot":0}
+*@rigel {"at":[70,0],"c":"#gnd1","mir":false,"rot":270}
+*@rigel {"w":[[-2,0],[-2,-5],[8,-5],[8,0]]}
+*@rigel {"j":[3,-5]}
+*@rigel {"at":[8,-5],"l":"top"}
+R1 n005 top 1k
+C1 n012 n001 1u ic=0.5
+L1 n006 n007 1m
+V1 n008 n009 DC 1
+V2 n002 n013 DC 0 AC 1 0 SIN(0 1 1k 0 0 0)
+S1 n014 n003 n015 n004 sw_S1 OFF
+W1 n011 n010 V1 csw_W1 OFF
+.model sw_S1 SW(VT=0.5 VH=0 RON=1 ROFF=1meg)
+.model csw_W1 CSW(IT=1m IH=0 RON=1 ROFF=1meg)
+*@rigel {"at":[0,15],"text_begin":1}
+.param rval=2k
+.tran 10u 1m
+*@rigel {"text_end":1}
+*@rigel {"at":[0,25],"origin":"imported","text_begin":2}
+* kept
+.options reltol=1e-4
+*@rigel {"text_end":2}
+.end

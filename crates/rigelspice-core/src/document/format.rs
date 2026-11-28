@@ -8,8 +8,11 @@ use serde_json::{Value as Json, json};
 use thiserror::Error;
 
 use crate::geometry::{GridPoint, Orientation, Rotation};
-use crate::netlist::import::{Converted, ImportError, ImportReport, convert, import};
+use crate::netlist::import::{
+    ConvertOptions, Converted, ImportError, ImportReport, PlacementHint, convert, import,
+};
 use crate::netlist::layout;
+use crate::netlist::names::normalize_sense_names;
 use crate::netlist::reader::{ANNOTATION_PREFIX, read};
 use crate::netlist::writer::generate_lenient;
 use crate::schematic::edit::{add_junction, add_label, add_text_block, add_wire};
@@ -18,7 +21,7 @@ use crate::schematic::{
 };
 
 /// Highest file format version this build reads and the version it writes.
-pub const FORMAT_VERSION: u64 = 1;
+pub const FORMAT_VERSION: u64 = 2;
 
 /// Errors that make a file unreadable.
 #[derive(Clone, Debug, PartialEq, Eq, Error)]
@@ -73,6 +76,65 @@ fn point(p: GridPoint) -> Json {
     json!([p.x, p.y])
 }
 
+/// The placement keys of a component beyond position and orientation: facts that its netlist
+/// lines do not carry.
+fn placement_extras(c: &Component) -> Vec<(&'static str, Json)> {
+    match &c.params {
+        ComponentParams::Resistor(_)
+        | ComponentParams::Capacitor(_)
+        | ComponentParams::Inductor(_)
+        | ComponentParams::DcVoltageSource(_)
+        | ComponentParams::AcVoltageSource(_)
+        | ComponentParams::VoltageSwitch(..)
+        | ComponentParams::CurrentSwitch(..)
+        | ComponentParams::Ground
+        | ComponentParams::PulseVoltageSource(_)
+        | ComponentParams::PwlVoltageSource(_)
+        | ComponentParams::DcCurrentSource(_)
+        | ComponentParams::AcCurrentSource(_)
+        | ComponentParams::PulseCurrentSource(_)
+        | ComponentParams::PwlCurrentSource(_)
+        | ComponentParams::Vcvs(_)
+        | ComponentParams::Vccs(_)
+        | ComponentParams::Cccs(_)
+        | ComponentParams::Ccvs(_)
+        | ComponentParams::BehavioralVoltageSource(_)
+        | ComponentParams::BehavioralCurrentSource(_) => Vec::new(),
+        // Only a drawn op-amp is read back from its subcircuit call.
+        ComponentParams::OpAmp(_) => vec![("k", json!("opamp"))],
+        // A device with an external model is only a name in its element line, so the kind is
+        // recorded.
+        ComponentParams::Diode(_) => vec![("k", json!("diode"))],
+        ComponentParams::ZenerDiode(_) => vec![("k", json!("zener"))],
+        ComponentParams::SchottkyDiode(_) => vec![("k", json!("schottky"))],
+        ComponentParams::Led(_) => vec![("k", json!("led"))],
+        ComponentParams::Npn(_) => vec![("k", json!("npn"))],
+        ComponentParams::Pnp(_) => vec![("k", json!("pnp"))],
+        ComponentParams::Nmos(p) => mosfet_extras("nmos", p.bulk_exposed),
+        ComponentParams::Pmos(p) => mosfet_extras("pmos", p.bulk_exposed),
+    }
+}
+
+fn mosfet_extras(kind: &str, bulk_exposed: bool) -> Vec<(&'static str, Json)> {
+    let mut extras = vec![("k", json!(kind))];
+    if bulk_exposed {
+        extras.push(("bulk", json!(true)));
+    }
+    extras
+}
+
+/// Whether the `k` annotation value names a kind of the element letter of `designator`.
+fn kind_fits(designator: &str, kind: &str) -> bool {
+    let allowed: &[&str] = match designator.chars().next().map(|c| c.to_ascii_uppercase()) {
+        Some('D') => &["diode", "zener", "schottky", "led"],
+        Some('Q') => &["npn", "pnp"],
+        Some('M') => &["nmos", "pmos"],
+        Some('X') => &["opamp"],
+        _ => &[],
+    };
+    allowed.contains(&kind)
+}
+
 /// Serializes a schematic (rule 6 of the file format contract).
 pub fn to_text(s: &Schematic) -> String {
     let netlist = generate_lenient(s);
@@ -95,10 +157,14 @@ pub fn to_text(s: &Schematic) -> String {
     });
     for c in placed {
         let (rot, mir) = orientation(c.orientation);
-        out.push(annotation(&json!({
+        let mut placement = json!({
             "c": c.designator.as_ref().map(ToString::to_string),
             "at": point(c.position), "rot": rot, "mir": mir
-        })));
+        });
+        for (key, value) in placement_extras(c) {
+            placement[key] = value;
+        }
+        out.push(annotation(&placement));
     }
     let mut grounds: Vec<&Component> = s
         .components
@@ -127,7 +193,7 @@ pub fn to_text(s: &Schematic) -> String {
     for e in &netlist.elements {
         out.push(e.line.clone());
     }
-    out.extend(netlist.models.iter().cloned());
+    out.extend(netlist.definitions.iter().cloned());
     for (k, section) in netlist.text_sections.iter().enumerate() {
         let mut begin = json!({ "text_begin": k + 1, "at": point(section.position) });
         if section.origin == TextOrigin::Imported {
@@ -157,6 +223,7 @@ fn parse_point(v: &Json) -> Option<GridPoint> {
 struct Placement {
     at: GridPoint,
     orientation: Orientation,
+    hint: PlacementHint,
     line_no: usize,
 }
 
@@ -167,6 +234,10 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
     Some(Placement {
         at,
         orientation: Orientation { rotation, mirrored },
+        hint: PlacementHint {
+            kind: obj.get("k").and_then(Json::as_str).map(str::to_owned),
+            bulk: obj.get("bulk").and_then(Json::as_bool),
+        },
         line_no,
     })
 }
@@ -241,7 +312,15 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             continue;
         } else if let Some(name) = v.get("c").and_then(Json::as_str) {
             match parse_placement(&v, line_no) {
-                Some(p) => {
+                Some(mut p) => {
+                    if let Some(kind) = p.hint.kind.take_if(|kind| !kind_fits(name, kind)) {
+                        warnings.push(LoadWarning {
+                            line_no: Some(line_no),
+                            message: format!(
+                                "kind '{kind}' does not fit the element '{name}' and was ignored"
+                            ),
+                        });
+                    }
                     placements.insert(name.to_ascii_lowercase(), p);
                 }
                 None => warnings.push(bad("component")),
@@ -304,11 +383,18 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     // Electrical content from the netlist body.
     let body_text = body.join("\n");
     let read_netlist = read(&body_text);
+    let options = ConvertOptions {
+        hints: placements
+            .iter()
+            .map(|(name, p)| (name.clone(), p.hint.clone()))
+            .collect(),
+        ..ConvertOptions::default()
+    };
     let Converted {
         elements,
         verbatim,
         report,
-    } = convert(&read_netlist.lines, &HashSet::new());
+    } = convert(&read_netlist.lines, &HashSet::new(), &options);
     let mut unplaced = Vec::new();
     let mut used: HashSet<String> = HashSet::new();
     for el in elements {
@@ -365,6 +451,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             });
         }
     }
+    normalize_sense_names(&mut schematic);
     Ok(ParsedDocument {
         schematic,
         warnings,
@@ -473,7 +560,7 @@ mod tests {
     fn each_annotation_kind_is_written() {
         let text = to_text(&sample());
         for needle in [
-            "*@rigel {\"format\":\"rigelspice\",\"version\":1}",
+            "*@rigel {\"format\":\"rigelspice\",\"version\":2}",
             "{\"at\":[6,-4],\"c\":\"R1\",\"mir\":true,\"rot\":90}",
             "\"c\":\"#gnd1\"",
             "{\"w\":[[0,-2],[0,-6],[6,-6]]}",

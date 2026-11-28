@@ -121,11 +121,20 @@ pub fn fixture() -> Fixture {
 
 /// Builds the application with given settings.
 pub fn fixture_with_settings(settings: Settings) -> Fixture {
+    build(vec2(1280.0, 820.0), settings)
+}
+
+/// Builds the application in a harness of the given size.
+pub fn fixture_with_size(width: f32, height: f32) -> Fixture {
+    build(vec2(width, height), Settings::default())
+}
+
+fn build(size: egui::Vec2, settings: Settings) -> Fixture {
     let sim = FakeSimulator::default();
     let dialogs = FakeDialogs::default();
     let app = RigelApp::new(Box::new(sim.clone()), Box::new(dialogs.clone()), settings);
     let mut harness = Harness::builder()
-        .with_size(vec2(1280.0, 820.0))
+        .with_size(size)
         .with_accessibility_check(false)
         .with_max_steps(64)
         .with_step_dt(1.0 / 60.0)

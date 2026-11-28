@@ -7,7 +7,10 @@ pub mod validate;
 
 use crate::geometry::{GeometryError, GridPoint, Orientation, Segment};
 
-pub use component::{ComponentKind, ComponentParams, ParamMeta, SwitchState, Terminal};
+pub use component::{
+    ComponentKind, ComponentParams, FieldKind, ModelName, ParamMeta, PwlPoint, SwitchState,
+    Terminal,
+};
 pub use designator::{Designator, NameError, NodeName};
 
 macro_rules! id_type {
@@ -58,7 +61,7 @@ impl Component {
 
     /// Returns the terminal positions in netlist order, in schematic coordinates.
     pub fn terminal_points(&self) -> Vec<GridPoint> {
-        self.kind()
+        self.params
             .terminals()
             .iter()
             .map(|t| self.position + self.orientation.apply(t.offset))
@@ -245,6 +248,28 @@ impl Schematic {
             .iter()
             .filter_map(|c| c.designator.as_ref().map(Designator::as_str))
             .collect()
+    }
+
+    /// Returns the sense source names that components keep from imported netlists.
+    pub fn sense_names(&self) -> impl Iterator<Item = &str> {
+        self.components
+            .iter()
+            .filter_map(|c| c.params.sense_name().map(Designator::as_str))
+    }
+
+    /// Returns every name that a new designator must avoid: the designators in use, the kept
+    /// sense source names, and the first word of each text block line, which names an element
+    /// when the line is one (research R8 of feature 002).
+    pub fn taken_designators(&self) -> Vec<&str> {
+        let mut taken = self.designators();
+        taken.extend(self.sense_names());
+        taken.extend(
+            self.text_blocks
+                .iter()
+                .flat_map(|t| t.text.lines())
+                .filter_map(|line| line.split_whitespace().next()),
+        );
+        taken
     }
 
     /// Compares two schematics by content, ignoring identifiers and the order of items.

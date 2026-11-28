@@ -22,7 +22,7 @@ pub fn place_component(
 ) -> ComponentId {
     let designator = kind
         .letter()
-        .map(|letter| Designator::next_free(letter, s.designators()));
+        .map(|letter| Designator::next_free(letter, s.taken_designators()));
     let id = ComponentId(s.allocate_id());
     s.components.push(Component {
         id,
@@ -366,7 +366,15 @@ pub fn paste(s: &mut Schematic, clip: &ClipboardContent, offset: GridPoint) -> S
         c.id = ComponentId(s.allocate_id());
         c.position = c.position + offset;
         if let Some(letter) = c.kind().letter() {
-            c.designator = Some(Designator::next_free(letter, s.designators()));
+            c.designator = Some(Designator::next_free(letter, s.taken_designators()));
+        }
+        // A kept sense source name stays only while it is free.
+        if c.params.sense_name().is_some_and(|name| {
+            s.taken_designators()
+                .iter()
+                .any(|taken| name.eq_ignore_case(taken))
+        }) {
+            c.params.set_sense(None);
         }
         sel.components.insert(c.id);
         s.components.push(c);
@@ -548,6 +556,179 @@ mod tests {
         assert_eq!(c.designator.as_ref().unwrap().as_str(), "R2");
         assert_eq!(c.params.get("r").unwrap().as_str(), "4.7k");
         assert_eq!(c.position, p(2, 2));
+    }
+
+    #[test]
+    fn new_designators_skip_elements_written_in_text_blocks() {
+        let mut s = Schematic::default();
+        add_text_block(
+            &mut s,
+            p(0, 9),
+            "* X9 comment\n  x1 a b sub\nR1 a 0 1k\n.tran 1u 1m",
+            TextOrigin::User,
+        );
+        assert!(s.taken_designators().contains(&"x1"));
+        let r = place_component(&mut s, ComponentKind::Resistor, p(0, 0), Default::default());
+        assert_eq!(
+            s.component(r)
+                .unwrap()
+                .designator
+                .as_ref()
+                .unwrap()
+                .as_str(),
+            "R2"
+        );
+        let clip = copy_items(
+            &s,
+            &Selection {
+                components: [r].into(),
+                ..Selection::default()
+            },
+        );
+        add_text_block(&mut s, p(0, 20), "R3 b 0 1k", TextOrigin::User);
+        let pasted = paste(&mut s, &clip, p(0, 4));
+        let id = *pasted.components.iter().next().unwrap();
+        assert_eq!(
+            s.component(id)
+                .unwrap()
+                .designator
+                .as_ref()
+                .unwrap()
+                .as_str(),
+            "R4"
+        );
+    }
+
+    #[test]
+    fn pasting_keeps_a_sense_name_only_while_it_is_free() {
+        let mut s = Schematic::default();
+        let f = place_component(&mut s, ComponentKind::Cccs, p(0, 0), Default::default());
+        let sense = Designator::new("Vsense", 'V').unwrap();
+        s.component_mut(f)
+            .unwrap()
+            .params
+            .set_sense(Some(sense.clone()));
+        let only = Selection {
+            components: [f].into(),
+            ..Selection::default()
+        };
+        let clip = copy_items(&s, &only);
+        // Copy: the original still holds the name.
+        let pasted = paste(&mut s, &clip, p(0, 8));
+        let copy = *pasted.components.iter().next().unwrap();
+        assert_eq!(s.component(copy).unwrap().params.sense_name(), None);
+        // Cut: the name is free again.
+        delete_items(
+            &mut s,
+            &Selection {
+                components: [f, copy].into(),
+                ..Selection::default()
+            },
+        );
+        let pasted = paste(&mut s, &clip, p(0, 16));
+        let back = *pasted.components.iter().next().unwrap();
+        assert_eq!(s.component(back).unwrap().params.sense_name(), Some(&sense));
+        // A new voltage source does not take the kept name's number.
+        let mut t = Schematic::default();
+        let f = place_component(&mut t, ComponentKind::Ccvs, p(0, 0), Default::default());
+        t.component_mut(f)
+            .unwrap()
+            .params
+            .set_sense(Some(Designator::new("V1", 'V').unwrap()));
+        let v = place_component(
+            &mut t,
+            ComponentKind::DcVoltageSource,
+            p(9, 0),
+            Default::default(),
+        );
+        assert_eq!(
+            t.component(v)
+                .unwrap()
+                .designator
+                .as_ref()
+                .unwrap()
+                .as_str(),
+            "V2"
+        );
+    }
+
+    /// The point five units away from a terminal, straight out of the symbol.
+    fn stub_end(terminal: GridPoint, offset: GridPoint) -> GridPoint {
+        if offset.x != 0 {
+            terminal + GridPoint::new(5 * offset.x.signum(), 0)
+        } else if offset.y != 0 {
+            terminal + GridPoint::new(0, 5 * offset.y.signum())
+        } else {
+            terminal + GridPoint::new(0, 5)
+        }
+    }
+
+    /// Every editor operation works for every component kind (FR-018 of feature 002).
+    #[test]
+    fn every_kind_supports_every_edit() {
+        for kind in ComponentKind::ALL {
+            let mut doc = crate::document::Document::new();
+            let (id, wires) = doc.apply(|s| {
+                let id = place_component(s, kind, p(0, 0), Default::default());
+                if kind == ComponentKind::Nmos {
+                    s.component_mut(id).unwrap().params.set_bulk_exposed(true);
+                }
+                let c = s.component(id).unwrap().clone();
+                let wires: Vec<WireId> = c
+                    .terminal_points()
+                    .into_iter()
+                    .zip(c.params.terminals())
+                    .map(|(t, terminal)| add_wire(s, &[t, stub_end(t, terminal.offset)]).unwrap())
+                    .collect();
+                (id, wires)
+            });
+            let original = doc.schematic.component(id).unwrap().params.clone();
+            let only = Selection {
+                components: [id].into(),
+                ..Selection::default()
+            };
+            let attached = |s: &Schematic, what: &str| {
+                let c = s.component(id).unwrap();
+                for (point, wire_id) in c.terminal_points().into_iter().zip(&wires) {
+                    let (a, b) = wire(s, *wire_id).ends();
+                    assert!(a == point || b == point, "{kind:?} after {what}: {point:?}");
+                }
+                assert_eq!(c.params, original, "{kind:?} after {what}");
+            };
+            doc.apply(|s| move_items(s, &only, p(3, 4)));
+            attached(&doc.schematic, "move");
+            for _ in 0..4 {
+                doc.apply(|s| rotate_items(s, &only));
+                attached(&doc.schematic, "rotate");
+            }
+            doc.apply(|s| mirror_items(s, &only));
+            attached(&doc.schematic, "mirror");
+
+            let clip = copy_items(&doc.schematic, &only);
+            let pasted = doc.apply(|s| paste(s, &clip, p(0, 30)));
+            let copy = *pasted.components.iter().next().unwrap();
+            let copied = doc.schematic.component(copy).unwrap();
+            assert_eq!(copied.params, original, "{kind:?} after paste");
+            if let Some(designator) = &copied.designator {
+                assert_ne!(
+                    Some(designator),
+                    doc.schematic.component(id).unwrap().designator.as_ref(),
+                    "{kind:?}"
+                );
+            }
+
+            let before_delete = doc.schematic.clone();
+            doc.apply(|s| delete_items(s, &only));
+            assert!(doc.schematic.component(id).is_none(), "{kind:?}");
+            assert_eq!(doc.schematic.wires.len(), wires.len(), "{kind:?}");
+            doc.undo();
+            assert!(
+                doc.schematic.content_eq(&before_delete),
+                "{kind:?} after undo"
+            );
+            doc.redo();
+            assert!(doc.schematic.component(id).is_none(), "{kind:?} after redo");
+        }
     }
 
     #[test]

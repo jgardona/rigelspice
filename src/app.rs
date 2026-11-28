@@ -10,6 +10,7 @@ use rigelspice_core::connectivity::Connectivity;
 use rigelspice_core::document::Document;
 use rigelspice_core::document::io::{load, save};
 use rigelspice_core::geometry::GridPoint;
+use rigelspice_core::netlist::names::dc_sweep_sources;
 use rigelspice_core::netlist::writer::text_tokens;
 use rigelspice_core::netlist::{generate, generate_lenient};
 use rigelspice_core::schematic::edit::{self, ClipboardContent};
@@ -71,6 +72,8 @@ pub struct RigelApp {
     simulator: Box<dyn Simulator>,
     file_dialogs: Box<dyn FileDialogs>,
     run: Option<Box<dyn RunHandle>>,
+    /// The netlist given to the running or last simulation.
+    run_netlist: String,
     title: String,
     shown_plot_once: bool,
 }
@@ -98,6 +101,7 @@ impl RigelApp {
             simulator,
             file_dialogs,
             run: None,
+            run_netlist: String::new(),
             title: String::new(),
             shown_plot_once: false,
         }
@@ -183,6 +187,11 @@ impl RigelApp {
             dock::show_plot_panel(ui, &mut self.settings, |ui| {
                 plot_pane::show(ui, results, plot)
             });
+            if let Some(message) = plot.message.take() {
+                self.status_message = Some(message);
+                // The status bar is already drawn for this frame.
+                ui.ctx().request_repaint();
+            }
         }
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
         let out = CentralPanel::no_frame()
@@ -225,6 +234,8 @@ impl RigelApp {
                 self.run = None;
                 if let Some(results) = &out.results {
                     self.plot.on_new_results(results);
+                    self.plot
+                        .name_sweeps(results, &dc_sweep_sources(&self.run_netlist));
                     self.last_success = Some(Arc::clone(&out));
                 }
                 if !self.shown_plot_once {
@@ -459,6 +470,7 @@ impl RigelApp {
                 .map(Path::to_path_buf),
             ngspice_path: self.settings.ngspice_path.clone(),
         };
+        self.run_netlist.clone_from(&request.netlist);
         match self.simulator.start(request) {
             Ok(handle) => {
                 self.run = Some(handle);

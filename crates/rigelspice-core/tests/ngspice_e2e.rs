@@ -14,7 +14,10 @@ use std::time::{Duration, Instant};
 use common::TempDir;
 use rigelspice_core::document::Document;
 use rigelspice_core::geometry::{GridPoint, Orientation};
-use rigelspice_core::measure::interpolate;
+use rigelspice_core::measure::{
+    Amplitude, Series, Timing, Unavailable, Window, amplitude, delay_phase, interpolate, response,
+    step, timing, to_db,
+};
 use rigelspice_core::netlist::{generate, import};
 use rigelspice_core::schematic::edit::{add_label, add_text_block, place_component, set_param};
 use rigelspice_core::schematic::{
@@ -1098,4 +1101,149 @@ fn parameter_names_in_controlled_fields_match_numbers() {
         let candidate = run_ok(&generate(&build(true)).unwrap().text());
         assert_equivalent(&reference, &candidate, &format!("{kind:?}"));
     }
+}
+
+// ------------------------------------------------ Feature 003: automatic measurements (SC-004)
+
+/// Runs `netlist` and measures `v(out)` over the whole result.
+fn measured(netlist: &str) -> (Amplitude, Timing) {
+    let rs = run_ok(netlist);
+    let (t, v) = real(&rs, "v(out)");
+    let series = Series::new(&t, &v).expect("ascending time");
+    let window = Window::new(t[0], t[t.len() - 1], &series).expect("window");
+    (
+        amplitude(&series, window).expect("amplitude"),
+        timing(&series, window).expect("timing"),
+    )
+}
+
+/// Within `percent` of `expected`, or of `scale` when zero is expected.
+fn within(value: f64, expected: f64, percent: f64, scale: f64) {
+    let reference = if expected == 0.0 {
+        scale
+    } else {
+        expected.abs()
+    };
+    assert!(
+        (value - expected).abs() <= percent / 100.0 * reference,
+        "{value} differs from {expected} by more than {percent} %"
+    );
+}
+
+#[test]
+fn measurements_of_a_simulated_sine() {
+    // Analytical, 200 samples per period.
+    let (a, t) = measured("sine\nV1 out 0 SIN(0 1 1k)\nR1 out 0 1k\n.tran 5u 10m 0 5u\n.end\n");
+    within(a.minimum, -1.0, 0.5, 2.0);
+    within(a.maximum, 1.0, 0.5, 2.0);
+    within(a.peak_to_peak, 2.0, 0.5, 2.0);
+    within(a.mean, 0.0, 0.5, 2.0);
+    within(a.rms, std::f64::consts::FRAC_1_SQRT_2, 0.5, 2.0);
+    within(t.period.unwrap(), 1e-3, 1.0, 0.0);
+    within(t.frequency.unwrap(), 1000.0, 1.0, 0.0);
+    within(t.duty_cycle.unwrap(), 0.5, 1.0, 0.0);
+    let rise = 2.0 * 0.8f64.asin() / (std::f64::consts::TAU * 1000.0);
+    within(t.rise_time.unwrap(), rise, 1.0, 0.0);
+    within(t.fall_time.unwrap(), rise, 1.0, 0.0);
+}
+
+#[test]
+fn measurements_of_a_simulated_pulse_train() {
+    // Analytical trapezoid: 1 µs edges and 249 µs flat top in 1 ms, so a quarter of the time is
+    // above the middle; the mean is 0.25 and the mean square (249 + 2/3) µs / 1 ms.
+    let (a, t) = measured(
+        "pulse\nV1 out 0 PULSE(0 1 0 1u 1u 249u 1m)\nR1 out 0 1k\n.tran 1u 10m 0 1u\n.end\n",
+    );
+    within(a.minimum, 0.0, 0.5, 1.0);
+    within(a.maximum, 1.0, 0.5, 1.0);
+    within(a.mean, 0.25, 0.5, 1.0);
+    within(a.rms, ((249.0 + 2.0 / 3.0) * 1e-3_f64).sqrt(), 0.5, 1.0);
+    within(t.period.unwrap(), 1e-3, 1.0, 0.0);
+    within(t.duty_cycle.unwrap(), 0.25, 1.0, 0.0);
+    within(t.rise_time.unwrap(), 0.8e-6, 1.0, 0.0);
+    within(t.fall_time.unwrap(), 0.8e-6, 1.0, 0.0);
+}
+
+#[test]
+fn measurements_of_a_simulated_rc_step() {
+    // Analytical: τ = 100 µs, rise time τ·ln 9; over 15 τ the mean is 1 − 1/15.
+    let (a, t) = measured(
+        "rc\nV1 in 0 DC 1\nR1 in out 1k\nC1 out 0 100n ic=0\n.tran 0.5u 1.5m 0 0.5u uic\n.end\n",
+    );
+    within(a.maximum, 1.0, 0.5, 1.0);
+    within(a.minimum, 0.0, 0.5, 1.0);
+    within(a.mean, 1.0 - 1.0 / 15.0, 0.5, 1.0);
+    within(t.rise_time.unwrap(), 100e-6 * 9f64.ln(), 1.0, 0.0);
+    assert_eq!(t.period, Err(Unavailable::NoFullPeriod));
+}
+
+#[test]
+fn step_measurements_of_a_simulated_rlc_circuit() {
+    // Analytical: natural frequency 10 000 rad/s and damping 0.1.
+    let rs = run_ok(
+        "rlc\nV1 in 0 DC 1\nR1 in a 20\nL1 a out 10m ic=0\nC1 out 0 1u ic=0\n\
+         .tran 2u 10m 0 2u uic\n.end\n",
+    );
+    let (t, v) = real(&rs, "v(out)");
+    let series = Series::new(&t, &v).expect("ascending time");
+    let end = t[t.len() - 1];
+    let s = step(&series, Window::new(t[0], end, &series).unwrap()).expect("step");
+    let root = (1.0 - 0.01_f64).sqrt();
+    within(
+        s.overshoot,
+        (-std::f64::consts::PI * 0.1 / root).exp(),
+        1.0,
+        0.0,
+    );
+    // The 2 % settling time of the analytical response, searched on a grid of 5 ns.
+    let response = |t: f64| {
+        let angle = 1e4 * root * t;
+        1.0 - (-1e3 * t).exp() * (angle.cos() + 0.1 / root * angle.sin())
+    };
+    let last = response(end);
+    let settled = (0..=2_000_000)
+        .rev()
+        .map(|i| end * f64::from(i) / 2e6)
+        .find(|&t| (response(t) - last).abs() > 0.02 * last)
+        .expect("starts outside the band");
+    within(s.settling_time.expect("settled"), settled, 1.0, 0.0);
+}
+
+#[test]
+fn delay_and_phase_of_two_simulated_sines() {
+    // Analytical: the second sine starts a quarter period later.
+    let rs = run_ok(
+        "pair\nV1 a 0 SIN(0 1 1k)\nV2 b 0 SIN(0 1 1k 0.25m)\nR1 a 0 1k\nR2 b 0 1k\n\
+         .tran 5u 10m 0 5u\n.end\n",
+    );
+    let (t, a) = real(&rs, "v(a)");
+    let (_, b) = real(&rs, "v(b)");
+    let first = Series::new(&t, &a).unwrap();
+    let second = Series::new(&t, &b).unwrap();
+    let window = Window::new(t[0], t[t.len() - 1], &first).unwrap();
+    let pair = delay_phase(&first, &second, window).expect("pair");
+    within(pair.delay, 0.25e-3, 1.0, 0.0);
+    within(pair.phase.expect("same period"), -90.0, 1.0, 0.0);
+}
+
+#[test]
+fn frequency_response_of_a_simulated_rc_low_pass() {
+    // Analytical: cutoff 1/(2π·1 kΩ·100 nF).
+    let rs = run_ok("lp\nV1 in 0 AC 1\nR1 in out 1k\nC1 out 0 100n\n.ac dec 100 10 1meg\n.end\n");
+    let plot = &rs.plots[0];
+    let f = plot.scale.data.real_parts();
+    let VectorData::Complex(v) = &plot.vector("v(out)").expect("v(out)").data else {
+        panic!("complex");
+    };
+    let db: Vec<f64> = v.iter().map(|&c| to_db(c)).collect();
+    let series = Series::new(&f, &db).unwrap();
+    let window = Window::new(f[0], f[f.len() - 1], &series).unwrap();
+    let r = response(&series, window).expect("response");
+    within(
+        r.upper_cutoff.expect("cutoff"),
+        1.0 / (std::f64::consts::TAU * 1e-4),
+        1.0,
+        0.0,
+    );
+    assert_eq!(r.lower_cutoff, Err(Unavailable::NoCutoff));
 }

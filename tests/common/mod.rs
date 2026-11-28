@@ -8,13 +8,19 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
-use eframe::egui::{self, Pos2, vec2};
+use eframe::egui::{self, Key, Modifiers, Pos2, vec2};
 use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable;
 use rigelspice::app::RigelApp;
 use rigelspice::platform::file_dialogs::FileDialogs;
 use rigelspice::settings::Settings;
-use rigelspice_core::geometry::GridPoint;
-use rigelspice_core::sim::{RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator};
+use rigelspice_core::geometry::{GridPoint, Orientation};
+use rigelspice_core::schematic::edit::{add_text_block, place_component};
+use rigelspice_core::schematic::{ComponentKind, TextOrigin};
+use rigelspice_core::sim::rawfile::read_raw;
+use rigelspice_core::sim::{
+    ResultSet, RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator,
+};
 
 /// A simulator whose runs follow a script: each `start` takes the next script, and each `poll`
 /// returns the next status of that script (the last one repeats). It honors the simulator
@@ -237,6 +243,65 @@ impl Fixture {
         self.harness.key_press_modifiers(modifiers, key);
         self.frames(2);
     }
+}
+
+/// The transient result of the stored raw file: `v(in)`, `v(out)` and `i(v1)`.
+pub fn tran_results() -> ResultSet {
+    let path = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/crates/rigelspice-core/tests/data/raw/tran_binary.raw"
+    );
+    read_raw(&std::fs::read(path).unwrap()).unwrap()
+}
+
+/// A successful run that returns `results`.
+pub fn success(results: ResultSet) -> RunStatus {
+    RunStatus::Succeeded(Arc::new(RunOutput {
+        results: Some(results),
+        ..RunOutput::default()
+    }))
+}
+
+/// Runs a simulation (warnings accepted) that returns `results`.
+pub fn simulate(f: &mut Fixture, results: ResultSet) {
+    if f.app().doc.schematic.components.is_empty() {
+        f.app_mut().doc.apply(|s| {
+            place_component(
+                s,
+                ComponentKind::Resistor,
+                GridPoint::new(0, 0),
+                Orientation::default(),
+            );
+            add_text_block(
+                s,
+                GridPoint::new(0, 8),
+                ".tran 10u 5m uic",
+                TextOrigin::User,
+            );
+        });
+    }
+    f.sim.script(vec![success(results)]);
+    f.key(Key::F5, Modifiers::NONE);
+    if f.harness.query_by_label("Run anyway").is_some() {
+        f.harness.get_by_label("Run anyway").click();
+    }
+    f.frames(4);
+}
+
+/// Every text drawn in the last frame, with the position of its top left corner.
+pub fn drawn_texts(f: &Fixture) -> Vec<(String, Pos2)> {
+    fn walk(shape: &egui::Shape, out: &mut Vec<(String, Pos2)>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, out)),
+            egui::Shape::Text(t) => out.push((t.galley.text().to_owned(), t.pos)),
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    for clipped in &f.harness.output().shapes {
+        walk(&clipped.shape, &mut out);
+    }
+    out
 }
 
 /// A unique temporary directory removed on drop.

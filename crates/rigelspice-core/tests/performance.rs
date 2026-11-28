@@ -9,7 +9,7 @@ use std::time::{Duration, Instant};
 
 use rigelspice_core::connectivity::Connectivity;
 use rigelspice_core::geometry::{GridPoint, Orientation};
-use rigelspice_core::measure::decimate_min_max;
+use rigelspice_core::measure::{Series, Window, amplitude, decimate, timing};
 use rigelspice_core::netlist::generate_lenient;
 use rigelspice_core::schematic::edit::{
     Selection, add_text_block, add_wire, move_items, place_component,
@@ -129,9 +129,29 @@ fn decimation_of_a_million_points_is_fast() {
     let xs: Vec<f64> = (0..n).map(|i| i as f64 * 1e-9).collect();
     let ys: Vec<f64> = xs.iter().map(|x| (x * 1e6).sin()).collect();
     let start = Instant::now();
-    let out = decimate_min_max(&xs, &ys, (0.0, xs[n - 1]), 2000);
+    let out = decimate(&xs, &ys, (0.0, xs[n - 1]), 2000);
     let elapsed = start.elapsed();
-    assert!(out.len() <= 4002);
+    assert!(out.len() <= 4 * 2000 + 4);
     // SC-006: cursor dragging stays responsive on 1,000,000 points.
     assert!(elapsed < Duration::from_millis(10), "{elapsed:?}");
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release -p rigelspice-core --test performance"
+)]
+fn measuring_a_million_points_is_fast() {
+    let n = 1_000_000;
+    let xs: Vec<f64> = (0..n).map(|i| i as f64 * 1e-8).collect();
+    let ys: Vec<f64> = xs.iter().map(|x| (x * 1e5).sin()).collect();
+    let start = Instant::now();
+    let series = Series::new(&xs, &ys).unwrap();
+    let window = Window::new(0.0, xs[n - 1], &series).unwrap();
+    let a = amplitude(&series, window).unwrap();
+    let t = timing(&series, window).unwrap();
+    let elapsed = start.elapsed();
+    assert!(a.peak_to_peak > 1.9 && t.period.is_ok());
+    // SC-006: measurements follow a dragged cursor, within a fraction of the 100 ms allowed.
+    assert!(elapsed < Duration::from_millis(30), "{elapsed:?}");
 }

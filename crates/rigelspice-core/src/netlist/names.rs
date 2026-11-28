@@ -7,6 +7,7 @@ use crate::schematic::Schematic;
 use crate::units::Value;
 
 use super::elements::tokenize;
+use super::reader::{Line, read, strip_inline_comment};
 use super::writer::{default_sense_name, text_tokens};
 
 /// Joins `+` continuation lines and drops blank and comment lines.
@@ -26,6 +27,26 @@ fn logical_lines(text: &str) -> Vec<String> {
         }
     }
     lines
+}
+
+/// Returns what each `.dc` line of a netlist sweeps first, as written, in the order of the lines:
+/// the order in which ngspice returns their plots. Commands inside `.control` sections are not
+/// `.dc` lines.
+pub fn dc_sweep_sources(netlist: &str) -> Vec<String> {
+    read(netlist)
+        .lines
+        .iter()
+        .filter_map(|line| {
+            let Line::Directive { text, .. } = line else {
+                return None;
+            };
+            let mut words = strip_inline_comment(text).split_whitespace();
+            words
+                .next()
+                .filter(|first| first.eq_ignore_ascii_case(".dc"))?;
+            words.next().map(str::to_owned)
+        })
+        .collect()
 }
 
 /// Returns the lower-case names defined by the `.param` lines of `text`.
@@ -185,6 +206,26 @@ pub fn normalize_sense_names(s: &mut Schematic) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn what_the_dc_lines_sweep() {
+        let netlist = ".dc title V9 is not a directive\n\
+                       R1 a 0 1k\n\
+                       .dc v1 5 0 -0.05\n\
+                       * .dc V8 0 1 1\n\
+                       .DC\n\
+                       + I2 0 1m 0.1m V3 0 1 1 ; two sources: the first is the X axis\n\
+                       .control\n\
+                       dc v7 0 1 1\n\
+                       .endc\n\
+                       .dc temp 0 50 25\n\
+                       .dcfoo V6 0 1 1\n\
+                       .dc\n\
+                       .end\n\
+                       .dc V5 0 1 1\n";
+        assert_eq!(super::dc_sweep_sources(netlist), ["v1", "I2", "temp"]);
+        assert!(super::dc_sweep_sources("").is_empty());
+    }
+
     use super::*;
 
     fn sorted(set: HashSet<String>) -> Vec<String> {

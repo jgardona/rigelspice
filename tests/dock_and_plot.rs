@@ -3,60 +3,14 @@
 mod common;
 
 use std::collections::HashMap;
-use std::sync::Arc;
 
-use common::{fixture, fixture_with_settings};
-use eframe::egui::{Key, Modifiers};
-use egui_kittest::kittest::Queryable;
+use common::{drawn_texts, fixture, fixture_with_settings, simulate, tran_results};
+use egui_kittest::kittest::{NodeT, Queryable};
 use rigelspice::settings::{DockSide, Settings};
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::schematic::edit::{add_text_block, place_component};
 use rigelspice_core::schematic::{ComponentKind, TextOrigin};
-use rigelspice_core::sim::rawfile::read_raw;
-use rigelspice_core::sim::{
-    AnalysisKind, PlotData, Quantity, ResultSet, RunOutput, RunStatus, Vector, VectorData,
-};
-
-fn tran_results() -> ResultSet {
-    let path = concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/crates/rigelspice-core/tests/data/raw/tran_binary.raw"
-    );
-    read_raw(&std::fs::read(path).unwrap()).unwrap()
-}
-
-fn success(results: ResultSet) -> RunStatus {
-    RunStatus::Succeeded(Arc::new(RunOutput {
-        results: Some(results),
-        ..RunOutput::default()
-    }))
-}
-
-/// Runs a simulation (warnings accepted) that returns `results`.
-fn simulate(f: &mut common::Fixture, results: ResultSet) {
-    if f.app().doc.schematic.components.is_empty() {
-        f.app_mut().doc.apply(|s| {
-            place_component(
-                s,
-                ComponentKind::Resistor,
-                GridPoint::new(0, 0),
-                Orientation::default(),
-            );
-            add_text_block(
-                s,
-                GridPoint::new(0, 8),
-                ".tran 10u 5m uic",
-                TextOrigin::User,
-            );
-        });
-    }
-    f.sim.script(vec![success(results)]);
-    f.key(Key::F5, Modifiers::NONE);
-    if f.harness.query_by_label("Run anyway").is_some() {
-        f.harness.get_by_label("Run anyway").click();
-    }
-    f.frames(4);
-}
+use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
 
 #[derive(Default)]
 struct MemoryStorage(HashMap<String, String>);
@@ -179,4 +133,82 @@ fn operating_point_is_a_table() {
         f.harness.query_by_label("X1").is_none(),
         "no cursor buttons on a table"
     );
+}
+
+#[test]
+fn sample_markers_are_switched_in_the_view_menu_and_stay_switched() {
+    let mut f = fixture();
+    simulate(&mut f, tran_results());
+    assert!(f.app().plot.markers, "markers are on by default");
+    f.harness.get_by_label("View").click();
+    f.frames(2);
+    let entry = f.harness.get_by_label("Sample markers");
+    assert_eq!(
+        entry.accesskit_node().toggled(),
+        Some(eframe::egui::accesskit::Toggled::True),
+        "shown as checked"
+    );
+    entry.click();
+    f.frames(2);
+    assert!(!f.app().plot.markers);
+    simulate(&mut f, tran_results());
+    assert!(!f.app().plot.markers, "kept across runs");
+}
+
+#[test]
+fn the_plot_stops_redrawing_once_its_view_is_stable() {
+    // The plot asks for another frame when its view changes; that must come to an end.
+    let mut f = fixture();
+    simulate(&mut f, tran_results());
+    f.harness.try_run().expect("settles after a run");
+    f.harness.get_by_label("X1").click();
+    f.harness.try_run().expect("settles after placing a cursor");
+    f.app_mut().plot.zoom_x(1e-3, 2e-3);
+    f.harness.step();
+    f.harness.try_run().expect("settles after zooming");
+}
+
+/// A DC sweep result as ngspice returns it, with `plots` sweeps.
+fn dc_results(plots: usize) -> ResultSet {
+    let vector = |name: &str, data: Vec<f64>| Vector {
+        name: name.into(),
+        quantity: Quantity::Voltage,
+        data: VectorData::Real(data),
+    };
+    let plot = PlotData {
+        name: "DC transfer characteristic".into(),
+        analysis: AnalysisKind::DcSweep,
+        scale: vector("v(v-sweep)", vec![5.0, 2.5, 0.0]),
+        vectors: vec![vector("v(n001)", vec![5.0, 2.5, 0.0])],
+    };
+    ResultSet {
+        plots: vec![plot; plots],
+    }
+}
+
+#[test]
+fn the_sweep_axis_names_the_source_of_the_dc_line() {
+    let mut f = fixture();
+    f.app_mut().doc.apply(|s| {
+        place_component(
+            s,
+            ComponentKind::Resistor,
+            GridPoint::new(0, 0),
+            Orientation::default(),
+        );
+        add_text_block(
+            s,
+            GridPoint::new(0, 8),
+            ".dc v1 5 0 -0.05",
+            TextOrigin::User,
+        );
+    });
+    let drawn = |f: &common::Fixture, label: &str| drawn_texts(f).iter().any(|(t, _)| t == label);
+    simulate(&mut f, dc_results(1));
+    assert!(drawn(&f, "V1 sweep (V)"), "{:?}", drawn_texts(&f));
+    assert!(!drawn(&f, "v(v-sweep) (V)"));
+    // With results that do not match the lines, such as those of a control section, no source is
+    // claimed.
+    simulate(&mut f, dc_results(2));
+    assert!(drawn(&f, "Voltage sweep (V)"));
 }

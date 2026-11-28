@@ -1,0 +1,376 @@
+//! The oscilloscope-style plot pane with X and Y cursors (FR-034 to FR-040).
+//!
+//! [`show`] lays out the header, the plot and the readout. The state is [`PlotView`]; building the
+//! traces, assigning the Y axes, drawing and the cursors each have their own module.
+
+mod axes;
+mod cursor_controls;
+mod cursors;
+mod draw;
+mod measure_panel;
+mod measurements;
+mod traces;
+mod view;
+
+#[cfg(test)]
+mod fixtures;
+
+use eframe::egui::{self, RichText, Ui};
+use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
+use rigelspice_core::units::format_engineering;
+
+pub use axes::{AxisAssignment, AxisMap, RightView, YCursor, secondary_axis};
+pub use cursors::{Attach, Snap, XCursor};
+pub use measurements::MeasuredSignal;
+pub use traces::{OVERVIEW_THRESHOLD, PlotX, Trace, TraceCache, axis_scale, plot_x};
+pub use view::{AcMode, Layout, Pane, PlotView};
+
+use draw::{COLORS, draw_plot};
+use measurements::Measurements;
+
+/// Room in points that the plot keeps beside two readout columns.
+const MIN_PLOT: f32 = 400.0;
+
+/// Shows the plot pane.
+pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
+    let Some(results) = results.filter(|r| !r.plots.is_empty()) else {
+        ui.centered_and_justified(|ui| {
+            ui.label("Run a simulation to see results.");
+        });
+        return;
+    };
+    if view.plot_index >= results.plots.len() {
+        view.plot_index = 0;
+    }
+
+    // Header.
+    ui.horizontal_wrapped(|ui| {
+        if results.plots.len() > 1 {
+            egui::ComboBox::from_id_salt("plot_select")
+                .selected_text(&results.plots[view.plot_index].name)
+                .show_ui(ui, |ui| {
+                    for (i, p) in results.plots.iter().enumerate() {
+                        if ui
+                            .selectable_value(&mut view.plot_index, i, &p.name)
+                            .changed()
+                        {
+                            view.reset = true;
+                            view.last_x_range = None;
+                        }
+                    }
+                });
+        }
+        let plot = &results.plots[view.plot_index];
+        if is_operating_point(plot) {
+            // A single point per signal: no signal selection, view or cursors (FR-036).
+            return;
+        }
+        for (i, v) in plot.vectors.iter().enumerate() {
+            let mut on = view
+                .selected
+                .iter()
+                .any(|s| s.eq_ignore_ascii_case(&v.name));
+            let color = COLORS[i % COLORS.len()];
+            if ui
+                .checkbox(&mut on, RichText::new(&v.name).color(color))
+                .changed()
+            {
+                if on {
+                    view.selected.push(v.name.clone());
+                } else {
+                    view.selected.retain(|s| !s.eq_ignore_ascii_case(&v.name));
+                }
+                view.reset = true;
+            }
+        }
+        if plot.analysis == AnalysisKind::Ac {
+            ui.separator();
+            ui.selectable_value(&mut view.ac_mode, AcMode::MagDb, "dB");
+            ui.selectable_value(&mut view.ac_mode, AcMode::Phase, "Phase");
+            ui.selectable_value(&mut view.ac_mode, AcMode::Both, "Both");
+        }
+        ui.separator();
+        if ui.button("Reset view").clicked() {
+            view.reset = true;
+            view.last_x_range = None;
+        }
+        if ui.button("Clear cursors").clicked() {
+            view.x_cursors = [None, None];
+            view.y_cursors = [None; 2];
+        }
+        if let Some(t) = view.last_transform {
+            let b = t.bounds();
+            let cx = (b.min()[0] + b.max()[0]) / 2.0;
+            let cy = (b.min()[1] + b.max()[1]) / 2.0;
+            let w = b.max()[0] - b.min()[0];
+            let h = b.max()[1] - b.min()[1];
+            if ui
+                .button("X1")
+                .on_hover_text("Place X cursor 1 (key 1)")
+                .clicked()
+            {
+                view.place_x(0, cx - w / 6.0);
+            }
+            if ui
+                .button("X2")
+                .on_hover_text("Place X cursor 2 (key 2)")
+                .clicked()
+            {
+                view.place_x(1, cx + w / 6.0);
+            }
+            if ui
+                .button("Y1")
+                .on_hover_text("Place Y cursor 1 (Shift+1)")
+                .clicked()
+            {
+                view.place_y(0, cy - h / 6.0);
+            }
+            if ui
+                .button("Y2")
+                .on_hover_text("Place Y cursor 2 (Shift+2)")
+                .clicked()
+            {
+                view.place_y(1, cy + h / 6.0);
+            }
+        }
+        ui.menu_button("View", |ui| {
+            let mut stacked = view.layout == Layout::Stacked;
+            if ui.checkbox(&mut stacked, "Stacked plots").changed() {
+                view.set_layout(if stacked {
+                    Layout::Stacked
+                } else {
+                    Layout::Combined
+                });
+            }
+            ui.checkbox(&mut view.markers, "Sample markers");
+        });
+        measure_panel::menu(ui, view, plot);
+    });
+
+    let plot = &results.plots[view.plot_index];
+    if is_operating_point(plot) {
+        show_operating_point(ui, plot);
+        return;
+    }
+    let cache = view.cached_traces(plot);
+    let traces = &cache.traces;
+    // The layout decides which plots there are, and may have changed since the traces were built.
+    view.retain_y_cursors(traces);
+    let readout = view.readout(plot, traces);
+    let blocks = view.measurements(plot, &cache);
+    // The lines of the measurement section, to size it. A heading spans both of its columns, so
+    // it counts as a line without a value.
+    let rows: Vec<(String, String)> = blocks.iter().flat_map(|b| b.rows.clone()).collect();
+    let headings: Vec<(String, String)> = blocks
+        .iter()
+        .map(|b| (b.heading.clone(), String::new()))
+        .collect();
+    let measured_lines = rows.len() + headings.len();
+    let has_both = !readout.is_empty() && !blocks.is_empty();
+    let widths = [
+        readout_width(&readout).max(cursor_controls::width(view)),
+        readout_width(&rows).max(readout_width(&headings)),
+    ];
+    // Cursors and measurements get a column each when the plot keeps enough room, so that
+    // neither pushes the other out of sight.
+    let two_columns = has_both && ui.available_width() - widths[0] - widths[1] - 16.0 >= MIN_PLOT;
+    let area_width = if blocks.is_empty() {
+        widths[0]
+    } else if readout.is_empty() {
+        widths[1]
+    } else {
+        widths[0].max(widths[1])
+    };
+    let any = !readout.is_empty() || !blocks.is_empty();
+    // Beside the plot whenever the plot keeps enough room: below it there are only a few lines.
+    let side_by_side = two_columns || (any && ui.available_width() - area_width - 8.0 >= MIN_PLOT);
+    if side_by_side {
+        let height = ui.available_height().max(80.0);
+        ui.horizontal_top(|ui| {
+            let taken = if two_columns {
+                widths[0] + widths[1] + 16.0
+            } else {
+                area_width + 8.0
+            };
+            let width = (ui.available_width() - taken).max(100.0);
+            ui.vertical(|ui| {
+                ui.set_width(width);
+                draw_plot(ui, view, plot, &cache, width, height);
+            });
+            if two_columns {
+                ui.vertical(|ui| {
+                    ui.set_width(widths[0]);
+                    show_readout(ui, view, "cursor_column", &readout, &[], height);
+                });
+                ui.vertical(|ui| {
+                    show_readout(ui, view, "measure_column", &[], &blocks, height);
+                });
+            } else {
+                ui.vertical(|ui| show_readout(ui, view, "readout", &readout, &blocks, height));
+            }
+        });
+    } else {
+        // A heading per section, and the copy button of each block.
+        let cursor_lines =
+            readout.len() + usize::from(!readout.is_empty()) + cursor_controls::lines(view);
+        let measure_lines = measured_lines + usize::from(!blocks.is_empty()) + blocks.len();
+        let columns_below = has_both && ui.available_width() >= widths[0] + widths[1] + 16.0;
+        let lines = if columns_below {
+            cursor_lines.max(measure_lines)
+        } else {
+            cursor_lines + measure_lines
+        };
+        let area_height = if any {
+            (ui.available_height() * 0.35).min(lines as f32 * 18.0 + 8.0)
+        } else {
+            0.0
+        };
+        let height = (ui.available_height() - area_height).max(80.0);
+        let width = ui.available_width().max(100.0);
+        draw_plot(ui, view, plot, &cache, width, height);
+        if columns_below {
+            ui.horizontal_top(|ui| {
+                ui.vertical(|ui| {
+                    ui.set_width(widths[0]);
+                    show_readout(ui, view, "cursor_column", &readout, &[], area_height);
+                });
+                ui.vertical(|ui| {
+                    show_readout(ui, view, "measure_column", &[], &blocks, area_height);
+                });
+            });
+        } else if any {
+            show_readout(ui, view, "readout", &readout, &blocks, area_height);
+        }
+    }
+}
+
+/// Width of the readout column, estimated from its longest key and value so that no value is
+/// cut off.
+fn readout_width(readout: &[(String, String)]) -> f32 {
+    const CHAR_WIDTH: f32 = 8.0;
+    let key = readout
+        .iter()
+        .map(|(k, _)| k.chars().count())
+        .max()
+        .unwrap_or(0);
+    let value = readout
+        .iter()
+        .map(|(_, v)| v.chars().count())
+        .max()
+        .unwrap_or(0);
+    ((key + value) as f32 * CHAR_WIDTH + 40.0).clamp(200.0, 480.0)
+}
+
+/// A part of the readout area: cursor lines, and below them measurements.
+fn show_readout(
+    ui: &mut Ui,
+    view: &mut PlotView,
+    id: &str,
+    readout: &[(String, String)],
+    blocks: &[Measurements],
+    max_height: f32,
+) {
+    egui::ScrollArea::both()
+        .id_salt(id)
+        .max_height(max_height)
+        .show(ui, |ui| {
+            if !readout.is_empty() {
+                ui.strong("Cursors");
+                cursor_controls::show(ui, view);
+                egui::Grid::new("readout_grid")
+                    .num_columns(2)
+                    .striped(true)
+                    .show(ui, |ui| {
+                        for (k, v) in readout {
+                            ui.monospace(k);
+                            ui.monospace(v);
+                            ui.end_row();
+                        }
+                    });
+            }
+            measure_panel::show(ui, blocks);
+        });
+}
+
+/// An operating-point result: one value per signal, shown as a table.
+pub fn is_operating_point(plot: &PlotData) -> bool {
+    plot.analysis == AnalysisKind::Op || plot.scale.data.len() <= 1
+}
+
+/// Every vector of an operating-point plot, including the first one, which ngspice stores as the
+/// plot's scale.
+pub fn operating_point_rows(plot: &PlotData) -> Vec<(String, String)> {
+    std::iter::once(&plot.scale)
+        .chain(&plot.vectors)
+        .map(|v| {
+            let value = match &v.data {
+                VectorData::Real(d) => d.first().map(|x| format_engineering(*x, v.quantity.unit())),
+                VectorData::Complex(d) => d
+                    .first()
+                    .map(|c| format_engineering(c.abs(), v.quantity.unit())),
+            };
+            (
+                v.name.clone(),
+                value.unwrap_or_else(|| "no data".to_owned()),
+            )
+        })
+        .collect()
+}
+
+fn show_operating_point(ui: &mut Ui, plot: &PlotData) {
+    ui.label(RichText::new(&plot.name).strong());
+    egui::ScrollArea::vertical()
+        .id_salt("op_table")
+        .show(ui, |ui| {
+            egui::Grid::new("op_grid")
+                .num_columns(2)
+                .striped(true)
+                .show(ui, |ui| {
+                    for (name, value) in operating_point_rows(plot) {
+                        ui.monospace(name);
+                        ui.monospace(value);
+                        ui.end_row();
+                    }
+                });
+        });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use rigelspice_core::sim::{Quantity, Vector};
+
+    #[test]
+    fn operating_point_rows_include_the_first_vector() {
+        let op = PlotData {
+            name: "Operating Point".into(),
+            analysis: AnalysisKind::Op,
+            scale: Vector {
+                name: "v(in)".into(),
+                quantity: Quantity::Voltage,
+                data: VectorData::Real(vec![1.0]),
+            },
+            vectors: vec![Vector {
+                name: "i(v1)".into(),
+                quantity: Quantity::Current,
+                data: VectorData::Real(vec![-0.001]),
+            }],
+        };
+        assert!(is_operating_point(&op));
+        assert_eq!(
+            operating_point_rows(&op),
+            vec![
+                ("v(in)".to_owned(), "1 V".to_owned()),
+                ("i(v1)".to_owned(), "-1 mA".to_owned()),
+            ]
+        );
+    }
+
+    #[test]
+    fn readout_column_fits_its_longest_line() {
+        let short = vec![("X1".to_owned(), "1 ms".to_owned())];
+        assert_eq!(readout_width(&short), 200.0);
+        let long = vec![("  v(out) @X1".to_owned(), "-1.333 mA".to_owned())];
+        assert!(readout_width(&long) >= 21.0 * 8.0);
+    }
+}

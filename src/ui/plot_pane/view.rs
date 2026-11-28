@@ -1,0 +1,337 @@
+//! The state of the plot pane and the rules by which it changes.
+
+use std::sync::Arc;
+
+use egui_plot::PlotTransform;
+use rigelspice_core::measure::{Feature, Unavailable};
+use rigelspice_core::signal::unit::Unit;
+use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
+
+use super::axes::{AxisAssignment, RightView, YCursor, retain_on_panes, secondary_axis};
+use super::cursors::{CursorRef, XCursor};
+use super::measurements::{MeasureKey, MeasuredSignal, Measurements};
+use super::traces::{PlotX, PointsCache, Trace, TraceCache, axis_scale};
+
+/// How AC data is shown.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AcMode {
+    /// Magnitude in dB.
+    #[default]
+    MagDb,
+    /// Phase in degrees.
+    Phase,
+    /// Both.
+    Both,
+}
+
+/// How the signals of different units are arranged.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Layout {
+    /// One plot with a left and a right axis.
+    #[default]
+    Combined,
+    /// A plot for each unit, one above the other, sharing the X axis.
+    Stacked,
+}
+
+/// One plot of the pane as last drawn.
+#[derive(Clone, Copy, Debug)]
+pub struct Pane {
+    /// Unit of its left axis.
+    pub unit: Unit,
+    /// The mapping between its plot coordinates and screen points.
+    pub transform: PlotTransform,
+}
+
+/// Plot pane state kept across frames and runs.
+#[derive(Clone, Debug)]
+pub struct PlotView {
+    /// Index of the plot shown (for multi-plot results).
+    pub plot_index: usize,
+    /// Selected vector names.
+    pub selected: Vec<String>,
+    /// AC display mode.
+    pub ac_mode: AcMode,
+    /// X cursors.
+    pub x_cursors: [Option<XCursor>; 2],
+    /// Per X cursor, the feature that its previous and next buttons look for.
+    pub features: [Feature; 2],
+    /// A message for the status bar, to be taken by the application.
+    pub message: Option<String>,
+    /// Whether the snapping controls are unfolded, to size the readout area.
+    pub(super) snap_controls_open: bool,
+    /// Y cursors.
+    pub y_cursors: [Option<YCursor>; 2],
+    /// Per plot of the results, what its DC sweep sweeps, when known.
+    pub(super) sweep_sources: Vec<Option<String>>,
+    /// How signals of different units are arranged (spec 003, FR-024).
+    pub layout: Layout,
+    /// Zoom of the right axis (spec 003, FR-025).
+    pub right_view: RightView,
+    /// The units on the right axis, to forget its zoom when they change.
+    pub(super) right_units: Vec<Unit>,
+    /// The plots of the last frame, from top to bottom.
+    pub(super) panes: Vec<Pane>,
+    /// A Y range to show in the plot of a unit from the next frame on.
+    pub(super) y_request: Option<(Unit, (f64, f64))>,
+    /// Whether samples are marked when they are far enough apart (spec 003, FR-005).
+    pub markers: bool,
+    /// The signals whose measurements are shown (spec 003, FR-014).
+    pub measured: Vec<MeasuredSignal>,
+    /// The two traces whose delay and phase are shown (spec 003, FR-020).
+    pub compare: [Option<String>; 2],
+    /// The blocks of the last frame, kept while their inputs stay the same.
+    pub(super) measure_cache: Vec<(MeasureKey, Measurements)>,
+    /// An X range to show from the next frame on.
+    pub(super) zoom_request: Option<(f64, f64)>,
+    pub(super) reset: bool,
+    pub(super) dragging: Option<CursorRef>,
+    pub(super) last_transform: Option<PlotTransform>,
+    pub(super) last_x_range: Option<(f64, f64)>,
+    pub(super) generation: u64,
+    pub(super) builds: u64,
+    pub(super) x_cache: Option<((u64, usize), Arc<PlotX>)>,
+    pub(super) trace_cache: Option<Arc<TraceCache>>,
+    pub(super) points_cache: Option<Arc<PointsCache>>,
+}
+
+impl Default for PlotView {
+    fn default() -> Self {
+        Self {
+            plot_index: 0,
+            selected: Vec::new(),
+            ac_mode: AcMode::default(),
+            x_cursors: [None, None],
+            features: [Feature::default(); 2],
+            message: None,
+            snap_controls_open: false,
+            y_cursors: [None; 2],
+            sweep_sources: Vec::new(),
+            layout: Layout::default(),
+            right_view: RightView::default(),
+            right_units: Vec::new(),
+            panes: Vec::new(),
+            y_request: None,
+            markers: true,
+            measured: Vec::new(),
+            compare: [None, None],
+            measure_cache: Vec::new(),
+            zoom_request: None,
+            reset: false,
+            dragging: None,
+            last_transform: None,
+            last_x_range: None,
+            generation: 0,
+            builds: 0,
+            x_cache: None,
+            trace_cache: None,
+            points_cache: None,
+        }
+    }
+}
+
+impl PlotView {
+    /// Updates the state for new results: keeps the selection of names that still exist (spec
+    /// scenario 4.6) and selects the first voltage when nothing remains selected.
+    pub fn on_new_results(&mut self, results: &ResultSet) {
+        self.generation += 1;
+        self.sweep_sources.clear();
+        self.x_cache = None;
+        self.trace_cache = None;
+        self.points_cache = None;
+        if self.plot_index >= results.plots.len() {
+            self.plot_index = 0;
+        }
+        let names: Vec<&str> = results
+            .plots
+            .iter()
+            .flat_map(|p| p.vectors.iter().map(|v| v.name.as_str()))
+            .collect();
+        self.selected
+            .retain(|s| names.iter().any(|n| n.eq_ignore_ascii_case(s)));
+        // Measurements of signals that are gone are dropped (FR-036), and a comparison that
+        // loses either of its signals.
+        let exists = |trace: &str| {
+            let vector = trace
+                .strip_suffix(" dB")
+                .or_else(|| trace.strip_suffix(" phase"))
+                .unwrap_or(trace);
+            names.iter().any(|n| n.eq_ignore_ascii_case(vector))
+        };
+        self.measured.retain(|m| exists(&m.signal));
+        if self.compare.iter().flatten().any(|trace| !exists(trace)) {
+            self.compare = [None, None];
+        }
+        self.measure_cache.clear();
+        if self.selected.is_empty()
+            && let Some(plot) = results.plots.get(self.plot_index)
+        {
+            let first = plot
+                .vectors
+                .iter()
+                .find(|v| v.quantity == Quantity::Voltage)
+                .or(plot.vectors.first());
+            if let Some(v) = first {
+                self.selected.push(v.name.clone());
+            }
+        }
+        self.reset = true;
+        self.zoom_request = None;
+        self.last_x_range = None;
+    }
+
+    /// Shows the X range from `lo` to `hi`, in plot coordinates, from the next frame on. Nothing
+    /// happens unless both are finite and `lo` is below `hi`.
+    pub fn zoom_x(&mut self, lo: f64, hi: f64) {
+        if lo.is_finite() && hi.is_finite() && lo < hi {
+            self.zoom_request = Some((lo, hi));
+        }
+    }
+
+    /// The range that measurements apply to, in real X values: between the two X cursors when
+    /// both are placed, otherwise the visible X range.
+    ///
+    /// # Errors
+    ///
+    /// [`Unavailable::NoData`] when a cursor is missing and no plot has been drawn yet.
+    pub fn measurement_window(&self, plot: &PlotData) -> Result<(f64, f64), Unavailable> {
+        let (a, b) = match &self.x_cursors {
+            [Some(a), Some(b)] => (a.x, b.x),
+            _ => self.last_x_range.ok_or(Unavailable::NoData)?,
+        };
+        let scale = axis_scale(plot);
+        Ok((scale.to_real(a.min(b)), scale.to_real(a.max(b))))
+    }
+
+    /// Names the DC sweeps of the results after `sources`, what the `.dc` lines of the netlist
+    /// sweep, in their order. When their number differs from that of the sweeps, as it can with
+    /// commands in a `.control` section, none is claimed. Call after
+    /// [`PlotView::on_new_results`].
+    pub fn name_sweeps(&mut self, results: &ResultSet, sources: &[String]) {
+        let is_sweep = |p: &PlotData| p.analysis == AnalysisKind::DcSweep;
+        if results.plots.iter().filter(|p| is_sweep(p)).count() != sources.len() {
+            self.sweep_sources.clear();
+            return;
+        }
+        let mut next = sources.iter();
+        self.sweep_sources = results
+            .plots
+            .iter()
+            .map(|p| is_sweep(p).then(|| next.next().cloned()).flatten())
+            .collect();
+    }
+
+    /// What the DC sweep of the plot on show sweeps, when known.
+    pub(super) fn sweep_source(&self) -> Option<&str> {
+        self.sweep_sources.get(self.plot_index)?.as_deref()
+    }
+
+    /// The plots of the last frame, from top to bottom: one, or one for each unit.
+    pub fn panes(&self) -> &[Pane] {
+        &self.panes
+    }
+
+    /// Switches the arrangement of the plots, keeping the X range on screen.
+    pub fn set_layout(&mut self, layout: Layout) {
+        if self.layout != layout {
+            self.layout = layout;
+            self.zoom_request = self.last_x_range;
+        }
+    }
+
+    /// The value that the right axis reads at a plot coordinate of the combined plot; `None`
+    /// without a right axis.
+    pub fn right_axis_value(&self, coordinate: f64) -> Option<f64> {
+        let cache = self.trace_cache.as_ref()?;
+        let map = self.axes_of(&cache.traces).map?;
+        Some(map.to_secondary(coordinate))
+    }
+
+    /// The axes of the combined plot as they are seen now. Stacked plots have no right axis;
+    /// their left unit is that of the top plot.
+    pub(super) fn axes_of(&self, traces: &[Trace]) -> AxisAssignment {
+        let axes = secondary_axis(traces);
+        match self.layout {
+            Layout::Combined => axes.viewed(self.right_view),
+            Layout::Stacked => AxisAssignment {
+                left: axes.left,
+                ..AxisAssignment::default()
+            },
+        }
+    }
+
+    /// The units that have a plot of their own, from top to bottom.
+    pub(super) fn pane_units(&self, traces: &[Trace]) -> Vec<Unit> {
+        match self.layout {
+            Layout::Combined => vec![secondary_axis(traces).left],
+            Layout::Stacked => {
+                let mut units: Vec<Unit> = traces.iter().map(|t| t.unit).collect();
+                units.sort();
+                units.dedup();
+                units
+            }
+        }
+    }
+
+    /// Removes the Y cursors whose plot is gone. Without traces there is no plot, so the cursors
+    /// wait for the next one.
+    pub(super) fn retain_y_cursors(&mut self, traces: &[Trace]) {
+        if !traces.is_empty() {
+            let panes = self.pane_units(traces);
+            retain_on_panes(&mut self.y_cursors, &panes);
+        }
+    }
+
+    /// The mapping between plot coordinates and screen points of the last drawn plot.
+    pub fn transform(&self) -> Option<PlotTransform> {
+        self.last_transform
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::super::fixtures::*;
+    use super::*;
+
+    #[test]
+    fn selection_kept_across_runs_and_defaults_to_first_voltage() {
+        let mut view = PlotView::default();
+        let rs = ResultSet {
+            plots: vec![tran()],
+        };
+        view.on_new_results(&rs);
+        assert_eq!(view.selected, ["v(out)"]);
+        view.selected.push("i(v1)".into());
+        view.selected.push("v(gone)".into());
+        view.on_new_results(&rs);
+        assert_eq!(view.selected, ["v(out)", "i(v1)"]);
+    }
+
+    #[test]
+    fn measurement_window_follows_both_cursors_or_the_visible_range() {
+        let plot = tran();
+        let mut view = PlotView::default();
+        assert_eq!(view.measurement_window(&plot), Err(Unavailable::NoData));
+        view.last_x_range = Some((-1e-4, 2.1e-3));
+        view.place_x(0, 1.5e-3);
+        assert_eq!(view.measurement_window(&plot), Ok((-1e-4, 2.1e-3)));
+        view.place_x(1, 0.5e-3);
+        assert_eq!(view.measurement_window(&plot), Ok((0.5e-3, 1.5e-3)));
+    }
+
+    #[test]
+    fn measurement_window_of_an_ac_result_is_in_hertz() {
+        let plot = PlotData {
+            analysis: AnalysisKind::Ac,
+            ..tran()
+        };
+        let mut view = PlotView {
+            last_x_range: Some((1.0, 3.0)),
+            ..PlotView::default()
+        };
+        assert_eq!(view.measurement_window(&plot), Ok((10.0, 1000.0)));
+        view.place_x(0, 2.0);
+        view.place_x(1, 3.0);
+        assert_eq!(view.measurement_window(&plot), Ok((100.0, 1000.0)));
+    }
+}

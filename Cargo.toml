@@ -33,5 +33,10 @@ egui_plot = "0.38"
 rfd = "0.18"
 serde = { version = "1.0.229", features = ["derive"] }
 
+[features]
+# Pixel tests of the plot drawing; they render offscreen and need a graphics adapter (hardware or
+# software).
+render-tests = []
+
 [dev-dependencies]
-egui_kittest = "0.37"
+egui_kittest = { version = "0.37", features = ["wgpu"] }

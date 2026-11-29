@@ -1,0 +1,102 @@
+Single balanced CMOS mixer spectrum
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[30,17],"c":"MT1","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[42,17],"c":"MT2","k":"nmos","mir":true,"rot":0}
+*@rigel {"at":[36,30],"c":"MT3","k":"nmos","mir":true,"rot":0}
+*@rigel {"at":[30,7],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[42,7],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[54,7],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[24,31],"c":"V4","mir":false,"rot":0}
+*@rigel {"at":[24,21],"c":"VLO","mir":false,"rot":0}
+*@rigel {"at":[43,34],"c":"VRF","mir":false,"rot":0}
+*@rigel {"at":[54,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[24,36],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[36,36],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[43,38],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[30,9],[30,10]]}
+*@rigel {"w":[[30,5],[30,4]]}
+*@rigel {"w":[[42,9],[42,10]]}
+*@rigel {"w":[[42,5],[42,4]]}
+*@rigel {"w":[[54,5],[54,4]]}
+*@rigel {"w":[[54,9],[54,10]]}
+*@rigel {"w":[[30,15],[30,14]]}
+*@rigel {"w":[[28,17],[27,17]]}
+*@rigel {"w":[[30,19],[30,20]]}
+*@rigel {"w":[[42,15],[42,14]]}
+*@rigel {"w":[[44,17],[45,17]]}
+*@rigel {"w":[[42,19],[42,20]]}
+*@rigel {"w":[[43,32],[43,31]]}
+*@rigel {"w":[[43,36],[43,37]]}
+*@rigel {"w":[[36,28],[36,27]]}
+*@rigel {"w":[[38,30],[39,30]]}
+*@rigel {"w":[[36,32],[36,33]]}
+*@rigel {"w":[[24,19],[24,18]]}
+*@rigel {"w":[[24,23],[24,24]]}
+*@rigel {"w":[[24,29],[24,28]]}
+*@rigel {"w":[[24,33],[24,34]]}
+*@rigel {"w":[[30,22],[36,22]]}
+*@rigel {"w":[[30,20],[30,22]]}
+*@rigel {"w":[[42,20],[42,22]]}
+*@rigel {"w":[[30,10],[30,14]]}
+*@rigel {"w":[[42,10],[42,14]]}
+*@rigel {"w":[[30,2],[42,2]]}
+*@rigel {"w":[[42,2],[42,4]]}
+*@rigel {"w":[[30,2],[30,4]]}
+*@rigel {"w":[[54,2],[54,4]]}
+*@rigel {"w":[[42,2],[54,2]]}
+*@rigel {"w":[[36,22],[42,22]]}
+*@rigel {"w":[[45,17],[48,17]]}
+*@rigel {"w":[[48,17],[48,25]]}
+*@rigel {"w":[[43,37],[43,38]]}
+*@rigel {"w":[[36,33],[36,36]]}
+*@rigel {"w":[[36,22],[36,27]]}
+*@rigel {"w":[[43,30],[43,31]]}
+*@rigel {"w":[[39,30],[43,30]]}
+*@rigel {"w":[[24,25],[48,25]]}
+*@rigel {"w":[[24,24],[24,25]]}
+*@rigel {"w":[[24,17],[27,17]]}
+*@rigel {"w":[[24,17],[24,18]]}
+*@rigel {"w":[[24,25],[24,28]]}
+*@rigel {"w":[[24,34],[24,36]]}
+*@rigel {"at":[30,10],"l":"pos"}
+*@rigel {"at":[42,10],"l":"neg"}
+R1 pos n001 10K tc1=0.0 tc2=0.0
+R2 neg n001 10K tc1=0.0 tc2=0.0
+V1 n001 0 DC 5
+V4 n003 0 DC 5
+VLO n002 n003 DC 0 AC 3 0 SIN(0 3 10MEG 0 0 0)
+VRF n005 0 DC 0 AC 0.2 0 SIN(0 0.2 1MEG 0 0 0)
+MT1 pos n002 n004 n004 MMOD_T1 w=1UM l=1UM
+MT2 neg n003 n004 n004 MMOD_T2 w=1UM l=1UM
+MT3 n004 n005 0 0 MMOD_T3 w=1UM l=1UM
+*@rigel {"at":[20,44],"text_begin":1}
+.control
+  tran 1.25e-08 2e-05
+  set source = $curplot
+  set specwindow=hanning
+  linearize v(neg) v(pos)
+  set linear = $curplot
+  fft v(neg) v(pos)
+  let out = pos-neg
+  let s = db(out)
+  destroy $source $linear
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[38,44],"text_begin":2}
+.MODEL MMOD_T1 NMOS (Vt0=1.0 Kp=2E-5 Gamma=0.0 Phi=0.6 Lambda=0.0 Rd=0.0 Rs=0.0 Is=1E-14
++ Ld=0.0 Tox=0.1UM Cgso=0.0 Cgdo=0.0 Cgbo=0.0 Cbd=0.0 Cbs=0.0 Pb=0.8 Mj=0.5 Fc=0.5
++ Cjsw=0.0 Mjsw=0.33 Tpg=1 Uo=600.0 Rsh=0.0 Cj=0.0 Js=0.0 Kf=0.0 Af=1.0 Tnom=26.85 )
+.MODEL MMOD_T2 NMOS (Vt0=1.0 Kp=2E-5 Gamma=0.0 Phi=0.6 Lambda=0.0 Rd=0.0 Rs=0.0 Is=1E-14
++ Ld=0.0 Tox=0.1UM Cgso=0.0 Cgdo=0.0 Cgbo=0.0 Cbd=0.0 Cbs=0.0 Pb=0.8 Mj=0.5 Fc=0.5
++ Cjsw=0.0 Mjsw=0.33 Tpg=1 Uo=600.0 Rsh=0.0 Cj=0.0 Js=0.0 Kf=0.0 Af=1.0 Tnom=26.85 )
+.MODEL MMOD_T3 NMOS (Vt0=-1.0V Kp=2E-5 Gamma=0.0 Phi=0.6 Lambda=0.0 Rd=0.0 Rs=0.0
++ Is=1E-14 Ld=0.0 Tox=0.1UM Cgso=0.0 Cgdo=0.0 Cgbo=0.0 Cbd=0.0 Cbs=0.0 Pb=0.8 Mj=0.5
++ Fc=0.5 Cjsw=0.0 Mjsw=0.33 Tpg=1 Uo=600.0 Rsh=0.0 Cj=0.0 Js=0.0 Kf=0.0 Af=1.0
++ Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[200,-40],"p":"text","size":16,"text":"single balanced active CMOS mixer"}
+*@rigel {"at":[200,-180],"p":"text","size":18,"text":"Single balanced CMOS mixer spectrum"}
+*@rigel {"at":[200,-144],"p":"text","text":"An active mixer: a 1 MHz signal and a 10 MHz local oscillator.\nDisplay s, the spectrum in dB of the differential output out = v(pos) - v(neg)."}
+*@rigel {"at":[200,-84],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Mixers/single_{_}balanced_{_}CMOS_{_}FFT.sch"}
+.end

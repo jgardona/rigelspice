@@ -1,0 +1,489 @@
+Audio amplifier harmonic distortion
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[52,51],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[105,41],"c":"C10","mir":false,"rot":270}
+*@rigel {"at":[127,10],"c":"C11","mir":false,"rot":270}
+*@rigel {"at":[144,84],"c":"C12","mir":false,"rot":270}
+*@rigel {"at":[96,47],"c":"C13","mir":false,"rot":0}
+*@rigel {"at":[85,73],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[85,16],"c":"C3","mir":false,"rot":270}
+*@rigel {"at":[107,18],"c":"C4","mir":false,"rot":270}
+*@rigel {"at":[107,77],"c":"C5","mir":false,"rot":270}
+*@rigel {"at":[83,41],"c":"C6","mir":false,"rot":270}
+*@rigel {"at":[83,54],"c":"C7","mir":false,"rot":270}
+*@rigel {"at":[29,45],"c":"C8","mir":false,"rot":0}
+*@rigel {"at":[96,36],"c":"C9","mir":false,"rot":270}
+*@rigel {"at":[101,50],"c":"D2D212A_1","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[101,38],"c":"D2D212A_2","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[34,78],"c":"D814D_1","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[35,16],"c":"D814D_4","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[35,22],"c":"DKS139A_1","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[34,72],"c":"DKS139A_2","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[51,35],"c":"QKT3102A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[116,31],"c":"QKT3102A_2","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[51,65],"c":"QKT3107A_1","k":"pnp","mir":true,"rot":180}
+*@rigel {"at":[116,59],"c":"QKT3107A_2","k":"pnp","mir":true,"rot":180}
+*@rigel {"at":[94,27],"c":"QKT814A_1","k":"pnp","mir":true,"rot":180}
+*@rigel {"at":[127,26],"c":"QKT814B_1","k":"pnp","mir":true,"rot":180}
+*@rigel {"at":[95,62],"c":"QKT815A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[124,67],"c":"QKT815B_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[145,22],"c":"QKT818A_1","k":"pnp","mir":true,"rot":180}
+*@rigel {"at":[144,70],"c":"QKT819A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[51,25],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[89,56],"c":"R10","mir":false,"rot":270}
+*@rigel {"at":[85,22],"c":"R11","mir":false,"rot":270}
+*@rigel {"at":[85,67],"c":"R12","mir":false,"rot":270}
+*@rigel {"at":[94,17],"c":"R13","mir":false,"rot":270}
+*@rigel {"at":[95,71],"c":"R14","mir":false,"rot":270}
+*@rigel {"at":[112,13],"c":"R16","mir":false,"rot":0}
+*@rigel {"at":[112,81],"c":"R17","mir":false,"rot":0}
+*@rigel {"at":[116,37],"c":"R18","mir":false,"rot":270}
+*@rigel {"at":[124,34],"c":"R19","mir":false,"rot":180}
+*@rigel {"at":[51,74],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[127,39],"c":"R20","mir":false,"rot":90}
+*@rigel {"at":[116,53],"c":"R21","mir":false,"rot":90}
+*@rigel {"at":[121,56],"c":"R22","mir":false,"rot":0}
+*@rigel {"at":[124,51],"c":"R23","mir":false,"rot":270}
+*@rigel {"at":[116,70],"c":"R24","mir":false,"rot":270}
+*@rigel {"at":[124,76],"c":"R25","mir":false,"rot":270}
+*@rigel {"at":[127,16],"c":"R26","mir":false,"rot":270}
+*@rigel {"at":[138,70],"c":"R27","mir":false,"rot":180}
+*@rigel {"at":[139,22],"c":"R28","mir":false,"rot":180}
+*@rigel {"at":[110,31],"c":"R29","mir":false,"rot":0}
+*@rigel {"at":[36,45],"c":"R3","mir":false,"rot":180}
+*@rigel {"at":[110,59],"c":"R30","mir":false,"rot":0}
+*@rigel {"at":[116,20],"c":"R31","mir":false,"rot":270}
+*@rigel {"at":[141,45],"c":"R32","mir":false,"rot":0}
+*@rigel {"at":[101,56],"c":"R33","mir":false,"rot":270}
+*@rigel {"at":[96,42],"c":"R34","mir":false,"rot":270}
+*@rigel {"at":[52,45],"c":"R4","mir":false,"rot":180}
+*@rigel {"at":[64,25],"c":"R5","mir":false,"rot":270}
+*@rigel {"at":[68,75],"c":"R6","mir":false,"rot":270}
+*@rigel {"at":[80,48],"c":"R7","mir":false,"rot":0}
+*@rigel {"at":[86,48],"c":"R8","mir":false,"rot":0}
+*@rigel {"at":[89,42],"c":"R9","mir":false,"rot":270}
+*@rigel {"at":[17,52],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[160,78],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[161,21],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[127,7],"c":"#gnd1","mir":false,"rot":180}
+*@rigel {"at":[107,21],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[161,24],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[35,25],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[96,33],"c":"#gnd5","mir":false,"rot":90}
+*@rigel {"at":[116,40],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[55,45],"c":"#gnd7","mir":false,"rot":270}
+*@rigel {"at":[146,47],"c":"#gnd8","mir":false,"rot":0}
+*@rigel {"at":[77,48],"c":"#gnd9","mir":false,"rot":90}
+*@rigel {"at":[116,50],"c":"#gnd10","mir":false,"rot":180}
+*@rigel {"at":[55,51],"c":"#gnd11","mir":false,"rot":270}
+*@rigel {"at":[17,55],"c":"#gnd12","mir":false,"rot":0}
+*@rigel {"at":[34,69],"c":"#gnd13","mir":false,"rot":180}
+*@rigel {"at":[107,74],"c":"#gnd14","mir":false,"rot":180}
+*@rigel {"at":[160,75],"c":"#gnd15","mir":false,"rot":180}
+*@rigel {"at":[144,87],"c":"#gnd16","mir":false,"rot":0}
+*@rigel {"w":[[51,33],[51,32]]}
+*@rigel {"w":[[49,35],[48,35]]}
+*@rigel {"w":[[51,37],[51,38]]}
+*@rigel {"w":[[116,29],[116,28]]}
+*@rigel {"w":[[114,31],[113,31]]}
+*@rigel {"w":[[116,33],[116,34]]}
+*@rigel {"w":[[124,65],[124,64]]}
+*@rigel {"w":[[122,67],[121,67]]}
+*@rigel {"w":[[124,69],[124,70]]}
+*@rigel {"w":[[51,27],[51,28]]}
+*@rigel {"w":[[51,23],[51,22]]}
+*@rigel {"w":[[51,76],[51,77]]}
+*@rigel {"w":[[51,72],[51,71]]}
+*@rigel {"w":[[95,60],[95,59]]}
+*@rigel {"w":[[93,62],[92,62]]}
+*@rigel {"w":[[95,64],[95,65]]}
+*@rigel {"w":[[38,45],[39,45]]}
+*@rigel {"w":[[34,45],[33,45]]}
+*@rigel {"w":[[54,45],[55,45]]}
+*@rigel {"w":[[50,45],[49,45]]}
+*@rigel {"w":[[127,28],[127,29]]}
+*@rigel {"w":[[125,26],[124,26]]}
+*@rigel {"w":[[127,24],[127,23]]}
+*@rigel {"w":[[51,67],[51,68]]}
+*@rigel {"w":[[49,65],[48,65]]}
+*@rigel {"w":[[51,63],[51,62]]}
+*@rigel {"w":[[108,59],[107,59]]}
+*@rigel {"w":[[112,59],[113,59]]}
+*@rigel {"w":[[108,31],[107,31]]}
+*@rigel {"w":[[112,31],[113,31]]}
+*@rigel {"w":[[116,39],[116,40]]}
+*@rigel {"w":[[116,35],[116,34]]}
+*@rigel {"w":[[127,37],[127,36]]}
+*@rigel {"w":[[127,41],[127,42]]}
+*@rigel {"w":[[107,20],[107,21]]}
+*@rigel {"w":[[107,16],[107,15]]}
+*@rigel {"w":[[126,34],[127,34]]}
+*@rigel {"w":[[122,34],[121,34]]}
+*@rigel {"w":[[119,56],[118,56]]}
+*@rigel {"w":[[123,56],[124,56]]}
+*@rigel {"w":[[124,53],[124,54]]}
+*@rigel {"w":[[124,49],[124,48]]}
+*@rigel {"w":[[110,13],[109,13]]}
+*@rigel {"w":[[114,13],[115,13]]}
+*@rigel {"w":[[64,27],[64,28]]}
+*@rigel {"w":[[64,23],[64,22]]}
+*@rigel {"w":[[94,29],[94,30]]}
+*@rigel {"w":[[92,27],[91,27]]}
+*@rigel {"w":[[94,25],[94,24]]}
+*@rigel {"w":[[94,19],[94,20]]}
+*@rigel {"w":[[94,15],[94,14]]}
+*@rigel {"w":[[85,24],[85,25]]}
+*@rigel {"w":[[85,20],[85,19]]}
+*@rigel {"w":[[85,18],[85,19]]}
+*@rigel {"w":[[85,14],[85,13]]}
+*@rigel {"w":[[85,69],[85,70]]}
+*@rigel {"w":[[85,65],[85,64]]}
+*@rigel {"w":[[85,75],[85,76]]}
+*@rigel {"w":[[85,71],[85,70]]}
+*@rigel {"w":[[95,73],[95,74]]}
+*@rigel {"w":[[95,69],[95,68]]}
+*@rigel {"w":[[107,79],[107,80]]}
+*@rigel {"w":[[107,75],[107,74]]}
+*@rigel {"w":[[144,68],[144,67]]}
+*@rigel {"w":[[142,70],[141,70]]}
+*@rigel {"w":[[144,72],[144,73]]}
+*@rigel {"w":[[145,24],[145,25]]}
+*@rigel {"w":[[143,22],[142,22]]}
+*@rigel {"w":[[145,20],[145,19]]}
+*@rigel {"w":[[141,22],[142,22]]}
+*@rigel {"w":[[137,22],[136,22]]}
+*@rigel {"w":[[139,45],[138,45]]}
+*@rigel {"w":[[143,45],[144,45]]}
+*@rigel {"w":[[160,76],[160,75]]}
+*@rigel {"w":[[160,80],[160,81]]}
+*@rigel {"w":[[161,19],[161,18]]}
+*@rigel {"w":[[161,23],[161,24]]}
+*@rigel {"w":[[116,72],[116,73]]}
+*@rigel {"w":[[116,68],[116,67]]}
+*@rigel {"w":[[116,22],[116,23]]}
+*@rigel {"w":[[116,18],[116,17]]}
+*@rigel {"w":[[127,18],[127,19]]}
+*@rigel {"w":[[127,14],[127,13]]}
+*@rigel {"w":[[140,70],[141,70]]}
+*@rigel {"w":[[136,70],[135,70]]}
+*@rigel {"w":[[124,78],[124,79]]}
+*@rigel {"w":[[124,74],[124,73]]}
+*@rigel {"w":[[110,81],[109,81]]}
+*@rigel {"w":[[114,81],[115,81]]}
+*@rigel {"w":[[116,61],[116,62]]}
+*@rigel {"w":[[114,59],[113,59]]}
+*@rigel {"w":[[116,57],[116,56]]}
+*@rigel {"w":[[78,48],[77,48]]}
+*@rigel {"w":[[82,48],[83,48]]}
+*@rigel {"w":[[89,44],[89,45]]}
+*@rigel {"w":[[89,40],[89,39]]}
+*@rigel {"w":[[68,77],[68,78]]}
+*@rigel {"w":[[68,73],[68,72]]}
+*@rigel {"w":[[101,58],[101,59]]}
+*@rigel {"w":[[101,54],[101,53]]}
+*@rigel {"w":[[101,48],[101,47]]}
+*@rigel {"w":[[101,52],[101,53]]}
+*@rigel {"w":[[116,51],[116,50]]}
+*@rigel {"w":[[116,55],[116,56]]}
+*@rigel {"w":[[34,80],[34,81]]}
+*@rigel {"w":[[34,76],[34,75]]}
+*@rigel {"w":[[35,18],[35,19]]}
+*@rigel {"w":[[35,14],[35,13]]}
+*@rigel {"w":[[35,24],[35,25]]}
+*@rigel {"w":[[35,20],[35,19]]}
+*@rigel {"w":[[34,74],[34,75]]}
+*@rigel {"w":[[34,70],[34,69]]}
+*@rigel {"w":[[96,44],[96,45]]}
+*@rigel {"w":[[96,40],[96,39]]}
+*@rigel {"w":[[50,51],[49,51]]}
+*@rigel {"w":[[54,51],[55,51]]}
+*@rigel {"w":[[144,86],[144,87]]}
+*@rigel {"w":[[144,82],[144,81]]}
+*@rigel {"w":[[127,12],[127,13]]}
+*@rigel {"w":[[127,8],[127,7]]}
+*@rigel {"w":[[96,38],[96,39]]}
+*@rigel {"w":[[96,34],[96,33]]}
+*@rigel {"w":[[83,43],[83,44]]}
+*@rigel {"w":[[83,39],[83,38]]}
+*@rigel {"w":[[83,56],[83,57]]}
+*@rigel {"w":[[83,52],[83,51]]}
+*@rigel {"w":[[84,48],[83,48]]}
+*@rigel {"w":[[88,48],[89,48]]}
+*@rigel {"w":[[105,43],[105,44]]}
+*@rigel {"w":[[105,39],[105,38]]}
+*@rigel {"w":[[101,36],[101,35]]}
+*@rigel {"w":[[101,40],[101,41]]}
+*@rigel {"w":[[89,58],[89,59]]}
+*@rigel {"w":[[89,54],[89,53]]}
+*@rigel {"w":[[94,47],[93,47]]}
+*@rigel {"w":[[98,47],[99,47]]}
+*@rigel {"w":[[27,45],[26,45]]}
+*@rigel {"w":[[31,45],[32,45]]}
+*@rigel {"w":[[17,50],[17,49]]}
+*@rigel {"w":[[17,54],[17,55]]}
+*@rigel {"w":[[127,19],[127,22]]}
+*@rigel {"w":[[127,22],[127,23]]}
+*@rigel {"w":[[116,23],[116,26]]}
+*@rigel {"w":[[116,26],[116,28]]}
+*@rigel {"w":[[116,26],[124,26]]}
+*@rigel {"w":[[116,34],[121,34]]}
+*@rigel {"w":[[127,29],[127,34]]}
+*@rigel {"w":[[127,34],[127,36]]}
+*@rigel {"w":[[51,13],[51,22]]}
+*@rigel {"w":[[51,13],[64,13]]}
+*@rigel {"w":[[107,13],[109,13]]}
+*@rigel {"w":[[107,13],[107,15]]}
+*@rigel {"w":[[85,13],[94,13]]}
+*@rigel {"w":[[94,13],[107,13]]}
+*@rigel {"w":[[39,35],[39,45]]}
+*@rigel {"w":[[39,35],[48,35]]}
+*@rigel {"w":[[39,65],[48,65]]}
+*@rigel {"w":[[39,45],[39,51]]}
+*@rigel {"w":[[39,45],[49,45]]}
+*@rigel {"w":[[39,51],[39,65]]}
+*@rigel {"w":[[39,51],[49,51]]}
+*@rigel {"w":[[51,60],[51,62]]}
+*@rigel {"w":[[51,60],[64,60]]}
+*@rigel {"w":[[64,13],[85,13]]}
+*@rigel {"w":[[64,13],[64,22]]}
+*@rigel {"w":[[64,28],[64,60]]}
+*@rigel {"w":[[51,28],[51,31]]}
+*@rigel {"w":[[51,68],[51,71]]}
+*@rigel {"w":[[51,38],[68,38]]}
+*@rigel {"w":[[51,31],[51,32]]}
+*@rigel {"w":[[85,27],[85,31]]}
+*@rigel {"w":[[51,31],[85,31]]}
+*@rigel {"w":[[94,13],[94,14]]}
+*@rigel {"w":[[94,20],[94,24]]}
+*@rigel {"w":[[85,27],[91,27]]}
+*@rigel {"w":[[85,25],[85,27]]}
+*@rigel {"w":[[94,31],[101,31]]}
+*@rigel {"w":[[94,30],[94,31]]}
+*@rigel {"w":[[85,62],[85,64]]}
+*@rigel {"w":[[85,62],[92,62]]}
+*@rigel {"w":[[51,77],[51,81]]}
+*@rigel {"w":[[51,81],[68,81]]}
+*@rigel {"w":[[107,81],[109,81]]}
+*@rigel {"w":[[107,80],[107,81]]}
+*@rigel {"w":[[95,81],[107,81]]}
+*@rigel {"w":[[95,74],[95,81]]}
+*@rigel {"w":[[95,65],[95,68]]}
+*@rigel {"w":[[85,81],[95,81]]}
+*@rigel {"w":[[85,76],[85,81]]}
+*@rigel {"w":[[68,81],[85,81]]}
+*@rigel {"w":[[95,59],[101,59]]}
+*@rigel {"w":[[91,45],[96,45]]}
+*@rigel {"w":[[127,42],[127,45]]}
+*@rigel {"w":[[124,45],[127,45]]}
+*@rigel {"w":[[124,45],[124,48]]}
+*@rigel {"w":[[116,56],[118,56]]}
+*@rigel {"w":[[124,56],[124,64]]}
+*@rigel {"w":[[124,54],[124,56]]}
+*@rigel {"w":[[116,62],[116,67]]}
+*@rigel {"w":[[116,67],[121,67]]}
+*@rigel {"w":[[116,73],[116,81]]}
+*@rigel {"w":[[115,81],[116,81]]}
+*@rigel {"w":[[124,70],[135,70]]}
+*@rigel {"w":[[124,70],[124,73]]}
+*@rigel {"w":[[115,13],[116,13]]}
+*@rigel {"w":[[116,13],[127,13]]}
+*@rigel {"w":[[116,13],[116,17]]}
+*@rigel {"w":[[116,81],[124,81]]}
+*@rigel {"w":[[124,79],[124,81]]}
+*@rigel {"w":[[127,22],[136,22]]}
+*@rigel {"w":[[145,13],[145,19]]}
+*@rigel {"w":[[145,25],[145,34]]}
+*@rigel {"w":[[127,34],[145,34]]}
+*@rigel {"w":[[144,56],[144,67]]}
+*@rigel {"w":[[124,56],[144,56]]}
+*@rigel {"w":[[144,73],[144,81]]}
+*@rigel {"w":[[124,81],[144,81]]}
+*@rigel {"w":[[127,45],[138,45]]}
+*@rigel {"w":[[145,13],[161,13]]}
+*@rigel {"w":[[161,13],[161,18]]}
+*@rigel {"w":[[144,81],[160,81]]}
+*@rigel {"w":[[127,13],[145,13]]}
+*@rigel {"w":[[91,45],[91,48]]}
+*@rigel {"w":[[89,48],[91,48]]}
+*@rigel {"w":[[89,38],[89,39]]}
+*@rigel {"w":[[89,48],[89,53]]}
+*@rigel {"w":[[89,45],[89,48]]}
+*@rigel {"w":[[83,48],[83,51]]}
+*@rigel {"w":[[83,44],[83,48]]}
+*@rigel {"w":[[64,60],[83,60]]}
+*@rigel {"w":[[83,57],[83,60]]}
+*@rigel {"w":[[68,38],[83,38]]}
+*@rigel {"w":[[68,38],[68,72]]}
+*@rigel {"w":[[68,78],[68,81]]}
+*@rigel {"w":[[77,64],[85,64]]}
+*@rigel {"w":[[77,64],[77,68]]}
+*@rigel {"w":[[51,68],[77,68]]}
+*@rigel {"w":[[34,81],[51,81]]}
+*@rigel {"w":[[101,59],[105,59]]}
+*@rigel {"w":[[101,31],[105,31]]}
+*@rigel {"w":[[35,13],[51,13]]}
+*@rigel {"w":[[96,45],[124,45]]}
+*@rigel {"w":[[105,31],[107,31]]}
+*@rigel {"w":[[105,59],[107,59]]}
+*@rigel {"w":[[83,38],[89,38]]}
+*@rigel {"w":[[105,31],[105,38]]}
+*@rigel {"w":[[105,44],[105,59]]}
+*@rigel {"w":[[101,31],[101,35]]}
+*@rigel {"w":[[101,41],[101,47]]}
+*@rigel {"w":[[83,60],[89,60]]}
+*@rigel {"w":[[89,59],[89,60]]}
+*@rigel {"w":[[83,51],[92,51]]}
+*@rigel {"w":[[99,47],[101,47]]}
+*@rigel {"w":[[92,47],[92,51]]}
+*@rigel {"w":[[92,47],[93,47]]}
+*@rigel {"w":[[146,45],[146,47]]}
+*@rigel {"w":[[144,45],[146,45]]}
+*@rigel {"w":[[32,45],[33,45]]}
+*@rigel {"w":[[17,45],[17,49]]}
+*@rigel {"w":[[17,45],[26,45]]}
+*@rigel {"at":[127,45],"l":"Output"}
+*@rigel {"at":[17,45],"l":"Input"}
+R1 n009 n002 1K tc1=0.0 tc2=0.0
+R2 n033 n027 1K tc1=0.0 tc2=0.0
+R3 n015 n021 1K tc1=0.0 tc2=0.0
+R4 0 n015 27K tc1=0.0 tc2=0.0
+R5 n011 n002 15K tc1=0.0 tc2=0.0
+R6 n033 n016 15K tc1=0.0 tc2=0.0
+R7 0 n019 68 tc1=0.0 tc2=0.0
+R8 n019 Output 1K tc1=0.0 tc2=0.0
+R9 Output n016 10K tc1=0.0 tc2=0.0
+R10 n011 Output 10K tc1=0.0 tc2=0.0
+R11 n009 n004 39 tc1=0.0 tc2=0.0
+R12 n029 n027 39 tc1=0.0 tc2=0.0
+R13 n006 n002 120 tc1=0.0 tc2=0.0
+R14 n033 n028 120 tc1=0.0 tc2=0.0
+R16 n002 n001 330 tc1=0.0 tc2=0.0
+R17 n033 n032 330 tc1=0.0 tc2=0.0
+R18 0 n014 68 tc1=0.0 tc2=0.0
+R19 n010 n014 120 tc1=0.0 tc2=0.0
+R20 n010 Output 0.39 tc1=0.0 tc2=0.0
+R21 0 n024 68 tc1=0.0 tc2=0.0
+R22 n024 n023 120 tc1=0.0 tc2=0.0
+R23 n023 Output 0.39 tc1=0.0 tc2=0.0
+R24 n032 n026 1K tc1=0.0 tc2=0.0
+R25 n032 n030 68 tc1=0.0 tc2=0.0
+R26 n005 n001 68 tc1=0.0 tc2=0.0
+R27 n031 n030 2 tc1=0.0 tc2=0.0
+R28 n008 n005 2 tc1=0.0 tc2=0.0
+R29 n012 n013 120 tc1=0.0 tc2=0.0
+R30 n020 n025 120 tc1=0.0 tc2=0.0
+R31 n007 n001 1K tc1=0.0 tc2=0.0
+R32 Output 0 8 tc1=0.0 tc2=0.0
+R33 n020 n022 15 tc1=0.0 tc2=0.0
+R34 Output n017 10 tc1=0.0 tc2=0.0
+C1 n015 0 1000P
+C2 n033 n029 22N
+C3 n004 n002 22N
+C4 0 n002 500U
+C5 n033 0 500U
+C6 n019 n016 500U
+C7 n011 n019 500U
+C8 Input n021 10U
+C9 n017 0 68N
+C10 n020 n012 33N
+C11 n001 0 33N
+C12 0 n032 33N
+C13 n019 n018 1000P
+V1 Input 0 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
+V2 0 n032 DC 25
+V3 n001 0 DC 25
+D2D212A_1 n018 n022 DMOD_D2D212A_1
+D2D212A_2 n012 n018 DMOD_D2D212A_2
+D814D_1 n033 n034 DMOD_D814D_1
+D814D_4 n003 n002 DMOD_D814D_4
+DKS139A_1 0 n003 DMOD_KS139A_1
+DKS139A_2 n034 0 DMOD_KS139A_2
+QKT3102A_1 n009 n015 n016 QMOD_KT3102A_1
+QKT3102A_2 n007 n013 n014 QMOD_KT3102A_2
+QKT3107A_1 n027 n015 n011 QMOD_KT3107A_1
+QKT3107A_2 n026 n025 n024 QMOD_KT3107A_2
+QKT814A_1 n012 n009 n006 QMOD_KT814A_1
+QKT814B_1 n010 n007 n005 QMOD_KT814B_1
+QKT815A_1 n020 n027 n028 QMOD_KT815A_1
+QKT815B_1 n023 n026 n030 QMOD_KT815B_1
+QKT818A_1 n010 n008 n001 QMOD_KT818A_1
+QKT819A_1 n023 n031 n032 QMOD_KT819A_1
+*@rigel {"at":[14,93],"text_begin":1}
+.control
+  tran 1e-06 0.001
+  set nfreqs=20
+  fourier 1k v(output)
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[31,93],"text_begin":2}
+.MODEL QMOD_KT3102A_1 npn (Is=5.258F Nf=1 Nr=1 Ikf=0.4922 Ikr=0.25 Vaf=86 Var=25
++ Ise=28.21N Ne=7.428 Isc=21.2P Nc=2 Bf=185.1 Br=2.713 Rbm=0 Irb=0 Rc=1.65 Re=0 Rb=52
++ Cje=11.3P Vje=0.69 Mje=0.33 Cjc=9.921P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
++ Fc=0.5 Tf=611.5P Xtf=2 Vtf=80 Itf=0.52 Tr=57.71N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
++ Tnom=26.85 )
+.MODEL QMOD_KT3102A_2 npn (Is=5.258F Nf=1 Nr=1 Ikf=0.4922 Ikr=0.25 Vaf=86 Var=25
++ Ise=28.21N Ne=7.428 Isc=21.2P Nc=2 Bf=185.1 Br=2.713 Rbm=0 Irb=0 Rc=1.65 Re=0 Rb=52
++ Cje=11.3P Vje=0.69 Mje=0.33 Cjc=9.921P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
++ Fc=0.5 Tf=611.5P Xtf=2 Vtf=80 Itf=0.52 Tr=57.71N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
++ Tnom=26.85 )
+.MODEL QMOD_KT815B_1 npn (Is=10.2F Nf=1 Nr=1 Ikf=0.3983 Ikr=0.3633 Vaf=87 Var=0
++ Ise=573.7F Ne=1.453 Isc=231.6F Nc=1.44 Bf=159.4 Br=1.576 Rbm=0 Irb=0 Rc=0.2936 Re=0
++ Rb=5 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0
++ Vjs=0.75 Mjs=0 Fc=0.5 Tf=24.32N Xtf=2 Vtf=10 Itf=1 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5
++ Xti=3 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_KT815A_1 npn (Is=10.2F Nf=1 Nr=1 Ikf=0.4139 Ikr=0.5592 Vaf=70 Var=0
++ Ise=349.5F Ne=1.422 Isc=706.1F Nc=1.473 Bf=191.7 Br=1.683 Rbm=0 Irb=0 Rc=0.203 Re=0
++ Rb=5 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0
++ Vjs=0.75 Mjs=0 Fc=0.5 Tf=24.32N Xtf=2 Vtf=10 Itf=1 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5
++ Xti=3 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_KT814B_1 pnp (Is=11.45F Nf=1 Nr=1 Ikf=0.2157 Ikr=0.5927 Vaf=72.62 Var=0
++ Ise=97.57F Ne=1.421 Isc=637.6F Nc=1.41 Bf=128.7 Br=1.928 Rbm=0 Irb=0 Rc=0.2979 Re=0
++ Rb=4 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0
++ Vjs=0.75 Mjs=0 Fc=0.5 Tf=26.36N Xtf=5 Vtf=10 Itf=3 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5
++ Xti=3 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_KT3107A_1 pnp (Is=6.545F Nf=1 Nr=1 Ikf=0.1862 Ikr=12M Vaf=86.5 Var=32
++ Ise=7.735N Ne=8.56 Isc=3.35P Nc=2 Bf=105.5 Br=1.62 Rbm=0 Irb=0 Rc=0.71 Re=0 Rb=39.1
++ Cje=12.59P Vje=0.69 Mje=0.35 Cjc=12.83P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
++ Fc=0.5 Tf=477.5P Xtf=2 Vtf=35 Itf=56M Tr=30.5N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
++ Tnom=26.85 )
+.MODEL QMOD_KT814A_1 pnp (Is=11.45F Nf=1 Nr=1 Ikf=0.3656 Ikr=1.275 Vaf=62.37 Var=0
++ Ise=88.24F Ne=1.411 Isc=269.4F Nc=1.51 Bf=176.8 Br=1.238 Rbm=0 Irb=0 Rc=0.1654 Re=0
++ Rb=4 Cje=71.14P Vje=0.75 Mje=0.33 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=26.36N Xtf=5 Vtf=10 Itf=3 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
++ Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_KT819A_1 npn (Is=114.5F Nf=1 Nr=1 Ikf=3.193 Ikr=0.4086 Vaf=80 Var=0
++ Ise=1.231P Ne=1.371 Isc=1.185P Nc=1.533 Bf=176.5 Br=1 Rbm=0 Irb=0 Rc=36.34M Re=0 Rb=2
++ Cje=1.635N Vje=0.75 Mje=0.3333 Cjc=1.183N Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=14.69N Xtf=0.4251 Vtf=10 Itf=1.387 Tr=2.955U Kf=0 Af=1 Ptf=0 Xtb=1.5
++ Xti=3 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_KT818A_1 pnp (Is=150.1F Nf=1 Nr=1 Ikf=6.563 Ikr=0.24 Vaf=70 Var=0 Ise=2.436P
++ Ne=1.37 Isc=2.847P Nc=1.564 Bf=135.8 Br=1.6 Rbm=0 Irb=0 Rc=74M Re=0 Rb=1 Cje=1.635N
++ Vje=0.75 Mje=0.3333 Cjc=1.183N Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5
++ Tf=20.02N Xtf=0.8299 Vtf=10 Itf=0.3063 Tr=2.65U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
++ Tnom=26.85 )
+.MODEL QMOD_KT3107A_2 pnp (Is=6.545F Nf=1 Nr=1 Ikf=0.1862 Ikr=12M Vaf=86.5 Var=32
++ Ise=7.735N Ne=8.56 Isc=3.35P Nc=2 Bf=105.5 Br=1.62 Rbm=0 Irb=0 Rc=0.71 Re=0 Rb=39.1
++ Cje=12.59P Vje=0.69 Mje=0.35 Cjc=12.83P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
++ Fc=0.5 Tf=477.5P Xtf=2 Vtf=35 Itf=56M Tr=30.5N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
++ Tnom=26.85 )
+.MODEL DMOD_D2D212A_1 D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0
++ Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+.MODEL DMOD_D814D_1 D (Is=5.235E-13 N=1.17 Cj0=29.15P M=0.41 Vj=0.71 Fc=0.5 Rs=3.8
++ Tt=59.96N Kf=0 Af=1 Bv=13 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0
++ Tnom=26.85 )
+.MODEL DMOD_D814D_4 D (Is=5.235E-13 N=1.17 Cj0=29.15P M=0.41 Vj=0.71 Fc=0.5 Rs=3.8
++ Tt=59.96N Kf=0 Af=1 Bv=13 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0
++ Tnom=26.85 )
+.MODEL DMOD_KS139A_1 D (Is=4E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=30 Tt=72N Kf=0
++ Af=1 Bv=3.9 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+.MODEL DMOD_KS139A_2 D (Is=4E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=30 Tt=72N Kf=0
++ Af=1 Bv=3.9 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+.MODEL DMOD_D2D212A_2 D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0
++ Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[1310,320],"p":"text","size":10,"text":"THD [%]"}
+*@rigel {"at":[140,-124],"p":"text","size":18,"text":"Audio amplifier harmonic distortion"}
+*@rigel {"at":[140,-88],"p":"text","text":"The audio power amplifier with a Fourier analysis of its output at 1 kHz.\nRun, display v(output), and read the harmonics and the total harmonic distortion\n(THD) in the output log."}
+*@rigel {"at":[140,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Audio Amplifiers/audio_{_}amp_{_}thd.sch"}
+.end

@@ -66,3 +66,6 @@ a little further down and right. `Ctrl+Z` undoes and `Ctrl+Y` or `Ctrl+Shift+Z` 
 | zoom | scroll over the canvas |
 | pan | drag with the middle button, or hold `Space` and drag |
 | see the whole circuit | press `F`, or choose **Edit → Fit View** |
+
+All text of the drawing, including values, node labels and text blocks, grows and shrinks with
+the zoom. Zoom in to read the text of a large circuit.

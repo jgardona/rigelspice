@@ -1,0 +1,102 @@
+Common-emitter amplifier with a 2N2222A
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[22,21],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[55,17],"c":"C2","mir":false,"rot":0}
+*@rigel {"at":[40,21],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[28,26],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[40,29],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[28,15],"c":"R3","mir":false,"rot":270}
+*@rigel {"at":[62,25],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[40,13],"c":"R5","mir":false,"rot":270}
+*@rigel {"at":[70,13],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[12,25],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[51,6],"c":"VPr1","mir":false,"rot":90}
+*@rigel {"at":[70,18],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[12,30],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[62,30],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[28,31],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[40,33],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[40,19],[40,18]]}
+*@rigel {"w":[[38,21],[37,21]]}
+*@rigel {"w":[[40,23],[40,24]]}
+*@rigel {"w":[[40,31],[40,32]]}
+*@rigel {"w":[[40,27],[40,26]]}
+*@rigel {"w":[[53,17],[52,17]]}
+*@rigel {"w":[[57,17],[58,17]]}
+*@rigel {"w":[[40,15],[40,16]]}
+*@rigel {"w":[[40,11],[40,10]]}
+*@rigel {"w":[[70,11],[70,10]]}
+*@rigel {"w":[[70,15],[70,16]]}
+*@rigel {"w":[[62,27],[62,28]]}
+*@rigel {"w":[[62,23],[62,22]]}
+*@rigel {"w":[[12,23],[12,22]]}
+*@rigel {"w":[[12,27],[12,28]]}
+*@rigel {"w":[[20,21],[19,21]]}
+*@rigel {"w":[[24,21],[25,21]]}
+*@rigel {"w":[[28,28],[28,29]]}
+*@rigel {"w":[[28,24],[28,23]]}
+*@rigel {"w":[[28,17],[28,18]]}
+*@rigel {"w":[[28,13],[28,12]]}
+*@rigel {"w":[[53,6],[54,6]]}
+*@rigel {"w":[[49,6],[48,6]]}
+*@rigel {"w":[[28,21],[37,21]]}
+*@rigel {"w":[[40,24],[40,26]]}
+*@rigel {"w":[[40,32],[40,33]]}
+*@rigel {"w":[[40,16],[40,17]]}
+*@rigel {"w":[[40,17],[40,18]]}
+*@rigel {"w":[[40,17],[52,17]]}
+*@rigel {"w":[[70,16],[70,18]]}
+*@rigel {"w":[[58,17],[62,17]]}
+*@rigel {"w":[[62,17],[62,22]]}
+*@rigel {"w":[[62,28],[62,30]]}
+*@rigel {"w":[[12,28],[12,30]]}
+*@rigel {"w":[[25,21],[28,21]]}
+*@rigel {"w":[[12,21],[12,22]]}
+*@rigel {"w":[[12,21],[19,21]]}
+*@rigel {"w":[[28,21],[28,23]]}
+*@rigel {"w":[[28,29],[28,31]]}
+*@rigel {"w":[[28,18],[28,21]]}
+*@rigel {"w":[[70,6],[70,10]]}
+*@rigel {"w":[[54,6],[70,6]]}
+*@rigel {"w":[[40,6],[40,10]]}
+*@rigel {"w":[[28,6],[28,12]]}
+*@rigel {"w":[[28,6],[40,6]]}
+*@rigel {"w":[[40,6],[48,6]]}
+*@rigel {"at":[58,17],"l":"out"}
+*@rigel {"at":[12,21],"l":"in"}
+R1 0 n004 2K tc1=0.0 tc2=0.0
+R2 0 n005 470 tc1=0.0 tc2=0.0
+R3 n004 n001 24K tc1=0.0 tc2=0.0
+R4 0 out {RLOAD} tc1=0.0 tc2=0.0
+R5 n003 n001 4.7K tc1=0.0 tc2=0.0
+C1 in n004 0.1U
+C2 n003 out 0.1U
+V1 n002 0 DC 12
+V2 in 0 DC 0 AC 200M 0 SIN(0 200M 4K 0 0 0)
+VPr1 n002 n001 DC 0
+Q2N2222A_1 n003 n004 n005 QMOD_Q2N2222A_1
+*@rigel {"at":[9,89],"text_begin":1}
+.control
+  tran 1.001e-06 0.001
+  let pwr = v(out)*v(out)/47k
+  set first = $curplot
+  ac dec 20 100 10meg
+  let k = v(out)/v(in)
+  op
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[30,89],"text_begin":2}
+.PARAM Rload=47k
+.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
++ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
++ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
++ Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[110,580],"p":"text","text":"This example shows the following \nfeatures of Ngspice support:\n1. Semiconductor devices usage\n2. AC and TRAN analysis\n3. Current probes usage\n4. Parametrization usage. Rload is parameter.\n5. Postprocessing usage in frequency domain.\n Voltage gain K calculation.\n6. Postrprocessing usage in time domain.\n\nNOTE: You can run this example with Qucsator and\n Ngspice and compare results."}
+*@rigel {"at":[90,-134],"p":"text","size":18,"text":"Common-emitter amplifier with a 2N2222A"}
+*@rigel {"at":[90,-98],"p":"text","text":"A one-transistor amplifier with a parametrized load resistor.\nIn the transient plot display v(in), v(out) and pwr (load power).\nIn the AC plot display k, the voltage gain."}
+*@rigel {"at":[90,-14],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Q2N2222A/BJT.sch"}
+.end

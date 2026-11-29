@@ -6,7 +6,7 @@ use rigelspice_core::schematic::TextBlockId;
 use rigelspice_core::schematic::edit::set_text;
 
 use super::interaction::CanvasState;
-use super::symbols::{text_block_font, text_block_size};
+use super::symbols::{text_block_editor_font, text_block_size};
 use super::{grid_rect, gv};
 
 /// A text block being edited.
@@ -50,7 +50,7 @@ pub fn show_editor(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, can
         gv(block.position) + size,
     )
     .expand(4.0);
-    let font = text_block_font(&state.view);
+    let font = text_block_editor_font(&state.view);
     let response = ui.put(
         rect,
         egui::TextEdit::multiline(&mut edit.buffer)

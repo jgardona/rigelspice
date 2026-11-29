@@ -1,0 +1,57 @@
+Transistor temperature sweep with TEMPER
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[16,23],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[9,15],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[16,15],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[30,14],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[24,10],"c":"VPr1","mir":false,"rot":90}
+*@rigel {"at":[30,18],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[16,27],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[16,17],[16,18]]}
+*@rigel {"w":[[16,13],[16,12]]}
+*@rigel {"w":[[26,10],[27,10]]}
+*@rigel {"w":[[22,10],[21,10]]}
+*@rigel {"w":[[9,17],[9,18]]}
+*@rigel {"w":[[9,13],[9,12]]}
+*@rigel {"w":[[30,12],[30,11]]}
+*@rigel {"w":[[30,16],[30,17]]}
+*@rigel {"w":[[16,21],[16,20]]}
+*@rigel {"w":[[14,23],[13,23]]}
+*@rigel {"w":[[16,25],[16,26]]}
+*@rigel {"w":[[16,10],[16,12]]}
+*@rigel {"w":[[16,18],[16,20]]}
+*@rigel {"w":[[9,10],[16,10]]}
+*@rigel {"w":[[9,10],[9,12]]}
+*@rigel {"w":[[9,23],[13,23]]}
+*@rigel {"w":[[9,18],[9,23]]}
+*@rigel {"w":[[16,10],[21,10]]}
+*@rigel {"w":[[16,26],[16,27]]}
+*@rigel {"w":[[27,10],[30,10]]}
+*@rigel {"w":[[30,10],[30,11]]}
+*@rigel {"w":[[30,17],[30,18]]}
+*@rigel {"at":[16,20],"l":"Vce"}
+R1 n003 n001 300K tc1=0.0 tc2=0.0
+R2 Vce n001 1K tc1=0.0 tc2=0.0
+V1 n002 0 DC 12
+VPr1 n002 n001 DC 0
+Q2N2222A_1 Vce n003 0 QMOD_Q2N2222A_1
+*@rigel {"at":[4,33],"text_begin":1}
+.control
+  dc temp -40 85 0.628141
+  op
+  setplot dc1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[22,33],"text_begin":2}
+.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
++ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
++ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
++ Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[40,-80],"p":"text","text":"ra3xdh:\nThe TEMPER represents a global temperature in Ngspice. \nBut the DC sweep requires TEMP as the parameter to sweep. \nThese variable names are a bit ambiguous. \nHere is an example of the temperature sweep."}
+*@rigel {"at":[40,-220],"p":"text","size":18,"text":"Transistor temperature sweep with TEMPER"}
+*@rigel {"at":[40,-184],"p":"text","text":"The transistor follows the global temperature (TEMPER).\nRun the sweep of the temperature from -40 to 85 degrees and display v(vce) and i(vpr1)."}
+*@rigel {"at":[40,-124],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/BJT_{_}TEMPER_{_}swp.sch"}
+.end

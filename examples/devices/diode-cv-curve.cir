@@ -1,0 +1,49 @@
+Junction capacitance of a diode
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[49,37],"c":"D_1N4148_1","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[31,42],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[31,36],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[49,40],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[31,45],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[31,34],[31,33]]}
+*@rigel {"w":[[31,38],[31,39]]}
+*@rigel {"w":[[49,39],[49,40]]}
+*@rigel {"w":[[49,35],[49,34]]}
+*@rigel {"w":[[31,40],[31,39]]}
+*@rigel {"w":[[31,44],[31,45]]}
+*@rigel {"w":[[31,30],[31,33]]}
+*@rigel {"w":[[31,30],[49,30]]}
+*@rigel {"w":[[49,30],[49,34]]}
+V1 n002 0 DC 1
+V2 n001 n002 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
+D_1N4148_1 0 n001 DMOD_D_1N4148_1
+*@rigel {"at":[6,51],"text_begin":1}
+.control
+  setplot new
+  set curplotname = "Junction capacitance"
+  set curve = $curplot
+  let vecv1 = vector(6)
+  let veccj = vector(6)
+  setscale vecv1
+  foreach bias 0 1 2 3 4 5
+    alter v1 = $bias
+    ac lin 1 1meg 1meg
+    let {$curve}.veccj[$bias] = -imag(v1#branch)/(2*pi*1e6)
+    let {$curve}.vecv1[$bias] = $bias
+    destroy $curplot
+    setplot $curve
+  end
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[44,51],"text_begin":2}
+.MODEL DMOD_D_1N4148_1 D (Is=222P N=1.65 Cj0=4P M=0.333 Vj=0.7 Fc=0.5 Rs=68.6M Tt=5.76N
++ Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0
++ Tm2=0.0 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[60,80],"p":"text","text":"This example illustrates the simulation \nof the p-n jucnction CV-curve using\nNutmeg scripting mode. \n\nThe vector vecCj represents jucntion capacitance\nThe vector vecV1 represents DC bias voltage\n\nPlot vecCj vs. vecV1 to see the CV-curve."}
+*@rigel {"a":[370,230],"b":[410,290],"p":"arrow","pen":{"width":2}}
+*@rigel {"at":[60,-60],"p":"text","size":18,"text":"Junction capacitance of a diode"}
+*@rigel {"at":[60,-24],"p":"text","text":"The script takes an AC analysis at 1 MHz for six bias voltages.\nDisplay veccj (capacitance in farad) against the bias voltage vecv1."}
+*@rigel {"at":[60,36],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/CV_{_}curve.sch"}
+.end

@@ -1,0 +1,372 @@
+//! Feature 009: the example circuits keep the rules of
+//! specs/009-qucs-ngspice-examples/contracts/examples.md. No simulator is needed.
+
+mod common;
+#[path = "common/example_rules.rs"]
+mod example_rules;
+
+use std::fs;
+use std::path::PathBuf;
+
+use common::TempDir;
+use example_rules::{SOURCES, check_examples, check_index, examples, files, repository_examples};
+use rigelspice_core::document::Document;
+use rigelspice_core::document::io::save;
+use rigelspice_core::geometry::{GridPoint, Orientation};
+use rigelspice_core::painting::{Angle, Ink, PaintPoint, Shape, TextSize};
+use rigelspice_core::schematic::edit::{add_painting, add_text_block, add_wire, place_component};
+use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+
+#[test]
+fn every_example_keeps_the_file_rules() {
+    let root = repository_examples();
+    let failures = check_examples(&root);
+    assert!(failures.is_empty(), "\n{}", failures.join("\n"));
+    assert!(!examples(&root).is_empty(), "there is no example");
+}
+
+const SCRIPT: &str = ".control\ntran 1u 1m\nquit\n.endc";
+
+fn text(s: &mut Schematic, y: i32, text: &str) {
+    add_painting(
+        s,
+        Shape::Text {
+            at: PaintPoint::new(0, y),
+            text: text.to_owned(),
+            size: TextSize::default(),
+            angle: Angle::default(),
+            ink: Ink::default(),
+        },
+    )
+    .expect("a valid text");
+}
+
+/// A source and a resistor between two wires and ground, with the texts and script of an example.
+fn valid(script: &str) -> Schematic {
+    let p = GridPoint::new;
+    let mut s = Schematic::new("Divider");
+    let place = |s: &mut Schematic, kind, at| {
+        place_component(s, kind, at, Orientation::default());
+    };
+    place(&mut s, ComponentKind::DcVoltageSource, p(0, 0));
+    place(&mut s, ComponentKind::Resistor, p(8, -4));
+    place(&mut s, ComponentKind::Ground, p(0, 4));
+    for points in [
+        vec![p(0, -2), p(0, -4), p(6, -4)],
+        vec![p(10, -4), p(12, -4), p(12, 4), p(0, 4)],
+        vec![p(0, 2), p(0, 4)],
+    ] {
+        add_wire(&mut s, &points).expect("a straight wire");
+    }
+    add_text_block(&mut s, p(0, 8), script, TextOrigin::User);
+    text(
+        &mut s,
+        -100,
+        "A divider. Look at the voltage of the source.",
+    );
+    text(
+        &mut s,
+        -80,
+        "Source: Qucs-S examples/ngspice/Devices/divider.sch",
+    );
+    s
+}
+
+fn saved(s: Schematic) -> String {
+    let dir = TempDir::new("saved-example");
+    let path: PathBuf = dir.path().join("example.cir");
+    save(&mut Document::from_loaded(s, None), &path).expect("save");
+    fs::read_to_string(path).expect("read")
+}
+
+/// The failures for a folder that holds only `contents` as `devices/divider.cir`.
+fn failures_of(contents: &str) -> Vec<String> {
+    let dir = TempDir::new("rule");
+    let folder = dir.path().join("devices");
+    fs::create_dir_all(&folder).expect("folder");
+    fs::write(folder.join("divider.cir"), contents).expect("write");
+    check_examples(dir.path())
+}
+
+#[track_caller]
+fn assert_breaks(contents: &str, rule: &str) {
+    let failures = failures_of(contents);
+    let wanted = format!("devices/divider.cir: {rule}:");
+    assert!(
+        failures.iter().any(|f| f.starts_with(&wanted)),
+        "no {rule} in {failures:?}"
+    );
+}
+
+#[test]
+fn a_valid_example_breaks_nothing() {
+    assert_eq!(failures_of(&saved(valid(SCRIPT))), Vec::<String>::new());
+}
+
+#[test]
+fn a_file_that_is_not_a_circuit_of_rigelspice_breaks_e1() {
+    assert_breaks("title\nR1 a 0 1k\nV1 a 0 1\n.end\n", "E1");
+}
+
+#[test]
+fn a_file_saved_otherwise_breaks_e2() {
+    let contents = saved(valid(SCRIPT)).replace(".end\n", "\n.end\n");
+    assert_breaks(&contents, "E2");
+}
+
+#[test]
+fn a_missing_wire_breaks_e3() {
+    let mut s = valid(SCRIPT);
+    s.wires.pop();
+    assert_breaks(&saved(s), "E3");
+}
+
+#[test]
+fn a_missing_source_line_breaks_e4() {
+    let mut s = valid(SCRIPT);
+    s.paintings.pop();
+    assert_breaks(&saved(s), "E4");
+}
+
+#[test]
+fn a_source_with_underscores_is_written_with_literal_ones() {
+    let mut s = valid(SCRIPT);
+    s.paintings.pop();
+    text(
+        &mut s,
+        -80,
+        "Source: Qucs-S examples/ngspice/Devices/a_{_}divider.sch",
+    );
+    assert_eq!(
+        example_rules::source_of(&s).as_deref(),
+        Some("Devices/a_divider.sch")
+    );
+}
+
+#[test]
+fn a_missing_title_or_description_breaks_e5() {
+    let mut s = valid(SCRIPT);
+    s.title = String::new();
+    assert_breaks(&saved(s), "E5");
+    let mut s = valid(SCRIPT);
+    s.paintings.remove(0);
+    assert_breaks(&saved(s), "E5");
+}
+
+#[test]
+fn a_script_that_is_missing_doubled_or_open_breaks_e6() {
+    assert_breaks(&saved(valid(".tran 1u 1m")), "E6");
+    assert_breaks(&saved(valid(&format!("{SCRIPT}\n{SCRIPT}"))), "E6");
+    assert_breaks(&saved(valid(".control\ntran 1u 1m\n.endc")), "E6");
+}
+
+#[test]
+fn a_script_that_writes_or_discards_results_breaks_e7() {
+    for command in [
+        "write out.raw",
+        "wrdata out.txt v(a)",
+        "destroy all",
+        "reset",
+        "shell ls",
+        "print v(a) > out.txt",
+    ] {
+        let script = format!(".control\ntran 1u 1m\n{command}\nquit\n.endc");
+        assert_breaks(&saved(valid(&script)), "E7");
+    }
+}
+
+#[test]
+fn destroying_one_plot_is_allowed() {
+    let script = ".control\ntran 1u 1m\ndestroy $curplot\nquit\n.endc";
+    assert_eq!(failures_of(&saved(valid(script))), Vec::<String>::new());
+}
+
+#[test]
+fn a_reference_to_another_file_breaks_e8() {
+    let script = format!(".include parts.lib\n{SCRIPT}");
+    assert_breaks(&saved(valid(&script)), "E8");
+    let script = format!("* from /home/someone/parts\n{SCRIPT}");
+    assert_breaks(&saved(valid(&script)), "E8");
+}
+
+#[test]
+fn a_long_text_line_breaks_e9() {
+    let script = format!("* {}\n{SCRIPT}", "x".repeat(90));
+    assert_breaks(&saved(valid(&script)), "E9");
+}
+
+#[test]
+fn text_outside_ascii_breaks_e10_but_paintings_may_hold_it() {
+    let script = format!("* r\u{e9}sistance\n{SCRIPT}");
+    assert_breaks(&saved(valid(&script)), "E10");
+    let mut s = valid(SCRIPT);
+    text(&mut s, -60, "10 \u{3a9}");
+    assert_eq!(failures_of(&saved(s)), Vec::<String>::new());
+}
+
+#[test]
+fn a_foreign_file_in_the_folder_is_reported() {
+    let dir = TempDir::new("foreign");
+    fs::write(dir.path().join("notes.txt"), "x").expect("write");
+    fs::write(dir.path().join("README.md"), "x").expect("write");
+    let failures = check_examples(dir.path());
+    assert_eq!(failures.len(), 1, "{failures:?}");
+    assert!(failures[0].starts_with("notes.txt:"));
+}
+
+// ---------------------------------------------------------------- the index
+
+#[test]
+fn the_index_lists_every_example_and_explains_every_omission() {
+    let failures = check_index(&repository_examples());
+    assert!(failures.is_empty(), "\n{}", failures.join("\n"));
+}
+
+/// The failures for a folder with one example and an index changed by `change`.
+fn index_failures(
+    change: impl Fn(Vec<String>, Vec<String>) -> (Vec<String>, Vec<String>),
+) -> Vec<String> {
+    let dir = TempDir::new("index");
+    let folder = dir.path().join("devices");
+    fs::create_dir_all(&folder).expect("folder");
+    fs::write(folder.join("divider.cir"), saved(valid(SCRIPT))).expect("write");
+    let ported = vec![
+        "| Devices | [divider.cir](devices/divider.cir) | A divider | Transient | \
+         `Devices/divider.sch` | None |"
+            .to_owned(),
+    ];
+    let omitted = (1..SOURCES)
+        .map(|i| format!("| `Devices/other{i}.sch` | Missing part: relay |"))
+        .collect();
+    let (ported, omitted) = change(ported, omitted);
+    let index = format!(
+        "# Examples\n\n## Ported\n\n| a | b | c | d | e | f |\n|-|-|-|-|-|-|\n{}\n\n\
+         ## Not ported\n\n| a | b |\n|-|-|\n{}\n",
+        ported.join("\n"),
+        omitted.join("\n")
+    );
+    fs::write(dir.path().join("README.md"), index).expect("write the index");
+    check_index(dir.path())
+}
+
+#[track_caller]
+fn assert_index_breaks(failures: Vec<String>, rule: &str, about: &str) {
+    assert!(
+        failures
+            .iter()
+            .any(|f| f.contains(rule) && f.contains(about)),
+        "no {rule} about {about} in {failures:?}"
+    );
+}
+
+#[test]
+fn a_complete_index_breaks_nothing() {
+    assert_eq!(index_failures(|p, o| (p, o)), Vec::<String>::new());
+}
+
+#[test]
+fn an_unlisted_doubled_or_missing_file_breaks_i1() {
+    let unlisted = index_failures(|_, mut o| {
+        o.push("| `Devices/divider.sch` | License: unclear |".to_owned());
+        (Vec::new(), o)
+    });
+    assert_index_breaks(unlisted, "I1", "devices/divider.cir");
+    let doubled = index_failures(|p, o| ([p.clone(), p].concat(), o));
+    assert_index_breaks(doubled, "I1", "devices/divider.cir");
+    let missing = index_failures(|p, o| {
+        let moved = p[0].replace("devices/divider.cir)", "devices/gone.cir)");
+        (vec![moved], o)
+    });
+    assert_index_breaks(missing, "I1", "devices/gone.cir");
+}
+
+#[test]
+fn a_source_left_out_or_listed_twice_breaks_i2() {
+    let left_out = index_failures(|p, mut o| {
+        o.pop();
+        (p, o)
+    });
+    assert_index_breaks(left_out, "I2", "README.md");
+    let twice = index_failures(|p, mut o| {
+        o[0] = o[1].clone();
+        (p, o)
+    });
+    assert_index_breaks(twice, "I2", "README.md");
+}
+
+#[test]
+fn a_row_naming_another_source_breaks_i3() {
+    let other = index_failures(|p, o| {
+        let row = p[0].replace("Devices/divider.sch", "Devices/else.sch");
+        (vec![row], o)
+    });
+    assert_index_breaks(other, "I3", "devices/divider.cir");
+}
+
+#[test]
+fn an_omission_without_an_accepted_reason_breaks_i4() {
+    for reason in ["Too hard", "Missing part:", ""] {
+        let failures = index_failures(|p, mut o| {
+            o[0] = format!("| `Devices/other1.sch` | {reason} |");
+            (p, o)
+        });
+        assert_index_breaks(failures, "I4", "Devices/other1.sch");
+    }
+}
+
+// ---------------------------------------------------------------- damage
+
+/// A copy of the examples folder of the repository.
+fn copy_of_the_examples() -> TempDir {
+    let root = repository_examples();
+    let dir = TempDir::new("copy");
+    for file in files(&root) {
+        let to = dir.path().join(&file);
+        fs::create_dir_all(to.parent().expect("a folder")).expect("create the folder");
+        fs::copy(root.join(&file), to).expect("copy");
+    }
+    dir
+}
+
+const SAMPLE: &str = "general-electronics/schmitt-trigger.cir";
+
+#[test]
+fn an_example_that_lost_a_wire_is_reported() {
+    let dir = copy_of_the_examples();
+    let path = dir.path().join(SAMPLE);
+    let text = fs::read_to_string(&path).expect("the example");
+    let mut removed = false;
+    let damaged: Vec<&str> = text
+        .lines()
+        .filter(|l| {
+            let wire = !removed && l.starts_with("*@rigel {\"w\":");
+            removed |= wire;
+            !wire
+        })
+        .collect();
+    assert!(removed, "the example has no wire");
+    fs::write(&path, format!("{}\n", damaged.join("\n"))).expect("write");
+    let failures = check_examples(dir.path());
+    assert!(
+        !failures.is_empty() && failures.iter().all(|f| f.starts_with(SAMPLE)),
+        "{failures:?}"
+    );
+}
+
+#[test]
+fn an_added_file_is_reported() {
+    let dir = copy_of_the_examples();
+    fs::copy(
+        dir.path().join(SAMPLE),
+        dir.path().join("devices/extra.cir"),
+    )
+    .expect("copy");
+    assert_index_breaks(check_index(dir.path()), "I1", "devices/extra.cir");
+}
+
+#[test]
+fn a_deleted_file_is_reported() {
+    let dir = copy_of_the_examples();
+    fs::remove_file(dir.path().join(SAMPLE)).expect("delete");
+    assert_index_breaks(check_index(dir.path()), "I1", SAMPLE);
+}

@@ -1,6 +1,6 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.3.1. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.3.2. The **Help** menu shows the version you have installed.
 
 RigelSpice is a desktop program for drawing electronic circuits and simulating them with
 [ngspice](https://ngspice.sourceforge.io/). You draw the circuit, set component values, write the
@@ -13,6 +13,7 @@ measure.
 
 1. [Getting started](getting-started.md): install RigelSpice and ngspice
 2. [Your first circuit](first-circuit.md): from an empty canvas to a measured cutoff frequency
+3. [Example circuits](example-circuits.md): open ready-made circuits and run them
 
 ## Drawing the circuit
 

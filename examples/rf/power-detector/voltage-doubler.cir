@@ -1,0 +1,64 @@
+RF voltage doubler
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[27,14],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[54,19],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[40,19],"c":"D1","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[47,14],"c":"D2","k":"diode","mir":false,"rot":0}
+*@rigel {"at":[66,19],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[18,19],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[18,24],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[40,24],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[54,24],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[66,24],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[18,17],[18,16]]}
+*@rigel {"w":[[18,21],[18,22]]}
+*@rigel {"w":[[40,21],[40,22]]}
+*@rigel {"w":[[40,17],[40,16]]}
+*@rigel {"w":[[54,21],[54,22]]}
+*@rigel {"w":[[54,17],[54,16]]}
+*@rigel {"w":[[66,21],[66,22]]}
+*@rigel {"w":[[66,17],[66,16]]}
+*@rigel {"w":[[25,14],[24,14]]}
+*@rigel {"w":[[29,14],[30,14]]}
+*@rigel {"w":[[45,14],[44,14]]}
+*@rigel {"w":[[49,14],[50,14]]}
+*@rigel {"w":[[18,22],[18,24]]}
+*@rigel {"w":[[30,14],[40,14]]}
+*@rigel {"w":[[18,14],[18,16]]}
+*@rigel {"w":[[18,14],[24,14]]}
+*@rigel {"w":[[40,22],[40,24]]}
+*@rigel {"w":[[40,14],[40,16]]}
+*@rigel {"w":[[54,22],[54,24]]}
+*@rigel {"w":[[54,14],[54,16]]}
+*@rigel {"w":[[54,14],[66,14]]}
+*@rigel {"w":[[66,14],[66,16]]}
+*@rigel {"w":[[66,22],[66,24]]}
+*@rigel {"w":[[40,14],[44,14]]}
+*@rigel {"w":[[50,14],[54,14]]}
+*@rigel {"at":[30,14],"l":"Vmid"}
+*@rigel {"at":[18,14],"l":"Vin"}
+*@rigel {"at":[66,14],"l":"Vout"}
+R2 0 Vout 1MEG tc1=0.0 tc2=0.0
+C1 Vin Vmid 1N
+C2 0 Vout 1N
+V1 Vin 0 DC 0 AC 1 0 SIN(0 1 500MEG 0 0 0)
+D1 0 Vmid DMOD_D1
+D2 Vmid Vout DMOD_D2
+*@rigel {"at":[15,30],"text_begin":1}
+.control
+  tran 1.001e-11 1.001e-05 1e-05
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[37,30],"text_begin":2}
+.MODEL DMOD_D1 D (Is=3E-6 N=1 Cj0=180F M=0.5 Vj=0.35 Fc=0.5 Rs=25.0 Tt=0.0P Kf=0.0
++ Af=1.0 Bv=3.8 Ibv=0.3M Xti=2.0 Eg=0.69 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0
++ Tm2=0.0 Tnom=26.85 )
+.MODEL DMOD_D2 D (Is=3E-6 N=1 Cj0=180F M=0.5 Vj=0.35 Fc=0.5 Rs=25.0 Tt=0.0P Kf=0.0
++ Af=1.0 Bv=3.8 Ibv=0.3M Xti=2.0 Eg=0.69 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0
++ Tm2=0.0 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[150,-30],"p":"text","size":18,"text":"RF voltage doubler"}
+*@rigel {"at":[150,6],"p":"text","text":"Two diodes rectify a 500 MHz signal to about twice its amplitude.\nThe transient starts after 10 us; display v(vin), v(vmid) and v(vout)."}
+*@rigel {"at":[150,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Power Detector/VoltageDoubler.sch"}
+.end

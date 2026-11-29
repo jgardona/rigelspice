@@ -1,0 +1,65 @@
+Triangle wave from current sources
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[36,14],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[12,14],"c":"I1","mir":false,"rot":0}
+*@rigel {"at":[26,14],"c":"I2","mir":false,"rot":0}
+*@rigel {"at":[8,31],"c":"I3","mir":false,"rot":0}
+*@rigel {"at":[26,31],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[50,14],"c":"RL1","mir":false,"rot":270}
+*@rigel {"at":[50,22],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[26,38],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[12,12],[12,11]]}
+*@rigel {"w":[[12,16],[12,17]]}
+*@rigel {"w":[[36,16],[36,17]]}
+*@rigel {"w":[[36,12],[36,11]]}
+*@rigel {"w":[[26,33],[26,34]]}
+*@rigel {"w":[[26,29],[26,28]]}
+*@rigel {"w":[[8,29],[8,28]]}
+*@rigel {"w":[[8,33],[8,34]]}
+*@rigel {"w":[[26,12],[26,11]]}
+*@rigel {"w":[[26,16],[26,17]]}
+*@rigel {"w":[[50,16],[50,17]]}
+*@rigel {"w":[[50,12],[50,11]]}
+*@rigel {"w":[[36,8],[36,11]]}
+*@rigel {"w":[[26,20],[36,20]]}
+*@rigel {"w":[[36,17],[36,20]]}
+*@rigel {"w":[[36,20],[50,20]]}
+*@rigel {"w":[[12,20],[26,20]]}
+*@rigel {"w":[[12,17],[12,20]]}
+*@rigel {"w":[[12,8],[26,8]]}
+*@rigel {"w":[[12,8],[12,11]]}
+*@rigel {"w":[[26,17],[26,20]]}
+*@rigel {"w":[[8,34],[8,36]]}
+*@rigel {"w":[[8,36],[26,36]]}
+*@rigel {"w":[[26,34],[26,36]]}
+*@rigel {"w":[[26,36],[26,38]]}
+*@rigel {"w":[[8,26],[8,28]]}
+*@rigel {"w":[[8,26],[26,26]]}
+*@rigel {"w":[[26,26],[26,28]]}
+*@rigel {"w":[[26,8],[36,8]]}
+*@rigel {"w":[[26,8],[26,11]]}
+*@rigel {"w":[[36,8],[50,8]]}
+*@rigel {"w":[[50,8],[50,11]]}
+*@rigel {"w":[[50,17],[50,20]]}
+*@rigel {"w":[[50,20],[50,22]]}
+*@rigel {"at":[26,26],"l":"out2"}
+*@rigel {"at":[50,8],"l":"out1"}
+R2 0 out2 10K tc1=0.0 tc2=0.0
+RL1 0 out1 10K tc1=0.0 tc2=0.0
+C1 0 out1 100N ic=0
+I1 out1 0 DC 0 AC 0 PULSE(0 -2M 0N 1N 1N 0.001 0.002)
+I2 out1 0 DC 1M
+I3 out2 0 DC 0 AC 0 PULSE(0 -1M 0N 1M 1M 1e-09 0.002)
+*@rigel {"at":[2,55],"text_begin":1}
+.control
+  tran 0.0001 0.01
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[20,0],"p":"text","size":14,"text":"Triangle Wave Generator"}
+*@rigel {"area":[20,60,460,220],"p":"rect","pen":{"rgb":[170,85,0],"style":"dash"}}
+*@rigel {"at":[70,440],"p":"text","size":14,"text":"For Qucs-S:\nTriangle Wave Generator via rectangular voltage source\nTH does-not include Tr and TL does-not include Tf"}
+*@rigel {"at":[20,-140],"p":"text","size":18,"text":"Triangle wave from current sources"}
+*@rigel {"at":[20,-104],"p":"text","text":"Current sources charge and discharge a capacitor.\nRun the transient analysis and display v(out1) and v(out2)."}
+*@rigel {"at":[20,-44],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Waveform Generation/Current_{_}Source_{_}Generator.sch"}
+.end

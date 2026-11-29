@@ -1,0 +1,103 @@
+Two-stage voltage multiplier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[29,14],"c":"C1","mir":false,"rot":180}
+*@rigel {"at":[35,24],"c":"C2","mir":false,"rot":180}
+*@rigel {"at":[53,14],"c":"C3","mir":false,"rot":180}
+*@rigel {"at":[59,24],"c":"C4","mir":false,"rot":180}
+*@rigel {"at":[32,19],"c":"D_1N4004_1","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[44,19],"c":"D_1N4004_2","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[56,19],"c":"D_1N4004_3","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[68,19],"c":"D_1N4004_4","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[13,14],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[76,28],"c":"R_load","mir":false,"rot":270}
+*@rigel {"at":[10,20],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[10,26],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[76,32],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[31,14],[32,14]]}
+*@rigel {"w":[[27,14],[26,14]]}
+*@rigel {"w":[[37,24],[38,24]]}
+*@rigel {"w":[[33,24],[32,24]]}
+*@rigel {"w":[[55,14],[56,14]]}
+*@rigel {"w":[[51,14],[50,14]]}
+*@rigel {"w":[[61,24],[62,24]]}
+*@rigel {"w":[[57,24],[56,24]]}
+*@rigel {"w":[[11,14],[10,14]]}
+*@rigel {"w":[[15,14],[16,14]]}
+*@rigel {"w":[[76,30],[76,31]]}
+*@rigel {"w":[[76,26],[76,25]]}
+*@rigel {"w":[[10,18],[10,17]]}
+*@rigel {"w":[[10,22],[10,23]]}
+*@rigel {"w":[[32,21],[32,22]]}
+*@rigel {"w":[[32,17],[32,16]]}
+*@rigel {"w":[[44,17],[44,16]]}
+*@rigel {"w":[[44,21],[44,22]]}
+*@rigel {"w":[[56,21],[56,22]]}
+*@rigel {"w":[[56,17],[56,16]]}
+*@rigel {"w":[[68,17],[68,16]]}
+*@rigel {"w":[[68,21],[68,22]]}
+*@rigel {"w":[[32,14],[32,16]]}
+*@rigel {"w":[[32,22],[32,24]]}
+*@rigel {"w":[[32,14],[44,14]]}
+*@rigel {"w":[[44,14],[44,16]]}
+*@rigel {"w":[[44,22],[44,24]]}
+*@rigel {"w":[[56,22],[56,24]]}
+*@rigel {"w":[[56,14],[56,16]]}
+*@rigel {"w":[[68,22],[68,24]]}
+*@rigel {"w":[[68,14],[68,16]]}
+*@rigel {"w":[[56,14],[68,14]]}
+*@rigel {"w":[[44,24],[56,24]]}
+*@rigel {"w":[[44,14],[50,14]]}
+*@rigel {"w":[[10,24],[32,24]]}
+*@rigel {"w":[[16,14],[26,14]]}
+*@rigel {"w":[[10,24],[10,26]]}
+*@rigel {"w":[[76,24],[76,25]]}
+*@rigel {"w":[[68,24],[76,24]]}
+*@rigel {"w":[[76,31],[76,32]]}
+*@rigel {"w":[[10,23],[10,24]]}
+*@rigel {"w":[[10,14],[10,17]]}
+*@rigel {"w":[[38,24],[44,24]]}
+*@rigel {"w":[[62,24],[68,24]]}
+*@rigel {"at":[16,14],"l":"Input"}
+*@rigel {"at":[68,24],"l":"Output"}
+R1 n001 Input 1 tc1=0.0 tc2=0.0
+R_load 0 Output 100K tc1=0.0 tc2=0.0
+C1 n002 Input 1U
+C2 n004 0 1U
+C3 n003 n002 1U
+C4 Output n004 1U
+V1 n001 0 DC 0 AC 10 0 SIN(0 10 1K 0 0 0)
+D_1N4004_1 0 n002 DMOD_D_1N4004_1
+D_1N4004_2 n002 n004 DMOD_D_1N4004_2
+D_1N4004_3 n004 n003 DMOD_D_1N4004_3
+D_1N4004_4 n003 Output DMOD_D_1N4004_4
+*@rigel {"at":[7,51],"text_begin":1}
+.control
+  tran 0.0001 0.01
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[22,51],"text_begin":2}
+.MODEL DMOD_D_1N4004_1 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
++ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
++ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+.MODEL DMOD_D_1N4004_2 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
++ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
++ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+.MODEL DMOD_D_1N4004_3 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
++ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
++ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+.MODEL DMOD_D_1N4004_4 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
++ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
++ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"area":[250,80,480,300],"p":"rect"}
+*@rigel {"area":[490,80,720,300],"p":"rect"}
+*@rigel {"at":[90,310],"p":"text","text":"Generator"}
+*@rigel {"at":[310,310],"p":"text","text":"1. stage"}
+*@rigel {"at":[560,310],"p":"text","text":"2. stage"}
+*@rigel {"at":[260,360],"p":"text","text":"Two-stage Villard circuit:\nEvery stage adds two-times the input voltage.\n(Decreased by the diode voltage drop)\nMany stages can be put in cascade.\nThis circuit can only drive a high-impedance load."}
+*@rigel {"area":[80,80,180,290],"p":"rect"}
+*@rigel {"at":[70,-60],"p":"text","size":18,"text":"Two-stage voltage multiplier"}
+*@rigel {"at":[70,-24],"p":"text","text":"A two-stage Villard rectifier raises the voltage to about four times the input.\nRun the transient analysis and display v(input) and v(output)."}
+*@rigel {"at":[70,36],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Power Detector/multiplier.sch"}
+.end

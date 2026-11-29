@@ -1,0 +1,124 @@
+Symmetrical LC oscillator
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[11,12],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[24,12],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[5,11],"c":"L1","mir":false,"rot":270}
+*@rigel {"at":[30,11],"c":"L2","mir":false,"rot":270}
+*@rigel {"at":[8,24],"c":"MT1","k":"nmos","mir":true,"rot":0}
+*@rigel {"at":[27,24],"c":"MT2","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[18,32],"c":"MT3","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[5,17],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[30,17],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[12,37],"c":"VBIAS","mir":false,"rot":0}
+*@rigel {"at":[40,10],"c":"VDD","mir":false,"rot":0}
+*@rigel {"at":[40,14],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[18,36],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[12,42],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[11,14],[11,15]]}
+*@rigel {"w":[[11,10],[11,9]]}
+*@rigel {"w":[[24,14],[24,15]]}
+*@rigel {"w":[[24,10],[24,9]]}
+*@rigel {"w":[[30,19],[30,20]]}
+*@rigel {"w":[[30,15],[30,14]]}
+*@rigel {"w":[[30,13],[30,14]]}
+*@rigel {"w":[[30,9],[30,8]]}
+*@rigel {"w":[[27,22],[27,21]]}
+*@rigel {"w":[[25,24],[24,24]]}
+*@rigel {"w":[[27,26],[27,27]]}
+*@rigel {"w":[[5,13],[5,14]]}
+*@rigel {"w":[[5,9],[5,8]]}
+*@rigel {"w":[[5,19],[5,20]]}
+*@rigel {"w":[[5,15],[5,14]]}
+*@rigel {"w":[[40,8],[40,7]]}
+*@rigel {"w":[[40,12],[40,13]]}
+*@rigel {"w":[[8,22],[8,21]]}
+*@rigel {"w":[[10,24],[11,24]]}
+*@rigel {"w":[[8,26],[8,27]]}
+*@rigel {"w":[[12,35],[12,34]]}
+*@rigel {"w":[[12,39],[12,40]]}
+*@rigel {"w":[[18,30],[18,29]]}
+*@rigel {"w":[[16,32],[15,32]]}
+*@rigel {"w":[[18,34],[18,35]]}
+*@rigel {"w":[[11,15],[11,20]]}
+*@rigel {"w":[[24,15],[24,20]]}
+*@rigel {"w":[[24,20],[27,20]]}
+*@rigel {"w":[[5,20],[8,20]]}
+*@rigel {"w":[[24,8],[27,8]]}
+*@rigel {"w":[[8,6],[27,6]]}
+*@rigel {"w":[[8,8],[11,8]]}
+*@rigel {"w":[[8,6],[8,8]]}
+*@rigel {"w":[[27,6],[27,8]]}
+*@rigel {"w":[[27,8],[30,8]]}
+*@rigel {"w":[[5,8],[8,8]]}
+*@rigel {"w":[[11,8],[11,9]]}
+*@rigel {"w":[[24,8],[24,9]]}
+*@rigel {"w":[[16,22],[20,22]]}
+*@rigel {"w":[[18,24],[24,24]]}
+*@rigel {"w":[[18,20],[18,24]]}
+*@rigel {"w":[[11,20],[18,20]]}
+*@rigel {"w":[[20,20],[20,22]]}
+*@rigel {"w":[[20,20],[24,20]]}
+*@rigel {"w":[[27,20],[30,20]]}
+*@rigel {"w":[[27,20],[27,21]]}
+*@rigel {"w":[[8,20],[11,20]]}
+*@rigel {"w":[[40,13],[40,14]]}
+*@rigel {"w":[[40,6],[40,7]]}
+*@rigel {"w":[[27,6],[40,6]]}
+*@rigel {"w":[[8,20],[8,21]]}
+*@rigel {"w":[[16,22],[16,24]]}
+*@rigel {"w":[[11,24],[16,24]]}
+*@rigel {"w":[[12,40],[12,42]]}
+*@rigel {"w":[[12,32],[12,34]]}
+*@rigel {"w":[[12,32],[15,32]]}
+*@rigel {"w":[[18,35],[18,36]]}
+*@rigel {"w":[[8,27],[8,28]]}
+*@rigel {"w":[[18,28],[18,29]]}
+*@rigel {"w":[[8,28],[18,28]]}
+*@rigel {"w":[[27,27],[27,28]]}
+*@rigel {"w":[[18,28],[27,28]]}
+*@rigel {"at":[11,20],"l":"pos"}
+*@rigel {"at":[24,20],"l":"neg"}
+R1 pos n002 3 tc1=0.0 tc2=0.0
+R2 neg n003 3 tc1=0.0 tc2=0.0
+C1 pos n001 2P
+C2 neg n001 2P
+L1 n002 n001 3N
+L2 n003 n001 3N
+VBIAS n005 0 DC 1.5
+VDD n001 0 DC 3
+MT1 pos neg n004 n004 MMOD_T1 w=200UM l=1UM
+MT2 neg pos n004 n004 MMOD_T2 w=200UM l=1UM
+MT3 n004 n005 0 0 MMOD_T3 w=200UM l=1UM
+*@rigel {"at":[2,48],"text_begin":1}
+.control
+  tran 3.05e-12 5e-09 1.95e-09
+  set first = $curplot
+  tran 1e-09 1e-06
+  set source = $curplot
+  set specwindow=hanning
+  linearize v(neg) v(pos)
+  set linear = $curplot
+  fft v(neg) v(pos)
+  let s = db(v(pos)-v(neg))
+  destroy $source $linear
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[23,48],"text_begin":2}
+.MODEL MMOD_T2 NMOS (Vt0=1.0 Kp=1E-3 Gamma=0.0 Phi=0.6 Lambda=0.0 Rd=0.0 Rs=0.0 Is=1E-14
++ Ld=0.0 Tox=0.1UM Cgso=0.0 Cgdo=0.0 Cgbo=0.0 Cbd=0.0 Cbs=0.0 Pb=0.8 Mj=0.5 Fc=0.5
++ Cjsw=0.0 Mjsw=0.33 Tpg=1 Uo=600.0 Rsh=0.0 Cj=1P Js=0.0 Kf=0.0 Af=1.0 Tnom=26.85 )
+.MODEL MMOD_T1 NMOS (Vt0=1.0 Kp=1E-3 Gamma=0.0 Phi=0.6 Lambda=0.0 Rd=0.0 Rs=0.0 Is=1E-14
++ Ld=0.0 Tox=0.1UM Cgso=0.0 Cgdo=0.0 Cgbo=0.0 Cbd=0.0 Cbs=0.0 Pb=0.8 Mj=0.5 Fc=0.5
++ Cjsw=0.0 Mjsw=0.33 Tpg=1 Uo=600.0 Rsh=0.0 Cj=1P Js=0.0 Kf=0.0 Af=1.0 Tnom=26.85 )
+.MODEL MMOD_T3 NMOS (Vt0=1.0 Kp=1E-3 Gamma=0.0 Phi=0.6 Lambda=0.0 Rd=0.0 Rs=0.0 Is=1E-14
++ Ld=0.0 Tox=0.1UM Cgso=0.0 Cgdo=0.0 Cgbo=0.0 Cbd=0.0 Cbs=0.0 Pb=0.8 Mj=0.5 Fc=0.5
++ Cjsw=0.0 Mjsw=0.33 Tpg=1 Uo=600.0 Rsh=0.0 Cj=1P Js=0.0 Kf=0.0 Af=1.0 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[50,20],"p":"text","size":16,"text":"Symmetrical current biased LC-Oscillator"}
+*@rigel {"at":[240,300],"p":"text","size":14,"text":"frequency = 1 / 2π · sqrt(L·C)\n\nAs this is a symmetrical oscillator,\nthe output spectrum contains no\neven harmonics."}
+*@rigel {"at":[20,-144],"p":"text","size":18,"text":"Symmetrical LC oscillator"}
+*@rigel {"at":[20,-108],"p":"text","text":"A cross-coupled MOS pair with a tail current drives an LC tank.\nTransient plot: display v(pos) and v(neg). Spectrum plot: display s, the\ndifferential output in dB."}
+*@rigel {"at":[20,-24],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/lc_{_}osc.sch"}
+.end

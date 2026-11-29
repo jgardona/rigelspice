@@ -1,5 +1,7 @@
 //! Canvas tools and input handling (contracts/ui.md, "Canvas interactions").
 
+use std::time::Duration;
+
 use eframe::egui::{
     self, Align2, Color32, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, TextStyle,
     Ui, Vec2, vec2,
@@ -18,6 +20,7 @@ use rigelspice_core::schematic::{
 };
 
 use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
+use super::text::{self as canvas_text, ZoomMotion};
 use super::text_block::TextEditState;
 use super::{View, gv, painting_tools};
 use crate::ui::modal;
@@ -140,6 +143,8 @@ pub struct CanvasState {
     pub keyboard_taken: bool,
     /// The textures of the paintings.
     pub painting_cache: PaintingCache,
+    /// Whether the zoom is moving, which decides how text is drawn.
+    zoom_motion: ZoomMotion,
 }
 
 /// Wrapper giving [`Tool`] a default.
@@ -477,6 +482,7 @@ pub fn show(
         if let Some((min, max)) = painting_tools::with_paintings(content, &doc.schematic, &metrics)
         {
             state.view.fit(rect, min, max);
+            state.zoom_motion.jump(state.view.zoom);
         }
     }
     let view_before = state.view;
@@ -733,6 +739,13 @@ pub fn show(
     }
 
     // --- Drawing ---------------------------------------------------------------------------
+    let now = ui.input(|i| i.time);
+    let moving = state.zoom_motion.update(state.view.zoom, now);
+    canvas_text::set_moving(&ctx, moving);
+    if moving {
+        // Another frame draws the text at its exact size once the zoom rests.
+        ctx.request_repaint_after(Duration::from_secs_f64(canvas_text::SETTLE));
+    }
     draw_grid(&painter, &state.view, rect, palette);
     let view = state.view;
     let s = &doc.schematic;

@@ -31,7 +31,7 @@ use rigelspice_core::painting::{
 
 use self::picture::Decoded;
 use self::raster::{PixelRect, Placement};
-pub(crate) use self::text::FontMetrics;
+pub use self::text::FontMetrics;
 use super::canvas::View;
 use super::canvas::symbols::orient;
 

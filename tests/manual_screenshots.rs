@@ -1142,3 +1142,46 @@ fn math_spectrum_and_export_scenes() {
         region,
     );
 }
+
+#[test]
+fn example_circuit_scene() {
+    let mut f = app_sized(
+        HEIGHT,
+        Settings {
+            plot_size: 230.0,
+            ..Settings::default()
+        },
+    );
+    f.app_mut().open_path(&repo_path(
+        "examples/general-electronics/schmitt-trigger.cir",
+    ));
+    settle(&mut f);
+    assert!(f.app().dialog.is_none(), "{:?}", f.app().dialog);
+    simulate(&mut f);
+    display(&mut f, &["v(input)", "v(output)"]);
+    // The circuit with its title, large enough to read; the script lies below.
+    let canvas = f.app().canvas.canvas_rect.expect("the canvas was drawn");
+    let s = &f.app().doc.schematic;
+    let grid = |p: GridPoint| vec2(p.x as f32, p.y as f32);
+    let (mut min, mut max) = (vec2(f32::MAX, f32::MAX), vec2(f32::MIN, f32::MIN));
+    for c in &s.components {
+        min = min.min(grid(c.position) - vec2(3.0, 3.0));
+        max = max.max(grid(c.position) + vec2(7.0, 2.0));
+    }
+    for painting in &s.paintings {
+        if let Shape::Text { at, text, .. } = &painting.shape
+            && text == "Schmitt trigger"
+        {
+            min = min.min(vec2(at.x as f32, at.y as f32) / 10.0);
+        }
+    }
+    f.app_mut().canvas.view.fit(canvas, min, max);
+    // Long enough for the zoom to rest, so that the text has its exact size.
+    f.frames(30);
+    capture(
+        &mut f,
+        "example-circuit",
+        &["Schmitt trigger", "Simulation succeeded", "v(output)"],
+        Region::Window,
+    );
+}

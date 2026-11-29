@@ -1,5 +1,7 @@
 # RigelSpice
 
+![RigelSpice, schematic editor and simulator frontend for ngspice: the Orion constellation drawn as a circuit, with a green waveform leaving the bright star Rigel](assets/identity/thumbnail.png)
+
 RigelSpice is a desktop schematic editor and frontend for the
 [ngspice](https://ngspice.sourceforge.io/) circuit simulator, written in Rust with
 [egui](https://github.com/emilk/egui).
@@ -13,6 +15,13 @@ measurements, math signals and a spectrum view.
 The [illustrated user manual](docs/manual/README.md) takes you from installation to your first
 measured circuit and explains every feature. In the application, **Help → User Manual** (`F1`)
 opens it in your web browser.
+
+## Examples
+
+The [`examples`](examples/README.md) folder holds ready-to-run circuits ported from the ngspice
+examples of Qucs-S: filters, amplifiers, oscillators, mixers, rectifiers, device curves, parameter
+sweeps and script-driven analyses. Open one with **File → Open** and run it with `F5`; the manual
+page [Example circuits](docs/manual/example-circuits.md) says how to read the results.
 
 ## Features
 
@@ -99,6 +108,7 @@ cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features      # includes end-to-end tests against ngspice (needs ngspice on PATH)
 cargo test --release -p rigelspice-core --test performance -- --include-ignored
 cargo test --release --test plot_perf -- --include-ignored
+cargo test --release --test zoom_performance -- --include-ignored
 cargo test                     # without ngspice: unit, fixture and UI tests only
 ```
 
@@ -114,7 +124,10 @@ The project is a Cargo workspace with two crates:
   reader, measurements, math signals, spectra and data export.
 - `rigelspice` (the repository root): the egui application, with a thin binary.
 
-`assets/` holds files that are compiled into the application, such as its font.
+`assets/` holds files that are compiled into the application, such as its font, and the
+[artwork](assets/identity/README.md): the icon and the repository thumbnail. `docs/` holds the
+[user manual](docs/manual/README.md) and the [maintenance guide](docs/maintaining.md).
+`examples/` holds the [example circuits](examples/README.md).
 
 The specifications, plans and validation guides are in
 [`specs/001-ngspice-circuit-editor/`](specs/001-ngspice-circuit-editor/),
@@ -123,8 +136,9 @@ The specifications, plans and validation guides are in
 [`specs/004-signal-selector/`](specs/004-signal-selector/),
 [`specs/005-font-dialog-readability/`](specs/005-font-dialog-readability/),
 [`specs/006-user-manual-identity/`](specs/006-user-manual-identity/),
-[`specs/007-paintings-panel/`](specs/007-paintings-panel/) and
-[`specs/008-theme-choice/`](specs/008-theme-choice/). The `quickstart.md` files list the manual
+[`specs/007-paintings-panel/`](specs/007-paintings-panel/),
+[`specs/008-theme-choice/`](specs/008-theme-choice/) and
+[`specs/009-qucs-ngspice-examples/`](specs/009-qucs-ngspice-examples/). The `quickstart.md` files list the manual
 validation scenarios.
 
 Parts of the schematic symbols and the names of the special characters of painted text are

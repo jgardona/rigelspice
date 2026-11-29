@@ -6,14 +6,32 @@ mod semiconductor;
 mod source;
 
 use eframe::egui::{
-    Align2, Color32, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2,
+    Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2,
 };
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
 use rigelspice_core::schematic::{
     Component, ComponentKind, ComponentParams, NodeLabel, TextBlock, TextOrigin, Wire,
 };
 
-use super::{View, gv};
+use super::{View, gv, text};
+
+// The size of each kind of text in grid units. Text follows the zoom without a smallest or a
+// largest size, so that it keeps its proportion to the drawing and never covers more of it than
+// at any other zoom.
+/// Designators and values of components.
+const COMPONENT_TEXT: f32 = 0.95;
+/// Names of node labels.
+const LABEL_TEXT: f32 = 0.9;
+/// Lines of text blocks.
+const BLOCK_TEXT: f32 = 0.95;
+/// The mark on imported text blocks.
+const MARK_TEXT: f32 = 0.7;
+/// The width of a character of a text block, which is in a fixed-width font.
+const BLOCK_CHARACTER: f32 = 0.58;
+/// The height of a line of a text block.
+const BLOCK_LINE: f32 = 1.15;
+/// The smallest font of the text block editor, in points, so that what is typed stays readable.
+const EDITOR_SMALLEST: f32 = 6.0;
 
 /// Colors used on the canvas.
 #[derive(Clone, Copy, Debug)]
@@ -159,11 +177,13 @@ impl<'a> Pen<'a> {
 
     /// Upright text centered at `at`, whatever the orientation; `size` is in grid units.
     fn text(&self, at: (f32, f32), size: f32, text: &str) {
-        self.painter.text(
+        text::draw(
+            self.painter,
             self.p(vec2(at.0, at.1)),
             Align2::CENTER_CENTER,
             text,
-            FontId::proportional(size * self.scale),
+            FontFamily::Proportional,
+            size * self.scale,
             self.stroke.color,
         );
     }
@@ -273,7 +293,6 @@ pub fn draw_component(
     if c.kind() == ComponentKind::Ground {
         return;
     }
-    let font = FontId::proportional((view.zoom * 0.95).clamp(8.0, 28.0));
     let half = symbol_half_extent(&c.params, c.orientation);
     let center = gv(c.position) + symbol_center(&c.params, c.orientation);
     let (anchor_pos, align) = if text_above(&c.params, c.orientation) {
@@ -285,12 +304,14 @@ pub fn draw_component(
         .designator
         .as_ref()
         .map_or_else(String::new, ToString::to_string);
-    let text = format!("{designator}\n{}", c.params.main_value());
-    painter.text(
+    let lines = format!("{designator}\n{}", c.params.main_value());
+    text::draw(
+        painter,
         view.to_screen(canvas, anchor_pos),
         align,
-        text,
-        font,
+        &lines,
+        FontFamily::Proportional,
+        view.zoom * COMPONENT_TEXT,
         if selected {
             palette.selected
         } else {
@@ -399,16 +420,17 @@ pub fn draw_label(
     };
     let at = view.point_to_screen(canvas, l.anchor);
     painter.circle_filled(at, (view.zoom * 0.18).max(2.0), color);
-    let font = FontId::monospace((view.zoom * 0.9).clamp(8.0, 26.0));
-    let rect = painter.text(
+    let rect = text::draw(
+        painter,
         at + vec2(view.zoom * 0.3, -view.zoom * 0.3),
         Align2::LEFT_BOTTOM,
         l.name.as_str(),
-        font,
+        FontFamily::Monospace,
+        view.zoom * LABEL_TEXT,
         color,
     );
     painter.rect_stroke(
-        rect.expand(2.0),
+        rect.expand((view.zoom * 0.2).min(2.0)),
         2.0,
         Stroke::new(1.0, color),
         StrokeKind::Outside,
@@ -425,12 +447,12 @@ pub fn text_block_size(t: &TextBlock) -> Vec2 {
         .max()
         .unwrap_or(0)
         .max(10) as f32;
-    vec2(width * 0.56 + 1.0, lines * 1.15 + 0.6)
+    vec2(width * BLOCK_CHARACTER + 1.0, lines * BLOCK_LINE + 0.6)
 }
 
-/// Font used for text blocks at a zoom.
-pub fn text_block_font(view: &View) -> FontId {
-    FontId::monospace((view.zoom * 0.95).clamp(6.0, 30.0))
+/// Font of the text block editor at a zoom: that of the block, but never too small to type in.
+pub fn text_block_editor_font(view: &View) -> FontId {
+    FontId::monospace((view.zoom * BLOCK_TEXT).max(EDITOR_SMALLEST))
 }
 
 /// Draws a text block.
@@ -456,22 +478,25 @@ pub fn draw_text_block(
         StrokeKind::Inside,
     );
     if t.origin == TextOrigin::Imported {
-        painter.text(
-            rect.right_top() + vec2(0.0, -2.0),
+        text::draw(
+            painter,
+            rect.right_top() + vec2(0.0, -view.zoom * 0.15),
             Align2::RIGHT_BOTTOM,
             "imported",
-            FontId::proportional((view.zoom * 0.7).clamp(7.0, 18.0)),
+            FontFamily::Proportional,
+            view.zoom * MARK_TEXT,
             color.gamma_multiply(0.8),
         );
     }
-    let font = text_block_font(&view);
-    let line_height = view.zoom * 1.15;
+    let line_height = view.zoom * BLOCK_LINE;
     for (i, line) in t.text.lines().enumerate() {
-        painter.text(
+        text::draw(
+            painter,
             rect.min + vec2(view.zoom * 0.4, view.zoom * 0.3 + i as f32 * line_height),
             Align2::LEFT_TOP,
             line,
-            font.clone(),
+            FontFamily::Monospace,
+            view.zoom * BLOCK_TEXT,
             color,
         );
     }

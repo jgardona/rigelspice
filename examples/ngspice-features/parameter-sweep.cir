@@ -1,0 +1,76 @@
+Parameter sweep of a series RLC circuit
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[31,12],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[25,12],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[36,17],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[8,17],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[14,12],"c":"VPr1","mir":false,"rot":270}
+*@rigel {"at":[8,22],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[36,22],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[12,12],[11,12]]}
+*@rigel {"w":[[16,12],[17,12]]}
+*@rigel {"w":[[23,12],[22,12]]}
+*@rigel {"w":[[27,12],[28,12]]}
+*@rigel {"w":[[29,12],[28,12]]}
+*@rigel {"w":[[33,12],[34,12]]}
+*@rigel {"w":[[36,19],[36,20]]}
+*@rigel {"w":[[36,15],[36,14]]}
+*@rigel {"w":[[8,15],[8,14]]}
+*@rigel {"w":[[8,19],[8,20]]}
+*@rigel {"w":[[17,12],[22,12]]}
+*@rigel {"w":[[34,12],[36,12]]}
+*@rigel {"w":[[36,12],[36,14]]}
+*@rigel {"w":[[36,20],[36,22]]}
+*@rigel {"w":[[8,20],[8,22]]}
+*@rigel {"w":[[8,12],[8,14]]}
+*@rigel {"w":[[8,12],[11,12]]}
+*@rigel {"at":[17,12],"l":"vIn"}
+*@rigel {"at":[34,12],"l":"vR"}
+R1 0 vR 30 tc1=0.0 tc2=0.0
+C1 n002 vR 40P
+L1 vIn n002 10U
+V1 n001 0 DC 0 AC 0.6 0 SIN(0 0.6 7.5MEG 0 0 0)
+VPr1 n001 vIn DC 0
+*@rigel {"at":[5,28],"text_begin":1}
+.control
+  alter r1 = 5
+  ac lin 200 1meg 10meg
+  set first = $curplot
+  let vr_5 = v(vr)
+  let i_5 = i(vpr1)
+  alter r1 = 16.25
+  ac lin 200 1meg 10meg
+  let {$first}.vr_16p25 = v(vr)
+  let {$first}.i_16p25 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 27.5
+  ac lin 200 1meg 10meg
+  let {$first}.vr_27p5 = v(vr)
+  let {$first}.i_27p5 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 38.75
+  ac lin 200 1meg 10meg
+  let {$first}.vr_38p75 = v(vr)
+  let {$first}.i_38p75 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 50
+  ac lin 200 1meg 10meg
+  let {$first}.vr_50 = v(vr)
+  let {$first}.i_50 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  set curplotname = "AC Analysis: R1 sweep"
+  alter r1 = 30
+  tran 5.02513e-09 1e-06
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[180,-100],"p":"text","text":"This examples shows how to use \nparameter sweep with passive circuit and AC and TRAN\nsimulations. For Ngspice both AC and TRAN are \nsupporrted. For Xyce there is no warranty of proper \nTRAN+ParSweep operation.\n\nNOTE: This Example could be run only with Ngspice/Xyce"}
+*@rigel {"at":[50,-264],"p":"text","size":18,"text":"Parameter sweep of a series RLC circuit"}
+*@rigel {"at":[50,-228],"p":"text","text":"The AC analysis runs for five values of R1, then one transient analysis with R1 = 30 ohm.\nDisplay vr_{_}5 to vr_{_}50 (voltage across R1) and i_{_}5 to i_{_}50 (current): the number is R1.\nIn the transient plot, display v(vin) and v(vr)."}
+*@rigel {"at":[50,-144],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/NGspice features/par_{_}sweep_{_}test.sch"}
+.end

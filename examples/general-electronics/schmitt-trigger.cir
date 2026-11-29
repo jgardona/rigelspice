@@ -1,0 +1,83 @@
+Schmitt trigger
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[12,25],"c":"QT1","k":"npn","mir":true,"rot":0}
+*@rigel {"at":[30,25],"c":"QT2","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[12,13],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[30,13],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[25,18],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[18,29],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[40,13],"c":"Vdd","mir":false,"rot":0}
+*@rigel {"at":[18,36],"c":"Ve","mir":false,"rot":0}
+*@rigel {"at":[40,16],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[12,28],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[30,28],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[18,40],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[12,15],[12,16]]}
+*@rigel {"w":[[12,11],[12,10]]}
+*@rigel {"w":[[30,11],[30,10]]}
+*@rigel {"w":[[30,15],[30,16]]}
+*@rigel {"w":[[23,18],[22,18]]}
+*@rigel {"w":[[27,18],[28,18]]}
+*@rigel {"w":[[40,11],[40,10]]}
+*@rigel {"w":[[40,15],[40,16]]}
+*@rigel {"w":[[18,34],[18,33]]}
+*@rigel {"w":[[18,38],[18,39]]}
+*@rigel {"w":[[18,31],[18,32]]}
+*@rigel {"w":[[18,27],[18,26]]}
+*@rigel {"w":[[12,23],[12,22]]}
+*@rigel {"w":[[14,25],[15,25]]}
+*@rigel {"w":[[12,27],[12,28]]}
+*@rigel {"w":[[30,23],[30,22]]}
+*@rigel {"w":[[28,25],[27,25]]}
+*@rigel {"w":[[30,27],[30,28]]}
+*@rigel {"w":[[30,8],[30,10]]}
+*@rigel {"w":[[12,8],[12,10]]}
+*@rigel {"w":[[12,8],[30,8]]}
+*@rigel {"w":[[30,16],[30,18]]}
+*@rigel {"w":[[28,18],[30,18]]}
+*@rigel {"w":[[12,16],[12,20]]}
+*@rigel {"w":[[30,18],[30,22]]}
+*@rigel {"w":[[18,18],[22,18]]}
+*@rigel {"w":[[15,25],[18,25]]}
+*@rigel {"w":[[18,18],[18,25]]}
+*@rigel {"w":[[40,8],[40,10]]}
+*@rigel {"w":[[30,8],[40,8]]}
+*@rigel {"w":[[18,39],[18,40]]}
+*@rigel {"w":[[18,25],[18,26]]}
+*@rigel {"w":[[18,32],[18,33]]}
+*@rigel {"w":[[24,25],[27,25]]}
+*@rigel {"w":[[24,20],[24,25]]}
+*@rigel {"w":[[12,20],[12,22]]}
+*@rigel {"w":[[12,20],[24,20]]}
+*@rigel {"at":[18,32],"l":"Input"}
+*@rigel {"at":[30,18],"l":"Output"}
+R1 n002 n001 4.7K tc1=0.0 tc2=0.0
+R2 n001 Output 4.7K tc1=0.0 tc2=0.0
+R3 n003 Output 47K tc1=0.0 tc2=0.0
+R4 Input n003 47K tc1=0.0 tc2=0.0
+Vdd n001 0 DC 5
+Ve Input 0 DC 0 AC 0 PULSE(-5V +5V 0 100U 100U {(210U)-(0)-(100U)-(100U)})
+QT1 n002 n003 0 QMOD_T1
+QT2 Output n002 0 QMOD_T2
+*@rigel {"at":[6,54],"text_begin":1}
+.control
+  tran 2.1e-07 0.00021
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[23,54],"text_begin":2}
+.MODEL QMOD_T1 npn (Is=1E-16 Nf=1 Nr=1 Ikf=0 Ikr=0 Vaf=0 Var=0 Ise=0 Ne=1.5 Isc=0 Nc=2
++ Bf=100 Br=1 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=1P Vjc=0.75
++ Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.1N Xtf=0.0 Vtf=0.0 Itf=0.0 Tr=0.0
++ Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_T2 npn (Is=1E-16 Nf=1 Nr=1 Ikf=0 Ikr=0 Vaf=0 Var=0 Ise=0 Ne=1.5 Isc=0 Nc=2
++ Bf=100 Br=1 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=1P Vjc=0.75
++ Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.1N Xtf=0.0 Vtf=0.0 Itf=0.0 Tr=0.0
++ Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[60,40],"p":"text","size":16,"text":"Schmitt-Trigger."}
+*@rigel {"at":[230,470],"p":"text","text":"This Schmitt-Trigger switches on at 1.7V and\nswitches off at approximately -2.7V."}
+*@rigel {"at":[60,-100],"p":"text","size":18,"text":"Schmitt trigger"}
+*@rigel {"at":[60,-64],"p":"text","text":"Two transistors switch the output when the input ramp crosses a threshold.\nRun the transient analysis and display v(input) and v(output)."}
+*@rigel {"at":[60,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/schmitt.sch"}
+.end

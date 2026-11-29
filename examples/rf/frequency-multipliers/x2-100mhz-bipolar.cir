@@ -1,0 +1,205 @@
+Transformerless frequency doubler
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[136,38],"c":"C3","mir":false,"rot":0}
+*@rigel {"at":[109,41],"c":"C4","mir":false,"rot":0}
+*@rigel {"at":[108,62],"c":"C5","mir":false,"rot":0}
+*@rigel {"at":[81,52],"c":"C6","mir":false,"rot":0}
+*@rigel {"at":[108,54],"c":"C7","mir":false,"rot":270}
+*@rigel {"at":[131,45],"c":"L1","mir":false,"rot":270}
+*@rigel {"at":[73,52],"c":"L2","mir":false,"rot":0}
+*@rigel {"at":[95,52],"c":"QBFP420_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[117,62],"c":"QBFP420_2","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[124,41],"c":"QBFP420_3","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[112,57],"c":"R10","mir":false,"rot":270}
+*@rigel {"at":[123,51],"c":"R11","mir":false,"rot":0}
+*@rigel {"at":[99,57],"c":"R12","mir":false,"rot":0}
+*@rigel {"at":[90,46],"c":"R13","mir":false,"rot":0}
+*@rigel {"at":[86,57],"c":"R14","mir":false,"rot":270}
+*@rigel {"at":[95,62],"c":"R15","mir":false,"rot":270}
+*@rigel {"at":[95,40],"c":"R16","mir":false,"rot":270}
+*@rigel {"at":[68,58],"c":"R17","mir":false,"rot":270}
+*@rigel {"at":[142,43],"c":"R3","mir":false,"rot":270}
+*@rigel {"at":[131,56],"c":"R8","mir":false,"rot":270}
+*@rigel {"at":[112,46],"c":"R9","mir":false,"rot":270}
+*@rigel {"at":[131,64],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[68,67],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[124,46],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[142,47],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[108,57],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[86,62],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[95,67],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[117,67],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[131,69],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"at":[68,72],"c":"#gnd8","mir":false,"rot":0}
+*@rigel {"w":[[107,41],[106,41]]}
+*@rigel {"w":[[111,41],[112,41]]}
+*@rigel {"w":[[79,52],[78,52]]}
+*@rigel {"w":[[83,52],[84,52]]}
+*@rigel {"w":[[88,46],[87,46]]}
+*@rigel {"w":[[92,46],[93,46]]}
+*@rigel {"w":[[112,48],[112,49]]}
+*@rigel {"w":[[112,44],[112,43]]}
+*@rigel {"w":[[86,59],[86,60]]}
+*@rigel {"w":[[86,55],[86,54]]}
+*@rigel {"w":[[95,42],[95,43]]}
+*@rigel {"w":[[95,38],[95,37]]}
+*@rigel {"w":[[95,64],[95,65]]}
+*@rigel {"w":[[95,60],[95,59]]}
+*@rigel {"w":[[121,51],[120,51]]}
+*@rigel {"w":[[125,51],[126,51]]}
+*@rigel {"w":[[142,45],[142,46]]}
+*@rigel {"w":[[142,41],[142,40]]}
+*@rigel {"w":[[134,38],[133,38]]}
+*@rigel {"w":[[138,38],[139,38]]}
+*@rigel {"w":[[97,57],[96,57]]}
+*@rigel {"w":[[101,57],[102,57]]}
+*@rigel {"w":[[131,58],[131,59]]}
+*@rigel {"w":[[131,54],[131,53]]}
+*@rigel {"w":[[131,62],[131,61]]}
+*@rigel {"w":[[131,66],[131,67]]}
+*@rigel {"w":[[71,52],[70,52]]}
+*@rigel {"w":[[75,52],[76,52]]}
+*@rigel {"w":[[131,47],[131,48]]}
+*@rigel {"w":[[131,43],[131,42]]}
+*@rigel {"w":[[95,50],[95,49]]}
+*@rigel {"w":[[93,52],[92,52]]}
+*@rigel {"w":[[95,54],[95,55]]}
+*@rigel {"w":[[117,60],[117,59]]}
+*@rigel {"w":[[115,62],[114,62]]}
+*@rigel {"w":[[117,64],[117,65]]}
+*@rigel {"w":[[124,39],[124,38]]}
+*@rigel {"w":[[122,41],[121,41]]}
+*@rigel {"w":[[124,43],[124,44]]}
+*@rigel {"w":[[68,65],[68,64]]}
+*@rigel {"w":[[68,69],[68,70]]}
+*@rigel {"w":[[108,56],[108,57]]}
+*@rigel {"w":[[108,52],[108,51]]}
+*@rigel {"w":[[106,62],[105,62]]}
+*@rigel {"w":[[110,62],[111,62]]}
+*@rigel {"w":[[112,59],[112,60]]}
+*@rigel {"w":[[112,55],[112,54]]}
+*@rigel {"w":[[68,60],[68,61]]}
+*@rigel {"w":[[68,56],[68,55]]}
+*@rigel {"w":[[112,41],[121,41]]}
+*@rigel {"w":[[117,38],[124,38]]}
+*@rigel {"w":[[117,38],[117,59]]}
+*@rigel {"w":[[95,55],[95,57]]}
+*@rigel {"w":[[95,46],[95,49]]}
+*@rigel {"w":[[93,46],[95,46]]}
+*@rigel {"w":[[84,52],[86,52]]}
+*@rigel {"w":[[86,52],[92,52]]}
+*@rigel {"w":[[86,46],[86,52]]}
+*@rigel {"w":[[86,46],[87,46]]}
+*@rigel {"w":[[112,41],[112,43]]}
+*@rigel {"w":[[112,49],[112,51]]}
+*@rigel {"w":[[86,52],[86,54]]}
+*@rigel {"w":[[95,43],[95,46]]}
+*@rigel {"w":[[126,51],[131,51]]}
+*@rigel {"w":[[112,51],[120,51]]}
+*@rigel {"w":[[142,38],[142,40]]}
+*@rigel {"w":[[139,38],[142,38]]}
+*@rigel {"w":[[131,38],[133,38]]}
+*@rigel {"w":[[95,57],[95,59]]}
+*@rigel {"w":[[95,57],[96,57]]}
+*@rigel {"w":[[131,51],[131,53]]}
+*@rigel {"w":[[131,59],[131,60]]}
+*@rigel {"w":[[131,60],[131,61]]}
+*@rigel {"w":[[117,65],[117,67]]}
+*@rigel {"w":[[95,46],[103,46]]}
+*@rigel {"w":[[103,41],[106,41]]}
+*@rigel {"w":[[103,41],[103,46]]}
+*@rigel {"w":[[76,52],[78,52]]}
+*@rigel {"w":[[68,52],[68,55]]}
+*@rigel {"w":[[68,52],[70,52]]}
+*@rigel {"w":[[131,38],[131,42]]}
+*@rigel {"w":[[131,48],[131,51]]}
+*@rigel {"w":[[124,44],[124,46]]}
+*@rigel {"w":[[142,46],[142,47]]}
+*@rigel {"w":[[95,65],[95,67]]}
+*@rigel {"w":[[86,60],[86,62]]}
+*@rigel {"w":[[131,67],[131,69]]}
+*@rigel {"w":[[124,38],[131,38]]}
+*@rigel {"w":[[128,60],[131,60]]}
+*@rigel {"w":[[95,34],[95,37]]}
+*@rigel {"w":[[95,34],[128,34]]}
+*@rigel {"w":[[128,34],[128,60]]}
+*@rigel {"w":[[68,70],[68,72]]}
+*@rigel {"w":[[68,61],[68,64]]}
+*@rigel {"w":[[102,57],[103,57]]}
+*@rigel {"w":[[108,51],[112,51]]}
+*@rigel {"w":[[111,62],[112,62]]}
+*@rigel {"w":[[103,57],[103,62]]}
+*@rigel {"w":[[103,62],[105,62]]}
+*@rigel {"w":[[112,51],[112,54]]}
+*@rigel {"w":[[112,62],[114,62]]}
+*@rigel {"w":[[112,60],[112,62]]}
+*@rigel {"at":[142,38],"l":"out"}
+*@rigel {"at":[68,52],"l":"in"}
+R3 0 out 50 tc1=0.0 tc2=0.0
+R8 n001 n006 39 tc1=0.0 tc2=0.0
+R9 n007 n004 1.5K tc1=0.0 tc2=0.0
+R10 n011 n007 1.5K tc1=0.0 tc2=0.0
+R11 n007 n006 1E6 tc1=0.0 tc2=0.0
+R12 n009 n010 39 tc1=0.0 tc2=0.0
+R13 n005 n003 680 tc1=0.0 tc2=0.0
+R14 0 n005 390 tc1=0.0 tc2=0.0
+R15 0 n009 100 tc1=0.0 tc2=0.0
+R16 n003 n001 100 tc1=0.0 tc2=0.0
+R17 n012 in 50 tc1=0.0 tc2=0.0
+C3 n002 out 470P
+C4 n003 n004 470P
+C5 n010 n011 470P
+C6 n008 n005 1000P
+C7 0 n007 0.1U
+L1 n006 n002 470N
+L2 in n008 60N
+V1 n001 0 DC 12
+V3 n012 0 DC 0 AC 0.5 0 SIN(0 0.5 100MEG 0 0 0)
+QBFP420_1 n003 n005 n009 QMOD_BFP420_1
+QBFP420_2 n002 n011 0 QMOD_BFP420_2
+QBFP420_3 n002 n004 0 QMOD_BFP420_3
+*@rigel {"at":[65,84],"text_begin":1}
+.control
+  tran 2e-09 2e-06
+  set first = $curplot
+  * The spectrum needs a tighter tolerance than the default to converge.
+  option reltol=1e-5
+  tran 1.25e-09 1e-06
+  set source = $curplot
+  set specwindow=hanning
+  linearize v(in) v(out)
+  set linear = $curplot
+  fft v(in) v(out)
+  let s = db(v(out))
+  destroy $source $linear
+  op
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[110,84],"text_begin":2}
+.MODEL QMOD_BFP420_1 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M
++ Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534
++ Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F
++ Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0
++ Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_BFP420_2 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M
++ Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534
++ Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F
++ Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0
++ Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_BFP420_3 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M
++ Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534
++ Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F
++ Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0
++ Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[680,190],"p":"text","text":"Broad-band UHF transformerless frequency doubler using a bipolar transistor as a voltage/phase divider\nfollowed by a pair of bipolar Class \"B\" amplifiers combined to produce second harmonic of the input. Careful\nbalance is required to suppress the fundamental and third harmonic below -20 dBC.  The 0.1 uF capacitor\nbypasses R.F. plus the A.M. noise contribution of the 1 Meg resistor.  With high Ft transistors, this circuit\nshould be effective from low VHF to high UHF frequencies."}
+*@rigel {"at":[660,770],"p":"text","text":"Vary the frequency of V3 and observe the output spectrum (note that the doubler has gain).  May need\nto change the parameters of the transient simulation if simulation frequencies are not decade multiples."}
+*@rigel {"at":[650,26],"p":"text","size":18,"text":"Transformerless frequency doubler"}
+*@rigel {"at":[650,62],"p":"text","text":"A 100 MHz input drives a transistor phase splitter and a push-pull pair.\nTransient plot: display v(in) and v(out), the 200 MHz output.\nSpectrum plot: display s, the output in dB."}
+*@rigel {"at":[650,146],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Frequency Multipliers/X2_{_}100_{_}Bipolar.sch"}
+.end

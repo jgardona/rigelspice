@@ -1,0 +1,124 @@
+Noise of a transistor amplifier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[22,21],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[55,17],"c":"C2","mir":false,"rot":0}
+*@rigel {"at":[40,21],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[28,24],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[40,29],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[28,15],"c":"R3","mir":false,"rot":270}
+*@rigel {"at":[60,26],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[40,13],"c":"R5","mir":false,"rot":270}
+*@rigel {"at":[68,14],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[15,28],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[49,8],"c":"VPr1","mir":false,"rot":90}
+*@rigel {"at":[68,17],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[60,29],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[15,31],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[28,31],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[40,32],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[40,19],[40,18]]}
+*@rigel {"w":[[38,21],[37,21]]}
+*@rigel {"w":[[40,23],[40,24]]}
+*@rigel {"w":[[28,26],[28,27]]}
+*@rigel {"w":[[28,22],[28,21]]}
+*@rigel {"w":[[40,31],[40,32]]}
+*@rigel {"w":[[40,27],[40,26]]}
+*@rigel {"w":[[28,17],[28,18]]}
+*@rigel {"w":[[28,13],[28,12]]}
+*@rigel {"w":[[53,17],[52,17]]}
+*@rigel {"w":[[57,17],[58,17]]}
+*@rigel {"w":[[40,15],[40,16]]}
+*@rigel {"w":[[40,11],[40,10]]}
+*@rigel {"w":[[15,26],[15,25]]}
+*@rigel {"w":[[15,30],[15,31]]}
+*@rigel {"w":[[51,8],[52,8]]}
+*@rigel {"w":[[47,8],[46,8]]}
+*@rigel {"w":[[68,12],[68,11]]}
+*@rigel {"w":[[68,16],[68,17]]}
+*@rigel {"w":[[60,28],[60,29]]}
+*@rigel {"w":[[60,24],[60,23]]}
+*@rigel {"w":[[20,21],[19,21]]}
+*@rigel {"w":[[24,21],[25,21]]}
+*@rigel {"w":[[28,8],[28,12]]}
+*@rigel {"w":[[28,8],[40,8]]}
+*@rigel {"w":[[28,18],[28,21]]}
+*@rigel {"w":[[28,21],[37,21]]}
+*@rigel {"w":[[40,8],[40,10]]}
+*@rigel {"w":[[40,24],[40,26]]}
+*@rigel {"w":[[28,27],[28,31]]}
+*@rigel {"w":[[40,16],[40,17]]}
+*@rigel {"w":[[40,17],[40,18]]}
+*@rigel {"w":[[40,17],[52,17]]}
+*@rigel {"w":[[40,8],[46,8]]}
+*@rigel {"w":[[52,8],[68,8]]}
+*@rigel {"w":[[68,8],[68,11]]}
+*@rigel {"w":[[58,17],[60,17]]}
+*@rigel {"w":[[60,17],[60,23]]}
+*@rigel {"w":[[25,21],[28,21]]}
+*@rigel {"w":[[15,21],[15,25]]}
+*@rigel {"w":[[15,21],[19,21]]}
+*@rigel {"at":[58,17],"l":"out"}
+*@rigel {"at":[15,21],"l":"in"}
+R1 0 n004 2K tc1=0.0 tc2=0.0
+R2 0 n005 470 tc1=0.0 tc2=0.0
+R3 n004 n001 24K tc1=0.0 tc2=0.0
+R4 0 out 47K tc1=0.0 tc2=0.0
+R5 n003 n001 4.7K tc1=0.0 tc2=0.0
+C1 in n004 0.1U
+C2 n003 out 0.1U
+V1 n002 0 DC 12
+V2 in 0 DC 0 AC 1000M 0 SIN(0 1000M 4K 0 0 0)
+VPr1 n002 n001 DC 0
+Q2N2222A_1 n003 n004 n005 QMOD_Q2N2222A_1
+*@rigel {"at":[5,38],"text_begin":1}
+.control
+  compose r5_list values 1000 1473.68 1947.37 2421.05 2894.74 3368.42 3842.11
++ 4315.79 4789.47 5263.16 5736.84 6210.53 6684.21 7157.89
++ 7631.58 8105.26 8578.95 9052.63 9526.32 10000
+  setplot new
+  set curplotname = "Integrated noise against R5"
+  set total = $curplot
+  let r5_value = vector(20)
+  let onoise = vector(20)
+  let inoise = vector(20)
+  setscale r5_value
+  setplot const
+  let i = 0
+  foreach tag 1k 1p47k 1p95k 2p42k 2p89k 3p37k 3p84k 4p32k 4p79k 5p26k
++ 5p74k 6p21k 6p68k 7p16k 7p63k 8p11k 8p58k 9p05k 9p53k 10k
+    let r5_now = r5_list[i]
+    alter r5 = r5_now
+    noise v(out) v2 lin 100 1 10meg
+    let {$total}.r5_value[i] = r5_now
+    let {$total}.onoise[i] = onoise_total
+    let {$total}.inoise[i] = inoise_total
+    set integrated = $curplot
+    setplot previous
+    if $&i = 0
+      set first = $curplot
+      let onoise_{$tag} = onoise_spectrum
+      destroy $integrated
+    else
+      let {$first}.onoise_{$tag} = onoise_spectrum
+      destroy $curplot $integrated
+    end
+    setplot const
+    let i = i + 1
+  end
+  setplot $first
+  set curplotname = "Noise Spectral Density: R5 sweep"
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[53,38],"text_begin":2}
+.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
++ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
++ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
++ Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[50,-40],"p":"text","text":"Here is a noise analysis example. This is BJT \none-stage amplifier. Simulate this circuit and plot\nonoise _ total and inoise _ total variables to obtain\ndependencies of total noise vs. collector resistance.\nNOTE: This Example could be run only with Ngspice"}
+*@rigel {"at":[50,-204],"p":"text","size":18,"text":"Noise of a transistor amplifier"}
+*@rigel {"at":[50,-168],"p":"text","text":"Noise analysis for twenty values of the collector resistor R5.\nNoise density plot: display onoise_{_}1k to onoise_{_}10k; the number is R5 in ohm.\nIntegrated noise plot: display onoise and inoise against r5_{_}value."}
+*@rigel {"at":[50,-84],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-noise.sch"}
+.end

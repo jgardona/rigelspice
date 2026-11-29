@@ -1,0 +1,104 @@
+50 Hz notch filter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[21,20],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[54,21],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[14,31],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[30,26],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[39,20],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[48,28],"c":"R4","mir":false,"rot":180}
+*@rigel {"at":[31,12],"c":"R5","mir":false,"rot":0}
+*@rigel {"at":[10,17],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[21,26],"c":"XOP1","k":"opamp","mir":true,"rot":180}
+*@rigel {"at":[38,28],"c":"XOP2","k":"opamp","mir":true,"rot":180}
+*@rigel {"at":[10,22],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[14,36],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[29,12],[28,12]]}
+*@rigel {"w":[[33,12],[34,12]]}
+*@rigel {"w":[[37,20],[36,20]]}
+*@rigel {"w":[[41,20],[42,20]]}
+*@rigel {"w":[[28,26],[27,26]]}
+*@rigel {"w":[[32,26],[33,26]]}
+*@rigel {"w":[[19,25],[18,25],[18,24]]}
+*@rigel {"w":[[19,27],[18,27],[18,28]]}
+*@rigel {"w":[[23,26],[25,26]]}
+*@rigel {"w":[[36,27],[35,27],[35,26]]}
+*@rigel {"w":[[36,29],[35,29],[35,30]]}
+*@rigel {"w":[[40,28],[42,28]]}
+*@rigel {"w":[[54,23],[54,24]]}
+*@rigel {"w":[[54,19],[54,18]]}
+*@rigel {"w":[[19,20],[18,20]]}
+*@rigel {"w":[[23,20],[24,20]]}
+*@rigel {"w":[[50,28],[51,28]]}
+*@rigel {"w":[[46,28],[45,28]]}
+*@rigel {"w":[[14,33],[14,34]]}
+*@rigel {"w":[[14,29],[14,28]]}
+*@rigel {"w":[[10,15],[10,14]]}
+*@rigel {"w":[[10,19],[10,20]]}
+*@rigel {"w":[[42,28],[43,28]]}
+*@rigel {"w":[[42,20],[43,20]]}
+*@rigel {"w":[[43,20],[43,28]]}
+*@rigel {"w":[[33,26],[34,26]]}
+*@rigel {"w":[[25,26],[26,26]]}
+*@rigel {"w":[[26,26],[27,26]]}
+*@rigel {"w":[[34,26],[35,26]]}
+*@rigel {"w":[[34,20],[34,26]]}
+*@rigel {"w":[[34,20],[36,20]]}
+*@rigel {"w":[[34,30],[35,30]]}
+*@rigel {"w":[[34,30],[34,34]]}
+*@rigel {"w":[[34,34],[54,34]]}
+*@rigel {"w":[[54,28],[54,34]]}
+*@rigel {"w":[[54,24],[54,28]]}
+*@rigel {"w":[[17,34],[34,34]]}
+*@rigel {"w":[[17,28],[18,28]]}
+*@rigel {"w":[[17,28],[17,34]]}
+*@rigel {"w":[[14,24],[18,24]]}
+*@rigel {"w":[[26,20],[26,26]]}
+*@rigel {"w":[[24,20],[26,20]]}
+*@rigel {"w":[[14,20],[14,24]]}
+*@rigel {"w":[[14,20],[18,20]]}
+*@rigel {"w":[[34,12],[54,12]]}
+*@rigel {"w":[[54,12],[54,18]]}
+*@rigel {"w":[[43,28],[45,28]]}
+*@rigel {"w":[[51,28],[54,28]]}
+*@rigel {"w":[[14,24],[14,28]]}
+*@rigel {"w":[[14,34],[14,36]]}
+*@rigel {"w":[[10,12],[28,12]]}
+*@rigel {"w":[[10,12],[10,14]]}
+*@rigel {"w":[[10,20],[10,22]]}
+*@rigel {"at":[34,12],"l":"Out"}
+*@rigel {"at":[10,12],"l":"In"}
+R1 0 n001 10K tc1=0.0 tc2=0.0
+R2 n002 n003 1K tc1=0.0 tc2=0.0
+R3 n003 n004 1K tc1=0.0 tc2=0.0
+R4 n005 n004 1K tc1=0.0 tc2=0.0
+R5 In Out 10K tc1=0.0 tc2=0.0
+C1 n001 n002 1.01U
+C2 n005 Out 1U
+V1 In 0 DC 0 AC 1U 0 SIN(0 1U 1G 0 0 0)
+XOP1 n001 n005 n002 opamp_XOP1
+XOP2 n003 n005 n004 opamp_XOP2
+.subckt opamp_XOP1 inp inn out
+Rin inp inn r=1t
+E1 int 0 inp inn 1E6
+Rout int out r=1m
+.ends opamp_XOP1
+.subckt opamp_XOP2 inp inn out
+Rin inp inn r=1t
+E1 int 0 inp inn 1E6
+Rout int out r=1m
+.ends opamp_XOP2
+*@rigel {"at":[7,62],"text_begin":1}
+.control
+  ac lin 501 1 1000
+  let gain = db(v(out)/v(in))
+  op
+  setplot ac1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[420,430],"p":"text","text":"50Hz notch filter:\nbuilt by use of extremly high Q gyrator,\nOpAmps fake a 10.1Henry+0.5mOhm coil\nthat forms resonance circuit with C2"}
+*@rigel {"at":[420,520],"p":"text","text":"OpAmp gyrator fakes:\ninductance = C1*R1*R2*R4/R3\nresistance = 0.5*R2*R4/R3/OpAmpGain"}
+*@rigel {"at":[70,-50],"p":"text","size":18,"text":"50 Hz notch filter"}
+*@rigel {"at":[70,-14],"p":"text","text":"Two op-amps act as a large inductor that resonates with C2 near 50 Hz.\nRun the AC analysis and display gain, in dB."}
+*@rigel {"at":[70,46],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Active Filters/notch.sch"}
+.end

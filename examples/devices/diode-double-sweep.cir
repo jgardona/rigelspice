@@ -1,0 +1,93 @@
+Diode curve for several series resistances
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[34,17],"c":"D1","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[23,12],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[6,17],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[11,12],"c":"VPr1","mir":false,"rot":270}
+*@rigel {"at":[6,22],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[34,22],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[6,15],[6,14]]}
+*@rigel {"w":[[6,19],[6,20]]}
+*@rigel {"w":[[9,12],[8,12]]}
+*@rigel {"w":[[13,12],[14,12]]}
+*@rigel {"w":[[34,15],[34,14]]}
+*@rigel {"w":[[34,19],[34,20]]}
+*@rigel {"w":[[21,12],[20,12]]}
+*@rigel {"w":[[25,12],[26,12]]}
+*@rigel {"w":[[6,20],[6,22]]}
+*@rigel {"w":[[6,12],[6,14]]}
+*@rigel {"w":[[6,12],[8,12]]}
+*@rigel {"w":[[34,20],[34,22]]}
+*@rigel {"w":[[34,12],[34,14]]}
+*@rigel {"w":[[26,12],[34,12]]}
+*@rigel {"w":[[14,12],[20,12]]}
+R1 n002 n003 0.1 tc1=0.0 tc2=0.0
+V1 n001 0 DC 2
+VPr1 n001 n002 DC 0
+D1 n003 0 1N4007
+*@rigel {"at":[3,28],"text_begin":1}
+.control
+  alter r1 = 0.01
+  dc v1 0 2 0.0100503
+  set first = $curplot
+  let i_0p01 = i(vpr1)
+  alter r1 = 0.0644444
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p064 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.118889
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p119 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.173333
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p173 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.227778
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p228 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.282222
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p282 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.336667
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p337 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.391111
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p391 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.445556
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p446 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  alter r1 = 0.5
+  dc v1 0 2 0.0100503
+  let {$first}.i_0p5 = i(vpr1)
+  destroy $curplot
+  setplot $first
+  set curplotname = "DC transfer characteristic: R1 sweep"
+  alter r1 = 0.1
+  op
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[40,28],"text_begin":2}
+.model 1N4007 D(IS=7.02767n RS=0.0341512 N=1.80803 EG=1.05743 XTI=5 BV=1000 IBV=5e-08
++ CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-07)
+*@rigel {"text_end":2}
+*@rigel {"at":[30,-50],"p":"text","size":18,"text":"Diode curve for several series resistances"}
+*@rigel {"at":[30,-14],"p":"text","text":"The diode curve is swept for ten values of the series resistor R1.\nDisplay i_{_}0p01 to i_{_}0p5: the number is R1 in ohm (p is the decimal point)."}
+*@rigel {"at":[30,46],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/diode_{_}dblswp_{_}qucs.sch"}
+.end

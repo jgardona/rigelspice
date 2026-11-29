@@ -1,0 +1,93 @@
+Peltz oscillator
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[48,15],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[38,15],"c":"L1","mir":false,"rot":270}
+*@rigel {"at":[22,25],"c":"QT1","k":"npn","mir":true,"rot":0}
+*@rigel {"at":[48,25],"c":"QT2","k":"npn","mir":true,"rot":0}
+*@rigel {"at":[36,35],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[28,15],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[14,15],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[14,20],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[36,40],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[48,17],[48,18]]}
+*@rigel {"w":[[48,13],[48,12]]}
+*@rigel {"w":[[48,23],[48,22]]}
+*@rigel {"w":[[50,25],[51,25]]}
+*@rigel {"w":[[48,27],[48,28]]}
+*@rigel {"w":[[22,23],[22,22]]}
+*@rigel {"w":[[24,25],[25,25]]}
+*@rigel {"w":[[22,27],[22,28]]}
+*@rigel {"w":[[14,13],[14,12]]}
+*@rigel {"w":[[14,17],[14,18]]}
+*@rigel {"w":[[28,17],[28,18]]}
+*@rigel {"w":[[28,13],[28,12]]}
+*@rigel {"w":[[38,17],[38,18]]}
+*@rigel {"w":[[38,13],[38,12]]}
+*@rigel {"w":[[36,37],[36,38]]}
+*@rigel {"w":[[36,33],[36,32]]}
+*@rigel {"w":[[48,18],[48,20]]}
+*@rigel {"w":[[48,10],[48,12]]}
+*@rigel {"w":[[51,25],[58,25]]}
+*@rigel {"w":[[58,10],[58,25]]}
+*@rigel {"w":[[48,10],[58,10]]}
+*@rigel {"w":[[22,10],[28,10]]}
+*@rigel {"w":[[22,10],[22,22]]}
+*@rigel {"w":[[14,10],[22,10]]}
+*@rigel {"w":[[14,10],[14,12]]}
+*@rigel {"w":[[14,18],[14,20]]}
+*@rigel {"w":[[25,25],[28,25]]}
+*@rigel {"w":[[28,18],[28,20]]}
+*@rigel {"w":[[28,10],[38,10]]}
+*@rigel {"w":[[28,10],[28,12]]}
+*@rigel {"w":[[38,10],[48,10]]}
+*@rigel {"w":[[38,10],[38,12]]}
+*@rigel {"w":[[38,18],[38,20]]}
+*@rigel {"w":[[48,20],[48,22]]}
+*@rigel {"w":[[38,20],[48,20]]}
+*@rigel {"w":[[28,20],[28,25]]}
+*@rigel {"w":[[28,20],[38,20]]}
+*@rigel {"w":[[48,28],[48,30]]}
+*@rigel {"w":[[36,30],[48,30]]}
+*@rigel {"w":[[22,28],[22,30]]}
+*@rigel {"w":[[22,30],[36,30]]}
+*@rigel {"w":[[36,30],[36,32]]}
+*@rigel {"w":[[36,38],[36,40]]}
+*@rigel {"at":[48,22],"l":"out"}
+R1 0 n002 50K tc1=0.0 tc2=0.0
+R2 out n001 200K tc1=0.0 tc2=0.0
+C1 out n001 10N
+L1 out n001 0.5M
+V1 n001 0 DC 10
+QT1 n001 out n002 QMOD_T1
+QT2 out n001 n002 QMOD_T2
+*@rigel {"at":[11,46],"text_begin":1}
+.control
+  tran 4e-07 0.0004
+  set first = $curplot
+  tran 5e-07 0.001
+  set source = $curplot
+  set specwindow=hanning
+  linearize v(out)
+  set linear = $curplot
+  fft v(out)
+  let s = db(v(out))
+  destroy $source $linear
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[29,46],"text_begin":2}
+.MODEL QMOD_T2 npn (Is=1E-16 Nf=1 Nr=1 Ikf=0 Ikr=0 Vaf=0 Var=0 Ise=0 Ne=1.5 Isc=0 Nc=2
++ Bf=200 Br=1 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0 Vjc=0.75 Mjc=0.33
++ Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0 Tr=0.0 Kf=0.0
++ Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_T1 npn (Is=1E-16 Nf=1 Nr=1 Ikf=0 Ikr=0 Vaf=0 Var=0 Ise=0 Ne=1.5 Isc=0 Nc=2
++ Bf=200 Br=1 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0 Vjc=0.75 Mjc=0.33
++ Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0 Tr=0.0 Kf=0.0
++ Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[300,60],"p":"text","size":16,"text":"Peltz oscillator"}
+*@rigel {"at":[110,-80],"p":"text","size":18,"text":"Peltz oscillator"}
+*@rigel {"at":[110,-44],"p":"text","text":"A two-transistor Peltz oscillator.\nTransient plot: display v(out). Spectrum plot: display s, the output in dB."}
+*@rigel {"at":[110,16],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/rf_{_}osci.sch"}
+.end

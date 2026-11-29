@@ -1,0 +1,40 @@
+RC low-pass filter and its spectrum
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[20,21],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[14,15],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[8,21],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[8,26],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[20,26],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[20,23],[20,24]]}
+*@rigel {"w":[[20,19],[20,18]]}
+*@rigel {"w":[[8,19],[8,18]]}
+*@rigel {"w":[[8,23],[8,24]]}
+*@rigel {"w":[[12,15],[11,15]]}
+*@rigel {"w":[[16,15],[17,15]]}
+*@rigel {"w":[[20,24],[20,26]]}
+*@rigel {"w":[[8,24],[8,26]]}
+*@rigel {"w":[[20,15],[20,18]]}
+*@rigel {"w":[[17,15],[20,15]]}
+*@rigel {"w":[[8,15],[8,18]]}
+*@rigel {"w":[[8,15],[11,15]]}
+*@rigel {"at":[8,15],"l":"in"}
+*@rigel {"at":[20,15],"l":"out"}
+R1 in out 100K tc1=0.0 tc2=0.0
+C1 0 out 10N
+V1 in 0 DC 0 AC 0 PULSE(0 1 0N 1N 1N .5MS {(.5MS)+(.5MS)+(1N)+(1N)})
+*@rigel {"at":[5,32],"text_begin":1}
+.control
+  tran 1.001e-05 0.01
+  tran 5e-07 0.001
+  set specwindow=hanning
+  linearize v(in) v(out)
+  fft v(in) v(out)
+  let s = db(v(out))
+  destroy tran2 tran3
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[50,-44],"p":"text","size":18,"text":"RC low-pass filter and its spectrum"}
+*@rigel {"at":[50,-8],"p":"text","text":"A 1 kHz square wave passes an RC low-pass filter.\nThe transient plot shows v(in) and v(out); the Spectrum plot holds the FFT of both,\nand s, the output in dB."}
+*@rigel {"at":[50,76],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/RC_{_}filter_{_}FFT.sch"}
+.end

@@ -1,0 +1,67 @@
+Group delay of a Butterworth filter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[24,19],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[38,19],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[31,14],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[13,14],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[52,19],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[6,19],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[6,24],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[24,24],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[38,24],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[52,24],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[6,17],[6,16]]}
+*@rigel {"w":[[6,21],[6,22]]}
+*@rigel {"w":[[29,14],[28,14]]}
+*@rigel {"w":[[33,14],[34,14]]}
+*@rigel {"w":[[24,21],[24,22]]}
+*@rigel {"w":[[24,17],[24,16]]}
+*@rigel {"w":[[38,21],[38,22]]}
+*@rigel {"w":[[38,17],[38,16]]}
+*@rigel {"w":[[52,21],[52,22]]}
+*@rigel {"w":[[52,17],[52,16]]}
+*@rigel {"w":[[11,14],[10,14]]}
+*@rigel {"w":[[15,14],[16,14]]}
+*@rigel {"w":[[24,14],[28,14]]}
+*@rigel {"w":[[34,14],[38,14]]}
+*@rigel {"w":[[6,22],[6,24]]}
+*@rigel {"w":[[24,14],[24,16]]}
+*@rigel {"w":[[24,22],[24,24]]}
+*@rigel {"w":[[38,14],[38,16]]}
+*@rigel {"w":[[38,22],[38,24]]}
+*@rigel {"w":[[38,14],[52,14]]}
+*@rigel {"w":[[52,14],[52,16]]}
+*@rigel {"w":[[52,22],[52,24]]}
+*@rigel {"w":[[16,14],[24,14]]}
+*@rigel {"w":[[6,14],[6,16]]}
+*@rigel {"w":[[6,14],[10,14]]}
+*@rigel {"at":[38,14],"l":"out"}
+*@rigel {"at":[24,14],"l":"in"}
+R1 n001 in {Z0} tc1=0.0 tc2=0.0
+R2 0 out {Z0} tc1=0.0 tc2=0.0
+C1 0 in 39.01P
+C2 0 out 39.01P
+L1 in out 280.9N
+V1 n001 0 DC 0 AC 1 0 SIN(0 1 1G 0 0 0)
+*@rigel {"at":[3,39],"text_begin":1}
+.control
+  ac dec 153 1meg 200meg
+  let gain = v(out)/v(in)
+  let gain_db = db(v(out)/v(in))
+  let phase_rad = cph(v(out)/v(in))
+  let phase_deg = 180/pi*phase_rad
+  let group_delay = -1*deriv(cph(v(out)/v(in)))/2/pi
+  op
+  setplot ac1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[37,39],"text_begin":2}
+.PARAM Z0=60
+*@rigel {"text_end":2}
+*@rigel {"at":[60,30],"p":"text","size":14,"text":"Group Delay using AC simulation"}
+*@rigel {"at":[200,290],"p":"text","text":"3rd order Butterworth low-pass filter\n68MHz cutoff, PI-type,\nImpedance 60 Ohms"}
+*@rigel {"at":[30,-110],"p":"text","size":18,"text":"Group delay of a Butterworth filter"}
+*@rigel {"at":[30,-74],"p":"text","text":"A third-order low-pass filter for 68 MHz in a 60 ohm system.\nRun the AC analysis and display gain_{_}db, phase_{_}deg and group_{_}delay (seconds)."}
+*@rigel {"at":[30,-14],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Miscellaneous/Group Delay Simulations/groupdelay_{_}ac.sch"}
+.end

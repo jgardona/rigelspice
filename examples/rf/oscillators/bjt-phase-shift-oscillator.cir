@@ -1,0 +1,113 @@
+Transistor phase shift oscillator
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[16,28],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[28,28],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[40,28],"c":"C3","mir":false,"rot":270}
+*@rigel {"at":[61,17],"c":"C4","mir":false,"rot":0}
+*@rigel {"at":[50,21],"c":"QT1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[11,21],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[22,21],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[34,21],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[50,9],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[68,22],"c":"R5","mir":false,"rot":270}
+*@rigel {"at":[54,7],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[54,12],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[50,26],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[68,27],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[16,32],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[28,32],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[40,32],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"w":[[9,21],[8,21]]}
+*@rigel {"w":[[13,21],[14,21]]}
+*@rigel {"w":[[20,21],[19,21]]}
+*@rigel {"w":[[24,21],[25,21]]}
+*@rigel {"w":[[32,21],[31,21]]}
+*@rigel {"w":[[36,21],[37,21]]}
+*@rigel {"w":[[40,30],[40,31]]}
+*@rigel {"w":[[40,26],[40,25]]}
+*@rigel {"w":[[28,30],[28,31]]}
+*@rigel {"w":[[28,26],[28,25]]}
+*@rigel {"w":[[16,30],[16,31]]}
+*@rigel {"w":[[16,26],[16,25]]}
+*@rigel {"w":[[68,24],[68,25]]}
+*@rigel {"w":[[68,20],[68,19]]}
+*@rigel {"w":[[59,17],[58,17]]}
+*@rigel {"w":[[63,17],[64,17]]}
+*@rigel {"w":[[50,19],[50,18]]}
+*@rigel {"w":[[48,21],[47,21]]}
+*@rigel {"w":[[50,23],[50,24]]}
+*@rigel {"w":[[50,11],[50,12]]}
+*@rigel {"w":[[50,7],[50,6]]}
+*@rigel {"w":[[54,5],[54,4]]}
+*@rigel {"w":[[54,9],[54,10]]}
+*@rigel {"w":[[37,21],[40,21]]}
+*@rigel {"w":[[25,21],[28,21]]}
+*@rigel {"w":[[14,21],[16,21]]}
+*@rigel {"w":[[40,21],[40,25]]}
+*@rigel {"w":[[28,21],[31,21]]}
+*@rigel {"w":[[28,21],[28,25]]}
+*@rigel {"w":[[16,21],[19,21]]}
+*@rigel {"w":[[16,21],[16,25]]}
+*@rigel {"w":[[16,31],[16,32]]}
+*@rigel {"w":[[28,31],[28,32]]}
+*@rigel {"w":[[40,31],[40,32]]}
+*@rigel {"w":[[68,25],[68,27]]}
+*@rigel {"w":[[7,21],[8,21]]}
+*@rigel {"w":[[7,14],[7,21]]}
+*@rigel {"w":[[50,14],[50,17]]}
+*@rigel {"w":[[7,14],[50,14]]}
+*@rigel {"w":[[50,17],[58,17]]}
+*@rigel {"w":[[68,17],[68,19]]}
+*@rigel {"w":[[64,17],[68,17]]}
+*@rigel {"w":[[50,24],[50,26]]}
+*@rigel {"w":[[50,17],[50,18]]}
+*@rigel {"w":[[40,21],[47,21]]}
+*@rigel {"w":[[50,3],[50,6]]}
+*@rigel {"w":[[50,12],[50,14]]}
+*@rigel {"w":[[50,3],[54,3]]}
+*@rigel {"w":[[54,3],[54,4]]}
+*@rigel {"w":[[54,10],[54,12]]}
+*@rigel {"at":[37,21],"l":"step3"}
+*@rigel {"at":[25,21],"l":"step2"}
+*@rigel {"at":[14,21],"l":"step1"}
+*@rigel {"at":[68,17],"l":"out"}
+R1 n002 step1 30K tc1=0 tc2=0
+R2 step1 step2 30K tc1=0 tc2=0
+R3 step2 step3 30K tc1=0 tc2=0
+R4 n002 n001 10K tc1=0 tc2=0
+R5 0 out 50K tc1=0 tc2=0
+C1 0 step1 30N
+C2 0 step2 30N
+C3 0 step3 30N
+C4 n002 out 2N
+V1 n001 0 DC 12
+QT1 n002 step3 0 QMOD_T1
+*@rigel {"at":[4,50],"text_begin":1}
+.control
+  tran 4e-05 0.1 0.06
+  set first = $curplot
+  tran 0.00025 0.1
+  set source = $curplot
+  set specwindow=hanning
+  linearize v(out) v(step1) v(step2) v(step3)
+  set linear = $curplot
+  fft v(out) v(step1) v(step2) v(step3)
+  let s = db(v(out))
+  destroy $source $linear
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[34,50],"text_begin":2}
+.MODEL QMOD_T1 npn (Is=1E-16 Nf=1 Nr=1 Ikf=0 Ikr=0 Vaf=0 Var=0 Ise=0 Ne=1.5 Isc=0 Nc=2
++ Bf=200 Br=1 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0 Vjc=0.75 Mjc=0.33
++ Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0 Tr=0.0 Kf=0.0
++ Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[60,50],"p":"text","text":"BJT Phase Shift Oscillator"}
+*@rigel {"at":[40,400],"p":"text","text":"The feedback of this oscillator is realized by three RC networks\nwhich create 60deg phase shift each at oscillating frequency\n=> freq = sqrt(6) / (2*pi*R*C)"}
+*@rigel {"at":[740,410],"p":"text","text":"Freq = sqrt(6 /(2*pi*R*C)"}
+*@rigel {"at":[40,-134],"p":"text","size":18,"text":"Transistor phase shift oscillator"}
+*@rigel {"at":[40,-98],"p":"text","text":"Three RC stages shift the phase by 60 degrees each and close the loop.\nTransient plot: display v(out), v(step1), v(step2) and v(step3).\nSpectrum plot: display s, the output in dB."}
+*@rigel {"at":[40,-14],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/BJT_{_}Phase_{_}Shift_{_}Osc.sch"}
+.end

@@ -1,0 +1,40 @@
+Diode current-voltage curve
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[24,19],"c":"D1","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[10,19],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[17,14],"c":"VPr1","mir":false,"rot":270}
+*@rigel {"at":[10,24],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[24,24],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[10,17],[10,16]]}
+*@rigel {"w":[[10,21],[10,22]]}
+*@rigel {"w":[[15,14],[14,14]]}
+*@rigel {"w":[[19,14],[20,14]]}
+*@rigel {"w":[[24,17],[24,16]]}
+*@rigel {"w":[[24,21],[24,22]]}
+*@rigel {"w":[[10,22],[10,24]]}
+*@rigel {"w":[[10,14],[10,16]]}
+*@rigel {"w":[[10,14],[14,14]]}
+*@rigel {"w":[[24,22],[24,24]]}
+*@rigel {"w":[[20,14],[24,14]]}
+*@rigel {"w":[[24,14],[24,16]]}
+*@rigel {"at":[24,14],"l":"Vd"}
+V1 n001 0 DC 1
+VPr1 n001 Vd DC 0
+D1 Vd 0 1N4007
+*@rigel {"at":[6,30],"text_begin":1}
+.control
+  dc v1 0 2 0.0100503
+  op
+  setplot dc1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[22,30],"text_begin":2}
+.model 1N4007 D(IS=7.02767n RS=0.0341512 N=1.80803 EG=1.05743 XTI=5 BV=1000 IBV=5e-08
++ CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-07)
+*@rigel {"text_end":2}
+*@rigel {"at":[60,-70],"p":"text","text":"This is DC-sweep usage example. Refer to Chapter 2 of\nspice4qucs project documentation. Run simulation\nand obtain IV-chart of diode.\n\nNOTE: This Example could be run only with Ngspice/Xyce"}
+*@rigel {"at":[60,-210],"p":"text","size":18,"text":"Diode current-voltage curve"}
+*@rigel {"at":[60,-174],"p":"text","text":"The DC sweep raises the voltage across a 1N4007 diode from 0 V to 2 V.\nDisplay i(vpr1), the diode current."}
+*@rigel {"at":[60,-114],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/diode.sch"}
+.end

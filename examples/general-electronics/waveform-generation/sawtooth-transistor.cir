@@ -1,0 +1,95 @@
+Two-transistor sawtooth generator
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[40,23],"c":"Cp1","mir":false,"rot":0}
+*@rigel {"at":[17,23],"c":"Cp2","mir":false,"rot":0}
+*@rigel {"at":[44,33],"c":"QT_BC817_16_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[13,33],"c":"QT_BC817_16_2","k":"npn","mir":true,"rot":0}
+*@rigel {"at":[44,15],"c":"RfL1","mir":false,"rot":270}
+*@rigel {"at":[13,15],"c":"RfL2","mir":false,"rot":270}
+*@rigel {"at":[36,15],"c":"RfT1","mir":false,"rot":270}
+*@rigel {"at":[21,15],"c":"RfT2","mir":false,"rot":270}
+*@rigel {"at":[52,15],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[52,20],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[13,38],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[44,38],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[13,31],[13,30]]}
+*@rigel {"w":[[15,33],[16,33]]}
+*@rigel {"w":[[13,35],[13,36]]}
+*@rigel {"w":[[44,31],[44,30]]}
+*@rigel {"w":[[42,33],[41,33]]}
+*@rigel {"w":[[44,35],[44,36]]}
+*@rigel {"w":[[15,23],[14,23]]}
+*@rigel {"w":[[19,23],[20,23]]}
+*@rigel {"w":[[38,23],[37,23]]}
+*@rigel {"w":[[42,23],[43,23]]}
+*@rigel {"w":[[13,17],[13,18]]}
+*@rigel {"w":[[13,13],[13,12]]}
+*@rigel {"w":[[44,17],[44,18]]}
+*@rigel {"w":[[44,13],[44,12]]}
+*@rigel {"w":[[52,13],[52,12]]}
+*@rigel {"w":[[52,17],[52,18]]}
+*@rigel {"w":[[36,17],[36,18]]}
+*@rigel {"w":[[36,13],[36,12]]}
+*@rigel {"w":[[21,17],[21,18]]}
+*@rigel {"w":[[21,13],[21,12]]}
+*@rigel {"w":[[21,33],[41,33]]}
+*@rigel {"w":[[13,23],[13,30]]}
+*@rigel {"w":[[13,23],[14,23]]}
+*@rigel {"w":[[21,23],[21,33]]}
+*@rigel {"w":[[20,23],[21,23]]}
+*@rigel {"w":[[36,23],[37,23]]}
+*@rigel {"w":[[44,23],[44,30]]}
+*@rigel {"w":[[43,23],[44,23]]}
+*@rigel {"w":[[44,36],[44,38]]}
+*@rigel {"w":[[13,36],[13,38]]}
+*@rigel {"w":[[36,23],[36,31]]}
+*@rigel {"w":[[16,33],[19,33]]}
+*@rigel {"w":[[19,31],[19,33]]}
+*@rigel {"w":[[19,31],[36,31]]}
+*@rigel {"w":[[13,18],[13,23]]}
+*@rigel {"w":[[21,18],[21,23]]}
+*@rigel {"w":[[36,18],[36,23]]}
+*@rigel {"w":[[44,18],[44,23]]}
+*@rigel {"w":[[52,18],[52,20]]}
+*@rigel {"w":[[21,10],[21,12]]}
+*@rigel {"w":[[13,10],[13,12]]}
+*@rigel {"w":[[13,10],[21,10]]}
+*@rigel {"w":[[36,10],[36,12]]}
+*@rigel {"w":[[21,10],[36,10]]}
+*@rigel {"w":[[44,10],[44,12]]}
+*@rigel {"w":[[36,10],[44,10]]}
+*@rigel {"w":[[52,10],[52,12]]}
+*@rigel {"w":[[44,10],[52,10]]}
+*@rigel {"at":[21,18],"l":"VfT1"}
+*@rigel {"at":[36,18],"l":"VfT2"}
+*@rigel {"at":[13,10],"l":"Vf"}
+RfL1 n002 Vf 20 tc1=0.0 tc2=0.0
+RfL2 n001 Vf 20 tc1=0.0 tc2=0.0
+RfT1 VfT2 Vf 1K tc1=0.0 tc2=0.0
+RfT2 VfT1 Vf 1K tc1=0.0 tc2=0.0
+Cp1 VfT2 n002 100N
+Cp2 n001 VfT1 100N
+V1 Vf 0 DC 4
+QT_BC817_16_1 n002 VfT1 0 QMOD_T_BC817_16_1
+QT_BC817_16_2 n001 VfT2 0 QMOD_T_BC817_16_2
+*@rigel {"at":[10,44],"text_begin":1}
+.control
+  tran 1e-06 0.0005
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[25,44],"text_begin":2}
+.MODEL QMOD_T_BC817_16_2 npn (Is=4.04N Nf=1 Nr=1 Ikf=0.273 Ikr=0.675 Vaf=121 Var=20
++ Ise=6.86N Ne=2 Isc=0 Nc=2 Bf=342 Br=4 Rbm=0 Irb=0 Rc=90.7M Re=0.227 Rb=0.907 Cje=107P
++ Vje=1.1 Mje=0.5 Cjc=34.7P Vjc=0.3 Mjc=0.3 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=651P
++ Xtf=0 Vtf=0 Itf=0 Tr=111N Kf=0 Af=1 Ptf=0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_T_BC817_16_1 npn (Is=4.04N Nf=1 Nr=1 Ikf=0.273 Ikr=0.675 Vaf=121 Var=20
++ Ise=6.86N Ne=2 Isc=0 Nc=2 Bf=342 Br=4 Rbm=0 Irb=0 Rc=90.7M Re=0.227 Rb=0.907 Cje=107P
++ Vje=1.1 Mje=0.5 Cjc=34.7P Vjc=0.3 Mjc=0.3 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=651P
++ Xtf=0 Vtf=0 Itf=0 Tr=111N Kf=0 Af=1 Ptf=0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[190,40],"p":"text","size":14,"text":"Saw-Tooth Generator"}
+*@rigel {"at":[100,-100],"p":"text","size":18,"text":"Two-transistor sawtooth generator"}
+*@rigel {"at":[100,-64],"p":"text","text":"An astable pair of transistors.\nRun the transient analysis and display v(vft1) and v(vft2)."}
+*@rigel {"at":[100,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Waveform Generation/sawtooth-3.sch"}
+.end

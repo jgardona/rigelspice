@@ -32,6 +32,8 @@ sizes.
 | `icon.svg` | source of the icon, used at 48 pixels and above |
 | `icon-small.svg` | source for 16 and 32 pixels: Rigel, the belt and the waveform |
 | `icons/` | the rendered icon images; the 256 pixel one is built into the application |
+| `thumbnail.svg` | source of the repository thumbnail: the name, a short description and the constellation |
+| `thumbnail.png` | the rendered thumbnail, 1280 × 640 pixels and under 1 MB; shown on the repository front page |
 
 The menu entry that uses the icon is [../linux/rigelspice.desktop](../linux/rigelspice.desktop).
 Installing it is described in the
@@ -46,7 +48,17 @@ RIGELSPICE_UPDATE_ASSETS=1 cargo test --test identity
 ```
 
 Without the variable, `cargo test` checks that every committed image shows its source. Text is
-rendered with the bundled Noto Sans font only.
+rendered with the bundled Noto Sans font only. The name, the description and the stars of the
+thumbnail stay in its `essential` group, at least 40 pixels from every edge, so that previews do
+not cut them.
+
+## Publishing the thumbnail
+
+GitHub does not read the social preview from the repository, so upload it after every change:
+
+1. Open the repository on GitHub.
+2. Go to **Settings → General → Social preview → Edit → Upload an image**.
+3. Choose `assets/identity/thumbnail.png`.
 
 ## License
 

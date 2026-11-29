@@ -10,9 +10,8 @@ use rigelspice_core::painting::hit::TextMetrics;
 use rigelspice_core::painting::richtext::{self, RunKind};
 use rigelspice_core::painting::{Angle, TextSize};
 
-/// The largest font that glyphs are rendered with, in points; larger text is scaled up from it,
-/// so that the glyph atlas stays small.
-const LARGEST_FONT: f32 = 96.0;
+use crate::ui::canvas::text::raster_size;
+
 /// The size of subscripts and superscripts, relative to the text.
 const SMALL: f32 = 0.8;
 /// How far a subscript lies below the line, relative to its own size.
@@ -92,7 +91,8 @@ pub fn draw(
     if wanted <= 0.0 {
         return;
     }
-    let font = wanted.min(LARGEST_FONT);
+    // While the zoom moves, one of a few font sizes, so that it does not fill the glyph atlas.
+    let font = raster_size(painter.ctx(), wanted);
     let scale = wanted / font;
     // Counterclockwise on screen, where y grows downwards, is a negative angle for egui.
     let turn = -f32::from(angle.get()).to_radians();

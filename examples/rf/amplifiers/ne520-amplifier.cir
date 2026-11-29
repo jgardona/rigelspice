@@ -1,0 +1,191 @@
+Signetics NE520 broadband amplifier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[-1,22],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[64,13],"c":"C2","mir":false,"rot":0}
+*@rigel {"at":[5,22],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[56,13],"c":"L2","mir":false,"rot":0}
+*@rigel {"at":[13,22],"c":"Qbtgn1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[44,20],"c":"Qbtgn2","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[25,13],"c":"Qbtgn3","k":"npn","mir":true,"rot":0}
+*@rigel {"at":[25,23],"c":"Qbtgn4","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[44,39],"c":"Qbtgn5","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[35,17],"c":"Qbtgn6","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[49,13],"c":"R0","mir":false,"rot":180}
+*@rigel {"at":[13,9],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[44,8],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[35,24],"c":"R3","mir":false,"rot":270}
+*@rigel {"at":[13,33],"c":"RE1","mir":false,"rot":270}
+*@rigel {"at":[44,31],"c":"RE2","mir":false,"rot":270}
+*@rigel {"at":[19,28],"c":"RF1","mir":false,"rot":180}
+*@rigel {"at":[27,41],"c":"RF2","mir":false,"rot":180}
+*@rigel {"at":[68,19],"c":"RL","mir":false,"rot":270}
+*@rigel {"at":[-6,27],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,9],"c":"VCC","mir":false,"rot":0}
+*@rigel {"at":[4,12],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[68,24],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[-6,32],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[13,37],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[44,42],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[13,20],[13,19]]}
+*@rigel {"w":[[11,22],[10,22]]}
+*@rigel {"w":[[13,24],[13,25]]}
+*@rigel {"w":[[21,28],[22,28]]}
+*@rigel {"w":[[17,28],[16,28]]}
+*@rigel {"w":[[25,21],[25,20]]}
+*@rigel {"w":[[23,23],[22,23]]}
+*@rigel {"w":[[25,25],[25,26]]}
+*@rigel {"w":[[25,11],[25,10]]}
+*@rigel {"w":[[27,13],[28,13]]}
+*@rigel {"w":[[25,15],[25,16]]}
+*@rigel {"w":[[29,41],[30,41]]}
+*@rigel {"w":[[25,41],[24,41]]}
+*@rigel {"w":[[4,7],[4,6]]}
+*@rigel {"w":[[4,11],[4,12]]}
+*@rigel {"w":[[35,26],[35,27]]}
+*@rigel {"w":[[35,22],[35,21]]}
+*@rigel {"w":[[35,15],[35,14]]}
+*@rigel {"w":[[33,17],[32,17]]}
+*@rigel {"w":[[35,19],[35,20]]}
+*@rigel {"w":[[44,33],[44,34]]}
+*@rigel {"w":[[44,29],[44,28]]}
+*@rigel {"w":[[44,37],[44,36]]}
+*@rigel {"w":[[42,39],[41,39]]}
+*@rigel {"w":[[44,41],[44,42]]}
+*@rigel {"w":[[44,18],[44,17]]}
+*@rigel {"w":[[42,20],[41,20]]}
+*@rigel {"w":[[44,22],[44,23]]}
+*@rigel {"w":[[44,10],[44,11]]}
+*@rigel {"w":[[44,6],[44,5]]}
+*@rigel {"w":[[54,13],[53,13]]}
+*@rigel {"w":[[58,13],[59,13]]}
+*@rigel {"w":[[68,21],[68,22]]}
+*@rigel {"w":[[68,17],[68,16]]}
+*@rigel {"w":[[13,11],[13,12]]}
+*@rigel {"w":[[13,7],[13,6]]}
+*@rigel {"w":[[13,35],[13,36]]}
+*@rigel {"w":[[13,31],[13,30]]}
+*@rigel {"w":[[51,13],[52,13]]}
+*@rigel {"w":[[47,13],[46,13]]}
+*@rigel {"w":[[-3,22],[-4,22]]}
+*@rigel {"w":[[1,22],[2,22]]}
+*@rigel {"w":[[62,13],[61,13]]}
+*@rigel {"w":[[66,13],[67,13]]}
+*@rigel {"w":[[-6,25],[-6,24]]}
+*@rigel {"w":[[-6,29],[-6,30]]}
+*@rigel {"w":[[3,22],[2,22]]}
+*@rigel {"w":[[7,22],[8,22]]}
+*@rigel {"w":[[13,25],[13,28]]}
+*@rigel {"w":[[20,19],[25,19]]}
+*@rigel {"w":[[8,22],[9,22]]}
+*@rigel {"w":[[13,28],[16,28]]}
+*@rigel {"w":[[20,23],[22,23]]}
+*@rigel {"w":[[20,19],[20,23]]}
+*@rigel {"w":[[25,19],[25,20]]}
+*@rigel {"w":[[25,26],[25,28]]}
+*@rigel {"w":[[22,28],[25,28]]}
+*@rigel {"w":[[25,16],[25,19]]}
+*@rigel {"w":[[25,4],[25,10]]}
+*@rigel {"w":[[13,4],[25,4]]}
+*@rigel {"w":[[4,4],[13,4]]}
+*@rigel {"w":[[4,4],[4,6]]}
+*@rigel {"w":[[35,13],[35,14]]}
+*@rigel {"w":[[35,13],[44,13]]}
+*@rigel {"w":[[35,20],[35,21]]}
+*@rigel {"w":[[39,39],[41,39]]}
+*@rigel {"w":[[44,34],[44,35]]}
+*@rigel {"w":[[39,35],[44,35]]}
+*@rigel {"w":[[39,35],[39,39]]}
+*@rigel {"w":[[44,27],[44,28]]}
+*@rigel {"w":[[35,27],[44,27]]}
+*@rigel {"w":[[44,13],[44,17]]}
+*@rigel {"w":[[44,23],[44,27]]}
+*@rigel {"w":[[35,20],[41,20]]}
+*@rigel {"w":[[44,35],[44,36]]}
+*@rigel {"w":[[44,11],[44,13]]}
+*@rigel {"w":[[35,27],[35,41]]}
+*@rigel {"w":[[44,4],[44,5]]}
+*@rigel {"w":[[25,4],[44,4]]}
+*@rigel {"w":[[30,41],[35,41]]}
+*@rigel {"w":[[28,13],[35,13]]}
+*@rigel {"w":[[13,17],[13,19]]}
+*@rigel {"w":[[13,17],[32,17]]}
+*@rigel {"w":[[68,22],[68,24]]}
+*@rigel {"w":[[68,13],[68,16]]}
+*@rigel {"w":[[67,13],[68,13]]}
+*@rigel {"w":[[59,13],[61,13]]}
+*@rigel {"w":[[13,4],[13,6]]}
+*@rigel {"w":[[13,12],[13,17]]}
+*@rigel {"w":[[13,28],[13,30]]}
+*@rigel {"w":[[13,36],[13,37]]}
+*@rigel {"w":[[44,13],[46,13]]}
+*@rigel {"w":[[52,13],[53,13]]}
+*@rigel {"w":[[-6,22],[-4,22]]}
+*@rigel {"w":[[-6,22],[-6,24]]}
+*@rigel {"w":[[-6,30],[-6,32]]}
+*@rigel {"w":[[9,41],[24,41]]}
+*@rigel {"w":[[9,22],[10,22]]}
+*@rigel {"w":[[9,22],[9,41]]}
+*@rigel {"at":[68,13],"l":"Out"}
+*@rigel {"at":[-6,22],"l":"In"}
+R0 n004 n002 10 tc1=0.0 tc2=0.0
+R1 n003 n001 650 tc1=0.0 tc2=0.0
+R2 n002 n001 225 tc1=0.0 tc2=0.0
+R3 n010 n007 140 tc1=0.0 tc2=0.0
+RE1 0 n011 12 tc1=0.0 tc2=0.0
+RE2 n013 n010 12 tc1=0.0 tc2=0.0
+RF1 n012 n011 140 tc1=0.0 tc2=0.0
+RF2 n010 n009 200 tc1=0.0 tc2=0.0
+RL 0 Out 1K tc1=0.0 tc2=0.0
+C1 In n008 0.01U
+C2 n005 Out 0.01U
+L1 n008 n009 3N
+L2 n004 n005 3N
+V1 In 0 DC 0 AC 50U 0 SIN(0 50U 1G 0 0 0)
+VCC n001 0 DC 6
+Qbtgn1 n003 n009 n011 QMOD_btgn1
+Qbtgn2 n002 n007 n010 QMOD_btgn2
+Qbtgn3 n001 n002 n006 QMOD_btgn3
+Qbtgn4 n006 n006 n012 QMOD_btgn4
+Qbtgn5 n013 n013 0 QMOD_btgn5
+Qbtgn6 n002 n003 n007 QMOD_btgn6
+*@rigel {"at":[-9,48],"text_begin":1}
+.control
+  ac dec 167 10k 10g
+  let gain = v(out)/v(in)
+  let gain_db = db(v(out)/v(in))
+  op
+  setplot ac1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[13,48],"text_begin":2}
+.MODEL QMOD_btgn1 npn (Is=2E-15 Nf=1 Nr=1 Ikf=0.01 Ikr=0.10 Vaf=100 Var=10 Ise=0 Ne=2.0
++ Isc=0 Nc=2.0 Bf=300 Br=5.67 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0
++ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0
++ Tr=0.0 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_btgn4 npn (Is=1E-15 Nf=1 Nr=1 Ikf=0.01 Ikr=0.10 Vaf=100 Var=10 Ise=0 Ne=2.0
++ Isc=0 Nc=2.0 Bf=300 Br=5.67 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0
++ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0
++ Tr=0.0 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_btgn3 npn (Is=1E-15 Nf=1 Nr=1 Ikf=0.01 Ikr=0.10 Vaf=100 Var=10 Ise=0 Ne=2.0
++ Isc=0 Nc=2.0 Bf=300 Br=5.67 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0
++ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0
++ Tr=0.0 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_btgn6 npn (Is=1E-15 Nf=1 Nr=1 Ikf=0.01 Ikr=0.10 Vaf=100 Var=10 Ise=0 Ne=2.0
++ Isc=0 Nc=2.0 Bf=300 Br=5.67 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0
++ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0
++ Tr=0.0 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_btgn5 npn (Is=1E-15 Nf=1 Nr=1 Ikf=0.01 Ikr=0.10 Vaf=100 Var=10 Ise=0 Ne=2.0
++ Isc=0 Nc=2.0 Bf=300 Br=5.67 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0
++ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0
++ Tr=0.0 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+.MODEL QMOD_btgn2 npn (Is=1E-15 Nf=1 Nr=1 Ikf=0.01 Ikr=0.10 Vaf=100 Var=10 Ise=0 Ne=2.0
++ Isc=0 Nc=2.0 Bf=300 Br=5.67 Rbm=0 Irb=0 Rc=0 Re=0 Rb=0 Cje=0 Vje=0.75 Mje=0.33 Cjc=0
++ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.0 Xtf=0.0 Vtf=0.0 Itf=0.0
++ Tr=0.0 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[50,-20],"p":"text","size":14,"text":"Signetics NE520 broadband amplifier"}
+*@rigel {"at":[-90,-160],"p":"text","size":18,"text":"Signetics NE520 broadband amplifier"}
+*@rigel {"at":[-90,-124],"p":"text","text":"The transistor circuit of a broadband amplifier.\nRun the AC analysis and display gain_{_}db; gain is the same as a ratio."}
+*@rigel {"at":[-90,-64],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Signetics_{_}NE520.sch"}
+.end

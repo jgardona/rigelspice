@@ -1,0 +1,132 @@
+Sawtooth generator with op-amps
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[17,15],"c":"B_OP1","mir":false,"rot":0}
+*@rigel {"at":[59,17],"c":"B_OP2","mir":false,"rot":0}
+*@rigel {"at":[112,19],"c":"B_OP3","mir":false,"rot":0}
+*@rigel {"at":[56,6],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[15,30],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[15,22],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[38,13],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[110,27],"c":"R4","mir":false,"rot":0}
+*@rigel {"at":[87,20],"c":"R5","mir":false,"rot":0}
+*@rigel {"at":[102,21],"c":"R6","mir":false,"rot":270}
+*@rigel {"at":[87,15],"c":"R7","mir":false,"rot":0}
+*@rigel {"at":[43,24],"c":"Rload1","mir":false,"rot":90}
+*@rigel {"at":[98,31],"c":"Rload2","mir":false,"rot":90}
+*@rigel {"at":[51,21],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[82,25],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[17,18],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[59,20],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[112,22],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[51,26],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[102,26],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[43,27],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[82,30],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"at":[98,34],"c":"#gnd8","mir":false,"rot":0}
+*@rigel {"w":[[36,13],[35,13]]}
+*@rigel {"w":[[40,13],[41,13]]}
+*@rigel {"w":[[108,27],[107,27]]}
+*@rigel {"w":[[112,27],[113,27]]}
+*@rigel {"w":[[85,20],[84,20]]}
+*@rigel {"w":[[89,20],[90,20]]}
+*@rigel {"w":[[102,23],[102,24]]}
+*@rigel {"w":[[102,19],[102,18]]}
+*@rigel {"w":[[85,15],[84,15]]}
+*@rigel {"w":[[89,15],[90,15]]}
+*@rigel {"w":[[82,23],[82,22]]}
+*@rigel {"w":[[82,27],[82,28]]}
+*@rigel {"w":[[13,30],[12,30]]}
+*@rigel {"w":[[17,30],[18,30]]}
+*@rigel {"w":[[13,22],[12,22]]}
+*@rigel {"w":[[17,22],[18,22]]}
+*@rigel {"w":[[51,19],[51,18]]}
+*@rigel {"w":[[51,23],[51,24]]}
+*@rigel {"w":[[54,6],[53,6]]}
+*@rigel {"w":[[58,6],[59,6]]}
+*@rigel {"w":[[59,15],[60,15]]}
+*@rigel {"w":[[59,19],[59,20]]}
+*@rigel {"w":[[17,13],[18,13]]}
+*@rigel {"w":[[17,17],[17,18]]}
+*@rigel {"w":[[112,17],[113,17]]}
+*@rigel {"w":[[112,21],[112,22]]}
+*@rigel {"w":[[18,13],[30,13]]}
+*@rigel {"w":[[48,13],[53,13]]}
+*@rigel {"w":[[60,15],[72,15]]}
+*@rigel {"w":[[41,13],[48,13]]}
+*@rigel {"w":[[30,13],[35,13]]}
+*@rigel {"w":[[105,19],[105,27]]}
+*@rigel {"w":[[105,19],[106,19]]}
+*@rigel {"w":[[105,27],[107,27]]}
+*@rigel {"w":[[113,17],[115,17]]}
+*@rigel {"w":[[115,17],[115,27]]}
+*@rigel {"w":[[113,27],[115,27]]}
+*@rigel {"w":[[93,15],[102,15]]}
+*@rigel {"w":[[93,15],[93,20]]}
+*@rigel {"w":[[90,20],[93,20]]}
+*@rigel {"w":[[102,24],[102,26]]}
+*@rigel {"w":[[102,15],[106,15]]}
+*@rigel {"w":[[102,15],[102,18]]}
+*@rigel {"w":[[90,15],[93,15]]}
+*@rigel {"w":[[72,15],[84,15]]}
+*@rigel {"w":[[82,20],[84,20]]}
+*@rigel {"w":[[82,20],[82,22]]}
+*@rigel {"w":[[82,28],[82,30]]}
+*@rigel {"w":[[72,15],[72,30]]}
+*@rigel {"w":[[18,30],[72,30]]}
+*@rigel {"w":[[30,13],[30,22]]}
+*@rigel {"w":[[18,22],[30,22]]}
+*@rigel {"w":[[10,15],[11,15]]}
+*@rigel {"w":[[10,22],[12,22]]}
+*@rigel {"w":[[10,15],[10,22]]}
+*@rigel {"w":[[10,30],[12,30]]}
+*@rigel {"w":[[10,22],[10,30]]}
+*@rigel {"w":[[51,17],[53,17]]}
+*@rigel {"w":[[51,17],[51,18]]}
+*@rigel {"w":[[51,24],[51,26]]}
+*@rigel {"w":[[72,6],[72,15]]}
+*@rigel {"w":[[59,6],[72,6]]}
+*@rigel {"w":[[48,6],[48,13]]}
+*@rigel {"w":[[48,6],[53,6]]}
+*@rigel {"w":[[51,18],[43,18],[43,22]]}
+*@rigel {"w":[[43,26],[43,27]]}
+*@rigel {"w":[[107,27],[98,27],[98,29]]}
+*@rigel {"w":[[98,33],[98,34]]}
+*@rigel {"at":[113,17],"l":"OUT"}
+*@rigel {"at":[72,15],"l":"TOUT2"}
+*@rigel {"at":[30,13],"l":"TOUT"}
+*@rigel {"at":[53,17],"l":"ref_in"}
+*@rigel {"at":[53,13],"l":"cmp_in"}
+*@rigel {"at":[11,15],"l":"int_in"}
+*@rigel {"at":[106,15],"l":"level"}
+*@rigel {"at":[106,19],"l":"ramp_in"}
+R1 int_in TOUT2 100K tc1=0.0 tc2=0.0
+R2 int_in TOUT 120K tc1=0.0 tc2=0.0
+R3 TOUT cmp_in 43K tc1=0.0 tc2=0.0
+R4 ramp_in OUT 100K tc1=0.0 tc2=0.0
+R5 n001 level 100K tc1=0.0 tc2=0.0
+R6 0 level 47.4K tc1=0.0 tc2=0.0
+R7 TOUT2 level 924K tc1=0.0 tc2=0.0
+Rload1 ref_in 0 1t
+Rload2 ramp_in 0 1t
+C1 cmp_in TOUT2 10P
+V1 ref_in 0 DC -14.5V
+V2 n001 0 DC 0.6
+B_OP1 TOUT 0 V=1E5*V(int_in,0)*u(15-1E5*V(int_in,0))*u(1E5*V(int_in,0)-(-15))+15*u(1E5*V(int_in,0)-15)+(-15)*u((-15)-1E5*V(int_in,0))
+B_OP2 TOUT2 0 V=1E5*V(ref_in,cmp_in)*u(15-1E5*V(ref_in,cmp_in))*u(1E5*V(ref_in,cmp_in)-(-15))+15*u(1E5*V(ref_in,cmp_in)-15)+(-15)*u((-15)-1E5*V(ref_in,cmp_in))
+B_OP3 OUT 0 V=1E7*V(level,ramp_in)*u(15-1E7*V(level,ramp_in))*u(1E7*V(level,ramp_in)-(-15))+15*u(1E7*V(level,ramp_in)-15)+(-15)*u((-15)-1E7*V(level,ramp_in))
+*@rigel {"at":[8,40],"text_begin":1}
+.control
+  option method=gear
+  tran 2e-07 0.0001 0 uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[26,40],"text_begin":2}
+.IC v(TOUT2)=0
+.IC v(TOUT)=15 V
+*@rigel {"text_end":2}
+*@rigel {"at":[80,-10],"p":"text","size":14,"text":"Saw-Tooth Generator"}
+*@rigel {"at":[80,-150],"p":"text","size":18,"text":"Sawtooth generator with op-amps"}
+*@rigel {"at":[80,-114],"p":"text","text":"Two clipping op-amps form an oscillator and a third compares its ramp with 0.6 V.\nRun the transient analysis and display v(tout), v(tout2) and v(out)."}
+*@rigel {"at":[80,-54],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Waveform Generation/sawtooth-2.sch"}
+.end

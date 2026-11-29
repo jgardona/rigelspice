@@ -1,0 +1,50 @@
+Series RCL resonance
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[28,8],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[18,8],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[35,13],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[3,13],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[9,8],"c":"VPr1","mir":false,"rot":270}
+*@rigel {"at":[3,18],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[35,18],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[16,8],[15,8]]}
+*@rigel {"w":[[20,8],[21,8]]}
+*@rigel {"w":[[26,8],[25,8]]}
+*@rigel {"w":[[30,8],[31,8]]}
+*@rigel {"w":[[3,11],[3,10]]}
+*@rigel {"w":[[3,15],[3,16]]}
+*@rigel {"w":[[35,15],[35,16]]}
+*@rigel {"w":[[35,11],[35,10]]}
+*@rigel {"w":[[7,8],[6,8]]}
+*@rigel {"w":[[11,8],[12,8]]}
+*@rigel {"w":[[21,8],[25,8]]}
+*@rigel {"w":[[3,16],[3,18]]}
+*@rigel {"w":[[31,8],[35,8]]}
+*@rigel {"w":[[35,8],[35,10]]}
+*@rigel {"w":[[35,16],[35,18]]}
+*@rigel {"w":[[12,8],[15,8]]}
+*@rigel {"w":[[3,8],[3,10]]}
+*@rigel {"w":[[3,8],[6,8]]}
+*@rigel {"at":[31,8],"l":"out"}
+*@rigel {"at":[3,8],"l":"in"}
+R1 0 out 30 tc1=0.0 tc2=0.0
+C1 n002 out 40P
+L1 n001 n002 10U
+V1 in 0 DC 0 AC 0.6 0 SIN(0 0.6 7.5MEG 0 0 0)
+VPr1 in n001 DC 0
+*@rigel {"at":[0,42],"text_begin":1}
+.control
+  ac lin 101 1meg 16meg
+  let gain_db = db(v(out)/v(in))
+  let phase = (cph(v(out))-cph(v(in)))*180/pi
+  set first = $curplot
+  tran 5e-09 1e-06
+  setplot $first
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[30,250],"p":"text","text":"It is a simple series RCL circuit. \nYou can simulate it with Ngspice and Xyce. \nAC and TRAN analysis are allowed.\n\nNOTE: This Example could be run with Qucs and\n Ngspice/Xyce"}
+*@rigel {"at":[0,-114],"p":"text","size":18,"text":"Series RCL resonance"}
+*@rigel {"at":[0,-78],"p":"text","text":"Resonance of a series RCL circuit near 8 MHz.\nIn the AC plot display gain_{_}db and phase (the script computes them from v(in) and v(out)).\nIn the transient plot display v(in) and v(out)."}
+*@rigel {"at":[0,6],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Miscellaneous/RCL_{_}resonance.sch"}
+.end

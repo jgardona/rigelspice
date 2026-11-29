@@ -3,6 +3,7 @@
 pub mod interaction;
 mod painting_tools;
 pub mod symbols;
+pub mod text;
 pub mod text_block;
 
 use eframe::egui::{Pos2, Rect, Vec2, pos2, vec2};

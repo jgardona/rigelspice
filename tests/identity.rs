@@ -15,7 +15,7 @@ use std::fs;
 
 use assets::{repo_path, update_requested};
 use resvg::tiny_skia::{Pixmap, Transform};
-use resvg::usvg::{Options, Rect, Tree};
+use resvg::usvg::{Group, Node, Options, Rect, Tree};
 
 const FOLDER: &str = "assets/identity";
 /// The largest difference of a color channel between a committed and a rendered image.
@@ -30,6 +30,13 @@ const ICONS: [(u32, &str); 6] = [
     (256, "icon.svg"),
     (512, "icon.svg"),
 ];
+
+/// The size of the repository thumbnail, for the GitHub social preview.
+const THUMBNAIL: (u32, u32) = (1280, 640);
+/// The largest file GitHub accepts for the preview.
+const THUMBNAIL_BYTES: u64 = 1_000_000;
+/// The margin that previews may cut from the thumbnail.
+const MARGIN: f32 = 40.0;
 
 /// The stars of Orion as they are named in the sources.
 const STARS: [&str; 8] = [
@@ -157,4 +164,66 @@ fn the_small_icon_keeps_rigel_and_the_belt() {
     for star in BELT {
         assert!(rigel.width() > bounds(&tree, star).width(), "{star}");
     }
+}
+
+/// Every text below a group, one string for each run of characters.
+fn texts(group: &Group) -> Vec<String> {
+    group
+        .children()
+        .iter()
+        .flat_map(|node| match node {
+            Node::Group(group) => texts(group),
+            Node::Text(text) => text.chunks().iter().map(|c| c.text().to_owned()).collect(),
+            _ => Vec::new(),
+        })
+        .collect()
+}
+
+#[test]
+fn the_thumbnail_image_shows_its_source() {
+    let tree = source("thumbnail.svg");
+    let (width, height) = THUMBNAIL;
+    assert_eq!(
+        (tree.size().width(), tree.size().height()),
+        (width as f32, height as f32)
+    );
+    write_or_compare(&render(&tree, width, height), "thumbnail.png");
+    let bytes = fs::metadata(repo_path(&format!("{FOLDER}/thumbnail.png")))
+        .expect("the thumbnail")
+        .len();
+    assert!(bytes < THUMBNAIL_BYTES, "thumbnail.png has {bytes} bytes");
+}
+
+#[test]
+fn the_thumbnail_keeps_what_matters_inside_the_margin() {
+    let tree = source("thumbnail.svg");
+    let essential = bounds(&tree, "essential");
+    let (width, height) = (THUMBNAIL.0 as f32, THUMBNAIL.1 as f32);
+    assert!(
+        essential.left() >= MARGIN
+            && essential.top() >= MARGIN
+            && essential.right() <= width - MARGIN
+            && essential.bottom() <= height - MARGIN,
+        "essential covers {essential:?}"
+    );
+    let Some(Node::Group(group)) = tree.node_by_id("essential") else {
+        panic!("essential is not a group");
+    };
+    let texts = texts(group);
+    assert!(
+        texts.iter().any(|t| t == "RigelSpice"),
+        "the name is not in {texts:?}"
+    );
+    for star in STARS {
+        let star_bounds = bounds(&tree, star);
+        assert!(
+            star_bounds.left() >= essential.left() && star_bounds.right() <= essential.right(),
+            "{star} is outside essential"
+        );
+    }
+}
+
+#[test]
+fn the_thumbnail_shows_orion_with_rigel_standing_out() {
+    check_stars("thumbnail.svg");
 }

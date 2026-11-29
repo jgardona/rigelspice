@@ -1,0 +1,52 @@
+Analog multiplier with a B source
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[21,19],"c":"B1","mir":false,"rot":0}
+*@rigel {"at":[4,17],"c":"Rload1","mir":false,"rot":90}
+*@rigel {"at":[5,35],"c":"Rload2","mir":false,"rot":90}
+*@rigel {"at":[34,18],"c":"Rload3","mir":false,"rot":90}
+*@rigel {"at":[10,19],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[11,37],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[4,20],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[34,21],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[10,22],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[21,22],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[5,38],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[11,40],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"w":[[10,17],[10,16]]}
+*@rigel {"w":[[10,21],[10,22]]}
+*@rigel {"w":[[11,35],[11,34]]}
+*@rigel {"w":[[11,39],[11,40]]}
+*@rigel {"w":[[21,17],[21,16]]}
+*@rigel {"w":[[21,21],[21,22]]}
+*@rigel {"w":[[10,13],[10,16]]}
+*@rigel {"w":[[10,13],[11,13]]}
+*@rigel {"w":[[11,31],[11,34]]}
+*@rigel {"w":[[11,31],[12,31]]}
+*@rigel {"w":[[21,14],[26,14]]}
+*@rigel {"w":[[21,14],[21,16]]}
+*@rigel {"w":[[10,16],[10,15],[4,15]]}
+*@rigel {"w":[[4,19],[4,20]]}
+*@rigel {"w":[[11,34],[11,33],[5,33]]}
+*@rigel {"w":[[5,37],[5,38]]}
+*@rigel {"w":[[21,16],[34,16]]}
+*@rigel {"w":[[34,20],[34,21]]}
+*@rigel {"at":[21,14],"l":"mul"}
+*@rigel {"at":[11,13],"l":"in1"}
+*@rigel {"at":[12,31],"l":"in2"}
+Rload1 in1 0 1g
+Rload2 in2 0 1g
+Rload3 mul 0 1g
+V1 in1 0 DC 0 AC 1 0 SIN(0 1 10K 0 0 0)
+V2 in2 0 DC 0 AC 1 0 SIN(0 1 7K 0 0 0)
+B1 mul 0 V=V(in1)*V(in2)
+*@rigel {"at":[1,59],"text_begin":1}
+.control
+  tran 5.02513e-06 0.001
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[90,470],"p":"text","text":"This is a voltage multiplier that \nuses B-type spice sources.\nNOTE: This Example could be run \nonly with Ngspice/Xyce"}
+*@rigel {"at":[10,-30],"p":"text","size":18,"text":"Analog multiplier with a B source"}
+*@rigel {"at":[10,6],"p":"text","text":"A behavioral source multiplies two sines of 10 kHz and 7 kHz.\nRun the transient analysis and display v(in1), v(in2) and v(mul)."}
+*@rigel {"at":[10,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/B-Sources/B-sources.sch"}
+.end

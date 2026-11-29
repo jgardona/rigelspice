@@ -1,0 +1,48 @@
+Tunnel diode modeled with a B source
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[28,25],"c":"B1","mir":false,"rot":0}
+*@rigel {"at":[10,25],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[20,16],"c":"VPr1","mir":false,"rot":270}
+*@rigel {"at":[10,30],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[28,30],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[10,23],[10,22]]}
+*@rigel {"w":[[10,27],[10,28]]}
+*@rigel {"w":[[28,23],[28,22]]}
+*@rigel {"w":[[28,27],[28,28]]}
+*@rigel {"w":[[18,16],[17,16]]}
+*@rigel {"w":[[22,16],[23,16]]}
+*@rigel {"w":[[10,28],[10,30]]}
+*@rigel {"w":[[28,28],[28,30]]}
+*@rigel {"w":[[28,16],[28,22]]}
+*@rigel {"w":[[23,16],[28,16]]}
+*@rigel {"w":[[10,16],[10,22]]}
+*@rigel {"w":[[10,16],[17,16]]}
+*@rigel {"at":[28,16],"l":"anode"}
+V1 n001 0 DC 1
+VPr1 n001 anode DC 0
+B1 anode 0 I=Is*(exp(V(anode)/phiT)-1.0) + Iv*exp(K*(V(anode)-Vv)) + Ip*(V(anode)/Vp)*exp((Vp-V(anode))/Vp)
+*@rigel {"at":[5,36],"text_begin":1}
+.control
+  dc v1 -0.05 0.4 0.00918367
+  op
+  setplot dc1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[25,36],"text_begin":2}
+.PARAM kB = 1.38e-23
+.PARAM q = 1.6e-19
+.PARAM Vv = 0.4
+.PARAM Iv = 1e-6
+.PARAM Ip = 1e-5
+.PARAM Is = 1e-12
+.PARAM Vp = 0.1
+.PARAM K = 5
+.PARAM Temp0 = 300
+.PARAM phiT = {(kB*Temp0)/q}
+*@rigel {"text_end":2}
+*@rigel {"at":[50,0],"p":"text","size":16,"text":"Tunnel Diode modeling with a Spice B-source\nNote the placement of \"+\" signs in the B-source equations!!"}
+*@rigel {"at":[50,-140],"p":"text","size":18,"text":"Tunnel diode modeled with a B source"}
+*@rigel {"at":[50,-104],"p":"text","text":"A behavioral current source describes the curve of a tunnel diode.\nRun the DC sweep and display i(vpr1): the current has a peak, a valley and a rise."}
+*@rigel {"at":[50,-44],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/B-Sources/B-source_{_}Tunnel_{_}Diode.sch"}
+.end

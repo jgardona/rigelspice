@@ -1,0 +1,108 @@
+Crystal Colpitts oscillator
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[34,37],"c":"C1","mir":false,"rot":270}
+*@rigel {"at":[34,47],"c":"C2","mir":false,"rot":270}
+*@rigel {"at":[10,49],"c":"C3","mir":false,"rot":270}
+*@rigel {"at":[22,41],"c":"C4","mir":false,"rot":270}
+*@rigel {"at":[10,33],"c":"L1","mir":false,"rot":270}
+*@rigel {"at":[64,28],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[50,49],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[50,23],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[64,49],"c":"R3","mir":false,"rot":270}
+*@rigel {"at":[10,41],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[2,33],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[32,60],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[34,39],[34,40]]}
+*@rigel {"w":[[34,35],[34,34]]}
+*@rigel {"w":[[34,49],[34,50]]}
+*@rigel {"w":[[34,45],[34,44]]}
+*@rigel {"w":[[64,26],[64,25]]}
+*@rigel {"w":[[62,28],[61,28]]}
+*@rigel {"w":[[64,30],[64,31]]}
+*@rigel {"w":[[10,35],[10,36]]}
+*@rigel {"w":[[10,31],[10,30]]}
+*@rigel {"w":[[10,43],[10,44]]}
+*@rigel {"w":[[10,39],[10,38]]}
+*@rigel {"w":[[10,51],[10,52]]}
+*@rigel {"w":[[10,47],[10,46]]}
+*@rigel {"w":[[2,31],[2,30]]}
+*@rigel {"w":[[2,35],[2,36]]}
+*@rigel {"w":[[22,43],[22,44]]}
+*@rigel {"w":[[22,39],[22,38]]}
+*@rigel {"w":[[50,51],[50,52]]}
+*@rigel {"w":[[50,47],[50,46]]}
+*@rigel {"w":[[64,51],[64,52]]}
+*@rigel {"w":[[64,47],[64,46]]}
+*@rigel {"w":[[50,25],[50,26]]}
+*@rigel {"w":[[50,21],[50,20]]}
+*@rigel {"w":[[34,42],[34,44]]}
+*@rigel {"w":[[34,40],[34,42]]}
+*@rigel {"w":[[64,16],[64,25]]}
+*@rigel {"w":[[50,16],[64,16]]}
+*@rigel {"w":[[50,16],[50,20]]}
+*@rigel {"w":[[50,26],[50,28]]}
+*@rigel {"w":[[34,28],[34,34]]}
+*@rigel {"w":[[34,58],[50,58]]}
+*@rigel {"w":[[34,50],[34,58]]}
+*@rigel {"w":[[50,28],[61,28]]}
+*@rigel {"w":[[64,31],[64,42]]}
+*@rigel {"w":[[34,28],[50,28]]}
+*@rigel {"w":[[2,58],[16,58]]}
+*@rigel {"w":[[2,36],[2,58]]}
+*@rigel {"w":[[2,16],[50,16]]}
+*@rigel {"w":[[2,16],[2,30]]}
+*@rigel {"w":[[10,36],[10,38]]}
+*@rigel {"w":[[10,44],[10,46]]}
+*@rigel {"w":[[10,52],[10,54]]}
+*@rigel {"w":[[10,54],[16,54]]}
+*@rigel {"w":[[22,28],[34,28]]}
+*@rigel {"w":[[16,58],[32,58]]}
+*@rigel {"w":[[16,54],[16,58]]}
+*@rigel {"w":[[32,58],[34,58]]}
+*@rigel {"w":[[32,58],[32,60]]}
+*@rigel {"w":[[10,28],[10,30]]}
+*@rigel {"w":[[10,28],[22,28]]}
+*@rigel {"w":[[22,28],[22,38]]}
+*@rigel {"w":[[16,54],[22,54]]}
+*@rigel {"w":[[22,44],[22,54]]}
+*@rigel {"w":[[34,42],[64,42]]}
+*@rigel {"w":[[50,28],[50,46]]}
+*@rigel {"w":[[50,52],[50,58]]}
+*@rigel {"w":[[64,42],[64,46]]}
+*@rigel {"w":[[50,58],[64,58]]}
+*@rigel {"w":[[64,52],[64,58]]}
+*@rigel {"at":[64,31],"l":"Out"}
+R1 0 n002 33K tc1=0.0 tc2=0.0
+R2 n002 n001 100K tc1=0.0 tc2=0.0
+R3 0 Out 2.2K tc1=0.0 tc2=0.0
+R4 n004 n003 {RS} tc1=0.0 tc2=0.0
+C1 Out n002 180P
+C2 0 Out 120P
+C3 0 n004 {CSER}
+C4 0 n002 6P
+L1 n003 n002 {LSER}
+V1 n001 0 DC 9
+Q2N2222A_1 n001 n002 Out QMOD_Q2N2222A_1
+*@rigel {"at":[-1,66],"text_begin":1}
+.control
+  tran 2e-06 0.002
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[14,66],"text_begin":2}
+.PARAM Q=29000
+.PARAM fs=10e6
+.PARAM Rs=23
+.PARAM Lser=(Q*Rs)/(2*3.1415926539*fs)
+.PARAM Cser=1/(2*3.1415926539*fs*Q*Rs)
+.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
++ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
++ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
++ Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[160,110],"p":"text","text":"L = (Q * Rs) / (2 * p *fs)\nCs = 1 / (2 * p * fs * Q * Rs )"}
+*@rigel {"at":[-10,-54],"p":"text","size":18,"text":"Crystal Colpitts oscillator"}
+*@rigel {"at":[-10,-18],"p":"text","text":"A 10 MHz crystal, modeled by the parameters Q, fs and Rs, in a Colpitts oscillator.\nRun the transient analysis and display v(out). The output step is much longer than\na period, so the plot shows the envelope of the starting oscillation."}
+*@rigel {"at":[-10,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/XTAL_{_}colpitts.sch"}
+.end

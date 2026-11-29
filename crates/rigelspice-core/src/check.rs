@@ -90,7 +90,9 @@ impl fmt::Display for CheckWarning {
 const ANALYSIS_DIRECTIVES: [&str; 9] = [
     ".tran", ".ac", ".dc", ".op", ".noise", ".tf", ".sens", ".pz", ".disto",
 ];
-const CONTROL_COMMANDS: [&str; 5] = ["tran", "ac", "dc", "op", "run"];
+const CONTROL_COMMANDS: [&str; 10] = [
+    "tran", "ac", "dc", "op", "noise", "tf", "sens", "pz", "disto", "run",
+];
 
 /// Returns `true` when the text defines at least one analysis, either as a directive or as a
 /// command inside a `.control` section.
@@ -563,6 +565,18 @@ mod tests {
         assert!(has_analysis(".control\n  tran 1u 1m\n.endc"));
         assert!(!has_analysis(".param r=1k\n.include x.lib"));
         assert!(!has_analysis("tran 1u 1m"));
+    }
+
+    /// Regression: a script that only ran one of these analyses was reported as having none.
+    #[test]
+    fn every_analysis_command_of_a_control_section_counts() {
+        let script = |command: &str| format!(".control\n  {command}\n.endc");
+        assert!(has_analysis(&script("noise v(out) v1 dec 5 1 1meg")));
+        assert!(has_analysis(&script("sens v(out)")));
+        assert!(has_analysis(&script("disto dec 100 1 1g")));
+        assert!(has_analysis(&script("tf v(out) v1")));
+        assert!(has_analysis(&script("pz 1 0 3 0 cur pz")));
+        assert!(!has_analysis(&script("let k = 1\n  print k")));
     }
 
     #[test]

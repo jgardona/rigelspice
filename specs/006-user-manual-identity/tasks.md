@@ -136,14 +136,14 @@ running application; do not describe behavior that is not there.
 
 ### Tests for User Story 3
 
-- [ ] T046 [US3] Extend `tests/identity.rs`: render `assets/identity/thumbnail.svg` to `thumbnail.png` (write or compare as for icons); require 1280 × 640 and fewer than 1,000,000 bytes; require the group `essential` to lie within x 40–1240 and y 40–600 and to contain a text `RigelSpice`; apply the star rules of [data-model.md](data-model.md)
+- [X] T046 [US3] Extend `tests/identity.rs`: render `assets/identity/thumbnail.svg` to `thumbnail.png` (write or compare as for icons); require 1280 × 640 and fewer than 1,000,000 bytes; require the group `essential` to lie within x 40–1240 and y 40–600 and to contain a text `RigelSpice`; apply the star rules of [data-model.md](data-model.md)
 
 ### Implementation for User Story 3
 
-- [ ] T047 [US3] Draw `assets/identity/thumbnail.svg` (1280 × 640): background `#0B1026`; group `essential` holding `RigelSpice` in Noto Sans at 120 px, the line `Schematic editor and simulator frontend for ngspice` at 40 px (on two lines if needed), and the constellation with ids, wires and `#06D264` waveform in the style of `icon.svg`; original work, SPDX comment `GPL-3.0-or-later`
+- [X] T047 [US3] Draw `assets/identity/thumbnail.svg` (1280 × 640): background `#0B1026`; group `essential` holding `RigelSpice` in Noto Sans at 120 px, the line `Schematic editor and simulator frontend for ngspice` at 40 px (on two lines if needed), and the constellation with ids, wires and `#06D264` waveform in the style of `icon.svg`; original work, SPDX comment `GPL-3.0-or-later`
 - [ ] T048 [US3] Run `RIGELSPICE_UPDATE_ASSETS=1 cargo test --test identity`, check the image also at 320 px wide, show both to the maintainer and apply changes until approved (depends on T046, T047)
-- [ ] T049 [US3] In `README.md` show `assets/identity/thumbnail.png` below the title with alternative text, and correct the **Layout** section: `assets/` holds compiled-in files and artwork, `docs/` holds the manual and the maintenance guide (depends on T048)
-- [ ] T050 [US3] Add the thumbnail files and the publishing steps of [contracts/assets.md](contracts/assets.md) to `assets/identity/README.md` (FR-016)
+- [X] T049 [US3] In `README.md` show `assets/identity/thumbnail.png` below the title with alternative text, and correct the **Layout** section: `assets/` holds compiled-in files and artwork, `docs/` holds the manual and the maintenance guide (depends on T048)
+- [X] T050 [US3] Add the thumbnail files and the publishing steps of [contracts/assets.md](contracts/assets.md) to `assets/identity/README.md` (FR-016)
 
 **Checkpoint**: all stories are complete.
 

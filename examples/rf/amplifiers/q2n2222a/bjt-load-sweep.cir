@@ -1,0 +1,134 @@
+Amplifier with a collector resistor sweep
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[20,27],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[52,23],"c":"C2","mir":false,"rot":0}
+*@rigel {"at":[37,27],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[25,21],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[37,19],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[25,30],"c":"R3","mir":false,"rot":270}
+*@rigel {"at":[37,35],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[57,36],"c":"R5","mir":false,"rot":270}
+*@rigel {"at":[79,20],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[12,34],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[65,14],"c":"VPr1","mir":false,"rot":270}
+*@rigel {"at":[79,23],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[12,37],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[25,37],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[37,39],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[57,39],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[37,25],[37,24]]}
+*@rigel {"w":[[35,27],[34,27]]}
+*@rigel {"w":[[37,29],[37,30]]}
+*@rigel {"w":[[25,32],[25,33]]}
+*@rigel {"w":[[25,28],[25,27]]}
+*@rigel {"w":[[37,37],[37,38]]}
+*@rigel {"w":[[37,33],[37,32]]}
+*@rigel {"w":[[25,23],[25,24]]}
+*@rigel {"w":[[25,19],[25,18]]}
+*@rigel {"w":[[57,38],[57,39]]}
+*@rigel {"w":[[57,34],[57,33]]}
+*@rigel {"w":[[63,14],[62,14]]}
+*@rigel {"w":[[67,14],[68,14]]}
+*@rigel {"w":[[79,18],[79,17]]}
+*@rigel {"w":[[79,22],[79,23]]}
+*@rigel {"w":[[37,21],[37,22]]}
+*@rigel {"w":[[37,17],[37,16]]}
+*@rigel {"w":[[12,32],[12,31]]}
+*@rigel {"w":[[12,36],[12,37]]}
+*@rigel {"w":[[18,27],[17,27]]}
+*@rigel {"w":[[22,27],[23,27]]}
+*@rigel {"w":[[50,23],[49,23]]}
+*@rigel {"w":[[54,23],[55,23]]}
+*@rigel {"w":[[25,14],[25,18]]}
+*@rigel {"w":[[25,14],[37,14]]}
+*@rigel {"w":[[25,24],[25,27]]}
+*@rigel {"w":[[25,27],[34,27]]}
+*@rigel {"w":[[37,14],[37,16]]}
+*@rigel {"w":[[37,22],[37,23]]}
+*@rigel {"w":[[37,30],[37,32]]}
+*@rigel {"w":[[37,38],[37,39]]}
+*@rigel {"w":[[25,33],[25,37]]}
+*@rigel {"w":[[37,23],[37,24]]}
+*@rigel {"w":[[57,23],[57,33]]}
+*@rigel {"w":[[55,23],[57,23]]}
+*@rigel {"w":[[37,23],[49,23]]}
+*@rigel {"w":[[37,14],[62,14]]}
+*@rigel {"w":[[68,14],[79,14]]}
+*@rigel {"w":[[79,14],[79,17]]}
+*@rigel {"w":[[23,27],[25,27]]}
+*@rigel {"w":[[12,27],[12,31]]}
+*@rigel {"w":[[12,27],[17,27]]}
+*@rigel {"at":[55,23],"l":"out"}
+*@rigel {"at":[12,27],"l":"in"}
+R1 n004 n001 24K tc1=0.0 tc2=0.0
+R2 n003 n001 2K tc1=0.0 tc2=0.0
+R3 0 n004 2K tc1=0.0 tc2=0.0
+R4 0 n005 470 tc1=0.0 tc2=0.0
+R5 0 out 47K tc1=0.0 tc2=0.0
+C1 in n004 0.1U
+C2 n003 out 0.1U
+V1 n002 0 DC 12
+V2 in 0 DC 0 AC 200M 0 SIN(0 200M 10K 0 0 0)
+VPr1 n001 n002 DC 0
+Q2N2222A_1 n003 n004 n005 QMOD_Q2N2222A_1
+*@rigel {"at":[9,45],"text_begin":1}
+.control
+  option interp
+  alter r2 = 1000
+  tran 2.51256e-06 0.0005
+  set first = $curplot
+  let out_1k = v(out)
+  let pwr_1k = v(out)*v(out)/47k
+  alter r2 = 5500
+  tran 2.51256e-06 0.0005
+  let {$first}.out_5p5k = v(out)
+  let {$first}.pwr_5p5k = v(out)*v(out)/47k
+  destroy $curplot
+  setplot $first
+  alter r2 = 10000
+  tran 2.51256e-06 0.0005
+  let {$first}.out_10k = v(out)
+  let {$first}.pwr_10k = v(out)*v(out)/47k
+  destroy $curplot
+  setplot $first
+  set curplotname = "Transient Analysis: R2 sweep"
+  set transient = $first
+  alter r2 = 1000
+  ac lin 2000 1 10meg
+  set first = $curplot
+  let k_1k = v(out)/v(in)
+  alter r2 = 4000
+  ac lin 2000 1 10meg
+  let {$first}.k_4k = v(out)/v(in)
+  destroy $curplot
+  setplot $first
+  alter r2 = 7000
+  ac lin 2000 1 10meg
+  let {$first}.k_7k = v(out)/v(in)
+  destroy $curplot
+  setplot $first
+  alter r2 = 10000
+  ac lin 2000 1 10meg
+  let {$first}.k_10k = v(out)/v(in)
+  destroy $curplot
+  setplot $first
+  set curplotname = "AC Analysis: R2 sweep"
+  alter r2 = 2k
+  op
+  setplot $transient
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[41,45],"text_begin":2}
+.PARAM Rload=47k
+.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
++ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
++ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
++ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
++ Eg=1.11 Tnom=26.85 )
+*@rigel {"text_end":2}
+*@rigel {"at":[670,310],"p":"text","text":"This schematic shows how to utilize Parameter sweep\nwith Ngpice simulation.\nNOTE: This Example could be run only with Ngspice"}
+*@rigel {"at":[90,-54],"p":"text","size":18,"text":"Amplifier with a collector resistor sweep"}
+*@rigel {"at":[90,-18],"p":"text","text":"The collector resistor R2 of a one-transistor amplifier is swept.\nTransient plot: display out_{_}1k to out_{_}10k and pwr_{_}1k to pwr_{_}10k.\nAC plot: display k_{_}1k to k_{_}10k, the gain. The number is R2 in ohm."}
+*@rigel {"at":[90,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-swp.sch"}
+.end

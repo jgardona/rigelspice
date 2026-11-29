@@ -1,0 +1,166 @@
+DAC output filter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[55,50],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[55,62],"c":"C2","mir":false,"rot":0}
+*@rigel {"at":[89,62],"c":"C3","mir":false,"rot":0}
+*@rigel {"at":[89,50],"c":"C4","mir":false,"rot":0}
+*@rigel {"at":[89,68],"c":"C5","mir":false,"rot":0}
+*@rigel {"at":[109,56],"c":"C6","mir":false,"rot":0}
+*@rigel {"at":[25,62],"c":"R16","mir":false,"rot":180}
+*@rigel {"at":[25,50],"c":"R17","mir":false,"rot":180}
+*@rigel {"at":[55,44],"c":"R18","mir":false,"rot":180}
+*@rigel {"at":[55,68],"c":"R19","mir":false,"rot":180}
+*@rigel {"at":[73,44],"c":"R20","mir":false,"rot":180}
+*@rigel {"at":[73,68],"c":"R21","mir":false,"rot":180}
+*@rigel {"at":[73,50],"c":"R22","mir":false,"rot":180}
+*@rigel {"at":[73,62],"c":"R23","mir":false,"rot":180}
+*@rigel {"at":[117,56],"c":"R24","mir":false,"rot":180}
+*@rigel {"at":[126,63],"c":"R25","mir":false,"rot":90}
+*@rigel {"at":[4,61],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[19,50],"c":"V2","mir":false,"rot":270}
+*@rigel {"at":[19,62],"c":"V3","mir":false,"rot":90}
+*@rigel {"at":[37,50],"c":"VNeg","mir":false,"rot":270}
+*@rigel {"at":[37,62],"c":"VPos","mir":false,"rot":270}
+*@rigel {"at":[87,56],"c":"XOP1","k":"opamp","mir":false,"rot":0}
+*@rigel {"at":[46,56],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[4,66],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[126,68],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[96,70],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[35,50],[34,50]]}
+*@rigel {"w":[[39,50],[40,50]]}
+*@rigel {"w":[[35,62],[34,62]]}
+*@rigel {"w":[[39,62],[40,62]]}
+*@rigel {"w":[[27,62],[28,62]]}
+*@rigel {"w":[[23,62],[22,62]]}
+*@rigel {"w":[[27,50],[28,50]]}
+*@rigel {"w":[[23,50],[22,50]]}
+*@rigel {"w":[[57,68],[58,68]]}
+*@rigel {"w":[[53,68],[52,68]]}
+*@rigel {"w":[[53,62],[52,62]]}
+*@rigel {"w":[[57,62],[58,62]]}
+*@rigel {"w":[[75,68],[76,68]]}
+*@rigel {"w":[[71,68],[70,68]]}
+*@rigel {"w":[[75,62],[76,62]]}
+*@rigel {"w":[[71,62],[70,62]]}
+*@rigel {"w":[[57,44],[58,44]]}
+*@rigel {"w":[[53,44],[52,44]]}
+*@rigel {"w":[[53,50],[52,50]]}
+*@rigel {"w":[[57,50],[58,50]]}
+*@rigel {"w":[[75,44],[76,44]]}
+*@rigel {"w":[[71,44],[70,44]]}
+*@rigel {"w":[[75,50],[76,50]]}
+*@rigel {"w":[[71,50],[70,50]]}
+*@rigel {"w":[[87,68],[86,68]]}
+*@rigel {"w":[[91,68],[92,68]]}
+*@rigel {"w":[[85,57],[84,57],[84,58]]}
+*@rigel {"w":[[85,55],[84,55],[84,54]]}
+*@rigel {"w":[[89,56],[91,56]]}
+*@rigel {"w":[[87,62],[86,62]]}
+*@rigel {"w":[[91,62],[92,62]]}
+*@rigel {"w":[[87,50],[86,50]]}
+*@rigel {"w":[[91,50],[92,50]]}
+*@rigel {"w":[[107,56],[106,56]]}
+*@rigel {"w":[[111,56],[112,56]]}
+*@rigel {"w":[[119,56],[120,56]]}
+*@rigel {"w":[[115,56],[114,56]]}
+*@rigel {"w":[[126,61],[126,60]]}
+*@rigel {"w":[[126,65],[126,66]]}
+*@rigel {"w":[[4,59],[4,58]]}
+*@rigel {"w":[[4,63],[4,64]]}
+*@rigel {"w":[[21,62],[22,62]]}
+*@rigel {"w":[[17,62],[16,62]]}
+*@rigel {"w":[[17,50],[16,50]]}
+*@rigel {"w":[[21,50],[22,50]]}
+*@rigel {"w":[[28,62],[34,62]]}
+*@rigel {"w":[[4,64],[4,66]]}
+*@rigel {"w":[[4,56],[4,58]]}
+*@rigel {"w":[[4,56],[14,56]]}
+*@rigel {"w":[[14,50],[16,50]]}
+*@rigel {"w":[[14,62],[16,62]]}
+*@rigel {"w":[[14,50],[14,56]]}
+*@rigel {"w":[[14,56],[14,62]]}
+*@rigel {"w":[[28,50],[34,50]]}
+*@rigel {"w":[[40,50],[42,50]]}
+*@rigel {"w":[[40,62],[42,62]]}
+*@rigel {"w":[[42,44],[42,50]]}
+*@rigel {"w":[[42,44],[52,44]]}
+*@rigel {"w":[[42,62],[42,68]]}
+*@rigel {"w":[[42,68],[52,68]]}
+*@rigel {"w":[[46,56],[50,56]]}
+*@rigel {"w":[[50,56],[50,62]]}
+*@rigel {"w":[[50,62],[52,62]]}
+*@rigel {"w":[[58,62],[66,62]]}
+*@rigel {"w":[[58,68],[66,68]]}
+*@rigel {"w":[[66,68],[70,68]]}
+*@rigel {"w":[[66,62],[66,68]]}
+*@rigel {"w":[[66,62],[70,62]]}
+*@rigel {"w":[[50,50],[50,56]]}
+*@rigel {"w":[[50,50],[52,50]]}
+*@rigel {"w":[[58,50],[66,50]]}
+*@rigel {"w":[[58,44],[66,44]]}
+*@rigel {"w":[[66,44],[70,44]]}
+*@rigel {"w":[[66,44],[66,50]]}
+*@rigel {"w":[[66,50],[70,50]]}
+*@rigel {"w":[[76,68],[86,68]]}
+*@rigel {"w":[[92,68],[96,68]]}
+*@rigel {"w":[[76,44],[96,44]]}
+*@rigel {"w":[[76,50],[84,50]]}
+*@rigel {"w":[[76,62],[84,62]]}
+*@rigel {"w":[[84,58],[84,62]]}
+*@rigel {"w":[[84,50],[84,54]]}
+*@rigel {"w":[[84,62],[86,62]]}
+*@rigel {"w":[[84,50],[86,50]]}
+*@rigel {"w":[[91,56],[96,56]]}
+*@rigel {"w":[[96,50],[96,56]]}
+*@rigel {"w":[[92,50],[96,50]]}
+*@rigel {"w":[[96,44],[96,50]]}
+*@rigel {"w":[[92,62],[96,62]]}
+*@rigel {"w":[[96,62],[96,68]]}
+*@rigel {"w":[[96,68],[96,70]]}
+*@rigel {"w":[[112,56],[114,56]]}
+*@rigel {"w":[[120,56],[126,56]]}
+*@rigel {"w":[[126,56],[126,60]]}
+*@rigel {"w":[[126,66],[126,68]]}
+*@rigel {"w":[[96,56],[100,56]]}
+*@rigel {"w":[[100,56],[106,56]]}
+*@rigel {"at":[120,56],"l":"out"}
+*@rigel {"at":[76,44],"l":"amp"}
+R16 n010 n009 0 tc1=0.0 tc2=0.0
+R17 n005 n004 0 tc1=0.0 tc2=0.0
+R18 n002 n001 5.49K tc1=0.0 tc2=0.0
+R19 n012 n011 1.65K tc1=0.0 tc2=0.0
+R20 amp n002 6.19K tc1=0.0 tc2=0.0
+R21 n013 n012 1.87K tc1=0.0 tc2=0.0
+R22 n006 n002 2.94K tc1=0.0 tc2=0.0
+R23 n008 n012 887 tc1=0.0 tc2=0.0
+R24 out n007 1K tc1=0.0 tc2=0.0
+R25 out 0 47.5K tc1=0.0 tc2=0.0
+C1 0 n002 1800P
+C2 0 n012 5800P
+C3 n008 0 1200P
+C4 n006 amp 390P
+C5 n013 0 22U
+C6 amp n007 22U
+V1 n003 0 DC 0 AC 0 0 SIN(0 0 1K 0 0 0)
+V2 n003 n004 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
+V3 n009 n003 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
+VNeg n005 n001 DC 0
+VPos n010 n011 DC 0
+XOP1 n008 n006 amp opamp_XOP1
+.subckt opamp_XOP1 inp inn out
+Rin inp inn r=1t
+E1 int 0 inp inn 1E6
+Rout int out r=1m
+.ends opamp_XOP1
+*@rigel {"at":[1,76],"text_begin":1}
+.control
+  ac dec 100 0.1 10meg
+  op
+  setplot ac1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[10,270],"p":"text","size":18,"text":"DAC output filter"}
+*@rigel {"at":[10,306],"p":"text","text":"The low-pass filter and difference amplifier behind a current output DAC.\nRun the AC analysis and display v(amp), after the op-amp, and v(out), the output."}
+*@rigel {"at":[10,366],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/DAC_{_}out.sch"}
+.end

@@ -1,0 +1,636 @@
+{
+  "library": "DiodesSchottky",
+  "source": "library/DiodesSchottky.lib",
+  "parts": [
+    {
+      "name": "1N5711",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_1N5711",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_1N5711 D (Is=315N N=2.03 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5711W",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_1N5711W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_1N5711W D (Is=315N N=2.03 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5711WS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_1N5711WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_1N5711WS D (Is=315N N=2.03 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N6263W",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_1N6263W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_1N6263W D (Is=1.82U N=1.7 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=60 Ibv=200N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS40",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAS40",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAS40 D (Is=6.12U N=2.61 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=200N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS70",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAS70",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAS70 D (Is=99.5P N=1.7 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.6 Tt=7.2N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT42",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT42",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT42 D (Is=2.46U N=1.7 Cj0=13.3P M=0.333 Vj=0.7 Fc=0.5 Rs=0.21 Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=500N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT42WS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT42WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT42WS D (Is=87.5U N=3.51 Cj0=8.88P M=0.333 Vj=0.7 Fc=0.5 Rs=18.1M Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=500N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT43WS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT43WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT43WS D (Is=87.5U N=3.51 Cj0=8.88P M=0.333 Vj=0.7 Fc=0.5 Rs=18.1M Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=500N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT46",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT46",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT46 D (Is=603N N=1.7 Cj0=7.96P M=0.333 Vj=0.7 Fc=0.5 Rs=0.28 Tt=7.2N Kf=0 Af=1 Bv=100 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT54",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT54",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT54 D (Is=34.9U N=2.28 Cj0=13.3P M=0.333 Vj=0.7 Fc=0.5 Rs=0.21 Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=2U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT54DW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT54DW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT54DW D (Is=235N N=1.28 Cj0=13.3P M=0.333 Vj=0.7 Fc=0.5 Rs=0.21 Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=2U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAT54WS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_BAT54WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_BAT54WS D (Is=34.9U N=2.28 Cj0=13.3P M=0.333 Vj=0.7 Fc=0.5 Rs=0.21 Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=2U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD101AW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD101AW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD101AW D (Is=1.82U N=1.7 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=60 Ibv=200N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD101AWS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD101AWS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD101AWS D (Is=230N N=1.96 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=2.13 Tt=1.44N Kf=0 Af=1 Bv=60 Ibv=200N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD101BW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD101BW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD101BW D (Is=1.82U N=1.7 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=50 Ibv=200N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD101CW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD101CW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD101CW D (Is=1.82U N=1.7 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=40 Ibv=200N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103ASDM",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103ASDM",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103ASDM D (Is=646N N=1.28 Cj0=29.2 M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=40 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103ATW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103ATW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103ATW D (Is=646N N=1.28 Cj0=29.2 M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=40 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103AW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103AW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103AW D (Is=8.65U N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=40 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103AWS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103AWS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103AWS D (Is=8.65U N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=40 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103BWS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103BWS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103BWS D (Is=8.65U N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=30 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103CW",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103CW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103CW D (Is=8.65U N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=20 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SD103CWS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SD103CWS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SD103CWS D (Is=8.65U N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=14.4N Kf=0 Af=1 Bv=20 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM03MT40",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM03MT40",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM03MT40 D (Is=12.5U N=2.79 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=1.41 Tt=4.32U Kf=0 Af=1 Bv=40 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM03U40",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM03U40",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM03U40 D (Is=16.5U N=2.92 Cj0=2.59P M=0.333 Vj=0.7 Fc=0.5 Rs=2.2 Tt=1.44N Kf=0 Af=1 Bv=30 Ibv=500N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM10M45SD",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM10M45SD",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM10M45SD D (Is=553N N=1.36 Cj0=10.6P M=0.333 Vj=0.7 Fc=0.5 Rs=0.42 Tt=4.32U Kf=0 Af=1 Bv=45 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM10P45",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM10P45",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM10P45 D (Is=745N N=1.39 Cj0=11.2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.792 Tt=7.2N Kf=0 Af=1 Bv=45 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM10U45",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM10U45",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM10U45 D (Is=26.8U N=2.45 Cj0=10.6P M=0.333 Vj=0.7 Fc=0.5 Rs=0.14 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM20E40C",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM20E40C",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM20E40C D (Is=3.15U N=1.16 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=0.165 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=70U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM20U30",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM20U30",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM20U30 D (Is=59.4N N=0.7 Cj0=19.9P M=0.333 Vj=0.7 Fc=0.5 Rs=0.21 Tt=7.2N Kf=0 Af=1 Bv=30 Ibv=150U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM20U40",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM20U40",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM20U40 D (Is=4.32U N=1.7 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=0.168 Tt=14.4N Kf=0 Af=1 Bv=40 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDM40E20LS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDM40E20LS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDM40E20LS D (Is=54.8U N=1.34 Cj0=199P M=0.333 Vj=0.7 Fc=0.5 Rs=0.132 Tt=7.2N Kf=0 Af=1 Bv=20 Ibv=250U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SBMG0340L",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SBMG0340L",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SBMG0340L D (Is=13.9U N=2.82 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.57 Tt=1.44N Kf=0 Af=1 Bv=40 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SBMG0340LA",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SBMG0340LA",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SBMG0340LA D (Is=13.9U N=2.82 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.57 Tt=1.44N Kf=0 Af=1 Bv=40 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SBMG0340LC",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SBMG0340LC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SBMG0340LC D (Is=13.9U N=2.82 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.57 Tt=1.44N Kf=0 Af=1 Bv=40 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SBMG0340LS",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SBMG0340LS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SBMG0340LS D (Is=13.9U N=2.82 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.57 Tt=1.44N Kf=0 Af=1 Bv=40 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDMK0340L",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDMK0340L",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDMK0340L D (Is=11.2U N=2.69 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=3.64 Tt=4.32U Kf=0 Af=1 Bv=40 Ibv=500N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDMP0340LAT",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDMP0340LAT",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDMP0340LAT D (Is=16.5U N=2.92 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.2 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDMP0340LCT",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDMP0340LCT",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDMP0340LCT D (Is=16.5U N=2.92 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.2 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDMP0340LST",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDMP0340LST",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDMP0340LST D (Is=16.5U N=2.92 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.2 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "SDMP0340LT",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "DiodesSchottky_SDMP0340LT",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL DiodesSchottky_SDMP0340LT D (Is=16.5U N=2.92 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=2.2 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

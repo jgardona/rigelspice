@@ -1,0 +1,27 @@
+{
+  "library": "Diodes_Extended",
+  "parts": [
+    {
+      "name": "2D103A",
+      "element": "DP1179 _net3357 _net3356 DMOD_P1179 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1179 D (Is=435.9P N=1.676 Cj0=39.43P M=0.3333 Vj=0.75 Fc=0.5 Rs=1.634 Tt=5.771U Ikf=3.808 Kf=0 Af=1 Bv=100.1 Ibv=25.91M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D104A",
+      "element": "DP1180 _net3359 _net3358 DMOD_P1180 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1180 D (Is=162N N=2.887 Cj0=29.58P M=0.3333 Vj=0.75 Fc=0.5 Rs=1.031 Tt=5.771U Ikf=1.82 Kf=0 Af=1 Bv=500.2 Ibv=0.2589 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

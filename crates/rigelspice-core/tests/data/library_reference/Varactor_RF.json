@@ -1,0 +1,44 @@
+{
+  "library": "Varactor_RF",
+  "parts": [
+    {
+      "name": "BB439",
+      "element": "XP3158 0 _net0 _net1 Varactor_RF_BB439",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BB439  gnd _net4 _net0",
+        "LAI _net1 _net2  0.55N",
+        "LAO _net0 _net1  0.67N",
+        "LCO _net3 _net4  0.55N",
+        "CAC _net1 _net3  110F",
+        "DBB439_1 _net2 _net3 DMOD_BB439_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BB439_1 D(IS=2.9f N=1.0462 RS=113.0m XTI=4.0 EG=1.16 CJO=56.0p M=1.267 VJ=3.826 FC=0.5 TT=120.0n BV=40.6 IBV=0.3n)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BB535",
+      "element": "XP3159 0 _net0 _net1 Varactor_RF_BB535",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BB535  gnd _net4 _net0",
+        "LAI _net1 _net2  0.55N",
+        "LAO _net0 _net1  0.67N",
+        "LCO _net3 _net4  0.55N",
+        "CD _net2 _net3  1.61P",
+        "CAC _net1 _net3  110F",
+        "DBB535_1 _net2 _net3 DMOD_BB535_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BB535_1 D(IS=1.46f N=1.048 RS=0.27 XTI=4.0 EG=1.16 CJO=19.75p M=6.867 VJ=36.52 FC=0.5 TT=120.0n BV=32 IBV=5u)",
+        ".ENDS"
+      ]
+    }
+  ]
+}

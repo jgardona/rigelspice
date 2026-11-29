@@ -1,0 +1,2461 @@
+{
+  "library": "Diodes",
+  "source": "library/Diodes.lib",
+  "parts": [
+    {
+      "name": "1N4148",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4148",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon switching diode",
+        "75V, 300mA, 4.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4148 D (Is=222P N=1.65 Cj0=4P M=0.333 Vj=0.7 Fc=0.5 Rs=68.6M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4148W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4148W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon switching diode",
+        "75V, 300mA, 4.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4148W D (Is=10.4N N=2.07 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=51.5M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4148WS",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4148WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon switching diode",
+        "75V, 300mA, 4.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4148WS D (Is=10.4N N=2.07 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=51.5M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4148WT",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4148WT",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon switching diode",
+        "80V, 125mA, 4.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4148WT D (Is=111N N=1.7 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.628 Tt=5.76N Kf=0 Af=1 Bv=80 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4001",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4001",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4001 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4002",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4002",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4002 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4003",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4003",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4003 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4004",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4004",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4004 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4005",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4005",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4005 D (Is=76.9P N=1.45 Cj0=26.5P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=600 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4006",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4006",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4006 D (Is=76.9P N=1.45 Cj0=26.5P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=800 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4007",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N4007",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N4007 D (Is=76.9P N=1.45 Cj0=26.5P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5400",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5400",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5400 D (Is=63N N=1.7 Cj0=125P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5401",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5401",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5401 D (Is=63N N=1.7 Cj0=125P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5402",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5402",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5402 D (Is=63N N=1.7 Cj0=125P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5404",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5404",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5404 D (Is=63N N=1.7 Cj0=125P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5406",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5406",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5406 D (Is=63N N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=600 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5407",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5407",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5407 D (Is=63N N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=800 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5408",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_1N5408",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_1N5408 D (Is=63N N=1.7 Cj0=53P M=0.333 Vj=0.7 Fc=0.5 Rs=14.1M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A05",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A05",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 6.0A, 2.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro DArchivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A05 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=50 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A01",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A01",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 6.0A, 2.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A01 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=100 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A02",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A02",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 6.0A, 2.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A02 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=200 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A04",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A04",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 6.0A, 2.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A04 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=400 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A06",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A06",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 6.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A06 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=600 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A08",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A08",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 6.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A08 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=800 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "6A10",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_6A10",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1KV, 6.0A, 2.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_6A10 D (Is=52.4N N=1.7 Cj0=60P M=0.333 Vj=0.7 Fc=0.5 Rs=7M Tt=2.88U Kf=0 Af=1 Bv=1K Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A01",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A01",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50.0V, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A01 D (Is=844N N=2.06 Cj0=277P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A02",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A02",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A02 D (Is=844N N=2.06 Cj0=277P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A03",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A03",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A03 D (Is=844N N=2.06 Cj0=277P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32 Kf=0 Af=1 Bv=200 Ibv=10.0U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A04",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A04",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A04 D (Is=844N N=2.06 Cj0=277P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=10.0U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A05",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A05",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A05 D (Is=844N N=2.06 Cj0=148P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32U Kf=0 Af=1 Bv=600 Ibv=10.0U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A06",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A06",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A06 D (Is=844N N=2.06 Cj0=148P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32U Kf=0 Af=1 Bv=800 Ibv=10.0U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "10A07",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_10A07",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1KV, 10.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_10A07 D (Is=844N N=2.06 Cj0=148P M=0.333 Vj=0.7 Fc=0.5 Rs=2.06M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "DFLR1200",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_DFLR1200",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_DFLR1200 D (Is=5.9N N=1.88 Cj0=18.5P M=0.333 Vj=0.7 Fc=0.5 Rs=44.7M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=3U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "DLFR1400",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_DLFR1400",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 1.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_DLFR1400 D (Is=5.9N N=1.88 Cj0=18.5P M=0.333 Vj=0.7 Fc=0.5 Rs=44.7M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=3U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1A D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1AB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1AB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1AB D (Is=7.31E-18 N=0.775 Cj0=42.4 M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1B D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1BB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1BB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1BB D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1D D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1DB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1DB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1DB D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1G D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1GB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1GB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1GB D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1J",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1J",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1J D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=600 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1JB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1JB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1JB D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=600 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1K",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1K",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1K D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=800 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1KB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1KB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1KB D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=800 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1M",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1M",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1M D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S1MB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S1MB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 1.0A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S1MB D (Is=7.31E-18 N=0.775 Cj0=42.4P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S2A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S2A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 1.5A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S2A D (Is=1.3U N=2.58 Cj0=37P M=0.333 Vj=0.7 Fc=0.5 Rs=8.92M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S2B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S2B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 1.5A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S2B D (Is=1.3U N=2.58 Cj0=37P M=0.333 Vj=0.7 Fc=0.5 Rs=8.92M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S2D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S2D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 1.5A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S2D D (Is=1.3U N=2.58 Cj0=37 M=0.333 Vj=0.7 Fc=0.5 Rs=8.92M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S2G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S2G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 1.5A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S2G D (Is=1.3U N=2.58 Cj0=37P M=0.333 Vj=0.7 Fc=0.5 Rs=8.92M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S2J",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S2J",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 1.5A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S2J D (Is=1.3U N=2.58 Cj0=37P M=0.333 Vj=0.7 Fc=0.5 Rs=8.92M Tt=4.32U Kf=0 Af=1 Bv=600 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S2M",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S2M",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 1.5A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S2M D (Is=1.3U N=2.58 Cj0=37P M=0.333 Vj=0.7 Fc=0.5 Rs=8.92M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S3A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S3A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 3A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S3A D (Is=1.37N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=14M Tt=4.32U Kf=0 Af=1 Bv=50 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S3BB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S3BB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 3A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S3BB D (Is=1.37N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=14M Tt=4.32U Kf=0 Af=1 Bv=100 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S3D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S3D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 3A, 3us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S3D D (Is=1.37N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=14M Tt=4.32U Kf=0 Af=1 Bv=200 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S3GB",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S3GB",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S3GB D (Is=1.37N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=14M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S3K",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S3K",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S3K D (Is=1.37N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=14M Tt=4.32U Kf=0 Af=1 Bv=800 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S3M",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S3M",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 3.0A, 3.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S3M D (Is=1.37N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=14M Tt=4.32U Kf=0 Af=1 Bv=1K Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5AC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5AC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "50V, 5.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5AC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=50 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5BC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5BC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "100V, 5.0A, 2.0us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5BC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=100 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5DC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5DC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "200V, 5.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5DC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=200 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5GC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5GC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "400V, 5.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5GC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=400 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5JC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5JC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "600V, 5.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5JC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=600 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5KC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5KC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "800V, 5.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5KC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=800 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "S5MC",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_S5MC",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "universal silicon rectifier diode",
+        "1kV, 5.0A, 2us",
+        "Manufacturer: Diodes Inc.",
+        "added by Leandro D'Archivio <morti667@hotmail.com>"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_S5MC D (Is=2.28N N=1.7 Cj0=74P M=0.333 Vj=0.7 Fc=0.5 Rs=8.4M Tt=2.88U Kf=0 Af=1 Bv=1K Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAL99",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAL99",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAL99 D (Is=31.2N N=2.35 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.36 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=2.5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS116",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS116",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 60.0V, 0.215A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS116 D (Is=4.53U N=4.07 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.383 Tt=4.32U Kf=0 Af=1 Bv=60 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS116T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS116T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 85.0V, 0.215A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS116T D (Is=10.5P N=1.61 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.196 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS16T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS16T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 85.0V, 0.155A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS16T D (Is=2.69N N=1.95 Cj0=1.99P M=0.333 Vj=0.7 Fc=0.5 Rs=0.271 Tt=5.76N Kf=0 Af=1 Bv=85 Ibv=2U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS16TW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS16TW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS16TW D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS16V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS16V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS16V D (Is=412P N=1.7 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.14 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS16W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS16W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS16W D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS19",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS19",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 100V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS19 D (Is=41.7N N=2.35 Cj0=2.98P M=0.333 Vj=0.7 Fc=0.5 Rs=0.27 Tt=72N Kf=0 Af=1 Bv=100 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS19W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS19W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 100V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS19W D (Is=114N N=2.58 Cj0=2.98P M=0.333 Vj=0.7 Fc=0.5 Rs=0.172 Tt=72N Kf=0 Af=1 Bv=100 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS20",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS20",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 150V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS20 D (Is=41.7N N=2.35 Cj0=2.98P M=0.333 Vj=0.7 Fc=0.5 Rs=0.27 Tt=72N Kf=0 Af=1 Bv=150 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS20W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS20W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 150V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS20W D (Is=114N N=2.58 Cj0=2.98P M=0.333 Vj=0.7 Fc=0.5 Rs=0.172 Tt=72N Kf=0 Af=1 Bv=150 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS21",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS21",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS21 D (Is=41.7N N=2.35 Cj0=2.98P M=0.333 Vj=0.7 Fc=0.5 Rs=0.27 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS21T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS21T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS21T D (Is=401N N=2.87 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS21W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAS21W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS21W D (Is=114N N=2.58 Cj0=2.98P M=0.333 Vj=0.7 Fc=0.5 Rs=0.172 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV116W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV116W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "low leakage diode",
+        "Si, 130V, 0.215A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV116W D (Is=22.5P N=1.67 Cj0=2.4P M=0.333 Vj=0.7 Fc=0.5 Rs=0.282 Tt=4.32U Kf=0 Af=1 Bv=130 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV16W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV16W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV16W D (Is=10.4N N=2.07 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=51.5M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV16WS",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV16WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV16WS D (Is=10.4N N=2.07 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=51.5M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV170",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV170",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 85.0V, 0.215A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV170 D (Is=31.5P N=1.7 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.195 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV170T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV170T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 85.0V, 0.125A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV170T D (Is=10.5P N=1.61 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.196 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV199",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV199",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 85.0V, 0.160A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV199 D (Is=59P N=1.78 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.262 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV199DW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV199DW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "one element of BAV199DW array",
+        "Si, 85.0V, 0.160A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV199DW D (Is=59P N=1.78 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.262 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV199T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV199T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "dual, model for one element",
+        "Si, 85.0V, 0.125A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV199T D (Is=10.5P N=1.61 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.196 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV19W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV19W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 100V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV19W D (Is=1.09U N=3.29 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=100 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV19WS",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV19WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 100V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV19WS D (Is=1.09U N=3.29 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=100 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV20W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV20W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 150V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV20W D (Is=1.09U N=3.29 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=150 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV20WS",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV20WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 150V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV20WS D (Is=1.09U N=3.29 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=150 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV21W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV21W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV21W D (Is=1.09U N=3.29 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV21WS",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV21WS",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV21WS D (Is=1.09U N=3.29 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.105 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV23A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV23A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV23A D (Is=237N N=2.69 Cj0=3.05P M=0.333 Vj=0.7 Fc=0.5 Rs=0.26 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV23C",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV23C",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV23C D (Is=237N N=2.69 Cj0=3.05P M=0.333 Vj=0.7 Fc=0.5 Rs=0.26 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV23S",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV23S",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 200V, 0.400A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV23S D (Is=237N N=2.69 Cj0=3.05P M=0.333 Vj=0.7 Fc=0.5 Rs=0.26 Tt=72N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV3004W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV3004W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 350V, 0.225A, 50.0ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV3004W D (Is=58.9N N=2.37 Cj0=1.17P M=0.333 Vj=0.7 Fc=0.5 Rs=0.412 Tt=72N Kf=0 Af=1 Bv=350 Ibv=100N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV70",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV70",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV70 D (Is=308P N=1.7 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=0.329 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=2.5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV70T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV70T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "one element of device",
+        "Si, 85.0V, 0.155A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV70T D (Is=2.69N N=1.95 Cj0=1.99P M=0.333 Vj=0.7 Fc=0.5 Rs=0.271 Tt=5.76N Kf=0 Af=1 Bv=85 Ibv=2U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV70W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV70W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV70W D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV756DW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV756DW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV756DW D (Is=49.2N N=2.45 Cj0=2.65P M=0.333 Vj=0.7 Fc=0.5 Rs=0.141 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=2.5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV99",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV99",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV99 D (Is=261P N=1.7 Cj0=1.19P M=0.333 Vj=0.7 Fc=0.5 Rs=0.14 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=2.5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV99BRW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV99BRW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "quad, model for one element",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV99BRW D (Is=412P N=1.7 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.14 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=2.5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV99DW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV99DW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "quad, model for one element",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV99DW D (Is=412P N=1.7 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.14 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=2.5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV99T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV99T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "one element of device",
+        "Si, 85.0V, 0.155A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV99T D (Is=2.69N N=1.95 Cj0=1.99P M=0.333 Vj=0.7 Fc=0.5 Rs=0.271 Tt=5.76N Kf=0 Af=1 Bv=85 Ibv=2U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAV99W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAV99W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAV99W D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW156",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW156",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 85.0V, 0.160A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW156 D (Is=59P N=1.78 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.262 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW156T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW156T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "dual, model for one element",
+        "Si, 85.0V, 0.125A, 3.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW156T D (Is=10.5P N=1.61 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.196 Tt=4.32U Kf=0 Af=1 Bv=85 Ibv=5N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW56",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW56",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW56 D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW567DW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW567DW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW567DW D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW56DW",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW56DW",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW56DW D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW56T",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW56T",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "one element of device",
+        "Si, 85.0V, 0.155A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW56T D (Is=2.69N N=1.95 Cj0=1.99P M=0.333 Vj=0.7 Fc=0.5 Rs=0.271 Tt=5.76N Kf=0 Af=1 Bv=85 Ibv=2U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAW56W",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_BAW56W",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "switching diode",
+        "Si, 75.0V, 0.300A, 4.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAW56W D (Is=68.6N N=2.34 Cj0=1.72P M=0.333 Vj=0.7 Fc=0.5 Rs=0.377 Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "LL4148",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_LL4148",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "fast switching diode",
+        "Si, 75.0V, 0.300A, 4.00us",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_LL4148 D (Is=1.06N N=1.87 Cj0=3P M=0.333 Vj=0.7 Fc=0.5 Rs=0.316 Tt=5.76U Kf=0 Af=1 Bv=75 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS40",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "Diodes_BAS40",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "schottky diode",
+        "Si, 40.0V, 0.200A, 5.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS40 D (Is=6.12U N=2.61 Cj0=5P M=0.333 Vj=0.7 Fc=0.5 Rs=0.12 Tt=7.2N Kf=0 Af=1 Bv=40 Ibv=200N Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS70",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "Diodes_BAS70",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "",
+      "description": [
+        "schottky diode",
+        "Si, 70.0V, 70.0mA, 5.00ns",
+        "Manufacturer: Diodes Inc."
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS70 D (Is=99.5P N=1.7 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=0.6 Tt=7.2N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS40_Philips",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "Diodes_BAS40_Philips",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "schottky diode",
+        "Manufacturer: Philips"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS40_Philips D (Is=1.419E-08 N=1.025 Cj0=4.046E-12 M=0.4154 Vj=0.323 Fc=0.5 Rs=4.942 Tt=0 Kf=0 Af=1 Bv=44 Ibv=1.255E-07 Xti=2 Eg=0.69 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BAS70_Philips",
+      "symbol": "schottky",
+      "form": "device",
+      "model": "Diodes_BAS70_Philips",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "schottky diode",
+        "Manufacturer: Philips"
+      ],
+      "correction": "Values read by name from the layout Qucs used before March 2007 (the property order of qucs/components/diode.cpp before commit 672481e3). Qucs-S reads this layout wrongly: it puts the temperature in Ikf and, for short lines, sets Ibv to 0.",
+      "definition": [
+        ".MODEL Diodes_BAS70_Philips D (Is=3.22E-09 N=1.018 Cj0=1.655E-12 M=0.3583 Vj=0.349 Fc=0.5 Rs=20.89 Tt=0 Kf=0 Af=1 Bv=77 Ibv=1.67E-07 Xti=2 Eg=0.69 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

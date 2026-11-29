@@ -1,0 +1,70 @@
+{
+  "library": "PMOSFETs",
+  "parts": [
+    {
+      "name": "BSP171",
+      "element": "XP1767 0 _net0 _net1 _net2 PMOSFETs_BSP171",
+      "nodes": [
+        "0",
+        "g",
+        "d",
+        "s"
+      ],
+      "definition": [
+        ".SUBCKT PMOSFETs_BSP171  gnd  _net1 _net3 _net2",
+        "LLS _net5 _net2 7N",
+        "LLD _net102 _net3 5N",
+        "RRG _net4 _net95 33.1",
+        "RRS _net5 _net76 92M",
+        "DD171 _net102 _net76 DMOD_D171",
+        ".MODEL DMOD_D171 D(Cj0=1n Rs=20m Tt=100n Is=300p Bv=60 N=1 M=0.5 Vj=0.7)",
+        "MM171 _net117 _net95 _net76 _net76 MMOD_M171",
+        ".MODEL MMOD_M171 PMOS(Vt0=-1.582 Kp=0.858 Is=1e-14 Lambda=0 Gamma=0 Phi=0.6)",
+        "MM2 _net11 _net117 _net8 _net8 MMOD_M2",
+        ".MODEL MMOD_M2 PMOS(Vt0=-0.001 Kp=0.3 Is=1e-14 Lambda=0 Gamma=0 Phi=0.6)",
+        "MM3 _net117 _net11 _net8 _net8 MMOD_M3",
+        ".MODEL MMOD_M3 PMOS(Vt0=-0.001 Kp=0.3 Is=1e-14 Lambda=0 Gamma=0 Phi=0.6)",
+        "CCOX _net11 _net8 0.5N",
+        "DDGD _net117 _net8 DMOD_DGD",
+        ".MODEL DMOD_DGD D(Cj0=758p M=0.635 Vj=1.015 Is=1e-15 N=1)",
+        "CCGS _net76 _net95 0.6N",
+        "VdcV8 _net11 _net95 DC -14",
+        "RRH _net117 _net102 10M",
+        "LLG _net4 _net1 7N",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BSP315",
+      "element": "XP1768 0 _net0 _net1 _net2 PMOSFETs_BSP315",
+      "nodes": [
+        "0",
+        "g",
+        "d",
+        "s"
+      ],
+      "definition": [
+        ".SUBCKT PMOSFETs_BSP315  gnd  _net1 _net3 _net2",
+        "LLS _net5 _net2 7N",
+        "LLD _net102 _net3 5N",
+        "RRG _net4 _net95 5.5M",
+        "RRS _net5 _net76 252M",
+        "DD315 _net102 _net76 DMOD_D315",
+        ".MODEL DMOD_D315 D(Cj0=300p Rs=20m Tt=100n Is=300p Bv=50 N=1 M=0.5 Vj=0.7)",
+        "MM315 _net102 _net95 _net76 _net76 MMOD_M315",
+        ".MODEL MMOD_M315 PMOS(Vt0=-1.246 Kp=0.37 Is=1e-14 Lambda=0 Gamma=0 Phi=0.6)",
+        "MM2 _net11 _net102 _net8 _net8 MMOD_M2",
+        ".MODEL MMOD_M2 PMOS(Vt0=-0.001 Kp=5 Is=1e-14 Lambda=0 Gamma=0 Phi=0.6)",
+        "MM3 _net102 _net11 _net8 _net8 MMOD_M3",
+        ".MODEL MMOD_M3 PMOS(Vt0=-0.001 Kp=5 Is=1e-14 Lambda=0 Gamma=0 Phi=0.6)",
+        "CCOX _net11 _net8 180P",
+        "DDGD _net102 _net8 DMOD_DGD",
+        ".MODEL DMOD_DGD D(Cj0=527p M=0.605 Vj=0.913 Is=1e-15 N=1)",
+        "CCGS _net76 _net95 215P",
+        "VdcVGC _net11 _net95 DC -20",
+        "LLG _net4 _net1 7N",
+        ".ENDS"
+      ]
+    }
+  ]
+}

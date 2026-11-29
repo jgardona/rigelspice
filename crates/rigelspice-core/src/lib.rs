@@ -4,7 +4,7 @@
 //! graphical user interface: the schematic model, connectivity extraction, ngspice netlist
 //! generation and import, the document file format, pre-simulation checks, the simulator port
 //! with its ngspice child-process adapter, the ngspice raw file reader, signal units and math,
-//! plot measurements, spectra and data export.
+//! plot measurements, spectra, data export and the component model library.
 //!
 //! The crate deliberately has no dependency on any GUI toolkit, so the compiler enforces that the
 //! domain does not depend on the user interface.
@@ -15,6 +15,7 @@ pub mod document;
 pub mod export;
 pub mod geometry;
 pub mod history;
+pub mod library;
 pub mod measure;
 pub mod netlist;
 pub mod painting;

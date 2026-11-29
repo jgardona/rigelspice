@@ -1,0 +1,41 @@
+{
+  "library": "Z-Diodes",
+  "parts": [
+    {
+      "name": "BZT52C10T",
+      "element": "XP3166 0 _net0 _net1 Z_Diodes_BZT52C10T",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "definition": [
+        ".SUBCKT Z_Diodes_BZT52C10T  gnd  _net1 _net2",
+        "DD1 _net2 _net1 DMOD_D1",
+        ".MODEL DMOD_D1 D(Is=20.6p Rs=1.22 N=1.1 Cj0=45.6p Vj=0.75 M=0.33 Tt=50.1n)",
+        "DDZ _net1 _net3 DMOD_DZ",
+        ".MODEL DMOD_DZ D(Is=4.12f Rs=4.6 N=2.97 M=0.5 Cj0=1e-14 Vj=0.7)",
+        "VdcVZ _net3 _net2 DC 7.84",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BZT52C10S",
+      "element": "XP3167 0 _net0 _net1 Z_Diodes_BZT52C10S",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "definition": [
+        ".SUBCKT Z_Diodes_BZT52C10S  gnd  _net1 _net2",
+        "DD1 _net2 _net1 DMOD_D1",
+        ".MODEL DMOD_D1 D(Is=8.24p Rs=30.4 N=1.1 Cj0=47.6p Vj=0.75 M=0.33 Tt=50.1n)",
+        "DDZ _net1 _net3 DMOD_DZ",
+        ".MODEL DMOD_DZ D(Is=1.65f Rs=4.6 N=2.97 M=0.5 Cj0=1e-14 Vj=0.7)",
+        "VdcVZ _net3 _net2 DC 7.76",
+        ".ENDS"
+      ]
+    }
+  ]
+}

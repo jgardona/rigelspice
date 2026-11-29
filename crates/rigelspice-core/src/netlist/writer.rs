@@ -6,12 +6,15 @@ use thiserror::Error;
 
 use crate::connectivity::Connectivity;
 use crate::geometry::GridPoint;
+use crate::schematic::component::OpAmpModel;
 use crate::schematic::{
     Component, ComponentParams, Designator, Schematic, TextBlockId, TextOrigin,
 };
 use crate::units::Value;
 
+use super::elements::{part_element_line, part_element_name};
 use super::names::{DefinedNames, NameAllocator};
+use super::parts::{self, PartSection, PartUse};
 
 /// Errors of strict netlist generation.
 #[derive(Clone, Debug, PartialEq, Eq, Error)]
@@ -41,6 +44,8 @@ pub struct ElementLine {
     pub designator: String,
     /// The full ngspice line.
     pub line: String,
+    /// How the line refers to a library part, for a component that uses one.
+    pub part: Option<PartUse>,
 }
 
 /// The lines contributed by one text block.
@@ -65,6 +70,8 @@ pub struct Netlist {
     pub elements: Vec<ElementLine>,
     /// Definitions that components need: switch models, then device models, then subcircuits.
     pub definitions: Vec<String>,
+    /// The definitions of the library parts in use, once each, in the order of their names.
+    pub parts: Vec<PartSection>,
     /// Text block sections in reading order.
     pub text_sections: Vec<TextSection>,
     /// Non-fatal remarks (for example text dropped after `.end`).
@@ -81,7 +88,8 @@ impl Netlist {
             out.push_str(&e.line);
             out.push('\n');
         }
-        for definition in &self.definitions {
+        let parts = self.parts.iter().flat_map(|section| &section.lines);
+        for definition in self.definitions.iter().chain(parts) {
             out.push_str(definition);
             out.push('\n');
         }
@@ -191,6 +199,13 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
 
     let defined = DefinedNames::of(s);
     let mut names = NameAllocator::new(s);
+    let (sections, mut part_uses) = parts::assign(s, &components, &defined);
+    for section in &sections {
+        names.reserve(&section.name);
+    }
+    for part_use in part_uses.values() {
+        names.reserve(&part_use.element);
+    }
     let mut elements = Vec::new();
     let mut switch_models = Vec::new();
     let mut device_models = Vec::new();
@@ -206,10 +221,25 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
                     .map_or_else(|| format!("_unconnected_{designator}_{i}"), str::to_owned)
             })
             .collect();
+        if let (Some(part), Some(part_use)) = (c.params.library_part(), part_uses.remove(&c.id)) {
+            let line = part_element_line(
+                &part_use.element,
+                |terminal| node_of(&c.params, &nodes, terminal),
+                part,
+                &part_use.definition,
+            );
+            elements.push(ElementLine {
+                designator,
+                line,
+                part: Some(part_use),
+            });
+            continue;
+        }
         let lines = component_lines(&designator, &nodes, &c.params, &defined, &mut names);
         elements.extend(lines.elements.into_iter().map(|line| ElementLine {
             designator: designator.clone(),
             line,
+            part: None,
         }));
         switch_models.extend(lines.switch_model);
         device_models.extend(lines.device_model);
@@ -256,6 +286,7 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
         },
         elements,
         definitions,
+        parts: sections,
         text_sections,
         warnings,
     }
@@ -317,6 +348,17 @@ fn function(name: &str, args: &[&Value]) -> String {
     format!(" {name}({space}{})", args.join(" "))
 }
 
+/// The node connected to the terminal `terminal` of a component whose terminal nodes are
+/// `nodes`.
+fn node_of(params: &ComponentParams, nodes: &[String], terminal: &str) -> String {
+    params
+        .terminals()
+        .iter()
+        .zip(nodes)
+        .find(|(t, _)| t.name == terminal)
+        .map_or_else(|| "0".to_owned(), |(_, node)| node.clone())
+}
+
 /// The netlist lines of one component.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct ComponentLines {
@@ -341,7 +383,8 @@ impl ComponentLines {
 
 /// Builds the netlist lines of one component. `defined` holds the names of the text blocks,
 /// which decide how a parameter name is written, and `names` allocates the names of generated
-/// definitions.
+/// definitions. A library part appears under its own name; [`generate`] gives it another one
+/// where a drawing needs that.
 pub fn component_lines(
     designator: &str,
     nodes: &[String],
@@ -350,6 +393,19 @@ pub fn component_lines(
     names: &mut NameAllocator,
 ) -> ComponentLines {
     let n = nodes.join(" ");
+    if let Some(part) = params.library_part() {
+        let element = part_element_name(designator, part);
+        let line = part_element_line(
+            &element,
+            |terminal| node_of(params, nodes, terminal),
+            part,
+            part.model().as_str(),
+        );
+        return ComponentLines {
+            subcircuit: part.definition().to_vec(),
+            ..ComponentLines::element(line)
+        };
+    }
     match params {
         ComponentParams::Resistor(p) => ComponentLines::element(format!(
             "{designator} {n} {}{}{}",
@@ -455,7 +511,9 @@ pub fn component_lines(
         ComponentParams::Ccvs(p) => {
             sensed_lines(designator, nodes, &p.gain.gain, params.sense_name(), names)
         }
-        ComponentParams::OpAmp(p) => {
+        // Written above, with every other library part.
+        ComponentParams::OpAmp(OpAmpModel::Library(_)) => ComponentLines::default(),
+        ComponentParams::OpAmp(OpAmpModel::Ideal(p)) => {
             let subcircuit = names.allocate(&format!("opamp_{designator}"));
             ComponentLines {
                 subcircuit: vec![

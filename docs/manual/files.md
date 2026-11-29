@@ -28,8 +28,12 @@ You may edit values in the element lines with a text editor: RigelSpice reads th
 Connections come from the drawing, so node names in element lines are written again on the next
 save.
 
-Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later, and a circuit
-with paintings needs version 0.3 or later.
+A part chosen from the [model library](model-library.md) is stored in the file with its definition,
+so the file needs no library to open or to run.
+
+Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later, a circuit with
+paintings needs version 0.3 or later, and a circuit with library parts needs version 0.4 or later.
+Earlier versions refuse such a file instead of opening it incompletely.
 
 ## Importing a netlist
 

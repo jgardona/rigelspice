@@ -4,6 +4,8 @@
 //! `../qucs_s/qucs/components/{resistor,capacitor,inductor,volt_dc,volt_ac,switch,ground}.cpp`;
 //! names and syntax follow the ngspice manual.
 
+use std::sync::Arc;
+
 use crate::geometry::GridPoint;
 use crate::schematic::Designator;
 use crate::units::Value;
@@ -137,6 +139,27 @@ impl ComponentKind {
             ComponentKind::Npn | ComponentKind::Pnp => Some('Q'),
             ComponentKind::Nmos | ComponentKind::Pmos => Some('M'),
         }
+    }
+
+    /// The symbol of the library parts that describe this kind, if there are any.
+    pub fn part_symbol(self) -> Option<PartSymbol> {
+        match self {
+            ComponentKind::Diode => Some(PartSymbol::Diode),
+            ComponentKind::ZenerDiode => Some(PartSymbol::Zener),
+            ComponentKind::SchottkyDiode => Some(PartSymbol::Schottky),
+            ComponentKind::Led => Some(PartSymbol::Led),
+            ComponentKind::Npn => Some(PartSymbol::Npn),
+            ComponentKind::Pnp => Some(PartSymbol::Pnp),
+            ComponentKind::Nmos => Some(PartSymbol::Nmos),
+            ComponentKind::Pmos => Some(PartSymbol::Pmos),
+            ComponentKind::OpAmp => Some(PartSymbol::OpAmp),
+            _ => None,
+        }
+    }
+
+    /// Whether the parameter popup offers library parts for this kind.
+    pub fn offers_library_parts(self) -> bool {
+        self.part_symbol().is_some()
     }
 
     /// Returns a human-readable name.
@@ -296,13 +319,15 @@ macro_rules! param_struct {
 }
 
 mod controlled;
+mod library_part;
 mod passive;
 mod semiconductor;
 mod source;
 
 pub use controlled::{
-    CurrentGain, OpAmpParams, SensedParams, Transresistance, VccsParams, VcvsParams,
+    CurrentGain, OpAmpModel, OpAmpParams, SensedParams, Transresistance, VccsParams, VcvsParams,
 };
+pub use library_part::{LibraryPart, PartError, PartFields, PartForm, PartNode, PartSymbol};
 pub use passive::{
     CapacitorParams, CurrentSwitchParams, InductorParams, ResistorParams, SwitchState,
     VoltageSwitchParams,
@@ -371,8 +396,8 @@ pub enum ComponentParams {
     Cccs(SensedParams<CurrentGain>),
     /// Current-controlled voltage source parameters.
     Ccvs(SensedParams<Transresistance>),
-    /// Op-amp parameters.
-    OpAmp(OpAmpParams),
+    /// Op-amp model.
+    OpAmp(OpAmpModel),
     /// Behavioral voltage source parameters.
     BehavioralVoltageSource(BehavioralParams),
     /// Behavioral current source parameters.
@@ -415,7 +440,7 @@ impl ComponentParams {
             ComponentKind::Vccs => Self::Vccs(VccsParams::default()),
             ComponentKind::Cccs => Self::Cccs(SensedParams::default()),
             ComponentKind::Ccvs => Self::Ccvs(SensedParams::default()),
-            ComponentKind::OpAmp => Self::OpAmp(OpAmpParams::default()),
+            ComponentKind::OpAmp => Self::OpAmp(OpAmpModel::default()),
             ComponentKind::BehavioralVoltageSource => {
                 Self::BehavioralVoltageSource(BehavioralParams::default())
             }
@@ -488,6 +513,14 @@ impl ComponentParams {
             Terminal::new("inn", -2, -1),
             Terminal::new("out", 2, 0),
         ];
+        // The supplies come after the other terminals, whose order a part does not change.
+        const SUPPLIED_OPAMP: [Terminal; 5] = [
+            OPAMP[0],
+            OPAMP[1],
+            OPAMP[2],
+            Terminal::new("vp", 0, -2),
+            Terminal::new("vn", 0, 2),
+        ];
         const MOSFET: [Terminal; 4] = [
             Terminal::new("d", 0, -2),
             Terminal::new("g", -2, 0),
@@ -507,7 +540,8 @@ impl ComponentParams {
             | Self::BehavioralVoltageSource(_)
             | Self::BehavioralCurrentSource(_) => &TWO_V,
             Self::Vcvs(_) | Self::Vccs(_) | Self::Cccs(_) | Self::Ccvs(_) => &CONTROLLED,
-            Self::OpAmp(_) => &OPAMP,
+            Self::OpAmp(OpAmpModel::Ideal(_)) => &OPAMP,
+            Self::OpAmp(OpAmpModel::Library(_)) => &SUPPLIED_OPAMP,
             Self::VoltageSwitch(..) => &SWITCH,
             Self::CurrentSwitch(..) => &TWO_H,
             Self::Ground => &GROUND,
@@ -531,7 +565,8 @@ impl ComponentParams {
             Self::Vccs(_) => VccsParams::META,
             Self::Cccs(_) => CurrentGain::META,
             Self::Ccvs(_) => Transresistance::META,
-            Self::OpAmp(_) => OpAmpParams::META,
+            Self::OpAmp(OpAmpModel::Ideal(_)) => OpAmpParams::META,
+            Self::OpAmp(OpAmpModel::Library(_)) => &[],
             Self::BehavioralVoltageSource(_) | Self::BehavioralCurrentSource(_) => {
                 BehavioralParams::META
             }
@@ -542,7 +577,11 @@ impl ComponentParams {
             Self::ZenerDiode(m) => m.meta(),
             Self::Npn(m) | Self::Pnp(m) => m.meta(),
             Self::Nmos(p) | Self::Pmos(p) => {
-                return [MosInstanceParams::META, p.model.meta()].concat();
+                // A library part fixes the geometry.
+                return match p.model {
+                    DeviceModel::Library(_) => Vec::new(),
+                    _ => [MosInstanceParams::META, p.model.meta()].concat(),
+                };
             }
         };
         meta.to_vec()
@@ -562,7 +601,8 @@ impl ComponentParams {
             Self::Vccs(p) => p.values(),
             Self::Cccs(p) => p.gain.values(),
             Self::Ccvs(p) => p.gain.values(),
-            Self::OpAmp(p) => p.values(),
+            Self::OpAmp(OpAmpModel::Ideal(p)) => p.values(),
+            Self::OpAmp(OpAmpModel::Library(_)) => Vec::new(),
             Self::BehavioralVoltageSource(p) | Self::BehavioralCurrentSource(p) => p.values(),
             Self::VoltageSwitch(p, _) => p.values(),
             Self::CurrentSwitch(p, _) => p.values(),
@@ -571,6 +611,9 @@ impl ComponentParams {
             Self::ZenerDiode(m) => m.values(),
             Self::Npn(m) | Self::Pnp(m) => m.values(),
             Self::Nmos(p) | Self::Pmos(p) => {
+                if p.model.library_part().is_some() {
+                    return Vec::new();
+                }
                 let mut values = p.instance.values();
                 values.extend(p.model.values());
                 values
@@ -592,7 +635,8 @@ impl ComponentParams {
             Self::Vccs(p) => p.values_mut(),
             Self::Cccs(p) => p.gain.values_mut(),
             Self::Ccvs(p) => p.gain.values_mut(),
-            Self::OpAmp(p) => p.values_mut(),
+            Self::OpAmp(OpAmpModel::Ideal(p)) => p.values_mut(),
+            Self::OpAmp(OpAmpModel::Library(_)) => Vec::new(),
             Self::BehavioralVoltageSource(p) | Self::BehavioralCurrentSource(p) => p.values_mut(),
             Self::VoltageSwitch(p, _) => p.values_mut(),
             Self::CurrentSwitch(p, _) => p.values_mut(),
@@ -601,6 +645,9 @@ impl ComponentParams {
             Self::ZenerDiode(m) => m.values_mut(),
             Self::Npn(m) | Self::Pnp(m) => m.values_mut(),
             Self::Nmos(p) | Self::Pmos(p) => {
+                if p.model.library_part().is_some() {
+                    return Vec::new();
+                }
                 let mut values = p.instance.values_mut();
                 values.extend(p.model.values_mut());
                 values
@@ -633,8 +680,53 @@ impl ComponentParams {
         }
     }
 
+    /// The library part a component uses.
+    pub fn library_part(&self) -> Option<&Arc<LibraryPart>> {
+        match self {
+            Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.library_part(),
+            Self::ZenerDiode(m) => m.library_part(),
+            Self::Npn(m) | Self::Pnp(m) => m.library_part(),
+            Self::Nmos(p) | Self::Pmos(p) => p.model.library_part(),
+            Self::OpAmp(OpAmpModel::Library(part)) => Some(part),
+            _ => None,
+        }
+    }
+
+    /// Gives a semiconductor or an op-amp a part of the model library. A MOS transistor then has
+    /// no bulk terminal, and an op-amp gains its supply terminals.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`PartError::WrongSymbol`] when the part is not of this kind's symbol; the
+    /// parameters are then unchanged.
+    pub fn set_library_part(&mut self, part: Arc<LibraryPart>) -> Result<(), PartError> {
+        let kind = self.kind();
+        let wrong = PartError::WrongSymbol {
+            part: part.symbol().as_str(),
+            component: kind.display_name(),
+        };
+        if kind.part_symbol() != Some(part.symbol()) {
+            return Err(wrong);
+        }
+        match self {
+            Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => {
+                *m = DeviceModel::Library(part);
+            }
+            Self::ZenerDiode(m) => *m = DeviceModel::Library(part),
+            Self::Npn(m) | Self::Pnp(m) => *m = DeviceModel::Library(part),
+            Self::Nmos(p) | Self::Pmos(p) => {
+                p.model = DeviceModel::Library(part);
+                p.bulk_exposed = false;
+            }
+            Self::OpAmp(m) => *m = OpAmpModel::Library(part),
+            _ => return Err(wrong),
+        }
+        Ok(())
+    }
+
     /// Makes a semiconductor refer to an external model, or returns it to the default built-in
-    /// model with `None`. A built-in model is kept by `None`. Other kinds are not affected.
+    /// model with `None`. A built-in model is kept by `None`. `None` also returns an op-amp with
+    /// a library part to the default ideal one. Other kinds are not affected.
     pub fn set_external_model(&mut self, name: Option<ModelName>) {
         let default = Self::defaults(self.kind());
         match (self, default) {
@@ -646,6 +738,7 @@ impl ComponentParams {
             (Self::Nmos(p), Self::Nmos(d)) | (Self::Pmos(p), Self::Pmos(d)) => {
                 p.model.choose(name, d.model);
             }
+            (Self::OpAmp(m @ OpAmpModel::Library(_)), Self::OpAmp(d)) if name.is_none() => *m = d,
             _ => {}
         }
     }
@@ -661,17 +754,23 @@ impl ComponentParams {
         }
     }
 
-    /// Whether a MOS transistor shows its bulk terminal; `None` for other kinds.
+    /// Whether a MOS transistor shows its bulk terminal; `None` for other kinds and for a
+    /// transistor with a library part, which has no such terminal.
     pub fn bulk_exposed(&self) -> Option<bool> {
         match self {
-            Self::Nmos(p) | Self::Pmos(p) => Some(p.bulk_exposed),
+            Self::Nmos(p) | Self::Pmos(p) if p.model.library_part().is_none() => {
+                Some(p.bulk_exposed)
+            }
             _ => None,
         }
     }
 
-    /// Shows or hides the bulk terminal. Has no effect on other kinds.
+    /// Shows or hides the bulk terminal. Has no effect on other kinds, nor on a transistor with
+    /// a library part.
     pub fn set_bulk_exposed(&mut self, exposed: bool) {
-        if let Self::Nmos(p) | Self::Pmos(p) = self {
+        if let Self::Nmos(p) | Self::Pmos(p) = self
+            && p.model.library_part().is_none()
+        {
             p.bulk_exposed = exposed;
         }
     }
@@ -776,7 +875,8 @@ impl ComponentParams {
             Self::Vccs(p) => format!("Gain {}", p.gain),
             Self::Cccs(p) => format!("Gain {}", p.gain.gain),
             Self::Ccvs(p) => format!("Gain {}", p.gain.gain),
-            Self::OpAmp(p) => format!("A={}", p.gain),
+            Self::OpAmp(OpAmpModel::Ideal(p)) => format!("A={}", p.gain),
+            Self::OpAmp(OpAmpModel::Library(part)) => part.name().to_owned(),
             Self::BehavioralVoltageSource(p) => shorten(&format!("V={}", p.expr)),
             Self::BehavioralCurrentSource(p) => shorten(&format!("I={}", p.expr)),
             Self::VoltageSwitch(p, s) => format!("Vt={} {}", p.vt, s.keyword()),
@@ -793,8 +893,11 @@ impl ComponentParams {
         }
     }
 
-    /// The external model name, or `short` for a built-in model.
+    /// The library part's name or the external model name, or `short` for a built-in model.
     fn model_label(&self, short: &str) -> String {
+        if let Some(part) = self.library_part() {
+            return part.name().to_owned();
+        }
         self.external_model()
             .map_or_else(|| short.to_owned(), ToString::to_string)
     }

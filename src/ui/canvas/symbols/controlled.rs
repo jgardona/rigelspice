@@ -73,6 +73,14 @@ pub(super) fn ccvs(pen: &Pen<'_>) {
     voltage_output(pen);
 }
 
+/// The supply leads of an op-amp with a library part: from its terminals to the triangle.
+pub(super) fn op_amp_supplies(pen: &Pen<'_>) {
+    // The triangle crosses the vertical axis at this distance from the origin.
+    let edge = 1.7 - 1.7 * 1.2 / 2.5;
+    pen.line((0.0, -2.0), (0.0, -edge));
+    pen.line((0.0, edge), (0.0, 2.0));
+}
+
 /// A triangle with the inverting input at the top.
 pub(super) fn op_amp(pen: &Pen<'_>) {
     pen.polyline(&[(-1.2, -1.7), (1.3, 0.0), (-1.2, 1.7), (-1.2, -1.7)]);

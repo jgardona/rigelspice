@@ -21,8 +21,16 @@ Common causes:
 | an unknown model or subcircuit | define it with `.model`, or `.include` its file; save the circuit first so that relative paths work |
 | a time step that is too small | check switching parts for unrealistic values; give sources non-zero rise and fall times |
 | an undefined parameter | define it with `.param`; write it in braces if an included file defines it |
+| an operating point it cannot find, with a [library part](model-library.md) | check the supplies and the wiring; try another part of the same kind |
 
 **Simulation → Show Netlist** shows exactly what ngspice received.
+
+## A library part does not work as expected
+
+Check that every terminal is wired: a library op-amp needs both supplies, and RigelSpice names the
+unconnected ones before a run. If the popup says that the part differs from the library or is not
+in it, the circuit still uses the definition it was saved with;
+[choose the part again](model-library.md#circuits-that-use-parts) to take the library's.
 
 ## The plot is empty
 
@@ -71,9 +79,10 @@ On KDE Plasma, change your font settings and restart RigelSpice. See
 
 ## Known limits
 
-- The op-amp is linear: no supply rails, output saturation or bandwidth limit.
-- Vendor parts supplied as `.subckt` cannot be assigned to a component; call them from a
-  [text block](text-blocks.md).
+- The built-in op-amp is linear: no supply rails, output saturation or bandwidth limit. Use a
+  [library op-amp](model-library.md#op-amps) for those.
+- Parts of your own supplied as `.subckt` cannot be assigned to a component; call them from a
+  [text block](text-blocks.md). The [model library](model-library.md) cannot be extended.
 - A resistance, capacitance or inductance named by a parameter that only an included file defines
   needs braces (`{rload}`).
 - Transformers, JFETs, transmission lines and other elements are written in text blocks.

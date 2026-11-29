@@ -1,0 +1,27 @@
+{
+  "library": "Varactor",
+  "parts": [
+    {
+      "name": "BB112",
+      "element": "DP3129 _net7400 _net7399 DMOD_P3129 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P3129 D (Is=1E-14 N=1 Cj0=2.324N M=0.9 Vj=0.75 Fc=0.5 Rs=1.4 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB212",
+      "element": "DP3130 _net7402 _net7401 DMOD_P3130 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P3130 D (Is=1E-14 N=1 Cj0=7.202E-10 M=0.9 Vj=0.1 Fc=0.5 Rs=2.5 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

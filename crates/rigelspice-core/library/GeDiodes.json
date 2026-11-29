@@ -1,0 +1,82 @@
+{
+  "library": "GeDiodes",
+  "source": "library/GeDiodes.lib",
+  "parts": [
+    {
+      "name": "OA1154Q",
+      "symbol": "diode",
+      "form": "device",
+      "model": "GeDiodes_OA1154Q",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Tungsram Point Contact Germanium Diode",
+        "50V/30mA",
+        "Author: Zabb Csaba"
+      ],
+      "definition": [
+        ".MODEL GeDiodes_OA1154Q D (Is=15U N=2.7 Cj0=1.3P M=0.333 Vj=0.75 Fc=0.5 Rs=66 Tt=15N Kf=0 Af=1 Bv=50 Ibv=300U Xti=3 Eg=0.67 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "OA1160",
+      "symbol": "diode",
+      "form": "device",
+      "model": "GeDiodes_OA1160",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Tungsram Point Contact Germanium Diode",
+        "15V/5mA (Ip=25ma)",
+        "Author: Zabb Csaba"
+      ],
+      "definition": [
+        ".MODEL GeDiodes_OA1160 D (Is=2.5U N=1.5 Cj0=0.8P M=0.333 Vj=0.4 Fc=0.5 Rs=68 Tt=5N Kf=0 Af=1 Bv=15 Ibv=100U Xti=3 Eg=0.67 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "OA1172",
+      "symbol": "diode",
+      "form": "device",
+      "model": "GeDiodes_OA1172",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Tungsram Point Contact Germanium Diode",
+        "30V/10mA",
+        "Author: Zabb Csaba"
+      ],
+      "definition": [
+        ".MODEL GeDiodes_OA1172 D (Is=9.3U N=2.35 Cj0=1.3P M=0.333 Vj=0.75 Fc=0.5 Rs=45 Tt=12N Kf=0 Af=1 Bv=30 Ibv=100U Xti=3 Eg=0.67 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "OA1180A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "GeDiodes_OA1180A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Tungsram Gold Bond Germanium Diode",
+        "30V/120ma (Ip=400mA)",
+        "Author: Zabb Csabai"
+      ],
+      "definition": [
+        ".MODEL GeDiodes_OA1180A D (Is=4.7U N=1.75 Cj0=8P M=0.333 Vj=0.8 Fc=0.5 Rs=0.9 Tt=70N Kf=0 Af=1 Bv=30 Ibv=100U Xti=3 Eg=0.67 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

@@ -287,10 +287,10 @@ fn saving_writes_version_2() {
 #[test]
 fn newer_version_is_rejected_naming_it() {
     let dir = TempDir::new("version");
-    let path = dir.path().join("v4.cir");
+    let path = dir.path().join("v5.cir");
     std::fs::write(
         &path,
-        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":4}\n.end\n",
+        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":5}\n.end\n",
     )
     .unwrap();
     let err = load(&path).unwrap_err();
@@ -298,11 +298,11 @@ fn newer_version_is_rejected_naming_it() {
         err,
         DocumentIoError::Format {
             path: path.clone(),
-            source: FormatError::UnsupportedVersion { found: 4 }
+            source: FormatError::UnsupportedVersion { found: 5 }
         }
     );
-    assert!(err.to_string().contains("version 4"));
-    assert!(err.to_string().contains("v4.cir"));
+    assert!(err.to_string().contains("version 5"));
+    assert!(err.to_string().contains("v5.cir"));
 }
 
 #[test]

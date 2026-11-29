@@ -60,6 +60,23 @@ A changed thumbnail must also be published by the maintainer on GitHub: reposito
 General → Social preview → Edit → Upload an image**, with `assets/identity/thumbnail.png`. Tell
 the maintainer whenever it changes.
 
+## Generating the model library
+
+The files in `crates/rigelspice-core/library/` and
+`crates/rigelspice-core/tests/data/library_reference/` are generated; do not edit them. They are
+committed, so that building and testing need no Qucs-S. To generate them again from the Qucs-S
+libraries, with a built `qucs-s` and ngspice:
+
+```sh
+cargo run --release -p rigelspice-core --example model_library -- \
+    --qucs-lib ../qucs_s/library --qucs-s <path to qucs-s>
+```
+
+A second run changes nothing. Review the differences, then run `cargo test --all-features`, whose
+tests state the number of parts and the corrected values. The rules are in
+[specs/010-qucs-component-library/](../specs/010-qucs-component-library/research.md); a part with
+unclear terms needs the maintainer's approval, recorded in that feature's plan.
+
 ## What the tests catch
 
 `cargo test` fails when:

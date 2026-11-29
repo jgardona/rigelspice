@@ -1,21 +1,26 @@
 //! The parameter popup (FR-012 to FR-015).
 
 use std::collections::HashMap;
+use std::sync::Arc;
 
 use eframe::egui::containers::menu::MenuButton;
 use eframe::egui::{self, Color32, Role, TextWrapMode, Ui, WidgetInfo};
 use rigelspice_core::document::Document;
+use rigelspice_core::library::{ModelLibrary, PartStatus};
+use rigelspice_core::netlist::generate_lenient;
 use rigelspice_core::schematic::edit::set_component;
 use rigelspice_core::schematic::validate::{
     FieldError, validate_designator, validate_model_name, validate_params,
 };
 use rigelspice_core::schematic::{
-    ComponentId, ComponentKind, ComponentParams, Designator, FieldKind, ModelName, PwlPoint,
-    Schematic, SwitchState,
+    ComponentId, ComponentKind, ComponentParams, Designator, FieldKind, LibraryPart, ModelName,
+    PwlPoint, Schematic, SwitchState,
 };
 use rigelspice_core::units::Value;
 
 use super::modal::{self, DialogSize};
+use super::model_window::{self, ModelText};
+use super::part_picker::{self, PickerState};
 
 const ERROR: Color32 = Color32::from_rgb(220, 60, 60);
 /// The widest line of an error message in points.
@@ -37,8 +42,14 @@ pub struct ParamDialog {
     pub state: SwitchState,
     /// Whether the model is external (semiconductors only).
     pub external: bool,
-    /// Name typed for the external model.
+    /// Name typed for the external model, or the definition name of the chosen part.
     pub model_name: String,
+    /// The library part chosen as external model.
+    pub part: Option<Arc<LibraryPart>>,
+    /// The list of library parts.
+    pub picker: PickerState,
+    /// What the model window shows, while it is open.
+    pub viewing: Option<ModelText>,
     /// Whether the bulk terminal is exposed (MOS transistors only).
     pub bulk_exposed: bool,
     /// Time and value texts of the points (piecewise-linear sources only).
@@ -71,14 +82,25 @@ impl ParamDialog {
             .map(|(m, default)| c.params.get(m.key).unwrap_or(default).to_string())
             .collect();
         let external = c.params.external_model();
+        let part = c.params.library_part().cloned();
+        let mut picker = PickerState::default();
+        if let Some(part) = &part {
+            picker.reveal(part);
+        }
         Some(Self {
             id,
             kind: c.kind(),
             designator,
             values,
             state: c.params.switch_state().unwrap_or_default(),
-            external: external.is_some(),
-            model_name: external.map(ToString::to_string).unwrap_or_default(),
+            external: external.is_some() || part.is_some(),
+            model_name: external
+                .or_else(|| part.as_ref().map(|p| p.model()))
+                .map(ToString::to_string)
+                .unwrap_or_default(),
+            part,
+            picker,
+            viewing: None,
             bulk_exposed: c.params.bulk_exposed().unwrap_or(false),
             points: c
                 .params
@@ -110,7 +132,19 @@ impl ParamDialog {
         if !self.external {
             return (p, None);
         }
-        match validate_model_name(&self.model_name) {
+        if let Some(part) = &self.part
+            && p.set_library_part(Arc::clone(part)).is_ok()
+        {
+            return (p, None);
+        }
+        // An op-amp takes parts only; it has no model that could be named.
+        let unnamed = self.kind == ComponentKind::OpAmp || self.model_name.trim().is_empty();
+        let name = if self.kind.offers_library_parts() && unnamed {
+            Err(FieldError::NoModelChosen)
+        } else {
+            validate_model_name(&self.model_name)
+        };
+        match name {
             Ok(name) => {
                 p.set_external_model(Some(name));
                 (p, None)
@@ -143,6 +177,37 @@ impl ParamDialog {
             errors.insert("designator", e);
         }
         errors
+    }
+
+    /// What the model window shows of the chosen part: its code as the netlist of the circuit
+    /// with this edit would hold it. `None` without a part.
+    fn model_text(&self, s: &Schematic, library: Option<&ModelLibrary>) -> Option<ModelText> {
+        let part = self.part.as_deref()?;
+        let mut draft = s.clone();
+        let designator = draft.component(self.id)?.designator.clone();
+        set_component(&mut draft, self.id, designator.clone(), self.params());
+        let netlist = generate_lenient(&draft);
+        let definition = netlist
+            .elements
+            .iter()
+            .filter(|e| {
+                designator
+                    .as_ref()
+                    .is_some_and(|d| e.designator == d.as_str())
+            })
+            .find_map(|e| e.part.as_ref())
+            .map(|used| &used.definition)?;
+        let section = netlist.parts.iter().find(|p| p.name == *definition)?;
+        let spice = section.lines.join("\n");
+        let entry = library.and_then(|l| l.entry(part.library(), part.name()));
+        // A correction belongs to the saved definition only while the library has the same.
+        let current = entry.filter(|e| *e.part == *part);
+        Some(ModelText {
+            title: format!("{} / {}", part.library(), part.name()),
+            description: entry.map(|e| e.description.clone()).unwrap_or_default(),
+            correction: current.and_then(|e| e.correction.clone()),
+            spice,
+        })
     }
 
     /// Applies the edit as one undo step. Returns `false` when validation fails.
@@ -210,8 +275,98 @@ fn points_table(ui: &mut Ui, points: &mut Vec<(String, String)>) {
     }
 }
 
-/// Shows the popup as a modal window.
-pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -> ParamOutcome {
+/// The chosen part: its name and library, its description and, when it is not as the library
+/// has it, a note saying so.
+fn part_info(ui: &mut Ui, library: Option<&ModelLibrary>, part: &LibraryPart) {
+    ui.scope(|ui| {
+        ui.set_max_width(part_picker::WIDTH);
+        ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+        ui.strong(format!("{} · {}", part.name(), part.library()));
+        let Some(library) = library else {
+            return;
+        };
+        if let Some(entry) = library.entry(part.library(), part.name()) {
+            for line in &entry.description {
+                ui.label(line);
+            }
+        }
+        match library.status(part) {
+            PartStatus::Current => {}
+            PartStatus::Differs => {
+                ui.label("The library's part differs from the one saved with this circuit.");
+            }
+            PartStatus::Missing => {
+                ui.label("This part is not in the library; the circuit keeps its own copy.");
+            }
+        }
+    });
+}
+
+/// The rows of an external model: the list of library parts where the kind offers them, the
+/// model name (an op-amp has none to type) and the button that shows the part's code. Returns
+/// `true` when that button is clicked.
+fn external_rows(
+    ui: &mut Ui,
+    dialog: &mut ParamDialog,
+    library: Option<&ModelLibrary>,
+    errors: &HashMap<&'static str, FieldError>,
+) -> bool {
+    let named = dialog.kind != ComponentKind::OpAmp;
+    if let Some(symbol) = dialog
+        .kind
+        .part_symbol()
+        .filter(|_| dialog.kind.offers_library_parts())
+    {
+        ui.label("");
+        ui.vertical(|ui| {
+            let selected = dialog.part.as_deref();
+            if let Some(part) = part_picker::show(ui, &mut dialog.picker, library, symbol, selected)
+            {
+                dialog.model_name = part.model().to_string();
+                dialog.part = Some(part);
+            }
+            if let Some(part) = &dialog.part {
+                part_info(ui, library, part);
+            }
+            if !named {
+                error_line(ui, errors, "model");
+            }
+        });
+        ui.end_row();
+    }
+    if named {
+        let label = ui.label("Model name");
+        ui.vertical(|ui| {
+            let field = ui
+                .add(egui::TextEdit::singleline(&mut dialog.model_name).desired_width(200.0))
+                .labelled_by(label.id)
+                .on_hover_text("name of a .model in a text block or library file");
+            // A typed name is the user's own model, not the part.
+            if field.changed() {
+                dialog.part = None;
+            }
+            error_line(ui, errors, "model");
+        });
+        ui.end_row();
+    }
+    let mut show = false;
+    if dialog.kind.offers_library_parts() {
+        ui.label("");
+        show = ui
+            .add_enabled(dialog.part.is_some(), modal::button("Show model"))
+            .clicked();
+        ui.end_row();
+    }
+    show
+}
+
+/// Shows the popup as a modal window. `library` holds the parts offered, once it has been read.
+pub fn show(
+    ctx: &egui::Context,
+    dialog: &mut ParamDialog,
+    doc: &mut Document,
+    library: Option<&ModelLibrary>,
+) -> ParamOutcome {
     let errors = dialog.errors(&doc.schematic);
     let sources: Vec<String> = doc
         .schematic
@@ -222,9 +377,15 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
         .collect();
     let defaults = ComponentParams::defaults(dialog.kind);
     let meta = defaults.meta();
-    // Rows from here on describe the built-in model.
-    let model_rows = meta.len() - defaults.model_field_count();
+    // Rows from here on are hidden under an external model: the built-in model's, and all of
+    // them for the ideal op-amp. A library part also fixes the geometry of a MOS transistor.
+    let model_rows = if dialog.kind == ComponentKind::OpAmp || dialog.part.is_some() {
+        0
+    } else {
+        meta.len() - defaults.model_field_count()
+    };
     let mut outcome = ParamOutcome::Open;
+    let mut show_model = false;
     let title = format!("{} — {}", dialog.designator, dialog.kind.display_name());
     let body = |ui: &mut Ui, (dialog, _): &mut (&mut ParamDialog, &mut ParamOutcome)| {
         egui::Grid::new("param_grid")
@@ -244,7 +405,7 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                 });
                 ui.end_row();
 
-                if defaults.model_type().is_some() {
+                if defaults.model_type().is_some() || dialog.kind.offers_library_parts() {
                     ui.label("Model");
                     ui.horizontal(|ui| {
                         ui.radio_value(&mut dialog.external, false, "Built-in");
@@ -252,17 +413,7 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                     });
                     ui.end_row();
                     if dialog.external {
-                        let label = ui.label("Model name");
-                        ui.vertical(|ui| {
-                            ui.add(
-                                egui::TextEdit::singleline(&mut dialog.model_name)
-                                    .desired_width(200.0),
-                            )
-                            .labelled_by(label.id)
-                            .on_hover_text("name of a .model in a text block or library file");
-                            error_line(ui, &errors, "model");
-                        });
-                        ui.end_row();
+                        show_model |= external_rows(ui, dialog, library, &errors);
                     }
                 }
 
@@ -333,7 +484,9 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                     ui.end_row();
                 }
 
-                if defaults.bulk_exposed().is_some() {
+                // A library part has no bulk terminal.
+                let from_library = dialog.external && dialog.part.is_some();
+                if defaults.bulk_exposed().is_some() && !from_library {
                     ui.label("Bulk");
                     ui.checkbox(&mut dialog.bulk_exposed, "Expose bulk terminal");
                     ui.end_row();
@@ -358,7 +511,16 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
         body,
         actions,
     );
-    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
+    if show_model {
+        dialog.viewing = dialog.model_text(&doc.schematic, library);
+        // Shown from the next frame, over this one.
+        ctx.request_repaint();
+    } else if let Some(text) = &dialog.viewing
+        && model_window::show(ctx, text)
+    {
+        dialog.viewing = None;
+    }
+    if ctx.input(|i| i.key_pressed(egui::Key::Escape)) && dialog.viewing.is_none() {
         outcome = ParamOutcome::Cancelled;
     }
     if outcome == ParamOutcome::Applied && !dialog.apply(doc) {

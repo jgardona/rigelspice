@@ -26,6 +26,9 @@ pub enum FieldError {
     /// The name of an external device model is empty or malformed.
     #[error("{0}")]
     BadModelName(String),
+    /// An external model is asked for, but neither a library part nor a name is given.
+    #[error("choose a part from the list or type a model name")]
+    NoModelChosen,
     /// A behavioral expression cannot be written to a netlist line.
     #[error("expr: {0}")]
     BadExpression(String),
@@ -63,7 +66,7 @@ impl FieldError {
             FieldError::BadExpression(_) => "expr",
             FieldError::PhaseWithoutMagnitude => "ac_phase",
             FieldError::BadControl(_) => "control",
-            FieldError::BadModelName(_) => "model",
+            FieldError::BadModelName(_) | FieldError::NoModelChosen => "model",
             FieldError::BadDesignator(_) | FieldError::DuplicateDesignator(_) => "designator",
         }
     }

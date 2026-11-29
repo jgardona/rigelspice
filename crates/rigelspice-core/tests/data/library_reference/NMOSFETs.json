@@ -1,0 +1,31 @@
+{
+  "library": "NMOSFETs",
+  "parts": [
+    {
+      "name": "2N3796",
+      "element": "MP1293 _net3569 _net3568 _net3570 _net3570 MMOD_P1293 L=0.0001 W=0.0001 Ad=0 As=0 Pd=0 Ps=0",
+      "nodes": [
+        "d",
+        "g",
+        "s",
+        "s"
+      ],
+      "definition": [
+        ".MODEL MMOD_P1293 NMOS (Vt0=3 Kp=960U Gamma=3.72 Phi=0.75 Lambda=4M Rd=21 Rs=21 Is=10F Ld=0 Tox=1E-07 Cgso=6N Cgdo=5N Cgbo=39N Cbd=13.2P Cbs=15.9P Pb=0.8 Mj=0.46 Fc=0.5 Cjsw=0 Mjsw=0.33 Tpg=1 Uo=600 Rsh=0 Cj=0 Js=0 Kf=0 Af=1 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2N3797",
+      "element": "MP1294 _net3572 _net3571 _net3573 _net3573 MMOD_P1294 L=0.0001 W=0.0001 Ad=0 As=0 Pd=0 Ps=0",
+      "nodes": [
+        "d",
+        "g",
+        "s",
+        "s"
+      ],
+      "definition": [
+        ".MODEL MMOD_P1294 NMOS (Vt0=3 Kp=1.8M Gamma=3.72 Phi=0.75 Lambda=7.5M Rd=21 Rs=21 Is=10F Ld=0 Tox=1E-07 Cgso=6N Cgdo=5N Cgbo=39N Cbd=13.2P Cbs=15.9P Pb=0.8 Mj=0.46 Fc=0.5 Cjsw=0 Mjsw=0.33 Tpg=1 Uo=600 Rsh=0 Cj=0 Js=0 Kf=0 Af=1 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

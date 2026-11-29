@@ -1,0 +1,27 @@
+{
+  "library": "Diodes",
+  "parts": [
+    {
+      "name": "1N4148",
+      "element": "DP1016 _net3031 _net3030 DMOD_P1016 AREA=1.0",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1016 D (Is=222P N=1.65 Cj0=4P M=0.333 Vj=0.7 Fc=0.5 Rs=68.6M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N4148W",
+      "element": "DP1017 _net3033 _net3032 DMOD_P1017 AREA=1.0",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1017 D (Is=10.4N N=2.07 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=51.5M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

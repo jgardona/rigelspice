@@ -1,9 +1,12 @@
-//! Linear controlled sources and the ideal op-amp (feature 002, FR-014 and FR-015).
+//! Linear controlled sources and the op-amp: ideal (feature 002, FR-014 and FR-015) or a part of
+//! the model library (feature 010, FR-013).
+
+use std::sync::Arc;
 
 use crate::schematic::Designator;
 use crate::units::Value;
 
-use super::{FieldKind, ParamMeta};
+use super::{FieldKind, LibraryPart, ParamMeta};
 
 param_struct! {
     /// Voltage-controlled voltage source parameters.
@@ -50,5 +53,20 @@ param_struct! {
         gain: "gain", "Open-loop gain", "100k", true, "open-loop voltage gain";
         input_resistance: "rin", "Input resistance", "10meg", true, "resistance between the inputs in ohms";
         output_resistance: "rout", "Output resistance", "10", true, "series output resistance in ohms";
+    }
+}
+
+/// The model of an op-amp.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum OpAmpModel {
+    /// The ideal op-amp, without supply terminals.
+    Ideal(OpAmpParams),
+    /// A part of the model library, which has positive and negative supply terminals.
+    Library(Arc<LibraryPart>),
+}
+
+impl Default for OpAmpModel {
+    fn default() -> Self {
+        Self::Ideal(OpAmpParams::default())
     }
 }

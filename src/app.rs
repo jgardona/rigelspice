@@ -33,8 +33,10 @@ use crate::ui::theme::TextScale;
 use crate::ui::{component_bar, dock, theme};
 
 mod export;
+pub mod library;
 
 use export::ImageExport;
+use library::LibraryHandle;
 
 /// State of the last simulation, shown in the status bar.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -81,6 +83,10 @@ pub struct RigelApp {
     pub clipboard: ClipboardContent,
     /// Set when the user confirmed leaving the application.
     pub exit_confirmed: bool,
+    /// The component model library, which is read in the background.
+    pub library: LibraryHandle,
+    /// Whether a failure to read the library has been reported.
+    library_error_reported: bool,
     simulator: Box<dyn Simulator>,
     file_dialogs: Box<dyn FileDialogs>,
     web_browser: Box<dyn WebBrowser>,
@@ -120,6 +126,8 @@ impl RigelApp {
             painting_dialog: None,
             clipboard: ClipboardContent::default(),
             exit_confirmed: false,
+            library: LibraryHandle::bundled(),
+            library_error_reported: false,
             simulator,
             file_dialogs,
             web_browser: Box::new(UnavailableBrowser),
@@ -215,6 +223,13 @@ impl RigelApp {
             ctx.request_discard("the theme was installed");
         }
         self.apply_theme(&ctx);
+        self.library.start(&ctx);
+        if !self.library_error_reported
+            && let Some(error) = self.library.error()
+        {
+            self.status_message = Some(format!("The model library cannot be used: {error}"));
+            self.library_error_reported = true;
+        }
         self.handle_close_request(&ctx);
         self.poll_run(&ctx);
         let title = self.window_title();
@@ -305,7 +320,7 @@ impl RigelApp {
         }
 
         if let Some(dlg) = self.param_dialog.as_mut() {
-            match param_dialog::show(&ctx, dlg, &mut self.doc) {
+            match param_dialog::show(&ctx, dlg, &mut self.doc, self.library.get()) {
                 ParamOutcome::Open => {}
                 ParamOutcome::Applied | ParamOutcome::Cancelled => self.param_dialog = None,
             }

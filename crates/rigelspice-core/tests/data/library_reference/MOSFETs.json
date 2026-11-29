@@ -1,0 +1,31 @@
+{
+  "library": "MOSFETs",
+  "parts": [
+    {
+      "name": "BSS123",
+      "element": "MP1284 _net3557 _net3556 _net3558 _net3558 MMOD_P1284 L=0.0001 W=0.0001 Ad=0 As=0 Pd=0 Ps=0",
+      "nodes": [
+        "d",
+        "g",
+        "s",
+        "s"
+      ],
+      "definition": [
+        ".MODEL MMOD_P1284 NMOS (Vt0=1 Kp=6.37M Gamma=1.24 Phi=0.75 Lambda=625U Rd=0.14 Rs=0.14 Is=85F Ld=0 Tox=1E-07 Cgso=36N Cgdo=30N Cgbo=124N Cbd=19.8P Cbs=23.7P Pb=0.8 Mj=0.46 Fc=0.5 Cjsw=0 Mjsw=0.33 Tpg=1 Uo=600 Rsh=0 Cj=0 Js=0 Kf=0 Af=1 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BSS123W",
+      "element": "MP1285 _net3560 _net3559 _net3561 _net3561 MMOD_P1285 L=0.0001 W=0.0001 Ad=0 As=0 Pd=0 Ps=0",
+      "nodes": [
+        "d",
+        "g",
+        "s",
+        "s"
+      ],
+      "definition": [
+        ".MODEL MMOD_P1285 NMOS (Vt0=1.4 Kp=0.805 Gamma=1.74 Phi=0.75 Lambda=41.8U Rd=0.14 Rs=0.14 Is=85F Ld=0 Tox=1E-07 Cgso=24N Cgdo=20N Cgbo=246N Cbd=39.5P Cbs=47.4P Pb=0.8 Mj=0.46 Fc=0.5 Cjsw=0 Mjsw=0.33 Tpg=1 Uo=600 Rsh=0 Cj=0 Js=0 Kf=0 Af=1 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

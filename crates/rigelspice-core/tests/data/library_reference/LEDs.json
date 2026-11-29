@@ -1,0 +1,37 @@
+{
+  "library": "LEDs",
+  "parts": [
+    {
+      "name": "infrared",
+      "element": "XP1279 0 _net0 _net1 LEDs_infrared",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_infrared  gnd  _netC _netA",
+        "DD_IR _netA _netC DMOD_D_IR",
+        ".MODEL DMOD_D_IR D(Is=1e-10 N=3.45 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "red",
+      "element": "XP1280 0 _net0 _net1 LEDs_red",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_red  gnd  _netC _netA",
+        "DD_red _netA _netC DMOD_D_red",
+        ".MODEL DMOD_D_red D(Is=1e-10 N=4.09 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    }
+  ]
+}

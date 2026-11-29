@@ -1,0 +1,121 @@
+{
+  "library": "LEDs",
+  "source": "library/LEDs.lib",
+  "parts": [
+    {
+      "name": "infrared",
+      "symbol": "led",
+      "form": "subcircuit",
+      "model": "LEDs_infrared",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "classical infra-red light emitting diode",
+        "1.7V @ 20mA, U_rev_break = 5V"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_infrared  gnd _netC _netA",
+        "DD_IR _netA _netC DMOD_D_IR",
+        ".MODEL DMOD_D_IR D(Is=1e-10 N=3.45 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "red",
+      "symbol": "led",
+      "form": "subcircuit",
+      "model": "LEDs_red",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "classical red light emitting diode",
+        "2.0V @ 20mA, U_rev_break = 5V"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_red  gnd _netC _netA",
+        "DD_red _netA _netC DMOD_D_red",
+        ".MODEL DMOD_D_red D(Is=1e-10 N=4.09 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "yellow",
+      "symbol": "led",
+      "form": "subcircuit",
+      "model": "LEDs_yellow",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "classical yellow light emitting diode",
+        "2.2V @ 20mA, U_rev_break = 5V"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_yellow  gnd _netC _netA",
+        "DD_yellow _netA _netC DMOD_D_yellow",
+        ".MODEL DMOD_D_yellow D(Is=1e-10 N=4.45 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "green",
+      "symbol": "led",
+      "form": "subcircuit",
+      "model": "LEDs_green",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "classical green light emitting diode",
+        "2.7V @ 20mA, U_rev_break = 5V"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_green  gnd _netC _netA",
+        "DD_green _netA _netC DMOD_D_green",
+        ".MODEL DMOD_D_green D(Is=1e-10 N=5.45 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "blue",
+      "symbol": "led",
+      "form": "subcircuit",
+      "model": "LEDs_blue",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "classical blue light emitting diode",
+        "3.3V @ 20mA, U_rev_break = 5V"
+      ],
+      "definition": [
+        ".SUBCKT LEDs_blue  gnd _netC _netA",
+        "DD_blue _netA _netC DMOD_D_blue",
+        ".MODEL DMOD_D_blue D(Is=1e-10 N=6.68 Cj0=3e-12 M=0.5 Vj=0.7 Fc=0.5 Nr=2.0 Rs=0.1 Tt=4e-6 Temp=26.85 Kf=0.0 Af=1.0 Bv=5 Ibv=10e-6 Xti=3.0 Eg=1.11 Tnom=26.85 Area=1.0)",
+        "RRleak _netA _netC 50E6",
+        ".ENDS"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "library": "BJT_Extended",
+  "parts": [
+    {
+      "name": "KT940A",
+      "element": "QP6 _net1 _net0 _net2 QMOD_P6 AREA=1",
+      "nodes": [
+        "c",
+        "b",
+        "e"
+      ],
+      "definition": [
+        ".MODEL QMOD_P6 npn (Is=400F Nf=1 Nr=1 Ikf=60M Ikr=0 Vaf=200 Var=0 Ise=700P Ne=2 Isc=10F Nc=2 Bf=150 Br=1 Rbm=3 Irb=0.1M Rc=3 Re=0 Rb=30 Cje=50P Vje=0.75 Mje=0.33 Cjc=24P Vjc=0.75 Mjc=0.5 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=2.5N Xtf=2 Vtf=10 Itf=50M Tr=50N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KT361G",
+      "element": "QP7 _net4 _net3 _net5 QMOD_P7 AREA=1",
+      "nodes": [
+        "c",
+        "b",
+        "e"
+      ],
+      "definition": [
+        ".MODEL QMOD_P7 pnp (Is=400F Nf=1 Nr=1 Ikf=70M Ikr=0 Vaf=70 Var=0 Ise=315P Ne=2 Isc=600P Nc=2 Bf=350 Br=5 Rbm=10 Irb=50U Rc=10 Re=0 Rb=100 Cje=20P Vje=0.5 Mje=0.33 Cjc=15P Vjc=0.7 Mjc=0.33 Xcjc=0.5 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=0.3N Xtf=1.1 Vtf=75 Itf=40M Tr=25N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

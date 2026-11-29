@@ -1,0 +1,27 @@
+{
+  "library": "DiodesSchottky",
+  "parts": [
+    {
+      "name": "1N5711",
+      "element": "DP1137 _net3273 _net3272 DMOD_P1137 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1137 D (Is=315N N=2.03 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "1N5711W",
+      "element": "DP1138 _net3275 _net3274 DMOD_P1138 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1138 D (Is=315N N=2.03 Cj0=2P M=0.333 Vj=0.7 Fc=0.5 Rs=2.8 Tt=1.44N Kf=0 Af=1 Bv=70 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

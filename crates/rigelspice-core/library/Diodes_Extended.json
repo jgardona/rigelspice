@@ -1,0 +1,1431 @@
+{
+  "library": "Diodes_Extended",
+  "source": "library/Diodes_Extended.lib",
+  "parts": [
+    {
+      "name": "2D103A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D103A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D103A D (Is=435.9P N=1.676 Cj0=39.43P M=0.3333 Vj=0.75 Fc=0.5 Rs=1.634 Tt=5.771U Ikf=3.808 Kf=0 Af=1 Bv=100.1 Ibv=25.91M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D104A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D104A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D104A D (Is=162N N=2.887 Cj0=29.58P M=0.3333 Vj=0.75 Fc=0.5 Rs=1.031 Tt=5.771U Ikf=1.82 Kf=0 Af=1 Bv=500.2 Ibv=0.2589 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD105B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD105B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD105B D (Is=8.426E-11 N=1.11 Cj0=120P M=0.33 Vj=0.71 Fc=0.5 Rs=0.12 Tt=1.08E-08 Kf=0 Af=1 Bv=400 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D106A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D106A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D106A D (Is=4.154E-26 N=0.522 Cj0=334.3P M=0.3837 Vj=0.75 Fc=0.5 Rs=48.22M Tt=5N Ikf=0.3261 Kf=0 Af=1 Bv=100 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D203A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D203A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D203A D (Is=1.617E-16 N=1 Cj0=500P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=50U Kf=0 Af=1 Bv=420 Ibv=1.5M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D203B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D203B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D203B D (Is=1.617E-16 N=1 Cj0=500P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=50U Kf=0 Af=1 Bv=560 Ibv=1.5M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D203V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D203V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D203V D (Is=1.617E-16 N=1 Cj0=500P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=50U Kf=0 Af=1 Bv=560 Ibv=1.5M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D203G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D203G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D203G D (Is=1.617E-16 N=1 Cj0=500P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=50U Kf=0 Af=1 Bv=700 Ibv=1.5M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D203D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D203D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D203D D (Is=1.617E-16 N=1 Cj0=500P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=50U Kf=0 Af=1 Bv=700 Ibv=1.5M Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD203A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD203A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD203A D (Is=2.98E-09 N=1.52 Cj0=21.2P M=0.28 Vj=0.73 Fc=0.5 Rs=0.0093 Tt=9.09E-07 Kf=0 Af=1 Bv=600 Ibv=1E-10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD204A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD204A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD204A D (Is=4.11E-09 N=1.52 Cj0=31.5P M=0.35 Vj=0.68 Fc=0.5 Rs=0.075 Tt=1.16E-07 Kf=0 Af=1 Bv=400 Ibv=1E-10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD208A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD208A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD208A D (Is=1.81E-10 N=1.31 Cj0=96.3P M=0.38 Vj=0.68 Fc=0.5 Rs=0.12 Tt=2.23E-07 Kf=0 Af=1 Bv=100 Ibv=1E-10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD209A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD209A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD209A D (Is=6.22E-11 N=1.23 Cj0=16.2 M=0.35 Vj=0.68 Fc=0.5 Rs=0.17 Tt=7.21E-07 Kf=0 Af=1 Bv=600 Ibv=1E-10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D212A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D212A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D212A D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0 Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D212B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D212B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D212B D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0 Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D212V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D212V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D212V D (Is=36.89F N=1 Cj0=20P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0 Af=1 Bv=100 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D212G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D212G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D212G D (Is=36.89F N=1 Cj0=20P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0 Af=1 Bv=100 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD212A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD212A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD212A D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0 Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D213A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D213A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D213A D (Is=3.503E-16 N=1 Cj0=61P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=90N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D213B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D213B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D213B D (Is=3.503E-16 N=1 Cj0=61P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=90N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D213V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D213V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D213V D (Is=3.503E-16 N=1 Cj0=61P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=90N Kf=0 Af=1 Bv=100 Ibv=50N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D213G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D213G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D213G D (Is=3.503E-16 N=1 Cj0=61P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=90N Kf=0 Af=1 Bv=100 Ibv=50N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD213A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD213A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD213A D (Is=3.503E-16 N=1 Cj0=61P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=90N Kf=0 Af=1 Bv=200 Ibv=100N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD213B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD213B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD213B D (Is=68.84P N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=43.52M Tt=50.04N Kf=0 Af=1 Bv=280 Ibv=258.6U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD219A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD219A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD219A D (Is=5.76E-08 N=1.12 Cj0=63.1P M=0.33 Vj=0.54 Fc=0.5 Rs=0.003 Tt=1.23E-09 Kf=0 Af=1 Bv=15 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220A D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=400N Kf=0 Af=1 Bv=400 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220B D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=400N Kf=0 Af=1 Bv=600 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220V D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=400N Kf=0 Af=1 Bv=800 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220G D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=400N Kf=0 Af=1 Bv=1000 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220D D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=700N Kf=0 Af=1 Bv=400 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220E",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220E",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220E D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=700N Kf=0 Af=1 Bv=600 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220J",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220J",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220J D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=700N Kf=0 Af=1 Bv=800 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D220I",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D220I",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D220I D (Is=3.385E-19 N=1 Cj0=100P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=700N Kf=0 Af=1 Bv=1000 Ibv=45U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD220A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD220A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD220A D (Is=1.12E-11 N=1.25 Cj0=164.5P M=0.33 Vj=0.65 Fc=0.5 Rs=0.071 Tt=1.23E-09 Kf=0 Af=1 Bv=400 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "237A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_237A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_237A D (Is=4.85E-18 N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=1M Kf=0 Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "237B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_237B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_237B D (Is=4.85E-18 N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=1M Kf=0 Af=1 Bv=400 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "237V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_237V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_237V D (Is=1.617E-18 N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=1M Kf=0 Af=1 Bv=600 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "237E",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_237E",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_237E D (Is=4.85E-18 N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=1M Kf=0 Af=1 Bv=400 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "237G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_237G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_237G D (Is=1.85E-18 N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=1M Kf=0 Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD2997A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD2997A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD2997A D (Is=412.8P N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=6.772M Tt=100.1N Kf=0 Af=1 Bv=280.4 Ibv=0.2586 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D419A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D419A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D419A D (Is=583.7N N=1.499 Cj0=810.5F M=0.5736 Vj=1.553 Fc=0.5 Rs=6.944 Tt=144.3P Ikf=44.68 Kf=0 Af=1 Bv=30.16 Ibv=0.6 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D419B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D419B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D419B D (Is=583.7N N=1.499 Cj0=810.5F M=0.5736 Vj=1.553 Fc=0.5 Rs=6.944 Tt=144.3P Ikf=44.68 Kf=0 Af=1 Bv=60.16 Ibv=0.6007 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D419V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D419V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D419V D (Is=583.7N N=1.499 Cj0=810.5F M=0.5736 Vj=1.553 Fc=0.5 Rs=6.944 Tt=144.3P Ikf=44.68 Kf=0 Af=1 Bv=100.1 Ibv=0.2779 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D420A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D420A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D420A D (Is=17.75P N=1.678 Cj0=807.9F M=0.1321 Vj=0.7477 Fc=0.5 Rs=0.1305 Tt=72.13N Ikf=4.539 Kf=0 Af=1 Bv=35.17 Ibv=0.6487 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D503B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D503B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D503B D (Is=7.9E-13 N=1 Cj0=1.86P M=0.27 Vj=0.77 Fc=0.5 Rs=2.3 Tt=7.19N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD503A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD503A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD503A D (Is=7.92E-13 N=1.11 Cj0=1.45P M=0.27 Vj=0.71 Fc=0.5 Rs=2.3 Tt=2.19N Kf=0 Af=1 Bv=30 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD509A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD509A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD509A D (Is=1.14E-12 N=1.12 Cj0=2.15P M=0.33 Vj=0.71 Fc=0.5 Rs=2.1 Tt=3.25N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D510A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D510A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D510A D (Is=6.467E-19 N=1 Cj0=1P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=4P Kf=0 Af=1 Bv=15 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD513A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD513A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD513A D (Is=5.68E-13 N=1.11 Cj0=1.81P M=0.31 Vj=0.69 Fc=0.5 Rs=1.6 Tt=0.85N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD520A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD520A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD520A D (Is=6.18E-13 N=1.12 Cj0=2.35P M=0.33 Vj=0.68 Fc=0.5 Rs=6.3 Tt=1.44N Kf=0 Af=1 Bv=15 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D521A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D521A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D521A D (Is=1.15E-13 N=1 Cj0=2.25P M=0.26 Vj=0.68 Fc=0.5 Rs=3.21 Tt=3.12N Kf=0 Af=1 Bv=75 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D522A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D522A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D522A D (Is=2.27E-13 N=1 Cj0=2.42P M=0.25 Vj=0.68 Fc=0.5 Rs=1.17 Tt=2.38N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2D522B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2D522B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2D522B D (Is=3.385E-20 N=1 Cj0=4P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=4P Kf=0 Af=1 Bv=50 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD522A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD522A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD522A D (Is=2.27E-13 N=1.1 Cj0=1.83P M=0.25 Vj=0.68 Fc=0.5 Rs=1.17 Tt=2.38N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD522B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD522B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD522B D (Is=3.385E-20 N=1 Cj0=4P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=4P Kf=0 Af=1 Bv=30 Ibv=2U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "814A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_814A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_814A D (Is=3.92E-13 N=1.19 Cj0=41.15P M=0.41 Vj=0.73 Fc=0.5 Rs=1.25 Tt=49.11N Kf=0 Af=1 Bv=8 Ibv=0.5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "814B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_814B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_814B D (Is=3.92E-13 N=1.19 Cj0=38.39P M=0.45 Vj=0.76 Fc=0.5 Rs=1.54 Tt=58.13N Kf=0 Af=1 Bv=9 Ibv=0.5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "814V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_814V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_814V D (Is=5.232E-13 N=1.26 Cj0=37.56P M=0.43 Vj=0.76 Fc=0.5 Rs=2.5 Tt=58.34N Kf=0 Af=1 Bv=10 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "814G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_814G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_814G D (Is=1.067E-13 N=1.12 Cj0=28.08P M=0.43 Vj=0.75 Fc=0.5 Rs=3.4 Tt=68.87N Kf=0 Af=1 Bv=11 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "814D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_814D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_814D D (Is=5.235E-13 N=1.17 Cj0=29.15P M=0.41 Vj=0.71 Fc=0.5 Rs=3.8 Tt=59.96N Kf=0 Af=1 Bv=13 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815A D (Is=1.221E-12 N=1.67 Cj0=73.15P M=0.37 Vj=0.78 Fc=0.5 Rs=0.24 Tt=389.8N Kf=0 Af=1 Bv=5.6 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815B D (Is=4.173E-13 N=1.22 Cj0=88.12P M=0.36 Vj=0.78 Fc=0.5 Rs=0.27 Tt=236.4N Kf=0 Af=1 Bv=6.8 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815V D (Is=5.225E-11 N=1.84 Cj0=76.32P M=0.31 Vj=0.73 Fc=0.5 Rs=0.35 Tt=245.24N Kf=0 Af=1 Bv=8.2 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815G D (Is=9.373E-11 N=1.55 Cj0=63.6P M=0.38 Vj=0.71 Fc=0.5 Rs=0.6 Tt=250.97N Kf=0 Af=1 Bv=10 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815D D (Is=5.227E-11 N=1.46 Cj0=73.31P M=0.39 Vj=0.74 Fc=0.5 Rs=0.7 Tt=217.3N Kf=0 Af=1 Bv=12 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815E",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815E",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815E D (Is=4.646E-11 N=1.39 Cj0=72.86P M=0.39 Vj=0.78 Fc=0.5 Rs=0.9 Tt=118.9N Kf=0 Af=1 Bv=15 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "815J",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_815J",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_815J D (Is=1.996E-11 N=1.32 Cj0=82.14P M=0.42 Vj=0.75 Fc=0.5 Rs=1.1 Tt=222.9N Kf=0 Af=1 Bv=18 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "816A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_816A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_816A D (Is=4.599E-12 N=1.25 Cj0=105.9P M=0.41 Vj=0.71 Fc=0.5 Rs=2.4 Tt=213.6N Kf=0 Af=1 Bv=22 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "816B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_816B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_816B D (Is=4.279E-13 N=1.14 Cj0=133.2P M=0.41 Vj=0.73 Fc=0.5 Rs=2.8 Tt=220.4 Kf=0 Af=1 Bv=27 Ibv=10U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "816G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_816G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_816G D (Is=3.337E-12 N=1.23 Cj0=103.5P M=0.39 Vj=0.71 Fc=0.5 Rs=4.6 Tt=203.5N Kf=0 Af=1 Bv=39 Ibv=15U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "816D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_816D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_816D D (Is=1.471E-12 N=1.18 Cj0=82.24P M=0.4 Vj=0.7 Fc=0.5 Rs=5.6 Tt=207.4N Kf=0 Af=1 Bv=47 Ibv=15U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "817A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_817A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_817A D (Is=1.01E-11 N=1.47 Cj0=57P M=0.34 Vj=0.8 Fc=0.5 Rs=12 Tt=500N Kf=0 Af=1 Bv=56 Ibv=20U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "817B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_817B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_817B D (Is=1.2E-11 N=1.43 Cj0=68P M=0.35 Vj=0.8 Fc=0.5 Rs=14 Tt=500N Kf=0 Af=1 Bv=68 Ibv=20U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "817V",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_817V",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_817V D (Is=1.222E-11 N=1.28 Cj0=54.48P M=0.43 Vj=0.78 Fc=0.5 Rs=16 Tt=414.1N Kf=0 Af=1 Bv=82 Ibv=30U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "817G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_817G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_817G D (Is=2.934E-11 N=1.27 Cj0=82P M=0.38 Vj=0.8 Fc=0.5 Rs=18 Tt=500N Kf=0 Af=1 Bv=100 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KS133A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KS133A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KS133A D (Is=8.9E-14 N=1.16 Cj0=72P M=0.47 Vj=0.8 Fc=0.5 Rs=25 Tt=57N Kf=0 Af=1 Bv=3.3 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S133A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S133A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S133A D (Is=1.934E-13 N=1.85 Cj0=84.51P M=0.38 Vj=0.73 Fc=0.5 Rs=22 Tt=46.61N Kf=0 Af=1 Bv=3.3 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KS139A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KS139A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KS139A D (Is=4E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=30 Tt=72N Kf=0 Af=1 Bv=3.9 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KS147A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KS147A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KS147A D (Is=5E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=22 Tt=75N Kf=0 Af=1 Bv=4.7 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S147A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S147A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S147A D (Is=1.236E-12 N=1.87 Cj0=87.6P M=0.3751 Vj=0.73 Fc=0.5 Rs=20.2 Tt=104N Kf=0 Af=1 Bv=4.7 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KS156A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KS156A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KS156A D (Is=3.6E-12 N=1.52 Cj0=94P M=0.41 Vj=0.8 Fc=0.5 Rs=13 Tt=160N Kf=0 Af=1 Bv=5.6 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KS168A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KS168A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KS168A D (Is=7.3E-12 N=1.35 Cj0=62P M=0.5 Vj=0.8 Fc=0.5 Rs=5.8 Tt=250N Kf=0 Af=1 Bv=6.8 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S168A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S168A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S168A D (Is=7.034E-12 N=1.26 Cj0=0.52P M=0.31 Vj=0.75 Fc=0.5 Rs=5.8 Tt=210N Kf=0 Af=1 Bv=6.8 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S191G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S191G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S191G D (Is=4.747E-14 N=1.27 Cj0=10.69P M=0.39 Vj=0.79 Fc=0.5 Rs=9 Tt=4.337N Kf=0 Af=1 Bv=9.1 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S211G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S211G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S211G D (Is=4.182E-13 N=1.39 Cj0=10.17P M=0.41 Vj=0.69 Fc=0.5 Rs=9 Tt=7.934N Kf=0 Af=1 Bv=11 Ibv=3U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S522A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S522A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S522A D (Is=4.168E-14 N=1.06 Cj0=57.24P M=0.39 Vj=0.72 Fc=0.5 Rs=2 Tt=32.94N Kf=0 Af=1 Bv=22 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "2S527A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_2S527A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_2S527A D (Is=2.5E-14 N=1.11 Cj0=47.42P M=0.39 Vj=0.68 Fc=0.5 Rs=4 Tt=256.6N Kf=0 Af=1 Bv=27 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD521A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD521A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD521A D (Is=115F N=1 Cj0=2.25P M=0.26 Vj=0.68 Fc=0.5 Rs=3.21 Tt=3.12N Kf=0 Af=1 Bv=75 Ibv=10P Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD512A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD512A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD512A D (Is=2.12E-15 N=1 Cj0=1.16P M=0.25 Vj=0.69 Fc=0.5 Rs=9.2 Tt=0.961N Kf=0 Af=1 Bv=15 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "Q2D522A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_Q2D522A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_Q2D522A D (Is=2.27E-13 N=1 Cj0=2.42P M=0.25 Vj=0.68 Fc=0.5 Rs=1.17 Tt=2.38N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=1 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "Q2D103A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_Q2D103A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_Q2D103A D (Is=6.71E-13 N=1 Cj0=8.58P M=0.29 Vj=0.72 Fc=0.5 Rs=3.43 Tt=4.15N Kf=0 Af=1 Bv=75 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "Q2D503A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_Q2D503A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_Q2D503A D (Is=7.9E-13 N=1 Cj0=1.86P M=0.27 Vj=0.77 Fc=0.5 Rs=2.3 Tt=7.19N Kf=0 Af=1 Bv=50 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "Q2D521A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_Q2D521A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_Q2D521A D (Is=1.15E-13 N=1 Cj0=2.25P M=0.26 Vj=0.68 Fc=0.5 Rs=3.21 Tt=3.12N Kf=0 Af=1 Bv=75 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD102A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD102A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD102A D (Is=2.166E-11 N=1.28 Cj0=3.27P M=0.32 Vj=0.71 Fc=0.5 Rs=1.79 Tt=6.12E-09 Kf=0 Af=1 Bv=250 Ibv=1E-11 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "KD202D",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Diodes_Extended_KD202D",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [],
+      "definition": [
+        ".MODEL Diodes_Extended_KD202D D (Is=4.012N N=1.56 Cj0=82P M=0.28 Vj=0.73 Fc=0.5 Rs=47M Tt=319N Kf=0 Af=1 Bv=600 Ibv=100P Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "library": "Varactor_RF",
+  "source": "library/Varactor_RF.lib",
+  "parts": [
+    {
+      "name": "BB439",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "Varactor_RF_BB439",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BB439 Varactor",
+        "Ct=43pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BB439  gnd _net4 _net0",
+        "LAI _net1 _net2  0.55N",
+        "LAO _net0 _net1  0.67N",
+        "LCO _net3 _net4  0.55N",
+        "CAC _net1 _net3  110F",
+        "DBB439_1 _net2 _net3 DMOD_BB439_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BB439_1 D(IS=2.9f N=1.0462 RS=113.0m XTI=4.0 EG=1.16 CJO=56.0p M=1.267 VJ=3.826 FC=0.5 TT=120.0n BV=40.6 IBV=0.3n)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BB535",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "Varactor_RF_BB535",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BB535 Varactor",
+        "Ct=19pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BB535  gnd _net4 _net0",
+        "LAI _net1 _net2  0.55N",
+        "LAO _net0 _net1  0.67N",
+        "LCO _net3 _net4  0.55N",
+        "CD _net2 _net3  1.61P",
+        "CAC _net1 _net3  110F",
+        "DBB535_1 _net2 _net3 DMOD_BB535_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BB535_1 D(IS=1.46f N=1.048 RS=0.27 XTI=4.0 EG=1.16 CJO=19.75p M=6.867 VJ=36.52 FC=0.5 TT=120.0n BV=32 IBV=5u)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BB639",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "Varactor_RF_BB639",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BB639 Varactor",
+        "Ct=38pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BB639  gnd _net4 _net0",
+        "LAI _net1 _net2  0.55N",
+        "LAO _net0 _net1  0.67N",
+        "LCO _net3 _net4  0.55N",
+        "CAC _net1 _net3  110F",
+        "RD _net2 _net3  150E9 tc1=0.0 tc2=0.0",
+        "DBB639_1 _net2 _net3 DMOD_BB639_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BB639_1 D(IS=2.5f N=1.0327 RS=120.9m XTI=4.0 EG=1.16 CJO=55.24p M=1.608 VJ=4.525 FC=0.5 TT=160.0n BV=32 IBV=1n)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BB833",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "Varactor_RF_BB833",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BB833 Varactor",
+        "Ct=9pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BB833  gnd _net4 _net0",
+        "LAI _net1 _net2  0.55N",
+        "LAO _net0 _net1  0.67N",
+        "LCO _net3 _net4  0.55N",
+        "CAC _net1 _net3  110F",
+        "RD _net2 _net3  500E9 tc1=0.0 tc2=0.0",
+        "CD _net2 _net3  0.62P",
+        "DBB833_1 _net2 _net3 DMOD_BB833_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BB833_1 D(IS=2.82p N=1.407 RS=0.096m XTI=3.0 EG=1.16 CJO=12.19p M=12.6 VJ=38.53 FC=0.5 TT=120.0n BV=32.0 IBV=5.0u)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BBY53",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "Varactor_RF_BBY53",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BB53-02V Varactor",
+        "Ct=5pF @ Vr=1Volt",
+        "SC79 Package"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BBY53  gnd _net1 _net0",
+        "LAI _net2 _net3  0.45N",
+        "CAC _net2 _net4  90F",
+        "LAO _net0 _net2  0.15N",
+        "LCO _net4 _net1  0.1N",
+        "DBBY53_1 _net3 _net4 DMOD_BBY53_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BBY53_1 D(IS=0.6f N=1.065 RS=470m XTI=3.0 EG=1.16 CJO=8.65p M=0.838 VJ=1.025 FC=0.5 TT=290.0n BV=16.5 IBV=10.0n)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BBY66",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "Varactor_RF_BBY66",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BB66-02V Varactor",
+        "Ct=69pF @ Vr=1Volt",
+        "SC79 Package"
+      ],
+      "definition": [
+        ".SUBCKT Varactor_RF_BBY66  gnd _net1 _net0",
+        "LAI _net2 _net3  0.45N",
+        "CAC _net2 _net4  90F",
+        "LAO _net0 _net2  0.15N",
+        "LCO _net4 _net1  0.1N",
+        "DBBY66_1 _net3 _net4 DMOD_BBY66_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BBY66_1 D(Is=67.148E-16 N=1.1 Rs=0.25 Xti=3 Eg=1.11 Cjo=146.2p M=3.1 Vj=3.5V Fc=0.5 Bv=15V Ibv=5u Tt=88n)",
+        ".ENDS"
+      ]
+    }
+  ]
+}

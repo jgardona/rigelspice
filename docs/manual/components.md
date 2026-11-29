@@ -72,11 +72,12 @@ current flows through the source from its upper terminal to its lower one.
 | **NPN Transistor**, **PNP Transistor** | Q | IS, BF, BR; optional VAF, CJE, CJC, TF |
 | **N-Channel MOSFET**, **P-Channel MOSFET** | M | width and length; VTO, KP, Lambda (level 1 model) |
 
-**Model** chooses between **Built-in**, whose parameters you edit in the popup, and **External**,
-where you give the **Model name** of a `.model` line in a [text block](text-blocks.md) or in an
-included library file.
+**Model** chooses between **Built-in**, whose parameters you edit in the popup, and **External**.
+Under **External**, choose a real part from the [model library](model-library.md), or give the
+**Model name** of a `.model` line in a [text block](text-blocks.md) or in an included file.
 
 A MOSFET connects its bulk to its source. Tick **Expose bulk terminal** to wire the bulk yourself.
+A MOSFET with a library part has no bulk terminal, and the part fixes its width and length.
 
 ## Controlled sources, switches and op-amp
 
@@ -96,8 +97,9 @@ The two control terminals of **E** and **G** sense a voltage. The two control te
 and **H** carry the controlling current: wire them in series with the branch you want to sense.
 Both must not be on the same node.
 
-The **Op-Amp** is ideal and linear: it has no supply pins, its output does not saturate, and its
-bandwidth is unlimited.
+The built-in **Op-Amp** is ideal and linear: it has no supply pins, its output does not saturate,
+and its bandwidth is unlimited. Choose **External** to take a real op-amp from the
+[model library](model-library.md#op-amps); it has two supply terminals.
 
-Other parts, such as transformers, JFETs, transmission lines and vendor `.subckt` models, are
+Other parts, such as transformers, JFETs, transmission lines and `.subckt` models of your own, are
 written as netlist lines in a text block.

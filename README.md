@@ -31,9 +31,13 @@ page [Example circuits](docs/manual/example-circuits.md) says how to read the re
   - passives: resistor, capacitor, inductor and ground
   - voltage and current sources: DC, AC/sine, pulse, piecewise-linear and behavioral (`B`)
   - semiconductors: diode, Zener, Schottky, LED, NPN, PNP, and N- and P-channel MOSFETs, with
-    editable built-in models or a model named from a text block or library file
+    editable built-in models, a part of the model library, or a model named from a text block or
+    library file
   - controlled sources (`E`, `G`, `F`, `H`), voltage- and current-controlled switches, and an
-    ideal op-amp
+    op-amp, ideal or from the model library
+- **Model library**: about 3,200 real diodes, transistors and op-amps, searched and chosen in the
+  component popup, with their model code on show. A circuit file holds the definitions of the
+  parts it uses. See [the manual](docs/manual/model-library.md).
 - **Parameter names**: a value may be a `.param` name or a `{…}` expression.
 - **Paintings**, as in Qucs-S, that annotate a circuit without taking part in it: line, arrow,
   text with Greek letters, subscripts and superscripts, ellipse and rectangle (outline or filled),
@@ -90,8 +94,9 @@ cargo run --release
 
 ## Limits
 
-- The op-amp is linear: no supply rails, output saturation or bandwidth limit.
-- Vendor parts supplied as `.subckt` cannot be assigned to a component; call them from a text
+- The built-in op-amp is linear: no supply rails, output saturation or bandwidth limit; library
+  op-amps model them.
+- Parts of your own supplied as `.subckt` cannot be assigned to a component; call them from a text
   block.
 - A resistance, capacitance or inductance named by a parameter that only an included file defines
   needs braces (`{rload}`).
@@ -137,14 +142,19 @@ The specifications, plans and validation guides are in
 [`specs/005-font-dialog-readability/`](specs/005-font-dialog-readability/),
 [`specs/006-user-manual-identity/`](specs/006-user-manual-identity/),
 [`specs/007-paintings-panel/`](specs/007-paintings-panel/),
-[`specs/008-theme-choice/`](specs/008-theme-choice/) and
-[`specs/009-qucs-ngspice-examples/`](specs/009-qucs-ngspice-examples/). The `quickstart.md` files list the manual
-validation scenarios.
+[`specs/008-theme-choice/`](specs/008-theme-choice/),
+[`specs/009-qucs-ngspice-examples/`](specs/009-qucs-ngspice-examples/) and
+[`specs/010-qucs-component-library/`](specs/010-qucs-component-library/). The `quickstart.md`
+files list the manual validation scenarios.
 
 Parts of the schematic symbols and the names of the special characters of painted text are
 translated from [Qucs-S](https://github.com/ra3xdh/qucs_s) (GPL-2.0-or-later); the source files
 under `src/ui/canvas/symbols/` and `crates/rigelspice-core/src/painting/richtext.rs` name the
 originals and their authors.
+
+The model library in `crates/rigelspice-core/library/` is derived from the component libraries of
+Qucs-S; its [notice](crates/rigelspice-core/library/NOTICE.md) names the sources and terms, and
+[the maintenance guide](docs/maintaining.md) how to generate it again.
 
 ## License
 

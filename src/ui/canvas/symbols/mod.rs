@@ -9,6 +9,7 @@ use eframe::egui::{
     Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2,
 };
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
+use rigelspice_core::schematic::component::OpAmpModel;
 use rigelspice_core::schematic::{
     Component, ComponentKind, ComponentParams, NodeLabel, TextBlock, TextOrigin, Wire,
 };
@@ -222,7 +223,9 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
         | ComponentParams::Vccs(_)
         | ComponentParams::Cccs(_)
         | ComponentParams::Ccvs(_) => centered(2.0, 2.0),
-        ComponentParams::OpAmp(_) => centered(2.0, 1.7),
+        ComponentParams::OpAmp(OpAmpModel::Ideal(_)) => centered(2.0, 1.7),
+        // The supply terminals reach above and below the triangle.
+        ComponentParams::OpAmp(OpAmpModel::Library(_)) => centered(2.0, 2.0),
         ComponentParams::VoltageSwitch(..) => (vec2(2.0, 2.4), vec2(0.0, 1.0)),
         ComponentParams::CurrentSwitch(..) => centered(2.0, 1.0),
         ComponentParams::Ground => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
@@ -349,7 +352,12 @@ pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
         ComponentParams::Vccs(_) => controlled::vccs(pen),
         ComponentParams::Cccs(_) => controlled::cccs(pen),
         ComponentParams::Ccvs(_) => controlled::ccvs(pen),
-        ComponentParams::OpAmp(_) => controlled::op_amp(pen),
+        ComponentParams::OpAmp(model) => {
+            controlled::op_amp(pen);
+            if matches!(model, OpAmpModel::Library(_)) {
+                controlled::op_amp_supplies(pen);
+            }
+        }
         ComponentParams::BehavioralVoltageSource(_) => source::behavioral_voltage(pen),
         ComponentParams::BehavioralCurrentSource(_) => source::behavioral_current(pen),
     }

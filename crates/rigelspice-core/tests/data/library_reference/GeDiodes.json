@@ -1,0 +1,27 @@
+{
+  "library": "GeDiodes",
+  "parts": [
+    {
+      "name": "OA1154Q",
+      "element": "DP1275 _net3549 _net3548 DMOD_P1275 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1275 D (Is=15U N=2.7 Cj0=1.3P M=0.333 Vj=0.75 Fc=0.5 Rs=66 Tt=15N Kf=0 Af=1 Bv=50 Ibv=300U Xti=3 Eg=0.67 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "OA1160",
+      "element": "DP1276 _net3551 _net3550 DMOD_P1276 AREA=1",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "definition": [
+        ".MODEL DMOD_P1276 D (Is=2.5U N=1.5 Cj0=0.8P M=0.333 Vj=0.4 Fc=0.5 Rs=68 Tt=5N Kf=0 Af=1 Bv=15 Ibv=100U Xti=3 Eg=0.67 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

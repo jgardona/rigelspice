@@ -1,0 +1,29 @@
+{
+  "library": "VDMOS_IR",
+  "parts": [
+    {
+      "name": "IRF1312S",
+      "element": "MP2961 _net6896 _net6895 _net6897 VDMOS_P2961",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "definition": [
+        ".MODEL VDMOS_P2961 VDMOS(nchan VtO=5.25 Kp=70 Phi=0.6 lambda=0 Theta=0 Rd=4M Rs=3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=0 Eg=1.11 Xti=3 Is=186P Vj=0.8 Fc=0.1 CjO=1.86N M=0 Cgdmin=0.47N Cgdmax=3.7N A=0.1 Cgs=6.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1405",
+      "element": "MP2962 _net6899 _net6898 _net6900 VDMOS_P2962",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "definition": [
+        ".MODEL VDMOS_P2962 VDMOS(nchan VtO=3.9 Kp=59 Phi=0.6 lambda=0 Theta=0 Rd=0.6M Rs=1.1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.97M N=1 Tt=0 Eg=1.11 Xti=3 Is=33P Vj=0.8 Fc=0.1 CjO=3.2N M=0 Cgdmin=0.34N Cgdmax=8.1N A=0.1 Cgs=6.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

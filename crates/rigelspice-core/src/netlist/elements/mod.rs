@@ -4,7 +4,7 @@
 use std::collections::{HashMap, HashSet};
 
 use crate::schematic::component::{
-    CapacitorParams, CurrentSwitchParams, InductorParams, OpAmpParams, ResistorParams,
+    CapacitorParams, CurrentSwitchParams, InductorParams, OpAmpModel, OpAmpParams, ResistorParams,
     VoltageSwitchParams,
 };
 use crate::schematic::{ComponentParams, Designator, SwitchState};
@@ -13,11 +13,13 @@ use crate::units::Value;
 mod controlled;
 mod device;
 mod model;
+mod part;
 mod source;
 
 pub(crate) use controlled::parse_opamp_subcircuit;
 pub use device::absorb_model;
 pub use model::{Model, parse_model};
+pub use part::{part_element_line, part_element_name};
 
 use controlled::{parse_behavioral, parse_current_controlled, parse_voltage_controlled};
 use device::parse_device;
@@ -344,7 +346,11 @@ pub fn parse_element(
             let params = options.op_amps.get(&tokens[4].to_ascii_lowercase())?;
             Some(ParsedElement {
                 model: Some(tokens[4].clone()),
-                ..ParsedElement::new(designator, nodes, ComponentParams::OpAmp(params.clone()))
+                ..ParsedElement::new(
+                    designator,
+                    nodes,
+                    ComponentParams::OpAmp(OpAmpModel::Ideal(params.clone())),
+                )
             })
         }
         _ => None,

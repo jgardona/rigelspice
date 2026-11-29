@@ -86,6 +86,21 @@ pub fn model_names(text: &str) -> HashSet<String> {
         .collect()
 }
 
+/// Returns the lower-case names defined by the `.subckt` lines of `text`.
+pub fn subcircuit_names(text: &str) -> HashSet<String> {
+    logical_lines(text)
+        .iter()
+        .filter_map(|line| {
+            let tokens = tokenize(line);
+            tokens
+                .first()
+                .is_some_and(|t| t.eq_ignore_ascii_case(".subckt"))
+                .then(|| tokens.get(1).map(|n| n.to_ascii_lowercase()))
+                .flatten()
+        })
+        .collect()
+}
+
 /// The names that the text blocks of a schematic define.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct DefinedNames {
@@ -93,6 +108,8 @@ pub struct DefinedNames {
     pub params: HashSet<String>,
     /// `.model` names, lower case.
     pub models: HashSet<String>,
+    /// `.subckt` names, lower case.
+    pub subcircuits: HashSet<String>,
 }
 
 impl DefinedNames {
@@ -102,6 +119,7 @@ impl DefinedNames {
         for block in &s.text_blocks {
             names.params.extend(param_names(&block.text));
             names.models.extend(model_names(&block.text));
+            names.subcircuits.extend(subcircuit_names(&block.text));
         }
         names
     }
@@ -140,6 +158,11 @@ impl NameAllocator {
                 .map(|name| name.as_str().to_ascii_lowercase()),
         );
         Self { taken }
+    }
+
+    /// Takes a name that something else in the netlist uses.
+    pub fn reserve(&mut self, name: &str) {
+        self.taken.insert(name.to_ascii_lowercase());
     }
 
     /// Returns `base`, or `base` with the first free suffix `_2`, `_3`, …, and takes it.
@@ -274,10 +297,21 @@ mod tests {
     }
 
     #[test]
+    fn subcircuit_names_are_found() {
+        let text =
+            "* .subckt no\n.SUBCKT Amp in out\nR1 in out 1\n.ends\n.subckt\n+ second a\n.ends";
+        assert_eq!(
+            subcircuit_names(text),
+            ["amp", "second"].map(String::from).into()
+        );
+    }
+
+    #[test]
     fn parameters_lose_to_models() {
         let names = DefinedNames {
             params: ["a", "b"].map(String::from).into(),
             models: ["b"].map(String::from).into(),
+            subcircuits: HashSet::new(),
         };
         assert!(names.is_parameter(&Value::new("A")));
         assert!(!names.is_parameter(&Value::new("b")));

@@ -1,0 +1,93 @@
+{
+  "library": "PIN_Diodes",
+  "source": "library/PIN_Diodes.lib",
+  "parts": [
+    {
+      "name": "BAR6303W",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "PIN_Diodes_BAR6303W",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BAR63-03W PIN Diode",
+        "Rf=1 Ohm @ 10mA",
+        "Vbr=50 Volts",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT PIN_Diodes_BAR6303W  gnd _net1 _net0",
+        "LAI _net2 _net3  0.76N",
+        "CAC _net2 _net4  120F",
+        "LAO _net0 _net2  0.65N",
+        "LCO _net4 _net1  0.60N",
+        "DBAR63_1 _net3 _net4 DMOD_BAR63_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BAR63_1 D(Is=60E-18 N=1.02 Rs=.45 Xti=3 Eg=1.11 Cjo=.19p M=.15 Vj=.25 Fc=.5 Bv=50 Ibv=5u Tt=75n)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BAR6403W",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "PIN_Diodes_BAR6403W",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BAR64-03W PIN Diode",
+        "Rf=3.1 Ohm @ 10mA",
+        "Vbr=150 Volts",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT PIN_Diodes_BAR6403W  gnd _net1 _net0",
+        "LAI _net2 _net3  0.76N",
+        "CAC _net2 _net4  120F",
+        "LAO _net0 _net2  0.65N",
+        "LCO _net4 _net1  0.60N",
+        "DBAR64_1 _net3 _net4 DMOD_BAR64_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BAR64_1 D(IS=463p N=1.8627  XTI=3  EG=1.11 Cj0=0.4597p M=0.23417 Vj=0.39  FC=0.5  BV=150.0 IBV=5.0e-6 TT=1.6u Rs=0.1866)",
+        ".ENDS"
+      ]
+    },
+    {
+      "name": "BAR6503W",
+      "symbol": "diode",
+      "form": "subcircuit",
+      "model": "PIN_Diodes_BAR6503W",
+      "nodes": [
+        "0",
+        "k",
+        "a"
+      ],
+      "instance": "",
+      "description": [
+        "Infineon BAR65-03W PIN Diode",
+        "Rf=0.56 Ohm @ 10mA",
+        "Vbr=30 Volts",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".SUBCKT PIN_Diodes_BAR6503W  gnd _net3 _net0",
+        "LAI _net1 _net2  0.76N",
+        "LAO _net0 _net1  0.65N",
+        "LCO _net4 _net3  0.60N",
+        "R1 _net2 _net4  600E9 tc1=0.0 tc2=0.0",
+        "CAC _net1 _net4  120F",
+        "DBAR65_D1_1 _net2 _net4 DMOD_BAR65_D1_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BAR65_D1_1 D(IS=4.490e-16 N=1.0856 RS=180.0m XTI=2.5 EG=1.16 CJO=451.35f M=0.103494 VJ=0.224 FC=0.5 TT=45.0n)",
+        "DBAR65_D2_1 _net2 _net4 DMOD_BAR65_D2_1 AREA=1 Temp=26.85",
+        ".MODEL DMOD_BAR65_D2_1 D(IS=57.3327f N=1.5375 RS=100m XTI=3.0 EG=1.05 BV=74.0 IBV=0.2e-9 TT=2.4u)",
+        ".ENDS"
+      ]
+    }
+  ]
+}

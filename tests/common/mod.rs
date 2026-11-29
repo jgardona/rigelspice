@@ -290,6 +290,20 @@ impl Fixture {
     }
 }
 
+/// Waits until the application has read its model library.
+pub fn wait_for_library(f: &mut Fixture) {
+    let start = std::time::Instant::now();
+    while f.app().library.get().is_none() {
+        assert!(
+            start.elapsed() < std::time::Duration::from_secs(30),
+            "the model library was not read: {:?}",
+            f.app().library.error()
+        );
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        f.frames(1);
+    }
+}
+
 /// The transient result of the stored raw file: `v(in)`, `v(out)` and `i(v1)`.
 pub fn tran_results() -> ResultSet {
     let path = concat!(

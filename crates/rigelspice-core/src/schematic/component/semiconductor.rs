@@ -1,11 +1,12 @@
 //! Diodes and transistors: their device models and parameters (feature 002, FR-009 to FR-013).
 
 use std::fmt;
+use std::sync::Arc;
 
 use crate::schematic::NameError;
 use crate::units::Value;
 
-use super::{FieldKind, ParamMeta, ParamSet};
+use super::{FieldKind, LibraryPart, ParamMeta, ParamSet};
 
 /// The name of a device model defined outside the component, in a text block or a library file.
 ///
@@ -52,6 +53,8 @@ pub enum DeviceModel<P> {
     Builtin(P),
     /// A model defined elsewhere, referred to by name.
     External(ModelName),
+    /// A part of the model library, which the component keeps with its definition.
+    Library(Arc<LibraryPart>),
 }
 
 impl<P: Default> Default for DeviceModel<P> {
@@ -64,16 +67,24 @@ impl<P: ParamSet> DeviceModel<P> {
     /// The name of an external model.
     pub fn external(&self) -> Option<&ModelName> {
         match self {
-            Self::Builtin(_) => None,
+            Self::Builtin(_) | Self::Library(_) => None,
             Self::External(name) => Some(name),
         }
     }
 
-    /// Metadata of the editable model fields; none for an external model.
+    /// The library part.
+    pub fn library_part(&self) -> Option<&Arc<LibraryPart>> {
+        match self {
+            Self::Builtin(_) | Self::External(_) => None,
+            Self::Library(part) => Some(part),
+        }
+    }
+
+    /// Metadata of the editable model fields; only a built-in model has them.
     pub fn meta(&self) -> &'static [ParamMeta] {
         match self {
             Self::Builtin(_) => P::param_meta(),
-            Self::External(_) => &[],
+            Self::External(_) | Self::Library(_) => &[],
         }
     }
 
@@ -81,7 +92,7 @@ impl<P: ParamSet> DeviceModel<P> {
     pub fn values(&self) -> Vec<&Value> {
         match self {
             Self::Builtin(p) => p.param_values(),
-            Self::External(_) => Vec::new(),
+            Self::External(_) | Self::Library(_) => Vec::new(),
         }
     }
 
@@ -89,16 +100,16 @@ impl<P: ParamSet> DeviceModel<P> {
     pub fn values_mut(&mut self) -> Vec<&mut Value> {
         match self {
             Self::Builtin(p) => p.param_values_mut(),
-            Self::External(_) => Vec::new(),
+            Self::External(_) | Self::Library(_) => Vec::new(),
         }
     }
 
-    /// Chooses an external model, or returns from one to `builtin`. A built-in model stays as it
-    /// is when `name` is `None`.
+    /// Chooses an external model, or returns from an external model or a library part to
+    /// `builtin`. A built-in model stays as it is when `name` is `None`.
     pub(super) fn choose(&mut self, name: Option<ModelName>, builtin: Self) {
         match name {
             Some(name) => *self = Self::External(name),
-            None if self.external().is_some() => *self = builtin,
+            None if !matches!(self, Self::Builtin(_)) => *self = builtin,
             None => {}
         }
     }

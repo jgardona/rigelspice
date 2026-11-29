@@ -29,8 +29,9 @@ use std::time::{Duration, Instant};
 use assets::{repo_path, update_requested};
 use common::{
     FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, dialog_rect, drawn_texts,
-    open_signals, settle, toggle_signal,
+    open_signals, settle, toggle_signal, wait_for_library,
 };
+use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, Rect, pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -45,15 +46,19 @@ use rigelspice::ui::plot_pane::{AcMode, Layout, MathDialog};
 use rigelspice_core::document::Document;
 use rigelspice_core::document::io::save;
 use rigelspice_core::geometry::{GridPoint, Orientation};
+use rigelspice_core::library::ModelLibrary;
 use rigelspice_core::netlist::generate;
 use rigelspice_core::painting::{
     Alpha, Angle, ArcSpan, ArcStart, Area, Fill, FillPattern, HeadSize, HeadStyle, Ink, InkColor,
     LineStyle, LineWidth, PaintPoint, Picture, Shape, Stroke, TextSize,
 };
-use rigelspice_core::schematic::edit::{add_painting, add_text_block, place_component};
-use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+use rigelspice_core::schematic::edit::{
+    add_label, add_painting, add_text_block, add_wire, place_component, set_param,
+};
+use rigelspice_core::schematic::{ComponentKind, NodeName, Schematic, TextOrigin};
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
 use rigelspice_core::sim::{AnalysisKind, ResultSet, RunRequest, RunStatus, Simulator, VectorData};
+use rigelspice_core::units::Value;
 
 /// The window of the documented setup.
 const WIDTH: f32 = 1000.0;
@@ -1183,5 +1188,114 @@ fn example_circuit_scene() {
         "example-circuit",
         &["Schmitt trigger", "Simulation succeeded", "v(output)"],
         Region::Window,
+    );
+}
+
+// ---------------------------------------------------------------- model library
+
+/// A non-inverting follower around the library part LM324, with its supplies.
+fn library_follower() -> Schematic {
+    let library = ModelLibrary::bundled().expect("the built-in library loads");
+    let lm324 = &library.entry("SpiceOpamp", "LM324").expect("LM324").part;
+    let mut s = Schematic::new("follower");
+    let at = GridPoint::new;
+    let amplifier = place_component(
+        &mut s,
+        ComponentKind::OpAmp,
+        at(20, 12),
+        Orientation::default(),
+    );
+    s.component_mut(amplifier)
+        .expect("placed")
+        .params
+        .set_library_part(lm324.clone())
+        .expect("an op-amp part");
+    for wire in [
+        vec![at(18, 11), at(16, 11), at(16, 7), at(24, 7), at(24, 12)],
+        vec![at(22, 12), at(26, 12)],
+        vec![at(18, 13), at(13, 13)],
+        vec![at(20, 10), at(20, 9)],
+        vec![at(20, 14), at(20, 16)],
+    ] {
+        add_wire(&mut s, &wire).expect("a wire");
+    }
+    for (x, label, volts) in [(33, "vcc", "15"), (41, "vee", "-15"), (8, "in", "1")] {
+        let source = place_component(
+            &mut s,
+            ComponentKind::DcVoltageSource,
+            at(x, 14),
+            Orientation::default(),
+        );
+        set_param(&mut s, source, "dc", Value::new(volts));
+        add_label(&mut s, at(x, 12), NodeName::new(label).expect("a name"));
+        place_component(
+            &mut s,
+            ComponentKind::Ground,
+            at(x, 16),
+            Orientation::default(),
+        );
+    }
+    for (point, name) in [
+        (at(20, 9), "vcc"),
+        (at(20, 16), "vee"),
+        (at(13, 13), "in"),
+        (at(26, 12), "out"),
+    ] {
+        add_label(&mut s, point, NodeName::new(name).expect("a name"));
+    }
+    s
+}
+
+#[test]
+fn model_library_scenes() {
+    let mut f = app();
+    wait_for_library(&mut f);
+    let mut schematic = Schematic::new("rectifier");
+    let diode = place_component(
+        &mut schematic,
+        ComponentKind::Diode,
+        GridPoint::new(10, 10),
+        Orientation::default(),
+    );
+    show(&mut f, schematic);
+    f.app_mut().param_dialog = ParamDialog::open(&f.app().doc.schematic, diode);
+    settle(&mut f);
+    click(&mut f, "External");
+    let field = |f: &Fixture| {
+        f.harness
+            .get_by_role_and_label(Role::TextInput, "Search parts")
+            .focus();
+    };
+    field(&f);
+    settle(&mut f);
+    f.harness
+        .get_by_role_and_label(Role::TextInput, "Search parts")
+        .type_text("1N41");
+    settle(&mut f);
+    click(&mut f, "1N4148");
+    let region = dialog(&f, egui::Id::unique("param_dialog"));
+    capture(
+        &mut f,
+        "model-list",
+        &["1N41", "1N4148 · Diodes", "Show model", "Clear"],
+        region,
+    );
+    click(&mut f, "Show model");
+    let region = dialog(&f, egui::Id::unique("model_window"));
+    capture(
+        &mut f,
+        "model-window",
+        &["Diodes / 1N4148", "SPICE", "Corrected"],
+        region,
+    );
+
+    let mut f = app();
+    show(&mut f, library_follower());
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(
+        &mut f,
+        "library-op-amp",
+        &["X1", "LM324", "vcc", "vee"],
+        Region::Part(canvas),
     );
 }

@@ -8,6 +8,7 @@ use serde_json::{Value as Json, json};
 use thiserror::Error;
 
 use super::painting_format::{self, PaintingReader};
+use super::part_format::{self, PartPlacement, PartReader};
 use crate::geometry::{GridPoint, Orientation, Rotation};
 use crate::netlist::import::{
     ConvertOptions, Converted, ImportError, ImportReport, PlacementHint, convert, import,
@@ -22,10 +23,14 @@ use crate::schematic::{
     Component, ComponentId, ComponentKind, ComponentParams, NodeName, Schematic, TextOrigin,
 };
 
-/// Highest file format version this build reads. It is written only for files that need it.
-pub const FORMAT_VERSION: u64 = 3;
+/// Highest file format version this build reads. It is written only for files that use library
+/// parts.
+pub const FORMAT_VERSION: u64 = 4;
 
-/// The version written for a file without paintings, which earlier RigelSpice versions open.
+/// The version written for a file with paintings and no library part.
+const VERSION_WITH_PAINTINGS: u64 = 3;
+
+/// The version written for a file with neither, which earlier RigelSpice versions open.
 const VERSION_WITHOUT_PAINTINGS: u64 = 2;
 
 /// Errors that make a file unreadable.
@@ -145,11 +150,14 @@ pub fn to_text(s: &Schematic) -> String {
     let netlist = generate_lenient(s);
     let mut out: Vec<String> = Vec::new();
     out.push(netlist.title.clone());
-    // Earlier versions would silently drop paintings, so they must refuse a file that has any.
-    let version = if s.paintings.is_empty() {
-        VERSION_WITHOUT_PAINTINGS
-    } else {
+    // Earlier versions would silently drop paintings or lose the link to a library part, so
+    // they must refuse a file that has either.
+    let version = if !netlist.parts.is_empty() {
         FORMAT_VERSION
+    } else if !s.paintings.is_empty() {
+        VERSION_WITH_PAINTINGS
+    } else {
+        VERSION_WITHOUT_PAINTINGS
     };
     out.push(annotation(
         &json!({"format": "rigelspice", "version": version}),
@@ -174,6 +182,22 @@ pub fn to_text(s: &Schematic) -> String {
         });
         for (key, value) in placement_extras(c) {
             placement[key] = value;
+        }
+        let part_use = c.designator.as_ref().and_then(|d| {
+            netlist
+                .elements
+                .iter()
+                .filter(|e| e.designator == d.as_str())
+                .find_map(|e| e.part.as_ref())
+        });
+        if let Some(part_use) = part_use {
+            placement["part"] = json!(part_use.definition);
+            if c.designator
+                .as_ref()
+                .is_some_and(|d| d.as_str() != part_use.element)
+            {
+                placement["el"] = json!(part_use.element);
+            }
         }
         out.push(annotation(&placement));
     }
@@ -205,6 +229,12 @@ pub fn to_text(s: &Schematic) -> String {
         out.push(e.line.clone());
     }
     out.extend(netlist.definitions.iter().cloned());
+    for section in &netlist.parts {
+        let (begin, end) = part_format::encode(section);
+        out.push(annotation(&begin));
+        out.extend(section.lines.iter().cloned());
+        out.push(annotation(&end));
+    }
     for (k, section) in netlist.text_sections.iter().enumerate() {
         let mut begin = json!({ "text_begin": k + 1, "at": point(section.position) });
         if section.origin == TextOrigin::Imported {
@@ -237,6 +267,8 @@ struct Placement {
     orientation: Orientation,
     hint: PlacementHint,
     line_no: usize,
+    /// The library part of the component, when it uses one.
+    part: Option<PartPlacement>,
 }
 
 fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
@@ -251,6 +283,14 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
             bulk: obj.get("bulk").and_then(Json::as_bool),
         },
         line_no,
+        part: obj.get("part").and_then(Json::as_str).and_then(|part| {
+            Some(PartPlacement {
+                designator: obj.get("c")?.as_str()?.to_owned(),
+                part: part.to_owned(),
+                element: obj.get("el").and_then(Json::as_str).map(str::to_owned),
+                kind: obj.get("k").and_then(Json::as_str).map(str::to_owned),
+            })
+        }),
     })
 }
 
@@ -287,6 +327,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     let mut body: Vec<&str> = vec![title];
     let mut text_block: Option<(u64, GridPoint, TextOrigin, Vec<&str>)> = None;
     let mut paintings = PaintingReader::default();
+    let mut part_reader = PartReader::default();
 
     for (i, line) in physical.iter().enumerate().skip(1) {
         let line_no = i + 1;
@@ -301,6 +342,10 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             } else {
                 lines.push(line);
             }
+            continue;
+        }
+        let parsed = annotation_json.and_then(|j| serde_json::from_str::<Json>(j).ok());
+        if part_reader.accept(line, parsed.as_ref()) {
             continue;
         }
         let Some(json_text) = annotation_json else {
@@ -408,6 +453,54 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         });
     }
 
+    // Components with a library part come from their placement and part section alone.
+    let mut with_part: Vec<(String, Placement)> = Vec::new();
+    let keys: Vec<String> = placements
+        .iter()
+        .filter(|(_, p)| p.part.is_some())
+        .map(|(k, _)| k.clone())
+        .collect();
+    for key in keys {
+        if let Some(placement) = placements.remove(&key) {
+            with_part.push((key, placement));
+        }
+    }
+    with_part.sort_by_key(|(_, p)| p.line_no);
+    let mut asked = Vec::new();
+    let mut at = Vec::new();
+    for (_, placement) in with_part {
+        if let Some(part) = placement.part {
+            asked.push(part);
+            at.push((placement.at, placement.orientation, placement.line_no));
+        }
+    }
+    let resolution = part_format::resolve(&part_reader.finish(), &asked, &mut body);
+    let mut part_designators = HashSet::new();
+    for ((restored, placement), (position, orientation, line_no)) in
+        resolution.components.into_iter().zip(&asked).zip(at)
+    {
+        let Some(restored) = restored else {
+            warnings.push(LoadWarning {
+                line_no: Some(line_no),
+                message: format!(
+                    "the library part of '{}' is incomplete or does not match; its lines are \
+                     kept as text",
+                    placement.designator
+                ),
+            });
+            continue;
+        };
+        part_designators.insert(restored.designator.as_str().to_ascii_lowercase());
+        let id = ComponentId(schematic.allocate_id());
+        schematic.components.push(Component {
+            id,
+            designator: Some(restored.designator),
+            position,
+            orientation,
+            params: restored.params,
+        });
+    }
+
     // Electrical content from the netlist body.
     let body_text = body.join("\n");
     let read_netlist = read(&body_text);
@@ -422,7 +515,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         elements,
         verbatim,
         report,
-    } = convert(&read_netlist.lines, &HashSet::new(), &options);
+    } = convert(&read_netlist.lines, &part_designators, &options);
     let mut unplaced = Vec::new();
     let mut used: HashSet<String> = HashSet::new();
     for el in elements {
@@ -463,6 +556,8 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         let origin = GridPoint::new(0, below);
         layout::place(&mut schematic, unplaced, origin);
     }
+    let mut verbatim = verbatim;
+    verbatim.extend(resolution.kept);
     let has_content = verbatim.iter().any(|l| !l.trim().is_empty());
     if has_content {
         let y = content_bottom(&schematic) + 4;

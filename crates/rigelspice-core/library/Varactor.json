@@ -1,0 +1,557 @@
+{
+  "library": "Varactor",
+  "source": "library/Varactor.lib",
+  "parts": [
+    {
+      "name": "BB112",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB112",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Siemens BB112 Varactor",
+        "Ct=470pF @ Vr=1Volt",
+        "TO-92 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB112 D (Is=1E-14 N=1 Cj0=2.324N M=0.9 Vj=0.75 Fc=0.5 Rs=1.4 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB212",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB212",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB212 Dual Varactor",
+        "Ct=450pF @ Vr=1Volt",
+        "TO-92 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB212 D (Is=1E-14 N=1 Cj0=7.202E-10 M=0.9 Vj=0.1 Fc=0.5 Rs=2.5 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB119",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB119",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB119 Varactor",
+        "Ct=22pF @ Vr=4Volt",
+        "DO-35 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB119 D (Is=1.122E-17 N=1 Cj0=4.163E-11 M=0.3333 Vj=0.75 Fc=0.5 Rs=1 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB130",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB130",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB130 Varactor",
+        "Ct=500pF @ Vr=1Volt",
+        "TO-92 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB130 D (Is=1E-14 N=1 Cj0=5.563E-11 M=0.3333 Vj=0.75 Fc=0.5 Rs=2 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB204B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB204B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB204B Dual Varactor",
+        "Ct=40pF @ Vr=3Volt",
+        "TO-92 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB204B D (Is=1E-14 N=1 Cj0=7.783E-11 M=0.4705 Vj=0.75 Fc=0.5 Rs=0.25 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB204G",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB204G",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB204B Dual Varactor",
+        "Ct=36pF @ Vr=3Volt",
+        "TO-92 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB204G D (Is=1E-14 N=1 Cj0=8.431E-11 M=0.4711 Vj=0.75 Fc=0.5 Rs=0.25 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB215",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB215",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB215 Varactor",
+        "Ct=17pF @ Vr=1Volt",
+        "SOD-80 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB215 D (Is=1E-14 N=1 Cj0=3.249E-11 M=0.7646 Vj=0.75 Fc=0.5 Rs=0.75 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB219",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB219",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB219 Varactor",
+        "Ct=31pF @ Vr=1Volt",
+        "SOD-80 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB219 D (Is=1E-14 N=1 Cj0=6.351E-11 M=0.8465 Vj=0.75 Fc=0.5 Rs=0.7 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB240",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB240",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB240 Varactor",
+        "Ct=xxpF @ Vr=1Volt",
+        "SOD-80 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB240 D (Is=1E-14 N=1 Cj0=2.479E-08 M=0.77 Vj=0.75 Fc=0.5 Rs=0.5 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB241",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB241",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB241 Varactor",
+        "Ct=xxpF @ Vr=1Volt",
+        "SOD-80 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB241 D (Is=1E-14 N=1 Cj0=1.049E-10 M=0.9987 Vj=0.75 Fc=0.5 Rs=0.5 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB249",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB249",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB249 Varactor",
+        "Ct=40pF @ Vr=1Volt",
+        "SOD-80 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB249 D (Is=1E-14 N=1 Cj0=8.387E-11 M=0.8022 Vj=0.75 Fc=0.5 Rs=0.6 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB405B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB405B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB405B Varactor",
+        "Ct=18pF @ Vr=1Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB405B D (Is=1E-14 N=1 Cj0=2.673E-11 M=0.9446 Vj=1.922 Fc=0.5 Rs=0.75 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB417",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB417",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB417 Varactor",
+        "Ct=10pF @ Vr=4Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB417 D (Is=1E-14 N=1 Cj0=5.329E-11 M=0.9343 Vj=0.75 Fc=0.5 Rs=0.75 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB515",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB515",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Siemens BB515 Varactor",
+        "Ct=19pF @ Vr=1Volt",
+        "SOD-123 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB515 D (Is=1E-14 N=1 Cj0=3.412E-11 M=0.7712 Vj=0.75 Fc=0.5 Rs=0.5 Tt=5N Kf=0 Af=1 Bv=30.36 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB619",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB619",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Siemens BB619 Varactor",
+        "Ct=38pF @ Vr=1Volt",
+        "SOD-123 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB619 D (Is=1E-14 N=1 Cj0=8.244E-11 M=0.9376 Vj=0.75 Fc=0.5 Rs=0.6 Tt=5N Kf=0 Af=1 Bv=30.36 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB620",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB620",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Siemens BB620 Varactor",
+        "Ct=65pF @ Vr=1Volt",
+        "SOD-123 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB620 D (Is=1E-14 N=1 Cj0=1.756E-10 M=0.9 Vj=0.75 Fc=0.5 Rs=1.3 Tt=5N Kf=0 Af=1 Bv=30.36 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB804",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB804",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB804 Dual Varactor",
+        "Ct=45pF @ Vr=2Volt",
+        "SOT-23 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB804 D (Is=1E-14 N=1 Cj0=6.9E-11 M=0.3333 Vj=0.75 Fc=0.5 Rs=0.18 Tt=5N Kf=0 Af=1 Bv=30.36 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB809",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB809",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB809 Varactor",
+        "Ct=42pF @ Vr=1Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB809 D (Is=1E-14 N=1 Cj0=8.387E-11 M=0.8022 Vj=0.75 Fc=0.5 Rs=0.6 Tt=5N Kf=0 Af=1 Bv=30.36 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB811",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB811",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Siemens BB811 Varactor",
+        "Ct=9pF @ Vr=1Volt",
+        "SOD-123 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB811 D (Is=1E-14 N=1 Cj0=1.687E-11 M=0.7681 Vj=0.75 Fc=0.5 Rs=1 Tt=5N Kf=0 Af=1 Bv=30.36 Ibv=10 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB909A",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB909A",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB909A Varactor",
+        "Ct=31pF @ Vr=1Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB909A D (Is=1E-14 N=1 Cj0=3.725E-11 M=0.9 Vj=10 Fc=0.5 Rs=0.9 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB909B",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB909B",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB909B Varactor",
+        "Ct=33.5pF @ Vr=1Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB909B D (Is=1E-14 N=1 Cj0=4.028E-11 M=0.9 Vj=10 Fc=0.5 Rs=0.9 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB910",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB910",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB910 Varactor",
+        "Ct=38pF @ Vr=1Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB910 D (Is=1E-14 N=1 Cj0=5.92E-11 M=0.8679 Vj=0.75 Fc=0.5 Rs=1 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB911",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB911",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Philips BB911 Varactor",
+        "Ct=65pF @ Vr=0.5Volt",
+        "DO-34 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB911 D (Is=1E-14 N=1 Cj0=1.049E-10 M=0.9987 Vj=0.75 Fc=0.5 Rs=2 Tt=5N Kf=0 Af=1 Bv=100 Ibv=0.0001 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=27 )"
+      ]
+    },
+    {
+      "name": "BB535",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB535",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB535 Varactor",
+        "Ct=19pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB535 D (Is=1.75E-15 N=1.043 Cj0=2.531E-11 M=1.064 Vj=3.022 Fc=0.5 Rs=0.58 Tt=1.2E-07 Kf=0 Af=1 Bv=32 Ibv=1E-07 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB545",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB545",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB535 Varactor",
+        "Ct=20pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB545 D (Is=1.1011E-13 N=1.2034 Cj0=38.264P M=0.87698 Vj=0.91294 Fc=0 Rs=0.6 Tt=80N Kf=0 Af=1 Bv=30 Ibv=5E-06 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB639",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB639",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB639 Varactor",
+        "Ct=38pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB639 D (Is=4E-15 N=1.035 Cj0=5.588E-11 M=1.286 Vj=2.922 Fc=0.5 Rs=0.12 Tt=1.6E-07 Kf=0 Af=1 Bv=32 Ibv=1E-07 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB814",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB814",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB814 Dual Varactor",
+        "Ct=45pF @ Vr=2Volt",
+        "SOT-23 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB814 D (Is=7F N=1.012 Cj0=83.9P M=0.775 Vj=1.6 Fc=0.5 Rs=0.18 Tt=137N Kf=0 Af=1 Bv=20 Ibv=100N Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB833",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB833",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB833 Varactor",
+        "Ct=9pF @ Vr=1Volt",
+        "SOD323 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB833 D (Is=4.2156E-14 N=1.1718 Cj0=2.9033E-11 M=0.90022 Vj=0.39089 Fc=0.5 Rs=1.8 Tt=1.2E-07 Kf=0 Af=1 Bv=32 Ibv=5E-06 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "BB914",
+      "symbol": "diode",
+      "form": "device",
+      "model": "Varactor_BB914",
+      "nodes": [
+        "a",
+        "k"
+      ],
+      "instance": "AREA=1",
+      "description": [
+        "Infineon BB914 Dual Varactor",
+        "Ct=44pF @ Vr=2Volt",
+        "SOT-23 Package"
+      ],
+      "definition": [
+        ".MODEL Varactor_BB914 D (Is=1E-14 N=1.02 Cj0=7.554E-11 M=1.161 Vj=3.445 Fc=0.5 Rs=0.28 Tt=1.37E-07 Kf=0 Af=1 Bv=20 Ibv=1E-07 Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

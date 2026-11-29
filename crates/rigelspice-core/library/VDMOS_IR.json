@@ -1,0 +1,2697 @@
+{
+  "library": "VDMOS_IR",
+  "source": "library/VDMOS_IR.lib",
+  "parts": [
+    {
+      "name": "IRF1312S",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1312S",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1312S VDMOS(nchan VtO=5.25 Kp=70 Phi=0.6 lambda=0 Theta=0 Rd=4M Rs=3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=0 Eg=1.11 Xti=3 Is=186P Vj=0.8 Fc=0.1 CjO=1.86N M=0 Cgdmin=0.47N Cgdmax=3.7N A=0.1 Cgs=6.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1405",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1405",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1405 VDMOS(nchan VtO=3.9 Kp=59 Phi=0.6 lambda=0 Theta=0 Rd=0.6M Rs=1.1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.97M N=1 Tt=0 Eg=1.11 Xti=3 Is=33P Vj=0.8 Fc=0.1 CjO=3.2N M=0 Cgdmin=0.34N Cgdmax=8.1N A=0.1 Cgs=6.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1503S",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1503S",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1503S VDMOS(nchan VtO=3.9 Kp=103.4 Phi=0.6 lambda=0 Theta=0 Rd=1.3M Rs=1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=0 Eg=1.11 Xti=3 Is=150P Vj=0.8 Fc=0.1 CjO=1.5N M=0 Cgdmin=0.9N Cgdmax=3N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF3717",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF3717",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF3717 VDMOS(nchan VtO=2.45 Kp=100 Phi=0.6 lambda=0 Theta=0 Rd=1.8M Rs=1.3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=0 Eg=1.11 Xti=3 Is=44P Vj=0.8 Fc=0.1 CjO=0.66N M=0 Cgdmin=0.33N Cgdmax=1.3N A=0.1 Cgs=2.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6607",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6607",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6607 VDMOS(nchan VtO=2 Kp=50 Phi=0.6 lambda=0.15 Theta=0 Rd=1.5M Rs=1.1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.9M N=1 Tt=0 Eg=1.11 Xti=3 Is=100P Vj=0.8 Fc=0.1 CjO=1N M=0 Cgdmin=0.5N Cgdmax=2N A=0.1 Cgs=5.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6609",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6609",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6609 VDMOS(nchan VtO=2.6 Kp=106 Phi=0.6 lambda=0 Theta=0 Rd=0.8M Rs=0.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=0 Eg=1.11 Xti=3 Is=92P Vj=0.8 Fc=0.1 CjO=0.92N M=0 Cgdmin=0.86N Cgdmax=1.8N A=0.1 Cgs=5.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6618",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6618",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6618 VDMOS(nchan VtO=2.2 Kp=150 Phi=0.6 lambda=0.02 Theta=0 Rd=1.1M Rs=0 Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1.5 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=50P Vj=0.8 Fc=0.1 CjO=0.92N M=0 Cgdmin=0.2N Cgdmax=2.2N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6620",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6620",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6620 VDMOS(nchan VtO=2.5 Kp=104.6 Phi=0.6 lambda=0 Theta=0 Rd=1.1M Rs=0.8M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=0 Eg=1.11 Xti=3 Is=56P Vj=0.8 Fc=0.1 CjO=0.56N M=0 Cgdmin=0.6N Cgdmax=1.5N A=0.1 Cgs=3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6623",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6623",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6623 VDMOS(nchan VtO=2.35 Kp=98.6 Phi=0.6 lambda=0 Theta=0 Rd=2.3M Rs=1.7M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=0 Eg=1.11 Xti=3 Is=22P Vj=0.8 Fc=0.1 CjO=0.22N M=0 Cgdmin=0.2N Cgdmax=0.5N A=0.1 Cgs=1.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6635",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6635",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6635 VDMOS(nchan VtO=1.8 Kp=45 Phi=0.6 lambda=0.05 Theta=0 Rd=0.5M Rs=0.1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=0 Eg=1.11 Xti=3 Is=150P Vj=0.8 Fc=0.1 CjO=1.5N M=0 Cgdmin=0.6N Cgdmax=3N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6691",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6691",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6691 VDMOS(nchan VtO=2.5 Kp=106.4 Phi=0.6 lambda=0 Theta=0 Rd=0.7M Rs=0.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=0 Eg=1.11 Xti=3 Is=94P Vj=0.8 Fc=0.1 CjO=0.94N M=0 Cgdmin=0.7N Cgdmax=1.9N A=0.1 Cgs=6.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7201",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7201",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7201 VDMOS(nchan VtO=2.64 Kp=26 Phi=0.6 lambda=0 Theta=0 Rd=5M Rs=12M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=11M N=1.07 Tt=0 Eg=1.11 Xti=3 Is=2.4P Vj=0.8 Fc=0.1 CjO=620P M=0 Cgdmin=135P Cgdmax=650P A=1.5 Cgs=620P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7204",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7204",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7204 VDMOS(pchan VtO=-1 Kp=15 Phi=0.6 lambda=0 Theta=0 Rd=24M Rs=18M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=30M N=1 Tt=0 Eg=1.11 Xti=3 Is=50P Vj=0.8 Fc=0.1 CjO=0.5N M=0 Cgdmin=0.13N Cgdmax=1N A=0.1 Cgs=1.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7205",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7205",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7205 VDMOS(pchan VtO=-1 Kp=10 Phi=0.6 lambda=0 Theta=0 Rd=28M Rs=21M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=35M N=1 Tt=0 Eg=1.11 Xti=3 Is=54P Vj=0.8 Fc=0.1 CjO=0.54N M=0 Cgdmin=0.14N Cgdmax=1.1N A=0.1 Cgs=1.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7207",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7207",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7207 VDMOS(pchan VtO=-1 Kp=8 Phi=0.6 lambda=0 Theta=0 Rd=32M Rs=24M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=40M N=1 Tt=0 Eg=1.11 Xti=3 Is=30P Vj=0.8 Fc=0.1 CjO=0.3N M=0 Cgdmin=0.08N Cgdmax=0.6N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7210",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7210",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7210 VDMOS(pchan VtO=-1 Kp=100 Phi=0.6 lambda=0 Theta=0 Rd=2M Rs=1.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=424P Vj=0.8 Fc=0.1 CjO=4.24N M=0 Cgdmin=1.06N Cgdmax=8.5N A=0.1 Cgs=14.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7220",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7220",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7220 VDMOS(pchan VtO=-0.75 Kp=86 Phi=0.6 lambda=0 Theta=0 Rd=4.8M Rs=3.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=6M N=1 Tt=0 Eg=1.11 Xti=3 Is=168P Vj=0.8 Fc=0.1 CjO=1N M=0 Cgdmin=4.25N Cgdmax=1.5N A=0.1 Cgs=7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7233",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7233",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7233 VDMOS(pchan VtO=-1 Kp=70 Phi=0.6 lambda=0 Theta=0 Rd=8M Rs=6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=10M N=1 Tt=0 Eg=1.11 Xti=3 Is=98P Vj=0.8 Fc=0.1 CjO=0.98N M=0 Cgdmin=0.25N Cgdmax=2N A=0.1 Cgs=3.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7303",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7303",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7303 VDMOS(nchan VtO=2.3 Kp=15 Phi=0.6 lambda=0 Theta=0 Rd=10M Rs=30M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=66M N=1.24 Tt=0 Eg=1.11 Xti=3 Is=39P Vj=0.8 Fc=0.1 CjO=500P M=0 Cgdmin=10P Cgdmax=800P A=1.5 Cgs=500P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7335",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7335",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7335 VDMOS(nchan VtO=1.9 Kp=84 Phi=0.6 lambda=0 Theta=0 Rd=5.2M Rs=3.9M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=7M N=1 Tt=0 Eg=1.11 Xti=3 Is=26P Vj=0.8 Fc=0.1 CjO=0.26N M=0 Cgdmin=0.2N Cgdmax=0.7N A=0.1 Cgs=1.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7343N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7343N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7343N VDMOS(nchan VtO=1 Kp=10 Phi=0.6 lambda=0 Theta=0 Rd=20M Rs=15M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=25M N=1 Tt=0 Eg=1.11 Xti=3 Is=72P Vj=0.8 Fc=0.1 CjO=0.72N M=0 Cgdmin=0.18N Cgdmax=1.4N A=0.1 Cgs=0.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7343P",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7343P",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7343P VDMOS(pchan VtO=-1 Kp=1 Phi=0.6 lambda=0 Theta=0 Rd=42M Rs=31M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=52M N=1 Tt=0 Eg=1.11 Xti=3 Is=76P Vj=0.8 Fc=0.1 CjO=0.76N M=0 Cgdmin=0.19N Cgdmax=1.5N A=0.1 Cgs=0.83N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7401",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7401",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7401 VDMOS(nchan VtO=2 Kp=66 Phi=0.6 lambda=0 Theta=0 Rd=8.8M Rs=6.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=11M N=1 Tt=0 Eg=1.11 Xti=3 Is=80P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.2N Cgdmax=1.6N A=0.1 Cgs=2.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7403",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7403",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7403 VDMOS(nchan VtO=2 Kp=66 Phi=0.6 lambda=0 Theta=0 Rd=8.8M Rs=6.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=11M N=1 Tt=0 Eg=1.11 Xti=3 Is=84P Vj=0.8 Fc=0.1 CjO=0.84N M=0 Cgdmin=0.21N Cgdmax=1.7N A=0.1 Cgs=2.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7404",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7404",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7404 VDMOS(pchan VtO=-1 Kp=30 Phi=0.6 lambda=0 Theta=0 Rd=16M Rs=12M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=20M N=1 Tt=0 Eg=1.11 Xti=3 Is=80P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.2N Cgdmax=1.6N A=0.1 Cgs=2.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7406",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7406",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7406 VDMOS(pchan VtO=-1 Kp=20 Phi=0.6 lambda=0 Theta=0 Rd=18M Rs=13.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=22.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=72P Vj=0.8 Fc=0.1 CjO=0.72N M=0 Cgdmin=0.18N Cgdmax=1.4N A=0.1 Cgs=2.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7413",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7413",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7413 VDMOS(nchan VtO=2 Kp=88 Phi=0.6 lambda=0 Theta=0 Rd=4.4M Rs=3.3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=68P Vj=0.8 Fc=0.1 CjO=0.68N M=0 Cgdmin=0.17N Cgdmax=1.4N A=0.1 Cgs=2.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7413A",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7413A",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7413A VDMOS(nchan VtO=2 Kp=83 Phi=0.6 lambda=0 Theta=0 Rd=5.4M Rs=4.1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=6.8M N=1 Tt=0 Eg=1.11 Xti=3 Is=104P Vj=0.8 Fc=0.1 CjO=1.04N M=0 Cgdmin=0.26N Cgdmax=2.1N A=0.1 Cgs=3.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7455",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7455",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7455 VDMOS(nchan VtO=2 Kp=95 Phi=0.6 lambda=0 Theta=0 Rd=3M Rs=2.3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.8M N=1 Tt=0 Eg=1.11 Xti=3 Is=74P Vj=0.8 Fc=0.1 CjO=0.74N M=0 Cgdmin=0.19N Cgdmax=1.5N A=0.1 Cgs=2.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7456",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7456",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7456 VDMOS(nchan VtO=2 Kp=97 Phi=0.6 lambda=0 Theta=0 Rd=2.6M Rs=2M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.3M N=1 Tt=0 Eg=1.11 Xti=3 Is=82P Vj=0.8 Fc=0.1 CjO=0.82N M=0 Cgdmin=0.21N Cgdmax=1.6N A=0.1 Cgs=2.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7468",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7468",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7468 VDMOS(nchan VtO=1.8 Kp=40 Phi=0.6 lambda=0 Theta=0 Rd=6.4M Rs=4.8M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=8M N=1 Tt=0 Eg=1.11 Xti=3 Is=46P Vj=0.8 Fc=0.1 CjO=0.46N M=0 Cgdmin=0.12N Cgdmax=0.9N A=0.1 Cgs=1.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7805",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7805",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7805 VDMOS(nchan VtO=2 Kp=88 Phi=0.6 lambda=0 Theta=0 Rd=4.4M Rs=3.3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=62P Vj=0.8 Fc=0.1 CjO=0.62N M=0 Cgdmin=0.16N Cgdmax=1.2N A=0.1 Cgs=2.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7807",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7807",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7807 VDMOS(nchan VtO=2 Kp=60 Phi=0.6 lambda=0 Theta=0 Rd=10M Rs=7.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=12.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=34P Vj=0.8 Fc=0.1 CjO=0.34N M=0 Cgdmin=0.09N Cgdmax=0.7N A=0.1 Cgs=1.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7809A",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7809A",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7809A VDMOS(nchan VtO=2 Kp=93 Phi=0.6 lambda=0 Theta=0 Rd=2M Rs=2.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=2 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4.3M N=1 Tt=0 Eg=1.11 Xti=3 Is=122P Vj=0.8 Fc=0.1 CjO=1.22N M=0 Cgdmin=0.31N Cgdmax=2.4N A=0.1 Cgs=4.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7811",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7811",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7811 VDMOS(nchan VtO=2 Kp=93 Phi=0.6 lambda=0 Theta=0 Rd=3.4M Rs=2.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4.3M N=1 Tt=0 Eg=1.11 Xti=3 Is=38P Vj=0.8 Fc=0.1 CjO=0.38N M=0 Cgdmin=0.1N Cgdmax=0.8N A=0.1 Cgs=1.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7811AV",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7811AV",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7811AV VDMOS(nchan VtO=2 Kp=88 Phi=0.6 lambda=0 Theta=0 Rd=4.4M Rs=3.3M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=34P Vj=0.8 Fc=0.1 CjO=0.34N M=0 Cgdmin=0.09N Cgdmax=0.7N A=0.1 Cgs=1.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7822",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7822",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7822 VDMOS(nchan VtO=2 Kp=100 Phi=0.6 lambda=0 Theta=0 Rd=2M Rs=1.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=88P Vj=0.8 Fc=0.1 CjO=0.88N M=0 Cgdmin=0.22N Cgdmax=1.8N A=0.1 Cgs=2.9N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7831",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7831",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7831 VDMOS(nchan VtO=2.35 Kp=102.8 Phi=0.6 lambda=0 Theta=0 Rd=1.4M Rs=1.1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=0 Eg=1.11 Xti=3 Is=80P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.4N Cgdmax=1.6N A=0.1 Cgs=2.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7832",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7832",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7832 VDMOS(nchan VtO=2.2 Kp=112 Phi=0.6 lambda=0 Theta=0 Rd=1.6M Rs=1.2M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=0 Eg=1.11 Xti=3 Is=68P Vj=0.8 Fc=0.1 CjO=0.68N M=0 Cgdmin=0.17N Cgdmax=2.4N A=0.1 Cgs=4.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9410",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9410",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9410 VDMOS(nchan VtO=2 Kp=50 Phi=0.6 lambda=0 Theta=0 Rd=12M Rs=9M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=15M N=1 Tt=0 Eg=1.11 Xti=3 Is=36P Vj=0.8 Fc=0.1 CjO=0.36N M=0 Cgdmin=0.09N Cgdmax=0.7N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9Z24S_L",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9Z24S_L",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9Z24S_L VDMOS(pchan VtO=-3.5 Kp=200 Phi=0.6 lambda=0 Theta=0 Rd=112M Rs=84M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=140M N=1 Tt=0 Eg=1.11 Xti=3 Is=38P Vj=0.8 Fc=0.1 CjO=0.1N M=0 Cgdmin=0.08N Cgdmax=0.2N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFL014",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFL014",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFL014 VDMOS(nchan VtO=3.5 Kp=2 Phi=0.6 lambda=0.01 Theta=0 Rd=80M Rs=20M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=100M N=1 Tt=0 Eg=1.11 Xti=3 Is=22P Vj=0.8 Fc=0.1 CjO=0.1N M=0 Cgdmin=0.07N Cgdmax=0.5N A=0.1 Cgs=0.25N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFL4310",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFL4310",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFL4310 VDMOS(nchan VtO=3.8 Kp=10 Phi=0.6 lambda=0 Theta=0 Rd=80M Rs=60M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=100M N=1 Tt=0 Eg=1.11 Xti=3 Is=20P Vj=0.8 Fc=0.1 CjO=0.2N M=0 Cgdmin=0.1N Cgdmax=0.3N A=0.1 Cgs=0.6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP2907",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP2907",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP2907 VDMOS(nchan VtO=4.15 Kp=130 Phi=0.6 lambda=0.1 Theta=0 Rd=1.8M Rs=0.4M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.9M N=1 Tt=0 Eg=1.11 Xti=3 Is=806P Vj=0.8 Fc=0.1 CjO=18N M=0 Cgdmin=1.2N Cgdmax=16.11N A=0.1 Cgs=18N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP90N20D",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP90N20D",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP90N20D VDMOS(nchan VtO=4.8 Kp=50 Phi=0.6 lambda=0 Theta=0 Rd=9.2M Rs=6.9M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=12M N=1 Tt=0 Eg=1.11 Xti=3 Is=360P Vj=0.8 Fc=0.1 CjO=2N M=0 Cgdmin=0.5N Cgdmax=4N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRL3915",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRL3915",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRL3915 VDMOS(nchan VtO=1.9 Kp=60 Phi=0.6 lambda=0.02 Theta=0 Rd=5.6M Rs=4.2M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=7M N=1 Tt=0 Eg=1.11 Xti=3 Is=122P Vj=0.8 Fc=0.1 CjO=1.22N M=0 Cgdmin=0.4N Cgdmax=2.4N A=0.1 Cgs=4.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRL530NS_L",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRL530NS_L",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRL530NS_L VDMOS(nchan VtO=2.4 Kp=50 Phi=0.6 lambda=0 Theta=0 Rd=40M Rs=30M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=50M N=1 Tt=0 Eg=1.11 Xti=3 Is=68P Vj=0.8 Fc=0.1 CjO=1.5N M=0 Cgdmin=2N Cgdmax=4N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML2803",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML2803",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML2803 VDMOS(nchan VtO=2.9 Kp=10 Phi=0.6 lambda=0 Theta=0 Rd=0.1 Rs=75M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=125M N=1 Tt=0 Eg=1.11 Xti=3 Is=7P Vj=0.8 Fc=0.1 CjO=0.07N M=0 Cgdmin=0.018N Cgdmax=0.15N A=0.1 Cgs=0.13N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7821",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7821",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7821 VDMOS(nchan VtO=2.2 Kp=30 Phi=0.6 lambda=0.01 Theta=0 Rd=3.6M Rs=0.9M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=0 Eg=1.11 Xti=3 Is=26P Vj=0.8 Fc=0.1 CjO=0.25N M=0 Cgdmin=0.12N Cgdmax=0.5N A=0.1 Cgs=0.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1310",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1310",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1310 VDMOS(nchan VtO=3.7 Kp=14 Phi=0.6 lambda=0.01 Theta=0 Rd=14.4M Rs=3.6M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=18M N=1 Tt=0 Eg=1.11 Xti=3 Is=220P Vj=0.8 Fc=0.1 CjO=2.2N M=0 Cgdmin=1N Cgdmax=5N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF510",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF510",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF510 VDMOS(nchan VtO=3.8 Kp=1.3 Phi=0.6 lambda=0.01 Theta=0 Rd=200M Rs=54M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=250M N=1 Tt=0 Eg=1.11 Xti=3 Is=17P Vj=0.8 Fc=0.1 CjO=0.17N M=0 Cgdmin=0.08N Cgdmax=0.3N A=0.1 Cgs=0.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF530",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF530",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF530 VDMOS(nchan VtO=4 Kp=5 Phi=0.6 lambda=0.01 Theta=0 Rd=50M Rs=12M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=60M N=1 Tt=0 Eg=1.11 Xti=3 Is=52P Vj=0.8 Fc=0.1 CjO=0.4N M=0 Cgdmin=0.26N Cgdmax=1N A=0.1 Cgs=0.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6644",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6644",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6644 VDMOS(nchan VtO=4.4 Kp=15 Phi=0.6 lambda=0.1 Theta=0 Rd=4M Rs=1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=0 Eg=1.11 Xti=3 Is=70P Vj=0.8 Fc=0.1 CjO=0.6N M=0 Cgdmin=0.3N Cgdmax=1.5N A=0.1 Cgs=1.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6617",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6617",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6617 VDMOS(nchan VtO=2.42 Kp=60 Phi=0.6 lambda=0.01 Theta=0 Rd=4.5M Rs=0.8M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=3 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=0 Eg=1.11 Xti=3 Is=1.5P Vj=0.8 Fc=0.1 CjO=0.5N M=0 Cgdmin=0.15N Cgdmax=0.7N A=0.1 Cgs=1.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7413ZPBF",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7413ZPBF",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7413ZPBF VDMOS(nchan VtO=2.3 Kp=62 Phi=0.6 lambda=0.03 Theta=0 Rd=4M Rs=1M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=0 Eg=1.11 Xti=3 Is=19P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.2N Cgdmax=0.4N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7805ZPBF",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7805ZPBF",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7805ZPBF VDMOS(nchan VtO=2.4 Kp=64 Phi=0.6 lambda=0.03 Theta=0 Rd=2.7M Rs=0.7M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=0 Eg=1.11 Xti=3 Is=36P Vj=0.8 Fc=0.1 CjO=0.36N M=0 Cgdmin=0.3N Cgdmax=1.5N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6629PBF",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6629PBF",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6629PBF VDMOS(nchan VtO=2.3 Kp=150 Phi=0.6 lambda=0.04 Theta=0 Rd=0.6M Rs=0.2M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=0 Eg=1.11 Xti=3 Is=68P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.4N Cgdmax=1.7N A=0.1 Cgs=3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF8910",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF8910",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF8910 VDMOS(nchan VtO=2.45 Kp=31.4 Phi=0.6 lambda=0.1 Theta=0 Rd=5.2M Rs=1.3M Rg=2.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.6M N=1 Tt=0 Eg=1.11 Xti=3 Is=23P Vj=0.8 Fc=0.1 CjO=0.6N M=0 Cgdmin=0.11N Cgdmax=0.46N A=0.1 Cgs=0.6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLR2908",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLR2908",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLR2908 VDMOS(nchan VtO=2.15 Kp=50 Phi=0.6 lambda=0.07 Theta=0 Rd=11.2M Rs=2.8M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.6M N=1 Tt=0 Eg=1.11 Xti=3 Is=44P Vj=0.8 Fc=0.1 CjO=2.44N M=0 Cgdmin=0.1N Cgdmax=0.88N A=0.1 Cgs=2.44N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP4668",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP4668",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP4668 VDMOS(nchan VtO=4.85 Kp=33 Phi=0.6 lambda=0.01 Theta=0 Rd=1M Rs=1M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.2M N=1 Tt=0 Eg=1.11 Xti=3 Is=2N Vj=0.8 Fc=0.1 CjO=4N M=0 Cgdmin=500P Cgdmax=1N A=0.1 Cgs=8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF8721",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF8721",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF8721 VDMOS(nchan VtO=2.273 Kp=82 Phi=0.6 lambda=0 Theta=0 Rd=4.117M Rs=1.2M Rg=1.8 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.42M N=1 Tt=0 Eg=1.11 Xti=3 Is=13P Vj=0.8 Fc=0.1 CjO=0.28N M=0 Cgdmin=0.112N Cgdmax=0.465N A=0.1 Cgs=0.926N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7309N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7309N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7309N VDMOS(nchan VtO=2.26 Kp=18.8 Phi=0.6 lambda=0 Theta=0 Rd=3.58M Rs=21.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=12M N=1 Tt=0 Eg=1.11 Xti=3 Is=39F Vj=0.8 Fc=0.1 CjO=0.292N M=0 Cgdmin=0.1N Cgdmax=0.87N A=0.1 Cgs=0.33N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7309P",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7309P",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7309P VDMOS(pchan VtO=-2.1 Kp=6.5 Phi=0.6 lambda=0 Theta=0 Rd=12.3M Rs=40M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=22.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=45P Vj=0.8 Fc=0.1 CjO=0.283N M=0 Cgdmin=0.172N Cgdmax=0.69N A=0.1 Cgs=0.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLR3802",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLR3802",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLR3802 VDMOS(nchan VtO=1.39 Kp=56 Phi=0.6 lambda=0 Theta=0 Rd=0.16188M Rs=0.5M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.75M N=1 Tt=0 Eg=1.11 Xti=3 Is=2.7P Vj=0.8 Fc=0.1 CjO=2.5N M=0 Cgdmin=0.5N Cgdmax=2.1N A=0.1 Cgs=2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5004",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5004",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5004 VDMOS(nchan VtO=3.7 Kp=90 Phi=0.6 lambda=0 Theta=0 Rd=0.4M Rs=0.1M Rg=1.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.9M N=1 Tt=34N Eg=1.11 Xti=3 Is=9P Vj=0.8 Fc=0.1 CjO=1.7N M=0 Cgdmin=0.4N Cgdmax=3.5N A=0.1 Cgs=3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5015",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5015",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5015 VDMOS(nchan VtO=4.95 Kp=24 Phi=0.6 lambda=0 Theta=0 Rd=17M Rs=0M Rg=1.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.45M N=1 Tt=42N Eg=1.11 Xti=3 Is=60P Vj=0.8 Fc=0.1 CjO=1.45N M=0 Cgdmin=0.07N Cgdmax=1N A=0.1 Cgs=1.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5020",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5020",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5020 VDMOS(nchan VtO=4.4 Kp=13 Phi=0.6 lambda=0 Theta=0 Rd=33M Rs=0M Rg=1.9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.2M N=1 Tt=46N Eg=1.11 Xti=3 Is=59P Vj=0.8 Fc=0.1 CjO=1.3N M=0 Cgdmin=0.025N Cgdmax=1.45N A=0.1 Cgs=1.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5250",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5250",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5250 VDMOS(nchan VtO=2.35 Kp=250 Phi=0.6 lambda=0 Theta=0 Rd=0.38M Rs=0M Rg=1.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=0 Eg=1.11 Xti=3 Is=400P Vj=0.8 Fc=0.1 CjO=2.5N M=0 Cgdmin=0.85N Cgdmax=4.1N A=0.1 Cgs=5.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5255",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5255",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5255 VDMOS(nchan VtO=2.35 Kp=30 Phi=0.6 lambda=0 Theta=0 Rd=0.63M Rs=0M Rg=0.6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.8M N=1 Tt=0 Eg=1.11 Xti=3 Is=60P Vj=0.8 Fc=0.1 CjO=1.68N M=0 Cgdmin=140P Cgdmax=0.48N A=0.1 Cgs=0.65N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5300",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5300",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5300 VDMOS(nchan VtO=2.35 Kp=225 Phi=0.6 lambda=0 Theta=0 Rd=0.52M Rs=0M Rg=1.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.18M N=1 Tt=0 Eg=1.11 Xti=3 Is=400P Vj=0.8 Fc=0.1 CjO=2.5N M=0 Cgdmin=0.001N Cgdmax=5N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5302",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5302",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5302 VDMOS(nchan VtO=2.35 Kp=130 Phi=0.6 lambda=0 Theta=0 Rd=0.8M Rs=0M Rg=1.6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.2M N=1 Tt=0 Eg=1.11 Xti=3 Is=400P Vj=0.8 Fc=0.1 CjO=1.68N M=0 Cgdmin=0.015N Cgdmax=2.9N A=0.1 Cgs=3.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5302D",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5302D",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5302D VDMOS(nchan VtO=2.35 Kp=125 Phi=0.6 lambda=0 Theta=0 Rd=1M Rs=0.0125M Rg=1.9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.6M N=1 Tt=0 Eg=1.11 Xti=3 Is=200N Vj=0.8 Fc=0.1 CjO=1.68N M=0 Cgdmin=0.05N Cgdmax=2.2N A=0.1 Cgs=3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5306",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5306",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5306 VDMOS(nchan VtO=2.35 Kp=27 Phi=0.6 lambda=0 Theta=0 Rd=2.05M Rs=0M Rg=1.4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=300P Vj=0.8 Fc=0.1 CjO=3.5N M=0 Cgdmin=160P Cgdmax=0.58N A=0.1 Cgs=0.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLH5030",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLH5030",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLH5030 VDMOS(nchan VtO=2 Kp=120 Phi=0.6 lambda=0 Theta=0 Rd=6.5M Rs=0M Rg=1.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.2M N=1 Tt=30N Eg=1.11 Xti=3 Is=60P Vj=0.8 Fc=0.1 CjO=1.7N M=0 Cgdmin=0.1N Cgdmax=3.75N A=0.1 Cgs=3.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF7490",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF7490",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF7490 VDMOS(nchan VtO=3.84 Kp=29.82 Phi=0.6 lambda=10M Theta=0 Rd=33.2M Rs=0.4M Rg=0.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.18827 N=1.187 Tt=96N Eg=1.11 Xti=3 Is=4.32E-10 Vj=1.3 Fc=0.1 CjO=1N M=0.495 Cgdmin=10P Cgdmax=3.1N A=1.91 Cgs=1.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1010E",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1010E",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1010E VDMOS(nchan VtO=3.4 Kp=28 Phi=0.6 lambda=0 Theta=0 Rd=2.5M Rs=0.1M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.75M N=1 Tt=73N Eg=1.11 Xti=3 Is=3P Vj=0.8 Fc=0.1 CjO=1.8N M=0 Cgdmin=0.15N Cgdmax=4.5N A=0.1 Cgs=3.25N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1010EZ",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1010EZ",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1010EZ VDMOS(nchan VtO=4 Kp=32 Phi=0.6 lambda=0 Theta=0 Rd=1.471M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.25M N=1 Tt=41N Eg=1.11 Xti=3 Is=3P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.15N Cgdmax=2.53N A=0.1 Cgs=2.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1010N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1010N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1010N VDMOS(nchan VtO=3.4 Kp=27 Phi=0.6 lambda=0 Theta=0 Rd=2.3M Rs=0.1M Rg=1.6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.75M N=1 Tt=69N Eg=1.11 Xti=3 Is=3P Vj=0.8 Fc=0.1 CjO=1.6N M=0 Cgdmin=0.275N Cgdmax=4N A=0.1 Cgs=1.95N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1404",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1404",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1404 VDMOS(nchan VtO=4 Kp=65 Phi=0.6 lambda=0 Theta=0 Rd=0.9M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4.4M N=1 Tt=78N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=4.2N M=0 Cgdmin=0.5N Cgdmax=5.5N A=0.1 Cgs=4.98N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1404Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1404Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1404Z VDMOS(nchan VtO=4 Kp=65 Phi=0.6 lambda=0 Theta=0 Rd=0.15M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.6M N=1 Tt=28N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=1.4N M=0 Cgdmin=0.13N Cgdmax=6.3N A=0.1 Cgs=5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1407",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1407",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1407 VDMOS(nchan VtO=4 Kp=65 Phi=0.6 lambda=0 Theta=0 Rd=4M Rs=0.1M Rg=7.8 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.5M N=1 Tt=110N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=2.5N M=0 Cgdmin=0.2N Cgdmax=7N A=0.1 Cgs=7.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF1503",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF1503",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF1503 VDMOS(nchan VtO=4 Kp=88 Phi=0.6 lambda=0 Theta=0 Rd=0.68M Rs=0M Rg=2.8 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.9M N=1 Tt=71N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=5.3N M=0 Cgdmin=0.2N Cgdmax=5.6N A=0.1 Cgs=7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2204",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2204",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2204 VDMOS(nchan VtO=3.6 Kp=85 Phi=0.6 lambda=0 Theta=0 Rd=1.1M Rs=0.1M Rg=2.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=68N Eg=1.11 Xti=3 Is=9P Vj=0.8 Fc=0.1 CjO=4.5N M=0 Cgdmin=0.5N Cgdmax=6.25N A=0.1 Cgs=5.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2204S",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2204S",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2204S VDMOS(nchan VtO=3.6 Kp=85 Phi=0.6 lambda=0 Theta=0 Rd=1.1M Rs=0.1M Rg=2.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=68N Eg=1.11 Xti=3 Is=9P Vj=0.8 Fc=0.1 CjO=4.5N M=0 Cgdmin=0.5N Cgdmax=6.25N A=0.1 Cgs=5.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2804",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2804",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2804 VDMOS(nchan VtO=4 Kp=94 Phi=0.6 lambda=0 Theta=0 Rd=0.015M Rs=0M Rg=2.8 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.8M N=1 Tt=56N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=2.9N M=0 Cgdmin=0.8N Cgdmax=6.9N A=0.1 Cgs=6.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2804S",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2804S",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2804S VDMOS(nchan VtO=4 Kp=110 Phi=0.6 lambda=0 Theta=0 Rd=0.01M Rs=0M Rg=2.8 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.8M N=1 Tt=56N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=2.9N M=0 Cgdmin=0.8N Cgdmax=6.9N A=0.1 Cgs=6.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFHS8242",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFHS8242",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFHS8242 VDMOS(nchan VtO=2.3 Kp=19 Phi=0.6 lambda=0 Theta=0 Rd=3.5M Rs=0M Rg=1.9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.05M N=1 Tt=0 Eg=1.11 Xti=3 Is=6.5P Vj=0.8 Fc=0.1 CjO=0.19N M=0 Cgdmin=80P Cgdmax=0.34N A=0.1 Cgs=0.45N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFHS8342",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFHS8342",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFHS8342 VDMOS(nchan VtO=2.3 Kp=24 Phi=0.6 lambda=0 Theta=0 Rd=7.6M Rs=0M Rg=1.9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.85M N=1 Tt=0 Eg=1.11 Xti=3 Is=1.25P Vj=0.8 Fc=0.1 CjO=0.25N M=0 Cgdmin=60P Cgdmax=0.2N A=0.1 Cgs=0.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFML8244",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFML8244",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFML8244 VDMOS(nchan VtO=2.3 Kp=8 Phi=0.6 lambda=0 Theta=0 Rd=3.7M Rs=0M Rg=1.6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=7.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=0.65P Vj=0.8 Fc=0.1 CjO=0.15N M=0 Cgdmin=25P Cgdmax=0.2N A=0.1 Cgs=0.26N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ44N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ44N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ44N VDMOS(nchan VtO=4 Kp=19 Phi=0.6 lambda=0 Theta=0 Rd=5M Rs=0M Rg=1.94 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=6.8M N=1 Tt=63N Eg=1.11 Xti=3 Is=1.5P Vj=0.8 Fc=0.1 CjO=0.9N M=0 Cgdmin=0.08N Cgdmax=2N A=0.1 Cgs=1.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ44V",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ44V",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ44V VDMOS(nchan VtO=4 Kp=19 Phi=0.6 lambda=0 Theta=0 Rd=4.5M Rs=0M Rg=1.97 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=6M N=1 Tt=70N Eg=1.11 Xti=3 Is=0.5P Vj=0.8 Fc=0.1 CjO=0.9N M=0 Cgdmin=0.05N Cgdmax=3.2N A=0.1 Cgs=1.6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ46N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ46N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ46N VDMOS(nchan VtO=4 Kp=19 Phi=0.6 lambda=0 Theta=0 Rd=3.8M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=6M N=1 Tt=67N Eg=1.11 Xti=3 Is=0.5P Vj=0.8 Fc=0.1 CjO=0.9N M=0 Cgdmin=0.01N Cgdmax=3N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ46NL",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ46NL",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ46NL VDMOS(nchan VtO=4 Kp=14 Phi=0.6 lambda=0 Theta=0 Rd=0.5M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=9M N=1 Tt=67N Eg=1.11 Xti=3 Is=350N Vj=0.8 Fc=0.1 CjO=0.9N M=0 Cgdmin=0.01N Cgdmax=3N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ46NS",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ46NS",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ46NS VDMOS(nchan VtO=4 Kp=14 Phi=0.6 lambda=0 Theta=0 Rd=0.5M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=9M N=1 Tt=67N Eg=1.11 Xti=3 Is=350N Vj=0.8 Fc=0.1 CjO=0.9N M=0 Cgdmin=0.01N Cgdmax=3N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLH5036",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLH5036",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLH5036 VDMOS(nchan VtO=2.48 Kp=150 Phi=0.6 lambda=0 Theta=0 Rd=2.82M Rs=0M Rg=1.2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.3M N=1 Tt=28N Eg=1.11 Xti=3 Is=42P Vj=0.8 Fc=0.1 CjO=1.7N M=0 Cgdmin=0.2N Cgdmax=4N A=0.1 Cgs=3.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFB4410Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFB4410Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFB4410Z VDMOS(nchan VtO=4 Kp=150 Phi=0.6 lambda=0 Theta=0 Rd=6M Rs=0M Rg=0.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=38N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=1.7N M=0 Cgdmin=0.1N Cgdmax=3.75N A=0.1 Cgs=3.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5053",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5053",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5053 VDMOS(nchan VtO=4.5 Kp=24 Phi=0.6 lambda=0 Theta=0 Rd=6.8M Rs=0M Rg=0.8 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=31N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=1.2N M=0 Cgdmin=0.12N Cgdmax=0.55N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5215",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5215",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5215 VDMOS(nchan VtO=5 Kp=20 Phi=0.6 lambda=0 Theta=0 Rd=35M Rs=0M Rg=2.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.25M N=1 Tt=40N Eg=1.11 Xti=3 Is=1.3P Vj=0.8 Fc=0.1 CjO=0.75N M=0 Cgdmin=0.02N Cgdmax=0.8N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5220",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5220",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5220 VDMOS(nchan VtO=5 Kp=7 Phi=0.6 lambda=0 Theta=0 Rd=50M Rs=0M Rg=2.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=39N Eg=1.11 Xti=3 Is=0.2P Vj=0.8 Fc=0.1 CjO=0.7N M=0 Cgdmin=0.02N Cgdmax=0.8N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH7914",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH7914",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH7914 VDMOS(nchan VtO=2.2 Kp=37 Phi=0.6 lambda=0 Theta=0 Rd=3.99M Rs=0M Rg=1.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.8M N=1 Tt=0 Eg=1.11 Xti=3 Is=1.5P Vj=0.8 Fc=0.1 CjO=0.35N M=0 Cgdmin=120P Cgdmax=0.45N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH7921",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH7921",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH7921 VDMOS(nchan VtO=2.2 Kp=40 Phi=0.6 lambda=0 Theta=0 Rd=3.85M Rs=0M Rg=1.4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.8M N=1 Tt=0 Eg=1.11 Xti=3 Is=1.5P Vj=0.8 Fc=0.1 CjO=0.2N M=0 Cgdmin=140P Cgdmax=0.45N A=0.1 Cgs=0.99N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH7932",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH7932",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH7932 VDMOS(nchan VtO=2.2 Kp=125 Phi=0.6 lambda=0 Theta=0 Rd=1.5M Rs=0M Rg=0.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=0 Eg=1.11 Xti=3 Is=9P Vj=0.8 Fc=0.1 CjO=1.2N M=0 Cgdmin=130P Cgdmax=2.5N A=0.1 Cgs=3.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH7936",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH7936",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH7936 VDMOS(nchan VtO=2.2 Kp=57 Phi=0.6 lambda=0 Theta=0 Rd=1.9M Rs=0M Rg=1.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=2P Vj=0.8 Fc=0.1 CjO=0.6N M=0 Cgdmin=120P Cgdmax=1.3N A=0.1 Cgs=1.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP054V",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP054V",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP054V VDMOS(nchan VtO=4 Kp=44 Phi=0.6 lambda=0 Theta=0 Rd=2.5M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=78N Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=2.2N M=0 Cgdmin=0.21N Cgdmax=5N A=0.1 Cgs=4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP250N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP250N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP250N VDMOS(nchan VtO=4 Kp=13 Phi=0.6 lambda=0 Theta=0 Rd=47M Rs=0M Rg=1.44 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5.6M N=1 Tt=186N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=1.25N M=0 Cgdmin=0.1N Cgdmax=3.9N A=0.1 Cgs=1.9N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFR120Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFR120Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFR120Z VDMOS(nchan VtO=4 Kp=1.75 Phi=0.6 lambda=0 Theta=0 Rd=50M Rs=0M Rg=3.65 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=12M N=1 Tt=24N Eg=1.11 Xti=3 Is=0.2P Vj=0.8 Fc=0.1 CjO=65P M=0 Cgdmin=0.05N Cgdmax=4.2N A=0.1 Cgs=2.3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFR2307Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFR2307Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFR2307Z VDMOS(nchan VtO=3.8 Kp=22 Phi=0.6 lambda=0 Theta=0 Rd=5.3M Rs=0M Rg=0.93 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.3M N=1 Tt=31N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=0.6N M=0 Cgdmin=0.01N Cgdmax=2.8N A=0.1 Cgs=2.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFR2607Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFR2607Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFR2607Z VDMOS(nchan VtO=4 Kp=18.75 Phi=0.6 lambda=0 Theta=0 Rd=8M Rs=0M Rg=1.74 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=30N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=0.22N M=0 Cgdmin=0.05N Cgdmax=1.8N A=0.1 Cgs=1.32N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFR2905Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFR2905Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFR2905Z VDMOS(nchan VtO=4 Kp=22 Phi=0.6 lambda=0 Theta=0 Rd=3.4M Rs=0M Rg=1.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.9M N=1 Tt=23N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=0.57N M=0 Cgdmin=0.05N Cgdmax=1.8N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ46Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ46Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ46Z VDMOS(nchan VtO=4 Kp=25 Phi=0.6 lambda=0 Theta=0 Rd=3.9M Rs=0M Rg=0.593 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4.5M N=1 Tt=21N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=0.42N M=0 Cgdmin=0.05N Cgdmax=1.8N A=0.1 Cgs=1.1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ48N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ48N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ48N VDMOS(nchan VtO=4 Kp=22 Phi=0.6 lambda=0 Theta=0 Rd=3.3M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=5M N=1 Tt=68N Eg=1.11 Xti=3 Is=0.23P Vj=0.8 Fc=0.1 CjO=1.25N M=0 Cgdmin=0.1N Cgdmax=2.5N A=0.1 Cgs=2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ48Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ48Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ48Z VDMOS(nchan VtO=4 Kp=25 Phi=0.6 lambda=0 Theta=0 Rd=1.85M Rs=0M Rg=1.77 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.75M N=1 Tt=20N Eg=1.11 Xti=3 Is=2.5P Vj=0.8 Fc=0.1 CjO=0.55N M=0 Cgdmin=0.05N Cgdmax=2.1N A=0.1 Cgs=1.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5007",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5007",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5007 VDMOS(nchan VtO=3.65 Kp=121 Phi=0.6 lambda=0 Theta=0 Rd=3.7M Rs=0.1M Rg=1.2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.2M N=1 Tt=31N Eg=1.11 Xti=3 Is=9P Vj=0.8 Fc=0.1 CjO=1.5N M=0 Cgdmin=0.24N Cgdmax=2.5N A=0.1 Cgs=2.7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5110",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5110",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5110 VDMOS(nchan VtO=3.65 Kp=46 Phi=0.6 lambda=0 Theta=0 Rd=6.9M Rs=0M Rg=1.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.8M N=1 Tt=34N Eg=1.11 Xti=3 Is=60P Vj=0.8 Fc=0.1 CjO=1.3N M=0 Cgdmin=0.05N Cgdmax=2.3N A=0.1 Cgs=2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5204",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5204",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5204 VDMOS(nchan VtO=4 Kp=45 Phi=0.6 lambda=0 Theta=0 Rd=0.01M Rs=0.1M Rg=1.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.5M N=1 Tt=30N Eg=1.11 Xti=3 Is=20P Vj=0.8 Fc=0.1 CjO=1.2N M=0 Cgdmin=0.3N Cgdmax=2.1N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH6200",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH6200",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH6200 VDMOS(nchan VtO=1 Kp=600 Phi=0.6 lambda=0 Theta=0 Rd=0.25M Rs=0.1M Rg=1.3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1M N=1 Tt=0 Eg=1.11 Xti=3 Is=650P Vj=0.8 Fc=0.1 CjO=2N M=0 Cgdmin=3.5N Cgdmax=13N A=0.1 Cgs=11N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLHM620",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLHM620",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLHM620 VDMOS(nchan VtO=1 Kp=160 Phi=0.6 lambda=0 Theta=0 Rd=0.15M Rs=0.1M Rg=2.6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=700P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=2.5N Cgdmax=4N A=0.1 Cgs=1.75N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLHM630",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLHM630",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLHM630 VDMOS(nchan VtO=1 Kp=200 Phi=0.6 lambda=0 Theta=0 Rd=1.3M Rs=0.1M Rg=2.6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=700P Vj=0.8 Fc=0.1 CjO=0.5N M=0 Cgdmin=0.55N Cgdmax=3.5N A=0.1 Cgs=2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLHS6242",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLHS6242",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLHS6242 VDMOS(nchan VtO=1 Kp=53 Phi=0.6 lambda=0 Theta=0 Rd=4M Rs=0M Rg=2.1 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4M N=1 Tt=0 Eg=1.11 Xti=3 Is=33P Vj=0.8 Fc=0.1 CjO=0.2N M=0 Cgdmin=20P Cgdmax=2.2N A=0.1 Cgs=0.55N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLHS6342",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLHS6342",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLHS6342 VDMOS(nchan VtO=0.95 Kp=60 Phi=0.6 lambda=0 Theta=0 Rd=7.25M Rs=0M Rg=2.1 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4M N=1 Tt=0 Eg=1.11 Xti=3 Is=220P Vj=0.8 Fc=0.1 CjO=0.15N M=0 Cgdmin=20P Cgdmax=2N A=0.1 Cgs=0.25N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML6344",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML6344",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML6344 VDMOS(nchan VtO=0.95 Kp=28 Phi=0.6 lambda=0 Theta=0 Rd=12M Rs=0M Rg=1.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=16M N=1 Tt=0 Eg=1.11 Xti=3 Is=22P Vj=0.8 Fc=0.1 CjO=0.1N M=0 Cgdmin=20P Cgdmax=1N A=0.1 Cgs=0.15N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML6346",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML6346",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML6346 VDMOS(nchan VtO=0.95 Kp=13 Phi=0.6 lambda=0 Theta=0 Rd=24M Rs=0M Rg=3.9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=22M N=1 Tt=0 Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=50P M=0 Cgdmin=50P Cgdmax=0.25N A=0.1 Cgs=0.02N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML6246",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML6246",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML6246 VDMOS(nchan VtO=0.95 Kp=12 Phi=0.6 lambda=0 Theta=0 Rd=7M Rs=0M Rg=4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=16M N=1 Tt=0 Eg=1.11 Xti=3 Is=2P Vj=0.8 Fc=0.1 CjO=70P M=0 Cgdmin=40P Cgdmax=0.6N A=0.1 Cgs=0.07N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFHM830",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFHM830",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFHM830 VDMOS(nchan VtO=2.4 Kp=86 Phi=0.6 lambda=0 Theta=0 Rd=1.5M Rs=0M Rg=2.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.75M N=1 Tt=0 Eg=1.11 Xti=3 Is=100P Vj=0.8 Fc=0.1 CjO=0.82N M=0 Cgdmin=200P Cgdmax=1N A=0.1 Cgs=1.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFHM830D",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFHM830D",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFHM830D VDMOS(nchan VtO=2.4 Kp=75 Phi=0.6 lambda=0 Theta=0 Rd=1.65M Rs=0M Rg=1.1 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=225N Vj=0.8 Fc=0.1 CjO=2.85N M=0 Cgdmin=180P Cgdmax=0.85N A=0.1 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFHM831",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFHM831",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFHM831 VDMOS(nchan VtO=2.4 Kp=52 Phi=0.6 lambda=0 Theta=0 Rd=4.05M Rs=0M Rg=0.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=0 Eg=1.11 Xti=3 Is=9P Vj=0.8 Fc=0.1 CjO=0.35N M=0 Cgdmin=55P Cgdmax=0.6N A=0.1 Cgs=0.75N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH3702",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH3702",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH3702 VDMOS(nchan VtO=2.35 Kp=68 Phi=0.6 lambda=0 Theta=0 Rd=3.7M Rs=0M Rg=2.2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1 Tt=0 Eg=1.11 Xti=3 Is=4P Vj=0.8 Fc=0.1 CjO=0.56N M=0 Cgdmin=60P Cgdmax=0.75N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH3707",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH3707",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH3707 VDMOS(nchan VtO=2.4 Kp=27 Phi=0.6 lambda=0 Theta=0 Rd=4.5M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=4M N=1 Tt=0 Eg=1.11 Xti=3 Is=4P Vj=0.8 Fc=0.1 CjO=0.28N M=0 Cgdmin=45P Cgdmax=0.5N A=0.1 Cgs=0.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5207",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5207",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5207 VDMOS(nchan VtO=3.8 Kp=37 Phi=0.6 lambda=0 Theta=0 Rd=3.65M Rs=0M Rg=1.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=13P Vj=0.8 Fc=0.1 CjO=1.2N M=0 Cgdmin=55P Cgdmax=1.95N A=0.1 Cgs=1.55N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5406",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5406",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5406 VDMOS(nchan VtO=3.65 Kp=16 Phi=0.6 lambda=0 Theta=0 Rd=1.4M Rs=0M Rg=1.1 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.2M N=1 Tt=0 Eg=1.11 Xti=3 Is=100P Vj=0.8 Fc=0.1 CjO=0.55N M=0 Cgdmin=60P Cgdmax=1.25N A=0.1 Cgs=0.75N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFH5104",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFH5104",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFH5104 VDMOS(nchan VtO=3.8 Kp=50 Phi=0.6 lambda=0 Theta=0 Rd=0.01M Rs=0.1M Rg=1.4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.2M N=1 Tt=0 Eg=1.11 Xti=3 Is=13P Vj=0.8 Fc=0.1 CjO=1.5N M=0 Cgdmin=0.25N Cgdmax=3.4N A=0.1 Cgs=1.5N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFS4010",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFS4010",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFS4010 VDMOS(nchan VtO=3.9 Kp=89 Phi=0.6 lambda=0 Theta=0 Rd=2.05M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.6M N=1 Tt=72N Eg=1.11 Xti=3 Is=200P Vj=0.8 Fc=0.1 CjO=3.7N M=0 Cgdmin=0.45N Cgdmax=6.52N A=0.1 Cgs=4.51N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF6201",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF6201",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF6201 VDMOS(nchan VtO=1.05 Kp=300 Phi=0.6 lambda=0 Theta=0 Rd=0.85M Rs=0.1M Rg=1.5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.75M N=1 Tt=0 Eg=1.11 Xti=3 Is=100P Vj=0.8 Fc=0.1 CjO=1.5N M=0 Cgdmin=2N Cgdmax=18N A=0.1 Cgs=6.6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML6244",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML6244",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML6244 VDMOS(nchan VtO=1 Kp=27 Phi=0.6 lambda=0 Theta=0 Rd=5.5M Rs=0M Rg=1.7 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=10M N=1 Tt=0 Eg=1.11 Xti=3 Is=20P Vj=0.8 Fc=0.1 CjO=0.1N M=0 Cgdmin=100P Cgdmax=1.5N A=0.1 Cgs=0.27N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2805",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2805",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2805 VDMOS(nchan VtO=3.9 Kp=85 Phi=0.6 lambda=0 Theta=0 Rd=1.95M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=80N Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=3.2N M=0 Cgdmin=0.45N Cgdmax=6.52N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2805S",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2805S",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2805S VDMOS(nchan VtO=3.9 Kp=85 Phi=0.6 lambda=0 Theta=0 Rd=1.95M Rs=0M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2M N=1 Tt=0 Eg=1.11 Xti=3 Is=5P Vj=0.8 Fc=0.1 CjO=3.2N M=0 Cgdmin=0.45N Cgdmax=6.52N A=0.1 Cgs=6N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML0040",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML0040",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML0040 VDMOS(nchan VtO=2.45 Kp=11 Phi=0.6 lambda=0 Theta=0 Rd=0.1M Rs=0M Rg=1.1 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=12M N=1 Tt=0 Eg=1.11 Xti=3 Is=1.5P Vj=0.8 Fc=0.1 CjO=90P M=0 Cgdmin=35P Cgdmax=0.27N A=0.1 Cgs=0.12N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2807",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2807",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2807 VDMOS(nchan VtO=3.5 Kp=43 Phi=0.6 lambda=0 Theta=0 Rd=6.75M Rs=0M Rg=1.45 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3.9M N=1 Tt=0 Eg=1.11 Xti=3 Is=4P Vj=0.8 Fc=0.1 CjO=2.1N M=0 Cgdmin=0.25N Cgdmax=4N A=0.1 Cgs=3.8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2807Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2807Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2807Z VDMOS(nchan VtO=3.45 Kp=29 Phi=0.6 lambda=0 Theta=0 Rd=2.2M Rs=0M Rg=1.4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=2.8M N=1 Tt=0 Eg=1.11 Xti=3 Is=10P Vj=0.8 Fc=0.1 CjO=0.8N M=0 Cgdmin=0.25N Cgdmax=3N A=0.1 Cgs=3N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2903ZS",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2903ZS",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2903ZS VDMOS(nchan VtO=3.95 Kp=95 Phi=0.6 lambda=0 Theta=0 Rd=0.1M Rs=0.1M Rg=1.4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.4M N=1 Tt=0 Eg=1.11 Xti=3 Is=420P Vj=0.8 Fc=0.1 CjO=2.7N M=0 Cgdmin=1.5N Cgdmax=6.25N A=0.1 Cgs=7N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF2907Z",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF2907Z",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF2907Z VDMOS(nchan VtO=3.9 Kp=125 Phi=0.6 lambda=0 Theta=0 Rd=2.1M Rs=0M Rg=2.86 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=1.75M N=1 Tt=0 Eg=1.11 Xti=3 Is=40P Vj=0.8 Fc=0.1 CjO=1.9N M=0 Cgdmin=0.35N Cgdmax=7.5N A=0.1 Cgs=8N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9640__",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9640__",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9640__ VDMOS(pchan VtO=-3.5 Kp=8 Phi=0.6 lambda=0.01 Theta=0 Rd=0.15 Rs=0.15 Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.5 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.15 N=1 Tt=0 Eg=1.11 Xti=3 Is=38P Vj=0.8 Fc=0.1 CjO=1N M=0 Cgdmin=0.07N Cgdmax=1.5N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF740",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF740",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "correction": "The library writes Rds=1M. In Qucs notation M means mega (qucs/misc.cpp), but ngspice reads it as milli, which would short the transistor; it is written 1Meg.",
+      "definition": [
+        ".MODEL VDMOS_IR_IRF740 VDMOS(nchan VtO=5 Kp=10 Phi=0.6 lambda=7M Theta=0.5 Rd=0.1 Rs=0 Rg=5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.2 Subshift=0 Ksubthres=0.15 BV=400 Ibv=1E-10 Nbv=10 Rds=1MEG Rb=0.013053 N=1.401 Tt=533N Eg=1.11 Xti=3 Is=2.41E-09 Vj=0.36 Fc=0.1 CjO=1424.39P M=0.452 Cgdmin=15P Cgdmax=1150P A=0.1 Cgs=1300P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF830",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF830",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF830 VDMOS(nchan VtO=4.68 Kp=0.6613 Phi=0.6 lambda=0.03 Theta=0 Rd=1.0517 Rs=0.0135 Rg=0.79 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.011996 N=1.512 Tt=626N Eg=1.11 Xti=3 Is=9.68E-09 Vj=0.28 Fc=0.1 CjO=680.25P M=0.417 Cgdmin=5P Cgdmax=717P A=0.1 Cgs=1170P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFZ24",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFZ24",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFZ24 VDMOS(nchan VtO=3.5 Kp=3 Phi=0.6 lambda=0.01 Theta=0 Rd=30M Rs=9M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1.8 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=14.5M N=1 Tt=0 Eg=1.11 Xti=3 Is=0.035P Vj=0.3 Fc=0.1 CjO=850P M=0.3 Cgdmin=65P Cgdmax=950P A=2 Cgs=650P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML2402",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML2402",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML2402 VDMOS(nchan VtO=1.38167 Kp=5.87916 Phi=0.6 lambda=0.0033669 Theta=0 Rd=0.0384327 Rs=0.0902493 Rg=4.09017 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1.6E+07 Rb=0.09 N=1.5 Tt=9.99845E-05 Eg=1.11 Xti=3 Is=1.66436N Vj=0.8 Fc=0.1 CjO=9.18187E-11 M=0 Cgdmin=1.1N Cgdmax=1.7N A=0.1 Cgs=0.41N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP9140__",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP9140__",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP9140__ VDMOS(pchan VtO=-3.76 Kp=12 Phi=0.6 lambda=4M Theta=0 Rd=0.1 Rs=35M Rg=6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.25 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.08 N=3 Tt=0 Eg=1.11 Xti=3 Is=10P Vj=0.75 Fc=0.1 CjO=1100P M=0.5 Cgdmin=50P Cgdmax=1800P A=0.5 Cgs=900P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP240H",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP240H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP240H VDMOS(nchan VtO=4 Kp=6 Phi=0.6 lambda=3M Theta=0 Rd=0.15 Rs=40M Rg=17 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.35 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=10M N=1.5 Tt=0 Eg=1.1 Xti=3 Is=10N Vj=0.75 Fc=0.1 CjO=1N M=0.4 Cgdmin=10P Cgdmax=1.3N A=0.35 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP9240H",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP9240H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP9240H VDMOS(pchan VtO=-3.76 Kp=9 Phi=0.6 lambda=4M Theta=0 Rd=0.25 Rs=64M Rg=9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.2 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=50M N=7 Tt=0 Eg=3.15 Xti=3 Is=10U Vj=0.75 Fc=0.1 CjO=1N M=0.4 Cgdmin=30P Cgdmax=1.6N A=0.5 Cgs=1.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9640",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9640",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9640 VDMOS(nchan VtO=-3.5 Kp=8 Phi=0.6 lambda=0.01 Theta=0 Rd=0.15 Rs=0.15 Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.5 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.15 N=1 Tt=0 Eg=1.11 Xti=3 Is=38P Vj=0.8 Fc=0.1 CjO=1N M=0 Cgdmin=0.07N Cgdmax=1.5N A=0.1 Cgs=1N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF610H",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF610H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF610H VDMOS(nchan VtO=4.3 Kp=0.5 Phi=0.6 lambda=3M Theta=0 Rd=1 Rs=35M Rg=20 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.35 Subshift=0 Ksubthres=0.23 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.06 N=1.5 Tt=0 Eg=1.05 Xti=3 Is=4N Vj=0.75 Fc=0.1 CjO=120P M=0.3 Cgdmin=10P Cgdmax=260P A=0.35 Cgs=125P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9520",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9520",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9520 VDMOS(nchan VtO=-3.76 Kp=3.5 Phi=0.6 lambda=30M Theta=0 Rd=0.2 Rs=0.16 Rg=11 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.5 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.1 N=6 Tt=0 Eg=2.8 Xti=3 Is=3U Vj=0.75 Fc=0.1 CjO=400P M=0.4 Cgdmin=1U Cgdmax=700P A=0.2 Cgs=250P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP9140",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP9140",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP9140 VDMOS(pchan VtO=-3.76 Kp=12 Phi=0.6 lambda=4M Theta=0 Rd=0.1 Rs=35M Rg=6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.25 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.08 N=3 Tt=0 Eg=1.11 Xti=3 Is=10P Vj=0.75 Fc=0.1 CjO=1100P M=0.5 Cgdmin=50P Cgdmax=1800P A=0.5 Cgs=900P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP150N",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP150N",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP150N VDMOS(nchan VtO=3.5 Kp=44 Phi=0.6 lambda=3M Theta=0 Rd=20M Rs=5M Rg=2 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=3M N=1.5 Tt=0 Eg=1.35 Xti=3 Is=10N Vj=0.75 Fc=0.1 CjO=2N M=0.4 Cgdmin=100P Cgdmax=2N A=0.35 Cgs=2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML6401_AB",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML6401_AB",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "correction": "The library writes Rds=15M. In Qucs notation M means mega (qucs/misc.cpp), but ngspice reads it as milli, which would short the transistor; it is written 15Meg.",
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML6401_AB VDMOS(pchan VtO=-1 Kp=29.64 Phi=0.6 lambda=0.263457 Theta=0 Rd=0.1M Rs=27M Rg=6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=128M BV=12.5 Ibv=250U Nbv=1.5 Rds=15MEG Rb=36M N=1.5 Tt=30N Eg=1.11 Xti=3 Is=7.85E-13 Vj=5 Fc=0.1 CjO=120P M=0.899 Cgdmin=31P Cgdmax=400P A=0.1 Cgs=629P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF640H",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF640H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF640H VDMOS(nchan VtO=4 Kp=6 Phi=0.6 lambda=3M Theta=0 Rd=0.15 Rs=40M Rg=17 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.35 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=10M N=1.5 Tt=0 Eg=1.1 Xti=3 Is=10N Vj=0.75 Fc=0.1 CjO=1N M=0.4 Cgdmin=10P Cgdmax=1.3N A=0.35 Cgs=1.2N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9640H",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9640H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9640H VDMOS(pchan VtO=-3.76 Kp=9 Phi=0.6 lambda=4M Theta=0 Rd=0.25 Rs=64M Rg=9 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.2 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=50M N=7 Tt=0 Eg=3.15 Xti=3 Is=10U Vj=0.75 Fc=0.1 CjO=1N M=0.4 Cgdmin=30P Cgdmax=1.6N A=0.5 Cgs=1.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9610H",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9610H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9610H VDMOS(pchan VtO=3.76 Kp=0.35 Phi=0.6 lambda=4M Theta=0 Rd=2 Rs=68M Rg=6 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.5 Subshift=0 Ksubthres=0.2 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.02 N=4.2 Tt=0 Eg=4.5 Xti=3 Is=1.3F Vj=2.5 Fc=0.1 CjO=207P M=0.4 Cgdmin=15P Cgdmax=120P A=0.26 Cgs=113P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9520H",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9520H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9520H VDMOS(pchan VtO=-3.76 Kp=3.5 Phi=0.6 lambda=30M Theta=0 Rd=0.2 Rs=0.16 Rg=11 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.5 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.1 N=6 Tt=0 Eg=2.8 Xti=3 Is=3U Vj=0.75 Fc=0.1 CjO=400P M=0.4 Cgdmin=1U Cgdmax=700P A=0.2 Cgs=250P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF9620H",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF9620H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF9620H VDMOS(pchan VtO=-3.76 Kp=1.2 Phi=0.6 lambda=3M Theta=0 Rd=1 Rs=0.13 Rg=5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.5 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.7 N=6 Tt=0 Eg=3.6 Xti=3 Is=0.5N Vj=0.75 Fc=0.1 CjO=200P M=0.4 Cgdmin=10P Cgdmax=680P A=0.2 Cgs=350P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP340H",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP340H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP340H VDMOS(nchan VtO=3.9 Kp=7.3 Phi=0.6 lambda=3M Theta=0 Rd=0.3 Rs=35M Rg=5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.2 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.01 N=1.3 Tt=0 Eg=1.15 Xti=3 Is=0.5N Vj=0.75 Fc=0.1 CjO=0.9N M=0.5 Cgdmin=20P Cgdmax=1.8N A=0.35 Cgs=1.4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP9140H",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP9140H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP9140H VDMOS(pchan VtO=-3.76 Kp=12 Phi=0.6 lambda=4M Theta=0 Rd=0.1 Rs=35M Rg=10 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.25 Subshift=0 Ksubthres=0.15 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=35M N=6 Tt=0 Eg=3 Xti=3 Is=5U Vj=0.75 Fc=0.1 CjO=1400P M=0.5 Cgdmin=50P Cgdmax=1800P A=0.5 Cgs=900P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF710H",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF710H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF710H VDMOS(nchan VtO=4.4 Kp=0.5 Phi=0.6 lambda=3M Theta=0 Rd=3 Rs=35M Rg=5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.2 Subshift=0 Ksubthres=0.23 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=50M N=1.3 Tt=0 Eg=1.15 Xti=3 Is=100P Vj=0.75 Fc=0.1 CjO=120P M=0.5 Cgdmin=10P Cgdmax=260P A=0.35 Cgs=150P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRF730H",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRF730H",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRF730H VDMOS(nchan VtO=4 Kp=3.1 Phi=0.6 lambda=2M Theta=0 Rd=0.7 Rs=65M Rg=5 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=0.9 Subshift=0 Ksubthres=0.2 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=0.02 N=1.3 Tt=0 Eg=1.15 Xti=3 Is=0.3N Vj=0.75 Fc=0.1 CjO=450P M=0.5 Cgdmin=5P Cgdmax=1.2N A=0.25 Cgs=500P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP9240",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP9240",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP9240 VDMOS(pchan VtO=-4 Kp=8.2 Phi=0.6 lambda=0.1 Theta=0 Rd=200M Rs=50M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=100M N=1 Tt=0 Eg=1.11 Xti=3 Is=76P Vj=0.8 Fc=0.1 CjO=0.77N M=0 Cgdmin=0.07N Cgdmax=1.8N A=0.1 Cgs=0.77N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP240",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP240",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP240 VDMOS(nchan VtO=4 Kp=4.9 Phi=0.6 lambda=0.03 Theta=0 Rd=72M Rs=18M Rg=3 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=1000 Ibv=1E-10 Nbv=0.1 Rds=1E+07 Rb=36M N=1 Tt=0 Eg=1.11 Xti=3 Is=67P Vj=0.8 Fc=0.1 CjO=1.25N M=0 Cgdmin=0.1N Cgdmax=1.34N A=0.1 Cgs=1.25N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRLML6402",
+      "symbol": "pmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRLML6402",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "definition": [
+        ".MODEL VDMOS_IR_IRLML6402 VDMOS(pchan VtO=-0.55 Kp=12.79 Phi=0.6 lambda=11.14M Theta=0 Rd=0.1M Rs=24.67M Rg=29.22 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=20 Ibv=0.25M Nbv=0.1 Rds=1E+07 Rb=0 N=1.5 Tt=0 Eg=1.11 Xti=3 Is=20.3N Vj=0.5 Fc=0.1 CjO=112P M=0.3 Cgdmin=100P Cgdmax=140P A=0.1 Cgs=520P TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    },
+    {
+      "name": "IRFP462",
+      "symbol": "nmos",
+      "form": "device",
+      "model": "VDMOS_IR_IRFP462",
+      "nodes": [
+        "d",
+        "g",
+        "s"
+      ],
+      "instance": "",
+      "description": [],
+      "correction": "The library writes Rds=5M. In Qucs notation M means mega (qucs/misc.cpp), but ngspice reads it as milli, which would short the transistor; it is written 5Meg.",
+      "definition": [
+        ".MODEL VDMOS_IR_IRFP462 VDMOS(nchan VtO=3.5 Kp=11.64 Phi=0.6 lambda=0 Theta=0 Rd=0.281 Rs=0.1M Rg=6.4 Kf=0 Af=1 RQ=0 VQ=1 Mtriode=1 Subshift=0 Ksubthres=0.1 BV=600 Ibv=1E-10 Nbv=0.1 Rds=5MEG Rb=7.9M N=1.5 Tt=850N Eg=1.11 Xti=3 Is=47N Vj=0.82109 Fc=0.1 CjO=9N M=0.9 Cgdmin=100P Cgdmax=5.8N A=0.1 Cgs=4N TcVth=0.0 Mu=0.0 Texp0=0.0 Texp1=0.0 Trd1=0.0 Trd2=0.0 Trg1=0.0 Trg2=0.0 Trs1=0.0 Trs2=0.0 Trb1=0.0 Trb2=0.0 TKSUBTHRES1=0.0 TKSUBTHRES2=0.0 Rthjc=1.0 Cthj=10E-6 Rthca=1000 Temp=26.85 Tnom=26.85 )"
+      ]
+    }
+  ]
+}

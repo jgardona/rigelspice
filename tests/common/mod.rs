@@ -8,9 +8,10 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
+use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, Pos2, vec2};
-use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
+use egui_kittest::{Harness, Node};
 use rigelspice::app::RigelApp;
 use rigelspice::platform::file_dialogs::{ExportKind, FileDialogs};
 use rigelspice::settings::Settings;
@@ -291,6 +292,31 @@ pub fn simulate(f: &mut Fixture, results: ResultSet) {
         f.harness.get_by_label("Run anyway").click();
     }
     f.frames(4);
+}
+
+/// The button of the plot header that opens the signal list.
+pub fn signals_button(f: &Fixture) -> Node<'_> {
+    f.harness.get_by_label_contains("Signals ")
+}
+
+/// Opens the signal list.
+pub fn open_signals(f: &mut Fixture) {
+    signals_button(f).click();
+    f.frames(3);
+}
+
+/// The check box of `name` in the open signal list. The list lies under its button in the
+/// accessibility tree, which tells it from the plot legend entry of the same name.
+pub fn signal_row<'a>(f: &'a Fixture, name: &'a str) -> Node<'a> {
+    signals_button(f).get_by_role_and_label(Role::CheckBox, name)
+}
+
+/// Shows a hidden signal, or hides a displayed one, through the signal list.
+pub fn toggle_signal(f: &mut Fixture, name: &str) {
+    open_signals(f);
+    signal_row(f, name).click_accesskit();
+    f.frames(2);
+    f.key(Key::Escape, Modifiers::NONE);
 }
 
 /// Every text drawn in the last frame, with the position of its top left corner.

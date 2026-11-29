@@ -15,6 +15,8 @@ mod math;
 mod math_dialog;
 mod measure_panel;
 mod measurements;
+mod palette;
+mod signal_list;
 mod spectrum_plot;
 mod spectrum_view;
 mod traces;
@@ -37,7 +39,7 @@ pub use spectrum_view::SpectrumView;
 pub use traces::{OVERVIEW_THRESHOLD, PlotX, Trace, TraceCache, axis_scale, plot_x};
 pub use view::{AcMode, Layout, Mode, Pane, PlotView};
 
-use draw::{COLORS, draw_plot};
+use draw::draw_plot;
 use measurements::Measurements;
 
 /// Whether the spectrum is on show: it is chosen, and the result is a transient one.
@@ -82,41 +84,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             // A single point per signal: no signal selection, view or cursors (FR-036).
             return;
         }
-        for (i, v) in plot.vectors.iter().enumerate() {
-            let mut on = view
-                .selected
-                .iter()
-                .any(|s| s.eq_ignore_ascii_case(&v.name));
-            let color = COLORS[i % COLORS.len()];
-            if ui
-                .checkbox(&mut on, RichText::new(&v.name).color(color))
-                .changed()
-            {
-                if on {
-                    view.selected.push(v.name.clone());
-                } else {
-                    view.selected.retain(|s| !s.eq_ignore_ascii_case(&v.name));
-                }
-                view.reset = true;
-            }
-        }
-        for (k, m) in view.math.clone().iter().enumerate() {
-            let mut on = view.selected.contains(&m.name);
-            let color = COLORS[(plot.vectors.len() + k) % COLORS.len()];
-            let label = if m.available(plot) {
-                RichText::new(&m.name).color(color)
-            } else {
-                RichText::new(format!("{} (unavailable)", m.name)).weak()
-            };
-            if ui.checkbox(&mut on, label).changed() {
-                if on {
-                    view.selected.push(m.name.clone());
-                } else {
-                    view.selected.retain(|s| *s != m.name);
-                }
-                view.reset = true;
-            }
-        }
+        signal_list::button(ui, view, plot);
         if ui.button("Math…").clicked() {
             view.math_dialog = Some(MathDialog::default());
         }

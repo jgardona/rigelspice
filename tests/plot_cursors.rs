@@ -2,8 +2,7 @@
 
 mod common;
 
-use common::{Fixture, drawn_texts, fixture, simulate, tran_results};
-use eframe::egui::accesskit::Role;
+use common::{Fixture, drawn_texts, fixture, simulate, toggle_signal, tran_results};
 use eframe::egui::{self, Modifiers, Pos2, Rect, pos2, vec2};
 use egui_kittest::kittest::Queryable;
 use rigelspice::ui::plot_pane::Snap;
@@ -14,7 +13,7 @@ use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, 
 fn voltage_and_current() -> Fixture {
     let mut f = fixture();
     simulate(&mut f, tran_results());
-    f.harness.get_by_label("i(v1)").click();
+    toggle_signal(&mut f, "i(v1)");
     f.frames(4);
     f
 }
@@ -249,14 +248,8 @@ fn hiding_the_signal_frees_the_cursor_where_it_is() {
     f.harness.get_by_label("Snap to samples X1").click();
     f.frames(3);
     let x = x_of(&f, 0);
-    f.harness.get_by_label("v(ramp)").click();
-    f.frames(2);
-    // The signal's check box in the header: the topmost, above the legend entry of that name.
-    f.harness
-        .get_all_by_role_and_label(Role::CheckBox, "v(out)")
-        .min_by(|a, b| a.rect().top().total_cmp(&b.rect().top()))
-        .expect("signal check box")
-        .click();
+    toggle_signal(&mut f, "v(ramp)");
+    toggle_signal(&mut f, "v(out)");
     f.frames(3);
     let cursor = f.app().plot.x_cursors[0].clone().expect("kept");
     assert_eq!(cursor.x, x);

@@ -13,9 +13,9 @@ use rigelspice::ui::plot_pane::{self, PlotView};
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
 
 /// How much more green than red a pixel must be to belong to the trace. The first trace is green
-/// (80, 200, 120), while the background and the grid are gray, so the difference is 120 times the
+/// (6, 210, 100), while the background and the grid are gray, so the difference is 204 times the
 /// part of the pixel that the trace covers, whatever lies below it.
-const FULL_COVERAGE: f32 = 120.0;
+const FULL_COVERAGE: f32 = 204.0;
 
 /// A rendered plot pane: the coverage of every pixel by the trace, and where the plot is.
 struct Shot {

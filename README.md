@@ -25,7 +25,10 @@ measurements, math signals and a spectrum view.
 - **Simulation**: ngspice runs as a child process. Stop works at any time, and ngspice's messages
   appear in an output log.
 - **Plot pane**: docks at the top (the default), bottom, left or right. It has:
-  - a signal selection
+  - a **Signals** list to choose what is drawn: a filter, groups for voltages, currents, other
+    values and math signals, **Show listed**, **Hide all**, and **Only** to look at one signal
+  - ten trace colors: up to ten displayed signals never share one, and a signal keeps its color
+    while it is displayed
   - dB and phase display for AC results, on a logarithmic frequency axis
   - waveforms drawn from the samples themselves: nothing is smoothed, spikes and noise stay
     visible at every zoom level, and samples are marked when zoomed in
@@ -97,8 +100,9 @@ The project is a Cargo workspace with two crates:
 
 The specifications, plans and validation guides are in
 [`specs/001-ngspice-circuit-editor/`](specs/001-ngspice-circuit-editor/),
-[`specs/002-icon-panel-components/`](specs/002-icon-panel-components/) and
-[`specs/003-oscilloscope-measure-tools/`](specs/003-oscilloscope-measure-tools/). Their
+[`specs/002-icon-panel-components/`](specs/002-icon-panel-components/),
+[`specs/003-oscilloscope-measure-tools/`](specs/003-oscilloscope-measure-tools/) and
+[`specs/004-signal-selector/`](specs/004-signal-selector/). Their
 `quickstart.md` files list the manual validation scenarios.
 
 Parts of the schematic symbols are translated from

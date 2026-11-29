@@ -1,4 +1,5 @@
-//! SC-006: the plot stays responsive with a million samples.
+//! The plot stays responsive with a million samples (spec 003, SC-006), and the signal list with
+//! a thousand signals (spec 004, SC-003).
 //!
 //! The thresholds only hold for optimized builds, so the test is ignored in debug builds and runs
 //! in the quality gate with: `cargo test --release --test plot_perf -- --include-ignored`.
@@ -8,8 +9,9 @@ mod common;
 use std::f64::consts::TAU;
 use std::time::{Duration, Instant};
 
-use common::{Fixture, fixture, simulate};
-use eframe::egui::{self, Modifiers, PointerButton, Pos2, pos2, vec2};
+use common::{Fixture, fixture, signal_row, signals_button, simulate};
+use eframe::egui::{self, Modifiers, MouseWheelUnit, PointerButton, Pos2, TouchPhase, pos2, vec2};
+use egui_kittest::kittest::Queryable;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
 
 /// A million samples of two noisy sines.
@@ -86,7 +88,7 @@ fn panning_zooming_and_dragging_cursors_stay_under_100_ms() {
     simulate(&mut f, million());
     let analysis = AnalysisKind::Transient;
     let view = &mut f.app_mut().plot;
-    view.selected = vec!["v(a)".into(), "v(b)".into()];
+    view.selected = ["v(a)", "v(b)"].into_iter().collect();
     view.set_measured("v(a)", true, &analysis);
     view.set_measured("v(b)", true, &analysis);
     view.compare = [Some("v(a)".into()), Some("v(b)".into())];
@@ -117,4 +119,86 @@ fn panning_zooming_and_dragging_cursors_stay_under_100_ms() {
     assert!(slowest < limit, "dragging a cursor: {slowest:?}");
     let moved = f.app().plot.x_cursors[0].as_ref().expect("placed").x;
     assert!(moved > x, "the cursor was dragged");
+}
+
+/// `count` voltages of three samples.
+fn nodes(count: usize) -> ResultSet {
+    let vector = |name: String, quantity, data| Vector {
+        name,
+        quantity,
+        data: VectorData::Real(data),
+    };
+    ResultSet {
+        plots: vec![PlotData {
+            name: "Transient Analysis".into(),
+            analysis: AnalysisKind::Transient,
+            scale: vector("time".into(), Quantity::Time, vec![0.0, 1e-3, 2e-3]),
+            vectors: (1..=count)
+                .map(|i| {
+                    let name = format!("v(n{i})");
+                    vector(name, Quantity::Voltage, vec![0.0, 1.0, 0.0])
+                })
+                .collect(),
+        }],
+    }
+}
+
+/// The slowest of `n` frames.
+fn slowest_frames(f: &mut Fixture, n: usize) -> Duration {
+    (0..n).map(|_| frame_time(f)).max().unwrap_or_default()
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn the_signal_list_stays_under_100_ms_with_1000_signals() {
+    // Spec 004, SC-003.
+    let mut f = fixture();
+    simulate(&mut f, nodes(1_000));
+    f.frames(4);
+    let limit = Duration::from_millis(100);
+
+    // Opening.
+    signals_button(&f).click();
+    let slowest = slowest_frames(&mut f, 6);
+    assert!(f.app().plot.signal_list_open);
+    assert!(slowest < limit, "opening: {slowest:?}");
+
+    // Scrolling.
+    let over = signal_row(&f, "v(n3)").rect().center();
+    pointer(&mut f, over, None);
+    let mut slowest = frame_time(&mut f);
+    for _ in 0..12 {
+        f.harness.event(egui::Event::MouseWheel {
+            unit: MouseWheelUnit::Point,
+            delta: vec2(0.0, -400.0),
+            modifiers: Modifiers::NONE,
+            phase: TouchPhase::Move,
+            source: egui::MouseWheelSource::Unknown,
+        });
+        slowest = slowest.max(frame_time(&mut f));
+    }
+    assert!(
+        signal_row(&f, "v(n3)").rect().bottom() < over.y - 100.0,
+        "the list scrolled"
+    );
+    assert!(slowest < limit, "scrolling: {slowest:?}");
+
+    // Filtering, one character at a time, and back to the whole list.
+    signals_button(&f).get_by_label("Filter signals").focus();
+    f.frames(2);
+    let mut slowest = Duration::ZERO;
+    for text in ["n", "9", "9"] {
+        f.harness.event(egui::Event::Text(text.to_owned()));
+        slowest = slowest.max(slowest_frames(&mut f, 3));
+    }
+    assert_eq!(f.app().plot.filter, "n99");
+    for _ in 0..3 {
+        f.harness.key_press(egui::Key::Backspace);
+        slowest = slowest.max(slowest_frames(&mut f, 3));
+    }
+    assert_eq!(f.app().plot.filter, "");
+    assert!(slowest < limit, "filtering: {slowest:?}");
 }

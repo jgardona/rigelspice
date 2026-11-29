@@ -5,6 +5,7 @@ use std::sync::Arc;
 use eframe::egui::Rect;
 use egui_plot::PlotTransform;
 use rigelspice_core::measure::{Feature, Unavailable};
+use rigelspice_core::signal::selection::Selection;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
 
@@ -63,8 +64,15 @@ pub struct Pane {
 pub struct PlotView {
     /// Index of the plot shown (for multi-plot results).
     pub plot_index: usize,
-    /// Selected vector names.
-    pub selected: Vec<String>,
+    /// The displayed signals and their color slots.
+    pub selected: Selection,
+    /// Whether the signal list is on show. The application clears it before each frame and,
+    /// while it is set, keeps the keyboard from the schematic (spec 004, research R3).
+    pub signal_list_open: bool,
+    /// The text that narrows the signal list; empty each time the list opens.
+    pub filter: String,
+    /// Set when the signal list has been opened and nothing in it has the focus yet.
+    pub(super) list_needs_focus: bool,
     /// AC display mode.
     pub ac_mode: AcMode,
     /// X cursors.
@@ -128,7 +136,10 @@ impl Default for PlotView {
     fn default() -> Self {
         Self {
             plot_index: 0,
-            selected: Vec::new(),
+            selected: Selection::default(),
+            signal_list_open: false,
+            filter: String::new(),
+            list_needs_focus: false,
             ac_mode: AcMode::default(),
             x_cursors: [None, None],
             features: [Feature::default(); 2],
@@ -212,7 +223,7 @@ impl PlotView {
                 .find(|v| v.quantity == Quantity::Voltage)
                 .or(plot.vectors.first());
             if let Some(v) = first {
-                self.selected.push(v.name.clone());
+                self.selected.show(v.name.clone());
             }
         }
         self.reset = true;
@@ -340,11 +351,13 @@ mod tests {
             plots: vec![tran()],
         };
         view.on_new_results(&rs);
-        assert_eq!(view.selected, ["v(out)"]);
-        view.selected.push("i(v1)".into());
-        view.selected.push("v(gone)".into());
+        assert_eq!(view.selected.names().collect::<Vec<_>>(), ["v(out)"]);
+        view.selected.show_all(["i(v1)", "v(gone)"]);
         view.on_new_results(&rs);
-        assert_eq!(view.selected, ["v(out)", "i(v1)"]);
+        assert_eq!(
+            view.selected.names().collect::<Vec<_>>(),
+            ["v(out)", "i(v1)"]
+        );
     }
 
     #[test]

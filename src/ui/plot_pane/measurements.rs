@@ -305,7 +305,7 @@ mod tests {
         view.place_x(1, 1e-3);
         view.set_measured("v(out)", true, &plot.analysis);
         view.set_measured("i(v1)", true, &plot.analysis);
-        view.selected = vec!["v(out)".into()];
+        view.selected = ["v(out)"].into_iter().collect();
         assert_eq!(blocks(&mut view, &plot).len(), 1);
         assert_eq!(view.measured.len(), 2);
         view.on_new_results(&ResultSet {
@@ -331,7 +331,7 @@ mod tests {
             value_of(&found[0].rows, "Delay"),
             "not available: no complete edge"
         );
-        view.selected = vec!["v(out)".into()];
+        view.selected = ["v(out)"].into_iter().collect();
         assert!(blocks(&mut view, &plot).is_empty(), "one signal hidden");
         view.on_new_results(&ResultSet {
             plots: vec![plot_of(&["v(out)"])],

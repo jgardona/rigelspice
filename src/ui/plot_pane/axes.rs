@@ -221,7 +221,7 @@ mod tests {
     #[test]
     fn currents_get_a_secondary_axis() {
         let view = PlotView {
-            selected: vec!["v(out)".into(), "i(v1)".into()],
+            selected: ["v(out)", "i(v1)"].into_iter().collect(),
             ..PlotView::default()
         };
         let traces = view.traces(&tran());
@@ -238,7 +238,7 @@ mod tests {
         assert!((map.to_primary(0.5) - 0.5).abs() < 1e-12);
         // Same unit: no secondary axis.
         let only_v = PlotView {
-            selected: vec!["v(out)".into()],
+            selected: ["v(out)"].into_iter().collect(),
             ..PlotView::default()
         };
         assert!(secondary_axis(&only_v.traces(&tran())).map.is_none());
@@ -248,7 +248,7 @@ mod tests {
     fn voltages_take_the_left_axis_even_when_a_current_comes_first() {
         // Regression: with a current first in the list, voltages went to the right axis.
         let view = PlotView {
-            selected: vec!["i(v1)".into(), "v(out)".into()],
+            selected: ["i(v1)", "v(out)"].into_iter().collect(),
             ..PlotView::default()
         };
         let mut plot = tran();
@@ -288,11 +288,11 @@ mod tests {
         let mut view = view_of(&plot);
         view.place_y(0, 0.5);
         // The left axis stays in volts when only the current is hidden.
-        view.selected = vec!["v(out)".into()];
+        view.selected = ["v(out)"].into_iter().collect();
         view.cached_traces(&plot);
         assert!(view.y_cursors[0].is_some());
         // Hiding every voltage turns the left axis into amperes.
-        view.selected = vec!["i(v1)".into()];
+        view.selected = ["i(v1)"].into_iter().collect();
         view.cached_traces(&plot);
         assert_eq!(view.y_cursors, [None, None]);
     }
@@ -376,14 +376,14 @@ mod tests {
     fn the_right_zoom_is_reset_when_its_units_change() {
         let plot = plot_of(&["v(out)", "i(v1)", "temp"]);
         let mut view = view_of(&plot);
-        view.selected = vec!["v(out)".into(), "i(v1)".into()];
+        view.selected = ["v(out)", "i(v1)"].into_iter().collect();
         view.cached_traces(&plot);
         view.right_view = RightView::default().zoomed(2.0, 0.5);
         // Same units on the right: the zoom stays.
-        view.selected.reverse();
+        view.selected = ["i(v1)", "v(out)"].into_iter().collect();
         view.cached_traces(&plot);
         assert_ne!(view.right_view, RightView::default());
-        view.selected = vec!["v(out)".into(), "temp".into()];
+        view.selected = ["v(out)", "temp"].into_iter().collect();
         view.cached_traces(&plot);
         assert_eq!(view.right_view, RightView::default());
     }

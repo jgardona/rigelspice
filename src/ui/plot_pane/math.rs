@@ -73,7 +73,7 @@ impl PlotView {
             }
             None => {
                 self.math.push(signal);
-                self.selected.push(name.to_owned());
+                self.selected.show(name);
             }
         }
         self.reset = true;
@@ -87,7 +87,7 @@ impl PlotView {
         }
         let name = self.math.remove(index).name;
         let is_it = |trace: &str| renamed(trace, &name, &name).is_some();
-        self.selected.retain(|s| *s != name);
+        self.selected.hide(&name);
         self.measured.retain(|m| !is_it(&m.signal));
         if self.compare.iter().flatten().any(|s| is_it(s)) {
             self.compare = [None, None];
@@ -101,7 +101,7 @@ impl PlotView {
                 *name = n;
             }
         };
-        self.selected.iter_mut().for_each(apply);
+        self.selected.rename(old, new);
         self.measured.iter_mut().for_each(|m| apply(&mut m.signal));
         self.compare.iter_mut().flatten().for_each(apply);
         for cursor in self.x_cursors.iter_mut().flatten() {
@@ -128,8 +128,12 @@ mod tests {
         view.cached_traces(&plot);
         view.place_x(0, 1e-3);
         view.attach(0, Some("d"));
+        let color = view.selected.slot("d");
+        view.save_math(Some(0), "d", "v(out) * 4", &plot).unwrap();
+        assert_eq!(view.selected.slot("d"), color);
         view.save_math(Some(0), "e", "v(out) * 3", &plot).unwrap();
-        assert!(view.selected.contains(&"e".to_owned()));
+        assert!(view.selected.contains("e"));
+        assert_eq!(view.selected.slot("e"), color);
         assert_eq!(view.measured[0].signal, "e");
         assert_eq!(view.compare[0].as_deref(), Some("e"));
         let attach = view.x_cursors[0].as_ref().unwrap().attach.clone();
@@ -137,7 +141,7 @@ mod tests {
         view.remove_math(0);
         assert!(view.math.is_empty() && view.measured.is_empty());
         assert_eq!(view.compare, [None, None]);
-        assert!(!view.selected.contains(&"e".to_owned()));
+        assert!(!view.selected.contains("e"));
         assert_eq!(renamed("e dB", "e", "f").as_deref(), Some("f dB"));
         assert_eq!(renamed("ee", "e", "f"), None);
     }
@@ -150,14 +154,14 @@ mod tests {
         let cache = view.cached_traces(&plot);
         let trace = cache.traces.iter().find(|t| t.name == "twice").unwrap();
         assert_eq!(trace.ys, [0.0, 1.0, 2.0]);
-        // Colored by its place after the result signals.
-        assert_eq!(trace.signal, 2);
+        // After the two result signals that are displayed.
+        assert_eq!(trace.color.index(), 2);
         let without = plot_of(&["i(v1)"]);
         view.on_new_results(&ResultSet {
             plots: vec![without.clone()],
         });
         assert!(!view.math[0].available(&without));
-        assert!(view.selected.contains(&"twice".to_owned()));
+        assert!(view.selected.contains("twice"));
         // The current that the transient result also had is still shown; `twice` is not.
         let cache = view.cached_traces(&without);
         let names: Vec<&str> = cache.traces.iter().map(|t| t.name.as_str()).collect();

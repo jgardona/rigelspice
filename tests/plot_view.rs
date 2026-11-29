@@ -2,7 +2,10 @@
 
 mod common;
 
-use common::{Fixture, TempDir, drawn_texts, fixture, fixture_with_size, simulate, tran_results};
+use common::{
+    Fixture, TempDir, drawn_texts, fixture, fixture_with_size, open_signals, simulate,
+    toggle_signal, tran_results,
+};
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, MouseWheelUnit, Pos2, Rect, TouchPhase, pos2, vec2};
 use egui_kittest::kittest::Queryable;
@@ -18,7 +21,7 @@ use rigelspice_core::spectrum::WindowFunction;
 fn voltage_and_current() -> Fixture {
     let mut f = fixture();
     simulate(&mut f, tran_results());
-    f.harness.get_by_label("i(v1)").click();
+    toggle_signal(&mut f, "i(v1)");
     f.frames(4);
     f
 }
@@ -159,11 +162,7 @@ fn x_cursors_cross_every_plot_and_y_cursors_stay_in_theirs() {
         "{moved:?}"
     );
     // It goes with its plot.
-    f.harness
-        .get_all_by_label("i(v1)")
-        .min_by(|a, b| a.rect().top().total_cmp(&b.rect().top()))
-        .expect("signal check box")
-        .click();
+    toggle_signal(&mut f, "i(v1)");
     f.frames(4);
     assert_eq!(f.app().plot.y_cursors, [None, None]);
 }
@@ -292,7 +291,7 @@ fn stacked_plot_areas_line_up_whatever_their_axis_labels() {
         let mut results = results;
         results.plots[0].scale.data = VectorData::Real(t.clone());
         simulate(&mut f, results);
-        f.harness.get_by_label("i(v1)").click();
+        toggle_signal(&mut f, "i(v1)");
         f.app_mut().plot.set_layout(Layout::Stacked);
         f.frames(8);
         let (upper, lower) = (frame(&f, 0), frame(&f, 1));
@@ -372,7 +371,7 @@ fn a_math_signal_is_added_plotted_read_and_measured() {
     // The name defaults to the expression, and the new signal is shown.
     assert_eq!(f.app().plot.math.len(), 1);
     assert_eq!(f.app().plot.math[0].name, "v(a) - v(b)");
-    assert!(f.app().plot.selected.iter().any(|s| s == "v(a) - v(b)"));
+    assert!(f.app().plot.selected.contains("v(a) - v(b)"));
     close_math(&mut f);
     f.app_mut().plot.place_x(0, 4e-3);
     f.app_mut()
@@ -394,7 +393,7 @@ fn a_product_of_volts_and_amperes_is_in_watts() {
     simulate(&mut f, circuit(1.0, true));
     math(&mut f, "power", "v(a) * i(v1)", "Add");
     close_math(&mut f);
-    f.app_mut().plot.selected = vec!["power".into()];
+    f.app_mut().plot.selected = ["power"].into_iter().collect();
     f.app_mut().plot.place_x(0, 2e-3);
     f.frames(4);
     assert_eq!(at_x1(&f, "power").as_deref(), Some("24 W"));
@@ -442,12 +441,12 @@ fn math_signals_are_edited_and_removed() {
     assert_eq!(f.app().plot.math.len(), 1);
     assert_eq!(f.app().plot.math[0].name, "y");
     // The renamed signal stays shown under its new name.
-    assert!(f.app().plot.selected.iter().any(|s| s == "y"));
-    assert!(!f.app().plot.selected.iter().any(|s| s == "x"));
+    assert!(f.app().plot.selected.contains("y"));
+    assert!(!f.app().plot.selected.contains("x"));
     f.harness.get_by_label("Remove y").click();
     f.frames(3);
     assert!(f.app().plot.math.is_empty());
-    assert!(!f.app().plot.selected.iter().any(|s| s == "y"));
+    assert!(!f.app().plot.selected.contains("y"));
 }
 
 #[test]
@@ -463,8 +462,10 @@ fn math_signals_are_recalculated_and_kept_when_an_operand_is_missing() {
     assert_eq!(at_x1(&f, "d").as_deref(), Some("80 V"));
     simulate(&mut f, circuit(1.0, false));
     assert_eq!(f.app().plot.math.len(), 1);
-    assert!(drawn_texts(&f).iter().any(|(t, _)| t == "d (unavailable)"));
     assert_eq!(at_x1(&f, "d"), None);
+    open_signals(&mut f);
+    assert!(drawn_texts(&f).iter().any(|(t, _)| t == "d (unavailable)"));
+    f.key(Key::Escape, Modifiers::NONE);
     // It returns with its operand.
     simulate(&mut f, circuit(1.0, true));
     assert_eq!(at_x1(&f, "d").as_deref(), Some("8 V"));
@@ -477,7 +478,7 @@ fn a_division_by_zero_leaves_a_gap_and_no_value() {
     // v(b) is zero at the first sample.
     math(&mut f, "q", "v(a) / v(b)", "Add");
     close_math(&mut f);
-    f.app_mut().plot.selected = vec!["q".into()];
+    f.app_mut().plot.selected = ["q"].into_iter().collect();
     f.app_mut().plot.place_x(0, 0.0);
     f.app_mut()
         .plot

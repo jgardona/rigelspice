@@ -7,6 +7,7 @@ use std::sync::Arc;
 
 use rigelspice_core::measure::{AxisScale, XOrder, decimate, monotonic_runs, to_db, to_phase_deg};
 use rigelspice_core::signal::math::Expression;
+use rigelspice_core::signal::selection::{ColorSlot, Selection};
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
@@ -20,7 +21,7 @@ use super::view::{AcMode, PlotView};
 struct TraceKey {
     generation: u64,
     plot_index: usize,
-    selected: Vec<String>,
+    selected: Selection,
     ac_mode: AcMode,
     math: Vec<MathSignal>,
 }
@@ -145,8 +146,7 @@ fn decimate_run(
 
 /// A signal of a plot: one of the results, or a calculated one.
 struct Signal<'a> {
-    /// Its place among all signals, result signals first.
-    index: usize,
+    color: ColorSlot,
     name: &'a str,
     unit: Unit,
     data: Cow<'a, VectorData>,
@@ -170,8 +170,8 @@ fn unbroken(points: Vec<[f64; 2]>) -> TraceLines {
 pub struct Trace {
     /// Legend name.
     pub name: String,
-    /// The place of its signal among all signals, result signals first; it gives the color.
-    pub signal: usize,
+    /// The color slot of its signal, shared by the traces of one signal.
+    pub color: ColorSlot,
     /// Unit of the y values.
     pub unit: Unit,
     /// X values in plot coordinates (log10 for AC), shared by every trace of a plot and
@@ -328,38 +328,31 @@ impl PlotView {
                     .collect(),
             }
         };
-        let shown = |name: &str| self.selected.iter().any(|s| s.eq_ignore_ascii_case(name));
-        let results = plot
-            .vectors
-            .iter()
-            .enumerate()
-            .filter(|(_, v)| shown(&v.name))
-            .map(|(index, v)| Signal {
-                index,
+        // Only displayed signals have a color slot.
+        let results = plot.vectors.iter().filter_map(|v| {
+            Some(Signal {
+                color: self.selected.slot(&v.name)?,
                 name: &v.name,
                 unit: Unit::from(&v.quantity),
                 data: Cow::Borrowed(&v.data),
-            });
+            })
+        });
         // Math signals are calculated only when shown; one that cannot be has no trace.
-        let calculated = self
-            .math
-            .iter()
-            .enumerate()
-            .filter(|(_, m)| shown(&m.name))
-            .filter_map(|(k, m)| {
-                let (data, unit) = Expression::parse(&m.expression).ok()?.evaluate(plot).ok()?;
-                Some(Signal {
-                    index: plot.vectors.len() + k,
-                    name: &m.name,
-                    unit,
-                    data: Cow::Owned(data),
-                })
-            });
+        let calculated = self.math.iter().filter_map(|m| {
+            let color = self.selected.slot(&m.name)?;
+            let (data, unit) = Expression::parse(&m.expression).ok()?.evaluate(plot).ok()?;
+            Some(Signal {
+                color,
+                name: &m.name,
+                unit,
+                data: Cow::Owned(data),
+            })
+        });
         let mut out = Vec::new();
         for signal in results.chain(calculated) {
             let trace = |name: String, unit: Unit, ys: Vec<f64>| Trace {
                 name,
-                signal: signal.index,
+                color: signal.color,
                 unit,
                 xs: Arc::clone(xs),
                 ys: x.arrange(ys),
@@ -488,7 +481,7 @@ mod tests {
         let a = view.cached_traces(&plot);
         let b = view.cached_traces(&plot);
         assert!(Arc::ptr_eq(&a, &b), "same inputs reuse the cache");
-        view.selected.push("i(v1)".into());
+        view.selected.show("i(v1)");
         let c = view.cached_traces(&plot);
         assert!(!Arc::ptr_eq(&a, &c), "selection change rebuilds");
         assert_eq!(c.traces.len(), 2);
@@ -545,7 +538,7 @@ mod tests {
             }],
         };
         let mut view = PlotView {
-            selected: vec!["v(out)".into()],
+            selected: ["v(out)"].into_iter().collect(),
             ac_mode: AcMode::Both,
             ..PlotView::default()
         };

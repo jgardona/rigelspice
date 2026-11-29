@@ -4,16 +4,16 @@
 
 use std::sync::Arc;
 
-use eframe::egui::{self, Color32, Ui};
+use eframe::egui::{self, Ui};
 use egui_plot::PlotTransform;
 use rigelspice_core::measure::{Series, Window, XOrder, interpolate};
+use rigelspice_core::signal::selection::ColorSlot;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::PlotData;
 use rigelspice_core::spectrum::{Spectrum, SpectrumError, WindowFunction, spectrum};
 use rigelspice_core::units::format_engineering;
 
 use super::cursors::CursorRef;
-use super::draw::COLORS;
 use super::spectrum_plot::draw;
 use super::traces::{Trace, TraceCache};
 use super::view::PlotView;
@@ -95,7 +95,7 @@ impl Computed {
 pub(super) struct Shown {
     pub(super) name: String,
     unit: Unit,
-    pub(super) color: Color32,
+    pub(super) color: ColorSlot,
     pub(super) computed: Result<Arc<Computed>, SpectrumError>,
 }
 
@@ -134,7 +134,7 @@ fn spectra(view: &mut PlotView, plot: &PlotData, cache: &TraceCache) -> Vec<Show
             Shown {
                 name: trace.name.clone(),
                 unit: trace.unit,
-                color: COLORS[trace.signal % COLORS.len()],
+                color: trace.color,
                 computed,
             }
         })

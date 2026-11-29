@@ -118,6 +118,8 @@ pub struct CanvasState {
     pub fit_request: bool,
     /// Screen rectangle of the canvas in the last frame.
     pub canvas_rect: Option<Rect>,
+    /// Set while another part of the window, such as an open list, has the keyboard.
+    pub keyboard_taken: bool,
 }
 
 /// Wrapper giving [`Tool`] a default.
@@ -440,7 +442,8 @@ pub fn show(
             i.smooth_scroll_delta.y,
         )
     });
-    let keyboard_free = !ui.ctx().egui_wants_keyboard_input()
+    let keyboard_free = !state.keyboard_taken
+        && !ui.ctx().egui_wants_keyboard_input()
         && state.text_edit.is_none()
         && state.label_prompt.is_none();
 

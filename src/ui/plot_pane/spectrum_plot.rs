@@ -13,6 +13,7 @@ use super::axes::YCursor;
 use super::cursors::CursorRef;
 use super::draw::{pixel_columns, trace_width};
 use super::labels::paint_cursor_labels;
+use super::palette;
 use super::spectrum_view::{SHOWN_DEPTH, Shown, SpectrumView, decibels, level_label};
 use super::view::PlotView;
 
@@ -101,13 +102,15 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
             .filter(|y| y.is_finite())
             .fold(top, f64::max);
     }
+    let dark_mode = ui.visuals().dark_mode;
     let lines: Vec<(String, Vec<[f64; 2]>, Color32)> = shown
         .iter()
         .filter_map(|s| {
             let (xs, ys) = s.computed.as_ref().ok()?.points(log);
             let visible = range.filter(|_| !reset).unwrap_or((left, right));
             let points = decimate(xs, ys, visible, columns);
-            Some((s.name.clone(), points, s.color))
+            let color = palette::color(s.color, dark_mode);
+            Some((s.name.clone(), points, color))
         })
         .collect();
     view.plot_area = Some(Rect::from_min_size(ui.cursor().min, vec2(width, height)));

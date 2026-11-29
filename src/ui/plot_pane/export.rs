@@ -68,7 +68,7 @@ impl PlotView {
     /// The window cannot be told because nothing has been drawn yet.
     pub fn export_table(&self, plot: &PlotData, window: bool) -> Result<Table, Unavailable> {
         let range = window.then(|| self.measurement_window(plot)).transpose()?;
-        let shown = |name: &str| self.selected.iter().any(|s| s.eq_ignore_ascii_case(name));
+        let shown = |name: &str| self.selected.contains(name);
         // Result signals first, then math signals, as in the list above the plot.
         let results = plot
             .vectors

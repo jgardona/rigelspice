@@ -4,7 +4,7 @@ mod common;
 
 use std::f64::consts::TAU;
 
-use common::{Fixture, drawn_texts, fixture, simulate};
+use common::{Fixture, drawn_texts, fixture, simulate, toggle_signal};
 use eframe::egui::{self, OutputCommand, pos2};
 use egui_kittest::kittest::Queryable;
 use rigelspice_core::sim::{
@@ -167,8 +167,7 @@ fn an_operating_point_offers_no_measurements() {
 fn a_signal_that_vanishes_leaves_the_measurements() {
     let mut f = fixture();
     simulate(&mut f, sines(&["v(out)", "v(gone)"]));
-    f.harness.get_by_label("v(gone)").click();
-    f.frames(2);
+    toggle_signal(&mut f, "v(gone)");
     measure(&mut f, "v(out)");
     measure(&mut f, "v(gone)");
     assert_eq!(f.app().plot.measured.len(), 2);
@@ -256,7 +255,7 @@ fn shifted() -> ResultSet {
 fn comparing_two_signals_shows_delay_and_phase() {
     let mut f = fixture();
     simulate(&mut f, shifted());
-    f.harness.get_by_label("v(b)").click();
+    toggle_signal(&mut f, "v(b)");
     f.frames(3);
     compare(&mut f, "A", "v(a)");
     assert_eq!(shown(&f, "Delay"), None, "one signal is not a comparison");

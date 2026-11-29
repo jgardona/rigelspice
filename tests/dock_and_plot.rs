@@ -4,7 +4,7 @@ mod common;
 
 use std::collections::HashMap;
 
-use common::{drawn_texts, fixture, fixture_with_settings, simulate, tran_results};
+use common::{drawn_texts, fixture, fixture_with_settings, simulate, toggle_signal, tran_results};
 use egui_kittest::kittest::{NodeT, Queryable};
 use rigelspice::settings::{DockSide, Settings};
 use rigelspice_core::geometry::{GridPoint, Orientation};
@@ -50,8 +50,8 @@ fn first_success_shows_the_pane_at_the_top() {
     assert!(f.app().settings.plot_visible);
     assert_eq!(f.app().settings.dock_side, DockSide::Top);
     assert!(
-        f.harness.query_by_label("v(out)").is_some(),
-        "signal checklist shown"
+        f.harness.query_by_label("Signals 1/3").is_some(),
+        "signal list button shown"
     );
 }
 
@@ -76,16 +76,20 @@ fn dock_right_is_persisted() {
     );
 }
 
+/// The names of the displayed signals.
+fn displayed(f: &common::Fixture) -> Vec<&str> {
+    f.app().plot.selected.names().collect()
+}
+
 #[test]
 fn selection_is_kept_across_runs() {
     let mut f = fixture();
     simulate(&mut f, tran_results());
-    assert_eq!(f.app().plot.selected, ["v(in)"]);
-    f.harness.get_by_label("i(v1)").click();
-    f.frames(2);
-    assert_eq!(f.app().plot.selected, ["v(in)", "i(v1)"]);
+    assert_eq!(displayed(&f), ["v(in)"]);
+    toggle_signal(&mut f, "i(v1)");
+    assert_eq!(displayed(&f), ["v(in)", "i(v1)"]);
     simulate(&mut f, tran_results());
-    assert_eq!(f.app().plot.selected, ["v(in)", "i(v1)"]);
+    assert_eq!(displayed(&f), ["v(in)", "i(v1)"]);
 }
 
 #[test]

@@ -157,9 +157,12 @@ impl RigelApp {
 
         let modal_open =
             self.dialog.is_some() || self.param_dialog.is_some() || self.plot.math_dialog.is_some();
+        // Known from the last frame; the plot pane sets it again while it shows the list.
+        let list_open = std::mem::take(&mut self.plot.signal_list_open);
         let mut commands = Vec::new();
         if !modal_open {
-            let text_focus = ctx.egui_wants_keyboard_input()
+            let text_focus = list_open
+                || ctx.egui_wants_keyboard_input()
                 || self.canvas.text_edit.is_some()
                 || self.canvas.label_prompt.is_some();
             commands.extend(menu::shortcuts(&ctx, text_focus));
@@ -203,6 +206,7 @@ impl RigelApp {
                 ui.ctx().request_repaint();
             }
         }
+        self.canvas.keyboard_taken = self.plot.signal_list_open;
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
         let out = CentralPanel::no_frame()
             .show(ui, |ui| {

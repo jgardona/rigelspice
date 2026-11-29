@@ -14,20 +14,9 @@ use super::axes::{AxisAssignment, RightView};
 use super::gestures::axis_gestures;
 use super::labels::{paint_cursor_labels, pointer_readout, x_label};
 use super::markers::{MARKER_RADIUS, markers};
+use super::palette;
 use super::traces::{Trace, TraceCache, TraceLines, axis_scale};
 use super::view::{Layout, Pane, PlotView};
-
-/// Trace colors, assigned by the position of a vector in its plot.
-pub(super) const COLORS: [Color32; 8] = [
-    Color32::from_rgb(80, 200, 120),
-    Color32::from_rgb(240, 200, 60),
-    Color32::from_rgb(90, 160, 255),
-    Color32::from_rgb(240, 90, 90),
-    Color32::from_rgb(200, 120, 255),
-    Color32::from_rgb(60, 220, 220),
-    Color32::from_rgb(255, 150, 60),
-    Color32::from_rgb(200, 200, 200),
-];
 
 /// Width of a trace in points: 1.5 points, but never under two physical pixels, below which the
 /// brightness of a steep line varies with where it falls on the pixel grid.
@@ -293,11 +282,12 @@ fn draw_pane(
     let cursors_x = view.x_positions();
     // Only the cursors of this plot.
     let cursors_y = view.y_cursors.map(|c| c.filter(|c| c.pane == y_unit));
+    let dark_mode = ui.visuals().dark_mode;
     let plotted: Vec<(String, TraceLines, Vec<[f64; 2]>, Color32)> = lines
         .into_iter()
         .map(|(i, mut lines)| {
             let t = &traces[i];
-            let color = COLORS[t.signal % COLORS.len()];
+            let color = palette::color(t.color, dark_mode);
             let mut name = t.name.clone();
             let map = secondary.filter(|_| t.unit != y_unit);
             if let Some(map) = map {

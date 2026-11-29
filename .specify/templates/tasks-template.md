@@ -147,6 +147,25 @@ Examples of foundational tasks (adjust based on your project):
 
 ---
 
+## Manual and Visual Identity (required for every feature)
+
+<!--
+  This phase MUST stay in every generated task list (constitution Principles VIII and IX).
+  Replace the sample tasks with specific ones; see docs/maintaining.md.
+-->
+
+**Purpose**: Keep the user manual, icon and thumbnail current before the feature is accepted
+
+- [ ] TXXX Update the pages in docs/manual/ and the scenes in tests/manual_screenshots.rs for
+  every user-visible change, regenerate and review the screenshots, and set the version statement
+  in docs/manual/README.md; or record in plan.md that nothing user-visible changed
+- [ ] TXXX Review assets/identity/ icon and thumbnail against the feature, change them only if it
+  makes them inaccurate or incomplete, and record the outcome in plan.md
+- [ ] TXXX If assets/identity/thumbnail.png changed, tell the maintainer to publish it in the
+  GitHub repository settings
+
+---
+
 ## Phase N: Polish & Cross-Cutting Concerns
 
 **Purpose**: Improvements that affect multiple user stories

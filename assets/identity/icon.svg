@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  RigelSpice application icon: the Orion constellation drawn as a circuit, with a waveform
+  leaving Rigel. Original work for RigelSpice.
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sky" cx="0.62" cy="0.74" r="0.85">
+      <stop offset="0" stop-color="#16244d"/>
+      <stop offset="1" stop-color="#0b1026"/>
+    </radialGradient>
+    <radialGradient id="rigel-glow">
+      <stop offset="0" stop-color="#bfe3ff" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#6fb7ff" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#6fb7ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="betelgeuse-glow">
+      <stop offset="0" stop-color="#ffb066" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffb066" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Night sky tile with a light rim, which stands out on light and dark backgrounds. -->
+  <rect x="12" y="12" width="488" height="488" rx="108" fill="url(#sky)"
+        stroke="#6b82b8" stroke-width="8"/>
+
+  <!-- A faint oscilloscope graticule. -->
+  <g stroke="#8fa8e0" stroke-opacity="0.13" stroke-width="3">
+    <path d="M106 40V472 M181 20V492 M256 16V496 M331 20V492 M406 40V472"/>
+    <path d="M40 106H472 M20 181H492 M16 256H496 M20 331H492 M40 406H472"/>
+  </g>
+
+  <!-- Constellation lines as circuit wires; a resistor joins Betelgeuse and Bellatrix. -->
+  <g fill="none" stroke="#5b9bd8" stroke-width="9" stroke-linecap="round"
+     stroke-linejoin="round">
+    <path d="M235 81L149 124 M235 81L274 140"/>
+    <path d="M149 124L183 128L190 111L202 148L214 114L226 151L238 117L245 136L274 140"/>
+    <path d="M149 124L206 288 M274 140L254 249"/>
+    <path d="M206 288L231 269L254 249"/>
+    <path d="M206 288L184 411 M254 249L321 388"/>
+    <path d="M184 411L321 388"/>
+  </g>
+
+  <!-- The waveform that leaves Rigel. -->
+  <path d="M321 388C339 388 341 320 361 320S383 456 401 456S423 320 441 320S463 388 478 388"
+        fill="none" stroke="#06d264" stroke-width="15" stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <circle cx="149" cy="124" r="48" fill="url(#betelgeuse-glow)"/>
+  <circle cx="321" cy="388" r="100" fill="url(#rigel-glow)"/>
+
+  <circle id="star-meissa" cx="235" cy="81" r="12" fill="#e8eeff"/>
+  <circle id="star-betelgeuse" cx="149" cy="124" r="23" fill="#ffb066"/>
+  <circle id="star-bellatrix" cx="274" cy="140" r="16" fill="#e8eeff"/>
+  <circle id="star-mintaka" cx="254" cy="249" r="12" fill="#e8eeff"/>
+  <circle id="star-alnilam" cx="231" cy="269" r="13" fill="#e8eeff"/>
+  <circle id="star-alnitak" cx="206" cy="288" r="12" fill="#e8eeff"/>
+  <circle id="star-saiph" cx="184" cy="411" r="16" fill="#e8eeff"/>
+
+  <!-- Rigel, with four rays. -->
+  <path d="M321 316L329 380L393 388L329 396L321 460L313 396L249 388L313 380Z"
+        fill="#bfe3ff"/>
+  <circle id="star-rigel" cx="321" cy="388" r="32" fill="#bfe3ff"/>
+  <circle cx="321" cy="388" r="15" fill="#ffffff"/>
+</svg>

@@ -8,6 +8,12 @@ You draw a circuit, set component values, add simulation commands in text blocks
 ngspice. The results appear in an oscilloscope-style plot pane with cursors, automatic
 measurements, math signals and a spectrum view.
 
+## User manual
+
+The [illustrated user manual](docs/manual/README.md) takes you from installation to your first
+measured circuit and explains every feature. In the application, **Help → User Manual** (`F1`)
+opens it in your web browser.
+
 ## Features
 
 - **Component panel**: every component and tool is an icon on the right, in five groups. Hover

@@ -1,0 +1,36 @@
+# RigelSpice User Manual
+
+Describes RigelSpice 0.2.6. The **Help** menu shows the version you have installed.
+
+RigelSpice is a desktop program for drawing electronic circuits and simulating them with
+[ngspice](https://ngspice.sourceforge.io/). You draw the circuit, set component values, write the
+simulation commands in a text block and run it. The results appear as waveforms that you can
+measure.
+
+![The RigelSpice window: a plot of the input and output of a filter above its schematic, with the component panel on the right](images/main-window.png)
+
+## Start here
+
+1. [Getting started](getting-started.md): install RigelSpice and ngspice
+2. [Your first circuit](first-circuit.md): from an empty canvas to a measured cutoff frequency
+
+## Drawing the circuit
+
+- [The window](interface.md): menus, status bar, help and text sizes
+- [Editing](editing.md): placing, wiring, selecting, moving and zooming
+- [Components](components.md): every component and its parameters
+- [Text blocks](text-blocks.md): simulation commands, parameters and models
+- [Files](files.md): saving, opening and importing netlists
+
+## Simulating and reading results
+
+- [Simulation](simulation.md): running, checks, netlist and output log
+- [The plot pane](plot-pane.md): choosing signals, zooming and arranging plots
+- [Cursors and measurements](measurements.md)
+- [Math signals and spectrum](math-and-spectrum.md)
+- [Export](export.md): data and images
+
+## Reference
+
+- [Shortcuts](shortcuts.md): keyboard and mouse
+- [Troubleshooting](troubleshooting.md): common problems and known limits

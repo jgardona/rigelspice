@@ -16,7 +16,9 @@ use rigelspice_core::netlist::{generate, generate_lenient};
 use rigelspice_core::schematic::edit::{self, ClipboardContent};
 use rigelspice_core::sim::{RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
 
+use crate::identity;
 use crate::platform::file_dialogs::FileDialogs;
+use crate::platform::web_browser::{UnavailableBrowser, WebBrowser};
 use crate::settings::Settings;
 use crate::ui::canvas::symbols::Palette;
 use crate::ui::canvas::{self, CanvasState};
@@ -76,6 +78,7 @@ pub struct RigelApp {
     pub exit_confirmed: bool,
     simulator: Box<dyn Simulator>,
     file_dialogs: Box<dyn FileDialogs>,
+    web_browser: Box<dyn WebBrowser>,
     run: Option<Box<dyn RunHandle>>,
     /// The netlist given to the running or last simulation.
     run_netlist: String,
@@ -110,6 +113,7 @@ impl RigelApp {
             exit_confirmed: false,
             simulator,
             file_dialogs,
+            web_browser: Box::new(UnavailableBrowser),
             run: None,
             run_netlist: String::new(),
             image_export: None,
@@ -126,6 +130,13 @@ impl RigelApp {
     #[must_use]
     pub fn with_text_scale(mut self, scale: TextScale) -> Self {
         self.text_scale = scale;
+        self
+    }
+
+    /// Opens web pages with this browser. Without it none can be opened.
+    #[must_use]
+    pub fn with_web_browser(mut self, browser: Box<dyn WebBrowser>) -> Self {
+        self.web_browser = browser;
         self
     }
 
@@ -366,6 +377,21 @@ impl RigelApp {
                         .map(|p| p.display().to_string())
                         .unwrap_or_default(),
                 }));
+            }
+            Command::UserManual => self.open_manual(),
+        }
+    }
+
+    /// Help → User Manual: opens the online manual, or shows its address.
+    fn open_manual(&mut self) {
+        let url = identity::manual_url();
+        match self.web_browser.open(&url) {
+            Ok(()) => self.status_message = Some(format!("Opening the user manual: {url}")),
+            Err(error) => {
+                self.dialog = Some(Dialog::ManualAddress {
+                    url,
+                    reason: error.to_string(),
+                });
             }
         }
     }

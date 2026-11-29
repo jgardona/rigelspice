@@ -66,6 +66,13 @@ pub enum Dialog {
     Log,
     /// Simulation settings.
     Settings(SettingsDialog),
+    /// The online manual could not be opened, so its address is shown to be copied.
+    ManualAddress {
+        /// The address of the manual.
+        url: String,
+        /// Why the browser did not open it.
+        reason: String,
+    },
 }
 
 impl Dialog {
@@ -81,6 +88,7 @@ impl Dialog {
             Dialog::Netlist(_) => "netlist",
             Dialog::Log => "log",
             Dialog::Settings(_) => "settings",
+            Dialog::ManualAddress { .. } => "manual_address",
         };
         egui::Id::unique(("app_dialog", kind))
     }
@@ -176,6 +184,28 @@ pub fn show(
                 bullets(ui, warnings.iter());
             });
         }
+        Dialog::ManualAddress { url, reason } => modal::show(
+            ctx,
+            id,
+            "Cannot open the user manual",
+            SIZE,
+            &mut outcome,
+            |ui, _| {
+                ui.label(reason.as_str());
+                ui.label("The manual is at this address:");
+                ui.add(egui::Label::new(RichText::new(url.as_str()).monospace()).selectable(true));
+            },
+            |ui, outcome| {
+                if clicked(ui, "Copy address") {
+                    ui.ctx().copy_text(url.clone());
+                }
+                let escape =
+                    ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+                if clicked(ui, "OK") || escape {
+                    *outcome = DialogOutcome::Close;
+                }
+            },
+        ),
         Dialog::Warnings(warnings) => modal::show(
             ctx,
             id,

@@ -1,0 +1,78 @@
+# Cursors and Measurements
+
+[← Table of contents](README.md)
+
+## Cursors
+
+There are two vertical X cursors and two horizontal Y cursors. Place one with the **X1**, **X2**,
+**Y1** or **Y2** button, or point at the plot and press `1` or `2` (X cursors), `Shift+1` or
+`Shift+2` (Y cursors). Drag a cursor to move it. **Clear cursors** removes them all.
+
+![Two X cursors and one Y cursor on a plot, with the readout of their values and differences](images/cursors.png)
+
+The readout lists:
+
+- each X cursor and the value of every shown signal there
+- **ΔX** and **1/ΔX** (the frequency whose period is ΔX)
+- for each signal the difference **Δ** and the **slope** Δ/ΔX; for AC results the slope is per
+  decade
+- each Y cursor, and **ΔY**; with all four cursors, **ΔY/ΔX**
+
+## Snapping to a signal
+
+Open **Snap cursors** in the readout. Choose a signal under **Attach X1** or **Attach X2**; then:
+
+- **Snap to samples** keeps the cursor on simulated points
+- **Feature** chooses **Peak**, **Valley** or **Zero** (a zero crossing)
+- **Previous** and **Next** jump to that feature
+
+## Automatic measurements
+
+Open **Measure** and tick **Measure** followed by the signal name. Use **Choose measurements** to
+add or remove kinds. **Copy** puts a block of results on the clipboard.
+
+![The measurements of a rectifier input: minimum, maximum, peak-to-peak, mean, RMS and frequency](images/measure-panel.png)
+
+Measurements apply **between the X cursors** when both are placed, and otherwise to the
+**visible range**; the heading says which. The signal is taken as straight lines between samples.
+
+### Amplitude (all results)
+
+| Name | Meaning |
+|------|---------|
+| **Minimum**, **Maximum**, **Peak-to-peak** | smallest and largest value, and their difference |
+| **Mean**, **RMS** | average and root mean square over the range (not for AC) |
+
+### Timing and step response (transient)
+
+| Name | Meaning |
+|------|---------|
+| **Period**, **Frequency** | from the rising crossings of the middle level; needs two |
+| **Duty cycle** | share of the time above the middle level over whole periods |
+| **Rise time**, **Fall time** | time between 10 % and 90 % of the peak-to-peak, for the first complete edge |
+| **Overshoot** | how far the signal goes past its final value, in percent of the step |
+| **Settling time** | time from the start of the range until the signal stays within 2 % of the step around the final value |
+
+For the step measurements, the step goes from the value at the start of the range to the value at
+its end. Place the X cursors around the step.
+
+### Two signals (transient)
+
+Under **Measure → Compare**, pick signal **A** and signal **B**. **Delay** is the time between
+their rising crossings; **Phase** is that delay as an angle of A's period, and needs equal
+periods.
+
+### Frequency response (AC, dB signals)
+
+| Name | Meaning |
+|------|---------|
+| **Peak gain**, **Peak frequency** | the highest gain in the range, and where it is |
+| **Lower cutoff**, **Upper cutoff** | the first frequency below or above the peak where the gain is 3.01 dB lower |
+| **Bandwidth** | upper minus lower cutoff, when both exist |
+
+A low-pass filter has an upper cutoff only; see [your first circuit](first-circuit.md).
+
+## When a value is not available
+
+A line such as “not available: no full period” says why. Widen the range, or choose a measurement
+that fits the signal.

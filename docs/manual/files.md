@@ -1,0 +1,46 @@
+# Files
+
+[← Table of contents](README.md)
+
+| Menu | Shortcut | Action |
+|------|----------|--------|
+| **File → New** | `Ctrl+N` | start an empty circuit |
+| **File → Open…** | `Ctrl+O` | open a circuit or netlist (`.cir`, `.net`, `.sp`, `.spice`) |
+| **File → Save** | `Ctrl+S` | save; asks for a name the first time |
+| **File → Save As…** | `Ctrl+Shift+S` | save under a new name |
+| **File → Exit** | `Ctrl+Q` | leave RigelSpice |
+
+If the circuit has unsaved changes, **New**, **Open…** and **Exit** ask whether to **Save**,
+**Discard** or **Cancel**. A name without an extension gets `.cir`.
+
+## What a saved file is
+
+A saved file is an ordinary ngspice netlist. The drawing is kept in comment lines that start with
+`*@rigel`, which ngspice ignores, so every file also runs directly:
+
+```sh
+ngspice -b circuit.cir
+```
+
+You may edit values in the element lines with a text editor: RigelSpice reads them from there.
+Connections come from the drawing, so node names in element lines are written again on the next
+save.
+
+Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later.
+
+## Importing a netlist
+
+Open a netlist written by hand or by another program. RigelSpice places the elements it knows as
+symbols, joined by node labels, and keeps every other line in a text block. A dialog says how many
+lines went each way, and why some stayed text.
+
+![The dialog after importing a netlist, saying how many elements became symbols and how many lines stayed text](images/import-report.png)
+
+The imported circuit simulates like the original. Saving it writes a RigelSpice file, so keep a
+copy of the original if you need it unchanged.
+
+## When something is wrong
+
+A file that cannot be read leaves your current circuit untouched and shows the reason. A file that
+opens with problems, such as a damaged `*@rigel` line, lists them as warnings with their line
+numbers.

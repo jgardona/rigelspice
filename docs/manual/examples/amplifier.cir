@@ -1,0 +1,41 @@
+Inverting amplifier
+*@rigel {"format":"rigelspice","version":2}
+*@rigel {"at":[28,10],"c":"E1","mir":false,"rot":0}
+*@rigel {"at":[9,7],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[16,3],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[36,10],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[4,9],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[16,8],"c":"X1","k":"opamp","mir":false,"rot":0}
+*@rigel {"at":[14,9],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[4,11],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[26,12],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[30,12],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[36,12],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[4,7],[7,7]]}
+*@rigel {"w":[[11,7],[12,7]]}
+*@rigel {"w":[[12,7],[14,7]]}
+*@rigel {"w":[[12,7],[12,3],[14,3]]}
+*@rigel {"w":[[18,3],[20,3],[20,8]]}
+*@rigel {"w":[[18,8],[20,8]]}
+*@rigel {"w":[[20,8],[26,8]]}
+*@rigel {"w":[[30,8],[36,8]]}
+*@rigel {"j":[12,7]}
+*@rigel {"j":[20,8]}
+*@rigel {"at":[5,7],"l":"in"}
+*@rigel {"at":[23,8],"l":"out"}
+*@rigel {"at":[33,8],"l":"load"}
+R1 in n001 1k
+R2 n001 out 10k
+R3 load 0 1k
+V1 in 0 DC 0 AC 1 0 SIN(0 0.1 1k 0 0 0)
+E1 load 0 out 0 0.5
+X1 0 n001 out opamp_X1
+.subckt opamp_X1 inp inn out
+Rin inp inn r=10meg
+E1 int 0 inp inn 100k
+Rout int out r=10
+.ends opamp_X1
+*@rigel {"at":[4,15],"text_begin":1}
+.tran 10u 5m
+*@rigel {"text_end":1}
+.end

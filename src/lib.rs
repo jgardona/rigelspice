@@ -4,6 +4,7 @@
 //! `rigelspice-core` crate; the binary only calls [`run`].
 
 pub mod app;
+pub mod identity;
 pub mod platform;
 pub mod settings;
 pub mod ui;
@@ -14,6 +15,7 @@ use rigelspice_core::sim::ngspice::NgspiceSimulator;
 use app::RigelApp;
 use platform::desktop_fonts;
 use platform::file_dialogs::RfdDialogs;
+use platform::web_browser::SystemBrowser;
 use settings::Settings;
 use ui::theme::TextScale;
 
@@ -42,7 +44,8 @@ pub fn run() -> eframe::Result {
                 Box::new(NgspiceSimulator::new()),
                 Box::new(RfdDialogs),
                 Settings::load(cc.storage),
-            );
+            )
+            .with_web_browser(Box::new(SystemBrowser));
             Ok(Box::new(app.with_text_scale(text_scale)))
         }),
     )

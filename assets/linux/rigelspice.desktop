@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=RigelSpice
+GenericName=Circuit Simulator
+Comment=Schematic editor and frontend for ngspice
+Exec=rigelspice
+Icon=rigelspice
+Terminal=false
+Categories=Science;Electronics;
+StartupWMClass=rigelspice

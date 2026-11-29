@@ -14,6 +14,7 @@ use egui_kittest::kittest::Queryable;
 use egui_kittest::{Harness, Node};
 use rigelspice::app::RigelApp;
 use rigelspice::platform::file_dialogs::{ExportKind, FileDialogs};
+use rigelspice::platform::web_browser::{BrowserError, WebBrowser};
 use rigelspice::settings::Settings;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::schematic::edit::{add_text_block, place_component};
@@ -116,6 +117,25 @@ impl FileDialogs for FakeDialogs {
     }
 }
 
+/// A web browser that records what it is asked to open, and fails on request.
+#[derive(Clone, Default)]
+pub struct FakeBrowser {
+    /// Every address it was asked to open.
+    pub opened: Arc<Mutex<Vec<String>>>,
+    /// The reason to fail with; `None` succeeds.
+    pub failure: Arc<Mutex<Option<String>>>,
+}
+
+impl WebBrowser for FakeBrowser {
+    fn open(&mut self, url: &str) -> Result<(), BrowserError> {
+        self.opened.lock().unwrap().push(url.to_owned());
+        match self.failure.lock().unwrap().clone() {
+            Some(reason) => Err(BrowserError::new(reason)),
+            None => Ok(()),
+        }
+    }
+}
+
 /// A harness with fakes it can script.
 pub struct Fixture {
     /// The harness (its state is the app).
@@ -124,6 +144,8 @@ pub struct Fixture {
     pub sim: FakeSimulator,
     /// The dialogs.
     pub dialogs: FakeDialogs,
+    /// The web browser.
+    pub browser: FakeBrowser,
 }
 
 /// Builds the application in a 1280 × 820 harness.
@@ -153,7 +175,9 @@ pub fn fixture_with_size(width: f32, height: f32) -> Fixture {
 fn build(size: egui::Vec2, settings: Settings) -> Fixture {
     let sim = FakeSimulator::default();
     let dialogs = FakeDialogs::default();
-    let app = RigelApp::new(Box::new(sim.clone()), Box::new(dialogs.clone()), settings);
+    let browser = FakeBrowser::default();
+    let app = RigelApp::new(Box::new(sim.clone()), Box::new(dialogs.clone()), settings)
+        .with_web_browser(Box::new(browser.clone()));
     let mut harness = Harness::builder()
         .with_size(size)
         .with_accessibility_check(false)
@@ -165,6 +189,7 @@ fn build(size: egui::Vec2, settings: Settings) -> Fixture {
         harness,
         sim,
         dialogs,
+        browser,
     }
 }
 

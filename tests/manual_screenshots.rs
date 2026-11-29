@@ -1,0 +1,812 @@
+//! Feature 006, US1: the screenshots and example circuits of the user manual (research R2).
+//!
+//! Every scene drives the application, checks that the texts it is about are on screen, and
+//! renders it offscreen with the real renderer; simulations run the real ngspice. Nothing in the
+//! repository is written unless `RIGELSPICE_UPDATE_ASSETS=1`:
+//!
+//! ```sh
+//! RIGELSPICE_UPDATE_ASSETS=1 cargo test --features render-tests --test manual_screenshots
+//! ```
+//!
+//! The documented setup is a window of 1000 × 700 points at one pixel per point, the dark theme,
+//! the default text sizes and the bundled Noto Sans font.
+
+#![cfg(feature = "render-tests")]
+
+mod common;
+
+#[path = "common/assets.rs"]
+mod assets;
+#[path = "common/examples.rs"]
+mod examples;
+
+use std::fs::{self, File};
+use std::io::BufWriter;
+use std::path::PathBuf;
+use std::thread::sleep;
+use std::time::{Duration, Instant};
+
+use assets::{repo_path, update_requested};
+use common::{
+    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, dialog_rect, drawn_texts,
+    open_signals, settle, toggle_signal,
+};
+use eframe::egui::{self, Key, Modifiers, Rect, pos2, vec2};
+use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable;
+use examples::{Stage, upright};
+use rigelspice::app::{RigelApp, RunState};
+use rigelspice::settings::Settings;
+use rigelspice::ui::component_bar::PanelGroup;
+use rigelspice::ui::menu::Command;
+use rigelspice::ui::param_dialog::ParamDialog;
+use rigelspice::ui::plot_pane::{AcMode, Layout, MathDialog};
+use rigelspice_core::document::Document;
+use rigelspice_core::document::io::save;
+use rigelspice_core::geometry::{GridPoint, Orientation};
+use rigelspice_core::netlist::generate;
+use rigelspice_core::schematic::edit::{add_text_block, place_component};
+use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+use rigelspice_core::sim::ngspice::NgspiceSimulator;
+use rigelspice_core::sim::{AnalysisKind, ResultSet, RunRequest, RunStatus, Simulator, VectorData};
+
+/// The window of the documented setup.
+const WIDTH: f32 = 1000.0;
+/// Its height.
+const HEIGHT: f32 = 700.0;
+/// The widest image the manual may hold, so that GitHub shows it at nearly full size.
+const WIDEST: u32 = 1000;
+/// The height of the plot pane in the plot scenes.
+const PLOT: f32 = 470.0;
+
+// ---------------------------------------------------------------- framework
+
+/// The application in the documented setup, with the real simulator.
+fn app_sized(height: f32, settings: Settings) -> Fixture {
+    let dialogs = FakeDialogs::default();
+    let browser = FakeBrowser::default();
+    let app = RigelApp::new(
+        Box::new(NgspiceSimulator::new()),
+        Box::new(dialogs.clone()),
+        settings,
+    )
+    .with_web_browser(Box::new(browser.clone()));
+    let mut harness = Harness::builder()
+        .with_size(vec2(WIDTH, height))
+        .with_pixels_per_point(1.0)
+        .with_accessibility_check(false)
+        .with_max_steps(64)
+        .with_step_dt(1.0 / 60.0)
+        .wgpu()
+        .build_ui_state(|ui: &mut egui::Ui, app: &mut RigelApp| app.show(ui), app);
+    harness.ctx.set_theme(egui::Theme::Dark);
+    harness.run_steps(4);
+    Fixture {
+        harness,
+        // Not used: the application has the real simulator.
+        sim: FakeSimulator::default(),
+        dialogs,
+        browser,
+    }
+}
+
+fn app() -> Fixture {
+    app_sized(HEIGHT, Settings::default())
+}
+
+/// The application with a tall plot pane.
+fn plot_app() -> Fixture {
+    app_sized(
+        HEIGHT,
+        Settings {
+            plot_size: PLOT,
+            ..Settings::default()
+        },
+    )
+}
+
+/// Shows `schematic`, fitted to the canvas.
+fn show(f: &mut Fixture, schematic: Schematic) {
+    f.app_mut().doc = Document::from_loaded(schematic, None);
+    f.app_mut().canvas.fit_request = true;
+    settle(f);
+}
+
+/// Runs the simulation and waits for its results.
+fn simulate(f: &mut Fixture) {
+    f.key(Key::F5, Modifiers::NONE);
+    let start = Instant::now();
+    while f.app().is_running() {
+        assert!(
+            start.elapsed() < Duration::from_secs(30),
+            "the simulation takes too long"
+        );
+        sleep(Duration::from_millis(20));
+        f.frames(1);
+    }
+    assert_eq!(f.app().run_state, RunState::Succeeded);
+    settle(f);
+}
+
+/// The results of the last run.
+fn results(f: &Fixture) -> &ResultSet {
+    f.app()
+        .last_success
+        .as_ref()
+        .and_then(|output| output.results.as_ref())
+        .expect("results")
+}
+
+/// Shows the plot of this analysis.
+fn analysis(f: &mut Fixture, kind: AnalysisKind) {
+    let index = results(f)
+        .plots
+        .iter()
+        .position(|p| p.analysis == kind)
+        .expect("the analysis ran");
+    f.app_mut().plot.plot_index = index;
+    settle(f);
+    click(f, "Reset view");
+}
+
+/// Shows exactly these signals.
+fn display(f: &mut Fixture, wanted: &[&str]) {
+    let index = f.app().plot.plot_index;
+    let names: Vec<String> = results(f).plots[index]
+        .vectors
+        .iter()
+        .map(|v| v.name.clone())
+        .collect();
+    open_signals(f);
+    f.harness.get_by_label("Hide all").click();
+    f.frames(3);
+    f.key(Key::Escape, Modifiers::NONE);
+    for name in wanted {
+        assert!(
+            names.iter().any(|n| n == name),
+            "{name} is not in {names:?}"
+        );
+        toggle_signal(f, name);
+        settle(f);
+    }
+}
+
+fn click(f: &mut Fixture, label: &str) {
+    f.harness.get_by_label(label).click();
+    settle(f);
+}
+
+/// Switches on the measurements of `signal`.
+fn measure(f: &mut Fixture, signal: &str) {
+    click(f, "Measure");
+    // An AC trace is named after its signal and what is drawn of it.
+    f.harness
+        .get_by_label_contains(&format!("Measure {signal}"))
+        .click();
+    settle(f);
+    f.key(Key::Escape, Modifiers::NONE);
+    settle(f);
+}
+
+/// Adds a measurement to the only measured signal.
+fn choose(f: &mut Fixture, kind: &str) {
+    click(f, "Measure");
+    f.harness
+        .get_by_label_contains("Choose measurements")
+        .click();
+    settle(f);
+    click(f, kind);
+    f.key(Key::Escape, Modifiers::NONE);
+    settle(f);
+}
+
+/// What of the window a picture shows.
+#[derive(Clone, Copy)]
+enum Region {
+    Window,
+    Part(Rect),
+}
+
+/// A dialog with a little of what surrounds it.
+fn dialog(f: &Fixture, id: egui::Id) -> Region {
+    Region::Part(dialog_rect(f, id).expand(16.0))
+}
+
+fn app_dialog(f: &Fixture) -> Region {
+    let id = f.app().dialog.as_ref().expect("a dialog").area_id();
+    dialog(f, id)
+}
+
+/// Checks that the scene shows what it is about, renders it, and writes
+/// `docs/manual/images/<name>.png` when asked to. The pointer is wherever the scene left it.
+fn capture_as_is(f: &mut Fixture, name: &str, required: &[&str], region: Region) {
+    let texts = drawn_texts(f);
+    for wanted in required {
+        assert!(
+            texts.iter().any(|(text, _)| text.contains(wanted)),
+            "{name}: `{wanted}` is not on screen"
+        );
+    }
+    let image = f.harness.render().expect("offscreen rendering");
+    let (width, height) = (image.width(), image.height());
+    let (left, top, right, bottom) = match region {
+        Region::Window => (0, 0, width, height),
+        Region::Part(rect) => (
+            rect.left().max(0.0).floor() as u32,
+            rect.top().max(0.0).floor() as u32,
+            (rect.right().ceil() as u32).min(width),
+            (rect.bottom().ceil() as u32).min(height),
+        ),
+    };
+    assert!(left < right && top < bottom, "{name}: nothing to show");
+    assert!(right - left <= WIDEST, "{name}: {} px wide", right - left);
+    if !update_requested() {
+        return;
+    }
+    let stride = width as usize * 4;
+    let pixels: Vec<u8> = (top..bottom)
+        .flat_map(|row| {
+            let start = row as usize * stride + left as usize * 4;
+            let end = row as usize * stride + right as usize * 4;
+            image.as_raw()[start..end].iter().copied()
+        })
+        .collect();
+    let folder = repo_path("docs/manual/images");
+    fs::create_dir_all(&folder).expect("create the image folder");
+    let file = File::create(folder.join(format!("{name}.png"))).expect("create the image");
+    let mut encoder = png::Encoder::new(BufWriter::new(file), right - left, bottom - top);
+    encoder.set_color(png::ColorType::Rgba);
+    encoder.set_depth(png::BitDepth::Eight);
+    encoder.set_compression(png::Compression::High);
+    encoder
+        .write_header()
+        .and_then(|mut writer| writer.write_image_data(&pixels))
+        .expect("write the image");
+}
+
+/// As [`capture_as_is`], with the pointer out of the window.
+fn capture(f: &mut Fixture, name: &str, required: &[&str], region: Region) {
+    f.harness.event(egui::Event::PointerGone);
+    settle(f);
+    capture_as_is(f, name, required, region);
+}
+
+// ---------------------------------------------------------------- example circuits
+
+/// The text RigelSpice saves for a schematic.
+fn saved(schematic: Schematic) -> String {
+    let dir = TempDir::new("example");
+    let path: PathBuf = dir.path().join("example.cir");
+    save(&mut Document::from_loaded(schematic, None), &path).expect("save");
+    fs::read_to_string(path).expect("read")
+}
+
+#[test]
+fn the_example_files_are_those_the_application_saves() {
+    for (name, schematic) in examples::all() {
+        let path = repo_path(&format!("docs/manual/examples/{name}"));
+        let expected = saved(schematic);
+        if update_requested() {
+            fs::create_dir_all(path.parent().expect("a folder")).expect("create the folder");
+            fs::write(&path, &expected).expect("write the example");
+        }
+        let committed = fs::read_to_string(&path).unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!(committed, expected, "{name} is out of date");
+    }
+}
+
+fn run(schematic: &Schematic) -> ResultSet {
+    let netlist = generate(schematic).expect("netlist").text();
+    let mut handle = NgspiceSimulator::new()
+        .start(RunRequest {
+            netlist,
+            working_dir_hint: None,
+            ngspice_path: None,
+        })
+        .expect("start ngspice");
+    let start = Instant::now();
+    loop {
+        match handle.poll() {
+            RunStatus::Running => {
+                assert!(start.elapsed() < Duration::from_secs(30), "too long");
+                sleep(Duration::from_millis(10));
+            }
+            RunStatus::Succeeded(out) => return out.results.clone().expect("results"),
+            other => panic!("the run failed: {other:?}"),
+        }
+    }
+}
+
+#[test]
+fn every_example_simulates() {
+    for (name, schematic) in examples::all() {
+        assert!(!run(&schematic).plots.is_empty(), "{name}");
+    }
+}
+
+#[test]
+fn the_walkthrough_filter_cuts_off_where_the_manual_says() {
+    let results = run(&examples::rc_lowpass(Stage::Complete));
+    let plot = results
+        .plots
+        .iter()
+        .find(|p| p.analysis == AnalysisKind::Ac)
+        .expect("an AC analysis");
+    let VectorData::Complex(out) = &plot.vector("v(out)").expect("v(out)").data else {
+        panic!("v(out) is not complex");
+    };
+    let frequency = plot.scale.data.real_parts();
+    let level = std::f64::consts::FRAC_1_SQRT_2;
+    let gain: Vec<f64> = out.iter().map(|z| z.abs()).collect();
+    let after = gain.iter().position(|&g| g < level).expect("it falls off");
+    let part = (gain[after - 1] - level) / (gain[after - 1] - gain[after]);
+    let low = frequency[after - 1].ln();
+    let cutoff = (low + part * (frequency[after].ln() - low)).exp();
+    // Analytical: 1 / (2π · 1 kΩ · 159 nF). Tolerance 1 %.
+    let expected = 1.0 / (std::f64::consts::TAU * 1e3 * 159e-9);
+    assert!((cutoff - expected).abs() / expected < 0.01, "{cutoff} Hz");
+}
+
+// ---------------------------------------------------------------- schematic scenes
+
+#[test]
+fn walkthrough_schematic_scenes() {
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Placed));
+    capture(
+        &mut f,
+        "walkthrough-place",
+        &["R1", "C1", "V1"],
+        Region::Window,
+    );
+
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Wired));
+    capture(&mut f, "walkthrough-wired", &["in", "out"], Region::Window);
+
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    let schematic = &f.app().doc.schematic;
+    let capacitor = schematic
+        .components
+        .iter()
+        .find(|c| c.kind() == ComponentKind::Capacitor)
+        .expect("C1")
+        .id;
+    let popup = ParamDialog::open(schematic, capacitor);
+    f.app_mut().param_dialog = popup;
+    settle(&mut f);
+    capture(
+        &mut f,
+        "walkthrough-values",
+        &["C1", "159n"],
+        Region::Window,
+    );
+}
+
+#[test]
+fn editing_scenes() {
+    let mut f = app();
+    show(&mut f, examples::amplifier());
+    let from = f.grid_to_screen(GridPoint::new(2, 1));
+    let to = f.grid_to_screen(GridPoint::new(21, 13));
+    f.drag(from, to, Modifiers::NONE);
+    assert!(!f.app().canvas.selection.is_empty());
+    capture(&mut f, "editing-selection", &["R1", "R2"], Region::Window);
+
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Placed));
+    f.key(Key::W, Modifiers::NONE);
+    let start = f.grid_to_screen(GridPoint::new(4, 6));
+    f.click_at(start);
+    let pointer = f.grid_to_screen(GridPoint::new(8, 6));
+    f.harness.event(egui::Event::PointerMoved(pointer));
+    settle(&mut f);
+    capture_as_is(&mut f, "editing-wire", &["R1"], Region::Window);
+}
+
+#[test]
+fn component_scenes() {
+    // Tall enough to show the whole panel without scrolling.
+    let mut f = app_sized(1000.0, Settings::default());
+    settle(&mut f);
+    let mut panel = Rect::NOTHING;
+    for group in PanelGroup::ALL {
+        for item in group.items() {
+            panel = panel.union(f.harness.get_by_label(item.name()).rect());
+        }
+    }
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    let part = Rect::from_min_max(
+        pos2(canvas.right(), canvas.top()),
+        pos2(WIDTH, panel.bottom() + 12.0),
+    );
+    capture(
+        &mut f,
+        "component-panel",
+        &["Passives", "Sources", "Semiconductors", "Controlled"],
+        Region::Part(part),
+    );
+
+    let mut f = app();
+    let mut schematic = Schematic::new("transistor");
+    let id = place_component(
+        &mut schematic,
+        ComponentKind::Nmos,
+        GridPoint::new(10, 10),
+        Orientation::default(),
+    );
+    show(&mut f, schematic);
+    let popup = ParamDialog::open(&f.app().doc.schematic, id);
+    f.app_mut().param_dialog = popup;
+    settle(&mut f);
+    let region = dialog(&f, egui::Id::unique("param_dialog"));
+    capture(&mut f, "param-dialog", &["M1"], region);
+}
+
+/// Places the components of a group in rows and shows them.
+fn symbols(name: &str, kinds: &[ComponentKind], columns: i32, step: i32, required: &[&str]) {
+    let mut f = app();
+    let mut schematic = Schematic::new(name);
+    for (i, &kind) in (0..).zip(kinds) {
+        let at = GridPoint::new((i % columns) * step, (i / columns) * 8);
+        let orientation = match kind {
+            ComponentKind::Resistor | ComponentKind::Capacitor | ComponentKind::Inductor => {
+                upright()
+            }
+            _ => Orientation::default(),
+        };
+        place_component(&mut schematic, kind, at, orientation);
+    }
+    show(&mut f, schematic);
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(&mut f, name, required, Region::Part(canvas));
+}
+
+#[test]
+fn symbol_scenes() {
+    use ComponentKind::*;
+    symbols(
+        "sources",
+        &[
+            DcVoltageSource,
+            AcVoltageSource,
+            PulseVoltageSource,
+            PwlVoltageSource,
+            BehavioralVoltageSource,
+            DcCurrentSource,
+            AcCurrentSource,
+            PulseCurrentSource,
+            PwlCurrentSource,
+            BehavioralCurrentSource,
+        ],
+        3,
+        13,
+        &["V1", "I1", "B1"],
+    );
+    symbols(
+        "semiconductors",
+        &[Diode, ZenerDiode, SchottkyDiode, Led, Npn, Pnp, Nmos, Pmos],
+        4,
+        9,
+        &["D1", "Q1", "M1"],
+    );
+    symbols(
+        "controlled",
+        &[Vcvs, Vccs, Cccs, Ccvs, VoltageSwitch, CurrentSwitch, OpAmp],
+        4,
+        9,
+        &["E1", "G1", "F1", "H1"],
+    );
+}
+
+#[test]
+fn text_block_scene() {
+    let mut f = app();
+    let mut schematic = examples::rc_lowpass(Stage::Wired);
+    let text = ".param rload=1k\n.tran 10u 5m\n.ac dec 50 10 100k";
+    add_text_block(
+        &mut schematic,
+        GridPoint::new(4, 13),
+        text,
+        TextOrigin::User,
+    );
+    show(&mut f, schematic);
+    let inside = f.grid_to_screen(GridPoint::new(5, 14));
+    f.double_click_at(inside);
+    settle(&mut f);
+    assert!(f.app().canvas.text_edit.is_some(), "the block is edited");
+    capture(&mut f, "text-block", &[".param rload=1k"], Region::Window);
+}
+
+// ---------------------------------------------------------------- application scenes
+
+#[test]
+fn main_window_scene() {
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    simulate(&mut f);
+    analysis(&mut f, AnalysisKind::Transient);
+    display(&mut f, &["v(in)", "v(out)"]);
+    f.app_mut().canvas.fit_request = true;
+    settle(&mut f);
+    capture(
+        &mut f,
+        "main-window",
+        &["File", "Help", "Simulation succeeded"],
+        Region::Window,
+    );
+}
+
+#[test]
+fn menu_scenes() {
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    click(&mut f, "File");
+    capture_as_is(
+        &mut f,
+        "file-menu",
+        &["New", "Open…", "Save As…", "Ctrl+Q"],
+        Region::Part(Rect::from_min_size(pos2(0.0, 0.0), vec2(420.0, 280.0))),
+    );
+
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    click(&mut f, "Help");
+    capture_as_is(
+        &mut f,
+        "help-menu",
+        &["User Manual", "F1", "RigelSpice "],
+        Region::Part(Rect::from_min_size(pos2(0.0, 0.0), vec2(520.0, 180.0))),
+    );
+
+    let mut f = app();
+    *f.browser.failure.lock().expect("lock") = Some("no web browser was found".to_owned());
+    f.key(Key::F1, Modifiers::NONE);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(
+        &mut f,
+        "manual-address",
+        &["Cannot open the user manual", "Copy address"],
+        region,
+    );
+
+    let mut f = app();
+    f.app_mut()
+        .execute(&egui::Context::default(), Command::Settings);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(
+        &mut f,
+        "settings-dialog",
+        &["ngspice path", "Will use"],
+        region,
+    );
+}
+
+#[test]
+fn file_scene() {
+    let mut f = app();
+    let netlist = repo_path("crates/rigelspice-core/tests/data/import/rc_with_diode.cir");
+    f.app_mut().open_path(&netlist);
+    settle(&mut f);
+    capture(
+        &mut f,
+        "import-report",
+        &["Netlist imported"],
+        Region::Window,
+    );
+}
+
+#[test]
+fn simulation_scenes() {
+    let mut f = app();
+    let mut schematic = Schematic::new("unfinished");
+    place_component(
+        &mut schematic,
+        ComponentKind::Resistor,
+        GridPoint::new(10, 10),
+        Orientation::default(),
+    );
+    show(&mut f, schematic);
+    f.key(Key::F5, Modifiers::NONE);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(
+        &mut f,
+        "run-warnings",
+        &["Check before simulation", "Run anyway"],
+        region,
+    );
+
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    f.key(Key::L, Modifiers::COMMAND);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(&mut f, "netlist-view", &["R1 in out 1k"], region);
+
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    simulate(&mut f);
+    f.app_mut()
+        .execute(&egui::Context::default(), Command::ShowLog);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(&mut f, "output-log", &["ngspice output", "Close"], region);
+
+    let mut f = app_sized(
+        HEIGHT,
+        Settings {
+            ngspice_path: Some(PathBuf::from("/opt/ngspice/bin/ngspice")),
+            ..Settings::default()
+        },
+    );
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    f.key(Key::F5, Modifiers::NONE);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(
+        &mut f,
+        "simulator-missing",
+        &["Cannot run ngspice", "/opt/ngspice/bin/ngspice"],
+        region,
+    );
+}
+
+// ---------------------------------------------------------------- plot scenes
+
+/// The application with the results of an example and these signals on show.
+fn plotted(schematic: Schematic, kind: AnalysisKind, signals: &[&str]) -> Fixture {
+    let mut f = plot_app();
+    show(&mut f, schematic);
+    simulate(&mut f);
+    analysis(&mut f, kind);
+    display(&mut f, signals);
+    f.app_mut().canvas.fit_request = true;
+    settle(&mut f);
+    f
+}
+
+fn filter(kind: AnalysisKind) -> Fixture {
+    plotted(
+        examples::rc_lowpass(Stage::Complete),
+        kind,
+        &["v(in)", "v(out)"],
+    )
+}
+
+/// The plot pane alone: below the menu bar and above the schematic.
+fn pane(f: &Fixture) -> Region {
+    let menu = f.harness.get_by_label("File").rect();
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    Region::Part(Rect::from_min_max(
+        pos2(0.0, menu.bottom() + 5.0),
+        pos2(canvas.right(), canvas.top()),
+    ))
+}
+
+#[test]
+fn walkthrough_plot_scenes() {
+    let mut f = filter(AnalysisKind::Transient);
+    capture(
+        &mut f,
+        "walkthrough-plot",
+        &["Signals 2/", "v(out)"],
+        Region::Window,
+    );
+
+    let mut f = plotted(
+        examples::rc_lowpass(Stage::Complete),
+        AnalysisKind::Ac,
+        &["v(out)"],
+    );
+    measure(&mut f, "v(out)");
+    choose(&mut f, "Upper cutoff");
+    capture(
+        &mut f,
+        "walkthrough-measure",
+        &["Measurements", "Upper cutoff", "1.00"],
+        Region::Window,
+    );
+}
+
+#[test]
+fn plot_pane_scenes() {
+    let amplifier = || {
+        plotted(
+            examples::amplifier(),
+            AnalysisKind::Transient,
+            &["v(in)", "v(out)", "v(load)"],
+        )
+    };
+    let mut f = amplifier();
+    let region = pane(&f);
+    capture(&mut f, "plot-pane", &["Signals 3/", "Reset view"], region);
+
+    let mut f = amplifier();
+    open_signals(&mut f);
+    capture(
+        &mut f,
+        "signal-list",
+        &["Show listed", "Hide all"],
+        Region::Window,
+    );
+
+    let mut f = plotted(
+        examples::rectifier(),
+        AnalysisKind::Transient,
+        &["v(in)", "v(out)", "i(v1)"],
+    );
+    f.app_mut().plot.set_layout(Layout::Stacked);
+    settle(&mut f);
+    let region = pane(&f);
+    capture(&mut f, "stacked-plots", &["Signals 3/"], region);
+
+    let mut f = filter(AnalysisKind::Ac);
+    f.app_mut().plot.ac_mode = AcMode::Both;
+    settle(&mut f);
+    click(&mut f, "Reset view");
+    let region = pane(&f);
+    capture(&mut f, "ac-plot", &["dB", "Phase"], region);
+}
+
+#[test]
+fn measurement_scenes() {
+    let mut f = filter(AnalysisKind::Transient);
+    f.app_mut().plot.place_x(0, 3.25e-3);
+    f.app_mut().plot.place_x(1, 3.75e-3);
+    f.app_mut().plot.place_y(0, 0.5);
+    settle(&mut f);
+    let region = pane(&f);
+    capture(&mut f, "cursors", &["Cursors", "X1", "X2", "Y1"], region);
+
+    // A taller pane, so that every line of the measurements is in sight.
+    let mut f = app_sized(
+        HEIGHT,
+        Settings {
+            plot_size: 560.0,
+            ..Settings::default()
+        },
+    );
+    show(&mut f, examples::rectifier());
+    simulate(&mut f);
+    display(&mut f, &["v(in)", "v(out)"]);
+    measure(&mut f, "v(in)");
+    let region = pane(&f);
+    capture(
+        &mut f,
+        "measure-panel",
+        &["Measurements", "Peak-to-peak", "Frequency", "50 Hz"],
+        region,
+    );
+}
+
+#[test]
+fn math_spectrum_and_export_scenes() {
+    let mut f = filter(AnalysisKind::Transient);
+    f.app_mut().plot.math_dialog = Some(MathDialog {
+        name: "across_r1".to_owned(),
+        expression: "v(in) - v(out)".to_owned(),
+        ..MathDialog::default()
+    });
+    settle(&mut f);
+    let region = dialog(&f, egui::Id::unique("math_dialog"));
+    capture(&mut f, "math-dialog", &["Math signals", "Add"], region);
+
+    let mut f = plotted(examples::rectifier(), AnalysisKind::Transient, &["v(out)"]);
+    click(&mut f, "Spectrum");
+    let region = pane(&f);
+    capture(&mut f, "spectrum", &["Window", "Log frequency"], region);
+
+    let mut f = filter(AnalysisKind::Transient);
+    click(&mut f, "Export");
+    let region = pane(&f);
+    capture_as_is(
+        &mut f,
+        "export-controls",
+        &["Data (whole result)…", "Image…"],
+        region,
+    );
+}

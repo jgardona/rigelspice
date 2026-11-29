@@ -2,3 +2,4 @@
 
 pub mod desktop_fonts;
 pub mod file_dialogs;
+pub mod web_browser;

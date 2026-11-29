@@ -51,6 +51,8 @@ pub enum Command {
     Dock(DockSide),
     /// Simulation → Settings….
     Settings,
+    /// Help → User Manual.
+    UserManual,
 }
 
 /// State that enables or disables menu items.
@@ -86,7 +88,7 @@ const SHIFT: Modifiers = Modifiers::SHIFT;
 const NONE: Modifiers = Modifiers::NONE;
 
 /// Global shortcuts (work even while typing in a text field), most specific first.
-const GLOBAL: [(KeyboardShortcut, Command); 9] = [
+const GLOBAL: [(KeyboardShortcut, Command); 10] = [
     (sc(CMD_SHIFT, Key::S), Command::SaveAs),
     (sc(CMD, Key::S), Command::Save),
     (sc(CMD, Key::N), Command::New),
@@ -96,6 +98,7 @@ const GLOBAL: [(KeyboardShortcut, Command); 9] = [
     (sc(NONE, Key::F5), Command::Run),
     (sc(CMD, Key::L), Command::ShowNetlist),
     (sc(NONE, Key::F6), Command::TogglePlot),
+    (sc(NONE, Key::F1), Command::UserManual),
 ];
 
 /// Schematic shortcuts (ignored while a text field has keyboard focus), most specific first.
@@ -133,6 +136,32 @@ pub fn shortcuts(ctx: &egui::Context, text_focus: bool) -> Vec<Command> {
         }
     });
     out
+}
+
+/// A shortcut as the menus write it, for example `Ctrl+Shift+S`.
+fn shortcut_text(shortcut: KeyboardShortcut) -> String {
+    let modifiers = shortcut.modifiers;
+    let mut text = String::new();
+    if modifiers.command || modifiers.ctrl {
+        text.push_str("Ctrl+");
+    }
+    if modifiers.shift {
+        text.push_str("Shift+");
+    }
+    text.push_str(match shortcut.logical_key {
+        Key::Delete => "Del",
+        key => key.name(),
+    });
+    text
+}
+
+/// Every keyboard shortcut of the menus and the schematic, as the menus write them.
+pub fn shortcut_texts() -> Vec<String> {
+    GLOBAL
+        .iter()
+        .chain(&SCHEMATIC)
+        .map(|&(shortcut, _)| shortcut_text(shortcut))
+        .collect()
 }
 
 fn item(
@@ -267,6 +296,28 @@ pub fn menu_bar(ui: &mut Ui, state: MenuState) -> Vec<Command> {
             ui.separator();
             item(ui, true, "Settings…", "", Command::Settings, &mut out);
         });
+        ui.menu_button("Help", |ui| {
+            item(ui, true, "User Manual", "F1", Command::UserManual, &mut out);
+            ui.separator();
+            // The installed version, to compare with the one the manual describes.
+            ui.add_enabled(
+                false,
+                egui::Label::new(concat!("RigelSpice ", env!("CARGO_PKG_VERSION"))),
+            );
+        });
     });
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shortcuts_are_written_as_in_the_menus() {
+        let texts = shortcut_texts();
+        for expected in ["Ctrl+Shift+S", "Ctrl+N", "Shift+F5", "F1", "Del", "R"] {
+            assert!(texts.iter().any(|t| t == expected), "{expected}: {texts:?}");
+        }
+    }
 }

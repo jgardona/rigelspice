@@ -6,7 +6,8 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use common::{
-    FakeDialogs, FakeSimulator, Fixture, TempDir, assert_inside, dialog_rect, settle, window_rect,
+    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, assert_inside, dialog_rect, settle,
+    window_rect,
 };
 use eframe::egui::{self, TextStyle, Theme, vec2};
 use egui_kittest::Harness;
@@ -188,6 +189,7 @@ fn application(width: f32, height: f32, scale: TextScale) -> Fixture {
         harness,
         sim,
         dialogs,
+        browser: FakeBrowser::default(),
     }
 }
 

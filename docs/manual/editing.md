@@ -1,0 +1,66 @@
+# Editing
+
+[← Table of contents](README.md)
+
+The canvas is a grid: components, wires and labels snap to it. Above the canvas, a hint explains
+the tool you are using.
+
+## Placing components
+
+- Click an icon in the component panel, then click the canvas. The tool stays active, so you can
+  place several. Press `Esc`, or click the icon again, to stop.
+- Or drag an icon from the panel and drop it on the canvas.
+- Before you click, `R` rotates the part and `M` mirrors it.
+
+Each component gets the lowest free designator, such as `R1`, `R2`, `C1`.
+
+## Wiring
+
+- With the **Select** tool, drag from the open circle at a terminal to where the wire should end.
+- Or choose **Wire** (key `W`), click the start, click each corner, and double-click or press
+  `Esc` to finish.
+
+![A wire being drawn from the source towards the resistor, with the hint of the wire tool above](images/editing-wire.png)
+
+Wires run horizontally and vertically. These points connect:
+
+- terminals, labels and wire ends that lie on a wire, including in its middle (a T-junction, shown
+  with a dot)
+- two terminals at the same point
+- node labels with the same name, wherever they are
+
+Two wires that merely cross are **not** connected.
+
+## Node labels
+
+Choose **Node Label** (key `L`), click a wire or terminal, type the name and press `Enter`. A
+name has no spaces, parentheses, `=` or commas. `0` and `gnd` are reserved: use a **Ground** for
+them. Two different names on one node are an error, reported when you run the simulation.
+
+## Selecting and changing
+
+With the **Select** tool:
+
+| To | Do this |
+|----|---------|
+| select one item | click it |
+| add to the selection | `Shift` + click |
+| select an area | drag over empty canvas; with `Shift`, add to the selection |
+| select everything | `Ctrl+A` |
+| move | drag a selected item |
+| change a component | double-click it |
+| edit a text block | double-click it |
+
+![An amplifier with a rectangle selection: the selected components are drawn in another color](images/editing-selection.png)
+
+`R` (or `Ctrl+R`) rotates the selected components and `M` mirrors them. `Del` deletes the
+selection. `Ctrl+X`, `Ctrl+C` and `Ctrl+V` cut, copy and paste inside RigelSpice; each paste lands
+a little further down and right. `Ctrl+Z` undoes and `Ctrl+Y` or `Ctrl+Shift+Z` redoes.
+
+## Moving around
+
+| To | Do this |
+|----|---------|
+| zoom | scroll over the canvas |
+| pan | drag with the middle button, or hold `Space` and drag |
+| see the whole circuit | press `F`, or choose **Edit → Fit View** |

@@ -1,0 +1,24 @@
+Half-wave rectifier
+*@rigel {"format":"rigelspice","version":2}
+*@rigel {"at":[22,8],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[10,6],"c":"D1","k":"diode","mir":false,"rot":0}
+*@rigel {"at":[16,8],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[16,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[22,10],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[8,6]]}
+*@rigel {"w":[[12,6],[16,6]]}
+*@rigel {"w":[[16,6],[22,6]]}
+*@rigel {"j":[16,6]}
+*@rigel {"at":[6,6],"l":"in"}
+*@rigel {"at":[19,6],"l":"out"}
+R1 out 0 1k
+C1 out 0 100u
+V1 in 0 DC 0 AC 1 0 SIN(0 10 50 0 0 0)
+D1 in out d_D1
+.model d_D1 D is=10f rs=0 n=1 cjo=0 tt=0
+*@rigel {"at":[4,13],"text_begin":1}
+.tran 100u 100m
+*@rigel {"text_end":1}
+.end

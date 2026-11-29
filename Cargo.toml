@@ -4,10 +4,11 @@ default-members = [".", "crates/rigelspice-core"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.5"
+version = "0.2.6"
 edition = "2024"
 license = "GPL-3.0-or-later"
 rust-version = "1.95"
+repository = "https://github.com/jgardona/rigelspice"
 
 [workspace.lints.rust]
 missing_docs = "warn"
@@ -22,6 +23,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
+repository.workspace = true
 
 [lints]
 workspace = true
@@ -34,6 +36,8 @@ rfd = "0.18"
 # Image export. MIT OR Apache-2.0; already built as a dependency of egui's text rendering.
 png = "0.18"
 serde = { version = "1.0.229", features = ["derive"] }
+# Opening the online manual. MIT OR Apache-2.0; already built as a dependency of egui.
+webbrowser = "1.2"
 
 [features]
 # Pixel tests of the plot drawing; they render offscreen and need a graphics adapter (hardware or
@@ -42,3 +46,7 @@ render-tests = []
 
 [dev-dependencies]
 egui_kittest = { version = "0.37", features = ["wgpu"] }
+# Rendering the artwork sources to images. Apache-2.0 OR MIT.
+resvg = { version = "0.50", default-features = false, features = ["text"] }
+# Reading the manual pages to check them. MIT.
+pulldown-cmark = { version = "0.13", default-features = false }

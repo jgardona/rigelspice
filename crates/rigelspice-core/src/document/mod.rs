@@ -5,6 +5,7 @@
 
 pub mod format;
 pub mod io;
+mod painting_format;
 
 use std::path::{Path, PathBuf};
 

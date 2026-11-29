@@ -97,6 +97,8 @@ pub struct FakeDialogs {
     pub executable: Arc<Mutex<VecDeque<PathBuf>>>,
     /// Paths returned by `pick_export`.
     pub export: Arc<Mutex<VecDeque<PathBuf>>>,
+    /// Paths returned by `pick_image`.
+    pub image: Arc<Mutex<VecDeque<PathBuf>>>,
     /// Number of save dialogs shown.
     pub save_asked: Arc<AtomicU64>,
 }
@@ -114,6 +116,9 @@ impl FileDialogs for FakeDialogs {
     }
     fn pick_export(&mut self, _suggested: &str, _kind: ExportKind) -> Option<PathBuf> {
         self.export.lock().unwrap().pop_front()
+    }
+    fn pick_image(&mut self) -> Option<PathBuf> {
+        self.image.lock().unwrap().pop_front()
     }
 }
 

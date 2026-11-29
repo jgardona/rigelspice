@@ -116,7 +116,15 @@ const SIZE: DialogSize = DialogSize::Short { width: 440.0 };
 /// The width of the settings dialog, which holds a path.
 const SETTINGS_SIZE: DialogSize = DialogSize::Short { width: 520.0 };
 const ERROR: Color32 = Color32::from_rgb(230, 70, 70);
-const WARNING: Color32 = Color32::from_rgb(230, 160, 60);
+
+/// The color of warnings: orange, darker on a light background so that it can be read.
+fn warning_color(dark_mode: bool) -> Color32 {
+    if dark_mode {
+        Color32::from_rgb(230, 160, 60)
+    } else {
+        Color32::from_rgb(150, 90, 0)
+    }
+}
 
 /// Adds a button of dialog size and tells whether it was clicked.
 fn clicked(ui: &mut egui::Ui, label: &str) -> bool {
@@ -319,7 +327,7 @@ fn output_log(ui: &mut egui::Ui, log: Option<&RunOutput>) {
         if line.is_error() {
             text = text.color(ERROR).strong();
         } else if line.stream == Stream::Stderr {
-            text = text.color(WARNING);
+            text = text.color(warning_color(ui.visuals().dark_mode));
         }
         ui.add(egui::Label::new(text).extend());
     }
@@ -349,4 +357,35 @@ fn settings(ui: &mut egui::Ui, state: &mut SettingsDialog, dialogs: &mut dyn Fil
         Ok(path) => ui.label(format!("Will use: {}", path.display())),
         Err(_) => ui.colored_label(ERROR, "ngspice: not found"),
     };
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use eframe::egui::Theme;
+
+    /// WCAG 2 relative luminance.
+    fn luminance(c: Color32) -> f64 {
+        let linear = |v: u8| {
+            let v = f64::from(v) / 255.0;
+            if v <= 0.040_45 {
+                v / 12.92
+            } else {
+                ((v + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        0.2126 * linear(c.r()) + 0.7152 * linear(c.g()) + 0.0722 * linear(c.b())
+    }
+
+    #[test]
+    fn warnings_can_be_read_in_both_themes() {
+        for theme in [Theme::Dark, Theme::Light] {
+            let background = theme.default_style().visuals.window_fill();
+            let color = warning_color(theme == Theme::Dark);
+            let (a, b) = (luminance(color), luminance(background));
+            // WCAG 2 asks for 4.5 : 1 for text.
+            let contrast = (a.max(b) + 0.05) / (a.min(b) + 0.05);
+            assert!(contrast >= 4.5, "{theme:?}: {contrast:.2}");
+        }
+    }
 }

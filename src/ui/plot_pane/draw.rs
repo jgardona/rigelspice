@@ -364,7 +364,7 @@ fn draw_pane(
                 );
             }
         }
-        let cursor_color = Color32::from_rgb(255, 255, 255).gamma_multiply(0.8);
+        let cursor_color = palette::cursor(dark_mode);
         // Without names: they are painted by paint_cursor_labels, outside the legend.
         for x in cursors_x.into_iter().flatten() {
             pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));

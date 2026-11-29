@@ -5,10 +5,16 @@
 
 #![cfg(feature = "render-tests")]
 
+mod common;
+
 use std::f64::consts::TAU;
 
-use eframe::egui::{self, vec2};
+use common::{FakeBrowser, FakeDialogs, FakeSimulator, Fixture, simulate, tran_results};
+use eframe::egui::{self, Theme, vec2};
 use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable;
+use rigelspice::app::RigelApp;
+use rigelspice::settings::{Settings, ThemeChoice};
 use rigelspice::ui::plot_pane::{self, PlotView};
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
 
@@ -288,6 +294,103 @@ fn a_single_sample_spike_is_visible_at_every_zoom_level() {
             assert!(
                 top.is_some_and(|top| top <= y + 1.0),
                 "scale {scale}, 1/{part} of the data: spike at row {y:.1}, drawn from {top:?}"
+            );
+        }
+    }
+}
+
+/// The application with a simulated result in a tall plot pane.
+fn rendered_app(theme: ThemeChoice) -> Fixture {
+    let sim = FakeSimulator::default();
+    let dialogs = FakeDialogs::default();
+    let settings = Settings {
+        plot_size: 500.0,
+        theme,
+        ..Settings::default()
+    };
+    let app = RigelApp::new(Box::new(sim.clone()), Box::new(dialogs.clone()), settings);
+    let harness = Harness::builder()
+        .with_size(vec2(1280.0, 820.0))
+        .with_pixels_per_point(1.0)
+        .with_accessibility_check(false)
+        .wgpu()
+        .build_ui_state(|ui: &mut egui::Ui, app: &mut RigelApp| app.show(ui), app);
+    let mut f = Fixture {
+        harness,
+        sim,
+        dialogs,
+        browser: FakeBrowser::default(),
+    };
+    f.frames(2);
+    simulate(&mut f, tran_results());
+    f
+}
+
+/// The pixel columns of the plot that are a line standing out sharply from what lies beside it,
+/// over most of the height.
+fn sharp_columns(f: &mut Fixture) -> Vec<f32> {
+    f.frames(3);
+    let area = *f.app().plot.transform().expect("plot drawn").frame();
+    let image = f.harness.render().expect("offscreen rendering");
+    let light = |x: u32, y: u32| {
+        let [r, g, b, _] = image.get_pixel(x, y).0;
+        (u32::from(r) * 2126 + u32::from(g) * 7152 + u32::from(b) * 722) / 10_000
+    };
+    let rows = area.top().ceil() as u32 + 50..area.bottom().floor() as u32 - 5;
+    (area.left().ceil() as u32 + 5..area.right().floor() as u32 - 5)
+        .filter(|&x| {
+            let sharp = rows
+                .clone()
+                .filter(|&y| {
+                    let here = light(x, y);
+                    [x - 4, x + 4]
+                        .into_iter()
+                        .all(|beside| here.abs_diff(light(beside, y)) > 100)
+                })
+                .count();
+            sharp * 10 > rows.len() * 6
+        })
+        .map(|x| x as f32)
+        .collect()
+}
+
+/// The horizontal middle of the label of a cursor on the plot.
+fn label_middle(f: &Fixture, name: &str) -> f32 {
+    let area = *f.app().plot.transform().expect("plot drawn").frame();
+    f.harness
+        .output()
+        .shapes
+        .iter()
+        .find_map(|clipped| match &clipped.shape {
+            egui::Shape::Text(t) if t.galley.text() == name && area.contains(t.pos) => {
+                Some(t.pos.x + t.galley.size().x / 2.0)
+            }
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no label {name} on the plot"))
+}
+
+/// Feature 008, SC-003, regression: the cursor lines were white in both themes, so that they
+/// could not be seen on the light plot.
+#[test]
+fn cursor_lines_stand_out_in_both_themes() {
+    for (choice, theme) in [
+        (ThemeChoice::Dark, Theme::Dark),
+        (ThemeChoice::Light, Theme::Light),
+    ] {
+        let mut f = rendered_app(choice);
+        assert_eq!(f.harness.ctx.theme(), theme);
+        for cursor in ["X1", "X2"] {
+            f.harness.get_by_label(cursor).click();
+            f.frames(3);
+        }
+        let columns = sharp_columns(&mut f);
+        for cursor in ["X1", "X2"] {
+            // The label is centered on its line.
+            let middle = label_middle(&f, cursor);
+            assert!(
+                columns.iter().any(|x| (x - middle).abs() <= 3.0),
+                "{theme:?}: no line under {cursor} at {middle}: {columns:?}"
             );
         }
     }

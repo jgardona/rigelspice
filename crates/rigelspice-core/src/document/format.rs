@@ -7,6 +7,7 @@ use std::fmt;
 use serde_json::{Value as Json, json};
 use thiserror::Error;
 
+use super::painting_format::{self, PaintingReader};
 use crate::geometry::{GridPoint, Orientation, Rotation};
 use crate::netlist::import::{
     ConvertOptions, Converted, ImportError, ImportReport, PlacementHint, convert, import,
@@ -15,13 +16,17 @@ use crate::netlist::layout;
 use crate::netlist::names::normalize_sense_names;
 use crate::netlist::reader::{ANNOTATION_PREFIX, read};
 use crate::netlist::writer::generate_lenient;
-use crate::schematic::edit::{add_junction, add_label, add_text_block, add_wire};
+use crate::painting::{Painting, Shape, UNITS_PER_GRID, geometry as painting_geometry};
+use crate::schematic::edit::{add_junction, add_label, add_painting, add_text_block, add_wire};
 use crate::schematic::{
     Component, ComponentId, ComponentKind, ComponentParams, NodeName, Schematic, TextOrigin,
 };
 
-/// Highest file format version this build reads and the version it writes.
-pub const FORMAT_VERSION: u64 = 2;
+/// Highest file format version this build reads. It is written only for files that need it.
+pub const FORMAT_VERSION: u64 = 3;
+
+/// The version written for a file without paintings, which earlier RigelSpice versions open.
+const VERSION_WITHOUT_PAINTINGS: u64 = 2;
 
 /// Errors that make a file unreadable.
 #[derive(Clone, Debug, PartialEq, Eq, Error)]
@@ -140,8 +145,14 @@ pub fn to_text(s: &Schematic) -> String {
     let netlist = generate_lenient(s);
     let mut out: Vec<String> = Vec::new();
     out.push(netlist.title.clone());
+    // Earlier versions would silently drop paintings, so they must refuse a file that has any.
+    let version = if s.paintings.is_empty() {
+        VERSION_WITHOUT_PAINTINGS
+    } else {
+        FORMAT_VERSION
+    };
     out.push(annotation(
-        &json!({"format": "rigelspice", "version": FORMAT_VERSION}),
+        &json!({"format": "rigelspice", "version": version}),
     ));
 
     let orientation = |o: Orientation| (o.rotation.degrees(), o.mirrored);
@@ -203,6 +214,7 @@ pub fn to_text(s: &Schematic) -> String {
         out.extend(section.lines.iter().cloned());
         out.push(annotation(&json!({ "text_end": k + 1 })));
     }
+    out.extend(painting_format::encode(&s.paintings).iter().map(annotation));
     out.push(".end".to_owned());
     let mut text = out.join("\n");
     text.push('\n');
@@ -274,6 +286,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     let mut placements: HashMap<String, Placement> = HashMap::new();
     let mut body: Vec<&str> = vec![title];
     let mut text_block: Option<(u64, GridPoint, TextOrigin, Vec<&str>)> = None;
+    let mut paintings = PaintingReader::default();
 
     for (i, line) in physical.iter().enumerate().skip(1) {
         let line_no = i + 1;
@@ -308,7 +321,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             line_no: Some(line_no),
             message: format!("malformed {what} annotation ignored"),
         };
-        if v.get("format").is_some() {
+        if v.get("format").is_some() || paintings.accept(line_no, &v) {
             continue;
         } else if let Some(name) = v.get("c").and_then(Json::as_str) {
             match parse_placement(&v, line_no) {
@@ -360,6 +373,21 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             message: "a text block was not closed; its text was kept".to_owned(),
         });
         add_text_block(&mut schematic, at, lines.join("\n"), origin);
+    }
+
+    for painting in paintings.finish() {
+        let skipped = match painting {
+            Ok(shape) => add_painting(&mut schematic, shape)
+                .err()
+                .map(|e| (None, e.to_string())),
+            Err((line_no, e)) => Some((Some(line_no), e.to_string())),
+        };
+        if let Some((line_no, reason)) = skipped {
+            warnings.push(LoadWarning {
+                line_no,
+                message: format!("painting ignored: {reason}"),
+            });
+        }
     }
 
     // Ground symbols come from annotations only.
@@ -459,6 +487,23 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     })
 }
 
+/// The lowest drawing unit a painting reaches. Text is taken as unrotated, which is close
+/// enough to place elements below the drawing.
+fn painting_bottom(p: &Painting) -> i32 {
+    match &p.shape {
+        Shape::Text { at, text, size, .. } => {
+            let lines = text.lines().count() as i32;
+            // A size of n points is n × 4/3 units high.
+            at.y.saturating_add(lines.saturating_mul(i32::from(size.get()) * 4 / 3))
+        }
+        shape => painting_geometry::handles(shape)
+            .iter()
+            .map(|(_, p)| p.y)
+            .max()
+            .unwrap_or(0),
+    }
+}
+
 fn content_bottom(s: &Schematic) -> i32 {
     let ys = s
         .components
@@ -470,7 +515,13 @@ fn content_bottom(s: &Schematic) -> i32 {
             s.text_blocks
                 .iter()
                 .map(|t| t.position.y + t.text.lines().count() as i32 + 1),
-        );
+        )
+        .chain(s.paintings.iter().map(|p| {
+            // Rounded up to the grid.
+            painting_bottom(p)
+                .saturating_add(UNITS_PER_GRID - 1)
+                .div_euclid(UNITS_PER_GRID)
+        }));
     ys.max().unwrap_or(0)
 }
 

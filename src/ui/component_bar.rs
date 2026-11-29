@@ -1,7 +1,8 @@
-//! The component panel on the right: every component and tool as an icon, in named groups
-//! (feature 002, FR-001 to FR-008; contracts/ui.md).
+//! The component panel on the right: every component, tool and painting as an icon, in named
+//! groups (feature 002, FR-001 to FR-008, and feature 007; contracts/ui.md).
 
 use eframe::egui::{self, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
+use rigelspice_core::painting::draft::{Draft, PaintingTool};
 use rigelspice_core::schematic::ComponentKind;
 
 use super::canvas::PlaceKind;
@@ -32,6 +33,8 @@ pub enum PanelItem {
     Tool(ToolKind),
     /// Places something, by click or drag.
     Place(PlaceKind),
+    /// Places a painting, by clicks on the canvas.
+    Paint(PaintingTool),
 }
 
 impl PanelItem {
@@ -42,6 +45,7 @@ impl PanelItem {
             PanelItem::Tool(ToolKind::Wire) => "Wire",
             PanelItem::Tool(ToolKind::Label) => "Node Label",
             PanelItem::Place(kind) => kind.label(),
+            PanelItem::Paint(tool) => tool.name(),
         }
     }
 
@@ -51,7 +55,7 @@ impl PanelItem {
             PanelItem::Tool(ToolKind::Select) => Some("Esc"),
             PanelItem::Tool(ToolKind::Wire) => Some("W"),
             PanelItem::Tool(ToolKind::Label) => Some("L"),
-            PanelItem::Place(_) => None,
+            PanelItem::Place(_) | PanelItem::Paint(_) => None,
         }
     }
 
@@ -70,6 +74,7 @@ impl PanelItem {
             | (PanelItem::Tool(ToolKind::Wire), Tool::Wire { .. })
             | (PanelItem::Tool(ToolKind::Label), Tool::Label) => true,
             (PanelItem::Place(wanted), Tool::Place { kind, .. }) => wanted == *kind,
+            (PanelItem::Paint(wanted), Tool::Paint(draft)) => wanted == draft.tool(),
             _ => false,
         }
     }
@@ -89,6 +94,13 @@ impl PanelItem {
                     canvas.start_placing(kind);
                 }
             }
+            PanelItem::Paint(tool) => {
+                canvas.tool = ToolState(if self.is_active(&canvas.tool.0) {
+                    Tool::Select
+                } else {
+                    Tool::Paint(Draft::new(tool))
+                });
+            }
         }
     }
 }
@@ -106,6 +118,8 @@ pub enum PanelGroup {
     Semiconductors,
     /// Controlled sources, switches and the op-amp.
     Controlled,
+    /// Drawings that annotate the circuit.
+    Paintings,
 }
 
 /// The group of a component kind and its position within the group.
@@ -146,12 +160,13 @@ fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
 
 impl PanelGroup {
     /// Every group, in display order.
-    pub const ALL: [PanelGroup; 5] = [
+    pub const ALL: [PanelGroup; 6] = [
         PanelGroup::Tools,
         PanelGroup::Passives,
         PanelGroup::Sources,
         PanelGroup::Semiconductors,
         PanelGroup::Controlled,
+        PanelGroup::Paintings,
     ];
 
     /// The heading of the group.
@@ -162,6 +177,7 @@ impl PanelGroup {
             PanelGroup::Sources => "Sources",
             PanelGroup::Semiconductors => "Semiconductors",
             PanelGroup::Controlled => "Controlled",
+            PanelGroup::Paintings => "Paintings",
         }
     }
 
@@ -174,6 +190,9 @@ impl PanelGroup {
                 PanelItem::Tool(ToolKind::Label),
                 PanelItem::Place(PlaceKind::TextBlock),
             ];
+        }
+        if self == PanelGroup::Paintings {
+            return PaintingTool::ALL.map(PanelItem::Paint).to_vec();
         }
         let mut kinds: Vec<(u8, ComponentKind)> = ComponentKind::ALL
             .into_iter()

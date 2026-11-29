@@ -29,6 +29,31 @@ Common causes:
 Open **Signals** and tick what you want to see. Check that the first list of the header shows the
 analysis you expect. “Run a simulation to see results.” means that no run has succeeded yet.
 
+## A picture is refused
+
+The [image dialog](paintings.md#images) says why a picture cannot be used:
+
+| Message | What to do |
+|---------|------------|
+| The picture is larger than 10 MB. | make the picture smaller, or save it in a compressed format such as PNG or JPEG |
+| This is not a picture RigelSpice can read. | use a BMP, GIF, JPEG, PNG or SVG file; a file may be damaged, or wider or higher than 16384 pixels |
+| Cannot read the file: … | check that the file exists and that you may read it |
+| Choose a picture first. | choose a file with **Browse…** before **OK** |
+
+An SVG picture cannot load other files or web addresses; only what is inside it is drawn. Its text
+uses the Noto Sans font. A circuit whose stored picture cannot be shown displays a crossed box in
+its place.
+
+![The image dialog, where the picture is chosen and where its problems are shown](images/painting-image-dialog.png)
+
+## The window stays dark on a light desktop
+
+Check that **Theme → System** is chosen. The desktop's preference comes from the desktop portal:
+install the `xdg-desktop-portal` package of your desktop, then restart RigelSpice. Or choose
+**Theme → Light**. See [theme](interface.md#theme).
+
+![The open Theme menu, where System, Dark or Light is chosen](images/theme-menu.png)
+
 ## File dialogs do not open
 
 Linux file dialogs need an `xdg-desktop-portal` service. Install the portal package for your

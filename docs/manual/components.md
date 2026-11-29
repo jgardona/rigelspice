@@ -2,10 +2,11 @@
 
 [← Table of contents](README.md)
 
-The panel on the right holds every component and tool, in five groups. Hover over an icon to see
-its name; click it or drag it onto the canvas.
+The panel on the right holds every component and tool, in five groups, followed by the group of
+[paintings](paintings.md). Hover over an icon to see its name; click it, or drag a component onto
+the canvas.
 
-![The component panel with the groups Tools, Passives, Sources, Semiconductors and Controlled](images/component-panel.png)
+![The component panel with the groups Tools, Passives, Sources, Semiconductors, Controlled and Paintings](images/component-panel.png)
 
 **Tools**: **Select** (`Esc`) selects, moves and opens items. **Wire** (`W`) and **Node Label**
 (`L`) are described in [editing](editing.md), **Text Block** in [text blocks](text-blocks.md).

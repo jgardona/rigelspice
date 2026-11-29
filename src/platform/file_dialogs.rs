@@ -21,7 +21,8 @@ impl ExportKind {
     }
 }
 
-/// File pickers used by the File menu, the simulation settings and the plot export.
+/// File pickers used by the File menu, the simulation settings, the plot export and image
+/// paintings.
 pub trait FileDialogs {
     /// Asks for a netlist to open (`*.cir` filter).
     fn pick_open(&mut self) -> Option<PathBuf>;
@@ -31,6 +32,8 @@ pub trait FileDialogs {
     fn pick_executable(&mut self) -> Option<PathBuf>;
     /// Asks where to export to, suggesting `suggested` as the file name.
     fn pick_export(&mut self, suggested: &str, kind: ExportKind) -> Option<PathBuf>;
+    /// Asks for a picture to embed in an image painting.
+    fn pick_image(&mut self) -> Option<PathBuf>;
 }
 
 /// Native dialogs through `rfd`.
@@ -65,5 +68,11 @@ impl FileDialogs for RfdDialogs {
             .add_filter(name, &[kind.extension()])
             .set_file_name(suggested)
             .save_file()
+    }
+
+    fn pick_image(&mut self) -> Option<PathBuf> {
+        rfd::FileDialog::new()
+            .add_filter("Images", &["bmp", "gif", "jpg", "jpeg", "png", "svg"])
+            .pick_file()
     }
 }

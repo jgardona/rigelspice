@@ -136,7 +136,7 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
                 }
             }
         }
-        let cursor_color = Color32::from_rgb(255, 255, 255).gamma_multiply(0.8);
+        let cursor_color = palette::cursor(dark_mode);
         for x in cursors_x.into_iter().flatten() {
             pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
         }

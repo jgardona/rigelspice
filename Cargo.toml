@@ -4,7 +4,7 @@ default-members = [".", "crates/rigelspice-core"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.6"
+version = "0.3.1"
 edition = "2024"
 license = "GPL-3.0-or-later"
 rust-version = "1.95"
@@ -15,6 +15,17 @@ missing_docs = "warn"
 
 [workspace.lints.clippy]
 all = { level = "warn", priority = -1 }
+
+# Every test file links the whole GUI stack into its own program, and Cargo links many of them
+# at once. With full debug information each program was about 430 MiB and the linkers together
+# exhausted the memory of a 16 GiB machine. Line tables keep file and line numbers in
+# backtraces of the project's own code; dependencies carry none. For a debugger session that
+# needs variables, build with `CARGO_PROFILE_DEV_DEBUG=full`.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
 
 [package]
 name = "rigelspice"
@@ -38,6 +49,15 @@ png = "0.18"
 serde = { version = "1.0.229", features = ["derive"] }
 # Opening the online manual. MIT OR Apache-2.0; already built as a dependency of egui.
 webbrowser = "1.2"
+# SVG pictures and the `tiny-skia` rasterizer of painted shapes. Apache-2.0 OR MIT.
+resvg = { version = "0.50", default-features = false, features = ["text", "raster-images"] }
+# Decoding raster pictures. MIT OR Apache-2.0; already built as a dependency of eframe.
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Asking the desktop portal for the light or dark preference. MIT; already built as a dependency of
+# egui's accessibility support.
+zbus = { version = "5.19", default-features = false, features = ["async-io", "blocking-api"] }
 
 [features]
 # Pixel tests of the plot drawing; they render offscreen and need a graphics adapter (hardware or
@@ -46,7 +66,9 @@ render-tests = []
 
 [dev-dependencies]
 egui_kittest = { version = "0.37", features = ["wgpu"] }
-# Rendering the artwork sources to images. Apache-2.0 OR MIT.
-resvg = { version = "0.50", default-features = false, features = ["text"] }
 # Reading the manual pages to check them. MIT.
 pulldown-cmark = { version = "0.13", default-features = false }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# A stand-in desktop portal on a private connection, without a message bus.
+zbus = { version = "5.19", default-features = false, features = ["async-io", "blocking-api", "p2p"] }

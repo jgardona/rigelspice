@@ -1,6 +1,7 @@
 //! The schematic canvas (editor space): view transform, grid, drawing and interaction.
 
 pub mod interaction;
+mod painting_tools;
 pub mod symbols;
 pub mod text_block;
 

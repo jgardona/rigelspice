@@ -277,11 +277,17 @@ fn rule_7_every_panel_item_is_explained() {
     let pages = pages();
     let components = &page(&pages, "components.md").source;
     let editing = &page(&pages, "editing.md").source;
+    let paintings = &page(&pages, "paintings.md").source;
     let mut failures = Vec::new();
     for item in PanelGroup::ALL.into_iter().flat_map(PanelGroup::items) {
         let name = format!("**{}**", item.name());
-        if !components.contains(&name) && !editing.contains(&name) {
-            failures.push(format!("neither components.md nor editing.md has {name}"));
+        let explained = [components, editing, paintings]
+            .iter()
+            .any(|source| source.contains(&name));
+        if !explained {
+            failures.push(format!(
+                "none of components.md, editing.md and paintings.md has {name}"
+            ));
         }
     }
     assert_none(failures);

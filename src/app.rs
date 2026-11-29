@@ -4,7 +4,7 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use eframe::egui::{self, CentralPanel, ColorImage, Panel, Ui, ViewportCommand};
+use eframe::egui::{self, CentralPanel, ColorImage, Panel, ThemePreference, Ui, ViewportCommand};
 use rigelspice_core::check::check;
 use rigelspice_core::connectivity::Connectivity;
 use rigelspice_core::document::Document;
@@ -13,17 +13,20 @@ use rigelspice_core::geometry::GridPoint;
 use rigelspice_core::netlist::names::dc_sweep_sources;
 use rigelspice_core::netlist::writer::text_tokens;
 use rigelspice_core::netlist::{generate, generate_lenient};
+use rigelspice_core::painting::draft::PaintingTool;
 use rigelspice_core::schematic::edit::{self, ClipboardContent};
 use rigelspice_core::sim::{RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
 
 use crate::identity;
+use crate::platform::desktop_theme::{DesktopTheme, NoDesktopTheme};
 use crate::platform::file_dialogs::FileDialogs;
 use crate::platform::web_browser::{UnavailableBrowser, WebBrowser};
-use crate::settings::Settings;
+use crate::settings::{Settings, ThemeChoice};
 use crate::ui::canvas::symbols::Palette;
 use crate::ui::canvas::{self, CanvasState};
 use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDialog};
 use crate::ui::menu::{self, Command, MenuState};
+use crate::ui::painting::dialog::{self as painting_dialog, PaintingDialog, PaintingOutcome};
 use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
 use crate::ui::plot_pane::{self, PlotView};
 use crate::ui::theme::TextScale;
@@ -72,6 +75,8 @@ pub struct RigelApp {
     pub dialog: Option<Dialog>,
     /// The open parameter popup, if any.
     pub param_dialog: Option<ParamDialog>,
+    /// The open properties dialog of a painting, if any.
+    pub painting_dialog: Option<PaintingDialog>,
     /// Internal clipboard.
     pub clipboard: ClipboardContent,
     /// Set when the user confirmed leaving the application.
@@ -79,6 +84,9 @@ pub struct RigelApp {
     simulator: Box<dyn Simulator>,
     file_dialogs: Box<dyn FileDialogs>,
     web_browser: Box<dyn WebBrowser>,
+    desktop_theme: Box<dyn DesktopTheme>,
+    /// The theme last given to the window, so that it is given again only when it changes.
+    applied_theme: Option<ThemePreference>,
     run: Option<Box<dyn RunHandle>>,
     /// The netlist given to the running or last simulation.
     run_netlist: String,
@@ -109,11 +117,14 @@ impl RigelApp {
             status_message: None,
             dialog: None,
             param_dialog: None,
+            painting_dialog: None,
             clipboard: ClipboardContent::default(),
             exit_confirmed: false,
             simulator,
             file_dialogs,
             web_browser: Box::new(UnavailableBrowser),
+            desktop_theme: Box::new(NoDesktopTheme),
+            applied_theme: None,
             run: None,
             run_netlist: String::new(),
             image_export: None,
@@ -138,6 +149,31 @@ impl RigelApp {
     pub fn with_web_browser(mut self, browser: Box<dyn WebBrowser>) -> Self {
         self.web_browser = browser;
         self
+    }
+
+    /// Takes the preference of the **System** theme from this desktop. Without it, or when the
+    /// desktop says nothing, the theme that the window system reports applies.
+    #[must_use]
+    pub fn with_desktop_theme(mut self, desktop: Box<dyn DesktopTheme>) -> Self {
+        self.desktop_theme = desktop;
+        self
+    }
+
+    /// Gives the window the theme of the current choice when it differs from the last one given.
+    fn apply_theme(&mut self, ctx: &egui::Context) {
+        let wanted = match self.settings.theme {
+            ThemeChoice::System => self
+                .desktop_theme
+                .theme()
+                .map_or(ThemePreference::System, ThemePreference::from),
+            choice => choice.preference(),
+        };
+        if self.applied_theme != Some(wanted) {
+            ctx.set_theme(wanted);
+            self.applied_theme = Some(wanted);
+            // What this frame has drawn so far may have the theme from before.
+            ctx.request_repaint();
+        }
     }
 
     /// Whether a simulation is running.
@@ -178,6 +214,7 @@ impl RigelApp {
             // This pass already has the sizes from before; another one draws the first frame.
             ctx.request_discard("the theme was installed");
         }
+        self.apply_theme(&ctx);
         self.handle_close_request(&ctx);
         self.poll_run(&ctx);
         let title = self.window_title();
@@ -186,8 +223,10 @@ impl RigelApp {
             self.title = title;
         }
 
-        let modal_open =
-            self.dialog.is_some() || self.param_dialog.is_some() || self.plot.math_dialog.is_some();
+        let modal_open = self.dialog.is_some()
+            || self.param_dialog.is_some()
+            || self.painting_dialog.is_some()
+            || self.plot.math_dialog.is_some();
         // Known from the last frame; the plot pane sets it again while it shows the list.
         let list_open = std::mem::take(&mut self.plot.signal_list_open);
         let mut commands = Vec::new();
@@ -206,6 +245,7 @@ impl RigelApp {
             can_paste: !self.clipboard.is_empty(),
             running: self.is_running(),
             plot_visible: self.settings.plot_visible,
+            theme: self.settings.theme,
         };
         Panel::top("menu_bar").show(ui, |ui| {
             commands.extend(menu::menu_bar(ui, menu_state));
@@ -237,7 +277,7 @@ impl RigelApp {
                 ui.ctx().request_repaint();
             }
         }
-        self.canvas.keyboard_taken = self.plot.signal_list_open;
+        self.canvas.keyboard_taken = self.plot.signal_list_open || self.painting_dialog.is_some();
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
         let out = CentralPanel::no_frame()
             .show(ui, |ui| {
@@ -248,6 +288,17 @@ impl RigelApp {
         if let Some(id) = out.open_params {
             self.param_dialog = ParamDialog::open(&self.doc.schematic, id);
         }
+        if let Some(id) = out.open_painting {
+            self.painting_dialog = PaintingDialog::open(&self.doc.schematic, id);
+        }
+        if let Some((tool, at)) = out.new_painting {
+            self.painting_dialog = match tool {
+                PaintingTool::Text => Some(PaintingDialog::new_text(at)),
+                PaintingTool::Image => PaintingDialog::new_image(at),
+                // The other paintings are described by their clicks.
+                _ => None,
+            };
+        }
 
         for command in commands {
             self.execute(&ctx, command);
@@ -257,6 +308,22 @@ impl RigelApp {
             match param_dialog::show(&ctx, dlg, &mut self.doc) {
                 ParamOutcome::Open => {}
                 ParamOutcome::Applied | ParamOutcome::Cancelled => self.param_dialog = None,
+            }
+        }
+        if let Some(dlg) = self.painting_dialog.as_mut() {
+            let files = self.file_dialogs.as_mut();
+            match painting_dialog::show(&ctx, dlg, &mut self.doc, &palette, files) {
+                PaintingOutcome::Open => {}
+                PaintingOutcome::Applied | PaintingOutcome::Cancelled => {
+                    self.painting_dialog = None;
+                }
+                PaintingOutcome::Added(id) => {
+                    self.painting_dialog = None;
+                    self.canvas.selection = edit::Selection {
+                        paintings: [id].into(),
+                        ..edit::Selection::default()
+                    };
+                }
             }
         }
         self.show_dialog(&ctx);
@@ -351,6 +418,10 @@ impl RigelApp {
             Command::Rotate => self.canvas.rotate(&mut self.doc),
             Command::Mirror => self.canvas.mirror(&mut self.doc),
             Command::FitView => self.canvas.fit_request = true,
+            Command::Theme(choice) => {
+                self.settings.theme = choice;
+                self.apply_theme(ctx);
+            }
             Command::Run => self.run_simulation(),
             Command::Stop => {
                 if let Some(h) = self.run.as_mut() {
@@ -426,6 +497,7 @@ impl RigelApp {
         self.canvas.text_edit = None;
         self.canvas.fit_request = true;
         self.param_dialog = None;
+        self.painting_dialog = None;
     }
 
     /// Opens a file chosen with the file dialog. Errors leave the current document unchanged.

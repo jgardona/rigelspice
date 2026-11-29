@@ -1,4 +1,4 @@
-//! The schematic model: components, wires, junctions, node labels and text blocks.
+//! The schematic model: components, wires, junctions, node labels, text blocks and paintings.
 
 pub mod component;
 pub mod designator;
@@ -6,6 +6,7 @@ pub mod edit;
 pub mod validate;
 
 use crate::geometry::{GeometryError, GridPoint, Orientation, Segment};
+use crate::painting::{Painting, Shape};
 
 pub use component::{
     ComponentKind, ComponentParams, FieldKind, ModelName, ParamMeta, PwlPoint, SwitchState,
@@ -193,6 +194,9 @@ pub struct Schematic {
     pub labels: Vec<NodeLabel>,
     /// Text blocks.
     pub text_blocks: Vec<TextBlock>,
+    /// Paintings, drawn from first to last above everything else. They are not part of the
+    /// circuit: nothing electrical reads them.
+    pub paintings: Vec<Painting>,
     next_id: u64,
 }
 
@@ -212,6 +216,7 @@ impl Schematic {
             junctions: Vec::new(),
             labels: Vec::new(),
             text_blocks: Vec::new(),
+            paintings: Vec::new(),
             next_id: 1,
         }
     }
@@ -272,7 +277,8 @@ impl Schematic {
         taken
     }
 
-    /// Compares two schematics by content, ignoring identifiers and the order of items.
+    /// Compares two schematics by content, ignoring identifiers and the order of items. The
+    /// order of paintings counts, because it is their drawing order.
     ///
     /// Used for the save/load round-trip guarantee (SC-003).
     pub fn content_eq(&self, other: &Schematic) -> bool {
@@ -323,6 +329,9 @@ impl Schematic {
             v.sort();
             v
         }
+        fn paintings(s: &Schematic) -> Vec<&Shape> {
+            s.paintings.iter().map(|p| &p.shape).collect()
+        }
         let mut j1 = self.junctions.clone();
         let mut j2 = other.junctions.clone();
         j1.sort();
@@ -332,6 +341,7 @@ impl Schematic {
             && wires(self) == wires(other)
             && labels(self) == labels(other)
             && texts(self) == texts(other)
+            && paintings(self) == paintings(other)
             && j1 == j2
     }
 }
@@ -361,6 +371,27 @@ mod tests {
             Wire::new(WireId(1), &[p(0, 0), p(0, 0)]),
             Err(GeometryError::TooFewPoints)
         );
+    }
+
+    #[test]
+    fn content_equality_compares_paintings_in_order() {
+        use crate::painting::{Area, Fill, PaintPoint, PaintingId, Stroke};
+        let painting = |id, x| Painting {
+            id: PaintingId(id),
+            shape: Shape::Rectangle {
+                area: Area::new(PaintPoint::new(0, 0), PaintPoint::new(x, 10)),
+                stroke: Stroke::default(),
+                fill: Fill::default(),
+            },
+        };
+        let with = |paintings| Schematic {
+            paintings,
+            ..Schematic::default()
+        };
+        let a = with(vec![painting(1, 10), painting(2, 20)]);
+        assert!(a.content_eq(&with(vec![painting(7, 10), painting(8, 20)])));
+        assert!(!a.content_eq(&with(vec![painting(1, 20), painting(2, 10)])));
+        assert!(!a.content_eq(&Schematic::default()));
     }
 
     #[test]

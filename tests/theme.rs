@@ -2,16 +2,22 @@
 
 mod common;
 
+use std::sync::{Arc, Mutex};
+
 use common::{
-    FakeDialogs, FakeSimulator, Fixture, assert_inside, drawn_texts, fixture, fixture_with_size,
-    open_signals, settle, signal_row, signals_button, simulate, tran_results, window_rect,
+    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, assert_inside, drawn_texts, fixture,
+    fixture_with_settings, fixture_with_size, open_signals, settle, signal_row, signals_button,
+    simulate, tran_results, window_rect,
 };
+use eframe::egui::accesskit::Toggled;
 use eframe::egui::{
     self, FontDefinitions, FontFamily, FontId, Key, Modifiers, Rect, TextStyle, Theme, vec2,
 };
-use egui_kittest::kittest::Queryable;
+use egui_kittest::Harness;
+use egui_kittest::kittest::{NodeT, Queryable};
 use rigelspice::app::RigelApp;
-use rigelspice::settings::{DockSide, Settings};
+use rigelspice::platform::desktop_theme::DesktopTheme;
+use rigelspice::settings::{DockSide, Settings, ThemeChoice};
 use rigelspice::ui::component_bar::PanelGroup;
 use rigelspice::ui::theme;
 use rigelspice_core::geometry::{GridPoint, Orientation};
@@ -337,4 +343,166 @@ fn schematic_text_follows_the_zoom() {
     f.app_mut().canvas.view.zoom = 24.0;
     f.frames(2);
     assert!(schematic_text_size(&f, "R1\n") > 1.5 * small);
+}
+
+// ---------------------------------------------------------------- feature 008: theme choice
+
+/// Chooses an entry of the **Theme** menu.
+fn choose_theme(f: &mut Fixture, choice: &str) {
+    open_theme_menu(f);
+    f.harness.get_by_label(choice).click();
+    f.frames(3);
+}
+
+fn open_theme_menu(f: &mut Fixture) {
+    f.harness.get_by_label("Theme").click();
+    f.frames(3);
+}
+
+/// The theme in use, checked against the visuals that draw it.
+fn theme_in_use(f: &Fixture) -> Theme {
+    let theme = f.harness.ctx.theme();
+    let dark = f.harness.ctx.global_style().visuals.dark_mode;
+    assert_eq!(dark, theme == Theme::Dark);
+    theme
+}
+
+#[test]
+fn the_theme_menu_offers_the_themes_and_marks_the_current_one() {
+    let mut f = fixture();
+    open_theme_menu(&mut f);
+    for choice in ThemeChoice::ALL {
+        let marked = f
+            .harness
+            .get_by_label(choice.label())
+            .accesskit_node()
+            .toggled()
+            == Some(Toggled::True);
+        assert_eq!(marked, choice == ThemeChoice::System, "{choice:?}");
+    }
+    let labels: Vec<&str> = ThemeChoice::ALL.map(ThemeChoice::label).to_vec();
+    assert_eq!(labels, ["System", "Dark", "Light"]);
+}
+
+#[test]
+fn a_choice_applies_at_once_and_leaves_the_circuit_alone() {
+    let mut f = fixture();
+    for (choice, label, theme) in [
+        (ThemeChoice::Light, "Light", Theme::Light),
+        (ThemeChoice::Dark, "Dark", Theme::Dark),
+        (ThemeChoice::Light, "Light", Theme::Light),
+        (ThemeChoice::System, "System", Theme::Dark),
+    ] {
+        choose_theme(&mut f, label);
+        assert_eq!(f.app().settings.theme, choice);
+        assert_eq!(theme_in_use(&f), theme, "{label}");
+    }
+    assert!(!f.app().doc.is_dirty());
+}
+
+#[test]
+fn the_stored_choice_applies_from_the_start() {
+    for (choice, theme) in [
+        (ThemeChoice::Light, Theme::Light),
+        (ThemeChoice::Dark, Theme::Dark),
+    ] {
+        let f = fixture_with_settings(Settings {
+            theme: choice,
+            ..Settings::default()
+        });
+        assert_eq!(theme_in_use(&f), theme);
+    }
+}
+
+#[test]
+fn system_follows_a_reported_theme_and_is_dark_without_one() {
+    let mut f = fixture();
+    assert_eq!(theme_in_use(&f), Theme::Dark, "nothing reports one");
+    f.harness.input_mut().system_theme = Some(Theme::Light);
+    f.frames(2);
+    assert_eq!(theme_in_use(&f), Theme::Light);
+    choose_theme(&mut f, "Dark");
+    assert_eq!(theme_in_use(&f), Theme::Dark, "a choice wins");
+}
+
+/// A desktop whose preference a test sets.
+#[derive(Clone, Default)]
+struct FakeDesktop(Arc<Mutex<Option<Theme>>>);
+
+impl FakeDesktop {
+    fn prefers(&self, theme: Option<Theme>) {
+        *self.0.lock().unwrap() = theme;
+    }
+}
+
+impl DesktopTheme for FakeDesktop {
+    fn theme(&self) -> Option<Theme> {
+        *self.0.lock().unwrap()
+    }
+}
+
+/// The application on a desktop with this preference.
+fn on_desktop(preference: Option<Theme>, choice: ThemeChoice) -> (Fixture, FakeDesktop) {
+    let desktop = FakeDesktop::default();
+    desktop.prefers(preference);
+    let settings = Settings {
+        theme: choice,
+        ..Settings::default()
+    };
+    let sim = FakeSimulator::default();
+    let dialogs = FakeDialogs::default();
+    let app = RigelApp::new(Box::new(sim.clone()), Box::new(dialogs.clone()), settings)
+        .with_desktop_theme(Box::new(desktop.clone()));
+    let mut harness = Harness::builder()
+        .with_size(vec2(1280.0, 820.0))
+        .with_accessibility_check(false)
+        .with_max_steps(64)
+        .build_ui_state(|ui: &mut egui::Ui, app: &mut RigelApp| app.show(ui), app);
+    harness.run_steps(2);
+    let f = Fixture {
+        harness,
+        sim,
+        dialogs,
+        browser: FakeBrowser::default(),
+    };
+    (f, desktop)
+}
+
+/// Regression: **System** stayed dark on Linux, where the window system reports no theme.
+#[test]
+fn system_follows_the_desktop_from_the_start_and_while_running() {
+    let (mut f, desktop) = on_desktop(Some(Theme::Light), ThemeChoice::System);
+    assert_eq!(theme_in_use(&f), Theme::Light);
+    for preference in [Theme::Dark, Theme::Light] {
+        desktop.prefers(Some(preference));
+        f.frames(2);
+        assert_eq!(theme_in_use(&f), preference);
+    }
+    desktop.prefers(None);
+    f.frames(2);
+    assert_eq!(theme_in_use(&f), Theme::Dark, "no preference");
+    assert_eq!(f.app().settings.theme, ThemeChoice::System);
+    assert!(!f.app().doc.is_dirty());
+}
+
+#[test]
+fn a_choice_wins_over_the_desktop_until_system_is_chosen_again() {
+    let (mut f, desktop) = on_desktop(Some(Theme::Light), ThemeChoice::Dark);
+    assert_eq!(theme_in_use(&f), Theme::Dark);
+    desktop.prefers(Some(Theme::Dark));
+    f.frames(2);
+    choose_theme(&mut f, "Light");
+    assert_eq!(theme_in_use(&f), Theme::Light);
+    f.frames(2);
+    assert_eq!(theme_in_use(&f), Theme::Light);
+    choose_theme(&mut f, "System");
+    assert_eq!(theme_in_use(&f), Theme::Dark, "as the desktop");
+}
+
+#[test]
+fn a_desktop_without_a_preference_leaves_the_choice_to_the_window_system() {
+    let (mut f, _) = on_desktop(None, ThemeChoice::System);
+    f.harness.input_mut().system_theme = Some(Theme::Light);
+    f.frames(2);
+    assert_eq!(theme_in_use(&f), Theme::Light);
 }

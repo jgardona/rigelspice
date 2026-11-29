@@ -340,6 +340,22 @@ mod tests {
     }
 
     #[test]
+    fn a_circuit_of_paintings_only_is_an_empty_circuit() {
+        use crate::painting::{PaintPoint, Shape, Stroke};
+        let mut s = Schematic::default();
+        crate::schematic::edit::add_painting(
+            &mut s,
+            Shape::Line {
+                a: PaintPoint::new(0, 0),
+                b: PaintPoint::new(100, 0),
+                stroke: Stroke::default(),
+            },
+        )
+        .unwrap();
+        assert_eq!(run(&s), run(&Schematic::default()));
+    }
+
+    #[test]
     fn unconnected_terminal_is_named() {
         let mut s = Schematic::default();
         place_component(

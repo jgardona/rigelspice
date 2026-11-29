@@ -6,6 +6,10 @@ use eframe::egui::{
 };
 use rigelspice_core::document::Document;
 use rigelspice_core::geometry::{GridPoint, Orientation, Segment};
+use rigelspice_core::painting::draft::{Draft, PaintingTool};
+use rigelspice_core::painting::geometry::Handle;
+use rigelspice_core::painting::hit::{TextMetrics, painting_at};
+use rigelspice_core::painting::{PaintPoint, PaintingId, Shape};
 use rigelspice_core::schematic::edit::{
     self, Selection, add_junction, add_label, add_text_block, add_wire, place_component,
 };
@@ -15,8 +19,9 @@ use rigelspice_core::schematic::{
 
 use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
 use super::text_block::TextEditState;
-use super::{View, gv};
+use super::{View, gv, painting_tools};
 use crate::ui::modal;
+use crate::ui::painting::{self, FontMetrics, PaintingCache};
 
 /// What the place tool puts down.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -56,6 +61,8 @@ pub enum Tool {
     },
     /// Place node labels.
     Label,
+    /// Place paintings of one kind; stays active until Esc.
+    Paint(Draft),
 }
 
 /// A hit-testable item.
@@ -71,6 +78,8 @@ pub enum Item {
     TextBlock(TextBlockId),
     /// A junction.
     Junction(GridPoint),
+    /// A painting.
+    Painting(PaintingId),
 }
 
 #[derive(Clone, Debug)]
@@ -84,6 +93,14 @@ enum Drag {
     },
     WireFromTerminal {
         start: GridPoint,
+    },
+    /// A handle of a painting is being dragged.
+    Resize {
+        id: PaintingId,
+        handle: Handle,
+        /// The shape when the drag began.
+        original: Box<Shape>,
+        before: Box<Schematic>,
     },
     Pan,
 }
@@ -121,6 +138,8 @@ pub struct CanvasState {
     pub canvas_rect: Option<Rect>,
     /// Set while another part of the window, such as an open list, has the keyboard.
     pub keyboard_taken: bool,
+    /// The textures of the paintings.
+    pub painting_cache: PaintingCache,
 }
 
 /// Wrapper giving [`Tool`] a default.
@@ -138,6 +157,10 @@ impl Default for ToolState {
 pub struct CanvasOutput {
     /// Open the parameter popup of this component (FR-012).
     pub open_params: Option<ComponentId>,
+    /// Open the properties dialog of this painting.
+    pub open_painting: Option<PaintingId>,
+    /// Describe a new painting at this point in a dialog.
+    pub new_painting: Option<(PaintingTool, PaintPoint)>,
 }
 
 impl CanvasState {
@@ -160,21 +183,27 @@ impl CanvasState {
 
     /// Rotates the pending placement, or the selection.
     pub fn rotate(&mut self, doc: &mut Document) {
-        if let Tool::Place { orientation, .. } = &mut self.tool.0 {
-            *orientation = orientation.rotated();
-        } else if !self.selection.components.is_empty() {
-            let sel = self.selection.clone();
-            doc.apply(|s| edit::rotate_items(s, &sel));
+        match &mut self.tool.0 {
+            Tool::Place { orientation, .. } => *orientation = orientation.rotated(),
+            Tool::Paint(_) => {}
+            _ if !self.selection.components.is_empty() || !self.selection.paintings.is_empty() => {
+                let sel = self.selection.clone();
+                doc.apply(|s| edit::rotate_items(s, &sel));
+            }
+            _ => {}
         }
     }
 
     /// Mirrors the pending placement, or the selection.
     pub fn mirror(&mut self, doc: &mut Document) {
-        if let Tool::Place { orientation, .. } = &mut self.tool.0 {
-            *orientation = orientation.mirrored_on_screen();
-        } else if !self.selection.components.is_empty() {
-            let sel = self.selection.clone();
-            doc.apply(|s| edit::mirror_items(s, &sel));
+        match &mut self.tool.0 {
+            Tool::Place { orientation, .. } => *orientation = orientation.mirrored_on_screen(),
+            Tool::Paint(_) => {}
+            _ if !self.selection.components.is_empty() || !self.selection.paintings.is_empty() => {
+                let sel = self.selection.clone();
+                doc.apply(|s| edit::mirror_items(s, &sel));
+            }
+            _ => {}
         }
     }
 
@@ -188,6 +217,8 @@ impl CanvasState {
         sel.text_blocks
             .retain(|id| s.text_blocks.iter().any(|t| t.id == *id));
         sel.junctions.retain(|j| s.junctions.contains(j));
+        sel.paintings
+            .retain(|id| s.paintings.iter().any(|p| p.id == *id));
         if let Some(edit) = &self.text_edit
             && !s.text_blocks.iter().any(|t| t.id == edit.id)
         {
@@ -312,6 +343,14 @@ pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
     None
 }
 
+/// Finds what a click at grid position `g` selects: a circuit item, or else the topmost
+/// painting.
+fn item_at(s: &Schematic, g: Vec2, metrics: &dyn TextMetrics) -> Option<Item> {
+    let units = g * rigelspice_core::painting::UNITS_PER_GRID as f32;
+    hit_test(s, g)
+        .or_else(|| painting_at(&s.paintings, (units.x, units.y), metrics).map(Item::Painting))
+}
+
 fn item_selection(item: Item) -> Selection {
     let mut sel = Selection::default();
     match item {
@@ -330,6 +369,9 @@ fn item_selection(item: Item) -> Selection {
         Item::Junction(p) => {
             sel.junctions.insert(p);
         }
+        Item::Painting(id) => {
+            sel.paintings.insert(id);
+        }
     }
     sel
 }
@@ -341,6 +383,7 @@ fn is_selected(sel: &Selection, item: Item) -> bool {
         Item::Label(id) => sel.labels.contains(&id),
         Item::TextBlock(id) => sel.text_blocks.contains(&id),
         Item::Junction(p) => sel.junctions.contains(&p),
+        Item::Painting(id) => sel.paintings.contains(&id),
     }
 }
 
@@ -376,6 +419,7 @@ pub fn select_in_rect(s: &Schematic, min: Vec2, max: Vec2) -> Selection {
             .map(|t| t.id)
             .collect(),
         junctions: s.junctions.iter().copied().filter(|&j| inside(j)).collect(),
+        paintings: Default::default(),
     }
 }
 
@@ -425,9 +469,13 @@ pub fn show(
     state.canvas_rect = Some(rect);
     painter.rect_filled(rect, 0.0, palette.background);
 
+    let ctx = ui.ctx().clone();
+    let metrics = FontMetrics::new(&ctx);
     if state.fit_request {
         state.fit_request = false;
-        if let Some((min, max)) = content_bounds(&doc.schematic) {
+        let content = content_bounds(&doc.schematic);
+        if let Some((min, max)) = painting_tools::with_paintings(content, &doc.schematic, &metrics)
+        {
             state.view.fit(rect, min, max);
         }
     }
@@ -527,6 +575,17 @@ pub fn show(
                 });
             }
         }
+        Tool::Paint(mut draft) => {
+            if response.clicked_by(PointerButton::Primary)
+                && let (Some(at), Some(p)) = (state.hover, pointer)
+            {
+                let exact = painting_tools::units(state.view, rect, p);
+                out.new_painting =
+                    painting_tools::click(&mut draft, doc, &mut state.selection, at, exact)
+                        .map(|point| (draft.tool(), point));
+                state.tool = ToolState(Tool::Paint(draft));
+            }
+        }
         Tool::Select => {
             if response.drag_started_by(PointerButton::Primary) && !space {
                 let origin = ui
@@ -535,11 +594,26 @@ pub fn show(
                     .unwrap_or(rect.center());
                 let g_exact = state.view.to_grid(rect, origin);
                 let g_snap = grid_of(origin, &state.view);
-                let hit = hit_test(&doc.schematic, g_exact);
+                let handle = painting_tools::handle_at(
+                    &doc.schematic,
+                    &state.selection,
+                    state.view,
+                    rect,
+                    origin,
+                );
+                let hit = item_at(&doc.schematic, g_exact, &metrics);
                 let on_terminal =
                     (g_exact - gv(g_snap)).length() < 0.45 && terminal_at(&doc.schematic, g_snap);
                 let hit_selected = hit.is_some_and(|h| is_selected(&state.selection, h));
-                if on_terminal && !hit_selected {
+                // The handles of selected paintings come before everything else.
+                if let Some((id, handle, original)) = handle {
+                    state.drag = Some(Drag::Resize {
+                        id,
+                        handle,
+                        original: Box::new(original),
+                        before: Box::new(doc.schematic.clone()),
+                    });
+                } else if on_terminal && !hit_selected {
                     state.drag = Some(Drag::WireFromTerminal { start: g_snap });
                 } else if let Some(h) = hit {
                     if !hit_selected {
@@ -564,14 +638,32 @@ pub fn show(
                     *last = current;
                 }
             }
+            // Also in the last frame of the drag, so that the shape ends under the pointer.
+            if (response.dragged_by(PointerButton::Primary) || response.drag_stopped())
+                && let Some(Drag::Resize {
+                    id,
+                    handle,
+                    original,
+                    ..
+                }) = &state.drag
+                && let Some(p) = pointer.or(ui.input(|i| i.pointer.latest_pos()))
+            {
+                let to = grid_of(p, &state.view);
+                painting_tools::resize(&mut doc.schematic, *id, *handle, original, to);
+            }
             if response.drag_stopped() {
                 match state.drag.take() {
-                    Some(Drag::Move { before, .. }) => doc.commit_snapshot(*before),
+                    Some(Drag::Move { before, .. } | Drag::Resize { before, .. }) => {
+                        doc.commit_snapshot(*before);
+                    }
                     Some(Drag::RubberBand { start }) => {
                         if let Some(end) = pointer.or(ui.input(|i| i.pointer.latest_pos())) {
                             let a = state.view.to_grid(rect, start);
                             let b = state.view.to_grid(rect, end);
-                            let found = select_in_rect(&doc.schematic, a.min(b), a.max(b));
+                            let (min, max) = (a.min(b), a.max(b));
+                            let mut found = select_in_rect(&doc.schematic, min, max);
+                            found.paintings =
+                                painting_tools::inside(&doc.schematic, min, max, &metrics);
                             if shift {
                                 state.selection.extend(&found);
                             } else {
@@ -590,10 +682,19 @@ pub fn show(
                     Some(Drag::Pan) | None => {}
                 }
             }
+            let on_handle = pointer.and_then(|p| {
+                painting_tools::handle_at(&doc.schematic, &state.selection, state.view, rect, p)
+            });
             if response.double_clicked()
+                && let Some((id, ..)) = on_handle
+            {
+                out.open_painting = Some(id);
+            } else if response.clicked_by(PointerButton::Primary) && on_handle.is_some() && !shift {
+                // A click on a handle keeps the selection.
+            } else if response.double_clicked()
                 && let Some(p) = pointer
             {
-                match hit_test(&doc.schematic, state.view.to_grid(rect, p)) {
+                match item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics) {
                     Some(Item::Component(id)) => {
                         let is_ground = doc
                             .schematic
@@ -608,12 +709,13 @@ pub fn show(
                             state.text_edit = Some(TextEditState::new(id, &t.text));
                         }
                     }
+                    Some(Item::Painting(id)) => out.open_painting = Some(id),
                     _ => {}
                 }
             } else if response.clicked_by(PointerButton::Primary)
                 && let Some(p) = pointer
             {
-                match hit_test(&doc.schematic, state.view.to_grid(rect, p)) {
+                match item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics) {
                     Some(h) if shift => {
                         let mut sel = state.selection.clone();
                         sel.extend(&item_selection(h));
@@ -674,6 +776,31 @@ pub fn show(
     }
     for l in &s.labels {
         symbols::draw_label(&painter, view, rect, l, palette, sel.labels.contains(&l.id));
+    }
+    // Paintings lie above the circuit, and the one being placed above them.
+    let placing = match (&state.tool.0, state.hover, pointer) {
+        (Tool::Paint(draft), Some(at), Some(p)) => {
+            painting_tools::preview(draft, at, painting_tools::units(view, rect, p))
+        }
+        _ => Vec::new(),
+    };
+    painting::draw(
+        &painter,
+        &mut state.painting_cache,
+        view,
+        rect,
+        s.paintings
+            .iter()
+            .map(|p| (p.id, &p.shape))
+            .chain(placing.iter().map(|(id, shape)| (*id, shape))),
+        palette.text,
+    );
+    let chosen = || s.paintings.iter().filter(|p| sel.paintings.contains(&p.id));
+    for p in chosen() {
+        painting::highlight(&painter, view, rect, &p.shape, palette.selected, &metrics);
+    }
+    for p in chosen() {
+        painting_tools::draw_handles(&painter, view, rect, &p.shape, palette.selected);
     }
 
     // Previews.
@@ -753,6 +880,7 @@ pub fn show(
             Some("Wire — click to add corners, double-click or Esc to finish".to_owned())
         }
         Tool::Label => Some("Label — click where the node label goes, Esc to stop".to_owned()),
+        Tool::Paint(draft) => Some(painting_tools::hint(draft)),
     };
     if let Some(hint) = hint {
         painter.text(

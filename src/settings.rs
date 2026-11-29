@@ -2,6 +2,7 @@
 
 use std::path::PathBuf;
 
+use eframe::egui::ThemePreference;
 use serde::{Deserialize, Serialize};
 
 /// Storage key of the settings.
@@ -46,6 +47,41 @@ impl DockSide {
     }
 }
 
+/// Which appearance the application has (feature 008).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ThemeChoice {
+    /// The theme the platform reports, and dark when it reports none, as on Linux (default).
+    #[default]
+    System,
+    /// Light text on a dark background.
+    Dark,
+    /// Dark text on a light background.
+    Light,
+}
+
+impl ThemeChoice {
+    /// Every choice, in menu order.
+    pub const ALL: [ThemeChoice; 3] = [ThemeChoice::System, ThemeChoice::Dark, ThemeChoice::Light];
+
+    /// Menu label.
+    pub fn label(self) -> &'static str {
+        match self {
+            ThemeChoice::System => "System",
+            ThemeChoice::Dark => "Dark",
+            ThemeChoice::Light => "Light",
+        }
+    }
+
+    /// The choice as the user interface library takes it.
+    pub fn preference(self) -> ThemePreference {
+        match self {
+            ThemeChoice::System => ThemePreference::System,
+            ThemeChoice::Dark => ThemePreference::Dark,
+            ThemeChoice::Light => ThemePreference::Light,
+        }
+    }
+}
+
 /// Persisted settings.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -58,6 +94,8 @@ pub struct Settings {
     pub plot_size: f32,
     /// Whether the plot pane is shown.
     pub plot_visible: bool,
+    /// Dark, light, or as the platform says.
+    pub theme: ThemeChoice,
 }
 
 impl Default for Settings {
@@ -67,6 +105,7 @@ impl Default for Settings {
             dock_side: DockSide::Top,
             plot_size: 320.0,
             plot_visible: false,
+            theme: ThemeChoice::default(),
         }
     }
 }
@@ -111,7 +150,35 @@ mod tests {
         let s = Settings::default();
         assert_eq!(s.dock_side, DockSide::Top);
         assert_eq!(s.ngspice_path, None);
+        assert_eq!(s.theme, ThemeChoice::System);
         assert_eq!(Settings::load(None), s);
+    }
+
+    #[test]
+    fn settings_stored_without_a_theme_follow_the_system() {
+        let mut storage = MemoryStorage::default();
+        // As version 0.3.0 stored them.
+        eframe::Storage::set_string(
+            &mut storage,
+            SETTINGS_KEY,
+            "(ngspice_path:None,dock_side:Left,plot_size:300.0,plot_visible:true)".to_owned(),
+        );
+        let loaded = Settings::load(Some(&storage));
+        assert_eq!(loaded.dock_side, DockSide::Left, "the rest is read");
+        assert_eq!(loaded.theme, ThemeChoice::System);
+    }
+
+    #[test]
+    fn each_choice_has_its_preference() {
+        let preferences = ThemeChoice::ALL.map(ThemeChoice::preference);
+        assert_eq!(
+            preferences,
+            [
+                ThemePreference::System,
+                ThemePreference::Dark,
+                ThemePreference::Light
+            ]
+        );
     }
 
     #[test]
@@ -122,6 +189,7 @@ mod tests {
             dock_side: DockSide::Right,
             plot_size: 321.0,
             plot_visible: true,
+            theme: ThemeChoice::Light,
         };
         settings.save(&mut storage);
         // A "restart": a fresh load from the same storage.

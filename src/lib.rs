@@ -14,6 +14,8 @@ use rigelspice_core::sim::ngspice::NgspiceSimulator;
 
 use app::RigelApp;
 use platform::desktop_fonts;
+#[cfg(target_os = "linux")]
+use platform::desktop_theme::PortalTheme;
 use platform::file_dialogs::RfdDialogs;
 use platform::web_browser::SystemBrowser;
 use settings::Settings;
@@ -46,6 +48,13 @@ pub fn run() -> eframe::Result {
                 Settings::load(cc.storage),
             )
             .with_web_browser(Box::new(SystemBrowser));
+            // The window system does not report the desktop theme on Linux.
+            #[cfg(target_os = "linux")]
+            let app = {
+                let ctx = cc.egui_ctx.clone();
+                let desktop = PortalTheme::follow(move || ctx.request_repaint());
+                app.with_desktop_theme(Box::new(desktop))
+            };
             Ok(Box::new(app.with_text_scale(text_scale)))
         }),
     )

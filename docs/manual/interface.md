@@ -4,9 +4,9 @@
 
 | Area | Where | What it holds |
 |------|-------|---------------|
-| Menu bar | top | **File**, **Edit**, **Simulation** and **Help** |
+| Menu bar | top | **File**, **Edit**, **Simulation**, **Theme** and **Help** |
 | Canvas | middle | your schematic |
-| Component panel | right | an icon for every [component](components.md) and tool |
+| Component panel | right | an icon for every [component](components.md), tool and [painting](paintings.md) |
 | Plot pane | above the canvas by default | the [results](plot-pane.md), after a simulation |
 | Status bar | bottom | what the program is doing, and the grid point under the pointer |
 
@@ -18,7 +18,32 @@ The window title shows the name of the file, with `*` while there are unsaved ch
 - **Edit**: undo, clipboard, rotate, mirror and fit view. See [editing](editing.md).
 - **Simulation**: run, stop, netlist, output log, the plot pane and settings. See
   [simulation](simulation.md).
+- **Theme**: dark, light, or as your desktop says. See [theme](#theme).
 - **Help**: this manual and the installed version.
+
+## Theme
+
+Choose the appearance of the whole window in the **Theme** menu. It changes at once and is
+remembered the next time RigelSpice starts.
+
+![The open Theme menu with the choices System, Dark and Light, one of them marked](images/theme-menu.png)
+
+| Choice | Appearance |
+|--------|------------|
+| **System** | light or dark as your desktop prefers; this is the choice at first |
+| **Dark** | light text on a dark background |
+| **Light** | dark text on a light background |
+
+With **System**, RigelSpice follows your desktop: it starts light on a light desktop and dark on a
+dark one, and changes with it while it runs. On Linux it asks the desktop portal
+(`xdg-desktop-portal`), which KDE Plasma, GNOME and other desktops provide. It uses RigelSpice's
+own light or dark colors, not the colors of your desktop theme. If the desktop states no
+preference, or there is no portal, the window is dark.
+
+![The RigelSpice window in the light theme, with a plot of a filter above its schematic](images/light-theme.png)
+
+The theme changes only how things look, not your circuit. Colors that you chose for
+[paintings](paintings.md) stay; lines and text with the default color follow the theme.
 
 ## Help
 

@@ -13,13 +13,17 @@ use std::time::{Duration, Instant};
 
 use common::TempDir;
 use rigelspice_core::document::Document;
+use rigelspice_core::document::io::save;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::measure::{
     Amplitude, Series, Timing, Unavailable, Window, amplitude, delay_phase, interpolate, response,
     step, timing, to_db,
 };
 use rigelspice_core::netlist::{generate, import};
-use rigelspice_core::schematic::edit::{add_label, add_text_block, place_component, set_param};
+use rigelspice_core::painting::{Alpha, Area, Fill, PaintPoint, Picture, Shape, Stroke};
+use rigelspice_core::schematic::edit::{
+    add_label, add_painting, add_text_block, place_component, set_param,
+};
 use rigelspice_core::schematic::{
     ComponentId, ComponentKind, NodeName, PwlPoint, Schematic, TextOrigin,
 };
@@ -1246,4 +1250,100 @@ fn frequency_response_of_a_simulated_rc_low_pass() {
         0.0,
     );
     assert_eq!(r.lower_cutoff, Err(Unavailable::NoCutoff));
+}
+
+// ---------------------------------------------------------------- feature 007: paintings
+
+/// A resistor to ground with a source, and an operating point.
+fn painted_divider() -> Schematic {
+    let mut s = Schematic::new("painted");
+    let at = |x, y| GridPoint::new(x, y);
+    let source = place_component(
+        &mut s,
+        ComponentKind::DcVoltageSource,
+        at(0, 10),
+        Orientation::default(),
+    );
+    let resistor = place_component(
+        &mut s,
+        ComponentKind::Resistor,
+        at(10, 5),
+        Orientation::default(),
+    );
+    set_param(&mut s, source, "dc", Value::new("2"));
+    set_param(&mut s, resistor, "r", Value::new("1k"));
+    let points = |s: &Schematic, id| s.component(id).unwrap().terminal_points();
+    let (v, r) = (points(&s, source), points(&s, resistor));
+    add_label(&mut s, v[0], NodeName::new("top").unwrap());
+    add_label(&mut s, r[0], NodeName::new("top").unwrap());
+    for p in [v[1], r[1]] {
+        let ground = place_component(&mut s, ComponentKind::Ground, p, Orientation::default());
+        assert_eq!(points(&s, ground)[0], p);
+    }
+    add_text_block(&mut s, at(0, 30), ".op", TextOrigin::User);
+    s
+}
+
+/// Lines across the terminals, an area over the whole circuit and an embedded picture.
+fn paint(s: &mut Schematic) {
+    let u = PaintPoint::from_grid;
+    for component in s.components.clone() {
+        let terminals = component.terminal_points();
+        for t in terminals {
+            let line = Shape::Line {
+                a: u(t),
+                b: u(t) + PaintPoint::new(100, 0),
+                stroke: Stroke::default(),
+            };
+            add_painting(s, line).unwrap();
+        }
+    }
+    let area = Area::new(PaintPoint::new(-100, -100), PaintPoint::new(400, 400));
+    let rect = Shape::Rectangle {
+        area,
+        stroke: Stroke::default(),
+        fill: Fill {
+            enabled: true,
+            ..Fill::default()
+        },
+    };
+    add_painting(s, rect).unwrap();
+    let image = Shape::Image {
+        area,
+        picture: Picture::new((0..20_000_u32).map(|i| i as u8).collect::<Vec<_>>()).unwrap(),
+        opacity: Alpha::default(),
+        keep_aspect: true,
+        orientation: Orientation::default(),
+    };
+    add_painting(s, image).unwrap();
+}
+
+#[test]
+fn paintings_change_neither_the_netlist_nor_the_results() {
+    let plain = painted_divider();
+    let mut painted = plain.clone();
+    paint(&mut painted);
+    let netlist = generate(&plain).unwrap().text();
+    assert_eq!(generate(&painted).unwrap().text(), netlist);
+    // Ohm's law: 2 V across 1 kΩ draws 2 mA from the source.
+    let results = run_ok(&generate(&painted).unwrap().text());
+    let (_, current) = real(&results, "i(v1)");
+    assert!((current[0] + 2e-3).abs() < 1e-9, "{current:?}");
+}
+
+#[test]
+fn a_saved_file_with_paintings_runs_with_ngspice() {
+    let mut s = painted_divider();
+    paint(&mut s);
+    let dir = TempDir::new("painted");
+    let path = dir.path().join("painted.cir");
+    save(&mut Document::from_loaded(s, None), &path).unwrap();
+    let out = std::process::Command::new("ngspice")
+        .arg("-b")
+        .arg(&path)
+        .output()
+        .expect("ngspice on PATH");
+    let text = String::from_utf8_lossy(&out.stdout);
+    assert!(out.status.success(), "{text}");
+    assert!(text.contains("v1#branch"), "{text}");
 }

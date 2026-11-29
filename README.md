@@ -16,8 +16,8 @@ opens it in your web browser.
 
 ## Features
 
-- **Component panel**: every component and tool is an icon on the right, in five groups. Hover
-  for its name and shortcut; click it or drag it onto the canvas.
+- **Component panel**: every component, tool and painting is an icon on the right, in named
+  groups. Hover for its name and shortcut; click it, or drag a component onto the canvas.
 - **Components**, each with its ngspice parameters edited in a popup:
   - passives: resistor, capacitor, inductor and ground
   - voltage and current sources: DC, AC/sine, pulse, piecewise-linear and behavioral (`B`)
@@ -26,6 +26,10 @@ opens it in your web browser.
   - controlled sources (`E`, `G`, `F`, `H`), voltage- and current-controlled switches, and an
     ideal op-amp
 - **Parameter names**: a value may be a `.param` name or a `{…}` expression.
+- **Paintings**, as in Qucs-S, that annotate a circuit without taking part in it: line, arrow,
+  text with Greek letters, subscripts and superscripts, ellipse and rectangle (outline or filled),
+  elliptic arc and image (BMP, GIF, JPEG, PNG, SVG). Every color has an alpha setting and images
+  an opacity, so a translucent area can highlight a part of the circuit.
 - **Text blocks**: hold `.param`, `.tran`, `.ac`, `.dc`, `.op`, `.model`, `.include`, `.control`
   sections and any other ngspice directives.
 - **Simulation**: ngspice runs as a child process. Stop works at any time, and ngspice's messages
@@ -50,13 +54,16 @@ opens it in your web browser.
     `+ - * /`, parentheses, `abs` and SPICE number suffixes
   - **Spectrum**: the amplitude spectrum of transient signals, in dB, with a Hann or no window
   - **Export**: the displayed signals as CSV with every sample, and the plot as a PNG image
+- **Dark and light themes**, chosen in the **Theme** menu and remembered. **System** follows the
+  desktop's light or dark preference, also when it changes.
 - **Readable text**: the interface uses the Noto Sans font, which comes with the application. On
   KDE the text sizes follow the desktop's general, fixed-width and smallest readable font sizes,
   read when the application starts; titles are a third larger than body text.
 - **Files are plain ngspice netlists**: the drawing is stored in `*@rigel` comment lines, so every
   saved file also runs directly with `ngspice -b`. Hand-written netlists can be opened too; their
   elements are placed automatically, and lines that no component can hold stay as text. Files
-  saved by version 0.1 still open; files saved now need version 0.2 or later.
+  saved by version 0.1 still open; files saved now need version 0.2 or later, and circuits with
+  paintings need version 0.3 or later.
 - **Editing**: undo and redo, cut, copy and paste, rotate and mirror, rubber-band selection, pan
   and zoom.
 
@@ -113,13 +120,17 @@ The specifications, plans and validation guides are in
 [`specs/001-ngspice-circuit-editor/`](specs/001-ngspice-circuit-editor/),
 [`specs/002-icon-panel-components/`](specs/002-icon-panel-components/),
 [`specs/003-oscilloscope-measure-tools/`](specs/003-oscilloscope-measure-tools/),
-[`specs/004-signal-selector/`](specs/004-signal-selector/) and
-[`specs/005-font-dialog-readability/`](specs/005-font-dialog-readability/). Their
-`quickstart.md` files list the manual validation scenarios.
+[`specs/004-signal-selector/`](specs/004-signal-selector/),
+[`specs/005-font-dialog-readability/`](specs/005-font-dialog-readability/),
+[`specs/006-user-manual-identity/`](specs/006-user-manual-identity/),
+[`specs/007-paintings-panel/`](specs/007-paintings-panel/) and
+[`specs/008-theme-choice/`](specs/008-theme-choice/). The `quickstart.md` files list the manual
+validation scenarios.
 
-Parts of the schematic symbols are translated from
-[Qucs-S](https://github.com/ra3xdh/qucs_s) (GPL-2.0-or-later); the source files under
-`src/ui/canvas/symbols/` name the originals and their authors.
+Parts of the schematic symbols and the names of the special characters of painted text are
+translated from [Qucs-S](https://github.com/ra3xdh/qucs_s) (GPL-2.0-or-later); the source files
+under `src/ui/canvas/symbols/` and `crates/rigelspice-core/src/painting/richtext.rs` name the
+originals and their authors.
 
 ## License
 

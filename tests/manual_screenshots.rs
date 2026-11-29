@@ -36,16 +36,21 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use examples::{Stage, upright};
 use rigelspice::app::{RigelApp, RunState};
-use rigelspice::settings::Settings;
+use rigelspice::settings::{Settings, ThemeChoice};
 use rigelspice::ui::component_bar::PanelGroup;
 use rigelspice::ui::menu::Command;
+use rigelspice::ui::painting::dialog::PaintingDialog;
 use rigelspice::ui::param_dialog::ParamDialog;
 use rigelspice::ui::plot_pane::{AcMode, Layout, MathDialog};
 use rigelspice_core::document::Document;
 use rigelspice_core::document::io::save;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::netlist::generate;
-use rigelspice_core::schematic::edit::{add_text_block, place_component};
+use rigelspice_core::painting::{
+    Alpha, Angle, ArcSpan, ArcStart, Area, Fill, FillPattern, HeadSize, HeadStyle, Ink, InkColor,
+    LineStyle, LineWidth, PaintPoint, Picture, Shape, Stroke, TextSize,
+};
+use rigelspice_core::schematic::edit::{add_painting, add_text_block, place_component};
 use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
 use rigelspice_core::sim::{AnalysisKind, ResultSet, RunRequest, RunStatus, Simulator, VectorData};
@@ -519,6 +524,303 @@ fn text_block_scene() {
     capture(&mut f, "text-block", &[".param rload=1k"], Region::Window);
 }
 
+// ---------------------------------------------------------------- painting scenes
+
+/// A grid point in the drawing units of paintings.
+fn units(x: i32, y: i32) -> PaintPoint {
+    PaintPoint::from_grid(GridPoint::new(x, y))
+}
+
+/// The icon of the application, the picture of the image scenes.
+const LOGO: &str = "assets/identity/icons/rigelspice-256.png";
+
+fn logo() -> Picture {
+    let bytes = fs::read(repo_path(LOGO)).expect("the icon");
+    Picture::new(bytes).expect("a picture")
+}
+
+/// The RC filter with every painting around and over it.
+fn annotated_filter() -> Schematic {
+    let mut s = examples::rc_lowpass(Stage::Complete);
+    let area = |a: (i32, i32), b: (i32, i32)| Area::new(units(a.0, a.1), units(b.0, b.1));
+    let filled = |red, green, blue| Fill {
+        enabled: true,
+        ink: Ink {
+            color: InkColor::Rgb(red, green, blue),
+            alpha: Alpha::new(30).expect("a percentage"),
+        },
+        ..Fill::default()
+    };
+    let stroke = Stroke::default();
+    let shapes = [
+        Shape::Rectangle {
+            area: area((1, 2), (22, 12)),
+            stroke,
+            fill: Fill::default(),
+        },
+        Shape::Rectangle {
+            area: area((7, 4), (13, 8)),
+            stroke,
+            fill: filled(255, 200, 40),
+        },
+        Shape::Ellipse {
+            area: area((14, 5), (20, 11)),
+            stroke,
+            fill: Fill::default(),
+        },
+        Shape::Ellipse {
+            area: area((26, 8), (32, 12)),
+            stroke,
+            fill: filled(60, 160, 255),
+        },
+        Shape::Arrow {
+            a: units(28, 4),
+            b: units(18, 5),
+            stroke,
+            head_length: HeadSize::DEFAULT_LENGTH,
+            head_width: HeadSize::DEFAULT_WIDTH,
+            head_style: HeadStyle::TwoLines,
+        },
+        Shape::Line {
+            a: units(25, 14),
+            b: units(34, 14),
+            stroke,
+        },
+        Shape::Text {
+            at: units(25, 15),
+            text: r"f_c = 1 / (2\pi RC)".to_owned(),
+            ink: Ink::default(),
+            size: TextSize::default(),
+            angle: Angle::default(),
+        },
+        Shape::Arc {
+            area: area((34, 3), (40, 9)),
+            stroke,
+            start: ArcStart::new(45 * 16).expect("an angle"),
+            span: ArcSpan::new(270 * 16).expect("a span"),
+        },
+        Shape::Image {
+            area: area((28, 18), (36, 26)),
+            picture: logo(),
+            opacity: Alpha::default(),
+            keep_aspect: true,
+            orientation: Orientation::default(),
+        },
+    ];
+    for shape in shapes {
+        add_painting(&mut s, shape).expect("a valid shape");
+    }
+    s
+}
+
+#[test]
+fn painting_scenes() {
+    // Tall enough to show the whole panel without scrolling.
+    let mut f = app_sized(800.0, Settings::default());
+    show(&mut f, annotated_filter());
+    capture(
+        &mut f,
+        "paintings",
+        &["Paintings", "R1", "C1"],
+        Region::Window,
+    );
+}
+
+#[test]
+fn painting_handle_scene() {
+    let mut f = app();
+    show(&mut f, annotated_filter());
+    // A frame, an ellipse and the arrow.
+    let ids: Vec<_> = [0, 2, 4]
+        .map(|i| f.app().doc.schematic.paintings[i].id)
+        .to_vec();
+    f.app_mut().canvas.selection.paintings = ids.into_iter().collect();
+    let part = Rect::from_two_pos(
+        f.grid_to_screen(GridPoint::new(-1, 0)),
+        f.grid_to_screen(GridPoint::new(31, 17)),
+    );
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(
+        &mut f,
+        "painting-handles",
+        &["R1", "C1"],
+        Region::Part(part.intersect(canvas)),
+    );
+}
+
+#[test]
+fn painting_text_scenes() {
+    let mut s = examples::rc_lowpass(Stage::Complete);
+    let text = |at: (i32, i32), text: &str, size, angle| Shape::Text {
+        at: units(at.0, at.1),
+        text: text.to_owned(),
+        ink: Ink::default(),
+        size: TextSize::new(size).expect("a size"),
+        angle: Angle::new(angle).expect("an angle"),
+    };
+    let shapes = [
+        text((7, 0), r"f_c = 1 / (2 \pi R C)", 14, 0),
+        text((1, 11), "input", 12, 90),
+        Shape::Arc {
+            area: Area::new(units(7, 3), units(13, 11)),
+            stroke: Stroke::default(),
+            start: ArcStart::new(0).expect("an angle"),
+            span: ArcSpan::new(180 * 16).expect("a span"),
+        },
+        Shape::Arrow {
+            a: units(13, 7),
+            b: units(13, 9),
+            stroke: Stroke::default(),
+            head_length: HeadSize::new(6).expect("a size"),
+            head_width: HeadSize::new(3).expect("a size"),
+            head_style: HeadStyle::Filled,
+        },
+        text((22, 6), "x^2 + y_{out}\n\\omega = 2\\pi f", 14, 0),
+    ];
+    for shape in shapes {
+        add_painting(&mut s, shape).expect("a valid shape");
+    }
+    let mut f = app();
+    show(&mut f, s);
+    let part = Rect::from_two_pos(
+        f.grid_to_screen(GridPoint::new(-1, -2)),
+        f.grid_to_screen(GridPoint::new(33, 17)),
+    );
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(
+        &mut f,
+        "painting-text-arc",
+        &["R1", "C1", "π"],
+        Region::Part(part.intersect(canvas)),
+    );
+
+    let id = f.app().doc.schematic.paintings[0].id;
+    let opened = PaintingDialog::open(&f.app().doc.schematic, id);
+    f.app_mut().painting_dialog = opened;
+    settle(&mut f);
+    let region = dialog(&f, egui::Id::unique("painting_dialog"));
+    capture(
+        &mut f,
+        "painting-text-dialog",
+        &["Edit Text Properties", "Rotation Angle"],
+        region,
+    );
+}
+
+#[test]
+fn painting_image_dialog_scene() {
+    let mut f = app();
+    show(&mut f, annotated_filter());
+    let id = f
+        .app()
+        .doc
+        .schematic
+        .paintings
+        .last()
+        .expect("the image")
+        .id;
+    let mut opened = PaintingDialog::open(&f.app().doc.schematic, id).expect("a dialog");
+    if let Shape::Image { opacity, .. } = &mut opened.shape {
+        *opacity = Alpha::new(70).expect("a percentage");
+    }
+    f.app_mut().painting_dialog = Some(opened);
+    settle(&mut f);
+    let region = dialog(&f, egui::Id::unique("painting_dialog"));
+    capture(
+        &mut f,
+        "painting-image-dialog",
+        &["Image Properties", "Keep aspect ratio", "Opacity"],
+        region,
+    );
+}
+
+/// Opens the dialog of the painting at `index` and captures it.
+fn painting_dialog_scene(name: &str, index: usize, required: &[&str]) {
+    let mut f = app();
+    show(&mut f, annotated_filter());
+    let id = f.app().doc.schematic.paintings[index].id;
+    let opened = PaintingDialog::open(&f.app().doc.schematic, id);
+    f.app_mut().painting_dialog = opened;
+    settle(&mut f);
+    let region = dialog(&f, egui::Id::unique("painting_dialog"));
+    capture(&mut f, name, required, region);
+}
+
+#[test]
+fn painting_dialog_scenes() {
+    painting_dialog_scene(
+        "painting-fill-dialog",
+        1,
+        &["Edit Rectangle Properties", "enable filling", "Fill Style"],
+    );
+    painting_dialog_scene(
+        "painting-arrow-dialog",
+        4,
+        &["Edit Arrow Properties", "Head Length", "Arrow head"],
+    );
+}
+
+#[test]
+fn painting_transparency_scene() {
+    let mut f = app();
+    let mut s = examples::rc_lowpass(Stage::Complete);
+    let ink = |red, green, blue, alpha| Ink {
+        color: InkColor::Rgb(red, green, blue),
+        alpha: Alpha::new(alpha).expect("a percentage"),
+    };
+    // A colored area over each part of the filter, and a wide arrow across one of them.
+    let areas = [
+        ((7, 3), (13, 9), ink(255, 200, 40, 30), FillPattern::Solid),
+        (
+            (13, 5),
+            (20, 12),
+            ink(60, 160, 255, 45),
+            FillPattern::Backward,
+        ),
+    ];
+    for (a, b, color, pattern) in areas {
+        let rectangle = Shape::Rectangle {
+            area: Area::new(units(a.0, a.1), units(b.0, b.1)),
+            stroke: Stroke {
+                ink: color,
+                width: LineWidth::new(3).expect("a width"),
+                style: LineStyle::Dash,
+            },
+            fill: Fill {
+                enabled: true,
+                ink: color,
+                pattern,
+            },
+        };
+        add_painting(&mut s, rectangle).expect("a valid shape");
+    }
+    let arrow = Shape::Arrow {
+        a: units(24, 2),
+        b: units(14, 6),
+        stroke: Stroke {
+            ink: ink(255, 90, 60, 50),
+            width: LineWidth::new(5).expect("a width"),
+            ..Stroke::default()
+        },
+        head_length: HeadSize::new(20).expect("a size"),
+        head_width: HeadSize::new(9).expect("a size"),
+        head_style: HeadStyle::Filled,
+    };
+    add_painting(&mut s, arrow).expect("a valid shape");
+    show(&mut f, s);
+    let part = Rect::from_two_pos(
+        f.grid_to_screen(GridPoint::new(0, 0)),
+        f.grid_to_screen(GridPoint::new(27, 17)),
+    );
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(
+        &mut f,
+        "painting-transparency",
+        &["R1", "C1"],
+        Region::Part(part.intersect(canvas)),
+    );
+}
+
 // ---------------------------------------------------------------- application scenes
 
 #[test]
@@ -582,6 +884,36 @@ fn menu_scenes() {
         "settings-dialog",
         &["ngspice path", "Will use"],
         region,
+    );
+}
+
+#[test]
+fn theme_scenes() {
+    let mut f = app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    click(&mut f, "Theme");
+    capture_as_is(
+        &mut f,
+        "theme-menu",
+        &["System", "Dark", "Light"],
+        Region::Part(Rect::from_min_size(pos2(0.0, 0.0), vec2(420.0, 180.0))),
+    );
+
+    let mut f = plot_app();
+    show(&mut f, examples::rc_lowpass(Stage::Complete));
+    let ctx = f.harness.ctx.clone();
+    f.app_mut()
+        .execute(&ctx, Command::Theme(ThemeChoice::Light));
+    simulate(&mut f);
+    analysis(&mut f, AnalysisKind::Transient);
+    display(&mut f, &["v(in)", "v(out)"]);
+    f.app_mut().canvas.fit_request = true;
+    settle(&mut f);
+    capture(
+        &mut f,
+        "light-theme",
+        &["Theme", "Simulation succeeded"],
+        Region::Window,
     );
 }
 

@@ -50,10 +50,12 @@ With the **Select** tool:
 | move | drag a selected item |
 | change a component | double-click it |
 | edit a text block | double-click it |
+| change a [painting](paintings.md) | double-click it |
 
 ![An amplifier with a rectangle selection: the selected components are drawn in another color](images/editing-selection.png)
 
-`R` (or `Ctrl+R`) rotates the selected components and `M` mirrors them. `Del` deletes the
+`R` (or `Ctrl+R`) rotates the selected components and [paintings](paintings.md), and `M` mirrors
+them. `Del` deletes the
 selection. `Ctrl+X`, `Ctrl+C` and `Ctrl+V` cut, copy and paste inside RigelSpice; each paste lands
 a little further down and right. `Ctrl+Z` undoes and `Ctrl+Y` or `Ctrl+Shift+Z` redoes.
 

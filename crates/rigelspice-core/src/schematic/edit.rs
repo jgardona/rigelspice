@@ -6,6 +6,7 @@
 use std::collections::{BTreeSet, HashMap};
 
 use crate::geometry::{GeometryError, GridPoint, Orientation};
+use crate::painting::{PaintPoint, Painting, PaintingError, PaintingId, Shape, geometry};
 use crate::units::Value;
 
 use super::{
@@ -81,6 +82,38 @@ pub fn add_text_block(
     id
 }
 
+/// Adds a painting on top of the others.
+///
+/// # Errors
+///
+/// Returns a [`PaintingError`] when the shape is not valid; the schematic is unchanged.
+pub fn add_painting(s: &mut Schematic, shape: Shape) -> Result<PaintingId, PaintingError> {
+    shape.validate()?;
+    let id = PaintingId(s.allocate_id());
+    s.paintings.push(Painting { id, shape });
+    Ok(id)
+}
+
+/// Replaces the shape of a painting. Returns `false` when no painting has `id`.
+///
+/// # Errors
+///
+/// Returns a [`PaintingError`] when the shape is not valid; the schematic is unchanged.
+pub fn set_painting(
+    s: &mut Schematic,
+    id: PaintingId,
+    shape: Shape,
+) -> Result<bool, PaintingError> {
+    shape.validate()?;
+    Ok(match s.paintings.iter_mut().find(|p| p.id == id) {
+        Some(painting) => {
+            painting.shape = shape;
+            true
+        }
+        None => false,
+    })
+}
+
 /// Replaces a component's designator, parameters and switch state (FR-013).
 ///
 /// Returns `false` when no component has `id`.
@@ -130,6 +163,8 @@ pub struct Selection {
     pub text_blocks: BTreeSet<TextBlockId>,
     /// Selected junctions.
     pub junctions: BTreeSet<GridPoint>,
+    /// Selected paintings.
+    pub paintings: BTreeSet<PaintingId>,
 }
 
 impl Selection {
@@ -140,6 +175,7 @@ impl Selection {
             && self.labels.is_empty()
             && self.text_blocks.is_empty()
             && self.junctions.is_empty()
+            && self.paintings.is_empty()
     }
 
     /// Adds every item of `other`.
@@ -149,6 +185,7 @@ impl Selection {
         self.labels.extend(other.labels.iter().copied());
         self.text_blocks.extend(other.text_blocks.iter().copied());
         self.junctions.extend(other.junctions.iter().copied());
+        self.paintings.extend(other.paintings.iter().copied());
     }
 }
 
@@ -160,6 +197,7 @@ pub fn select_all(s: &Schematic) -> Selection {
         labels: s.labels.iter().map(|l| l.id).collect(),
         text_blocks: s.text_blocks.iter().map(|t| t.id).collect(),
         junctions: s.junctions.iter().copied().collect(),
+        paintings: s.paintings.iter().map(|p| p.id).collect(),
     }
 }
 
@@ -181,17 +219,33 @@ pub fn move_items(s: &mut Schematic, sel: &Selection, delta: GridPoint) {
         c.position = c.position + delta;
     }
     transform_selected_non_components(s, sel, |p| p + delta);
+    let offset = PaintPoint::from_grid(delta);
+    transform_paintings(s, sel, |shape| geometry::translated(shape, offset));
     reattach(s, &moved_points, sel);
 }
 
-/// Rotates each selected component 90° about its own origin, keeping attached wires attached.
+/// Rotates each selected component 90° about its own origin, keeping attached wires attached,
+/// and each selected painting about its own box.
 pub fn rotate_items(s: &mut Schematic, sel: &Selection) {
     reorient(s, sel, Orientation::rotated);
+    transform_paintings(s, sel, geometry::rotated);
 }
 
-/// Mirrors each selected component horizontally about its own origin, keeping wires attached.
+/// Mirrors each selected component horizontally about its own origin, keeping wires attached,
+/// and each selected painting about its own box.
 pub fn mirror_items(s: &mut Schematic, sel: &Selection) {
     reorient(s, sel, Orientation::mirrored_on_screen);
+    transform_paintings(s, sel, geometry::mirrored);
+}
+
+fn transform_paintings(s: &mut Schematic, sel: &Selection, f: impl Fn(&Shape) -> Shape) {
+    for p in s
+        .paintings
+        .iter_mut()
+        .filter(|p| sel.paintings.contains(&p.id))
+    {
+        p.shape = f(&p.shape);
+    }
 }
 
 fn reorient(s: &mut Schematic, sel: &Selection, f: impl Fn(Orientation) -> Orientation) {
@@ -293,6 +347,7 @@ pub fn delete_items(s: &mut Schematic, sel: &Selection) {
     s.labels.retain(|l| !sel.labels.contains(&l.id));
     s.text_blocks.retain(|t| !sel.text_blocks.contains(&t.id));
     s.junctions.retain(|j| !sel.junctions.contains(j));
+    s.paintings.retain(|p| !sel.paintings.contains(&p.id));
 }
 
 /// Copied items, independent of the schematic they came from.
@@ -308,6 +363,8 @@ pub struct ClipboardContent {
     pub text_blocks: Vec<TextBlock>,
     /// Copied junctions.
     pub junctions: Vec<GridPoint>,
+    /// Copied paintings, in drawing order.
+    pub paintings: Vec<Painting>,
 }
 
 impl ClipboardContent {
@@ -318,6 +375,7 @@ impl ClipboardContent {
             && self.labels.is_empty()
             && self.text_blocks.is_empty()
             && self.junctions.is_empty()
+            && self.paintings.is_empty()
     }
 }
 
@@ -353,6 +411,12 @@ pub fn copy_items(s: &Schematic, sel: &Selection) -> ClipboardContent {
             .iter()
             .filter(|j| sel.junctions.contains(j))
             .copied()
+            .collect(),
+        paintings: s
+            .paintings
+            .iter()
+            .filter(|p| sel.paintings.contains(&p.id))
+            .cloned()
             .collect(),
     }
 }
@@ -396,6 +460,14 @@ pub fn paste(s: &mut Schematic, clip: &ClipboardContent, offset: GridPoint) -> S
     for &j in &clip.junctions {
         add_junction(s, j + offset);
         sel.junctions.insert(j + offset);
+    }
+    // On top of the others, in the order they were drawn.
+    for p in &clip.paintings {
+        let shape = geometry::translated(&p.shape, PaintPoint::from_grid(offset));
+        // A moved copy of a valid shape is valid.
+        if let Ok(id) = add_painting(s, shape) {
+            sel.paintings.insert(id);
+        }
     }
     sel
 }
@@ -729,6 +801,107 @@ mod tests {
             doc.redo();
             assert!(doc.schematic.component(id).is_none(), "{kind:?} after redo");
         }
+    }
+
+    #[test]
+    fn paintings_are_added_on_top_and_replaced() {
+        use crate::painting::{PaintPoint, PaintingError, Stroke};
+        let line = |x| Shape::Line {
+            a: PaintPoint::new(0, 0),
+            b: PaintPoint::new(x, 0),
+            stroke: Stroke::default(),
+        };
+        let mut s = Schematic::default();
+        let first = add_painting(&mut s, line(10)).unwrap();
+        let second = add_painting(&mut s, line(20)).unwrap();
+        assert_eq!(
+            s.paintings.iter().map(|p| p.id).collect::<Vec<_>>(),
+            [first, second]
+        );
+        assert_eq!(
+            add_painting(&mut s, line(0)),
+            Err(PaintingError::SamePoints)
+        );
+        assert_eq!(set_painting(&mut s, first, line(30)), Ok(true));
+        assert_eq!(s.paintings[0].shape, line(30));
+        assert_eq!(
+            set_painting(&mut s, first, line(0)),
+            Err(PaintingError::SamePoints)
+        );
+        assert_eq!(s.paintings[0].shape, line(30));
+        assert_eq!(set_painting(&mut s, PaintingId(99), line(5)), Ok(false));
+        assert!(
+            !Selection {
+                paintings: [first].into(),
+                ..Selection::default()
+            }
+            .is_empty()
+        );
+    }
+
+    #[test]
+    fn paintings_are_selected_by_select_all_and_deleted() {
+        use crate::painting::{PaintPoint, Stroke};
+        let mut s = Schematic::default();
+        let ids: Vec<PaintingId> = (1..4)
+            .map(|i| {
+                let line = Shape::Line {
+                    a: PaintPoint::new(0, 0),
+                    b: PaintPoint::new(i * 10, 0),
+                    stroke: Stroke::default(),
+                };
+                add_painting(&mut s, line).unwrap()
+            })
+            .collect();
+        assert_eq!(select_all(&s).paintings, ids.iter().copied().collect());
+        let sel = Selection {
+            paintings: [ids[1]].into(),
+            ..Selection::default()
+        };
+        delete_items(&mut s, &sel);
+        let left: Vec<PaintingId> = s.paintings.iter().map(|p| p.id).collect();
+        assert_eq!(left, [ids[0], ids[2]]);
+    }
+
+    #[test]
+    fn paintings_move_turn_mirror_and_paste() {
+        use crate::painting::Stroke;
+        let line = |a: (i32, i32), b: (i32, i32)| Shape::Line {
+            a: PaintPoint::new(a.0, a.1),
+            b: PaintPoint::new(b.0, b.1),
+            stroke: Stroke::default(),
+        };
+        let mut s = Schematic::default();
+        let moved = add_painting(&mut s, line((0, 0), (40, 0))).unwrap();
+        let other = add_painting(&mut s, line((0, 50), (40, 50))).unwrap();
+        let sel = Selection {
+            paintings: [moved].into(),
+            ..Selection::default()
+        };
+        move_items(&mut s, &sel, GridPoint::new(1, 2));
+        assert_eq!(s.paintings[0].shape, line((10, 20), (50, 20)));
+        rotate_items(&mut s, &sel);
+        assert_eq!(s.paintings[0].shape, line((30, 0), (30, 40)));
+        rotate_items(&mut s, &sel);
+        mirror_items(&mut s, &sel);
+        assert_eq!(s.paintings[0].shape, line((10, 20), (50, 20)));
+        assert_eq!(s.paintings[1].shape, line((0, 50), (40, 50)), "unselected");
+
+        let both = Selection {
+            paintings: [other, moved].into(),
+            ..Selection::default()
+        };
+        let clip = copy_items(&s, &both);
+        assert!(!clip.is_empty());
+        let pasted = paste(&mut s, &clip, GridPoint::new(2, 2));
+        assert_eq!(s.paintings.len(), 4);
+        assert_eq!(s.paintings[2].shape, line((30, 40), (70, 40)));
+        assert_eq!(s.paintings[3].shape, line((20, 70), (60, 70)));
+        assert_eq!(
+            pasted.paintings,
+            [s.paintings[2].id, s.paintings[3].id].into()
+        );
+        assert!(!pasted.paintings.contains(&moved));
     }
 
     #[test]

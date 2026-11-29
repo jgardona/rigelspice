@@ -10,6 +10,8 @@ rust-version.workspace = true
 workspace = true
 
 [dependencies]
+# Pictures in the circuit file. MIT OR Apache-2.0.
+base64 = "0.23"
 serde_json = "1"
 thiserror = "2"
 

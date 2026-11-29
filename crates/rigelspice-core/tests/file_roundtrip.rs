@@ -7,8 +7,12 @@ use rigelspice_core::document::Document;
 use rigelspice_core::document::format::FormatError;
 use rigelspice_core::document::io::{DocumentIoError, load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
+use rigelspice_core::painting::{
+    Alpha, Angle, ArcSpan, ArcStart, Area, Fill, FillPattern, HeadSize, HeadStyle, Ink, InkColor,
+    LineStyle, LineWidth, PaintPoint, Picture, Shape, Stroke, TextSize,
+};
 use rigelspice_core::schematic::edit::{
-    add_junction, add_label, add_text_block, add_wire, place_component, set_param,
+    add_junction, add_label, add_painting, add_text_block, add_wire, place_component, set_param,
 };
 use rigelspice_core::schematic::{
     ComponentKind, Designator, ModelName, NodeName, PwlPoint, Schematic, TextOrigin,
@@ -283,10 +287,10 @@ fn saving_writes_version_2() {
 #[test]
 fn newer_version_is_rejected_naming_it() {
     let dir = TempDir::new("version");
-    let path = dir.path().join("v3.cir");
+    let path = dir.path().join("v4.cir");
     std::fs::write(
         &path,
-        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":3}\n.end\n",
+        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":4}\n.end\n",
     )
     .unwrap();
     let err = load(&path).unwrap_err();
@@ -294,11 +298,11 @@ fn newer_version_is_rejected_naming_it() {
         err,
         DocumentIoError::Format {
             path: path.clone(),
-            source: FormatError::UnsupportedVersion { found: 3 }
+            source: FormatError::UnsupportedVersion { found: 4 }
         }
     );
-    assert!(err.to_string().contains("version 3"));
-    assert!(err.to_string().contains("v3.cir"));
+    assert!(err.to_string().contains("version 4"));
+    assert!(err.to_string().contains("v4.cir"));
 }
 
 #[test]
@@ -596,4 +600,291 @@ fn hand_edited_generated_lines_stay_as_text() {
             outcome.warnings
         );
     }
+}
+
+// ------------------------------------------------- feature 007: paintings
+
+fn pp(x: i32, y: i32) -> PaintPoint {
+    PaintPoint::new(x, y)
+}
+
+fn alpha(percent: i64) -> Alpha {
+    Alpha::new(percent).unwrap()
+}
+
+/// Bytes that are no picture, longer than one 4096-character chunk. The reader does not decode
+/// pictures.
+fn picture_bytes() -> Vec<u8> {
+    (0..10_000_u32).map(|i| (i * 31 % 251) as u8).collect()
+}
+
+/// Every shape kind and every property at values other than the defaults, and one of each with
+/// the defaults.
+fn painting_shapes() -> Vec<Shape> {
+    let area = Area::new(pp(-100, 20), pp(300, 200));
+    let mut shapes = Vec::new();
+    for (i, style) in LineStyle::ALL.into_iter().enumerate() {
+        shapes.push(Shape::Line {
+            a: pp(0, 10 * i as i32),
+            b: pp(200, -50),
+            stroke: Stroke {
+                ink: Ink {
+                    color: InkColor::Rgb(255, 0, 10 * i as u8),
+                    alpha: alpha([0, 50, 100, 1, 99][i]),
+                },
+                width: LineWidth::new(25 * i as i64).unwrap(),
+                style,
+            },
+        });
+    }
+    for (i, pattern) in FillPattern::ALL.into_iter().enumerate() {
+        let fill = Fill {
+            enabled: i % 2 == 0,
+            ink: Ink {
+                color: match i % 3 {
+                    0 => InkColor::Theme,
+                    1 => Fill::LIGHT_GRAY,
+                    _ => InkColor::Rgb(1, 2, 3),
+                },
+                alpha: alpha(i as i64 * 7),
+            },
+            pattern,
+        };
+        let stroke = Stroke::default();
+        shapes.push(if i % 3 == 0 {
+            Shape::Ellipse { area, stroke, fill }
+        } else {
+            Shape::Rectangle { area, stroke, fill }
+        });
+    }
+    for filled in [false, true] {
+        shapes.push(Shape::Rectangle {
+            area,
+            stroke: Stroke::default(),
+            fill: Fill {
+                enabled: filled,
+                ..Fill::default()
+            },
+        });
+    }
+    for (length, width, head_style) in [(20, 8, HeadStyle::TwoLines), (0, 100, HeadStyle::Filled)] {
+        shapes.push(Shape::Arrow {
+            a: pp(0, 0),
+            b: pp(10, 10),
+            stroke: Stroke::default(),
+            head_length: HeadSize::new(length).unwrap(),
+            head_width: HeadSize::new(width).unwrap(),
+            head_style,
+        });
+    }
+    for span in [-5760, 1] {
+        shapes.push(Shape::Arc {
+            area,
+            stroke: Stroke::default(),
+            start: ArcStart::new(5759).unwrap(),
+            span: ArcSpan::new(span).unwrap(),
+        });
+    }
+    shapes.push(Shape::Text {
+        at: pp(1, 2),
+        text: "Gain stage\n\\tau = \"R C\"\n*@rigel {\"p\":\"line\"}\n.end".to_owned(),
+        ink: Ink {
+            color: InkColor::Rgb(9, 8, 7),
+            alpha: alpha(70),
+        },
+        size: TextSize::new(50).unwrap(),
+        angle: Angle::new(359).unwrap(),
+    });
+    shapes.push(Shape::Text {
+        at: pp(0, 0),
+        text: "τ".to_owned(),
+        ink: Ink::default(),
+        size: TextSize::default(),
+        angle: Angle::default(),
+    });
+    shapes.push(Shape::Image {
+        area: Area::new(pp(0, 0), pp(321, 123)),
+        picture: Picture::new(picture_bytes()).unwrap(),
+        opacity: alpha(35),
+        keep_aspect: false,
+        orientation: Orientation {
+            rotation: Rotation::R270,
+            mirrored: true,
+        },
+    });
+    shapes.push(Shape::Image {
+        area: Area::new(pp(0, 0), pp(10, 10)),
+        picture: Picture::new(vec![1, 2, 3, 4, 5]).unwrap(),
+        opacity: Alpha::default(),
+        keep_aspect: true,
+        orientation: Orientation::default(),
+    });
+    shapes
+}
+
+fn painted_schematic() -> Schematic {
+    let mut s = full_schematic();
+    for shape in painting_shapes() {
+        add_painting(&mut s, shape).unwrap();
+    }
+    s
+}
+
+fn text_of(s: Schematic) -> String {
+    rigelspice_core::document::format::to_text(&s)
+}
+
+/// The JSON of an annotation line.
+fn annotation(line: &str) -> Option<serde_json::Value> {
+    serde_json::from_str(line.strip_prefix("*@rigel ")?).ok()
+}
+
+fn is_painting(v: &serde_json::Value) -> bool {
+    v.get("p").is_some() || v.get("pd").is_some()
+}
+
+#[test]
+fn paintings_round_trip_with_every_property() {
+    let dir = TempDir::new("paintings");
+    let path = saved(&dir, "p.cir", painted_schematic());
+    let outcome = load(&path).unwrap();
+    assert!(outcome.warnings.is_empty(), "{:?}", outcome.warnings);
+    let loaded = outcome.document.schematic;
+    let shapes: Vec<Shape> = loaded.paintings.iter().map(|p| p.shape.clone()).collect();
+    assert_eq!(shapes, painting_shapes(), "in drawing order");
+    assert!(painted_schematic().content_eq(&loaded));
+    let ids: std::collections::HashSet<_> = loaded.paintings.iter().map(|p| p.id).collect();
+    assert_eq!(ids.len(), loaded.paintings.len());
+}
+
+#[test]
+fn paintings_are_annotations_that_leave_the_netlist_alone() {
+    let plain = text_of(full_schematic());
+    let painted = text_of(painted_schematic());
+    assert!(painted.contains("*@rigel {\"format\":\"rigelspice\",\"version\":3}"));
+    let netlist = |text: &str| -> Vec<String> {
+        text.lines()
+            .filter(|l| annotation(l).is_none_or(|v| !is_painting(&v) && v.get("format").is_none()))
+            .map(str::to_owned)
+            .collect()
+    };
+    assert_eq!(netlist(&painted), netlist(&plain));
+    let chunks: Vec<serde_json::Value> = painted
+        .lines()
+        .filter_map(annotation)
+        .filter(|v| v.get("pd").is_some())
+        .collect();
+    assert!(chunks.len() > 2, "the first picture needs several lines");
+    for chunk in &chunks {
+        assert!(chunk["b64"].as_str().unwrap().len() <= 4096);
+    }
+    let mut numbers: Vec<u64> = chunks.iter().map(|c| c["pd"].as_u64().unwrap()).collect();
+    numbers.dedup();
+    assert_eq!(numbers, [1, 2], "numbered in drawing order");
+    assert!(painted.ends_with(".end\n"));
+}
+
+#[test]
+fn default_values_are_not_written() {
+    let mut s = Schematic::new("defaults");
+    add_painting(
+        &mut s,
+        Shape::Rectangle {
+            area: Area::new(pp(0, 0), pp(10, 20)),
+            stroke: Stroke::default(),
+            fill: Fill::default(),
+        },
+    )
+    .unwrap();
+    add_painting(
+        &mut s,
+        Shape::Arrow {
+            a: pp(0, 0),
+            b: pp(10, 0),
+            stroke: Stroke::default(),
+            head_length: HeadSize::DEFAULT_LENGTH,
+            head_width: HeadSize::DEFAULT_WIDTH,
+            head_style: HeadStyle::TwoLines,
+        },
+    )
+    .unwrap();
+    let text = text_of(s);
+    let painting: Vec<&str> = text
+        .lines()
+        .filter(|l| annotation(l).is_some_and(|v| is_painting(&v)))
+        .collect();
+    assert_eq!(painting.len(), 2);
+    for key in [
+        "pen", "fill", "head", "filled", "rgb", "alpha", "width", "style",
+    ] {
+        assert!(
+            !painting.iter().any(|l| l.contains(&format!("\"{key}\""))),
+            "{key}: {painting:?}"
+        );
+    }
+}
+
+#[test]
+fn damaged_painting_entries_warn_and_the_rest_loads() {
+    let good = r#"{"p":"line","a":[0,0],"b":[10,0]}"#;
+    let bad = [
+        r#"{"p":"hologram","a":[0,0]}"#,
+        r#"{"p":3}"#,
+        r#"{"p":"line","a":[0,0]}"#,
+        r#"{"p":"line","a":[0,0],"b":"x"}"#,
+        r#"{"p":"line","a":[0,0],"b":[0,0]}"#,
+        r#"{"p":"line","a":[0,0],"b":[20000000,0]}"#,
+        r#"{"p":"line","a":[0,0],"b":[1,0],"pen":{"width":101}}"#,
+        r#"{"p":"line","a":[0,0],"b":[1,0],"pen":{"alpha":-1}}"#,
+        r#"{"p":"line","a":[0,0],"b":[1,0],"pen":{"style":"wavy"}}"#,
+        r#"{"p":"line","a":[0,0],"b":[1,0],"pen":{"rgb":[0,0,256]}}"#,
+        r#"{"p":"line","a":[0,0],"b":[1,0],"pen":7}"#,
+        r#"{"p":"rect","area":[0,0,1]}"#,
+        r#"{"p":"rect","area":[0,0,0,0]}"#,
+        r#"{"p":"rect","area":[0,0,1,1],"fill":{"pattern":"stripes"}}"#,
+        r#"{"p":"arrow","a":[0,0],"b":[1,0],"head":[101,0]}"#,
+        r#"{"p":"arc","area":[0,0,1,1],"start":0,"span":0}"#,
+        r#"{"p":"arc","area":[0,0,1,1],"span":16}"#,
+        r#"{"p":"text","at":[0,0],"text":""}"#,
+        r#"{"p":"text","at":[0,0],"text":"a","size":51}"#,
+        r#"{"p":"text","at":[0,0],"text":"a","angle":360}"#,
+        r#"{"p":"image","area":[0,0,1,1]}"#,
+        r#"{"p":"image","area":[0,0,1,1],"data":9}"#,
+        r#"{"p":"image","area":[0,0,1,1],"data":1}"#,
+        r#"{"p":"image","area":[0,0,1,1],"data":2,"rot":45}"#,
+    ];
+    let mut text = "t\n*@rigel {\"format\":\"rigelspice\",\"version\":3}\n".to_owned();
+    for entry in bad {
+        text.push_str(&format!("*@rigel {entry}\n"));
+    }
+    text.push_str(&format!("*@rigel {good}\n"));
+    text.push_str("*@rigel {\"pd\":1,\"b64\":\"not base64!\"}\n");
+    text.push_str("*@rigel {\"pd\":2,\"b64\":\"AQID\"}\n");
+    text.push_str("*@rigel {\"pd\":7,\"b64\":\"AQID\"}\n");
+    text.push_str("R1 a 0 1k\n.end\n");
+    let parsed = rigelspice_core::document::format::from_text(&text).unwrap();
+    let warned: Vec<usize> = parsed.warnings.iter().filter_map(|w| w.line_no).collect();
+    let expected: Vec<usize> = (0..bad.len()).map(|i| i + 3).collect();
+    assert_eq!(warned, expected, "{:#?}", parsed.warnings);
+    assert_eq!(parsed.schematic.paintings.len(), 1);
+    assert!(parsed.schematic.component_by_designator("R1").is_some());
+}
+
+#[test]
+fn a_picture_above_the_limit_is_skipped_with_a_warning() {
+    // One byte more than 10 MiB, as base64.
+    let encoded = "A".repeat((10 * 1024 * 1024 + 1_usize).div_ceil(3) * 4);
+    let mut text = "t\n*@rigel {\"format\":\"rigelspice\",\"version\":3}\n\
+                    *@rigel {\"p\":\"image\",\"area\":[0,0,1,1],\"data\":1}\n"
+        .to_owned();
+    for chunk in encoded.as_bytes().chunks(4096) {
+        let chunk = std::str::from_utf8(chunk).unwrap();
+        text.push_str(&format!("*@rigel {{\"pd\":1,\"b64\":\"{chunk}\"}}\n"));
+    }
+    text.push_str(".end\n");
+    let parsed = rigelspice_core::document::format::from_text(&text).unwrap();
+    assert!(parsed.schematic.paintings.is_empty());
+    assert_eq!(parsed.warnings.len(), 1, "{:?}", parsed.warnings);
+    assert_eq!(parsed.warnings[0].line_no, Some(3));
+    assert!(parsed.warnings[0].message.contains("10 MB"));
 }

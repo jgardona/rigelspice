@@ -51,8 +51,9 @@ These are ignored while you type in a field or text block, and while the signal 
 | `Shift` + click | add to the selection |
 | drag from a terminal | draw a wire |
 | drag an item | move it |
+| drag a handle of a selected painting | resize it |
 | drag empty canvas | select an area |
-| double-click a component or text block | edit it |
+| double-click a component, text block or painting | edit it |
 | double-click with the wire tool | finish the wire |
 | scroll | zoom |
 | middle-button drag, or `Space` + drag | pan |

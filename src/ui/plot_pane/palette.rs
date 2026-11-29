@@ -31,6 +31,19 @@ const LIGHT: [Color32; ColorSlot::COUNT] = [
     Color32::from_rgb(0x69, 0x19, 0x36),
 ];
 
+/// How opaque the cursor lines are.
+const CURSOR_OPACITY: f32 = 0.8;
+
+/// The color of the cursor lines: light on the dark plot, dark on the white one.
+pub(super) fn cursor(dark_mode: bool) -> Color32 {
+    let base = if dark_mode {
+        Color32::WHITE
+    } else {
+        Color32::BLACK
+    };
+    base.gamma_multiply(CURSOR_OPACITY)
+}
+
 /// The color of a slot in the theme in use.
 pub(super) fn color(slot: ColorSlot, dark_mode: bool) -> Color32 {
     let palette = if dark_mode { &DARK } else { &LIGHT };

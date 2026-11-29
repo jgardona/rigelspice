@@ -48,7 +48,12 @@ fn every_kind_is_offered_exactly_once() {
             "{kind:?}"
         );
     }
-    assert_eq!(items.len(), ComponentKind::ALL.len() + 4, "plus 4 tools");
+    let paintings = PanelGroup::Paintings.items().len();
+    assert_eq!(
+        items.len(),
+        ComponentKind::ALL.len() + 4 + paintings,
+        "plus 4 tools and the paintings"
+    );
 }
 
 #[test]
@@ -81,12 +86,44 @@ fn groups_are_in_order_and_items_wrap_four_per_row() {
 }
 
 #[test]
-fn all_items_are_visible_without_scrolling_at_1280_by_720() {
+fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
     let f = fixture_with_size(1280.0, 720.0);
     // The status bar takes the bottom of the window.
     let window = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1280.0, 695.0));
-    assert_eq!(all_items().len(), 33, "29 components and 4 tools (SC-001)");
-    for item in all_items() {
+    let items: Vec<PanelItem> = PanelGroup::ALL
+        .into_iter()
+        .filter(|g| *g != PanelGroup::Paintings)
+        .flat_map(PanelGroup::items)
+        .collect();
+    assert_eq!(items.len(), 33, "29 components and 4 tools (SC-001)");
+    for item in items {
+        let rect = rect_of(&f, item.name());
+        assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
+    }
+}
+
+#[test]
+fn paintings_are_reached_by_scrolling_a_short_window_and_fit_a_taller_one() {
+    let items = PanelGroup::Paintings.items();
+    let f = fixture();
+    let window = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1280.0, 795.0));
+    for item in &items {
+        let rect = rect_of(&f, item.name());
+        assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
+    }
+    let mut f = fixture_with_size(1280.0, 720.0);
+    let panel = rect_of(&f, "Resistor").center();
+    f.harness.event(egui::Event::PointerMoved(panel));
+    f.harness.event(egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta: vec2(0.0, -2000.0),
+        modifiers: Modifiers::NONE,
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Wheel,
+    });
+    f.frames(30);
+    let window = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1280.0, 695.0));
+    for item in &items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
     }

@@ -2,7 +2,7 @@
 
 use eframe::egui::{self, Button, Key, KeyboardShortcut, Modifiers, Ui};
 
-use crate::settings::DockSide;
+use crate::settings::{DockSide, ThemeChoice};
 
 /// Every action reachable from menus and shortcuts.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -37,6 +37,8 @@ pub enum Command {
     Mirror,
     /// Fit the view to the content.
     FitView,
+    /// Theme → ….
+    Theme(ThemeChoice),
     /// Simulation → Run.
     Run,
     /// Simulation → Stop.
@@ -70,6 +72,8 @@ pub struct MenuState {
     pub running: bool,
     /// The plot pane is visible.
     pub plot_visible: bool,
+    /// The theme choice, marked in the menu.
+    pub theme: ThemeChoice,
 }
 
 const fn sc(modifiers: Modifiers, key: Key) -> KeyboardShortcut {
@@ -295,6 +299,14 @@ pub fn menu_bar(ui: &mut Ui, state: MenuState) -> Vec<Command> {
             });
             ui.separator();
             item(ui, true, "Settings…", "", Command::Settings, &mut out);
+        });
+        ui.menu_button("Theme", |ui| {
+            for choice in ThemeChoice::ALL {
+                if ui.radio(state.theme == choice, choice.label()).clicked() {
+                    out.push(Command::Theme(choice));
+                    ui.close();
+                }
+            }
         });
         ui.menu_button("Help", |ui| {
             item(ui, true, "User Manual", "F1", Command::UserManual, &mut out);

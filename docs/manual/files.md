@@ -22,11 +22,14 @@ A saved file is an ordinary ngspice netlist. The drawing is kept in comment line
 ngspice -b circuit.cir
 ```
 
+[Paintings](paintings.md), with their pictures, are stored in such lines too.
+
 You may edit values in the element lines with a text editor: RigelSpice reads them from there.
 Connections come from the drawing, so node names in element lines are written again on the next
 save.
 
-Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later.
+Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later, and a circuit
+with paintings needs version 0.3 or later.
 
 ## Importing a netlist
 

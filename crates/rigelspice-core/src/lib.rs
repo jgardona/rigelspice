@@ -17,6 +17,7 @@ pub mod geometry;
 pub mod history;
 pub mod measure;
 pub mod netlist;
+pub mod painting;
 pub mod schematic;
 pub mod signal;
 pub mod sim;

@@ -5,6 +5,7 @@ use rigelspice_core::signal::math::Expression;
 use rigelspice_core::sim::{PlotData, Quantity};
 
 use super::view::PlotView;
+use crate::ui::modal::{self, DialogSize};
 
 /// What is being written in the dialog.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -26,10 +27,8 @@ enum Action {
     Close,
 }
 
-/// Width of the dialog's contents in points, where the window allows it.
-const WIDTH: f32 = 440.0;
-/// Room in points that the dialog leaves around its scrolling part, for its title and buttons.
-const FRAME: f32 = 150.0;
+/// The preferred width of the dialog's contents.
+const SIZE: DialogSize = DialogSize::Short { width: 520.0 };
 const ERROR: Color32 = Color32::from_rgb(220, 60, 60);
 
 /// A text field over the whole width, under its label.
@@ -84,7 +83,7 @@ fn help(ui: &mut Ui, expression: &mut String, plot: &PlotData) {
     ui.label("Insert a signal:");
     ui.horizontal_wrapped(|ui| {
         for v in &plot.vectors {
-            if ui.button(format!("+ {}", v.name)).clicked() {
+            if ui.add(modal::button(format!("+ {}", v.name))).clicked() {
                 insert(expression, &v.name, plot);
             }
         }
@@ -106,72 +105,89 @@ fn help(ui: &mut Ui, expression: &mut String, plot: &PlotData) {
         });
 }
 
+/// What the body and the actions of the dialog work on.
+struct State<'a> {
+    view: &'a PlotView,
+    dialog: &'a mut MathDialog,
+    action: Option<Action>,
+}
+
+/// The math signals there are, and the fields for a new or changed one.
+fn body(ui: &mut Ui, state: &mut State, plot: &PlotData) {
+    ui.label(
+        "Make a new signal from the simulated ones. It can be plotted, read with the cursors \
+         and measured like any other.",
+    );
+    if !state.view.math.is_empty() {
+        ui.separator();
+        ui.strong("Your math signals");
+        for (i, m) in state.view.math.iter().enumerate() {
+            ui.horizontal_wrapped(|ui| {
+                ui.spacing_mut().item_spacing.x = modal::BUTTON_GAP;
+                ui.monospace(format!("{} = {}", m.name, m.expression));
+                if ui.add(modal::button(format!("Edit {}", m.name))).clicked() {
+                    state.action = Some(Action::Edit(i));
+                }
+                if ui
+                    .add(modal::button(format!("Remove {}", m.name)))
+                    .clicked()
+                {
+                    state.action = Some(Action::Remove(i));
+                }
+            });
+        }
+    }
+    ui.separator();
+    field(
+        ui,
+        "Expression",
+        &mut state.dialog.expression,
+        "what to calculate, such as v(a) - v(b)",
+    );
+    field(
+        ui,
+        "Name",
+        &mut state.dialog.name,
+        "optional: the expression is used when empty",
+    );
+    if let Some(error) = &state.dialog.error {
+        ui.colored_label(ERROR, error);
+    }
+    help(ui, &mut state.dialog.expression, plot);
+}
+
 /// Shows the dialog when it is open.
 pub(super) fn show(ui: &mut Ui, view: &mut PlotView, plot: &PlotData) {
     let Some(mut dialog) = view.math_dialog.take() else {
         return;
     };
-    let mut action = None;
-    egui::Modal::new(egui::Id::unique("math_dialog")).show(ui.ctx(), |ui| {
-        let screen = ui.ctx().content_rect();
-        // Set, not only allowed: the fields would otherwise shrink to the shortest text.
-        ui.set_width(WIDTH.min(screen.width() - 40.0));
-        ui.heading("Math signals");
-        egui::ScrollArea::vertical()
-            .max_height((screen.height() - FRAME).max(80.0))
-            .show(ui, |ui| {
-                ui.label(
-                    "Make a new signal from the simulated ones. It can be plotted, read with \
-                     the cursors and measured like any other.",
-                );
-                if !view.math.is_empty() {
-                    ui.separator();
-                    ui.strong("Your math signals");
-                    for (i, m) in view.math.iter().enumerate() {
-                        ui.horizontal_wrapped(|ui| {
-                            ui.monospace(format!("{} = {}", m.name, m.expression));
-                            if ui.button(format!("Edit {}", m.name)).clicked() {
-                                action = Some(Action::Edit(i));
-                            }
-                            if ui.button(format!("Remove {}", m.name)).clicked() {
-                                action = Some(Action::Remove(i));
-                            }
-                        });
-                    }
-                }
-                ui.separator();
-                field(
-                    ui,
-                    "Expression",
-                    &mut dialog.expression,
-                    "what to calculate, such as v(a) - v(b)",
-                );
-                field(
-                    ui,
-                    "Name",
-                    &mut dialog.name,
-                    "optional: the expression is used when empty",
-                );
-                if let Some(error) = &dialog.error {
-                    ui.colored_label(ERROR, error);
-                }
-                help(ui, &mut dialog.expression, plot);
-            });
-        ui.separator();
-        ui.horizontal(|ui| {
-            let confirm = if dialog.editing.is_some() {
+    let mut state = State {
+        view,
+        dialog: &mut dialog,
+        action: None,
+    };
+    modal::show(
+        ui.ctx(),
+        egui::Id::unique("math_dialog"),
+        "Math signals",
+        SIZE,
+        &mut state,
+        |ui, state| body(ui, state, plot),
+        |ui, state| {
+            let confirm = if state.dialog.editing.is_some() {
                 "Apply"
             } else {
                 "Add"
             };
-            if ui.button(confirm).clicked() {
-                action = Some(Action::Save);
+            if ui.add(modal::button(confirm)).clicked() {
+                state.action = Some(Action::Save);
             }
-            if ui.button("Close").clicked() {
-                action = Some(Action::Close);
+            if ui.add(modal::button("Close")).clicked() {
+                state.action = Some(Action::Close);
             }
-        });
-    });
+        },
+    );
+    let action = state.action;
     match action {
         Some(Action::Save) => {
             match view.save_math(dialog.editing, &dialog.name, &dialog.expression, plot) {

@@ -2,13 +2,14 @@
 
 use std::path::PathBuf;
 
-use eframe::egui::{self, Color32, RichText};
+use eframe::egui::{self, Color32, RichText, TextStyle};
 use rigelspice_core::check::CheckWarning;
 use rigelspice_core::netlist::ImportReport;
 use rigelspice_core::sim::ngspice::locate;
 use rigelspice_core::sim::{RunOutput, Stream};
 
 use crate::platform::file_dialogs::FileDialogs;
+use crate::ui::modal::{self, DialogSize};
 
 /// What to do after the unsaved-changes question.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -67,6 +68,24 @@ pub enum Dialog {
     Settings(SettingsDialog),
 }
 
+impl Dialog {
+    /// The id of the area that shows this dialog. Each kind has its own, so that none starts
+    /// with the size of another.
+    pub fn area_id(&self) -> egui::Id {
+        let kind = match self {
+            Dialog::Error { .. } => "error",
+            Dialog::ImportReport { .. } => "import_report",
+            Dialog::LoadWarnings(_) => "load_warnings",
+            Dialog::Warnings(_) => "warnings",
+            Dialog::Unsaved(_) => "unsaved",
+            Dialog::Netlist(_) => "netlist",
+            Dialog::Log => "log",
+            Dialog::Settings(_) => "settings",
+        };
+        egui::Id::unique(("app_dialog", kind))
+    }
+}
+
 /// Result of one frame of a dialog.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum DialogOutcome {
@@ -84,9 +103,45 @@ pub enum DialogOutcome {
     SettingsOk(Option<PathBuf>),
 }
 
-fn buttons_close(ui: &mut egui::Ui) -> bool {
-    ui.add_space(6.0);
-    ui.button("OK").clicked()
+/// The width of a dialog that asks or reports something.
+const SIZE: DialogSize = DialogSize::Short { width: 440.0 };
+/// The width of the settings dialog, which holds a path.
+const SETTINGS_SIZE: DialogSize = DialogSize::Short { width: 520.0 };
+const ERROR: Color32 = Color32::from_rgb(230, 70, 70);
+const WARNING: Color32 = Color32::from_rgb(230, 160, 60);
+
+/// Adds a button of dialog size and tells whether it was clicked.
+fn clicked(ui: &mut egui::Ui, label: &str) -> bool {
+    ui.add(modal::button(label)).clicked()
+}
+
+/// A dialog that only reports something and is closed with **OK**.
+fn report(
+    ctx: &egui::Context,
+    id: egui::Id,
+    title: &str,
+    outcome: &mut DialogOutcome,
+    body: impl FnOnce(&mut egui::Ui),
+) {
+    modal::show(
+        ctx,
+        id,
+        title,
+        SIZE,
+        outcome,
+        |ui, _| body(ui),
+        |ui, outcome| {
+            if clicked(ui, "OK") {
+                *outcome = DialogOutcome::Close;
+            }
+        },
+    );
+}
+
+fn bullets<'a, T: std::fmt::Display + 'a>(ui: &mut egui::Ui, lines: impl Iterator<Item = &'a T>) {
+    for line in lines {
+        ui.label(format!("• {line}"));
+    }
 }
 
 /// Shows `dialog`; `log` is the output of the last run.
@@ -97,162 +152,171 @@ pub fn show(
     dialogs: &mut dyn FileDialogs,
 ) -> DialogOutcome {
     let mut outcome = DialogOutcome::Open;
-    let modal = egui::Modal::new(egui::Id::unique("app_dialog"));
+    let id = dialog.area_id();
     match dialog {
         Dialog::Error { title, message } => {
-            modal.show(ctx, |ui| {
-                ui.heading(title.as_str());
+            report(ctx, id, title, &mut outcome, |ui| {
                 ui.label(message.as_str());
-                if buttons_close(ui) {
-                    outcome = DialogOutcome::Close;
-                }
             });
         }
-        Dialog::ImportReport { report, warnings } => {
-            modal.show(ctx, |ui| {
-                ui.heading("Netlist imported");
+        Dialog::ImportReport {
+            report: r,
+            warnings,
+        } => {
+            report(ctx, id, "Netlist imported", &mut outcome, |ui| {
                 ui.label(format!(
                     "{} placed as symbols, {} kept as text.",
-                    report.placed_elements, report.verbatim_lines
+                    r.placed_elements, r.verbatim_lines
                 ));
-                for note in report.notes.iter().chain(warnings.iter()) {
-                    ui.label(format!("• {note}"));
-                }
-                if buttons_close(ui) {
-                    outcome = DialogOutcome::Close;
-                }
+                bullets(ui, r.notes.iter().chain(warnings.iter()));
             });
         }
         Dialog::LoadWarnings(warnings) => {
-            modal.show(ctx, |ui| {
-                ui.heading("File opened with warnings");
-                for w in warnings.iter() {
-                    ui.label(format!("• {w}"));
-                }
-                if buttons_close(ui) {
-                    outcome = DialogOutcome::Close;
-                }
+            report(ctx, id, "File opened with warnings", &mut outcome, |ui| {
+                bullets(ui, warnings.iter());
             });
         }
-        Dialog::Warnings(warnings) => {
-            modal.show(ctx, |ui| {
-                ui.heading("Check before simulation");
-                for w in warnings.iter() {
-                    ui.label(format!("• {w}"));
+        Dialog::Warnings(warnings) => modal::show(
+            ctx,
+            id,
+            "Check before simulation",
+            SIZE,
+            &mut outcome,
+            |ui, _| bullets(ui, warnings.iter()),
+            |ui, outcome| {
+                if clicked(ui, "Run anyway") {
+                    *outcome = DialogOutcome::RunAnyway;
                 }
-                ui.add_space(6.0);
-                ui.horizontal(|ui| {
-                    if ui.button("Run anyway").clicked() {
-                        outcome = DialogOutcome::RunAnyway;
-                    }
-                    if ui.button("Cancel").clicked() {
-                        outcome = DialogOutcome::Close;
-                    }
-                });
-            });
-        }
+                if clicked(ui, "Cancel") {
+                    *outcome = DialogOutcome::Close;
+                }
+            },
+        ),
         Dialog::Unsaved(action) => {
             let action = *action;
-            modal.show(ctx, |ui| {
-                ui.heading("Unsaved changes");
-                ui.label("The circuit has unsaved changes. Save them first?");
-                ui.add_space(6.0);
-                ui.horizontal(|ui| {
-                    if ui.button("Save").clicked() {
-                        outcome = DialogOutcome::Save(action);
+            modal::show(
+                ctx,
+                id,
+                "Unsaved changes",
+                SIZE,
+                &mut outcome,
+                |ui, _| {
+                    ui.label("The circuit has unsaved changes. Save them first?");
+                },
+                |ui, outcome| {
+                    if clicked(ui, "Save") {
+                        *outcome = DialogOutcome::Save(action);
                     }
-                    if ui.button("Discard").clicked() {
-                        outcome = DialogOutcome::Discard(action);
+                    if clicked(ui, "Discard") {
+                        *outcome = DialogOutcome::Discard(action);
                     }
-                    if ui.button("Cancel").clicked() {
-                        outcome = DialogOutcome::Close;
+                    if clicked(ui, "Cancel") {
+                        *outcome = DialogOutcome::Close;
                     }
-                });
-            });
+                },
+            );
         }
-        Dialog::Netlist(text) => {
-            modal.show(ctx, |ui| {
-                ui.heading("Netlist");
-                egui::ScrollArea::both().max_height(420.0).show(ui, |ui| {
-                    ui.add(
-                        egui::TextEdit::multiline(&mut text.as_str())
-                            .code_editor()
-                            .desired_width(600.0),
-                    );
-                });
-                ui.horizontal(|ui| {
-                    if ui.button("Copy").clicked() {
-                        ui.ctx().copy_text(text.clone());
-                    }
-                    if ui.button("Close").clicked() {
-                        outcome = DialogOutcome::Close;
-                    }
-                });
-            });
-        }
-        Dialog::Log => {
-            modal.show(ctx, |ui| {
-                ui.heading("ngspice output");
-                egui::ScrollArea::both()
-                    .max_height(420.0)
-                    .show(ui, |ui| match log {
-                        None => {
-                            ui.label("No simulation has run yet.");
-                        }
-                        Some(out) => {
-                            for line in &out.log {
-                                let mut text = RichText::new(&line.text).monospace();
-                                if line.is_error() {
-                                    text = text.color(Color32::from_rgb(230, 70, 70)).strong();
-                                } else if line.stream == Stream::Stderr {
-                                    text = text.color(Color32::from_rgb(230, 160, 60));
-                                }
-                                ui.label(text);
-                            }
-                        }
-                    });
-                if ui.button("Close").clicked() {
-                    outcome = DialogOutcome::Close;
+        Dialog::Netlist(text) => modal::show(
+            ctx,
+            id,
+            "Netlist",
+            DialogSize::Reading,
+            &mut outcome,
+            |ui, _| netlist(ui, text),
+            |ui, outcome| {
+                if clicked(ui, "Copy") {
+                    ui.ctx().copy_text(text.clone());
                 }
-            });
-        }
-        Dialog::Settings(state) => {
-            modal.show(ctx, |ui| {
-                ui.heading("Simulation settings");
-                ui.horizontal(|ui| {
-                    let label = ui.label("ngspice path");
-                    ui.add(
-                        egui::TextEdit::singleline(&mut state.path)
-                            .hint_text("search PATH")
-                            .desired_width(320.0),
-                    )
-                    .labelled_by(label.id);
-                    if ui.button("Browse…").clicked()
-                        && let Some(p) = dialogs.pick_executable()
-                    {
-                        state.path = p.display().to_string();
-                    }
-                    if ui.button("Use PATH").clicked() {
-                        state.path.clear();
-                    }
-                });
-                match locate(state.configured().as_deref()) {
-                    Ok(path) => ui.label(format!("Will use: {}", path.display())),
-                    Err(_) => {
-                        ui.colored_label(Color32::from_rgb(230, 70, 70), "ngspice: not found")
-                    }
-                };
-                ui.add_space(6.0);
-                ui.horizontal(|ui| {
-                    if ui.button("OK").clicked() {
-                        outcome = DialogOutcome::SettingsOk(state.configured());
-                    }
-                    if ui.button("Cancel").clicked() {
-                        outcome = DialogOutcome::Close;
-                    }
-                });
-            });
-        }
+                if clicked(ui, "Close") {
+                    *outcome = DialogOutcome::Close;
+                }
+            },
+        ),
+        Dialog::Log => modal::show(
+            ctx,
+            id,
+            "ngspice output",
+            DialogSize::Reading,
+            &mut outcome,
+            |ui, _| output_log(ui, log),
+            |ui, outcome| {
+                if clicked(ui, "Close") {
+                    *outcome = DialogOutcome::Close;
+                }
+            },
+        ),
+        Dialog::Settings(state) => modal::show(
+            ctx,
+            id,
+            "Simulation settings",
+            SETTINGS_SIZE,
+            &mut (state, &mut outcome),
+            |ui, (state, _)| settings(ui, state, dialogs),
+            |ui, (state, outcome)| {
+                if clicked(ui, "OK") {
+                    **outcome = DialogOutcome::SettingsOk(state.configured());
+                }
+                if clicked(ui, "Cancel") {
+                    **outcome = DialogOutcome::Close;
+                }
+            },
+        ),
     }
     outcome
+}
+
+/// The netlist as a read-only code editor that fills the body.
+fn netlist(ui: &mut egui::Ui, text: &str) {
+    let row = ui.text_style_height(&TextStyle::Monospace);
+    // The editor adds a margin above and below its rows.
+    let rows = ((ui.available_height() - 8.0) / row).floor().max(1.0);
+    ui.add(
+        egui::TextEdit::multiline(&mut &*text)
+            .code_editor()
+            .desired_width(ui.available_width())
+            .desired_rows(rows as usize),
+    );
+}
+
+/// The lines that ngspice printed, errors and warnings in color.
+fn output_log(ui: &mut egui::Ui, log: Option<&RunOutput>) {
+    let Some(out) = log else {
+        ui.label("No simulation has run yet.");
+        return;
+    };
+    for line in &out.log {
+        let mut text = RichText::new(&line.text).monospace();
+        if line.is_error() {
+            text = text.color(ERROR).strong();
+        } else if line.stream == Stream::Stderr {
+            text = text.color(WARNING);
+        }
+        ui.add(egui::Label::new(text).extend());
+    }
+}
+
+/// The ngspice path with its buttons, and the program that will be used.
+fn settings(ui: &mut egui::Ui, state: &mut SettingsDialog, dialogs: &mut dyn FileDialogs) {
+    let label = ui.label("ngspice path");
+    ui.add(
+        egui::TextEdit::singleline(&mut state.path)
+            .hint_text("search PATH")
+            .desired_width(f32::INFINITY),
+    )
+    .labelled_by(label.id);
+    ui.horizontal(|ui| {
+        ui.spacing_mut().item_spacing.x = modal::BUTTON_GAP;
+        if clicked(ui, "Browse…")
+            && let Some(p) = dialogs.pick_executable()
+        {
+            state.path = p.display().to_string();
+        }
+        if clicked(ui, "Use PATH") {
+            state.path.clear();
+        }
+    });
+    match locate(state.configured().as_deref()) {
+        Ok(path) => ui.label(format!("Will use: {}", path.display())),
+        Err(_) => ui.colored_label(ERROR, "ngspice: not found"),
+    };
 }

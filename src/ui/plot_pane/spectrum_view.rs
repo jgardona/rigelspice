@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use eframe::egui::{self, Ui};
+use eframe::egui::{self, TextStyle, Ui};
 use egui_plot::PlotTransform;
 use rigelspice_core::measure::{Series, Window, XOrder, interpolate};
 use rigelspice_core::signal::selection::ColorSlot;
@@ -22,7 +22,8 @@ use super::view::PlotView;
 pub(super) const SHOWN_DEPTH: f64 = 140.0;
 /// Room in points that the plot keeps beside the readout.
 const MIN_PLOT: f32 = 400.0;
-const READOUT_WIDTH: f32 = 280.0;
+/// The least width of the readout.
+const READOUT_WIDTH: f32 = 345.0;
 
 /// The state of the spectrum view.
 #[derive(Clone, Debug, Default)]
@@ -280,9 +281,10 @@ pub(super) fn show(ui: &mut Ui, view: &mut PlotView, plot: &PlotData, cache: &Tr
     }
     let lines = readout(&view.spectrum, &shown);
     let height = ui.available_height().max(80.0);
-    if ui.available_width() - READOUT_WIDTH >= MIN_PLOT {
+    let readout_width = READOUT_WIDTH.max(super::readout_width(&lines, super::digit_width(ui)));
+    if ui.available_width() - readout_width >= MIN_PLOT {
         ui.horizontal_top(|ui| {
-            let width = ui.available_width() - READOUT_WIDTH;
+            let width = ui.available_width() - readout_width;
             ui.vertical(|ui| {
                 ui.set_width(width);
                 draw(ui, view, &shown, width, height);
@@ -290,7 +292,7 @@ pub(super) fn show(ui: &mut Ui, view: &mut PlotView, plot: &PlotData, cache: &Tr
             ui.vertical(|ui| show_readout(ui, &lines, height));
         });
     } else {
-        let below = (height * 0.35).min(lines.len() as f32 * 18.0 + 8.0);
+        let below = (height * 0.35).min(lines.len() as f32 * super::row_height(ui) + 8.0);
         let width = ui.available_width().max(100.0);
         draw(ui, view, &shown, width, (height - below).max(80.0));
         show_readout(ui, &lines, below);
@@ -303,6 +305,7 @@ fn show_readout(ui: &mut Ui, lines: &[(String, String)], max_height: f32) {
         .max_height(max_height)
         .show(ui, |ui| {
             egui::Grid::new("spectrum_grid")
+                .min_row_height(ui.text_style_height(&TextStyle::Monospace))
                 .num_columns(2)
                 .striped(true)
                 .show(ui, |ui| {

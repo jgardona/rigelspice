@@ -1,7 +1,9 @@
 //! The texts drawn on and beside the plot: the X axis label, the pointer readout and the names of
 //! the cursors.
 
-use eframe::egui::{Align2, Pos2, TextStyle, Ui, pos2, vec2};
+use std::sync::Arc;
+
+use eframe::egui::{Align2, Galley, Pos2, TextStyle, Ui, pos2, vec2};
 use egui_plot::{PlotPoint, PlotTransform};
 use rigelspice_core::measure::AxisScale;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity};
@@ -86,8 +88,8 @@ pub(super) fn paint_cursor_labels(
     let font = TextStyle::Monospace.resolve(ui.style());
     let color = ui.visuals().strong_text_color();
     let background = ui.visuals().extreme_bg_color.gamma_multiply(0.8);
-    let label = |text: String, position: Pos2, anchor: Align2| {
-        let galley = painter.layout_no_wrap(text, font.clone(), color);
+    let layout = |text: String| painter.layout_no_wrap(text, font.clone(), color);
+    let label = |galley: Arc<Galley>, position: Pos2, anchor: Align2| {
         let mut rect = anchor.anchor_size(position, galley.size());
         // A cursor at the very edge of the plot keeps its whole name visible.
         let inward = vec2(
@@ -98,13 +100,15 @@ pub(super) fn paint_cursor_labels(
         painter.rect_filled(rect.expand(2.0), 2.0, background);
         painter.galley(rect.min, galley, color);
     };
-    // The second name of each pair is set off, so that close cursors stay readable.
+    // The second name of each pair is set off by the size of a name, so that close cursors stay
+    // readable.
     for (i, x) in x_cursors.iter().enumerate() {
         if let Some(x) = x {
             let at = transform.position_from_point_x(*x);
             if frame.x_range().contains(at) {
-                let position = pos2(at, frame.top() + 3.0 + 16.0 * i as f32);
-                label(format!("X{}", i + 1), position, Align2::CENTER_TOP);
+                let name = layout(format!("X{}", i + 1));
+                let down = (name.size().y + 2.0) * i as f32;
+                label(name, pos2(at, frame.top() + 3.0 + down), Align2::CENTER_TOP);
             }
         }
     }
@@ -112,8 +116,13 @@ pub(super) fn paint_cursor_labels(
         if let Some(c) = cursor {
             let at = transform.position_from_point_y(c.y);
             if frame.y_range().contains(at) {
-                let position = pos2(frame.left() + 4.0 + 24.0 * i as f32, at);
-                label(format!("Y{}", i + 1), position, Align2::LEFT_CENTER);
+                let name = layout(format!("Y{}", i + 1));
+                let across = (name.size().x + 6.0) * i as f32;
+                label(
+                    name,
+                    pos2(frame.left() + 4.0 + across, at),
+                    Align2::LEFT_CENTER,
+                );
             }
         }
     }

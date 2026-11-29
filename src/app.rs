@@ -24,7 +24,8 @@ use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDia
 use crate::ui::menu::{self, Command, MenuState};
 use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
 use crate::ui::plot_pane::{self, PlotView};
-use crate::ui::{component_bar, dock};
+use crate::ui::theme::TextScale;
+use crate::ui::{component_bar, dock, theme};
 
 mod export;
 
@@ -83,6 +84,8 @@ pub struct RigelApp {
     screenshot: Arc<Mutex<Option<Arc<ColorImage>>>>,
     title: String,
     shown_plot_once: bool,
+    theme_installed: bool,
+    text_scale: TextScale,
 }
 
 impl RigelApp {
@@ -113,7 +116,17 @@ impl RigelApp {
             screenshot: Arc::default(),
             title: String::new(),
             shown_plot_once: false,
+            theme_installed: false,
+            text_scale: TextScale::default(),
         }
+    }
+
+    /// Draws the interface at these text sizes instead of the default ones. Call it before the
+    /// first frame.
+    #[must_use]
+    pub fn with_text_scale(mut self, scale: TextScale) -> Self {
+        self.text_scale = scale;
+        self
     }
 
     /// Whether a simulation is running.
@@ -147,6 +160,13 @@ impl RigelApp {
     /// Draws one frame and handles its input.
     pub fn show(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
+        // Here rather than at start-up, so that every host of the application gets the look.
+        if !self.theme_installed {
+            theme::install(&ctx, self.text_scale);
+            self.theme_installed = true;
+            // This pass already has the sizes from before; another one draws the first frame.
+            ctx.request_discard("the theme was installed");
+        }
         self.handle_close_request(&ctx);
         self.poll_run(&ctx);
         let title = self.window_title();

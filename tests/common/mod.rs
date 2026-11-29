@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use eframe::egui::accesskit::Role;
-use eframe::egui::{self, Key, Modifiers, Pos2, vec2};
+use eframe::egui::{self, Key, Modifiers, Pos2, Rect, vec2};
 use egui_kittest::kittest::Queryable;
 use egui_kittest::{Harness, Node};
 use rigelspice::app::RigelApp;
@@ -134,6 +134,15 @@ pub fn fixture() -> Fixture {
 /// Builds the application with given settings.
 pub fn fixture_with_settings(settings: Settings) -> Fixture {
     build(vec2(1280.0, 820.0), settings)
+}
+
+/// Builds the application with a plot pane tall enough to show a long readout without
+/// scrolling.
+pub fn fixture_with_tall_pane() -> Fixture {
+    fixture_with_settings(Settings {
+        plot_size: 600.0,
+        ..Settings::default()
+    })
 }
 
 /// Builds the application in a harness of the given size.
@@ -317,6 +326,33 @@ pub fn toggle_signal(f: &mut Fixture, name: &str) {
     signal_row(f, name).click_accesskit();
     f.frames(2);
     f.key(Key::Escape, Modifiers::NONE);
+}
+
+/// The area of the window.
+pub fn window_rect(f: &Fixture) -> Rect {
+    f.harness.ctx.content_rect()
+}
+
+/// The screen rectangle of the dialog whose area has `id`.
+pub fn dialog_rect(f: &Fixture, id: egui::Id) -> Rect {
+    f.harness
+        .ctx
+        .memory(|m| m.area_rect(id))
+        .unwrap_or_else(|| panic!("no area was shown with {id:?}"))
+}
+
+/// Asserts that `inner` lies within `outer`.
+#[track_caller]
+pub fn assert_inside(outer: Rect, inner: Rect, what: &str) {
+    assert!(
+        outer.expand(0.5).contains_rect(inner),
+        "{what}: {inner:?} is not inside {outer:?}"
+    );
+}
+
+/// Runs the frames an area needs to take its size after its content changed.
+pub fn settle(f: &mut Fixture) {
+    f.frames(4);
 }
 
 /// Every text drawn in the last frame, with the position of its top left corner.

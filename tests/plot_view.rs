@@ -3,8 +3,8 @@
 mod common;
 
 use common::{
-    Fixture, TempDir, drawn_texts, fixture, fixture_with_size, open_signals, simulate,
-    toggle_signal, tran_results,
+    Fixture, TempDir, drawn_texts, fixture, fixture_with_size, fixture_with_tall_pane,
+    open_signals, simulate, toggle_signal, tran_results,
 };
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, MouseWheelUnit, Pos2, Rect, TouchPhase, pos2, vec2};
@@ -473,7 +473,7 @@ fn math_signals_are_recalculated_and_kept_when_an_operand_is_missing() {
 
 #[test]
 fn a_division_by_zero_leaves_a_gap_and_no_value() {
-    let mut f = fixture();
+    let mut f = fixture_with_tall_pane();
     simulate(&mut f, circuit(1.0, true));
     // v(b) is zero at the first sample.
     math(&mut f, "q", "v(a) / v(b)", "Add");
@@ -520,11 +520,12 @@ fn two_tones(samples: u32) -> ResultSet {
 /// The value shown beside `label` in a readout.
 fn beside(f: &Fixture, label: &str) -> Option<String> {
     let texts = drawn_texts(f);
-    // The readout is the right column: buttons and cursor labels of the same name are left of
-    // it.
+    // The header ends with Export; buttons of the same name there are above the readout.
+    let header = f.harness.get_by_label("Export").rect().bottom();
+    // The readout is the right column: cursor labels of the same name are left of it.
     let at = texts
         .iter()
-        .filter(|(t, _)| t == label)
+        .filter(|(t, at)| t == label && at.y > header)
         .max_by(|a, b| a.1.x.total_cmp(&b.1.x))?
         .1;
     texts

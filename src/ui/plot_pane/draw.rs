@@ -1,6 +1,6 @@
 //! Drawing the plot: traces, axes and cursor lines.
 
-use eframe::egui::{Color32, Id, Rect, Ui, Vec2b, pos2, vec2};
+use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
 use egui_plot::{
     AxisHints, CoordinatesFormatter, Corner, HLine, HPlacement, Legend, Line, Plot, PlotPoints,
     PlotTransform, Points, VLine,
@@ -36,12 +36,32 @@ fn placement(transform: PlotTransform) -> (Rect, [f64; 2], [f64; 2]) {
     (*transform.frame(), bounds.min(), bounds.max())
 }
 
-/// Height that the X axis adds to the lowest of stacked plots, and the least height of a plot.
-const X_AXIS_HEIGHT: f32 = 34.0;
+/// The least height of a plot.
 const MIN_PANE_HEIGHT: f32 = 50.0;
-/// Width of the Y axis of stacked plots, so that their plot areas line up: room for the longest
-/// label in engineering notation, such as `-999.9 µ`.
-const STACKED_AXIS_WIDTH: f32 = 76.0;
+/// The longest label of an axis in engineering notation, with a sign.
+const LONGEST_Y_LABEL: &str = "-999.9 µ";
+/// Room in points that `egui_plot` keeps on both sides of an axis label.
+const LABEL_MARGINS: f32 = 8.0;
+/// What the title of an axis takes beside its labels, in lines of text.
+const TITLE_LINES: f32 = 1.5;
+
+/// The height that the X axis adds to the lowest of stacked plots: a line of labels and the
+/// title.
+fn x_axis_height(ui: &Ui) -> f32 {
+    2.0 * ui.text_style_height(&TextStyle::Body)
+}
+
+/// The width of a Y axis with room for the longest label. Stacked plots get this width, so that
+/// their plot areas line up.
+fn y_axis_width(ui: &Ui) -> f32 {
+    let font = TextStyle::Body.resolve(ui.style());
+    let label = ui
+        .painter()
+        .layout_no_wrap(LONGEST_Y_LABEL.to_owned(), font, Color32::WHITE)
+        .size()
+        .x;
+    label + LABEL_MARGINS + TITLE_LINES * ui.text_style_height(&TextStyle::Body)
+}
 
 /// What one plot of the pane shows.
 pub(super) struct PaneSpec {
@@ -131,7 +151,7 @@ pub(super) fn draw_plot(
     let count = specs.len() as f32;
     let stacked = specs.len() > 1;
     // The plots share the height; the lowest one is taller by its X axis.
-    let axis = if stacked { X_AXIS_HEIGHT } else { 0.0 };
+    let axis = if stacked { x_axis_height(ui) } else { 0.0 };
     let spacing = ui.spacing().item_spacing.y * (count - 1.0);
     let each = ((height - spacing - axis) / count).max(MIN_PANE_HEIGHT);
     let mut panes = Vec::with_capacity(specs.len());
@@ -242,7 +262,7 @@ fn draw_pane(
                 };
                 format_engineering(value, "")
             })
-            .y_axis_min_width(STACKED_AXIS_WIDTH);
+            .y_axis_min_width(y_axis_width(ui));
     }
     // Automatic bounds must cover every sample, not only the points reduced for the last view:
     // those follow from the bounds, and the two would otherwise shrink each other.
@@ -262,6 +282,7 @@ fn draw_pane(
             }),
         );
     }
+    let right_width = y_axis_width(ui);
     plot_widget = match secondary.zip(right_label) {
         None => plot_widget.y_axis_label(y_label),
         Some((map, label)) => plot_widget.custom_y_axes(vec![
@@ -269,7 +290,7 @@ fn draw_pane(
             AxisHints::new_y()
                 .label(label)
                 .placement(HPlacement::Right)
-                .min_thickness(72.0)
+                .min_thickness(right_width)
                 .formatter(move |mark, range| {
                     format_engineering(map.tick_value(mark.value, range), "")
                 }),

@@ -1,3 +1,4 @@
 //! Platform services injected into the application.
 
+pub mod desktop_fonts;
 pub mod file_dialogs;

@@ -14,11 +14,11 @@ use super::palette;
 use super::view::PlotView;
 
 /// The width of the list, unless longer names or a narrower window ask for another.
-const MIN_WIDTH: f32 = 240.0;
+const MIN_WIDTH: f32 = 300.0;
 /// The height of the list in a window that has room for it.
-const MAX_HEIGHT: f32 = 400.0;
+const MAX_HEIGHT: f32 = 480.0;
 /// The side of the square that shows the color of a displayed signal.
-const SWATCH: f32 = 10.0;
+const SWATCH: f32 = 12.0;
 /// Room kept between the list and the edges of the window.
 const MARGIN: f32 = 8.0;
 

@@ -2,7 +2,8 @@
 
 use std::collections::HashMap;
 
-use eframe::egui::{self, Color32, Role, Ui, WidgetInfo};
+use eframe::egui::containers::menu::MenuButton;
+use eframe::egui::{self, Color32, Role, TextWrapMode, Ui, WidgetInfo};
 use rigelspice_core::document::Document;
 use rigelspice_core::schematic::edit::set_component;
 use rigelspice_core::schematic::validate::{
@@ -13,6 +14,12 @@ use rigelspice_core::schematic::{
     Schematic, SwitchState,
 };
 use rigelspice_core::units::Value;
+
+use super::modal::{self, DialogSize};
+
+const ERROR: Color32 = Color32::from_rgb(220, 60, 60);
+/// The widest line of an error message in points.
+const ERROR_WIDTH: f32 = 300.0;
 
 /// Editing state of the popup.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -157,7 +164,13 @@ impl ParamDialog {
 
 fn error_line(ui: &mut Ui, errors: &HashMap<&'static str, FieldError>, key: &str) {
     if let Some(e) = errors.get(key) {
-        ui.colored_label(Color32::from_rgb(220, 60, 60), e.to_string());
+        // Wrapped within what the column has left, so that no message widens the popup.
+        let room = ui.available_width().min(ERROR_WIDTH);
+        ui.scope(|ui| {
+            ui.set_max_width(room);
+            ui.style_mut().wrap_mode = Some(TextWrapMode::Wrap);
+            ui.colored_label(ERROR, e.to_string());
+        });
     }
 }
 
@@ -173,11 +186,11 @@ fn points_table(ui: &mut Ui, points: &mut Vec<(String, String)>) {
                 let value_header = ui.label("Value");
                 ui.end_row();
                 for (i, (time, value)) in points.iter_mut().enumerate() {
-                    ui.add(egui::TextEdit::singleline(time).desired_width(70.0))
+                    ui.add(egui::TextEdit::singleline(time).desired_width(90.0))
                         .labelled_by(time_header.id);
-                    ui.add(egui::TextEdit::singleline(value).desired_width(70.0))
+                    ui.add(egui::TextEdit::singleline(value).desired_width(90.0))
                         .labelled_by(value_header.id);
-                    let button = ui.add_enabled(removable, egui::Button::new("Remove"));
+                    let button = ui.add_enabled(removable, modal::button("Remove"));
                     button.widget_info(|| {
                         let name = format!("Remove point {}", i + 1);
                         WidgetInfo::labeled(Role::Button, removable, name)
@@ -192,7 +205,7 @@ fn points_table(ui: &mut Ui, points: &mut Vec<(String, String)>) {
     if let Some(i) = remove {
         points.remove(i);
     }
-    if ui.button("Add point").clicked() {
+    if ui.add(modal::button("Add point")).clicked() {
         points.push((String::new(), String::new()));
     }
 }
@@ -213,9 +226,7 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
     let model_rows = meta.len() - defaults.model_field_count();
     let mut outcome = ParamOutcome::Open;
     let title = format!("{} — {}", dialog.designator, dialog.kind.display_name());
-    egui::Modal::new(egui::Id::unique("param_dialog")).show(ctx, |ui| {
-        ui.heading(&title);
-        ui.add_space(4.0);
+    let body = |ui: &mut Ui, (dialog, _): &mut (&mut ParamDialog, &mut ParamOutcome)| {
         egui::Grid::new("param_grid")
             .num_columns(2)
             .spacing([12.0, 6.0])
@@ -225,8 +236,8 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                 ui.vertical(|ui| {
                     ui.add(
                         egui::TextEdit::singleline(&mut dialog.designator)
-                            .desired_width(160.0)
-                            .text_color_opt(invalid.then_some(Color32::from_rgb(220, 60, 60))),
+                            .desired_width(200.0)
+                            .text_color_opt(invalid.then_some(ERROR)),
                     )
                     .labelled_by(label.id);
                     error_line(ui, &errors, "designator");
@@ -245,7 +256,7 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                         ui.vertical(|ui| {
                             ui.add(
                                 egui::TextEdit::singleline(&mut dialog.model_name)
-                                    .desired_width(160.0),
+                                    .desired_width(200.0),
                             )
                             .labelled_by(label.id)
                             .on_hover_text("name of a .model in a text block or library file");
@@ -263,25 +274,28 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                     ui.vertical(|ui| {
                         if m.field == FieldKind::ControlSource {
                             ui.horizontal(|ui| {
-                                ui.add(egui::TextEdit::singleline(text).desired_width(100.0))
+                                ui.add(egui::TextEdit::singleline(text).desired_width(130.0))
                                     .labelled_by(label.id);
-                                ui.menu_button("Pick source", |ui| {
-                                    for src in &sources {
-                                        if ui.button(src).clicked() {
-                                            *text = src.clone();
-                                            ui.close();
+                                MenuButton::from_button(modal::button("Pick source")).ui(
+                                    ui,
+                                    |ui| {
+                                        for src in &sources {
+                                            if ui.add(modal::button(src.as_str())).clicked() {
+                                                *text = src.clone();
+                                                ui.close();
+                                            }
                                         }
-                                    }
-                                    if sources.is_empty() {
-                                        ui.label("no voltage sources");
-                                    }
-                                });
+                                        if sources.is_empty() {
+                                            ui.label("no voltage sources");
+                                        }
+                                    },
+                                );
                             });
                         } else {
                             let width = if m.field == FieldKind::Expression {
-                                300.0
+                                360.0
                             } else {
-                                160.0
+                                200.0
                             };
                             ui.add(
                                 egui::TextEdit::singleline(text)
@@ -325,17 +339,25 @@ pub fn show(ctx: &egui::Context, dialog: &mut ParamDialog, doc: &mut Document) -
                     ui.end_row();
                 }
             });
-        ui.add_space(8.0);
-        ui.horizontal(|ui| {
-            let ok = ui.add_enabled(errors.is_empty(), egui::Button::new("OK"));
-            if ok.clicked() {
-                outcome = ParamOutcome::Applied;
-            }
-            if ui.button("Cancel").clicked() {
-                outcome = ParamOutcome::Cancelled;
-            }
-        });
-    });
+    };
+    let actions = |ui: &mut Ui, (_, outcome): &mut (&mut ParamDialog, &mut ParamOutcome)| {
+        let ok = ui.add_enabled(errors.is_empty(), modal::button("OK"));
+        if ok.clicked() {
+            **outcome = ParamOutcome::Applied;
+        }
+        if ui.add(modal::button("Cancel")).clicked() {
+            **outcome = ParamOutcome::Cancelled;
+        }
+    };
+    modal::show(
+        ctx,
+        egui::Id::unique("param_dialog"),
+        &title,
+        DialogSize::Short { width: 440.0 },
+        &mut (&mut *dialog, &mut outcome),
+        body,
+        actions,
+    );
     if ctx.input(|i| i.key_pressed(egui::Key::Escape)) {
         outcome = ParamOutcome::Cancelled;
     }

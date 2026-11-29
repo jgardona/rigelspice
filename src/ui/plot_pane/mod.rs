@@ -25,7 +25,7 @@ mod view;
 #[cfg(test)]
 mod fixtures;
 
-use eframe::egui::{self, RichText, Ui};
+use eframe::egui::{self, RichText, TextStyle, Ui};
 use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
 use rigelspice_core::units::format_engineering;
 
@@ -194,9 +194,10 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
         .collect();
     let measured_lines = rows.len() + headings.len();
     let has_both = !readout.is_empty() && !blocks.is_empty();
+    let digit = digit_width(ui);
     let widths = [
-        readout_width(&readout).max(cursor_controls::width(view)),
-        readout_width(&rows).max(readout_width(&headings)),
+        readout_width(&readout, digit).max(cursor_controls::width(view)),
+        readout_width(&rows, digit).max(readout_width(&headings, digit)),
     ];
     // Cursors and measurements get a column each when the plot keeps enough room, so that
     // neither pushes the other out of sight.
@@ -248,7 +249,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             cursor_lines + measure_lines
         };
         let area_height = if any {
-            (ui.available_height() * 0.35).min(lines as f32 * 18.0 + 8.0)
+            (ui.available_height() * 0.35).min(lines as f32 * row_height(ui) + 8.0)
         } else {
             0.0
         };
@@ -271,10 +272,20 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
     }
 }
 
+/// The width of a digit of the fixed-width text in which readouts are written.
+fn digit_width(ui: &Ui) -> f32 {
+    let font = TextStyle::Monospace.resolve(ui.style());
+    ui.ctx().fonts_mut(|f| f.glyph_width(&font, '0'))
+}
+
+/// The height that a line of a readout takes.
+fn row_height(ui: &Ui) -> f32 {
+    ui.text_style_height(&TextStyle::Monospace) + ui.spacing().item_spacing.y
+}
+
 /// Width of the readout column, estimated from its longest key and value so that no value is
-/// cut off.
-fn readout_width(readout: &[(String, String)]) -> f32 {
-    const CHAR_WIDTH: f32 = 8.0;
+/// cut off; `char_width` is the width of one character.
+fn readout_width(readout: &[(String, String)], char_width: f32) -> f32 {
     let key = readout
         .iter()
         .map(|(k, _)| k.chars().count())
@@ -285,7 +296,7 @@ fn readout_width(readout: &[(String, String)]) -> f32 {
         .map(|(_, v)| v.chars().count())
         .max()
         .unwrap_or(0);
-    ((key + value) as f32 * CHAR_WIDTH + 40.0).clamp(200.0, 480.0)
+    ((key + value) as f32 * char_width + 40.0).clamp(200.0, 560.0)
 }
 
 /// A part of the readout area: cursor lines, and below them measurements.
@@ -300,11 +311,15 @@ fn show_readout(
     egui::ScrollArea::both()
         .id_salt(id)
         .max_height(max_height)
+        // The whole width of its column, which the cursor controls may need.
+        .auto_shrink([false, true])
         .show(ui, |ui| {
             if !readout.is_empty() {
                 ui.strong("Cursors");
                 cursor_controls::show(ui, view);
                 egui::Grid::new("readout_grid")
+                    // Lines of text, not of controls, so that more values stay in sight.
+                    .min_row_height(ui.text_style_height(&TextStyle::Monospace))
                     .num_columns(2)
                     .striped(true)
                     .show(ui, |ui| {
@@ -396,8 +411,8 @@ mod tests {
     #[test]
     fn readout_column_fits_its_longest_line() {
         let short = vec![("X1".to_owned(), "1 ms".to_owned())];
-        assert_eq!(readout_width(&short), 200.0);
+        assert_eq!(readout_width(&short, 10.0), 200.0);
         let long = vec![("  v(out) @X1".to_owned(), "-1.333 mA".to_owned())];
-        assert!(readout_width(&long) >= 21.0 * 8.0);
+        assert!(readout_width(&long, 10.0) >= 21.0 * 10.0);
     }
 }

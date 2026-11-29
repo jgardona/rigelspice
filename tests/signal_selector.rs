@@ -309,8 +309,9 @@ fn the_list_stays_inside_the_window() {
             "{popup:?} in {window:?}, {:?}",
             f.app().settings.dock_side
         );
-        assert!(popup.height() <= 400.5, "{popup:?}");
-        assert!(popup.width() >= 240.0, "{popup:?}");
+        // The limits of spec 004, grown with the text (spec 005, research R7).
+        assert!(popup.height() <= 480.5, "{popup:?}");
+        assert!(popup.width() >= 300.0, "{popup:?}");
     }
 }
 

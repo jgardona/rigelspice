@@ -1,8 +1,8 @@
 //! Canvas tools and input handling (contracts/ui.md, "Canvas interactions").
 
 use eframe::egui::{
-    self, Align2, Color32, FontId, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, Ui,
-    Vec2, vec2,
+    self, Align2, Color32, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, TextStyle,
+    Ui, Vec2, vec2,
 };
 use rigelspice_core::document::Document;
 use rigelspice_core::geometry::{GridPoint, Orientation, Segment};
@@ -16,6 +16,7 @@ use rigelspice_core::schematic::{
 use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
 use super::text_block::TextEditState;
 use super::{View, gv};
+use crate::ui::modal;
 
 /// What the place tool puts down.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -758,7 +759,7 @@ pub fn show(
             rect.left_top() + vec2(8.0, 6.0),
             Align2::LEFT_TOP,
             hint,
-            FontId::proportional(13.0),
+            TextStyle::Body.resolve(ui.style()),
             palette.text,
         );
     }
@@ -816,6 +817,9 @@ fn draw_grid(painter: &egui::Painter, view: &View, rect: Rect, palette: &Palette
     }
 }
 
+/// The width of the content of the node label prompt.
+const LABEL_PROMPT_WIDTH: f32 = 280.0;
+
 fn show_label_prompt(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, rect: Rect) {
     let Some(prompt) = state.label_prompt.as_mut() else {
         return;
@@ -825,11 +829,20 @@ fn show_label_prompt(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, r
     let mut cancel = false;
     egui::Window::new("Node label")
         .id(egui::Id::unique("node_label_prompt"))
+        .frame(modal::frame(&ui.ctx().global_style()))
         .fixed_pos(pos)
+        // A prompt beside a point near an edge moves inwards.
+        .constrain_to(ui.ctx().content_rect())
         .collapsible(false)
         .resizable(false)
         .show(ui.ctx(), |ui| {
-            let edit = ui.add(egui::TextEdit::singleline(&mut prompt.text).hint_text("node name"));
+            ui.set_width(LABEL_PROMPT_WIDTH);
+            ui.spacing_mut().interact_size.y = modal::BUTTON_SIZE.y;
+            let edit = ui.add(
+                egui::TextEdit::singleline(&mut prompt.text)
+                    .hint_text("node name")
+                    .desired_width(f32::INFINITY),
+            );
             if !edit.has_focus() && prompt.text.is_empty() {
                 edit.request_focus();
             }
@@ -840,10 +853,11 @@ fn show_label_prompt(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, r
                 ui.colored_label(Color32::RED, err);
             }
             ui.horizontal(|ui| {
-                if ui.button("OK").clicked() {
+                ui.spacing_mut().item_spacing.x = modal::BUTTON_GAP;
+                if ui.add(modal::button("OK")).clicked() {
                     commit = true;
                 }
-                if ui.button("Cancel").clicked() {
+                if ui.add(modal::button("Cancel")).clicked() {
                     cancel = true;
                 }
             });

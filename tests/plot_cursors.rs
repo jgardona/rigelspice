@@ -2,7 +2,9 @@
 
 mod common;
 
-use common::{Fixture, drawn_texts, fixture, simulate, toggle_signal, tran_results};
+use common::{
+    Fixture, drawn_texts, fixture, fixture_with_tall_pane, simulate, toggle_signal, tran_results,
+};
 use eframe::egui::{self, Modifiers, Pos2, Rect, pos2, vec2};
 use egui_kittest::kittest::Queryable;
 use rigelspice::ui::plot_pane::Snap;
@@ -123,7 +125,8 @@ fn sine() -> ResultSet {
 
 /// The sine with both X cursors placed and attached to `v(out)`.
 fn attached() -> Fixture {
-    let mut f = fixture();
+    // The controls of both cursors and the values below them are on screen.
+    let mut f = fixture_with_tall_pane();
     simulate(&mut f, sine());
     f.app_mut().plot.place_x(0, 1.01e-3);
     f.app_mut().plot.place_x(1, 1.02e-3);

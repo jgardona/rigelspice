@@ -12,8 +12,10 @@ use eframe::egui;
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
 
 use app::RigelApp;
+use platform::desktop_fonts;
 use platform::file_dialogs::RfdDialogs;
 use settings::Settings;
+use ui::theme::TextScale;
 
 /// Starts the desktop application with the real ngspice simulator and native file dialogs.
 ///
@@ -21,6 +23,10 @@ use settings::Settings;
 ///
 /// Returns an error when the window or graphics context cannot be created.
 pub fn run() -> eframe::Result {
+    // On KDE the text sizes follow the desktop's font settings.
+    let text_scale = desktop_fonts::kde_font_sizes().map_or_else(TextScale::default, |sizes| {
+        TextScale::new(sizes.smallest, sizes.general, sizes.fixed)
+    });
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("RigelSpice")
@@ -31,12 +37,13 @@ pub fn run() -> eframe::Result {
     eframe::run_native(
         "RigelSpice",
         options,
-        Box::new(|cc| {
-            Ok(Box::new(RigelApp::new(
+        Box::new(move |cc| {
+            let app = RigelApp::new(
                 Box::new(NgspiceSimulator::new()),
                 Box::new(RfdDialogs),
                 Settings::load(cc.storage),
-            )))
+            );
+            Ok(Box::new(app.with_text_scale(text_scale)))
         }),
     )
 }

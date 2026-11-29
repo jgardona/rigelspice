@@ -6,5 +6,7 @@ pub mod dialogs;
 pub mod dock;
 pub mod icons;
 pub mod menu;
+pub mod modal;
 pub mod param_dialog;
 pub mod plot_pane;
+pub mod theme;

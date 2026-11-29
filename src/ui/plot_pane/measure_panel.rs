@@ -1,6 +1,6 @@
 //! The Measure menu and the measurement blocks of the readout area.
 
-use eframe::egui::{self, Ui};
+use eframe::egui::{self, TextStyle, Ui};
 use rigelspice_core::measure::Kind;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData};
@@ -86,6 +86,7 @@ pub(super) fn show(ui: &mut Ui, blocks: &[Measurements]) {
     for (i, block) in blocks.iter().enumerate() {
         ui.monospace(&block.heading);
         egui::Grid::new(("measure_grid", i))
+            .min_row_height(ui.text_style_height(&TextStyle::Monospace))
             .num_columns(2)
             .striped(true)
             .show(ui, |ui| {

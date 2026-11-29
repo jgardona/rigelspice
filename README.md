@@ -44,6 +44,9 @@ measurements, math signals and a spectrum view.
     `+ - * /`, parentheses, `abs` and SPICE number suffixes
   - **Spectrum**: the amplitude spectrum of transient signals, in dB, with a Hann or no window
   - **Export**: the displayed signals as CSV with every sample, and the plot as a PNG image
+- **Readable text**: the interface uses the Noto Sans font, which comes with the application. On
+  KDE the text sizes follow the desktop's general, fixed-width and smallest readable font sizes,
+  read when the application starts; titles are a third larger than body text.
 - **Files are plain ngspice netlists**: the drawing is stored in `*@rigel` comment lines, so every
   saved file also runs directly with `ngspice -b`. Hand-written netlists can be opened too; their
   elements are placed automatically, and lines that no component can hold stay as text. Files
@@ -98,11 +101,14 @@ The project is a Cargo workspace with two crates:
   reader, measurements, math signals, spectra and data export.
 - `rigelspice` (the repository root): the egui application, with a thin binary.
 
+`assets/` holds files that are compiled into the application, such as its font.
+
 The specifications, plans and validation guides are in
 [`specs/001-ngspice-circuit-editor/`](specs/001-ngspice-circuit-editor/),
 [`specs/002-icon-panel-components/`](specs/002-icon-panel-components/),
-[`specs/003-oscilloscope-measure-tools/`](specs/003-oscilloscope-measure-tools/) and
-[`specs/004-signal-selector/`](specs/004-signal-selector/). Their
+[`specs/003-oscilloscope-measure-tools/`](specs/003-oscilloscope-measure-tools/),
+[`specs/004-signal-selector/`](specs/004-signal-selector/) and
+[`specs/005-font-dialog-readability/`](specs/005-font-dialog-readability/). Their
 `quickstart.md` files list the manual validation scenarios.
 
 Parts of the schematic symbols are translated from
@@ -112,3 +118,6 @@ Parts of the schematic symbols are translated from
 ## License
 
 GPL-3.0-or-later. See [LICENSE](LICENSE).
+
+The application embeds the Noto Sans font, copyright The Noto Project Authors, under the SIL Open
+Font License 1.1. See [assets/fonts/noto-sans/OFL.txt](assets/fonts/noto-sans/OFL.txt).

@@ -9,7 +9,7 @@ use super::cursors::Snap;
 use super::view::PlotView;
 
 /// Width in points that the controls of an attached cursor ask for.
-const WIDTH: f32 = 240.0;
+const WIDTH: f32 = 300.0;
 
 /// The traces of the last frame that a cursor can attach to.
 fn signals(view: &PlotView) -> Vec<String> {

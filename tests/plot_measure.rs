@@ -4,7 +4,7 @@ mod common;
 
 use std::f64::consts::TAU;
 
-use common::{Fixture, drawn_texts, fixture, simulate, toggle_signal};
+use common::{Fixture, drawn_texts, fixture, fixture_with_tall_pane, simulate, toggle_signal};
 use eframe::egui::{self, OutputCommand, pos2};
 use egui_kittest::kittest::Queryable;
 use rigelspice_core::sim::{
@@ -81,7 +81,7 @@ fn frequency_and_rms_are_read_in_two_actions() {
 
 #[test]
 fn measurements_follow_the_window_between_the_x_cursors() {
-    let mut f = fixture();
+    let mut f = fixture_with_tall_pane();
     simulate(&mut f, sines(&["v(out)"]));
     measure(&mut f, "v(out)");
     // The first positive half wave.

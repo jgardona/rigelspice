@@ -41,7 +41,7 @@ Start with `cargo run --release`. Expected sizes and behavior are in
 | # | Steps | Expected |
 |---|-------|----------|
 | 1 | Look at the menus, component panel, status bar and a placed resistor | Noto Sans, visibly larger; the schematic text still follows the zoom |
-| 2 | Edit a resistor, a MOSFET, a piecewise-linear source with 10 points, and a current-controlled switch | Wide dialog, large buttons, dimmed background, clear border; long content scrolls with OK and Cancel in view |
+| 2 | Edit a resistor, a MOSFET, a piecewise-linear source with 10 points, and a current-controlled switch | Dialog fits its content, large buttons, dimmed background, clear border; long content scrolls with OK and Cancel in view |
 | 3 | Enter an invalid value in a parameter dialog | The error text wraps; the dialog grows without leaving the window |
 | 4 | Change the circuit and choose File → New | Unsaved changes dialog with three large, separated buttons |
 | 5 | Simulation → Show Netlist, then Show Output Log; resize the window | Both use most of the window and follow the resize |

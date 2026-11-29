@@ -1,5 +1,5 @@
-//! Feature 005, US1: every dialog is wide, framed, has large buttons and stays inside the window
-//! (contracts/ui.md, "Dialog frame" and "Dialogs").
+//! Feature 005, US1: every dialog fits its content, is framed, has large buttons and stays inside
+//! the window (contracts/ui.md, "Dialog frame" and "Dialogs").
 
 mod common;
 
@@ -9,6 +9,7 @@ use common::{
     Fixture, assert_inside, dialog_rect, fixture, fixture_with_size, settle, simulate,
     tran_results, window_rect,
 };
+use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Id, Key, Modifiers, Rect, vec2};
 use egui_kittest::kittest::Queryable;
 use rigelspice::ui::dialogs::{Dialog, PendingAction, SettingsDialog};
@@ -55,13 +56,31 @@ fn check_buttons(f: &Fixture, dialog: Rect, labels: &[&str]) {
     }
 }
 
-/// The dialog is inside the window, at least 420 wide, with its title at least 16 inside it and
-/// its buttons as they must be.
+/// What the 16 point margin and the 1.5 point border take on each side of a dialog.
+const PAD: f32 = 17.5;
+
+/// The space right of the content that reaches furthest equals the margin left of the title.
+#[track_caller]
+fn assert_fits(f: &Fixture, id: Id, title: &str, content: &[Rect]) {
+    let rect = dialog_rect(f, id);
+    let heading = label_rect(f, title);
+    let widest = content
+        .iter()
+        .map(Rect::right)
+        .fold(heading.right(), f32::max);
+    let (left, right) = (heading.left() - rect.left(), rect.right() - widest);
+    assert!(
+        (right - left).abs() <= 1.5,
+        "{title}: {left} left of the content but {right} right of it in {rect:?}"
+    );
+}
+
+/// The dialog is inside the window, with its title at least 16 inside it and its buttons as they
+/// must be.
 #[track_caller]
 fn check_short(f: &Fixture, id: Id, title: &str, buttons: &[&str]) -> Rect {
     let rect = dialog_rect(f, id);
     assert_inside(window_rect(f), rect, title);
-    assert!(rect.width() >= 420.0, "{title}: {} wide", rect.width());
     let heading = label_rect(f, title);
     assert!(
         heading.left() - rect.left() >= 15.5 && heading.top() - rect.top() >= 15.5,
@@ -86,7 +105,7 @@ fn long_warnings() -> Vec<String> {
 }
 
 #[test]
-fn the_short_dialogs_are_large_and_inside_the_window() {
+fn the_short_dialogs_are_framed_and_inside_the_window() {
     let cases: [(Dialog, &str, &[&str]); 6] = [
         (
             Dialog::Error {
@@ -205,6 +224,70 @@ fn a_dialog_grows_with_its_content_up_to_the_window() {
     );
 }
 
+// Regression (bug dialog-extra-width): short dialogs were at least 420 wide, which left a large
+// empty area right of narrow content.
+#[test]
+fn a_message_dialog_has_the_same_margin_on_both_sides() {
+    let question = "The circuit has unsaved changes. Save them first?";
+    let cases: [(Dialog, &str, &str, &str); 2] = [
+        (
+            Dialog::Error {
+                title: "Cannot open the file".to_owned(),
+                message: "No such file".to_owned(),
+            },
+            "Cannot open the file",
+            "No such file",
+            "OK",
+        ),
+        (
+            Dialog::Unsaved(PendingAction::New),
+            "Unsaved changes",
+            question,
+            "Cancel",
+        ),
+    ];
+    for (dialog, title, message, last_button) in cases {
+        for mut f in windows() {
+            let id = open(&mut f, dialog.clone());
+            let content = [label_rect(&f, message), label_rect(&f, last_button)];
+            assert_fits(&f, id, title, &content);
+        }
+    }
+}
+
+#[test]
+fn a_dialog_widens_with_its_content_up_to_its_greatest_width() {
+    let error = |message: String| Dialog::Error {
+        title: "Cannot export".to_owned(),
+        message,
+    };
+    let mut f = fixture();
+    let id = open(&mut f, error("short".to_owned()));
+    let narrow = dialog_rect(&f, id).width();
+    f.app_mut().dialog = Some(error("a longer reason ".repeat(20)));
+    settle(&mut f);
+    let wide = dialog_rect(&f, id).width();
+    assert!(wide > narrow + 100.0, "grew from {narrow} to only {wide}");
+    assert!(wide <= 440.0 + 2.0 * PAD + 0.5, "{wide} wide");
+    f.app_mut().dialog = Some(error("short".to_owned()));
+    settle(&mut f);
+    let again = dialog_rect(&f, id).width();
+    assert!((again - narrow).abs() <= 1.0, "{narrow} became {again}");
+}
+
+#[test]
+fn the_dialogs_with_full_width_fields_keep_their_greatest_width() {
+    let mut f = fixture();
+    let id = open(&mut f, Dialog::Settings(SettingsDialog::default()));
+    let settings = dialog_rect(&f, id).width();
+    assert!((settings - (520.0 + 2.0 * PAD)).abs() <= 1.0, "{settings}");
+
+    let mut f = fixture();
+    open_math(&mut f, 0);
+    let math = dialog_rect(&f, math_id()).width();
+    assert!((math - (520.0 + 2.0 * PAD)).abs() <= 1.0, "{math}");
+}
+
 fn log_output(lines: usize) -> RunOutput {
     RunOutput {
         log: (0..lines)
@@ -291,7 +374,7 @@ fn param_title(f: &Fixture) -> String {
 }
 
 #[test]
-fn the_parameter_popup_is_large_for_every_kind_of_content() {
+fn the_parameter_popup_is_framed_for_every_kind_of_content() {
     for kind in [
         ComponentKind::Resistor,
         ComponentKind::Nmos,
@@ -303,6 +386,51 @@ fn the_parameter_popup_is_large_for_every_kind_of_content() {
             let title = param_title(&f);
             check_short(&f, param_id(), &title, &["OK", "Cancel"]);
         }
+    }
+}
+
+/// The rectangle of the text field named `label`.
+fn input_rect(f: &Fixture, label: &str) -> Rect {
+    f.harness
+        .get_by_role_and_label(Role::TextInput, label)
+        .rect()
+}
+
+// Regression (bug dialog-extra-width).
+#[test]
+fn the_parameter_popup_has_the_same_margin_on_both_sides() {
+    for kind in [
+        ComponentKind::Resistor,
+        ComponentKind::SchottkyDiode,
+        ComponentKind::Nmos,
+    ] {
+        for mut f in windows() {
+            edit(&mut f, kind);
+            let title = param_title(&f);
+            let content = [input_rect(&f, "Designator"), label_rect(&f, "Cancel")];
+            assert_fits(&f, param_id(), &title, &content);
+        }
+    }
+}
+
+#[test]
+fn an_error_text_in_the_popup_is_not_squeezed() {
+    for mut f in windows() {
+        edit(&mut f, ComponentKind::Resistor);
+        f.app_mut()
+            .param_dialog
+            .as_mut()
+            .expect("popup open")
+            .designator = format!("X{}", "long ".repeat(60));
+        settle(&mut f);
+        let errors = f
+            .app()
+            .param_dialog
+            .as_ref()
+            .expect("open")
+            .errors(&f.app().doc.schematic);
+        let message = label_rect(&f, &errors["designator"].to_string());
+        assert!(message.width() >= 150.0, "error text: {message:?}");
     }
 }
 
@@ -406,7 +534,7 @@ fn open_math(f: &mut Fixture, signals: usize) {
 }
 
 #[test]
-fn the_math_dialog_is_large_and_inside_the_window() {
+fn the_math_dialog_is_framed_and_inside_the_window() {
     for signals in [0, 12] {
         for mut f in windows() {
             open_math(&mut f, signals);

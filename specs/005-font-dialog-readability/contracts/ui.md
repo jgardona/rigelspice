@@ -28,6 +28,10 @@ presentation; the dialog contents and actions of specs 001, 003 and 004 stay in 
 | Buttons | at least 88 × 32, at least 8 apart |
 | Placement | centered; entirely inside the window |
 
+A `short` dialog is as wide as the widest of its title, body and action row, so that the margin
+is the same on both sides; its greatest content width is 440, or the number given in the table. A
+body with a field over the whole row takes that greatest width.
+
 The body scrolls when it does not fit. Title and action buttons stay in view. A field or button
 that receives keyboard focus is scrolled into view.
 

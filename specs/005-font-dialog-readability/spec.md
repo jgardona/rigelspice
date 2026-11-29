@@ -46,7 +46,7 @@ and check its size, text, buttons and separation from the background.
 **Acceptance Scenarios**:
 
 1. **Given** the default window size, **When** any short dialog other than the node label prompt
-   opens, **Then** it is at least 420 points wide, with a visible margin around its content.
+   opens, **Then** it fits its content, with the same visible margin on every side.
 2. **Given** an open dialog, **When** the user looks at the window, **Then** the dialog stands out
    through a visible border and, for dialogs that block the rest of the application, a dimmed
    background.
@@ -150,8 +150,11 @@ compare the typeface and text sizes in the menus, panels, plot pane, dialogs and
 
 **Dialogs**
 
-- **FR-010**: Short dialogs, except the node label prompt, MUST be at least 420 points wide. The
-  node label prompt MUST be at least 280 points wide.
+- **FR-010**: Short dialogs, except the node label prompt, MUST fit their content, so that no
+  side has more empty room than the margin, up to a greatest content width of 440 points (520 for
+  simulation settings and math signals). The node label prompt MUST be at least 280 points wide.
+  (Changed on 2026-11-29 by bug `dialog-extra-width`; before, short dialogs were at least 420
+  points wide.)
 - **FR-011**: Reading dialogs MUST use at least 60% of the window width and height and follow
   window resizing.
 - **FR-012**: Every dialog MUST have a visible border, a margin of at least 16 points around its
@@ -193,7 +196,7 @@ compare the typeface and text sizes in the menus, panels, plot pane, dialogs and
 - Fixed-width text keeps its present typeface and only grows, because Noto Sans is proportional.
 - Only the weight needed for current interface text is required; the application does not add new
   uses of bold or italic.
-- The sizes in this specification (15, 20, 13, 420, 280, 32 and 88 points and 60%) are chosen
+- The sizes in this specification (15, 20, 13, 440, 520, 280, 32 and 88 points and 60%) are chosen
   defaults, since the request gives no numbers. They can be changed with `/speckit-clarify`.
 - The maintainer reviewed the first sizes (16 for body text, 22 for titles) on 2026-11-29 and
   lowered them to 15 and 20.

@@ -44,7 +44,7 @@ A closed set, matched exhaustively:
 
 | Variant | Meaning | Dialogs |
 |---------|---------|---------|
-| `Short { width }` | preferred content width, never below 420; height follows content | error, import report, load warnings, pre-simulation warnings, unsaved changes, simulation settings, component parameters, math signals |
+| `Short { width }` | fits the content, up to this content width; height follows content | error, import report, load warnings, pre-simulation warnings, unsaved changes, simulation settings, component parameters, math signals |
 | `Reading` | 70% of the window in both directions, width never below 420 | netlist view, simulator output |
 
 The node label prompt is not blocking and is not a variant: it has a least width of 280 and shares

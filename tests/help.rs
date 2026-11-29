@@ -106,7 +106,6 @@ fn a_failure_shows_the_reason_and_the_address() {
     assert_eq!(reason, "no browser here");
     let rect = dialog_rect(&f, dialog.area_id());
     assert_inside(window_rect(&f), rect, "address dialog");
-    assert!(rect.width() >= 420.0, "{} wide", rect.width());
     assert!(
         f.harness
             .query_by_label("Cannot open the user manual")

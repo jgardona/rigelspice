@@ -57,7 +57,8 @@ Sans Mono (not requested, and changes text block geometry).
 
 ## R4. How dialogs get their size
 
-**Decision**: each dialog sets its content width explicitly, and its scrolling body sets both
+**Decision**: each dialog sets its content width explicitly every frame (a short dialog only the
+greatest one, so that it fits its content), and its scrolling body sets both
 `max_height` and `min_scrolled_height` to the room left in the window after the frame, title and
 action row. Short dialogs shrink to their content vertically; reading dialogs do not. Each dialog
 variant gets its own area id. The title takes one line, shortened with the full text on hover,
@@ -79,14 +80,16 @@ resizable dialogs with remembered sizes (not requested).
 
 | Kind | Content width | Height |
 |------|---------------|--------|
-| Short | preferred width, at least 420, at most the room in the window | content, scrolling when taller |
+| Short | content, at most the dialog's greatest width and the room in the window | content, scrolling when taller |
 | Reading | outer width 70% of the window, at least 420 | outer height 70% of the window |
 | Node label prompt | at least 280 | content |
 
-Preferred widths: 440 by default, 520 for simulation settings and math signals.
+Greatest widths: 440 by default, 520 for simulation settings and math signals. A least width of
+420 was used at first and removed by bug `dialog-extra-width`: it left a large empty area right of
+narrow content.
 
 **Rationale**: 70% satisfies the 60% minimum with room for rounding and leaves the dimmed window
-visible. At 640 × 420 a 420 point dialog and its 16 point margins fit. In the settings dialog the
+visible. At 640 × 420 a 520 point dialog and its 16 point margins fit. In the settings dialog the
 path field takes its own row and the buttons move below it, because field and two buttons in one
 row do not fit 640 points at the new sizes.
 

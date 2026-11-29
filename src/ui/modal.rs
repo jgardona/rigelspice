@@ -14,8 +14,8 @@ const BORDER: f32 = 1.5;
 const PAD: f32 = MARGIN as f32 + BORDER;
 /// Room in points kept between a dialog and each edge of the window.
 const WINDOW_GAP: f32 = 8.0;
-/// The least content width of a short dialog, and the least width of a reading dialog.
-const LEAST_WIDTH: f32 = 420.0;
+/// The least width of a reading dialog.
+const LEAST_READING_WIDTH: f32 = 420.0;
 /// The part of the window that a reading dialog takes, in each direction.
 const READING_FRACTION: f32 = 0.7;
 /// The least height of the body, however small the window.
@@ -33,9 +33,9 @@ pub const BACKDROP: Color32 = Color32::from_black_alpha(140);
 /// How large a dialog is. The window limits every size: a dialog never extends past it.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum DialogSize {
-    /// A preferred content width, never below 420 points; the height follows the content.
+    /// As wide and as high as the content, so that the margins are the same on all sides.
     Short {
-        /// The preferred content width in points.
+        /// The greatest content width in points.
         width: f32,
     },
     /// 70% of the window in both directions, never narrower than 420 points.
@@ -43,12 +43,12 @@ pub enum DialogSize {
 }
 
 impl DialogSize {
-    /// The width of the content in a window of this width.
+    /// The width of the content in a window of this width; for a short dialog, the greatest one.
     pub fn content_width(self, window_width: f32) -> f32 {
         let widest = window_width - 2.0 * WINDOW_GAP;
         let outer = match self {
-            DialogSize::Short { width } => width.max(LEAST_WIDTH) + 2.0 * PAD,
-            DialogSize::Reading => (READING_FRACTION * window_width).max(LEAST_WIDTH),
+            DialogSize::Short { width } => width + 2.0 * PAD,
+            DialogSize::Reading => (READING_FRACTION * window_width).max(LEAST_READING_WIDTH),
         };
         (outer.min(widest) - 2.0 * PAD).max(0.0)
     }
@@ -102,7 +102,12 @@ pub fn show<S>(
         .frame(frame(&ctx.global_style()))
         .backdrop_color(BACKDROP)
         .show(ctx, |ui| {
-            ui.set_width(width);
+            // Set anew every frame, because an area offers its content no more than the size it
+            // had in the last frame.
+            match size {
+                DialogSize::Short { .. } => ui.set_max_width(width),
+                DialogSize::Reading => ui.set_width(width),
+            }
             let top = ui.cursor().top();
             // One line, so that a long title never pushes the content out of the window; it is
             // shown in full on hover.
@@ -117,7 +122,7 @@ pub fn show<S>(
             let below = PART_GAP + action + 2.0 * ui.spacing().item_spacing.y;
             let room = (height - above - below).max(LEAST_BODY);
             let scroll = match size {
-                DialogSize::Short { .. } => ScrollArea::vertical().auto_shrink([false, true]),
+                DialogSize::Short { .. } => ScrollArea::vertical().auto_shrink([true, true]),
                 DialogSize::Reading => ScrollArea::both().auto_shrink([false, false]),
             };
             // An area offers its content the size it had in the last frame; asking for the whole
@@ -169,11 +174,10 @@ mod tests {
     const GAP: f32 = 8.0;
 
     #[test]
-    fn a_short_dialog_is_at_least_420_wide_where_the_window_allows() {
-        let width =
-            |preferred, window| DialogSize::Short { width: preferred }.content_width(window);
+    fn a_short_dialog_is_limited_by_its_own_width_and_the_window() {
+        let width = |greatest, window| DialogSize::Short { width: greatest }.content_width(window);
         assert_eq!(width(440.0, 1280.0), 440.0);
-        assert_eq!(width(200.0, 1280.0), 420.0);
+        assert_eq!(width(200.0, 1280.0), 200.0);
         assert_eq!(width(520.0, 500.0), 500.0 - 2.0 * GAP - 2.0 * PAD);
     }
 

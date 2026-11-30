@@ -31,7 +31,7 @@ impl TextEditState {
 }
 
 /// Shows the editor over the block. The edit is committed as one undo step when focus leaves
-/// the editor or Esc is pressed.
+/// the editor or Esc is pressed. Tab indents.
 pub fn show_editor(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, canvas: Rect) {
     let Some(edit) = state.text_edit.as_mut() else {
         return;
@@ -56,6 +56,8 @@ pub fn show_editor(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, can
         egui::TextEdit::multiline(&mut edit.buffer)
             .font(font)
             .desired_width(rect.width())
+            // Otherwise Tab would move the keyboard to the next widget and end the edit.
+            .lock_focus(true)
             .id(egui::Id::unique(("text_block_editor", edit.id.0))),
     );
     if !edit.focused_once {

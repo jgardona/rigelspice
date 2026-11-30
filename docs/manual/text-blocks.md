@@ -11,6 +11,10 @@ Choose **Text Block** in the component panel and click the canvas. It starts wit
 ready to be replaced. Click elsewhere or press `Esc` to finish. Double-click a block to edit it
 again; drag it to move it.
 
+While you edit, `Tab` indents: it types a tab at the cursor, which is drawn four characters wide.
+`Shift+Tab` removes one tab, or four spaces, from the start of the line. With text selected,
+`Tab` replaces the selection.
+
 ![A text block being edited below a filter, holding a parameter, a transient and an AC command](images/text-block.png)
 
 A circuit can have several blocks. They are added to the netlist from top to bottom, then left to

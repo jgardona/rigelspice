@@ -29,6 +29,8 @@ const BLOCK_TEXT: f32 = 0.95;
 const MARK_TEXT: f32 = 0.7;
 /// The width of a character of a text block, which is in a fixed-width font.
 const BLOCK_CHARACTER: f32 = 0.58;
+/// How many characters wide egui draws a tab.
+const TAB_COLUMNS: usize = 4;
 /// The height of a line of a text block.
 const BLOCK_LINE: f32 = 1.15;
 /// The smallest font of the text block editor, in points, so that what is typed stays readable.
@@ -448,10 +450,11 @@ pub fn draw_label(
 /// Size of a text block in grid units (approximate, used for drawing and hit testing).
 pub fn text_block_size(t: &TextBlock) -> Vec2 {
     let lines = t.text.lines().count().max(1) as f32;
+    let columns = |c| if c == '\t' { TAB_COLUMNS } else { 1 };
     let width = t
         .text
         .lines()
-        .map(|l| l.chars().count())
+        .map(|l| l.chars().map(columns).sum::<usize>())
         .max()
         .unwrap_or(0)
         .max(10) as f32;

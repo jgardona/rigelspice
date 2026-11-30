@@ -1,13 +1,16 @@
-//! US6: editing the drawing; US5: text block keyboard focus.
+//! US6: editing the drawing; US5: text block keyboard focus and typing.
 
 mod common;
 
-use common::fixture;
-use eframe::egui::{Key, Modifiers, vec2};
+use common::{TempDir, fixture};
+use eframe::egui::{self, Key, Modifiers, Rect, vec2};
 use egui_kittest::kittest::Queryable;
+use rigelspice::ui::canvas::symbols::text_block_size;
+use rigelspice::ui::canvas::text_block::TextEditState;
+use rigelspice_core::document::io::{load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
-use rigelspice_core::schematic::ComponentKind;
-use rigelspice_core::schematic::edit::{add_wire, place_component};
+use rigelspice_core::schematic::edit::{add_text_block, add_wire, place_component};
+use rigelspice_core::schematic::{ComponentKind, TextBlockId, TextOrigin};
 
 fn p(x: i32, y: i32) -> GridPoint {
     GridPoint::new(x, y)
@@ -196,4 +199,123 @@ fn edit_menu_entries_exist() {
     ] {
         assert!(f.harness.query_by_label(label).is_some(), "{label}");
     }
+}
+
+// ---------------------------------------------------------------- bug textbox-tab-exits-edit
+
+/// A text block holding `text` at (10, 20).
+fn block(f: &mut common::Fixture, text: &str) -> TextBlockId {
+    let id = f
+        .app_mut()
+        .doc
+        .apply(|s| add_text_block(s, p(10, 20), text, TextOrigin::User));
+    f.frames(2);
+    id
+}
+
+fn block_text(f: &common::Fixture) -> &str {
+    &f.app().doc.schematic.text_blocks[0].text
+}
+
+/// Edits the block, with the cursor before its first character.
+fn edit(f: &mut common::Fixture, id: TextBlockId) {
+    let text = block_text(f).to_owned();
+    f.app_mut().canvas.text_edit = Some(TextEditState::new(id, &text));
+    f.frames(2);
+    // Selecting everything and moving left leaves the cursor at the start.
+    f.key(Key::A, Modifiers::COMMAND);
+    f.key(Key::ArrowLeft, Modifiers::NONE);
+}
+
+/// The text in the open editor.
+#[track_caller]
+fn typed(f: &common::Fixture) -> &str {
+    &f.app()
+        .canvas
+        .text_edit
+        .as_ref()
+        .expect("still editing")
+        .buffer
+}
+
+// Regression (bug textbox-tab-exits-edit).
+#[test]
+fn tab_indents_inside_the_text_block_editor() {
+    let mut f = fixture();
+    let id = block(&mut f, ".control\nop\n.endc");
+    edit(&mut f, id);
+    f.key(Key::ArrowDown, Modifiers::NONE);
+    f.key(Key::Tab, Modifiers::NONE);
+    assert_eq!(typed(&f), ".control\n\top\n.endc");
+    // The cursor stays behind the tab, and the editor keeps the keyboard.
+    f.harness.event(egui::Event::Text("x".to_owned()));
+    f.frames(2);
+    assert_eq!(typed(&f), ".control\n\txop\n.endc");
+    f.key(Key::Tab, Modifiers::SHIFT);
+    assert_eq!(typed(&f), ".control\nxop\n.endc", "Shift+Tab unindents");
+    f.key(Key::Tab, Modifiers::NONE);
+    f.key(Key::Escape, Modifiers::NONE);
+    f.frames(2);
+    assert!(f.app().canvas.text_edit.is_none(), "Esc finishes");
+    assert_eq!(block_text(&f), ".control\nx\top\n.endc");
+    f.key(Key::Z, Modifiers::COMMAND);
+    assert_eq!(block_text(&f), ".control\nop\n.endc", "one undo step");
+}
+
+#[test]
+fn a_tab_is_as_wide_as_four_characters() {
+    let mut f = fixture();
+    block(&mut f, "\t\tlet ir1 = @r1[i]\nop");
+    let tabs = f.app().doc.schematic.text_blocks[0].clone();
+    let mut spaces = tabs.clone();
+    spaces.text = tabs.text.replace('\t', "    ");
+    assert_eq!(text_block_size(&tabs), text_block_size(&spaces));
+}
+
+/// The area and the number of rows of the text drawn as `text`.
+fn drawn(f: &common::Fixture, text: &str) -> (Rect, usize) {
+    fn walk(shape: &egui::Shape, text: &str, found: &mut Option<(Rect, usize)>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, text, found)),
+            egui::Shape::Text(t) if t.galley.text() == text => {
+                *found = Some((shape.visual_bounding_rect(), t.galley.rows.len()));
+            }
+            _ => {}
+        }
+    }
+    let mut found = None;
+    for clipped in &f.harness.output().shapes {
+        walk(&clipped.shape, text, &mut found);
+    }
+    found.unwrap_or_else(|| panic!("`{text}` is not drawn"))
+}
+
+#[test]
+fn an_indented_line_stays_inside_its_block_and_editor() {
+    let mut f = fixture();
+    let line = "\t\t\t\tlet total = ir1 + ir2";
+    let id = block(&mut f, &format!("{line}\nop"));
+    let t = f.app().doc.schematic.text_blocks[0].clone();
+    let size = text_block_size(&t);
+    let right = f.grid_to_screen(t.position).x + size.x * f.app().canvas.view.zoom;
+    let (area, _) = drawn(&f, line);
+    assert!(area.right() <= right, "{area:?} past {right}");
+
+    // The editor does not wrap the line.
+    edit(&mut f, id);
+    let (_, rows) = drawn(&f, &t.text);
+    assert_eq!(rows, 2);
+}
+
+#[test]
+fn tabs_are_saved_and_loaded_unchanged() {
+    let mut f = fixture();
+    let text = ".control\n\top\n\t\tprint all\t; values\n.endc";
+    block(&mut f, text);
+    let dir = TempDir::new("tabs");
+    let path = dir.path().join("tabs.cir");
+    save(&mut f.app_mut().doc, &path).expect("save");
+    let loaded = load(&path).expect("load");
+    assert!(loaded.warnings.is_empty(), "{:?}", loaded.warnings);
+    assert_eq!(loaded.document.schematic.text_blocks[0].text, text);
 }

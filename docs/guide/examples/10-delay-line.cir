@@ -1,0 +1,28 @@
+Delaying a signal
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[36,8],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[36,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[14,6]]}
+*@rigel {"w":[[28,6],[36,6]]}
+*@rigel {"at":[9,6],"l":"sig"}
+*@rigel {"at":[32,6],"l":"delayed"}
+R1 delayed 0 50
+V1 sig 0 PULSE(0 1 1u 10n 10n 1u 4u)
+*@rigel {"at":[4,22],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* ngspice has no delay() function in behavioral sources. A transmission line that ends in its
+* own impedance delays a signal by TD.
+T1 sig 0 delayed 0 Z0=50 TD=250n
+.control
+  tran 5n 4u 0 5n
+  meas tran delay trig v(sig) val=0.5 rise=1 targ v(delayed) val=0.5 rise=1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"area":[140,40,280,80],"p":"rect"}
+*@rigel {"at":[150,40],"p":"text","text":"T1"}
+*@rigel {"at":[150,60],"p":"text","text":"Z0=50, TD=250n"}
+.end

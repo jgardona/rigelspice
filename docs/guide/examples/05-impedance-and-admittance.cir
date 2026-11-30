@@ -1,0 +1,60 @@
+Impedance and admittance
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[26,8],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[61,8],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[20,6],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[54,8],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[4,8],"c":"Vs1","mir":false,"rot":0}
+*@rigel {"at":[38,8],"c":"Vs2","mir":false,"rot":0}
+*@rigel {"at":[12,6],"c":"Vsense1","mir":false,"rot":270}
+*@rigel {"at":[46,6],"c":"Vsense2","mir":false,"rot":270}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[26,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[38,10],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[54,10],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[61,10],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[10,6]]}
+*@rigel {"w":[[14,6],[18,6]]}
+*@rigel {"w":[[22,6],[26,6]]}
+*@rigel {"w":[[38,6],[44,6]]}
+*@rigel {"w":[[48,6],[54,6]]}
+*@rigel {"w":[[54,6],[61,6]]}
+*@rigel {"j":[54,6]}
+*@rigel {"at":[7,6],"l":"s"}
+*@rigel {"at":[16,6],"l":"sp"}
+*@rigel {"at":[24,6],"l":"sm"}
+*@rigel {"at":[41,6],"l":"p"}
+*@rigel {"at":[51,6],"l":"pp"}
+R1 sp sm 1
+R2 pp 0 1
+C1 sm 0 1u
+C2 pp 0 1u
+Vs1 s 0 DC 0 AC 1 0 SIN(0 0 1k 0 0 0)
+Vs2 p 0 DC 0 AC 1 0 SIN(0 0 1k 0 0 0)
+Vsense1 s sp DC 0
+Vsense2 p pp DC 0
+*@rigel {"at":[4,22],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Series model: R1 and C1. Parallel model: R2 and C2.
+.control
+  ac lin 100 1k 100k
+  set acplot = $curplot
+  let zs = v(sp)/i(vsense1)
+  let yp = i(vsense2)/v(pp)
+  * The results are real numbers: put them in a plot of their own.
+  setplot new
+  set curplotname = impedance
+  let freq = real({$acplot}.frequency)
+  let rs = real({$acplot}.zs)
+  let cs = -1/(2*pi*freq*imag({$acplot}.zs))
+  let rp = 1/real({$acplot}.yp)
+  let cp = imag({$acplot}.yp)/(2*pi*freq)
+  setscale freq
+  print rs[0] cs[0] rp[0] cp[0]
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[100,130],"p":"text","text":"series model"}
+*@rigel {"at":[440,130],"p":"text","text":"parallel model"}
+.end

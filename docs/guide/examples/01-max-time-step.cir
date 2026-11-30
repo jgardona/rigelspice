@@ -1,0 +1,25 @@
+Maximum time step
+*@rigel {"format":"rigelspice","version":2}
+*@rigel {"at":[20,8],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[20,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[20,6]]}
+*@rigel {"at":[12,6],"l":"sig"}
+R1 sig 0 1k
+V1 sig 0 DC 0 AC 0 0 SIN(0 1 1meg 0 0 0)
+*@rigel {"at":[4,22],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* A 1 MHz sine simulated with a coarse and with a limited time step.
+.control
+  * tran <step> <stop>: ngspice chooses the internal steps itself.
+  tran 200n 3u
+  print length(time)
+  * tran <step> <stop> <start> <maximum step>: the fourth value limits them.
+  tran 200n 3u 0 2n
+  print length(time)
+  quit
+.endc
+*@rigel {"text_end":1}
+.end

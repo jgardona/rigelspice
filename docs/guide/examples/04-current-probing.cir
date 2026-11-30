@@ -1,0 +1,49 @@
+Probing currents
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[36,10],"c":"I1","mir":false,"rot":180}
+*@rigel {"at":[16,12],"c":"M1","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[44,10],"c":"RL","mir":false,"rot":90}
+*@rigel {"at":[16,6],"c":"Vd","mir":false,"rot":0}
+*@rigel {"at":[26,8],"c":"Vdd","mir":false,"rot":0}
+*@rigel {"at":[4,12],"c":"Vg","mir":false,"rot":0}
+*@rigel {"at":[26,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[36,12],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[44,12],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[4,14],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[16,14],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[4,10],[9,10],[9,12],[14,12]]}
+*@rigel {"w":[[16,8],[16,10]]}
+*@rigel {"w":[[16,4],[26,4],[26,6]]}
+*@rigel {"w":[[36,8],[44,8]]}
+*@rigel {"at":[6,10],"l":"gate"}
+*@rigel {"at":[16,9],"l":"drain"}
+*@rigel {"at":[21,4],"l":"vdd"}
+*@rigel {"at":[40,8],"l":"load"}
+RL load 0 1k
+Vd vdd drain DC 0
+Vdd vdd 0 DC 10
+Vg gate 0 DC 0
+I1 0 load DC 1m
+M1 drain gate 0 0 nm
+*@rigel {"at":[4,26],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Three ways to read the drain current of a MOSFET, and the current of a current source.
+.model nm nmos(vto=2 kp=0.1)
+* A 0 V voltage source in series works as an ammeter.
+* A tighter tolerance: with the default one the two readings differ by up to 0.1 percent.
+.options reltol=1e-6
+.control
+  * ngspice saves the values inside a device only when asked, before the analysis.
+  save all @m1[id] @i1[current]
+  dc Vg 0 5 0.05
+  let id_ammeter = i(vd)
+  let id_device = @m1[id]
+  let i1_current = @i1[current]
+  meas dc ia find id_ammeter at=4
+  meas dc id find id_device at=4
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[190,140],"p":"text","text":"Vd is the ammeter"}
+.end

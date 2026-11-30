@@ -1,0 +1,52 @@
+Closed loop and loop gain
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[16,12],"c":"Berror","mir":false,"rot":0}
+*@rigel {"at":[44,12],"c":"RL","mir":false,"rot":90}
+*@rigel {"at":[30,22],"c":"V2","mir":false,"rot":270}
+*@rigel {"at":[4,8],"c":"Vref","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[16,14],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[44,14],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[10,6]]}
+*@rigel {"w":[[16,10],[26,10]]}
+*@rigel {"w":[[36,10],[44,10]]}
+*@rigel {"w":[[44,10],[52,10]]}
+*@rigel {"w":[[52,10],[52,22],[32,22]]}
+*@rigel {"w":[[28,22],[10,22]]}
+*@rigel {"j":[44,10]}
+*@rigel {"at":[10,6],"l":"ref"}
+*@rigel {"at":[21,10],"l":"err"}
+*@rigel {"at":[49,10],"l":"out"}
+*@rigel {"at":[14,22],"l":"fb"}
+RL out 0 1k
+V2 fb out DC 0 AC 1 0 SIN(0 0 1k 0 0 0)
+Vref ref 0 DC 1
+Berror err 0 V=v(ref)-v(fb)
+*@rigel {"at":[4,34],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* A plant 1/(s+1) with unit feedback. V2 injects the test signal into the loop.
+A1 err out plant
+.model plant s_xfer(num_coeff=[1] den_coeff=[1 1] int_ic=[0] denormalized_freq=1.0)
+.control
+  * Step response of the closed loop.
+  tran 10m 5 uic
+  meas tran final find v(out) at=5
+  * Loop gain.
+  ac dec 100 0.001 100
+  let loopgain = -v(out)/v(fb)
+  let mag = abs(loopgain)
+  let phase_deg = 180/pi*cph(loopgain)
+  * At 1 rad/s, which is 0.1591549 Hz.
+  meas ac gain find mag at=0.1591549
+  meas ac angle find phase_deg at=0.1591549
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"area":[260,80,360,120],"p":"rect"}
+*@rigel {"at":[270,80],"p":"text","text":"A1  plant"}
+*@rigel {"at":[270,100],"p":"text","text":"1/(s+1)"}
+*@rigel {"a":[100,60],"b":[140,100],"head":[10,4],"p":"arrow","pen":{"style":"dash"}}
+*@rigel {"a":[100,220],"b":[140,150],"head":[10,4],"p":"arrow","pen":{"style":"dash"}}
+*@rigel {"at":[10,170],"p":"text","text":"read by Berror"}
+.end

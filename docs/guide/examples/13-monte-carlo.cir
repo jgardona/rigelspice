@@ -1,0 +1,48 @@
+Monte Carlo
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[14,8],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[14,16],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[4,12],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,14],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[14,18],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[4,10],[4,6],[14,6]]}
+*@rigel {"w":[[14,10],[14,14]]}
+*@rigel {"w":[[14,12],[20,12]]}
+*@rigel {"j":[14,12]}
+*@rigel {"at":[9,6],"l":"x"}
+*@rigel {"at":[20,12],"l":"mid"}
+R1 x mid 1k
+R2 mid 0 1k
+V1 x 0 DC 1
+*@rigel {"at":[4,30],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* A divider with two resistors of 1 percent tolerance, drawn 200 times.
+.control
+  * A fixed seed repeats the same draws; change it to get others.
+  set rndseed = 5
+  setplot new
+  set curplotname = montecarlo
+  set result = $curplot
+  let run = vector(200)
+  let vmid = vector(200)
+  setscale run
+  let n = 0
+  while n < 200
+    * sunif(0) is uniform between -1 and 1.
+    alter R1 = 1000*(1 + 0.01*sunif(0))
+    alter R2 = 1000*(1 + 0.01*sunif(0))
+    op
+    set sample = $&v(mid)
+    destroy $curplot
+    setplot $result
+    let vmid[n] = $sample
+    let n = n + 1
+  end
+  unlet n
+  print vecmin(vmid) vecmax(vmid) mean(vmid)
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[180,60],"p":"text","text":"1 % tolerance"}
+.end

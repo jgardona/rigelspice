@@ -1,0 +1,36 @@
+One source for AC and transient analysis
+*@rigel {"format":"rigelspice","version":2}
+*@rigel {"at":[33,8],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[19,6],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[27,6],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[11,6],"c":"Rser","mir":false,"rot":0}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[33,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[9,6]]}
+*@rigel {"w":[[13,6],[17,6]]}
+*@rigel {"w":[[21,6],[25,6]]}
+*@rigel {"w":[[29,6],[33,6]]}
+*@rigel {"at":[6,6],"l":"in"}
+*@rigel {"at":[15,6],"l":"l"}
+*@rigel {"at":[23,6],"l":"lp"}
+*@rigel {"at":[31,6],"l":"out"}
+R1 lp out 1k
+Rser in l 0.2
+C1 out 0 100n
+L1 l lp 1u
+V1 in 0 DC 0 AC 1 0 SIN(0 1 1k 0 0 0)
+*@rigel {"at":[4,22],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* The source has a DC value, an AC magnitude and a transient waveform.
+* An inductor takes no series resistance parameter in ngspice: add a resistor.
+.control
+  tran 10u 3m 0 1u
+  ac dec 50 10 100k
+  * The -3 dB frequency of the low-pass filter.
+  meas ac f3db when vdb(out)=-3.0103
+  quit
+.endc
+*@rigel {"text_end":1}
+.end

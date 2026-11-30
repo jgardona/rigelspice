@@ -1,0 +1,58 @@
+Comparator, time and a logic diagram
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[44,8],"c":"Bcmp","mir":false,"rot":0}
+*@rigel {"at":[44,22],"c":"Bstep","mir":false,"rot":0}
+*@rigel {"at":[14,22],"c":"Btime","mir":false,"rot":0}
+*@rigel {"at":[66,8],"c":"RL","mir":false,"rot":90}
+*@rigel {"at":[66,22],"c":"RLs","mir":false,"rot":90}
+*@rigel {"at":[28,22],"c":"RLt","mir":false,"rot":90}
+*@rigel {"at":[14,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[30,8],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[4,8],"c":"Vdd","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[14,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[30,10],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[44,10],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[66,10],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[14,24],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[28,24],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"at":[44,24],"c":"#gnd8","mir":false,"rot":0}
+*@rigel {"at":[66,24],"c":"#gnd9","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[4,4]]}
+*@rigel {"w":[[14,6],[14,4]]}
+*@rigel {"w":[[30,6],[30,4]]}
+*@rigel {"w":[[44,6],[66,6]]}
+*@rigel {"w":[[14,20],[28,20]]}
+*@rigel {"w":[[44,20],[66,20]]}
+*@rigel {"at":[4,4],"l":"vdd"}
+*@rigel {"at":[14,4],"l":"pos"}
+*@rigel {"at":[30,4],"l":"neg"}
+*@rigel {"at":[55,6],"l":"out"}
+*@rigel {"at":[21,20],"l":"etime"}
+*@rigel {"at":[55,20],"l":"late"}
+RL out 0 1k
+RLs late 0 1k
+RLt etime 0 1k
+V1 pos 0 DC 0.5 AC 0 0 SIN(0.5 0.3 10k 0 0 0)
+V2 neg 0 PULSE(0 1 0 5u 5u 1n 10u)
+Vdd vdd 0 DC 5
+Bcmp out 0 V=v(pos) > v(neg) ? v(vdd) : 0
+Bstep late 0 V=u(time - 50u)
+Btime etime 0 V=time
+*@rigel {"at":[4,36],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* A behavioral source compares a sine with a triangle.
+* The simulation time as a voltage, and a step at 50 us.
+.control
+  tran 0.1u 100u 0 50n
+  * Offsets stack logic signals above each other.
+  let logic_out = v(out)/5 + 2.4
+  let logic_late = v(late) + 1.2
+  meas tran high max v(out)
+  meas tran at70 find v(etime) at=70u
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[340,130],"p":"text","text":"Bcmp reads V(pos), V(neg) and V(vdd)"}
+.end

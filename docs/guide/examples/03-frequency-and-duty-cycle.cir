@@ -1,0 +1,40 @@
+Frequency and duty cycle
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[20,8],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[54,8],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[38,8],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[20,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[38,10],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[54,10],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[20,6]]}
+*@rigel {"w":[[38,6],[54,6]]}
+*@rigel {"at":[12,6],"l":"sq"}
+*@rigel {"at":[46,6],"l":"sig"}
+R1 sq 0 1k
+R2 sig 0 1k
+V1 sq 0 DC 0 PULSE(0 1 0 {tedge} {tedge} {duty/fsw-tedge} {1/fsw})
+V2 sig 0 DC 0.5 AC 0 0 SIN(0.5 0.3 {fsig} 0 0 0)
+*@rigel {"at":[4,22],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* The frequency and the duty cycle of the sources come from parameters.
+.param fsw=100k duty=0.25 tedge=10n fsig=10k
+.control
+  tran 50n 200u 0 50n
+  meas tran hightime trig v(sq) val=0.5 rise=2 targ v(sq) val=0.5 fall=2
+  meas tran period trig v(sq) val=0.5 rise=2 targ v(sq) val=0.5 rise=3
+  meas tran sineperiod trig v(sig) val=0.5 fall=1 targ v(sig) val=0.5 fall=2
+  * The same circuit again with another duty cycle.
+  alterparam duty=0.7
+  reset
+  tran 50n 200u 0 50n
+  meas tran hightime70 trig v(sq) val=0.5 rise=2 targ v(sq) val=0.5 fall=2
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[20,130],"p":"text","text":"period = 1/fsw"}
+*@rigel {"at":[20,150],"p":"text","text":"width = duty/fsw - tedge"}
+*@rigel {"at":[360,130],"p":"text","text":"frequency = fsig"}
+.end

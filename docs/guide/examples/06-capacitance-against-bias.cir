@@ -1,0 +1,44 @@
+Capacitance against DC bias
+*@rigel {"format":"rigelspice","version":2}
+*@rigel {"at":[20,8],"c":"D1","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[12,6],"c":"Vsense","mir":false,"rot":270}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[20,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[10,6]]}
+*@rigel {"w":[[14,6],[20,6]]}
+*@rigel {"at":[7,6],"l":"a"}
+*@rigel {"at":[17,6],"l":"k"}
+V1 a 0 DC 0 AC 1 0 SIN(0 0 1k 0 0 0)
+Vsense a k DC 0
+D1 0 k dm
+*@rigel {"at":[4,22],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* The junction capacitance of a diode from 0 V to 20 V reverse voltage, at 1 MHz.
+.model dm D(cjo=10p vj=0.7 m=0.5 is=1e-14)
+.control
+  setplot new
+  set curplotname = cv
+  set result = $curplot
+  let bias = vector(21)
+  let cap_pf = vector(21)
+  setscale bias
+  let n = 0
+  while n < 21
+    alter V1 dc = $&n
+    ac lin 1 1meg 1meg
+    * In picofarads, which are easier to read on an axis.
+    let value = 1e12*imag(i(vsense)/v(a))/(2*pi*1meg)
+    set sample = $&value
+    destroy $curplot
+    setplot $result
+    let cap_pf[n] = $sample
+    let n = n + 1
+  end
+  unlet n
+  print cap_pf[0] cap_pf[10] cap_pf[20]
+  quit
+.endc
+*@rigel {"text_end":1}
+.end

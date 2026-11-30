@@ -1,0 +1,56 @@
+Phasors
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,18],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[50,8],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[16,8],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[42,6],"c":"Rsmall","mir":false,"rot":0}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[22,8],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[32,16],"c":"Vc","mir":false,"rot":270}
+*@rigel {"at":[32,6],"c":"Vl","mir":false,"rot":270}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[16,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[22,10],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[50,10],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[42,20],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[16,6]]}
+*@rigel {"w":[[22,6],[26,6]]}
+*@rigel {"w":[[26,6],[30,6]]}
+*@rigel {"w":[[26,6],[26,16],[30,16]]}
+*@rigel {"w":[[34,6],[40,6]]}
+*@rigel {"w":[[44,6],[50,6]]}
+*@rigel {"w":[[34,16],[42,16]]}
+*@rigel {"j":[26,6]}
+*@rigel {"at":[10,6],"l":"vn"}
+*@rigel {"at":[24,6],"l":"z"}
+*@rigel {"at":[37,6],"l":"l"}
+*@rigel {"at":[47,6],"l":"l2"}
+*@rigel {"at":[38,16],"l":"c"}
+R1 vn 0 1k
+Rsmall l l2 1u
+C1 c 0 {1/(6.283185307*f0*x)}
+L1 l2 0 {x/(6.283185307*f0)}
+V1 vn 0 DC 0 AC 1 45 SIN(0 0 1k 0 0 0)
+V2 z 0 DC 0 AC 1 0 SIN(0 0 1k 0 0 0)
+Vc z c DC 0
+Vl z l DC 0
+*@rigel {"at":[4,32],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* An AC source takes a magnitude and a phase in degrees. At one frequency an inductor and a
+* capacitor stand for the reactances +jX and -jX.
+.param x=2 f0=1
+.control
+  ac lin 1 1 1
+  let magnitude = abs(v(vn))
+  let angle = 180/pi*cph(v(vn))
+  let zl = v(z)/i(vl)
+  let zc = v(z)/i(vc)
+  print magnitude angle zl zc
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[20,130],"p":"text","text":"phase 45 degrees"}
+*@rigel {"at":[540,50],"p":"text","text":"+jX"}
+*@rigel {"at":[360,180],"p":"text","text":"-jX"}
+.end

@@ -1,0 +1,44 @@
+Laplace transfer functions
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[26,12],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[48,8],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[4,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[4,10],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[48,10],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[26,14],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[4,6],[12,6]]}
+*@rigel {"w":[[22,6],[26,6]]}
+*@rigel {"w":[[26,6],[30,6]]}
+*@rigel {"w":[[26,6],[26,10]]}
+*@rigel {"w":[[40,6],[48,6]]}
+*@rigel {"j":[26,6]}
+*@rigel {"at":[8,6],"l":"input"}
+*@rigel {"at":[24,6],"l":"out2"}
+*@rigel {"at":[44,6],"l":"out4"}
+R1 out2 0 1k
+R2 out4 0 1k
+V1 input 0 DC 0 AC 1 PULSE(0 1 0 1m 1m 12.5 25)
+*@rigel {"at":[4,26],"text_begin":1}
+* SPDX-License-Identifier: GPL-3.0-only
+* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* A second-order low-pass, and two of them in series, as XSPICE s_xfer models.
+* Coefficients are written from the highest power of s to the constant.
+.param w=1 z=0.7
+A1 input out2 second
+A2 out2 out4 second
+.model second s_xfer(num_coeff=[{w*w}] den_coeff=[1 {2*z*w} {w*w}] int_ic=[0 0]
++ denormalized_freq=1.0)
+.control
+  tran 10m 25 0 10m
+  meas tran peak max v(out2)
+  ac dec 50 0.001 10
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"area":[120,40,220,80],"p":"rect"}
+*@rigel {"at":[130,40],"p":"text","text":"A1"}
+*@rigel {"at":[130,60],"p":"text","text":"s_{_}xfer"}
+*@rigel {"area":[300,40,400,80],"p":"rect"}
+*@rigel {"at":[310,40],"p":"text","text":"A2"}
+*@rigel {"at":[310,60],"p":"text","text":"s_{_}xfer"}
+.end

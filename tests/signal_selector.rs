@@ -3,8 +3,9 @@
 mod common;
 
 use common::{
-    Fixture, fixture, fixture_with_settings, fixture_with_size, open_signals, signal_row,
-    signals_button, simulate, success, toggle_signal, tran_results,
+    Fixture, draw_labeled, drawn_texts, fixture, fixture_with_settings, fixture_with_size,
+    label_right_node, open_signals, signal_row, signals_button, simulate, success, toggle_signal,
+    tran_results, transient,
 };
 use eframe::egui::accesskit::{Role, Toggled};
 use eframe::egui::{self, Key, Modifiers, Order, Rect};
@@ -801,4 +802,146 @@ fn run_works_with_the_list_open() {
     assert_eq!(f.sim.runs(), 2);
     assert!(list_open(&f));
     assert!(!checked(&f, "v(n4)"));
+}
+
+// --- Spec 011: only signals of labeled nodes -------------------------------------------------
+
+/// A voltage of the labeled node, one of the unlabeled one, one inside a subcircuit and a
+/// current; the unlabeled voltage comes first.
+fn with_unlabeled() -> ResultSet {
+    transient(&[
+        ("v(n001)", Quantity::Voltage),
+        ("v(vin)", Quantity::Voltage),
+        ("v(x1.m)", Quantity::Voltage),
+        ("i(v1)", Quantity::Current),
+        ("i(e.x1.e1)", Quantity::Current),
+    ])
+}
+
+/// The application showing `results` of the drawing with one labeled node.
+fn showing_labeled(results: ResultSet) -> Fixture {
+    let mut f = fixture();
+    draw_labeled(&mut f);
+    simulate(&mut f, results);
+    f
+}
+
+#[test]
+fn the_list_leaves_out_unlabeled_voltages() {
+    let mut f = showing_labeled(with_unlabeled());
+    assert!(has_button(&f, "Signals 1/2"));
+    assert_eq!(displayed(&f), ["v(vin)"], "the default is a listed signal");
+    open_signals(&mut f);
+    for name in ["v(vin)", "i(v1)"] {
+        assert!(listed(&f, name), "{name}");
+    }
+    for name in ["v(n001)", "v(x1.m)", "i(e.x1.e1)"] {
+        assert!(!listed(&f, name), "{name}");
+    }
+    click_in_list(&mut f, "Show listed");
+    assert_eq!(displayed(&f), ["v(vin)", "i(v1)"]);
+}
+
+#[test]
+fn a_label_lists_its_voltage_and_a_removed_one_drops_it() {
+    let mut f = fixture();
+    draw_labeled(&mut f);
+    label_right_node(&mut f, "mid");
+    let named = transient(&[("v(vin)", Quantity::Voltage), ("v(mid)", Quantity::Voltage)]);
+    simulate(&mut f, named);
+    assert!(has_button(&f, "Signals 1/2"));
+    f.app_mut().plot.selected.show("v(mid)");
+    f.frames(2);
+    // Without the label the node gets a generated name again.
+    f.app_mut().doc.apply(|s| {
+        s.labels.pop();
+    });
+    let unnamed = transient(&[
+        ("v(vin)", Quantity::Voltage),
+        ("v(n001)", Quantity::Voltage),
+    ]);
+    simulate(&mut f, unnamed);
+    assert!(has_button(&f, "Signals 1/1"));
+    assert_eq!(displayed(&f), ["v(vin)"]);
+}
+
+#[test]
+fn the_list_follows_the_circuit_as_it_was_simulated() {
+    let mut f = showing_labeled(with_unlabeled());
+    // A label added after the run changes nothing until the next one.
+    label_right_node(&mut f, "n001");
+    f.frames(4);
+    assert!(has_button(&f, "Signals 1/2"));
+    simulate(&mut f, with_unlabeled());
+    // Now `n001` is a label, whatever it looks like.
+    assert!(has_button(&f, "Signals 1/3"));
+}
+
+/// An operating point whose first signal is that of `first`, as ngspice orders it.
+fn operating_point_of(first: &str, others: &[(&str, Quantity)]) -> ResultSet {
+    ResultSet {
+        plots: vec![PlotData {
+            name: "Operating Point".into(),
+            analysis: AnalysisKind::Op,
+            scale: vector(first, Quantity::Voltage, vec![1.0]),
+            vectors: others
+                .iter()
+                .map(|(name, quantity)| vector(name, quantity.clone(), vec![0.5]))
+                .collect(),
+        }],
+    }
+}
+
+fn drawn(f: &Fixture, name: &str) -> bool {
+    drawn_texts(f).iter().any(|(t, _)| t == name)
+}
+
+#[test]
+fn the_operating_point_table_leaves_out_what_the_list_leaves_out() {
+    let f = showing_labeled(operating_point_of(
+        "v(n001)",
+        &[
+            ("v(vin)", Quantity::Voltage),
+            ("v(x1.m)", Quantity::Voltage),
+            ("i(v1)", Quantity::Current),
+            ("i(e.x1.e1)", Quantity::Current),
+        ],
+    ));
+    for name in ["v(vin)", "i(v1)"] {
+        assert!(drawn(&f, name), "{name}: {:?}", drawn_texts(&f));
+    }
+    for name in ["v(n001)", "v(x1.m)", "i(e.x1.e1)"] {
+        assert!(!drawn(&f, name), "{name}");
+    }
+}
+
+#[test]
+fn an_operating_point_without_anything_to_show_says_what_to_do() {
+    let f = showing_labeled(operating_point_of("v(n001)", &[]));
+    assert!(!drawn(&f, "v(n001)"));
+    let hint = "No signal to show: give the nodes labels and run again.";
+    assert!(drawn(&f, hint), "{:?}", drawn_texts(&f));
+}
+
+#[test]
+fn every_signal_of_a_script_is_listed() {
+    let notype = || Quantity::Other("notype".into());
+    let mut f = showing_labeled(transient(&[
+        ("v(n001)", Quantity::Voltage),
+        ("v(vin)", Quantity::Voltage),
+        ("first_drop", notype()),
+        // What ngspice calls `let copy = v(n001)` and `let cur = i(v1)`.
+        ("v(copy)", Quantity::Voltage),
+        ("i(cur)", Quantity::Current),
+    ]));
+    assert!(has_button(&f, "Signals 1/4"));
+    open_signals(&mut f);
+    for name in ["v(vin)", "v(copy)", "i(cur)", "first_drop"] {
+        assert!(listed(&f, name), "{name}");
+    }
+    assert!(!listed(&f, "v(n001)"));
+    signal_row(&f, "first_drop").click_accesskit();
+    f.frames(3);
+    assert!(checked(&f, "first_drop"));
+    assert_eq!(displayed(&f), ["v(vin)", "first_drop"]);
 }

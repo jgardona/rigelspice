@@ -17,11 +17,12 @@ use rigelspice::platform::file_dialogs::{ExportKind, FileDialogs};
 use rigelspice::platform::web_browser::{BrowserError, WebBrowser};
 use rigelspice::settings::Settings;
 use rigelspice_core::geometry::{GridPoint, Orientation};
-use rigelspice_core::schematic::edit::{add_text_block, place_component};
-use rigelspice_core::schematic::{ComponentKind, TextOrigin};
+use rigelspice_core::schematic::edit::{add_label, add_text_block, place_component};
+use rigelspice_core::schematic::{ComponentKind, NodeName, TextOrigin};
 use rigelspice_core::sim::rawfile::read_raw;
 use rigelspice_core::sim::{
-    ResultSet, RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator,
+    AnalysisKind, PlotData, Quantity, ResultSet, RunHandle, RunOutput, RunRequest, RunStatus,
+    SimError, Simulator, Vector, VectorData,
 };
 
 /// A simulator whose runs follow a script: each `start` takes the next script, and each `poll`
@@ -345,6 +346,58 @@ pub fn simulate(f: &mut Fixture, results: ResultSet) {
         f.harness.get_by_label("Run anyway").click();
     }
     f.frames(4);
+}
+
+/// Draws one resistor whose left node is labeled `Vin`, so that its right node gets the generated
+/// name `n001`, with an analysis in a text block.
+pub fn draw_labeled(f: &mut Fixture) {
+    f.app_mut().doc.apply(|s| {
+        place_component(
+            s,
+            ComponentKind::Resistor,
+            GridPoint::new(0, 0),
+            Orientation::default(),
+        );
+        add_label(s, GridPoint::new(-2, 0), NodeName::new("Vin").unwrap());
+        add_text_block(
+            s,
+            GridPoint::new(0, 8),
+            ".tran 10u 5m uic",
+            TextOrigin::User,
+        );
+    });
+}
+
+/// Labels the right node of the resistor of [`draw_labeled`].
+pub fn label_right_node(f: &mut Fixture, name: &str) {
+    f.app_mut().doc.apply(|s| {
+        add_label(s, GridPoint::new(2, 0), NodeName::new(name).unwrap());
+    });
+}
+
+/// A transient result with the signals `names`, each of its quantity.
+pub fn transient(names: &[(&str, Quantity)]) -> ResultSet {
+    let vector = |name: &str, quantity, level: f64| Vector {
+        name: name.into(),
+        quantity,
+        data: VectorData::Real(vec![0.0, level, 0.0]),
+    };
+    ResultSet {
+        plots: vec![PlotData {
+            name: "Transient Analysis".into(),
+            analysis: AnalysisKind::Transient,
+            scale: Vector {
+                name: "time".into(),
+                quantity: Quantity::Time,
+                data: VectorData::Real(vec![0.0, 1e-3, 2e-3]),
+            },
+            vectors: names
+                .iter()
+                .zip(1..)
+                .map(|((name, quantity), i)| vector(name, quantity.clone(), f64::from(i)))
+                .collect(),
+        }],
+    }
 }
 
 /// The button of the plot header that opens the signal list.

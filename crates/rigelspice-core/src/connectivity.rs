@@ -21,6 +21,9 @@ pub struct Net {
     pub name: String,
     /// `true` for the ground net.
     pub is_ground: bool,
+    /// `true` when the name was made up because the net has no label; `false` for ground and
+    /// labeled nets.
+    pub generated: bool,
     /// Every grid point of the net (sorted).
     pub points: Vec<GridPoint>,
     /// Terminals on the net as (component, terminal index).
@@ -222,12 +225,12 @@ impl Connectivity {
                     at: g.points[0],
                 });
             }
-            let (name, is_ground) = if g.ground {
-                ("0".to_owned(), true)
+            let (name, is_ground, generated) = if g.ground {
+                ("0".to_owned(), true, false)
             } else if let Some(label) = g.labels.first() {
-                (label.clone(), false)
+                (label.clone(), false, false)
             } else {
-                (next_name(&mut taken), false)
+                (next_name(&mut taken), false, true)
             };
             let net_index = conn.nets.len();
             for &t in &g.terminals {
@@ -240,6 +243,7 @@ impl Connectivity {
             conn.nets.push(Net {
                 name,
                 is_ground,
+                generated,
                 points: g.points,
                 terminals: g.terminals,
             });
@@ -450,5 +454,27 @@ mod tests {
         let c = build(&s);
         assert_eq!(c.terminal_net(r, 0).unwrap().terminals.len(), 1);
         assert_ne!(c.terminal_name(r, 0), c.terminal_name(r, 1));
+    }
+
+    #[test]
+    fn only_a_net_without_a_label_has_a_generated_name() {
+        let mut s = Schematic::default();
+        let kind = ComponentKind::Resistor;
+        place_component(&mut s, kind, p(0, 0), Orientation::default());
+        let r2 = place_component(&mut s, kind, p(10, 0), Orientation::default());
+        add_label(&mut s, p(-2, 0), NodeName::new("n001").unwrap());
+        let right = s.component(r2).unwrap().terminal_points()[1];
+        place_component(&mut s, ComponentKind::Ground, right, Orientation::default());
+        let nets = build(&s).nets;
+        let kinds: Vec<(&str, bool, bool)> = nets
+            .iter()
+            .map(|n| (n.name.as_str(), n.is_ground, n.generated))
+            .collect();
+        // A label keeps its name even when it looks like a generated one.
+        assert!(kinds.contains(&("n001", false, false)), "{kinds:?}");
+        assert!(kinds.contains(&("0", true, false)), "{kinds:?}");
+        assert!(kinds.contains(&("n002", false, true)), "{kinds:?}");
+        assert!(kinds.contains(&("n003", false, true)), "{kinds:?}");
+        assert_eq!(kinds.len(), 4, "{kinds:?}");
     }
 }

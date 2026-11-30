@@ -15,6 +15,7 @@ use rigelspice_core::netlist::writer::text_tokens;
 use rigelspice_core::netlist::{generate, generate_lenient};
 use rigelspice_core::painting::draft::PaintingTool;
 use rigelspice_core::schematic::edit::{self, ClipboardContent};
+use rigelspice_core::signal::unlabeled::UnlabeledNodes;
 use rigelspice_core::sim::{RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
 
 use crate::identity;
@@ -96,6 +97,8 @@ pub struct RigelApp {
     run: Option<Box<dyn RunHandle>>,
     /// The netlist given to the running or last simulation.
     run_netlist: String,
+    /// The nodes of that netlist that the user did not name.
+    run_unlabeled: UnlabeledNodes,
     /// The image export under way, and where the picture of the screen arrives.
     image_export: Option<ImageExport>,
     screenshot: Arc<Mutex<Option<Arc<ColorImage>>>>,
@@ -135,6 +138,7 @@ impl RigelApp {
             applied_theme: None,
             run: None,
             run_netlist: String::new(),
+            run_unlabeled: UnlabeledNodes::default(),
             image_export: None,
             screenshot: Arc::default(),
             title: String::new(),
@@ -358,10 +362,17 @@ impl RigelApp {
         };
         match handle.poll() {
             RunStatus::Running => ctx.request_repaint_after(Duration::from_millis(50)),
-            RunStatus::Succeeded(out) => {
+            RunStatus::Succeeded(mut out) => {
+                // Dropping the handle gives up its share of the output, which can then be
+                // changed without copying it.
                 self.run = None;
+                // Voltages of unlabeled nodes and currents inside subcircuits are not offered
+                // anywhere (spec 011).
+                let results = Arc::make_mut(&mut out).results.as_mut();
+                let hidden = results.map(|r| self.run_unlabeled.remove_from(r));
                 if let Some(results) = &out.results {
                     self.plot.on_new_results(results);
+                    self.plot.set_hidden(hidden.unwrap_or_default());
                     self.plot
                         .name_sweeps(results, &dc_sweep_sources(&self.run_netlist));
                     self.last_success = Some(Arc::clone(&out));
@@ -619,6 +630,7 @@ impl RigelApp {
             ngspice_path: self.settings.ngspice_path.clone(),
         };
         self.run_netlist.clone_from(&request.netlist);
+        self.run_unlabeled = UnlabeledNodes::of(&netlist);
         match self.simulator.start(request) {
             Ok(handle) => {
                 self.run = Some(handle);

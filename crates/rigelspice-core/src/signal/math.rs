@@ -48,6 +48,25 @@ pub enum MathError {
         /// Where it starts.
         position: usize,
     },
+    /// The signal is the voltage of a node without a label, so it is not offered.
+    #[error("cannot use '{name}' at position {position}: the node needs a label")]
+    UnlabeledNode {
+        /// The name as written.
+        name: String,
+        /// Where it starts.
+        position: usize,
+    },
+    /// The signal is inside a subcircuit or device, so only a script reaches it.
+    #[error(
+        "cannot use '{name}' at position {position}: it is inside a subcircuit or device; copy \
+         it in a script to use it"
+    )]
+    Inside {
+        /// The name as written.
+        name: String,
+        /// Where it starts.
+        position: usize,
+    },
     /// Longer or more deeply nested than can be evaluated.
     #[error("the expression is too long")]
     TooLong,
@@ -296,7 +315,7 @@ impl Parser {
 }
 
 /// A name as it is compared: without spaces and without regard to case.
-fn normalized(name: &str) -> String {
+pub(super) fn normalized(name: &str) -> String {
     name.chars()
         .filter(|c| !c.is_whitespace())
         .map(|c| c.to_ascii_lowercase())
@@ -747,6 +766,31 @@ mod tests {
         assert_eq!(unknown.evaluate(&plot()).map(|_| ()), Err(expected));
         // The independent variable is not a signal.
         assert!(Expression::parse("time").unwrap().unit(&plot()).is_err());
+    }
+
+    #[test]
+    fn an_unlabeled_node_is_named_with_what_it_needs() {
+        let error = MathError::UnlabeledNode {
+            name: "v(n001)".into(),
+            position: 10,
+        };
+        assert_eq!(
+            error.to_string(),
+            "cannot use 'v(n001)' at position 10: the node needs a label"
+        );
+    }
+
+    #[test]
+    fn a_signal_inside_a_part_is_named_with_the_way_to_use_it() {
+        let error = MathError::Inside {
+            name: "i(e.x1.e1)".into(),
+            position: 1,
+        };
+        assert_eq!(
+            error.to_string(),
+            "cannot use 'i(e.x1.e1)' at position 1: it is inside a subcircuit or device; copy it \
+             in a script to use it"
+        );
     }
 
     #[test]

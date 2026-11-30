@@ -14,7 +14,8 @@ cursors, measurements and export. **Edit** and **Remove** change the list.
 
 You can use:
 
-- signals of the results, such as `v(out)` or `i(v1)`; put unusual names in double quotes
+- signals that the [signal list](plot-pane.md#which-signals-are-listed) offers, such as `v(out)` or
+  `i(v1)`; put unusual names in double quotes
 - numbers with SPICE suffixes, such as `1k` or `4.7u`
 - `+`, `-`, `*`, `/`, parentheses and `abs( )`
 
@@ -28,6 +29,12 @@ Volts times amperes give watts, volts divided by amperes give ohms. For AC resul
 is complex. Division by zero leaves a gap. A mistake in the expression is explained in the dialog,
 with its position. A math signal whose sources are missing from a new result is listed as
 unavailable.
+
+What the signal list does not offer cannot be used, and the dialog says what to do. For a node
+without a label: “cannot use 'v(n001)' at position 1: the node needs a label”. For a voltage or
+current inside a subcircuit or device: “cannot use 'i(e.x1.e1)' at position 1: it is inside a
+subcircuit or device; copy it in a script to use it”. If you remove a label that a math signal
+uses, the signal is unavailable after the next run, until the node has its label again.
 
 ## Spectrum
 

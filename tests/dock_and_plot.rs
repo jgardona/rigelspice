@@ -183,7 +183,7 @@ fn dc_results(plots: usize) -> ResultSet {
         name: "DC transfer characteristic".into(),
         analysis: AnalysisKind::DcSweep,
         scale: vector("v(v-sweep)", vec![5.0, 2.5, 0.0]),
-        vectors: vec![vector("v(n001)", vec![5.0, 2.5, 0.0])],
+        vectors: vec![vector("v(a)", vec![5.0, 2.5, 0.0])],
     };
     ResultSet {
         plots: vec![plot; plots],

@@ -22,10 +22,12 @@ use common::{TempDir, data_text};
 use example_rules::{examples, repository_examples};
 use rigelspice_core::document::io::load;
 use rigelspice_core::measure::{Series, Window, amplitude, interpolate, timing};
-use rigelspice_core::netlist::generate;
+use rigelspice_core::netlist::{Netlist, generate};
+use rigelspice_core::signal::unlabeled::UnlabeledNodes;
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
 use rigelspice_core::sim::{
-    LogLine, PlotData, ResultSet, RunRequest, RunStatus, Simulator, Stream, Vector, VectorData,
+    LogLine, PlotData, Quantity, ResultSet, RunRequest, RunStatus, Simulator, Stream, Vector,
+    VectorData,
 };
 use serde_json::Value as Json;
 
@@ -333,6 +335,106 @@ fn every_example_simulates_and_matches_the_original() {
         .flat_map(|file| check_simulation(&root, file, &expected))
         .collect();
     assert!(failures.is_empty(), "\n{}", failures.join("\n"));
+}
+
+// ---------------------------------------------------------------- spec 011: listed signals
+
+/// Simulates the circuit of `path` as the application does.
+fn simulate(path: &Path) -> Result<(Netlist, ResultSet), String> {
+    let loaded = load(path).map_err(|e| e.to_string())?;
+    let netlist = generate(&loaded.document.schematic).map_err(|e| e.to_string())?;
+    let dir = TempDir::new("listed");
+    let mut handle = NgspiceSimulator::new()
+        .start(RunRequest {
+            netlist: netlist.text(),
+            working_dir_hint: Some(dir.path().to_path_buf()),
+            ngspice_path: None,
+        })
+        .map_err(|e| e.to_string())?;
+    let start = Instant::now();
+    loop {
+        match handle.poll() {
+            RunStatus::Succeeded(out) => {
+                let results = out.results.clone().ok_or("no results")?;
+                return Ok((netlist, results));
+            }
+            RunStatus::Running if start.elapsed() < LIMIT => sleep(Duration::from_millis(10)),
+            other => return Err(format!("{other:?}")),
+        }
+    }
+}
+
+/// What is wrong with the signals that stay offered when `netlist` gave `results` (SC-002), and
+/// how many were hidden.
+fn check_listed(netlist: &Netlist, results: &ResultSet) -> (Vec<String>, usize) {
+    let lower = |names: &[String]| -> Vec<String> {
+        names.iter().map(|n| n.to_ascii_lowercase()).collect()
+    };
+    let generated = lower(&netlist.generated_nodes);
+    let labeled = lower(&netlist.labeled_nodes);
+    // Whether a signal is one that must not be offered: the voltage of a generated node or of
+    // a node inside a subcircuit, or a current inside a subcircuit.
+    let unwanted = |v: &Vector| -> bool {
+        let name = v.name.to_ascii_lowercase();
+        let of = |prefix: &str| name.strip_prefix(prefix)?.strip_suffix(')');
+        match v.quantity {
+            Quantity::Voltage => of("v(").is_some_and(|n| {
+                !labeled.iter().any(|l| l == n)
+                    && (generated.iter().any(|g| g == n) || (n.starts_with('x') && n.contains('.')))
+            }),
+            Quantity::Current => of("i(").is_some_and(|element| {
+                let parts: Vec<&str> = element.split('.').collect();
+                parts.len() > 2 && parts[1].starts_with('x')
+            }),
+            _ => false,
+        }
+    };
+    let mut listed = results.clone();
+    let hidden = UnlabeledNodes::of(netlist).remove_from(&mut listed);
+    let mut failures = Vec::new();
+    let mut removed = 0;
+    for (all, kept) in results.plots.iter().zip(&listed.plots) {
+        let mut check = |v: &Vector, stays: bool| {
+            removed += usize::from(!stays);
+            if stays == unwanted(v) {
+                let what = if stays { "is listed" } else { "is hidden" };
+                failures.push(format!("{}: {} {what}", all.name, v.name));
+            }
+        };
+        // The first signal of an operating point is stored as its scale.
+        if all.is_operating_point() {
+            check(&all.scale, !hidden.contains(&all.scale.name));
+        }
+        for v in &all.vectors {
+            check(v, kept.vector(&v.name).is_some());
+        }
+    }
+    (failures, removed)
+}
+
+#[test]
+fn only_what_is_not_offered_leaves_the_results_of_the_examples() {
+    let root = repository_examples();
+    let manual = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../docs/manual/examples");
+    let paths: Vec<_> = [root, manual]
+        .iter()
+        .flat_map(|folder| examples(folder).into_iter().map(|file| folder.join(file)))
+        .collect();
+    assert!(paths.len() > 3, "there are too few examples");
+    let mut failures = Vec::new();
+    let mut removed = 0;
+    for path in &paths {
+        match simulate(path) {
+            Ok((netlist, results)) => {
+                let (wrong, count) = check_listed(&netlist, &results);
+                removed += count;
+                failures.extend(wrong.iter().map(|w| format!("{}: {w}", path.display())));
+            }
+            Err(e) => failures.push(format!("{}: {e}", path.display())),
+        }
+    }
+    assert!(failures.is_empty(), "\n{}", failures.join("\n"));
+    assert!(removed > 0, "the examples have unlabeled voltages");
 }
 
 // ---------------------------------------------------------------- the checks themselves

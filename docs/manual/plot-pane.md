@@ -30,6 +30,23 @@ Signals are grouped as **Voltages**, **Currents**, **Other** and **Math**. Up to
 always have different colors, and a signal keeps its color while it is shown. Press `Esc` or click
 outside to close the list.
 
+### Which signals are listed
+
+The list holds what you named or calculated:
+
+- the voltages of nodes with a [node label](editing.md#node-labels), and of nodes whose names you
+  typed in a [text block](text-blocks.md), an included file or an opened netlist
+- the currents of the elements of your circuit, such as `i(v1)`
+- every signal that a script between `.control` and `.endc` creates, such as
+  `let drop = v(in) - v(out)`
+- your [math signals](math-and-spectrum.md#math-signals)
+
+Voltages of nodes without a label, which have generated names such as `n001`, are not listed.
+Neither are the voltages and currents inside subcircuits and devices, such as those inside an
+op-amp. To see the voltage of a node, give it a label and run the simulation again.
+
+This holds for every analysis. The table of an operating point leaves out the same signals.
+
 ## Moving around
 
 | To | Do this |

@@ -7,6 +7,7 @@ use egui_plot::PlotTransform;
 use rigelspice_core::measure::{Feature, Unavailable};
 use rigelspice_core::signal::selection::Selection;
 use rigelspice_core::signal::unit::Unit;
+use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
 
 use super::axes::{AxisAssignment, RightView, YCursor, retain_on_panes, secondary_axis};
@@ -99,6 +100,9 @@ pub struct PlotView {
     pub math: Vec<MathSignal>,
     /// The **Math…** dialog, when open.
     pub math_dialog: Option<MathDialog>,
+    /// The signals that were taken out of the shown results: voltages of unlabeled nodes and
+    /// currents inside subcircuits (spec 011).
+    pub(super) hidden: HiddenSignals,
     /// Per plot of the results, what its DC sweep sweeps, when known.
     pub(super) sweep_sources: Vec<Option<String>>,
     /// How signals of different units are arranged (spec 003, FR-024).
@@ -153,6 +157,7 @@ impl Default for PlotView {
             spectrum: SpectrumView::default(),
             math: Vec::new(),
             math_dialog: None,
+            hidden: HiddenSignals::default(),
             sweep_sources: Vec::new(),
             layout: Layout::default(),
             right_view: RightView::default(),
@@ -183,6 +188,7 @@ impl PlotView {
     pub fn on_new_results(&mut self, results: &ResultSet) {
         self.generation += 1;
         self.sweep_sources.clear();
+        self.hidden = HiddenSignals::default();
         self.math_dialog = None;
         self.x_cache = None;
         self.trace_cache = None;
@@ -229,6 +235,13 @@ impl PlotView {
         self.reset = true;
         self.zoom_request = None;
         self.last_x_range = None;
+    }
+
+    /// Tells which signals were taken out of the results, so that math can say why it refuses
+    /// them and the operating-point table leaves them out. Call after
+    /// [`PlotView::on_new_results`].
+    pub fn set_hidden(&mut self, hidden: HiddenSignals) {
+        self.hidden = hidden;
     }
 
     /// Shows the X range from `lo` to `hi`, in plot coordinates, from the next frame on. Nothing

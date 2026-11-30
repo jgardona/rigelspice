@@ -37,6 +37,17 @@ in it, the circuit still uses the definition it was saved with;
 Open **Signals** and tick what you want to see. Check that the first list of the header shows the
 analysis you expect. “Run a simulation to see results.” means that no run has succeeded yet.
 
+## A voltage or current is missing
+
+The signal list, **Math…** and the table of an operating point offer only the voltages of
+[nodes you named](plot-pane.md#which-signals-are-listed). Click the node with the **Node Label**
+tool, give it a name and run the simulation again. If the table says “No signal to show”, no node
+has a label.
+
+Voltages and currents inside a subcircuit are never listed, and **Math…** does not accept them.
+Only a script reaches them: copy one after `run`, for example `let inside = v(x1.m)` or
+`let supply = i(v.x1.v1)`. The copy is listed and can be used in **Math…**.
+
 ## A picture is refused
 
 The [image dialog](paintings.md#images) says why a picture cannot be used:

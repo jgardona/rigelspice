@@ -27,6 +27,7 @@ use rigelspice_core::schematic::edit::{
 use rigelspice_core::schematic::{
     ComponentId, ComponentKind, NodeName, PwlPoint, Schematic, TextOrigin,
 };
+use rigelspice_core::signal::unlabeled::UnlabeledNodes;
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
 use rigelspice_core::sim::{
     AnalysisKind, ResultSet, RunHandle, RunRequest, RunStatus, SimError, Simulator, VectorData,
@@ -1346,4 +1347,185 @@ fn a_saved_file_with_paintings_runs_with_ngspice() {
     let text = String::from_utf8_lossy(&out.stdout);
     assert!(out.status.success(), "{text}");
     assert!(text.contains("v1#branch"), "{text}");
+}
+
+// ---------------------------------------------------------------- spec 011: unlabeled nodes
+
+/// `count` resistors in series from grid x = -2 to ground, with `labels[i]` on the node left of
+/// resistor `i`; the further nodes have no label. `text` goes into a text block.
+fn resistor_chain(count: i32, labels: &[&str], text: &str) -> Schematic {
+    let mut s = Schematic::new("chain");
+    let straight = Orientation::default();
+    for i in 0..count {
+        let at = GridPoint::new(4 * i, 0);
+        place_component(&mut s, ComponentKind::Resistor, at, straight);
+    }
+    let end = GridPoint::new(4 * count - 2, 0);
+    place_component(&mut s, ComponentKind::Ground, end, straight);
+    for (name, i) in labels.iter().zip(0..) {
+        let at = GridPoint::new(4 * i - 2, 0);
+        add_label(&mut s, at, NodeName::new(name).unwrap());
+    }
+    add_text_block(&mut s, GridPoint::new(0, 8), text, TextOrigin::User);
+    s
+}
+
+/// Runs the drawing and takes the unlabeled voltages out of the results. Returns the sorted names
+/// of the signals that stay, those of the first plot.
+fn listed_signals(s: &Schematic, working_dir: Option<PathBuf>) -> (Vec<String>, ResultSet) {
+    let netlist = generate(s).unwrap();
+    let mut req = request(&netlist.text());
+    req.working_dir_hint = working_dir;
+    let mut handle = NgspiceSimulator::new().start(req).expect("start");
+    let mut results = match wait(handle.as_mut(), Duration::from_secs(60)) {
+        RunStatus::Succeeded(out) => out.results.clone().expect("results"),
+        other => panic!("run failed: {other:?}\n{}", netlist.text()),
+    };
+    let all = results.clone();
+    UnlabeledNodes::of(&netlist).remove_from(&mut results);
+    (sorted_names(&results), all)
+}
+
+fn sorted_names(results: &ResultSet) -> Vec<String> {
+    let mut names: Vec<String> = results.plots[0]
+        .vectors
+        .iter()
+        .map(|v| v.name.clone())
+        .collect();
+    names.sort();
+    names
+}
+
+#[test]
+fn unlabeled_and_subcircuit_voltages_of_ngspice_are_removed() {
+    let dir = TempDir::new("unlabeled");
+    let include = ".subckt leaf a b\nR1 a m 1k\nR2 m b 1k\n.ends\n\
+                   .subckt outer a b\nXin a b leaf\n.ends\n\
+                   Xinc Vin 0 leaf\nXo Vin 0 outer\n";
+    std::fs::write(dir.path().join("inner.inc"), include).unwrap();
+    let text = "V1 Vin 0 DC 1\nX1 Vin out pair\nR9 out 0 1k\n\
+                .subckt pair a b\nR1 a m 1k\nR2 m b 1k\n.ends\n\
+                .include inner.inc\n.tran 1u 3u";
+    // The node between the two drawn resistors has no label.
+    let s = resistor_chain(2, &["Vin"], text);
+    let (listed, all) = listed_signals(&s, Some(dir.path().to_path_buf()));
+    assert_eq!(listed, ["i(v1)", "v(out)", "v(vin)"]);
+    // The exact names that ngspice gave to what was removed.
+    assert_eq!(
+        sorted_names(&all),
+        [
+            "i(v1)",
+            "v(n001)",
+            "v(out)",
+            "v(vin)",
+            "v(x1.m)",
+            "v(xinc.m)",
+            "v(xo.xin.m)",
+        ]
+    );
+}
+
+#[test]
+fn the_divider_lists_its_labels_its_current_and_the_script_signal() {
+    // Spec 011, SC-001: the divider of the quickstart.
+    let text = "V1 Vin 0 DC 1\n.tran 1u 10m\n.control\n    run\n    \
+                let first_drop = v(vin) - v(vin1)\n.endc";
+    let s = resistor_chain(4, &["Vin", "Vin1", "Vin2"], text);
+    let (listed, _) = listed_signals(&s, None);
+    assert_eq!(
+        listed,
+        ["first_drop", "i(v1)", "v(vin)", "v(vin1)", "v(vin2)"]
+    );
+}
+
+#[test]
+fn a_script_reaches_what_is_inside_a_subcircuit() {
+    let text = "V1 Vin 0 DC 1\nX1 Vin 0 pair\n\
+                .subckt pair a b\nV2 a s 0\nR1 s m 1k\nR2 m b 1k\n.ends\n\
+                .tran 1u 3u\n.control\nsave all\nrun\n\
+                let inner = v(x1.m)\nlet supply = i(v.x1.v2)\n.endc";
+    let s = resistor_chain(1, &["Vin"], text);
+    let (listed, all) = listed_signals(&s, None);
+    for name in ["v(x1.m)", "i(v.x1.v2)"] {
+        assert!(sorted_names(&all).contains(&name.to_owned()), "{name}");
+    }
+    assert_eq!(listed, ["i(supply)", "i(v1)", "v(inner)", "v(vin)"]);
+}
+
+/// Runs the drawing with `commands` in a control section and a subcircuit that has a source,
+/// resistors and a controlled source inside. Returns what stays offered, per plot, after checking
+/// that ngspice did give signals that must not be offered. The node between the two drawn
+/// resistors has no label.
+fn offered_per_plot(options: &str, commands: &str) -> Vec<(AnalysisKind, Vec<String>)> {
+    let text = format!(
+        "V1 Vin 0 DC 1 AC 1\nX1 Vin out sub\nR9 out 0 1k\n\
+         .subckt sub a b\nV2 a m 0\nR1 m k 1k\nE1 k2 0 k 0 1\nR3 k2 k 1k\nR4 k b 1\n.ends\n\
+         {options}\n.control\nsave all\n{commands}\n.endc"
+    );
+    let s = resistor_chain(2, &["Vin"], &text);
+    let netlist = generate(&s).unwrap();
+    let mut results = run_ok(&netlist.text());
+    let inside = |name: &str| name.contains("x1.") || name == "v(n001)";
+    let given = results.plots.iter().filter(|p| {
+        std::iter::once(&p.scale)
+            .chain(&p.vectors)
+            .any(|v| inside(&v.name))
+    });
+    assert!(given.count() >= 2);
+    let hidden = UnlabeledNodes::of(&netlist).remove_from(&mut results);
+    results
+        .plots
+        .iter()
+        .map(|plot| {
+            let scale = Some(&plot.scale).filter(|v| !hidden.contains(&v.name));
+            let offered: Vec<String> = scale
+                .into_iter()
+                .chain(&plot.vectors)
+                .map(|v| v.name.clone())
+                .collect();
+            for name in &offered {
+                assert!(!inside(name), "{}: {name} is offered", plot.name);
+            }
+            (plot.analysis.clone(), offered)
+        })
+        .collect()
+}
+
+fn has(offered: &[String], name: &str) -> bool {
+    offered.iter().any(|n| n == name)
+}
+
+#[test]
+fn every_analysis_hides_unlabeled_voltages_and_subcircuit_currents() {
+    let plots = offered_per_plot(
+        "",
+        "op\ndc v1 0 1 0.5\nac dec 2 1 10\ntran 1u 3u\ntf v(out) v1",
+    );
+    for kind in [
+        AnalysisKind::Op,
+        AnalysisKind::DcSweep,
+        AnalysisKind::Ac,
+        AnalysisKind::Transient,
+    ] {
+        let (_, offered) = plots.iter().find(|(k, _)| *k == kind).expect("it ran");
+        // What the user named, and the current of the source of the circuit itself.
+        for name in ["v(vin)", "v(out)", "i(v1)"] {
+            assert!(has(offered, name), "{kind:?}: {offered:?}");
+        }
+    }
+    assert!(
+        plots
+            .iter()
+            .any(|(_, offered)| has(offered, "v(v1#input_impedance)")),
+        "the transfer function keeps its input impedance: {plots:?}"
+    );
+}
+
+#[test]
+fn saved_device_currents_inside_a_subcircuit_are_hidden() {
+    // ngspice-47 cannot write the results of every analysis with `savecurrents`, so only these.
+    let plots = offered_per_plot(".options savecurrents", "op\ntran 1u 3u");
+    for (kind, offered) in &plots {
+        assert!(has(offered, "i(@r9[i])"), "{kind:?}: {offered:?}");
+    }
 }

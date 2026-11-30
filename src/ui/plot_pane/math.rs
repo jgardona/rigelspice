@@ -2,6 +2,7 @@
 //! (spec 003, FR-026 to FR-029).
 
 use rigelspice_core::signal::math::{Expression, MathError};
+use rigelspice_core::signal::unlabeled::Reason;
 use rigelspice_core::sim::PlotData;
 
 use super::view::PlotView;
@@ -36,8 +37,8 @@ impl PlotView {
     ///
     /// # Errors
     ///
-    /// The expression is wrong or uses a signal that `plot` does not have, or the name is
-    /// already in use. Nothing changes then.
+    /// The expression is wrong or uses a signal that `plot` does not have (one that was hidden is
+    /// reported with the reason), or the name is already in use. Nothing changes then.
     pub fn save_math(
         &mut self,
         editing: Option<usize>,
@@ -46,7 +47,9 @@ impl PlotView {
         plot: &PlotData,
     ) -> Result<(), MathError> {
         let expression = expression.trim();
-        Expression::parse(expression)?.unit(plot)?;
+        Expression::parse(expression)?
+            .unit(plot)
+            .map_err(|error| self.explain(error))?;
         let name = match name.trim() {
             "" => expression,
             name => name,
@@ -78,6 +81,18 @@ impl PlotView {
         }
         self.reset = true;
         Ok(())
+    }
+
+    /// Says of an unknown signal that was taken out of the results why it cannot be used.
+    fn explain(&self, error: MathError) -> MathError {
+        let MathError::UnknownSignal { name, position } = error else {
+            return error;
+        };
+        match self.hidden.reason(&name) {
+            Some(Reason::UnlabeledNode) => MathError::UnlabeledNode { name, position },
+            Some(Reason::Inside) => MathError::Inside { name, position },
+            None => MathError::UnknownSignal { name, position },
+        }
     }
 
     /// Removes a math signal, with everything that referred to it.
@@ -116,7 +131,12 @@ impl PlotView {
 mod tests {
     use super::super::fixtures::*;
     use super::*;
-    use rigelspice_core::sim::ResultSet;
+    use rigelspice_core::geometry::{GridPoint, Orientation};
+    use rigelspice_core::netlist::generate_lenient;
+    use rigelspice_core::schematic::edit::place_component;
+    use rigelspice_core::schematic::{ComponentKind, Schematic};
+    use rigelspice_core::signal::unlabeled::UnlabeledNodes;
+    use rigelspice_core::sim::{Quantity, ResultSet, Vector};
 
     #[test]
     fn renaming_and_removing_carry_what_referred_to_the_signal() {
@@ -144,6 +164,69 @@ mod tests {
         assert!(!view.selected.contains("e"));
         assert_eq!(renamed("e dB", "e", "f").as_deref(), Some("f dB"));
         assert_eq!(renamed("ee", "e", "f"), None);
+    }
+
+    #[test]
+    fn a_hidden_voltage_is_refused_with_its_reason() {
+        // A resistor with unconnected terminals: both nodes get generated names.
+        let mut s = Schematic::default();
+        place_component(
+            &mut s,
+            ComponentKind::Resistor,
+            GridPoint::new(0, 0),
+            Orientation::default(),
+        );
+        let mut plot = tran();
+        plot.vectors.push(Vector {
+            name: "v(n001)".into(),
+            ..plot.vectors[0].clone()
+        });
+        for (name, quantity) in [
+            ("v(x1.m)", Quantity::Voltage),
+            ("i(e.x1.e1)", Quantity::Current),
+        ] {
+            plot.vectors.push(Vector {
+                name: name.into(),
+                quantity,
+                ..plot.vectors[0].clone()
+            });
+        }
+        let mut results = ResultSet { plots: vec![plot] };
+        let hidden = UnlabeledNodes::of(&generate_lenient(&s)).remove_from(&mut results);
+        let plot = results.plots[0].clone();
+        let mut view = view_of(&plot);
+        view.save_math(None, "d", "v(out) * 2", &plot).unwrap();
+        view.set_hidden(hidden);
+        for (editing, expression, name, position) in [
+            (None, "v(out) - v(n001)", "v(n001)", 10),
+            (None, "\"V(N001)\"", "V(N001)", 1),
+            (Some(0), "v(n001)", "v(n001)", 1),
+        ] {
+            let refused = MathError::UnlabeledNode {
+                name: name.into(),
+                position,
+            };
+            assert_eq!(
+                view.save_math(editing, "x", expression, &plot),
+                Err(refused)
+            );
+        }
+        for name in ["v(x1.m)", "i(e.x1.e1)"] {
+            let inside = MathError::Inside {
+                name: name.into(),
+                position: 1,
+            };
+            assert_eq!(view.save_math(None, "x", name, &plot), Err(inside));
+        }
+        assert_eq!(view.math.len(), 1);
+        assert_eq!(view.math[0].expression, "v(out) * 2");
+        // A signal that never existed is still unknown.
+        let unknown = view.save_math(None, "x", "v(zz)", &plot);
+        assert!(matches!(unknown, Err(MathError::UnknownSignal { .. })));
+        // New results forget what was hidden in the old ones.
+        view.on_new_results(&results);
+        let forgotten = view.save_math(None, "x", "v(n001)", &plot);
+        assert!(matches!(forgotten, Err(MathError::UnknownSignal { .. })));
     }
 
     #[test]

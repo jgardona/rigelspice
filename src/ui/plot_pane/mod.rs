@@ -26,6 +26,7 @@ mod view;
 mod fixtures;
 
 use eframe::egui::{self, RichText, TextStyle, Ui};
+use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
 use rigelspice_core::units::format_engineering;
 
@@ -171,7 +172,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
 
     let plot = &results.plots[view.plot_index];
     if is_operating_point(plot) {
-        show_operating_point(ui, plot);
+        show_operating_point(ui, plot, &view.hidden);
         return;
     }
     math_dialog::show(ui, view, plot);
@@ -336,14 +337,15 @@ fn show_readout(
 
 /// An operating-point result: one value per signal, shown as a table.
 pub fn is_operating_point(plot: &PlotData) -> bool {
-    plot.analysis == AnalysisKind::Op || plot.scale.data.len() <= 1
+    plot.is_operating_point()
 }
 
-/// Every vector of an operating-point plot, including the first one, which ngspice stores as the
-/// plot's scale.
-pub fn operating_point_rows(plot: &PlotData) -> Vec<(String, String)> {
+/// Every offered vector of an operating-point plot, including the first one, which ngspice stores
+/// as the plot's scale and which can therefore still be among the `hidden` ones.
+pub fn operating_point_rows(plot: &PlotData, hidden: &HiddenSignals) -> Vec<(String, String)> {
     std::iter::once(&plot.scale)
         .chain(&plot.vectors)
+        .filter(|v| !hidden.contains(&v.name))
         .map(|v| {
             let value = match &v.data {
                 VectorData::Real(d) => d.first().map(|x| format_engineering(*x, v.quantity.unit())),
@@ -359,8 +361,13 @@ pub fn operating_point_rows(plot: &PlotData) -> Vec<(String, String)> {
         .collect()
 }
 
-fn show_operating_point(ui: &mut Ui, plot: &PlotData) {
+fn show_operating_point(ui: &mut Ui, plot: &PlotData, hidden: &HiddenSignals) {
     ui.label(RichText::new(&plot.name).strong());
+    let rows = operating_point_rows(plot, hidden);
+    if rows.is_empty() {
+        ui.label("No signal to show: give the nodes labels and run again.");
+        return;
+    }
     egui::ScrollArea::vertical()
         .id_salt("op_table")
         .show(ui, |ui| {
@@ -368,7 +375,7 @@ fn show_operating_point(ui: &mut Ui, plot: &PlotData) {
                 .num_columns(2)
                 .striped(true)
                 .show(ui, |ui| {
-                    for (name, value) in operating_point_rows(plot) {
+                    for (name, value) in rows {
                         ui.monospace(name);
                         ui.monospace(value);
                         ui.end_row();
@@ -400,7 +407,7 @@ mod tests {
         };
         assert!(is_operating_point(&op));
         assert_eq!(
-            operating_point_rows(&op),
+            operating_point_rows(&op, &HiddenSignals::default()),
             vec![
                 ("v(in)".to_owned(), "1 V".to_owned()),
                 ("i(v1)".to_owned(), "-1 mA".to_owned()),

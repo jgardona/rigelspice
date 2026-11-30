@@ -74,6 +74,10 @@ pub struct Netlist {
     pub parts: Vec<PartSection>,
     /// Text block sections in reading order.
     pub text_sections: Vec<TextSection>,
+    /// The names of the generated nets: those without a label.
+    pub generated_nodes: Vec<String>,
+    /// The names of the labeled nets; ground is not among them.
+    pub labeled_nodes: Vec<String>,
     /// Non-fatal remarks (for example text dropped after `.end`).
     pub warnings: Vec<String>,
 }
@@ -278,7 +282,17 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
         })
         .collect();
 
+    let node_names = |generated: bool| -> Vec<String> {
+        conn.nets
+            .iter()
+            .filter(|net| !net.is_ground && net.generated == generated)
+            .map(|net| net.name.clone())
+            .collect()
+    };
+
     Netlist {
+        generated_nodes: node_names(true),
+        labeled_nodes: node_names(false),
         title: if s.title.trim().is_empty() {
             "untitled".to_owned()
         } else {
@@ -1143,5 +1157,29 @@ mod tests {
         add_text_block(&mut s, p(0, 9), ".ic v(n001)=0", TextOrigin::User);
         let n = generate(&s).unwrap();
         assert_eq!(n.elements[0].line, "R1 n002 0 1k");
+    }
+
+    #[test]
+    fn the_netlist_tells_generated_from_labeled_nodes() {
+        let mut s = Schematic::new("nodes");
+        let kind = ComponentKind::Resistor;
+        let r1 = place_component(&mut s, kind, p(0, 0), Orientation::default());
+        let points = s.component(r1).unwrap().terminal_points();
+        add_label(&mut s, points[0], NodeName::new("Vin").unwrap());
+        let r2 = place_component(&mut s, kind, p(10, 0), Orientation::default());
+        let ground = s.component(r2).unwrap().terminal_points()[1];
+        place_component(
+            &mut s,
+            ComponentKind::Ground,
+            ground,
+            Orientation::default(),
+        );
+        let netlist = generate(&s).unwrap();
+        assert_eq!(netlist.labeled_nodes, ["Vin"]);
+        assert_eq!(netlist.generated_nodes, ["n001", "n002"]);
+        assert_eq!(
+            netlist.text(),
+            "nodes\nR1 Vin n001 1k\nR2 n002 0 1k\n.end\n"
+        );
     }
 }

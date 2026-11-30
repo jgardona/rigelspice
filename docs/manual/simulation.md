@@ -34,7 +34,9 @@ button. It is useful to check how the drawing was understood.
 
 ![The netlist of the low-pass filter](images/netlist-view.png)
 
-Nodes you did not label get names such as `n001`.
+Nodes you did not label get names such as `n001`. The
+[plot pane](plot-pane.md#which-signals-are-listed) does not show their voltages; the output log,
+which is ngspice's own text, may name them.
 
 ## The output log
 

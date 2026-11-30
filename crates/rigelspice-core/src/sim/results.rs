@@ -214,6 +214,11 @@ pub struct PlotData {
 }
 
 impl PlotData {
+    /// Whether this is an operating-point result: one value per signal, shown as a table.
+    pub fn is_operating_point(&self) -> bool {
+        self.analysis == AnalysisKind::Op || self.scale.data.len() <= 1
+    }
+
     /// Finds a vector by name, ignoring case.
     pub fn vector(&self, name: &str) -> Option<&Vector> {
         self.vectors
@@ -231,7 +236,24 @@ pub struct ResultSet {
 
 #[cfg(test)]
 mod tests {
-    use super::Complex64;
+    use super::{AnalysisKind, Complex64, PlotData, Quantity, Vector, VectorData};
+
+    #[test]
+    fn one_point_or_an_op_analysis_is_an_operating_point() {
+        let plot = |analysis, points: usize| PlotData {
+            name: "p".into(),
+            analysis,
+            scale: Vector {
+                name: "time".into(),
+                quantity: Quantity::Time,
+                data: VectorData::Real(vec![0.0; points]),
+            },
+            vectors: Vec::new(),
+        };
+        assert!(plot(AnalysisKind::Op, 3).is_operating_point());
+        assert!(plot(AnalysisKind::Transient, 1).is_operating_point());
+        assert!(!plot(AnalysisKind::Transient, 2).is_operating_point());
+    }
 
     const fn c(re: f64, im: f64) -> Complex64 {
         Complex64::new(re, im)

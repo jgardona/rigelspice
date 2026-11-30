@@ -1,5 +1,5 @@
-//! The plot stays responsive with a million samples (spec 003, SC-006), and the signal list with
-//! a thousand signals (spec 004, SC-003).
+//! The plot stays responsive with a million samples (spec 003, SC-006), and the signal list and
+//! the **Math…** dialog keep 60 frames per second with a thousand signals (spec 011, SC-004).
 //!
 //! The thresholds only hold for optimized builds, so the test is ignored in debug builds and runs
 //! in the quality gate with: `cargo test --release --test plot_perf -- --include-ignored`.
@@ -9,7 +9,8 @@ mod common;
 use std::f64::consts::TAU;
 use std::time::{Duration, Instant};
 
-use common::{Fixture, fixture, signal_row, signals_button, simulate};
+use common::{Fixture, dialog_rect, fixture, signal_row, signals_button, simulate};
+use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Modifiers, MouseWheelUnit, PointerButton, Pos2, TouchPhase, pos2, vec2};
 use egui_kittest::kittest::Queryable;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
@@ -143,9 +144,37 @@ fn nodes(count: usize) -> ResultSet {
     }
 }
 
-/// The slowest of `n` frames.
-fn slowest_frames(f: &mut Fixture, n: usize) -> Duration {
-    (0..n).map(|_| frame_time(f)).max().unwrap_or_default()
+/// The longest that 95 % of the frames of an interaction may take (constitution, Principle X).
+const FRAME: Duration = Duration::from_micros(16_700);
+
+/// The times of `n` frames.
+fn frame_times(f: &mut Fixture, n: usize) -> Vec<Duration> {
+    (0..n).map(|_| frame_time(f)).collect()
+}
+
+/// Checks that 95 % of the frames of an interaction took at most a frame.
+fn assert_60_fps(what: &str, mut times: Vec<Duration>) {
+    assert!(times.len() >= 20, "{what}: only {} frames", times.len());
+    times.sort_unstable();
+    let percentile = times[(times.len() * 95).div_ceil(100) - 1];
+    assert!(percentile <= FRAME, "{what}: {percentile:?}");
+}
+
+/// Scrolls down under the pointer, one step per frame, and returns the frame times.
+fn scroll(f: &mut Fixture, over: Pos2) -> Vec<Duration> {
+    pointer(f, over, None);
+    let mut times = vec![frame_time(f)];
+    for _ in 0..24 {
+        f.harness.event(egui::Event::MouseWheel {
+            unit: MouseWheelUnit::Point,
+            delta: vec2(0.0, -200.0),
+            modifiers: Modifiers::NONE,
+            phase: TouchPhase::Move,
+            source: egui::MouseWheelSource::Unknown,
+        });
+        times.push(frame_time(f));
+    }
+    times
 }
 
 #[test]
@@ -153,52 +182,74 @@ fn slowest_frames(f: &mut Fixture, n: usize) -> Duration {
     debug_assertions,
     ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
 )]
-fn the_signal_list_stays_under_100_ms_with_1000_signals() {
-    // Spec 004, SC-003.
+fn the_signal_list_keeps_60_fps_with_1000_signals() {
     let mut f = fixture();
     simulate(&mut f, nodes(1_000));
     f.frames(4);
-    let limit = Duration::from_millis(100);
+    assert!(f.harness.query_by_label("Signals 1/1000").is_some());
 
-    // Opening.
     signals_button(&f).click();
-    let slowest = slowest_frames(&mut f, 6);
+    let opening = frame_times(&mut f, 24);
     assert!(f.app().plot.signal_list_open);
-    assert!(slowest < limit, "opening: {slowest:?}");
+    assert_60_fps("opening", opening);
 
-    // Scrolling.
     let over = signal_row(&f, "v(n3)").rect().center();
-    pointer(&mut f, over, None);
-    let mut slowest = frame_time(&mut f);
-    for _ in 0..12 {
-        f.harness.event(egui::Event::MouseWheel {
-            unit: MouseWheelUnit::Point,
-            delta: vec2(0.0, -400.0),
-            modifiers: Modifiers::NONE,
-            phase: TouchPhase::Move,
-            source: egui::MouseWheelSource::Unknown,
-        });
-        slowest = slowest.max(frame_time(&mut f));
-    }
+    let scrolling = scroll(&mut f, over);
     assert!(
         signal_row(&f, "v(n3)").rect().bottom() < over.y - 100.0,
         "the list scrolled"
     );
-    assert!(slowest < limit, "scrolling: {slowest:?}");
+    assert_60_fps("scrolling", scrolling);
 
     // Filtering, one character at a time, and back to the whole list.
     signals_button(&f).get_by_label("Filter signals").focus();
     f.frames(2);
-    let mut slowest = Duration::ZERO;
+    let mut filtering = Vec::new();
     for text in ["n", "9", "9"] {
         f.harness.event(egui::Event::Text(text.to_owned()));
-        slowest = slowest.max(slowest_frames(&mut f, 3));
+        filtering.extend(frame_times(&mut f, 4));
     }
     assert_eq!(f.app().plot.filter, "n99");
     for _ in 0..3 {
         f.harness.key_press(egui::Key::Backspace);
-        slowest = slowest.max(slowest_frames(&mut f, 3));
+        filtering.extend(frame_times(&mut f, 4));
     }
     assert_eq!(f.app().plot.filter, "");
-    assert!(slowest < limit, "filtering: {slowest:?}");
+    assert_60_fps("filtering", filtering);
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn the_math_dialog_keeps_60_fps_with_1000_signals() {
+    let mut f = fixture();
+    simulate(&mut f, nodes(1_000));
+    f.frames(4);
+
+    f.harness.get_by_label("Math…").click();
+    let opening = frame_times(&mut f, 24);
+    assert!(f.app().plot.math_dialog.is_some());
+    assert_60_fps("opening", opening);
+
+    f.harness
+        .get_by_role_and_label(Role::TextInput, "Expression")
+        .focus();
+    f.frames(2);
+    let mut typing = Vec::new();
+    for _ in 0..24 {
+        f.harness.event(egui::Event::Text("v".to_owned()));
+        typing.push(frame_time(&mut f));
+    }
+    let dialog = f.app().plot.math_dialog.as_ref().expect("open");
+    assert_eq!(dialog.expression, "v".repeat(24));
+    assert_60_fps("typing", typing);
+
+    let first = f.harness.get_by_label("+ v(n1)").rect();
+    let over = dialog_rect(&f, egui::Id::unique("math_dialog")).center();
+    let scrolling = scroll(&mut f, over);
+    let moved = f.harness.get_by_label("+ v(n1)").rect();
+    assert!(moved.top() < first.top() - 100.0, "the dialog scrolled");
+    assert_60_fps("scrolling", scrolling);
 }

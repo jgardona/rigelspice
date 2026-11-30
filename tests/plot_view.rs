@@ -3,8 +3,9 @@
 mod common;
 
 use common::{
-    Fixture, TempDir, drawn_texts, fixture, fixture_with_size, fixture_with_tall_pane,
-    open_signals, simulate, toggle_signal, tran_results,
+    Fixture, TempDir, draw_labeled, drawn_texts, fixture, fixture_with_size,
+    fixture_with_tall_pane, label_right_node, open_signals, signal_row, simulate, toggle_signal,
+    tran_results, transient,
 };
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, MouseWheelUnit, Pos2, Rect, TouchPhase, pos2, vec2};
@@ -926,4 +927,126 @@ fn signals_are_inserted_into_the_expression_with_a_click() {
     f.harness.get_by_label("+ i(v1)").click();
     f.frames(3);
     assert_eq!(expression(&f), "abs(i(v1)");
+}
+
+// --- Spec 011: math over listed signals only -------------------------------------------------
+
+/// The application with a result of the drawing with one labeled node: an unlabeled voltage, the
+/// labeled one, a current and a signal of a script.
+fn labeled_circuit() -> Fixture {
+    let mut f = fixture();
+    draw_labeled(&mut f);
+    simulate(
+        &mut f,
+        transient(&[
+            ("v(n001)", Quantity::Voltage),
+            ("v(vin)", Quantity::Voltage),
+            ("i(v1)", Quantity::Current),
+            ("i(e.x1.e1)", Quantity::Current),
+            ("first_drop", Quantity::Other("notype".into())),
+        ]),
+    );
+    f
+}
+
+fn open_math(f: &mut Fixture) {
+    f.harness.get_by_label("Math…").click();
+    f.frames(8);
+}
+
+fn shows(f: &Fixture, part: &str) -> bool {
+    drawn_texts(f).iter().any(|(t, _)| t.contains(part))
+}
+
+#[test]
+fn the_math_dialog_offers_listed_signals_only() {
+    let mut f = labeled_circuit();
+    open_math(&mut f);
+    for label in ["+ v(vin)", "+ i(v1)", "+ first_drop"] {
+        assert!(f.harness.query_by_label(label).is_some(), "{label}");
+    }
+    for label in ["+ v(n001)", "+ i(e.x1.e1)"] {
+        assert!(f.harness.query_by_label(label).is_none(), "{label}");
+    }
+    // Neither the buttons nor the examples name it.
+    assert!(!shows(&f, "n001"), "{:?}", drawn_texts(&f));
+    assert!(shows(&f, "v(vin) * i(v1)"));
+}
+
+#[test]
+fn an_expression_with_a_hidden_voltage_is_refused_with_the_reason() {
+    let mut f = labeled_circuit();
+    for (expression, message) in [
+        (
+            "v(vin) - v(n001)",
+            "cannot use 'v(n001)' at position 10: the node needs a label",
+        ),
+        (
+            "\"V(N001)\"",
+            "cannot use 'V(N001)' at position 1: the node needs a label",
+        ),
+        (
+            "i(e.x1.e1)",
+            "cannot use 'i(e.x1.e1)' at position 1: it is inside a subcircuit or device; \
+             copy it in a script to use it",
+        ),
+    ] {
+        math(&mut f, "x", expression, "Add");
+        assert!(f.app().plot.math.is_empty(), "{expression}");
+        assert!(shows(&f, message), "{:?}", drawn_texts(&f));
+    }
+    math(&mut f, "d", "v(vin) * 2", "Add");
+    f.harness.get_by_label("Edit d").click();
+    f.frames(3);
+    math(&mut f, "d", "v(n001)", "Apply");
+    assert!(shows(&f, "the node needs a label"));
+    assert_eq!(f.app().plot.math[0].expression, "v(vin) * 2");
+}
+
+#[test]
+fn currents_and_script_signals_are_used_in_math() {
+    let mut f = labeled_circuit();
+    math(&mut f, "x", "v(vin) * i(v1) + first_drop", "Add");
+    assert_eq!(f.app().plot.math.len(), 1);
+    assert!(f.app().plot.selected.contains("x"));
+}
+
+#[test]
+fn a_math_signal_is_unavailable_while_its_node_has_no_label() {
+    let named = || transient(&[("v(vin)", Quantity::Voltage), ("v(mid)", Quantity::Voltage)]);
+    let mut f = fixture();
+    draw_labeled(&mut f);
+    label_right_node(&mut f, "mid");
+    simulate(&mut f, named());
+    math(&mut f, "d", "v(mid) * 2", "Add");
+    close_math(&mut f);
+    f.app_mut().doc.apply(|s| {
+        s.labels.pop();
+    });
+    let unnamed = transient(&[
+        ("v(vin)", Quantity::Voltage),
+        ("v(n001)", Quantity::Voltage),
+    ]);
+    simulate(&mut f, unnamed);
+    open_signals(&mut f);
+    signal_row(&f, "d (unavailable)");
+    f.key(Key::Escape, Modifiers::NONE);
+    f.frames(3);
+    label_right_node(&mut f, "mid");
+    simulate(&mut f, named());
+    open_signals(&mut f);
+    signal_row(&f, "d");
+}
+
+#[test]
+fn the_math_dialog_opens_without_a_listed_voltage() {
+    let mut f = fixture();
+    draw_labeled(&mut f);
+    simulate(
+        &mut f,
+        transient(&[("v(n001)", Quantity::Voltage), ("i(v1)", Quantity::Current)]),
+    );
+    open_math(&mut f);
+    assert!(f.harness.query_by_label("+ i(v1)").is_some());
+    assert!(!shows(&f, "n001"));
 }

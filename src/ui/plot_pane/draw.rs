@@ -17,6 +17,7 @@ use super::markers::{MARKER_RADIUS, markers};
 use super::palette;
 use super::traces::{Trace, TraceCache, TraceLines, axis_scale};
 use super::view::{Layout, Pane, PlotView};
+use crate::ui::theme;
 
 /// Width of a trace in points: 1.5 points, but never under two physical pixels, below which the
 /// brightness of a steep line varies with where it falls on the pixel grid.
@@ -329,50 +330,52 @@ fn draw_pane(
     // The area the widget is about to take, axes included.
     let widget = Rect::from_min_size(ui.cursor().min, vec2(frame.width, frame.height));
     let (reset, zoom, y) = (frame.reset, frame.zoom, frame.y);
-    let response = plot_widget.show(ui, move |pui| {
-        if reset {
-            pui.set_auto_bounds(true);
-        }
-        if let Some((lo, hi)) = zoom {
-            pui.set_plot_bounds_x(lo..=hi);
-        }
-        if let Some((lo, hi)) = y {
-            pui.set_plot_bounds_y(lo..=hi);
-        }
-        for (name, lines, marked, color) in plotted {
-            // One line per run, all under the same name and so one legend entry.
-            for points in lines {
-                // No band: for dense data the library would otherwise fill one-point-wide
-                // buckets instead of stroking the line, which breaks steep edges into bright
-                // dashes and draws noise away from its samples (spec 003, research R1).
-                pui.line(
-                    Line::new(name.clone(), PlotPoints::new(points))
-                        .color(color)
-                        .width(width)
-                        // The library would report the reduced drawing points; the pointer
-                        // readout and the cursors give the values.
-                        .allow_hover(false)
-                        .allow_band(false),
-                );
+    let response = theme::with_stock_widgets(ui, |ui| {
+        plot_widget.show(ui, move |pui| {
+            if reset {
+                pui.set_auto_bounds(true);
             }
-            if !marked.is_empty() {
-                pui.points(
-                    Points::new(name, PlotPoints::new(marked))
-                        .color(color)
-                        .radius(MARKER_RADIUS)
-                        .allow_hover(false),
-                );
+            if let Some((lo, hi)) = zoom {
+                pui.set_plot_bounds_x(lo..=hi);
             }
-        }
-        let cursor_color = palette::cursor(dark_mode);
-        // Without names: they are painted by paint_cursor_labels, outside the legend.
-        for x in cursors_x.into_iter().flatten() {
-            pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
-        }
-        for c in cursors_y.into_iter().flatten() {
-            pui.add(HLine::new("", c.y).color(cursor_color).allow_hover(false));
-        }
-        (pui.pointer_coordinate(), pui.plot_bounds())
+            if let Some((lo, hi)) = y {
+                pui.set_plot_bounds_y(lo..=hi);
+            }
+            for (name, lines, marked, color) in plotted {
+                // One line per run, all under the same name and so one legend entry.
+                for points in lines {
+                    // No band: for dense data the library would otherwise fill one-point-wide
+                    // buckets instead of stroking the line, which breaks steep edges into bright
+                    // dashes and draws noise away from its samples (spec 003, research R1).
+                    pui.line(
+                        Line::new(name.clone(), PlotPoints::new(points))
+                            .color(color)
+                            .width(width)
+                            // The library would report the reduced drawing points; the pointer
+                            // readout and the cursors give the values.
+                            .allow_hover(false)
+                            .allow_band(false),
+                    );
+                }
+                if !marked.is_empty() {
+                    pui.points(
+                        Points::new(name, PlotPoints::new(marked))
+                            .color(color)
+                            .radius(MARKER_RADIUS)
+                            .allow_hover(false),
+                    );
+                }
+            }
+            let cursor_color = palette::cursor(dark_mode);
+            // Without names: they are painted by paint_cursor_labels, outside the legend.
+            for x in cursors_x.into_iter().flatten() {
+                pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
+            }
+            for c in cursors_y.into_iter().flatten() {
+                pui.add(HLine::new("", c.y).color(cursor_color).allow_hover(false));
+            }
+            (pui.pointer_coordinate(), pui.plot_bounds())
+        })
     });
     let (pointer_coord, _) = response.inner;
     let transform = response.transform;

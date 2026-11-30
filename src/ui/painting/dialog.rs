@@ -569,7 +569,7 @@ pub fn show(
         }
     };
     let actions = |ui: &mut Ui, frame: &mut Frame<'_>| {
-        if ui.add(modal::button("OK")).clicked() {
+        if modal::primary_button(ui, true, "OK").clicked() {
             frame.outcome = PaintingOutcome::Applied;
         }
         if ui.add(modal::button("Cancel")).clicked() {

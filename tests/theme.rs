@@ -13,14 +13,21 @@ use eframe::egui::accesskit::Toggled;
 use eframe::egui::{
     self, FontDefinitions, FontFamily, FontId, Key, Modifiers, Rect, TextStyle, Theme, vec2,
 };
+use eframe::egui::{Color32, PointerButton};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 use rigelspice::app::RigelApp;
 use rigelspice::platform::desktop_theme::DesktopTheme;
 use rigelspice::settings::{DockSide, Settings, ThemeChoice};
 use rigelspice::ui::component_bar::PanelGroup;
+use rigelspice::ui::dialogs::{Dialog, PendingAction, SettingsDialog};
+use rigelspice::ui::painting::dialog::PaintingDialog;
+use rigelspice::ui::param_dialog::ParamDialog;
+use rigelspice::ui::plot_pane::MathDialog;
 use rigelspice::ui::theme;
 use rigelspice_core::geometry::{GridPoint, Orientation};
+use rigelspice_core::netlist::ImportReport;
+use rigelspice_core::painting::PaintPoint;
 use rigelspice_core::schematic::ComponentKind;
 use rigelspice_core::schematic::edit::place_component;
 
@@ -505,4 +512,460 @@ fn a_desktop_without_a_preference_leaves_the_choice_to_the_window_system() {
     f.harness.input_mut().system_theme = Some(Theme::Light);
     f.frames(2);
     assert_eq!(theme_in_use(&f), Theme::Light);
+}
+
+// ---------------------------------------------------------------- bug theme-accent-contrast
+
+const fn rgb(value: u32) -> Color32 {
+    Color32::from_rgb((value >> 16) as u8, (value >> 8) as u8, value as u8)
+}
+
+/// The accent: borders of controls, the focused field, the text cursor.
+const ACCENT: Color32 = rgb(0x35_84_e4);
+/// The darker accent behind white text, at rest, hovered and pressed.
+const FILL: Color32 = rgb(0x1c_71_d8);
+const FILL_HOVERED: Color32 = rgb(0x1a_5f_b4);
+const FILL_PRESSED: Color32 = rgb(0x15_50_8f);
+
+const THEMES: [(Theme, ThemeChoice); 2] = [
+    (Theme::Dark, ThemeChoice::Dark),
+    (Theme::Light, ThemeChoice::Light),
+];
+
+/// The application in the chosen theme.
+fn themed(choice: ThemeChoice) -> Fixture {
+    fixture_with_settings(Settings {
+        theme: choice,
+        ..Settings::default()
+    })
+}
+
+/// The WCAG 2 contrast of two opaque colors.
+fn contrast(a: Color32, b: Color32) -> f32 {
+    fn luminance(color: Color32) -> f32 {
+        let linear = |c: u8| {
+            let c = f32::from(c) / 255.0;
+            if c <= 0.040_45 {
+                c / 12.92
+            } else {
+                ((c + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        0.2126 * linear(color.r()) + 0.7152 * linear(color.g()) + 0.0722 * linear(color.b())
+    }
+    let (a, b) = (luminance(a), luminance(b));
+    (a.max(b) + 0.05) / (a.min(b) + 0.05)
+}
+
+#[test]
+fn both_themes_have_the_accent_colors_from_the_start() {
+    let f = fixture();
+    for (theme, ..) in THEMES {
+        let dark = theme == Theme::Dark;
+        let pick = |d: u32, l: u32| rgb(if dark { d } else { l });
+        let visuals = f.harness.ctx.style_of(theme).visuals.clone();
+        assert_eq!(visuals.dark_mode, dark);
+        assert_eq!(visuals.selection.bg_fill, FILL);
+        assert_eq!(visuals.selection.stroke.color, Color32::WHITE);
+        let widgets = &visuals.widgets;
+        for rest in [&widgets.inactive, &widgets.open] {
+            assert_eq!(rest.weak_bg_fill, pick(0x1f_34_50, 0xe8_f1_fd));
+            assert_eq!((rest.bg_stroke.width, rest.bg_stroke.color), (1.0, ACCENT));
+        }
+        assert_eq!(widgets.inactive.bg_fill, pick(0x3d_6b_a8, 0x99_c1_f1));
+        let hovered = &widgets.hovered;
+        assert_eq!(hovered.weak_bg_fill, pick(0x2a_52_8a, 0xcd_e1_fa));
+        assert_eq!(hovered.bg_fill, pick(0x4a_82_c8, 0x7f_b0_ee));
+        assert_eq!(hovered.bg_stroke.width, 1.5);
+        assert_eq!(hovered.bg_stroke.color, pick(0x62_a0_ea, 0x1c_71_d8));
+        let active = &widgets.active;
+        assert_eq!(active.weak_bg_fill, pick(0x1c_71_d8, 0xa9_cb_f5));
+        assert_eq!(active.bg_fill, pick(0x1c_71_d8, 0xa9_cb_f5));
+        assert_eq!(active.bg_stroke.width, 1.5);
+        assert_eq!(active.bg_stroke.color, pick(0x99_c1_f1, 0x1a_5f_b4));
+        assert_eq!(visuals.hyperlink_color, pick(0x62_a0_ea, 0x1a_5f_b4));
+        assert_eq!(visuals.text_cursor.stroke.width, 2.0);
+        assert_eq!(visuals.text_cursor.stroke.color, ACCENT);
+        // egui writes strong text in this color, so it has to stand out from the panels.
+        assert!(contrast(visuals.strong_text_color(), visuals.panel_fill) >= 7.0);
+    }
+}
+
+#[test]
+fn controls_stand_out_and_their_text_can_be_read_in_both_themes() {
+    let f = fixture();
+    for (theme, ..) in THEMES {
+        let visuals = f.harness.ctx.style_of(theme).visuals.clone();
+        let widgets = &visuals.widgets;
+        // WCAG 2 asks 3 : 1 for the boundary of a control and 4.5 : 1 for text.
+        for boundary in [widgets.inactive.bg_stroke.color, visuals.selection.bg_fill] {
+            let ratio = contrast(boundary, visuals.panel_fill);
+            assert!(ratio >= 3.0, "{theme:?} {boundary:?}: {ratio:.2}");
+        }
+        for state in [&widgets.inactive, &widgets.hovered, &widgets.active] {
+            let ratio = contrast(state.fg_stroke.color, state.weak_bg_fill);
+            assert!(ratio >= 4.5, "{theme:?} {state:?}: {ratio:.2}");
+        }
+        let selection = &visuals.selection;
+        assert!(contrast(selection.stroke.color, selection.bg_fill) >= 4.5);
+        for fill in [FILL, FILL_HOVERED, FILL_PRESSED] {
+            assert!(contrast(Color32::WHITE, fill) >= 4.5, "{fill:?}");
+        }
+    }
+}
+
+/// The fill and the outline color of every rectangle drawn at `at` in the last frame.
+fn boxes(f: &Fixture, at: Rect) -> Vec<(Color32, Color32)> {
+    fn walk(shape: &egui::Shape, at: Rect, found: &mut Vec<(Color32, Color32)>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, at, found)),
+            egui::Shape::Rect(r)
+                if (r.rect.min - at.min).length() <= 2.5
+                    && (r.rect.max - at.max).length() <= 2.5 =>
+            {
+                let outline = if r.stroke.width > 0.0 {
+                    r.stroke.color
+                } else {
+                    Color32::TRANSPARENT
+                };
+                found.push((r.fill, outline));
+            }
+            _ => {}
+        }
+    }
+    let mut found = Vec::new();
+    for clipped in &f.harness.output().shapes {
+        walk(&clipped.shape, at, &mut found);
+    }
+    found
+}
+
+/// The fill of the button named `label`.
+#[track_caller]
+fn fill_of(f: &Fixture, label: &str) -> Color32 {
+    let rect = f.harness.get_by_label(label).rect();
+    let found = boxes(f, rect);
+    found
+        .first()
+        .unwrap_or_else(|| panic!("no frame of {label} at {rect:?}"))
+        .0
+}
+
+/// The color in which the text of the button named `label` is drawn.
+#[track_caller]
+fn text_color_of(f: &Fixture, label: &str) -> Color32 {
+    fn walk(shape: &egui::Shape, label: &str, at: Rect, found: &mut Option<Color32>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, label, at, found)),
+            egui::Shape::Text(t) if t.galley.text() == label && at.contains(t.pos) => {
+                let own = t.galley.job.sections[0].format.color;
+                *found = Some(
+                    t.override_text_color
+                        .unwrap_or(if own == Color32::PLACEHOLDER {
+                            t.fallback_color
+                        } else {
+                            own
+                        }),
+                );
+            }
+            _ => {}
+        }
+    }
+    let rect = f.harness.get_by_label(label).rect();
+    let mut found = None;
+    for clipped in &f.harness.output().shapes {
+        walk(&clipped.shape, label, rect, &mut found);
+    }
+    found.unwrap_or_else(|| panic!("{label} is not drawn"))
+}
+
+/// Opens one dialog of the application.
+type Open = fn(&mut Fixture);
+
+fn dialog(f: &mut Fixture, dialog: Dialog) {
+    f.app_mut().dialog = Some(dialog);
+}
+
+fn parameters(f: &mut Fixture) {
+    let id = f.app_mut().doc.apply(|s| {
+        place_component(
+            s,
+            ComponentKind::Resistor,
+            GridPoint::new(10, 10),
+            Orientation::default(),
+        )
+    });
+    f.app_mut().param_dialog = ParamDialog::open(&f.app().doc.schematic, id);
+}
+
+/// Every dialog with the button that confirms it and the buttons that do not.
+fn dialogs() -> Vec<(&'static str, Open, &'static [&'static str])> {
+    vec![
+        (
+            "OK",
+            |f| {
+                dialog(
+                    f,
+                    Dialog::Error {
+                        title: "Error".to_owned(),
+                        message: "message".to_owned(),
+                    },
+                )
+            },
+            &[],
+        ),
+        (
+            "OK",
+            |f| {
+                dialog(
+                    f,
+                    Dialog::ImportReport {
+                        report: ImportReport::default(),
+                        warnings: Vec::new(),
+                    },
+                )
+            },
+            &[],
+        ),
+        (
+            "OK",
+            |f| dialog(f, Dialog::LoadWarnings(vec!["warning".to_owned()])),
+            &[],
+        ),
+        (
+            "OK",
+            |f| {
+                dialog(
+                    f,
+                    Dialog::ManualAddress {
+                        url: "https://example.org".to_owned(),
+                        reason: "no browser".to_owned(),
+                    },
+                )
+            },
+            &["Copy address"],
+        ),
+        (
+            "Run anyway",
+            |f| dialog(f, Dialog::Warnings(Vec::new())),
+            &["Cancel"],
+        ),
+        (
+            "Save",
+            |f| dialog(f, Dialog::Unsaved(PendingAction::New)),
+            &["Discard", "Cancel"],
+        ),
+        (
+            "OK",
+            |f| dialog(f, Dialog::Settings(SettingsDialog::default())),
+            &["Browse…", "Use PATH", "Cancel"],
+        ),
+        ("OK", parameters, &["Cancel"]),
+        (
+            "OK",
+            |f| {
+                f.app_mut().painting_dialog = Some(PaintingDialog::new_text(PaintPoint::new(0, 0)));
+            },
+            &["Cancel"],
+        ),
+        (
+            "Add",
+            |f| {
+                simulate(f, tran_results());
+                f.app_mut().plot.math_dialog = Some(MathDialog::default());
+            },
+            &["Close"],
+        ),
+        (
+            "OK",
+            |f| {
+                f.key(Key::L, Modifiers::NONE);
+                let at = f.grid_to_screen(GridPoint::new(10, 10));
+                f.click_at(at);
+            },
+            &["Cancel"],
+        ),
+    ]
+}
+
+#[test]
+fn only_the_confirming_button_of_each_dialog_is_filled_with_the_accent() {
+    for (theme, choice) in THEMES {
+        for (index, (confirm, open, others)) in dialogs().into_iter().enumerate() {
+            let mut f = themed(choice);
+            open(&mut f);
+            settle(&mut f);
+            let what = format!("{theme:?}, dialog {index}");
+            assert_eq!(fill_of(&f, confirm), FILL, "{what}: {confirm}");
+            assert_eq!(text_color_of(&f, confirm), Color32::WHITE, "{what}");
+            for other in others {
+                assert_ne!(fill_of(&f, other), FILL, "{what}: {other}");
+                assert_ne!(text_color_of(&f, other), Color32::WHITE, "{what}: {other}");
+            }
+        }
+    }
+}
+
+/// The settings dialog in the given theme.
+fn settings_dialog(choice: ThemeChoice) -> Fixture {
+    let mut f = themed(choice);
+    dialog(&mut f, Dialog::Settings(SettingsDialog::default()));
+    settle(&mut f);
+    f
+}
+
+#[test]
+fn the_confirming_button_reacts_to_the_pointer_and_the_keyboard() {
+    for (_, choice) in THEMES {
+        let mut f = settings_dialog(choice);
+        let at = f.harness.get_by_label("OK").rect().center();
+        f.harness.event(egui::Event::PointerMoved(at));
+        settle(&mut f);
+        assert_eq!(fill_of(&f, "OK"), FILL_HOVERED);
+        f.harness.event(egui::Event::PointerButton {
+            pos: at,
+            button: PointerButton::Primary,
+            pressed: true,
+            modifiers: Modifiers::NONE,
+        });
+        settle(&mut f);
+        assert_eq!(fill_of(&f, "OK"), FILL_PRESSED);
+
+        let mut f = settings_dialog(choice);
+        f.harness.get_by_label("OK").focus();
+        settle(&mut f);
+        assert_eq!(fill_of(&f, "OK"), FILL_PRESSED);
+        // The look of the confirming button stays its own.
+        assert_ne!(fill_of(&f, "Cancel"), FILL_PRESSED);
+    }
+}
+
+#[test]
+fn a_disabled_confirming_button_looks_disabled() {
+    for (_, choice) in THEMES {
+        let mut f = themed(choice);
+        parameters(&mut f);
+        settle(&mut f);
+        let enabled = fill_of(&f, "OK");
+        f.app_mut()
+            .param_dialog
+            .as_mut()
+            .expect("popup open")
+            .designator
+            .clear();
+        settle(&mut f);
+        assert!(f.harness.get_by_label("OK").accesskit_node().is_disabled());
+        assert_ne!(fill_of(&f, "OK"), enabled);
+    }
+}
+
+#[test]
+fn the_focused_text_field_is_outlined_with_the_accent() {
+    for (theme, choice) in THEMES {
+        let mut f = settings_dialog(choice);
+        let field = |f: &Fixture| {
+            f.harness
+                .get_by_role(egui::accesskit::Role::TextInput)
+                .rect()
+        };
+        let outlines = |f: &Fixture| -> Vec<Color32> {
+            boxes(f, field(f))
+                .into_iter()
+                .map(|(_, line)| line)
+                .collect()
+        };
+        let resting = outlines(&f);
+        assert!(!resting.contains(&ACCENT), "{theme:?}: {resting:?}");
+        // At rest the field still has an outline, so that it can be found.
+        assert!(
+            resting.iter().any(|&line| line != Color32::TRANSPARENT),
+            "{theme:?}: {resting:?}"
+        );
+        f.harness
+            .get_by_role(egui::accesskit::Role::TextInput)
+            .focus();
+        settle(&mut f);
+        let focused = outlines(&f);
+        assert!(focused.contains(&ACCENT), "{theme:?}: {focused:?}");
+    }
+}
+
+#[test]
+fn the_part_picker_cursor_is_ringed_with_the_accent() {
+    for (theme, choice) in THEMES {
+        let mut f = themed(choice);
+        let id = f.app_mut().doc.apply(|s| {
+            place_component(
+                s,
+                ComponentKind::Diode,
+                GridPoint::new(10, 10),
+                Orientation::default(),
+            )
+        });
+        f.app_mut().param_dialog = ParamDialog::open(&f.app().doc.schematic, id);
+        common::wait_for_library(&mut f);
+        settle(&mut f);
+        f.harness.get_by_label("External").click();
+        settle(&mut f);
+        // A click puts the cursor on the row.
+        f.harness.get_by_label("Group Diodes").click();
+        settle(&mut f);
+        let row = f.harness.get_by_label("Group Diodes").rect();
+        let rings: Vec<Color32> = boxes(&f, row).into_iter().map(|(_, line)| line).collect();
+        assert!(rings.contains(&ACCENT), "{theme:?}: {rings:?}");
+
+        // On the row of the chosen part, which is filled, the ring is white.
+        f.harness.get_by_label("1N4148").click();
+        settle(&mut f);
+        let row = f.harness.get_by_label("1N4148").rect();
+        let drawn = boxes(&f, row);
+        assert!(
+            drawn.iter().any(|&(fill, _)| fill == FILL),
+            "{theme:?}: {drawn:?}"
+        );
+        assert!(
+            drawn.iter().any(|&(_, line)| line == Color32::WHITE),
+            "{theme:?}: {drawn:?}"
+        );
+    }
+}
+
+/// The plot legend draws its dots on the colors of check boxes. In the accent, the dot of a
+/// hidden trace would look like a blue trace.
+#[test]
+fn the_plot_legend_keeps_its_neutral_dots() {
+    fn circles(shape: &egui::Shape, at: Rect, found: &mut Vec<(Color32, Color32)>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| circles(s, at, found)),
+            egui::Shape::Circle(c) if at.contains(c.center) => {
+                found.push((c.fill, c.stroke.color));
+            }
+            _ => {}
+        }
+    }
+    for (theme, choice) in THEMES {
+        let mut f = themed(choice);
+        simulate(&mut f, tran_results());
+        settle(&mut f);
+        let entry = |f: &Fixture| {
+            f.harness
+                .get_by_role_and_label(egui::accesskit::Role::CheckBox, "v(in)")
+                .rect()
+        };
+        // Hides the trace, and moves the pointer away.
+        f.harness
+            .get_by_role_and_label(egui::accesskit::Role::CheckBox, "v(in)")
+            .click();
+        settle(&mut f);
+        f.harness.event(egui::Event::PointerGone);
+        settle(&mut f);
+        let mut found = Vec::new();
+        for clipped in &f.harness.output().shapes {
+            circles(&clipped.shape, entry(&f), &mut found);
+        }
+        assert_eq!(found.len(), 1, "{theme:?}: the dot of a hidden trace");
+        let neutral = theme.default_style().visuals.widgets.inactive.bg_fill;
+        assert_eq!(found[0].0, neutral, "{theme:?}");
+        assert_ne!(found[0].1, ACCENT, "{theme:?}");
+    }
 }

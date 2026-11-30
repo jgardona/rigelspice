@@ -131,6 +131,11 @@ fn clicked(ui: &mut egui::Ui, label: &str) -> bool {
     ui.add(modal::button(label)).clicked()
 }
 
+/// Adds the button that confirms a dialog and tells whether it was clicked.
+fn confirmed(ui: &mut egui::Ui, label: &str) -> bool {
+    modal::primary_button(ui, true, label).clicked()
+}
+
 /// A dialog that only reports something and is closed with **OK**.
 fn report(
     ctx: &egui::Context,
@@ -147,7 +152,7 @@ fn report(
         outcome,
         |ui, _| body(ui),
         |ui, outcome| {
-            if clicked(ui, "OK") {
+            if confirmed(ui, "OK") {
                 *outcome = DialogOutcome::Close;
             }
         },
@@ -209,7 +214,7 @@ pub fn show(
                 }
                 let escape =
                     ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
-                if clicked(ui, "OK") || escape {
+                if confirmed(ui, "OK") || escape {
                     *outcome = DialogOutcome::Close;
                 }
             },
@@ -222,7 +227,7 @@ pub fn show(
             &mut outcome,
             |ui, _| bullets(ui, warnings.iter()),
             |ui, outcome| {
-                if clicked(ui, "Run anyway") {
+                if confirmed(ui, "Run anyway") {
                     *outcome = DialogOutcome::RunAnyway;
                 }
                 if clicked(ui, "Cancel") {
@@ -242,7 +247,7 @@ pub fn show(
                     ui.label("The circuit has unsaved changes. Save them first?");
                 },
                 |ui, outcome| {
-                    if clicked(ui, "Save") {
+                    if confirmed(ui, "Save") {
                         *outcome = DialogOutcome::Save(action);
                     }
                     if clicked(ui, "Discard") {
@@ -291,7 +296,7 @@ pub fn show(
             &mut (state, &mut outcome),
             |ui, (state, _)| settings(ui, state, dialogs),
             |ui, (state, outcome)| {
-                if clicked(ui, "OK") {
+                if confirmed(ui, "OK") {
                     **outcome = DialogOutcome::SettingsOk(state.configured());
                 }
                 if clicked(ui, "Cancel") {

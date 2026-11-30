@@ -12,7 +12,7 @@ use eframe::egui::{
 use rigelspice_core::library::{ModelLibrary, Row};
 use rigelspice_core::schematic::{LibraryPart, PartSymbol};
 
-use super::modal;
+use super::{modal, theme};
 
 /// The width of the picker in points.
 pub const WIDTH: f32 = 300.0;
@@ -154,7 +154,12 @@ fn draw_row(ui: &mut Ui, row: &Row<'_>, height: f32, selected: bool, cursor: boo
         visuals.text_color()
     };
     if cursor {
-        painter.rect_stroke(rect, 2.0, visuals.selection.stroke, StrokeKind::Inside);
+        // On the filled row of the chosen part the ring has the color of its text.
+        let mut ring = visuals.selection.stroke;
+        if !selected {
+            ring.color = theme::ACCENT;
+        }
+        painter.rect_stroke(rect, 2.0, ring, StrokeKind::Inside);
     }
     if let Row::Group { open, .. } = row {
         let c = pos2(rect.left() + 9.0, rect.center().y);

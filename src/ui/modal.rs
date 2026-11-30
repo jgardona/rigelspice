@@ -2,9 +2,11 @@
 //! (spec 005, contracts/ui.md, "Dialog frame").
 
 use eframe::egui::{
-    self, Button, Color32, Frame, Id, Label, Margin, RichText, ScrollArea, Stroke, Style,
+    self, Button, Color32, Frame, Id, Label, Margin, Response, RichText, ScrollArea, Stroke, Style,
     TextStyle, Ui, Vec2, vec2,
 };
+
+use crate::ui::theme;
 
 /// Margin in points between the border of a dialog and its content.
 const MARGIN: i8 = 16;
@@ -81,6 +83,18 @@ pub fn frame(style: &Style) -> Frame {
 /// A button as large as dialogs have them.
 pub fn button(label: impl Into<String>) -> Button<'static> {
     Button::new(label.into()).min_size(BUTTON_SIZE)
+}
+
+/// Adds the button that confirms a dialog, as large as the others and filled with the accent.
+/// It takes clicks only while `enabled`.
+pub fn primary_button(ui: &mut Ui, enabled: bool, label: impl Into<String>) -> Response {
+    // The widget colors change for this button only. `Button::fill` would keep one color in
+    // every state.
+    let others = ui.visuals().widgets.clone();
+    theme::fill_with_accent(&mut ui.visuals_mut().widgets);
+    let response = ui.add_enabled(enabled, button(label));
+    ui.visuals_mut().widgets = others;
+    response
 }
 
 /// Shows a blocking dialog: its title, a `body` that scrolls when it does not fit, and a row of

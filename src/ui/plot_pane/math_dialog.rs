@@ -179,7 +179,7 @@ pub(super) fn show(ui: &mut Ui, view: &mut PlotView, plot: &PlotData) {
             } else {
                 "Add"
             };
-            if ui.add(modal::button(confirm)).clicked() {
+            if modal::primary_button(ui, true, confirm).clicked() {
                 state.action = Some(Action::Save);
             }
             if ui.add(modal::button("Close")).clicked() {

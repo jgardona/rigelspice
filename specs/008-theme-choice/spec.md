@@ -80,4 +80,6 @@ that way the next time RigelSpice starts.
   it.
 - Only light or dark is followed. The colors of the desktop theme are not copied.
 - No keyboard shortcut is needed.
-- The existing dark and light colors are kept.
+- The existing dark and light colors are kept. **Superseded on 2026-11-30** by bug
+  theme-accent-contrast: the controls of both themes have an accent color (`#3584e4`, and
+  `#1c71d8` behind white text). The schematic, painting and trace colors are kept.

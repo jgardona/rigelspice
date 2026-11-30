@@ -995,7 +995,7 @@ fn show_label_prompt(ui: &mut Ui, state: &mut CanvasState, doc: &mut Document, r
             }
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = modal::BUTTON_GAP;
-                if ui.add(modal::button("OK")).clicked() {
+                if modal::primary_button(ui, true, "OK").clicked() {
                     commit = true;
                 }
                 if ui.add(modal::button("Cancel")).clicked() {

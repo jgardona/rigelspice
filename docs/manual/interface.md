@@ -42,6 +42,11 @@ preference, or there is no portal, the window is dark.
 
 ![The RigelSpice window in the light theme, with a plot of a filter above its schematic](images/light-theme.png)
 
+In both themes buttons have a blue border, and a button turns a stronger blue under the pointer.
+What is chosen, such as the tool in the **Components** panel or a part in a list, is filled blue
+with white text. So is the button that confirms a dialog, such as **OK**, **Save** or
+**Run anyway**. The text field that you are typing in is outlined in blue.
+
 The theme changes only how things look, not your circuit. Colors that you chose for
 [paintings](paintings.md) stay; lines and text with the default color follow the theme.
 

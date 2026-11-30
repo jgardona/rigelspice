@@ -16,6 +16,7 @@ use super::labels::paint_cursor_labels;
 use super::palette;
 use super::spectrum_view::{SHOWN_DEPTH, Shown, SpectrumView, decibels, level_label};
 use super::view::PlotView;
+use crate::ui::theme;
 
 pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32, height: f32) {
     let capturing = view.capturing;
@@ -117,33 +118,35 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
     let state = &mut view.spectrum;
     let width = trace_width(ui.ctx().pixels_per_point());
     let cursors_y = state.y_cursors;
-    let response = widget.show(ui, move |pui| {
-        if reset && left < right && top.is_finite() {
-            pui.set_plot_bounds_x(left..=right);
-            pui.set_plot_bounds_y(top - SHOWN_DEPTH..=top + 10.0);
-        }
-        for (name, points, color) in lines {
-            // A level that is not finite, as that of no amplitude at all, is a gap.
-            for part in points.split(|p| !p[1].is_finite()) {
-                if !part.is_empty() {
-                    pui.line(
-                        Line::new(name.clone(), PlotPoints::new(part.to_vec()))
-                            .color(color)
-                            .width(width)
-                            .allow_hover(false)
-                            .allow_band(false),
-                    );
+    let response = theme::with_stock_widgets(ui, |ui| {
+        widget.show(ui, move |pui| {
+            if reset && left < right && top.is_finite() {
+                pui.set_plot_bounds_x(left..=right);
+                pui.set_plot_bounds_y(top - SHOWN_DEPTH..=top + 10.0);
+            }
+            for (name, points, color) in lines {
+                // A level that is not finite, as that of no amplitude at all, is a gap.
+                for part in points.split(|p| !p[1].is_finite()) {
+                    if !part.is_empty() {
+                        pui.line(
+                            Line::new(name.clone(), PlotPoints::new(part.to_vec()))
+                                .color(color)
+                                .width(width)
+                                .allow_hover(false)
+                                .allow_band(false),
+                        );
+                    }
                 }
             }
-        }
-        let cursor_color = palette::cursor(dark_mode);
-        for x in cursors_x.into_iter().flatten() {
-            pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
-        }
-        for y in cursors_y.into_iter().flatten() {
-            pui.add(HLine::new("", y).color(cursor_color).allow_hover(false));
-        }
-        pui.pointer_coordinate()
+            let cursor_color = palette::cursor(dark_mode);
+            for x in cursors_x.into_iter().flatten() {
+                pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
+            }
+            for y in cursors_y.into_iter().flatten() {
+                pui.add(HLine::new("", y).color(cursor_color).allow_hover(false));
+            }
+            pui.pointer_coordinate()
+        })
     });
     let transform = response.transform;
     paint_cursor_labels(

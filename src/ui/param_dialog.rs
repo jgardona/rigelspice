@@ -494,7 +494,7 @@ pub fn show(
             });
     };
     let actions = |ui: &mut Ui, (_, outcome): &mut (&mut ParamDialog, &mut ParamOutcome)| {
-        let ok = ui.add_enabled(errors.is_empty(), modal::button("OK"));
+        let ok = modal::primary_button(ui, errors.is_empty(), "OK");
         if ok.clicked() {
             **outcome = ParamOutcome::Applied;
         }

@@ -1,5 +1,5 @@
 Audio amplifier harmonic distortion
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[52,51],"c":"C1","mir":false,"rot":0}
 *@rigel {"at":[105,41],"c":"C10","mir":false,"rot":270}
 *@rigel {"at":[127,10],"c":"C11","mir":false,"rot":270}
@@ -13,22 +13,22 @@ Audio amplifier harmonic distortion
 *@rigel {"at":[83,54],"c":"C7","mir":false,"rot":270}
 *@rigel {"at":[29,45],"c":"C8","mir":false,"rot":0}
 *@rigel {"at":[96,36],"c":"C9","mir":false,"rot":270}
-*@rigel {"at":[101,50],"c":"D2D212A_1","k":"diode","mir":false,"rot":90}
-*@rigel {"at":[101,38],"c":"D2D212A_2","k":"diode","mir":false,"rot":90}
-*@rigel {"at":[34,78],"c":"D814D_1","k":"diode","mir":false,"rot":270}
-*@rigel {"at":[35,16],"c":"D814D_4","k":"diode","mir":false,"rot":270}
-*@rigel {"at":[35,22],"c":"DKS139A_1","k":"diode","mir":false,"rot":270}
-*@rigel {"at":[34,72],"c":"DKS139A_2","k":"diode","mir":false,"rot":270}
+*@rigel {"at":[101,50],"c":"D2D212A_1","k":"diode","mir":false,"part":"Diodes_Extended_2D212A","rot":90}
+*@rigel {"at":[101,38],"c":"D2D212A_2","k":"diode","mir":false,"part":"Diodes_Extended_2D212A","rot":90}
+*@rigel {"at":[34,78],"c":"D814D_1","k":"diode","mir":false,"part":"Diodes_Extended_814D","rot":270}
+*@rigel {"at":[35,16],"c":"D814D_4","k":"diode","mir":false,"part":"Diodes_Extended_814D","rot":270}
+*@rigel {"at":[35,22],"c":"DKS139A_1","k":"diode","mir":false,"part":"Diodes_Extended_KS139A","rot":270}
+*@rigel {"at":[34,72],"c":"DKS139A_2","k":"diode","mir":false,"part":"Diodes_Extended_KS139A","rot":270}
 *@rigel {"at":[51,35],"c":"QKT3102A_1","k":"npn","mir":false,"rot":0}
 *@rigel {"at":[116,31],"c":"QKT3102A_2","k":"npn","mir":false,"rot":0}
 *@rigel {"at":[51,65],"c":"QKT3107A_1","k":"pnp","mir":true,"rot":180}
 *@rigel {"at":[116,59],"c":"QKT3107A_2","k":"pnp","mir":true,"rot":180}
-*@rigel {"at":[94,27],"c":"QKT814A_1","k":"pnp","mir":true,"rot":180}
-*@rigel {"at":[127,26],"c":"QKT814B_1","k":"pnp","mir":true,"rot":180}
-*@rigel {"at":[95,62],"c":"QKT815A_1","k":"npn","mir":false,"rot":0}
-*@rigel {"at":[124,67],"c":"QKT815B_1","k":"npn","mir":false,"rot":0}
-*@rigel {"at":[145,22],"c":"QKT818A_1","k":"pnp","mir":true,"rot":180}
-*@rigel {"at":[144,70],"c":"QKT819A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[94,27],"c":"QKT814A_1","k":"pnp","mir":true,"part":"BJT_Extended_KT814A","rot":180}
+*@rigel {"at":[127,26],"c":"QKT814B_1","k":"pnp","mir":true,"part":"BJT_Extended_KT814B","rot":180}
+*@rigel {"at":[95,62],"c":"QKT815A_1","k":"npn","mir":false,"part":"BJT_Extended_KT815A","rot":0}
+*@rigel {"at":[124,67],"c":"QKT815B_1","k":"npn","mir":false,"part":"BJT_Extended_KT815B","rot":0}
+*@rigel {"at":[145,22],"c":"QKT818A_1","k":"pnp","mir":true,"part":"BJT_Extended_KT818A","rot":180}
+*@rigel {"at":[144,70],"c":"QKT819A_1","k":"npn","mir":false,"part":"BJT_Extended_KT819A","rot":0}
 *@rigel {"at":[51,25],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[89,56],"c":"R10","mir":false,"rot":270}
 *@rigel {"at":[85,22],"c":"R11","mir":false,"rot":270}
@@ -392,22 +392,49 @@ C13 n019 n018 1000P
 V1 Input 0 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
 V2 0 n032 DC 25
 V3 n001 0 DC 25
-D2D212A_1 n018 n022 DMOD_D2D212A_1
-D2D212A_2 n012 n018 DMOD_D2D212A_2
-D814D_1 n033 n034 DMOD_D814D_1
-D814D_4 n003 n002 DMOD_D814D_4
-DKS139A_1 0 n003 DMOD_KS139A_1
-DKS139A_2 n034 0 DMOD_KS139A_2
+D2D212A_1 n018 n022 Diodes_Extended_2D212A AREA=1
+D2D212A_2 n012 n018 Diodes_Extended_2D212A AREA=1
+D814D_1 n033 n034 Diodes_Extended_814D AREA=1
+D814D_4 n003 n002 Diodes_Extended_814D AREA=1
+DKS139A_1 0 n003 Diodes_Extended_KS139A AREA=1
+DKS139A_2 n034 0 Diodes_Extended_KS139A AREA=1
 QKT3102A_1 n009 n015 n016 QMOD_KT3102A_1
 QKT3102A_2 n007 n013 n014 QMOD_KT3102A_2
 QKT3107A_1 n027 n015 n011 QMOD_KT3107A_1
 QKT3107A_2 n026 n025 n024 QMOD_KT3107A_2
-QKT814A_1 n012 n009 n006 QMOD_KT814A_1
-QKT814B_1 n010 n007 n005 QMOD_KT814B_1
-QKT815A_1 n020 n027 n028 QMOD_KT815A_1
-QKT815B_1 n023 n026 n030 QMOD_KT815B_1
-QKT818A_1 n010 n008 n001 QMOD_KT818A_1
-QKT819A_1 n023 n031 n032 QMOD_KT819A_1
+QKT814A_1 n012 n009 n006 BJT_Extended_KT814A AREA=1
+QKT814B_1 n010 n007 n005 BJT_Extended_KT814B AREA=1
+QKT815A_1 n020 n027 n028 BJT_Extended_KT815A AREA=1
+QKT815B_1 n023 n026 n030 BJT_Extended_KT815B AREA=1
+QKT818A_1 n010 n008 n001 BJT_Extended_KT818A AREA=1
+QKT819A_1 n023 n031 n032 BJT_Extended_KT819A AREA=1
+*@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"KT814A","nodes":["c","b","e"],"part_begin":"BJT_Extended_KT814A","symbol":"pnp"}
+.MODEL BJT_Extended_KT814A pnp (Is=11.45F Nf=1 Nr=1 Ikf=0.3656 Ikr=1.275 Vaf=62.37 Var=0 Ise=88.24F Ne=1.411 Isc=269.4F Nc=1.51 Bf=176.8 Br=1.238 Rbm=0 Irb=0 Rc=0.1654 Re=0 Rb=4 Cje=71.14P Vje=0.75 Mje=0.33 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=26.36N Xtf=5 Vtf=10 Itf=3 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"BJT_Extended_KT814A"}
+*@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"KT814B","nodes":["c","b","e"],"part_begin":"BJT_Extended_KT814B","symbol":"pnp"}
+.MODEL BJT_Extended_KT814B pnp (Is=11.45F Nf=1 Nr=1 Ikf=0.2157 Ikr=0.5927 Vaf=72.62 Var=0 Ise=97.57F Ne=1.421 Isc=637.6F Nc=1.41 Bf=128.7 Br=1.928 Rbm=0 Irb=0 Rc=0.2979 Re=0 Rb=4 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=26.36N Xtf=5 Vtf=10 Itf=3 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"BJT_Extended_KT814B"}
+*@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"KT815A","nodes":["c","b","e"],"part_begin":"BJT_Extended_KT815A","symbol":"npn"}
+.MODEL BJT_Extended_KT815A npn (Is=10.2F Nf=1 Nr=1 Ikf=0.4139 Ikr=0.5592 Vaf=70 Var=0 Ise=349.5F Ne=1.422 Isc=706.1F Nc=1.473 Bf=191.7 Br=1.683 Rbm=0 Irb=0 Rc=0.203 Re=0 Rb=5 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=24.32N Xtf=2 Vtf=10 Itf=1 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"BJT_Extended_KT815A"}
+*@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"KT815B","nodes":["c","b","e"],"part_begin":"BJT_Extended_KT815B","symbol":"npn"}
+.MODEL BJT_Extended_KT815B npn (Is=10.2F Nf=1 Nr=1 Ikf=0.3983 Ikr=0.3633 Vaf=87 Var=0 Ise=573.7F Ne=1.453 Isc=231.6F Nc=1.44 Bf=159.4 Br=1.576 Rbm=0 Irb=0 Rc=0.2936 Re=0 Rb=5 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=24.32N Xtf=2 Vtf=10 Itf=1 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"BJT_Extended_KT815B"}
+*@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"KT818A","nodes":["c","b","e"],"part_begin":"BJT_Extended_KT818A","symbol":"pnp"}
+.MODEL BJT_Extended_KT818A pnp (Is=150.1F Nf=1 Nr=1 Ikf=6.563 Ikr=0.24 Vaf=70 Var=0 Ise=2.436P Ne=1.37 Isc=2.847P Nc=1.564 Bf=135.8 Br=1.6 Rbm=0 Irb=0 Rc=74M Re=0 Rb=1 Cje=1.635N Vje=0.75 Mje=0.3333 Cjc=1.183N Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=20.02N Xtf=0.8299 Vtf=10 Itf=0.3063 Tr=2.65U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"BJT_Extended_KT818A"}
+*@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"KT819A","nodes":["c","b","e"],"part_begin":"BJT_Extended_KT819A","symbol":"npn"}
+.MODEL BJT_Extended_KT819A npn (Is=114.5F Nf=1 Nr=1 Ikf=3.193 Ikr=0.4086 Vaf=80 Var=0 Ise=1.231P Ne=1.371 Isc=1.185P Nc=1.533 Bf=176.5 Br=1 Rbm=0 Irb=0 Rc=36.34M Re=0 Rb=2 Cje=1.635N Vje=0.75 Mje=0.3333 Cjc=1.183N Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=14.69N Xtf=0.4251 Vtf=10 Itf=1.387 Tr=2.955U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"BJT_Extended_KT819A"}
+*@rigel {"form":"device","instance":"AREA=1","library":"Diodes_Extended","name":"2D212A","nodes":["a","k"],"part_begin":"Diodes_Extended_2D212A","symbol":"diode"}
+.MODEL Diodes_Extended_2D212A D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0 Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+*@rigel {"part_end":"Diodes_Extended_2D212A"}
+*@rigel {"form":"device","instance":"AREA=1","library":"Diodes_Extended","name":"814D","nodes":["a","k"],"part_begin":"Diodes_Extended_814D","symbol":"diode"}
+.MODEL Diodes_Extended_814D D (Is=5.235E-13 N=1.17 Cj0=29.15P M=0.41 Vj=0.71 Fc=0.5 Rs=3.8 Tt=59.96N Kf=0 Af=1 Bv=13 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+*@rigel {"part_end":"Diodes_Extended_814D"}
+*@rigel {"form":"device","instance":"AREA=1","library":"Diodes_Extended","name":"KS139A","nodes":["a","k"],"part_begin":"Diodes_Extended_KS139A","symbol":"diode"}
+.MODEL Diodes_Extended_KS139A D (Is=4E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=30 Tt=72N Kf=0 Af=1 Bv=3.9 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
+*@rigel {"part_end":"Diodes_Extended_KS139A"}
 *@rigel {"at":[14,93],"text_begin":1}
 .control
   tran 1e-06 0.001
@@ -427,60 +454,16 @@ QKT819A_1 n023 n031 n032 QMOD_KT819A_1
 + Cje=11.3P Vje=0.69 Mje=0.33 Cjc=9.921P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
 + Fc=0.5 Tf=611.5P Xtf=2 Vtf=80 Itf=0.52 Tr=57.71N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
 + Tnom=26.85 )
-.MODEL QMOD_KT815B_1 npn (Is=10.2F Nf=1 Nr=1 Ikf=0.3983 Ikr=0.3633 Vaf=87 Var=0
-+ Ise=573.7F Ne=1.453 Isc=231.6F Nc=1.44 Bf=159.4 Br=1.576 Rbm=0 Irb=0 Rc=0.2936 Re=0
-+ Rb=5 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0
-+ Vjs=0.75 Mjs=0 Fc=0.5 Tf=24.32N Xtf=2 Vtf=10 Itf=1 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5
-+ Xti=3 Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_KT815A_1 npn (Is=10.2F Nf=1 Nr=1 Ikf=0.4139 Ikr=0.5592 Vaf=70 Var=0
-+ Ise=349.5F Ne=1.422 Isc=706.1F Nc=1.473 Bf=191.7 Br=1.683 Rbm=0 Irb=0 Rc=0.203 Re=0
-+ Rb=5 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0
-+ Vjs=0.75 Mjs=0 Fc=0.5 Tf=24.32N Xtf=2 Vtf=10 Itf=1 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5
-+ Xti=3 Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_KT814B_1 pnp (Is=11.45F Nf=1 Nr=1 Ikf=0.2157 Ikr=0.5927 Vaf=72.62 Var=0
-+ Ise=97.57F Ne=1.421 Isc=637.6F Nc=1.41 Bf=128.7 Br=1.928 Rbm=0 Irb=0 Rc=0.2979 Re=0
-+ Rb=4 Cje=71.14P Vje=0.75 Mje=0.3333 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0
-+ Vjs=0.75 Mjs=0 Fc=0.5 Tf=26.36N Xtf=5 Vtf=10 Itf=3 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5
-+ Xti=3 Eg=1.11 Tnom=26.85 )
 .MODEL QMOD_KT3107A_1 pnp (Is=6.545F Nf=1 Nr=1 Ikf=0.1862 Ikr=12M Vaf=86.5 Var=32
 + Ise=7.735N Ne=8.56 Isc=3.35P Nc=2 Bf=105.5 Br=1.62 Rbm=0 Irb=0 Rc=0.71 Re=0 Rb=39.1
 + Cje=12.59P Vje=0.69 Mje=0.35 Cjc=12.83P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
 + Fc=0.5 Tf=477.5P Xtf=2 Vtf=35 Itf=56M Tr=30.5N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
-+ Tnom=26.85 )
-.MODEL QMOD_KT814A_1 pnp (Is=11.45F Nf=1 Nr=1 Ikf=0.3656 Ikr=1.275 Vaf=62.37 Var=0
-+ Ise=88.24F Ne=1.411 Isc=269.4F Nc=1.51 Bf=176.8 Br=1.238 Rbm=0 Irb=0 Rc=0.1654 Re=0
-+ Rb=4 Cje=71.14P Vje=0.75 Mje=0.33 Cjc=88.73P Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.5 Tf=26.36N Xtf=5 Vtf=10 Itf=3 Tr=2.046U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
-+ Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_KT819A_1 npn (Is=114.5F Nf=1 Nr=1 Ikf=3.193 Ikr=0.4086 Vaf=80 Var=0
-+ Ise=1.231P Ne=1.371 Isc=1.185P Nc=1.533 Bf=176.5 Br=1 Rbm=0 Irb=0 Rc=36.34M Re=0 Rb=2
-+ Cje=1.635N Vje=0.75 Mje=0.3333 Cjc=1.183N Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.5 Tf=14.69N Xtf=0.4251 Vtf=10 Itf=1.387 Tr=2.955U Kf=0 Af=1 Ptf=0 Xtb=1.5
-+ Xti=3 Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_KT818A_1 pnp (Is=150.1F Nf=1 Nr=1 Ikf=6.563 Ikr=0.24 Vaf=70 Var=0 Ise=2.436P
-+ Ne=1.37 Isc=2.847P Nc=1.564 Bf=135.8 Br=1.6 Rbm=0 Irb=0 Rc=74M Re=0 Rb=1 Cje=1.635N
-+ Vje=0.75 Mje=0.3333 Cjc=1.183N Vjc=0.75 Mjc=0.3333 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5
-+ Tf=20.02N Xtf=0.8299 Vtf=10 Itf=0.3063 Tr=2.65U Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
 + Tnom=26.85 )
 .MODEL QMOD_KT3107A_2 pnp (Is=6.545F Nf=1 Nr=1 Ikf=0.1862 Ikr=12M Vaf=86.5 Var=32
 + Ise=7.735N Ne=8.56 Isc=3.35P Nc=2 Bf=105.5 Br=1.62 Rbm=0 Irb=0 Rc=0.71 Re=0 Rb=39.1
 + Cje=12.59P Vje=0.69 Mje=0.35 Cjc=12.83P Vjc=0.65 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0
 + Fc=0.5 Tf=477.5P Xtf=2 Vtf=35 Itf=56M Tr=30.5N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11
 + Tnom=26.85 )
-.MODEL DMOD_D2D212A_1 D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0
-+ Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
-.MODEL DMOD_D814D_1 D (Is=5.235E-13 N=1.17 Cj0=29.15P M=0.41 Vj=0.71 Fc=0.5 Rs=3.8
-+ Tt=59.96N Kf=0 Af=1 Bv=13 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0
-+ Tnom=26.85 )
-.MODEL DMOD_D814D_4 D (Is=5.235E-13 N=1.17 Cj0=29.15P M=0.41 Vj=0.71 Fc=0.5 Rs=3.8
-+ Tt=59.96N Kf=0 Af=1 Bv=13 Ibv=1U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0
-+ Tnom=26.85 )
-.MODEL DMOD_KS139A_1 D (Is=4E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=30 Tt=72N Kf=0
-+ Af=1 Bv=3.9 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
-.MODEL DMOD_KS139A_2 D (Is=4E-13 N=1.35 Cj0=85P M=0.45 Vj=0.8 Fc=0.5 Rs=30 Tt=72N Kf=0
-+ Af=1 Bv=3.9 Ibv=5U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
-.MODEL DMOD_D2D212A_2 D (Is=36.89F N=1 Cj0=21P M=0.3333 Vj=0.75 Fc=0.5 Rs=0 Tt=150N Kf=0
-+ Af=1 Bv=200 Ibv=50U Xti=3 Eg=1.11 Tcv=0 Trs=0 Ttt1=0 Ttt2=0 Tm1=0 Tm2=0 Tnom=26.85 )
 *@rigel {"text_end":2}
 *@rigel {"at":[1310,320],"p":"text","size":10,"text":"THD [%]"}
 *@rigel {"at":[140,-124],"p":"text","size":18,"text":"Audio amplifier harmonic distortion"}

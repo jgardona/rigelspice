@@ -1,8 +1,8 @@
 Distortion analysis of an amplifier
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[31,18],"c":"C1","mir":false,"rot":0}
 *@rigel {"at":[62,17],"c":"C2","mir":false,"rot":0}
-*@rigel {"at":[48,21],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[48,21],"c":"Q2N2222A_1","k":"npn","mir":false,"part":"Transistors_2N2222A","rot":0}
 *@rigel {"at":[36,27],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[48,27],"c":"R2","mir":false,"rot":270}
 *@rigel {"at":[36,13],"c":"R3","mir":false,"rot":270}
@@ -76,7 +76,10 @@ V1 n002 0 DC 12
 V2 n003 n004 DC 0 AC 0.2 0 SIN(0 0 1k 0 0 0)
 V3 n004 0 DC 0
 VPr1 n002 n001 DC 0
-Q2N2222A_1 c b e QMOD_Q2N2222A_1
+Q2N2222A_1 c b e Transistors_2N2222A AREA=1
+*@rigel {"form":"device","instance":"AREA=1","library":"Transistors","name":"2N2222A","nodes":["c","b","e"],"part_begin":"Transistors_2N2222A","symbol":"npn"}
+.MODEL Transistors_2N2222A npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24 Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37 Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"Transistors_2N2222A"}
 *@rigel {"at":[7,36],"text_begin":1}
 .control
   * The distortion analyses read these amplitudes of V2 and V3.
@@ -103,13 +106,6 @@ Q2N2222A_1 c b e QMOD_Q2N2222A_1
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[47,36],"text_begin":2}
-.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
-+ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
-+ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
-+ Eg=1.11 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"at":[110,80],"p":"text","size":10,"text":"DISTORTION analysis example.\n\nNOTE: This Example could be run \nonly with Ngspice"}
 *@rigel {"at":[70,-114],"p":"text","size":18,"text":"Distortion analysis of an amplifier"}
 *@rigel {"at":[70,-78],"p":"text","text":"Harmonic and intermodulation distortion of a one-transistor amplifier.\nChoose a distortion plot in the plot list and display v(out): harmonics for one\ntone, and the products f1+f2, f1-f2 and 2f1-f2 for two tones (f2 = 0.9 f1)."}

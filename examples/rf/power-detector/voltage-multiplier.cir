@@ -1,13 +1,13 @@
 Two-stage voltage multiplier
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[29,14],"c":"C1","mir":false,"rot":180}
 *@rigel {"at":[35,24],"c":"C2","mir":false,"rot":180}
 *@rigel {"at":[53,14],"c":"C3","mir":false,"rot":180}
 *@rigel {"at":[59,24],"c":"C4","mir":false,"rot":180}
-*@rigel {"at":[32,19],"c":"D_1N4004_1","k":"diode","mir":false,"rot":270}
-*@rigel {"at":[44,19],"c":"D_1N4004_2","k":"diode","mir":false,"rot":90}
-*@rigel {"at":[56,19],"c":"D_1N4004_3","k":"diode","mir":false,"rot":270}
-*@rigel {"at":[68,19],"c":"D_1N4004_4","k":"diode","mir":false,"rot":90}
+*@rigel {"at":[32,19],"c":"D_1N4004_1","k":"diode","mir":false,"part":"Diodes_1N4004","rot":270}
+*@rigel {"at":[44,19],"c":"D_1N4004_2","k":"diode","mir":false,"part":"Diodes_1N4004","rot":90}
+*@rigel {"at":[56,19],"c":"D_1N4004_3","k":"diode","mir":false,"part":"Diodes_1N4004","rot":270}
+*@rigel {"at":[68,19],"c":"D_1N4004_4","k":"diode","mir":false,"part":"Diodes_1N4004","rot":90}
 *@rigel {"at":[13,14],"c":"R1","mir":false,"rot":0}
 *@rigel {"at":[76,28],"c":"R_load","mir":false,"rot":270}
 *@rigel {"at":[10,20],"c":"V1","mir":false,"rot":0}
@@ -66,30 +66,19 @@ C2 n004 0 1U
 C3 n003 n002 1U
 C4 Output n004 1U
 V1 n001 0 DC 0 AC 10 0 SIN(0 10 1K 0 0 0)
-D_1N4004_1 0 n002 DMOD_D_1N4004_1
-D_1N4004_2 n002 n004 DMOD_D_1N4004_2
-D_1N4004_3 n004 n003 DMOD_D_1N4004_3
-D_1N4004_4 n003 Output DMOD_D_1N4004_4
+D_1N4004_1 0 n002 Diodes_1N4004
+D_1N4004_2 n002 n004 Diodes_1N4004
+D_1N4004_3 n004 n003 Diodes_1N4004
+D_1N4004_4 n003 Output Diodes_1N4004
+*@rigel {"form":"device","instance":"","library":"Diodes","name":"1N4004","nodes":["a","k"],"part_begin":"Diodes_1N4004","symbol":"diode"}
+.MODEL Diodes_1N4004 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+*@rigel {"part_end":"Diodes_1N4004"}
 *@rigel {"at":[7,51],"text_begin":1}
 .control
   tran 0.0001 0.01
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[22,51],"text_begin":2}
-.MODEL DMOD_D_1N4004_1 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
-+ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
-+ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
-.MODEL DMOD_D_1N4004_2 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
-+ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
-+ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
-.MODEL DMOD_D_1N4004_3 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
-+ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
-+ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
-.MODEL DMOD_D_1N4004_4 D (Is=76.9P N=1.45 Cj0=39.8P M=0.333 Vj=0.7 Fc=0.5 Rs=42M
-+ Tt=4.32U Kf=0 Af=1 Bv=400 Ibv=5U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0
-+ Tm1=0.0 Tm2=0.0 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"area":[250,80,480,300],"p":"rect"}
 *@rigel {"area":[490,80,720,300],"p":"rect"}
 *@rigel {"at":[90,310],"p":"text","text":"Generator"}

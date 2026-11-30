@@ -1,7 +1,7 @@
 Transistor current-voltage curves
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[17,34],"c":"I1","mir":false,"rot":180}
-*@rigel {"at":[27,29],"c":"QT1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[27,29],"c":"QT1","k":"npn","mir":false,"part":"Transistors_2N2222","rot":0}
 *@rigel {"at":[42,29],"c":"V1","mir":false,"rot":0}
 *@rigel {"at":[34,20],"c":"VPr1","mir":false,"rot":90}
 *@rigel {"at":[27,32],"c":"#gnd1","mir":false,"rot":0}
@@ -26,7 +26,10 @@ Transistor current-voltage curves
 V1 n002 0 DC 5
 VPr1 n002 n001 DC 0
 I1 0 n003 DC 5U
-QT1 n001 n003 0 QMOD_T1
+QT1 n001 n003 0 Transistors_2N2222
+*@rigel {"form":"device","instance":"","library":"Transistors","name":"2N2222","nodes":["c","b","e"],"part_begin":"Transistors_2N2222","symbol":"npn"}
+.MODEL Transistors_2N2222 npn (Is=1E-14 Nf=1 Nr=1 Ikf=0.3 Ikr=0 Vaf=100 Var=0 Ise=0 Ne=1.5 Isc=0 Nc=2 Bf=200 Br=3 Rbm=0 Irb=0 Rc=3 Re=1 Rb=10 Cje=25E-12 Vje=0.75 Mje=0.33 Cjc=8E-12 Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=400E-12 Xtf=3 Vtf=0.0 Itf=2 Tr=100E-9 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"Transistors_2N2222"}
 *@rigel {"at":[14,67],"text_begin":1}
 .control
   alter i1 = 2e-05
@@ -60,12 +63,6 @@ QT1 n001 n003 0 QMOD_T1
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[51,67],"text_begin":2}
-.MODEL QMOD_T1 npn (Is=1E-14 Nf=1 Nr=1 Ikf=0.3 Ikr=0 Vaf=100 Var=0 Ise=0 Ne=1.5 Isc=0
-+ Nc=2 Bf=200 Br=3 Rbm=0 Irb=0 Rc=3 Re=1 Rb=10 Cje=25E-12 Vje=0.75 Mje=0.33 Cjc=8E-12
-+ Vjc=0.75 Mjc=0.33 Xcjc=1.0 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=400E-12 Xtf=3 Vtf=0.0 Itf=2
-+ Tr=100E-9 Kf=0.0 Af=1.0 Ptf=0.0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"at":[530,500],"p":"text","text":"This is an example of DC sweep usage with \nNgspice. It shows how to sweep model \nparameters with Ngspice. Simulate it with Ngspice\n and obtain IV-chart of BJT.\n\nNOTE: This Example could be run only with Ngspice"}
 *@rigel {"at":[140,30],"p":"text","size":18,"text":"Transistor current-voltage curves"}
 *@rigel {"at":[140,66],"p":"text","text":"Collector current against supply voltage for five base currents.\nRun, then display the signals ic_{_}20u to ic_{_}200u: the number is the base current."}

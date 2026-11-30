@@ -1,5 +1,5 @@
 Transformerless frequency doubler
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[136,38],"c":"C3","mir":false,"rot":0}
 *@rigel {"at":[109,41],"c":"C4","mir":false,"rot":0}
 *@rigel {"at":[108,62],"c":"C5","mir":false,"rot":0}
@@ -7,9 +7,9 @@ Transformerless frequency doubler
 *@rigel {"at":[108,54],"c":"C7","mir":false,"rot":270}
 *@rigel {"at":[131,45],"c":"L1","mir":false,"rot":270}
 *@rigel {"at":[73,52],"c":"L2","mir":false,"rot":0}
-*@rigel {"at":[95,52],"c":"QBFP420_1","k":"npn","mir":false,"rot":0}
-*@rigel {"at":[117,62],"c":"QBFP420_2","k":"npn","mir":false,"rot":0}
-*@rigel {"at":[124,41],"c":"QBFP420_3","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[95,52],"c":"QBFP420_1","k":"npn","mir":false,"part":"Transistors_BFP420","rot":0}
+*@rigel {"at":[117,62],"c":"QBFP420_2","k":"npn","mir":false,"part":"Transistors_BFP420","rot":0}
+*@rigel {"at":[124,41],"c":"QBFP420_3","k":"npn","mir":false,"part":"Transistors_BFP420","rot":0}
 *@rigel {"at":[112,57],"c":"R10","mir":false,"rot":270}
 *@rigel {"at":[123,51],"c":"R11","mir":false,"rot":0}
 *@rigel {"at":[99,57],"c":"R12","mir":false,"rot":0}
@@ -155,9 +155,12 @@ L1 n006 n002 470N
 L2 in n008 60N
 V1 n001 0 DC 12
 V3 n012 0 DC 0 AC 0.5 0 SIN(0 0.5 100MEG 0 0 0)
-QBFP420_1 n003 n005 n009 QMOD_BFP420_1
-QBFP420_2 n002 n011 0 QMOD_BFP420_2
-QBFP420_3 n002 n004 0 QMOD_BFP420_3
+QBFP420_1 n003 n005 n009 Transistors_BFP420 AREA=1
+QBFP420_2 n002 n011 0 Transistors_BFP420 AREA=1
+QBFP420_3 n002 n004 0 Transistors_BFP420 AREA=1
+*@rigel {"form":"device","instance":"AREA=1","library":"Transistors","name":"BFP420","nodes":["c","b","e"],"part_begin":"Transistors_BFP420","symbol":"npn"}
+.MODEL Transistors_BFP420 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534 Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0 Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"Transistors_BFP420"}
 *@rigel {"at":[65,84],"text_begin":1}
 .control
   tran 2e-09 2e-06
@@ -177,26 +180,6 @@ QBFP420_3 n002 n004 0 QMOD_BFP420_3
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[110,84],"text_begin":2}
-.MODEL QMOD_BFP420_1 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M
-+ Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534
-+ Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F
-+ Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0
-+ Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_BFP420_2 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M
-+ Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534
-+ Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F
-+ Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0
-+ Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_BFP420_3 npn (Is=0.20045F Nf=1.2432 Nr=1.3325 Ikf=0.48731 Ikr=0.69141M
-+ Vaf=28.383 Var=19.705 Ise=19.049F Ne=2.0518 Isc=0.019237F Nc=1.1724 Bf=72.534
-+ Br=8.5757 Rbm=3.4849 Irb=0.72983M Rc=0.10105 Re=0.31111 Rb=8.5757 Cje=1.8063F
-+ Vje=0.8051 Mje=0.46576 Cjc=234.53F Vjc=0.81696 Mjc=0.30232 Xcjc=0.3 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.73234 Tf=6.7661P Xtf=0.42199 Vtf=0.23794 Itf=1M Tr=2.3249N Kf=0 Af=1 Ptf=0
-+ Xtb=0 Xti=3 Eg=1.11 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"at":[680,190],"p":"text","text":"Broad-band UHF transformerless frequency doubler using a bipolar transistor as a voltage/phase divider\nfollowed by a pair of bipolar Class \"B\" amplifiers combined to produce second harmonic of the input. Careful\nbalance is required to suppress the fundamental and third harmonic below -20 dBC.  The 0.1 uF capacitor\nbypasses R.F. plus the A.M. noise contribution of the 1 Meg resistor.  With high Ft transistors, this circuit\nshould be effective from low VHF to high UHF frequencies."}
 *@rigel {"at":[660,770],"p":"text","text":"Vary the frequency of V3 and observe the output spectrum (note that the doubler has gain).  May need\nto change the parameters of the transient simulation if simulation frequencies are not decade multiples."}
 *@rigel {"at":[650,26],"p":"text","size":18,"text":"Transformerless frequency doubler"}

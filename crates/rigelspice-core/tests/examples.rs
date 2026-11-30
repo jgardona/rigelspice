@@ -5,17 +5,21 @@ mod common;
 #[path = "common/example_rules.rs"]
 mod example_rules;
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
 
 use common::TempDir;
 use example_rules::{SOURCES, check_examples, check_index, examples, files, repository_examples};
 use rigelspice_core::document::Document;
-use rigelspice_core::document::io::save;
+use rigelspice_core::document::io::{load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation};
+use rigelspice_core::library::ModelLibrary;
+use rigelspice_core::netlist::reader::{Line, read};
 use rigelspice_core::painting::{Angle, Ink, PaintPoint, Shape, TextSize};
 use rigelspice_core::schematic::edit::{add_painting, add_text_block, add_wire, place_component};
 use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+use rigelspice_core::units::parse_spice_number;
 
 #[test]
 fn every_example_keeps_the_file_rules() {
@@ -23,6 +27,105 @@ fn every_example_keeps_the_file_rules() {
     let failures = check_examples(&root);
     assert!(failures.is_empty(), "\n{}", failures.join("\n"));
     assert!(!examples(&root).is_empty(), "there is no example");
+}
+
+/// How the names of the entries begin that mark places in the source files of the library. All
+/// their values are defaults, so a model written with defaults equals them without being such a
+/// part.
+const MARKER: &str = "ENDOF";
+
+/// A `.model` statement: its name, its device type and its parameters by lower-case name.
+struct Model {
+    name: String,
+    kind: String,
+    values: BTreeMap<String, String>,
+}
+
+/// The `.model` statements among these netlist lines.
+fn models(lines: &str) -> Vec<Model> {
+    read(&format!("title\n{lines}"))
+        .lines
+        .iter()
+        .filter_map(|line| match line {
+            Line::Directive { text, .. } => model(text),
+            _ => None,
+        })
+        .collect()
+}
+
+fn model(statement: &str) -> Option<Model> {
+    let plain = statement.replace(['(', ')'], " ").replace('=', " = ");
+    let mut words = plain.split_whitespace();
+    if !words.next()?.eq_ignore_ascii_case(".model") {
+        return None;
+    }
+    let (name, kind) = (words.next()?.to_owned(), words.next()?.to_ascii_lowercase());
+    let rest: Vec<&str> = words.collect();
+    let values = rest
+        .windows(3)
+        .filter(|w| w[1] == "=")
+        .map(|w| (w[0].to_ascii_lowercase(), w[2].to_ascii_lowercase()))
+        .collect();
+    Some(Model { name, kind, values })
+}
+
+/// Whether two models describe one device: the same type and parameters with the same values.
+fn same(a: &Model, b: &Model) -> bool {
+    let equal = |x: &str, y: &str| match (parse_spice_number(x), parse_spice_number(y)) {
+        (Some(x), Some(y)) => (x - y).abs() <= 1e-9 * x.abs().max(y.abs()),
+        _ => x == y,
+    };
+    a.kind == b.kind
+        && a.values.len() == b.values.len()
+        && a.values
+            .iter()
+            .all(|(key, x)| b.values.get(key).is_some_and(|y| equal(x, y)))
+}
+
+#[test]
+fn models_are_compared_by_their_values() {
+    let of = |text: &str| models(text).pop().expect("a model");
+    let one = of(".MODEL a npn (Is=14.34F Bf=200\n+ Rb=10)");
+    assert_eq!(one.values.len(), 3);
+    assert!(same(
+        &one,
+        &of(".model b NPN(is=1.434e-14 BF = 200.0 rb=10)")
+    ));
+    assert!(!same(&one, &of(".model b npn(is=14.34f bf=201 rb=10)")));
+    assert!(!same(&one, &of(".model b pnp(is=14.34f bf=200 rb=10)")));
+    assert!(!same(&one, &of(".model b npn(is=14.34f bf=200)")));
+}
+
+// Regression (bug examples-inline-models).
+#[test]
+fn no_example_declares_a_model_that_the_library_has() {
+    let library = ModelLibrary::bundled().expect("the built-in library loads");
+    let parts: Vec<(String, Model)> = library
+        .groups()
+        .iter()
+        .flat_map(|group| &group.parts)
+        .filter(|entry| !entry.part.name().starts_with(MARKER))
+        .flat_map(|entry| {
+            let part = &entry.part;
+            let label = format!("{} / {}", part.library(), part.name());
+            models(&part.definition().join("\n"))
+                .into_iter()
+                .map(move |m| (label.clone(), m))
+        })
+        .collect();
+    let root = repository_examples();
+    let mut failures = Vec::new();
+    for file in examples(&root) {
+        let loaded = load(&root.join(&file)).unwrap_or_else(|e| panic!("{file}: {e}"));
+        for block in &loaded.document.schematic.text_blocks {
+            for declared in models(&block.text) {
+                if let Some((part, _)) = parts.iter().find(|(_, m)| same(m, &declared)) {
+                    failures.push(format!("{file}: {} is the part {part}", declared.name));
+                }
+            }
+        }
+    }
+    assert!(failures.is_empty(), "\n{}", failures.join("\n"));
 }
 
 const SCRIPT: &str = ".control\ntran 1u 1m\nquit\n.endc";

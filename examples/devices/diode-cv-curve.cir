@@ -1,6 +1,6 @@
 Junction capacitance of a diode
-*@rigel {"format":"rigelspice","version":3}
-*@rigel {"at":[49,37],"c":"D_1N4148_1","k":"diode","mir":false,"rot":270}
+*@rigel {"format":"rigelspice","version":4}
+*@rigel {"at":[49,37],"c":"D_1N4148_1","k":"diode","mir":false,"part":"Diodes_1N4148","rot":270}
 *@rigel {"at":[31,42],"c":"V1","mir":false,"rot":0}
 *@rigel {"at":[31,36],"c":"V2","mir":false,"rot":0}
 *@rigel {"at":[49,40],"c":"#gnd1","mir":false,"rot":0}
@@ -16,7 +16,10 @@ Junction capacitance of a diode
 *@rigel {"w":[[49,30],[49,34]]}
 V1 n002 0 DC 1
 V2 n001 n002 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
-D_1N4148_1 0 n001 DMOD_D_1N4148_1
+D_1N4148_1 0 n001 Diodes_1N4148
+*@rigel {"form":"device","instance":"","library":"Diodes","name":"1N4148","nodes":["a","k"],"part_begin":"Diodes_1N4148","symbol":"diode"}
+.MODEL Diodes_1N4148 D (Is=222P N=1.65 Cj0=4P M=0.333 Vj=0.7 Fc=0.5 Rs=68.6M Tt=5.76N Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0 Tm2=0.0 Tnom=26.85 )
+*@rigel {"part_end":"Diodes_1N4148"}
 *@rigel {"at":[6,51],"text_begin":1}
 .control
   setplot new
@@ -36,11 +39,6 @@ D_1N4148_1 0 n001 DMOD_D_1N4148_1
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[44,51],"text_begin":2}
-.MODEL DMOD_D_1N4148_1 D (Is=222P N=1.65 Cj0=4P M=0.333 Vj=0.7 Fc=0.5 Rs=68.6M Tt=5.76N
-+ Kf=0 Af=1 Bv=75 Ibv=1U Xti=3.0 Eg=1.11 Tcv=0.0 Trs=0.0 Ttt1=0.0 Ttt2=0.0 Tm1=0.0
-+ Tm2=0.0 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"at":[60,80],"p":"text","text":"This example illustrates the simulation \nof the p-n jucnction CV-curve using\nNutmeg scripting mode. \n\nThe vector vecCj represents jucntion capacitance\nThe vector vecV1 represents DC bias voltage\n\nPlot vecCj vs. vecV1 to see the CV-curve."}
 *@rigel {"a":[370,230],"b":[410,290],"p":"arrow","pen":{"width":2}}
 *@rigel {"at":[60,-60],"p":"text","size":18,"text":"Junction capacitance of a diode"}

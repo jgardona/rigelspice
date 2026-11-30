@@ -3,8 +3,10 @@
 Ready-to-run circuits ported from the ngspice examples of
 [Qucs-S](https://github.com/ra3xdh/qucs_s). Open one in RigelSpice with **File → Open** and run it
 with **Simulation → Run**; the drawing says what the circuit shows and which signals to look at.
-Each file is also a plain netlist that runs with `ngspice -b <file>`. If you save changes over an
-example and want the original back, run `git restore examples/`.
+Each file is also a plain netlist that runs with `ngspice -b <file>`. A transistor or diode uses
+a part of the built-in library where the library has the same model; other models are written in a
+text block on the drawing. If you save changes over an example and want the original back, run
+`git restore examples/`.
 
 ## License
 

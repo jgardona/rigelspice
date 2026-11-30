@@ -23,6 +23,13 @@ The simulation commands are in a [text block](text-blocks.md) below the circuit,
 `.control` and `.endc`. Change a value or a command and run again to see its effect. Each file is
 also a plain netlist that runs with `ngspice -b <file>`.
 
+## Models of the transistors and diodes
+
+Where the [model library](model-library.md) has the same model as the original circuit, the
+component uses that library part: its name stands under the symbol, and **Show model** in its
+dialog displays the model. Other models are written in a [text block](text-blocks.md) on the
+drawing, and the component refers to them by name.
+
 ## Where to find the results
 
 - **Several analyses**: an example that runs more than one has several plots. Choose one in the

@@ -1,9 +1,9 @@
 Two-transistor sawtooth generator
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[40,23],"c":"Cp1","mir":false,"rot":0}
 *@rigel {"at":[17,23],"c":"Cp2","mir":false,"rot":0}
-*@rigel {"at":[44,33],"c":"QT_BC817_16_1","k":"npn","mir":false,"rot":0}
-*@rigel {"at":[13,33],"c":"QT_BC817_16_2","k":"npn","mir":true,"rot":0}
+*@rigel {"at":[44,33],"c":"QT_BC817_16_1","k":"npn","mir":false,"part":"Transistors_BC817_16","rot":0}
+*@rigel {"at":[13,33],"c":"QT_BC817_16_2","k":"npn","mir":true,"part":"Transistors_BC817_16","rot":0}
 *@rigel {"at":[44,15],"c":"RfL1","mir":false,"rot":270}
 *@rigel {"at":[13,15],"c":"RfL2","mir":false,"rot":270}
 *@rigel {"at":[36,15],"c":"RfT1","mir":false,"rot":270}
@@ -70,24 +70,17 @@ RfT2 VfT1 Vf 1K tc1=0.0 tc2=0.0
 Cp1 VfT2 n002 100N
 Cp2 n001 VfT1 100N
 V1 Vf 0 DC 4
-QT_BC817_16_1 n002 VfT1 0 QMOD_T_BC817_16_1
-QT_BC817_16_2 n001 VfT2 0 QMOD_T_BC817_16_2
+QT_BC817_16_1 n002 VfT1 0 Transistors_BC817_16
+QT_BC817_16_2 n001 VfT2 0 Transistors_BC817_16
+*@rigel {"form":"device","instance":"","library":"Transistors","name":"BC817-16","nodes":["c","b","e"],"part_begin":"Transistors_BC817_16","symbol":"npn"}
+.MODEL Transistors_BC817_16 npn (Is=4.04N Nf=1 Nr=1 Ikf=0.273 Ikr=0.675 Vaf=121 Var=20 Ise=6.86N Ne=2 Isc=0 Nc=2 Bf=342 Br=4 Rbm=0 Irb=0 Rc=90.7M Re=0.227 Rb=0.907 Cje=107P Vje=1.1 Mje=0.5 Cjc=34.7P Vjc=0.3 Mjc=0.3 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=651P Xtf=0 Vtf=0 Itf=0 Tr=111N Kf=0 Af=1 Ptf=0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"Transistors_BC817_16"}
 *@rigel {"at":[10,44],"text_begin":1}
 .control
   tran 1e-06 0.0005
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[25,44],"text_begin":2}
-.MODEL QMOD_T_BC817_16_2 npn (Is=4.04N Nf=1 Nr=1 Ikf=0.273 Ikr=0.675 Vaf=121 Var=20
-+ Ise=6.86N Ne=2 Isc=0 Nc=2 Bf=342 Br=4 Rbm=0 Irb=0 Rc=90.7M Re=0.227 Rb=0.907 Cje=107P
-+ Vje=1.1 Mje=0.5 Cjc=34.7P Vjc=0.3 Mjc=0.3 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=651P
-+ Xtf=0 Vtf=0 Itf=0 Tr=111N Kf=0 Af=1 Ptf=0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
-.MODEL QMOD_T_BC817_16_1 npn (Is=4.04N Nf=1 Nr=1 Ikf=0.273 Ikr=0.675 Vaf=121 Var=20
-+ Ise=6.86N Ne=2 Isc=0 Nc=2 Bf=342 Br=4 Rbm=0 Irb=0 Rc=90.7M Re=0.227 Rb=0.907 Cje=107P
-+ Vje=1.1 Mje=0.5 Cjc=34.7P Vjc=0.3 Mjc=0.3 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=651P
-+ Xtf=0 Vtf=0 Itf=0 Tr=111N Kf=0 Af=1 Ptf=0 Xtb=0.0 Xti=3.0 Eg=1.11 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"at":[190,40],"p":"text","size":14,"text":"Saw-Tooth Generator"}
 *@rigel {"at":[100,-100],"p":"text","size":18,"text":"Two-transistor sawtooth generator"}
 *@rigel {"at":[100,-64],"p":"text","text":"An astable pair of transistors.\nRun the transient analysis and display v(vft1) and v(vft2)."}

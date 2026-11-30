@@ -1,8 +1,8 @@
 Noise of a transistor amplifier
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[22,21],"c":"C1","mir":false,"rot":0}
 *@rigel {"at":[55,17],"c":"C2","mir":false,"rot":0}
-*@rigel {"at":[40,21],"c":"Q2N2222A_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[40,21],"c":"Q2N2222A_1","k":"npn","mir":false,"part":"Transistors_2N2222A","rot":0}
 *@rigel {"at":[28,24],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[40,29],"c":"R2","mir":false,"rot":270}
 *@rigel {"at":[28,15],"c":"R3","mir":false,"rot":270}
@@ -69,7 +69,10 @@ C2 n003 out 0.1U
 V1 n002 0 DC 12
 V2 in 0 DC 0 AC 1000M 0 SIN(0 1000M 4K 0 0 0)
 VPr1 n002 n001 DC 0
-Q2N2222A_1 n003 n004 n005 QMOD_Q2N2222A_1
+Q2N2222A_1 n003 n004 n005 Transistors_2N2222A AREA=1
+*@rigel {"form":"device","instance":"AREA=1","library":"Transistors","name":"2N2222A","nodes":["c","b","e"],"part_begin":"Transistors_2N2222A","symbol":"npn"}
+.MODEL Transistors_2N2222A npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24 Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37 Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"Transistors_2N2222A"}
 *@rigel {"at":[5,38],"text_begin":1}
 .control
   compose r5_list values 1000 1473.68 1947.37 2421.05 2894.74 3368.42 3842.11
@@ -110,13 +113,6 @@ Q2N2222A_1 n003 n004 n005 QMOD_Q2N2222A_1
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[53,38],"text_begin":2}
-.MODEL QMOD_Q2N2222A_1 npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24
-+ Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37
-+ Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75
-+ Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3
-+ Eg=1.11 Tnom=26.85 )
-*@rigel {"text_end":2}
 *@rigel {"at":[50,-40],"p":"text","text":"Here is a noise analysis example. This is BJT \none-stage amplifier. Simulate this circuit and plot\nonoise _ total and inoise _ total variables to obtain\ndependencies of total noise vs. collector resistance.\nNOTE: This Example could be run only with Ngspice"}
 *@rigel {"at":[50,-204],"p":"text","size":18,"text":"Noise of a transistor amplifier"}
 *@rigel {"at":[50,-168],"p":"text","text":"Noise analysis for twenty values of the collector resistor R5.\nNoise density plot: display onoise_{_}1k to onoise_{_}10k; the number is R5 in ohm.\nIntegrated noise plot: display onoise and inoise against r5_{_}value."}

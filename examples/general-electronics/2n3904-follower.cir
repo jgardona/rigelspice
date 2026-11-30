@@ -1,7 +1,7 @@
 2N3904 emitter follower
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":4}
 *@rigel {"at":[41,36],"c":"C3","mir":false,"rot":180}
-*@rigel {"at":[66,36],"c":"Q2N3904_1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[66,36],"c":"Q2N3904_1","k":"npn","mir":false,"part":"Transistors_2N3904","rot":0}
 *@rigel {"at":[66,46],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[48,43],"c":"R3","mir":false,"rot":270}
 *@rigel {"at":[48,29],"c":"R4","mir":false,"rot":270}
@@ -66,7 +66,10 @@ V2 Uin 0 DC 0 AC {UIN} 0 SIN(0 {UIN} 1K 0 0 0)
 VPr1 n003 B DC 0
 VPr3 n004 0 DC 0
 VPr4 n001 n002 DC 0
-Q2N3904_1 n001 B Vout QMOD_Q2N3904_1
+Q2N3904_1 n001 B Vout Transistors_2N3904 AREA=1
+*@rigel {"form":"device","instance":"AREA=1","library":"Transistors","name":"2N3904","nodes":["c","b","e"],"part_begin":"Transistors_2N3904","symbol":"npn"}
+.MODEL Transistors_2N3904 npn (Is=1.4E-14 Nf=1 Nr=1 Ikf=0.025 Ikr=0 Vaf=100 Var=0 Ise=3E-13 Ne=1.5 Isc=0 Nc=2 Bf=300 Br=7.5 Rbm=0 Irb=0 Rc=2.4 Re=0 Rb=0 Cje=4.5E-12 Vje=0.75 Mje=0.33 Cjc=3.5E-12 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=4E-10 Xtf=0 Vtf=0 Itf=0 Tr=2.1E-08 Kf=9E-16 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
+*@rigel {"part_end":"Transistors_2N3904"}
 *@rigel {"at":[33,65],"text_begin":1}
 .control
   ac dec 10 1 1g
@@ -80,10 +83,6 @@ Q2N3904_1 n001 B Vout QMOD_Q2N3904_1
 *@rigel {"text_end":1}
 *@rigel {"at":[54,65],"text_begin":2}
 .PARAM Uin = 1.5
-.MODEL QMOD_Q2N3904_1 npn (Is=1.4E-14 Nf=1 Nr=1 Ikf=0.025 Ikr=0 Vaf=100 Var=0 Ise=3E-13
-+ Ne=1.5 Isc=0 Nc=2 Bf=300 Br=7.5 Rbm=0 Irb=0 Rc=2.4 Re=0 Rb=0 Cje=4.5E-12 Vje=0.75
-+ Mje=0.33 Cjc=3.5E-12 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=4E-10
-+ Xtf=0 Vtf=0 Itf=0 Tr=2.1E-08 Kf=9E-16 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
 *@rigel {"text_end":2}
 *@rigel {"at":[330,20],"p":"text","size":18,"text":"2N3904 emitter follower"}
 *@rigel {"at":[330,56],"p":"text","text":"An emitter follower with a 2N3904 transistor.\nIn the AC plot display av (gain in dB); in the transient plot v(uin) and v(vout)."}

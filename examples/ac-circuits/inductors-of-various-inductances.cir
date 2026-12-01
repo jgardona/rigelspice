@@ -1,0 +1,59 @@
+Inductors of various inductances
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[48,14],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[48,29],"c":"L2","mir":false,"rot":90}
+*@rigel {"at":[48,44],"c":"L3","mir":false,"rot":90}
+*@rigel {"at":[38,10],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[38,25],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[38,40],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[28,14],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[28,29],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[28,44],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[28,18],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[28,33],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[28,48],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[28,18],[48,18]]}
+*@rigel {"w":[[28,33],[48,33]]}
+*@rigel {"w":[[28,48],[48,48]]}
+*@rigel {"w":[[28,12],[28,10]]}
+*@rigel {"w":[[28,16],[28,18]]}
+*@rigel {"w":[[36,10],[28,10]]}
+*@rigel {"w":[[40,10],[48,10]]}
+*@rigel {"w":[[28,27],[28,25]]}
+*@rigel {"w":[[28,31],[28,33]]}
+*@rigel {"w":[[36,25],[28,25]]}
+*@rigel {"w":[[40,25],[48,25]]}
+*@rigel {"w":[[28,42],[28,40]]}
+*@rigel {"w":[[28,46],[28,48]]}
+*@rigel {"w":[[36,40],[28,40]]}
+*@rigel {"w":[[40,40],[48,40]]}
+*@rigel {"w":[[48,12],[48,10]]}
+*@rigel {"w":[[48,16],[48,18]]}
+*@rigel {"w":[[48,27],[48,25]]}
+*@rigel {"w":[[48,31],[48,33]]}
+*@rigel {"w":[[48,42],[48,40]]}
+*@rigel {"w":[[48,46],[48,48]]}
+*@rigel {"j":[28,18]}
+*@rigel {"j":[28,33]}
+*@rigel {"j":[28,48]}
+*@rigel {"at":[48,12],"l":"l1"}
+*@rigel {"at":[48,42],"l":"l20m"}
+*@rigel {"at":[48,27],"l":"l400m"}
+R1 n001 l1 100
+R2 n002 l400m 100
+R3 n003 l20m 100
+L1 l1 0 1
+L2 l400m 0 400m
+L3 l20m 0 20m
+V1 n001 0 DC 0 AC 1 0 SIN(0 5 80 0 0 90)
+V2 n002 0 DC 0 AC 1 0 SIN(0 5 80 0 0 90)
+V3 n003 0 DC 0 AC 1 0 SIN(0 5 80 0 0 90)
+*@rigel {"at":[26,55],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[260,-104],"p":"text","size":18,"text":"Inductors of various inductances"}
+*@rigel {"at":[260,-68],"p":"text","text":"Three equal sources, 5 V at 80 Hz, each drive an inductor through 100 ohm.\nThe larger the inductance, the more voltage falls on it: about 4.9 V on 1 H,\n4.5 V on 0.4 H and 0.5 V on 20 mH. In the transient plot display v(l1),\nv(l400m) and v(l20m)."}
+.end

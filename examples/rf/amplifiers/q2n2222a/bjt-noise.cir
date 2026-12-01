@@ -116,5 +116,4 @@ Q2N2222A_1 n003 n004 n005 Transistors_2N2222A AREA=1
 *@rigel {"at":[50,-40],"p":"text","text":"Here is a noise analysis example. This is BJT \none-stage amplifier. Simulate this circuit and plot\nonoise _ total and inoise _ total variables to obtain\ndependencies of total noise vs. collector resistance.\nNOTE: This Example could be run only with Ngspice"}
 *@rigel {"at":[50,-204],"p":"text","size":18,"text":"Noise of a transistor amplifier"}
 *@rigel {"at":[50,-168],"p":"text","text":"Noise analysis for twenty values of the collector resistor R5.\nNoise density plot: display onoise_{_}1k to onoise_{_}10k; the number is R5 in ohm.\nIntegrated noise plot: display onoise and inoise against r5_{_}value."}
-*@rigel {"at":[50,-84],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-noise.sch"}
 .end

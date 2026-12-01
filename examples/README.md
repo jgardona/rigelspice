@@ -1,7 +1,8 @@
 # RigelSpice Examples
 
 Ready-to-run circuits ported from the ngspice examples of
-[Qucs-S](https://github.com/ra3xdh/qucs_s). Open one in RigelSpice with **File → Open** and run it
+[Qucs-S](https://github.com/ra3xdh/qucs_s) and adapted from the example circuits of
+[CircuitJS1](https://github.com/pfalstad/circuitjs1). Open one in RigelSpice with **File → Open** and run it
 with **Simulation → Run**; the drawing says what the circuit shows and which signals to look at.
 Each file is also a plain netlist that runs with `ngspice -b <file>`. A transistor or diode uses
 a part of the built-in library where the library has the same model; other models are written in a
@@ -13,7 +14,7 @@ text block on the drawing. If you save changes over an example and want the orig
 These circuits are ported from the Qucs example schematics distributed with Qucs-S, which are free
 software under the GNU General Public License, version 2 or (at your option) any later version.
 They are distributed here under GPL-3.0-or-later, the license of RigelSpice (see
-[LICENSE](../LICENSE)), without any warranty. Every file names the schematic it comes from.
+[LICENSE](../LICENSE)), without any warranty. The table below names the schematic each file comes from.
 
 Qucs and Qucs-S authors: Michael Margraf and Stefan Jahn (original developers); Guilherme Brondani
 Torri, Mike Brinson, Richard Crozier, Bastien Roucaries, Frans Schreuder, Vadim Kuznetsov, Claudio
@@ -22,20 +23,59 @@ Jacob, Vincent Habchi, Toyoyuki Ishikawa, Gopala Krishna A, Helene Parruitte, Gu
 Andrea Zonca, Clemens Novak, You-Tang Lee and the other contributors listed in the `AUTHORS` file
 of Qucs-S (former developers and contributors).
 
+Other circuits are adapted from the example circuits of
+[CircuitJS1](https://github.com/pfalstad/circuitjs1), copyright Paul Falstad and Iain Sharp, as
+distributed with prometheuscs, the Rust port of
+CircuitJS1 by Julio C. B. Gardona. They are free software under the GNU General Public License,
+version 2 or (at your option) any later version, and are distributed here under GPL-3.0-or-later,
+the license of RigelSpice, without any warranty.
+
+A source of the form `<path>.sch` is a schematic of the ngspice examples of Qucs-S. A source of
+the form `circuits/<name>.txt` is an example circuit of prometheuscs.
+
 ## Ported
 
+- [2-D Scope](scope-figures/): 1 example
+- [A/C Circuits](ac-circuits/): 9 examples
+- [Analog/Digital](analog-digital/): 1 example
 - [B Sources](b-sources/): 3 examples
-- [Devices](devices/): 8 examples
-- [General Electronics](general-electronics/): 12 examples
+- [Basics](basics/): 10 examples
+- [Devices](devices/): 12 examples
+- [General Electronics](general-electronics/): 14 examples
+- [Logic Families](logic-families/): 1 example
+- [Misc Devices](misc-devices/): 2 examples
 - [NGspice features](ngspice-features/): 3 examples
-- [Power Electronics](power-electronics/): 1 example
+- [Other Passive Circuits](passive-circuits/): 3 examples
+- [Passive Filters](passive-filters/): 7 examples
+- [Power Electronics](power-electronics/): 2 examples
 - [RF](rf/): 19 examples
 
 | Category | File | Description | Analysis | Source | Differences |
 |----------|------|-------------|----------|--------|-------------|
+| 2-D Scope | [lissajous-signals.cir](scope-figures/lissajous-signals.cir) | Three pairs of sines with the frequencies of Lissajous figures | Transient | `circuits/lissa.txt` | Grounds are added where the signals of the original are voltages between two points; a 1 Gohm resistor to ground loads each end that nothing else is connected to |
+| A/C Circuits | [capacitor.cir](ac-circuits/capacitor.cir) | A capacitor charged through a resistor from a 40 Hz sine | Transient | `circuits/capac.txt` | A ground symbol marks the reference node, which the original does not draw |
+| A/C Circuits | [caps-of-various-capacitances.cir](ac-circuits/caps-of-various-capacitances.cir) | Three capacitors on the same sine: the larger the capacitance, the smaller its voltage | Transient | `circuits/capmultcaps.txt` | Grounds are added where the signals of the original are voltages between two points |
+| A/C Circuits | [inductor.cir](ac-circuits/inductor.cir) | An inductor behind a resistor on a 40 Hz sine | Transient | `circuits/inductac.txt` | A ground symbol marks the reference node, which the original does not draw |
+| A/C Circuits | [caps-with-various-frequencies.cir](ac-circuits/caps-with-various-frequencies.cir) | One capacitance at three frequencies: the higher the frequency, the smaller its voltage | Transient | `circuits/capmultfreq.txt` | Grounds are added where the signals of the original are voltages between two points |
+| A/C Circuits | [inductors-of-various-inductances.cir](ac-circuits/inductors-of-various-inductances.cir) | Three inductors on the same sine: the larger the inductance, the larger its voltage | Transient | `circuits/indmultind.txt` | Grounds are added where the signals of the original are voltages between two points |
+| A/C Circuits | [impedances-of-same-magnitude.cir](ac-circuits/impedances-of-same-magnitude.cir) | An inductive, a capacitive and a resistive load of 200 ohm draw equal currents | Transient | `circuits/impedance.txt` | Grounds are added where the signals of the original are voltages between two points |
+| A/C Circuits | [parallel-resonance.cir](ac-circuits/parallel-resonance.cir) | Three parallel LRC circuits: the one driven at its resonance draws the least current | Transient | `circuits/res-par.txt` | Grounds are added where the signals of the original are voltages between two points |
+| A/C Circuits | [inductors-with-various-frequencies.cir](ac-circuits/inductors-with-various-frequencies.cir) | One inductance at three frequencies: the higher the frequency, the larger its voltage | Transient | `circuits/indmultfreq.txt` | Grounds are added where the signals of the original are voltages between two points |
+| A/C Circuits | [series-resonance.cir](ac-circuits/series-resonance.cir) | Three series LRC circuits: the one driven at its resonance builds up a large current | Transient | `circuits/res-series.txt` | Grounds are added where the signals of the original are voltages between two points |
+| Analog/Digital | [switch-tree-dac.cir](analog-digital/switch-tree-dac.cir) | A tree of analog switches picks one of eight voltages of a resistor chain | Operating point | `circuits/swtreedac.txt` | An analog switch is one voltage-controlled switch for each of its outputs; a logic input is a DC source at its saved level |
 | B Sources | [tunnel-diode-b-source.cir](b-sources/tunnel-diode-b-source.cir) | Tunnel diode current as an equation of a behavioral source | DC sweep, operating point | `B-Sources/B-source_Tunnel_Diode.sch` | The current probe is a 0 V source |
 | B Sources | [analog-multiplier.cir](b-sources/analog-multiplier.cir) | Multiplier built from a behavioral voltage source | Transient | `B-Sources/B-sources.sch` | A 1 Gohm resistor loads each of the outputs in1, in2 and mul, which RigelSpice requires to be connected; it changes no voltage |
 | B Sources | [analog-multiplier-voltage-and-current.cir](b-sources/analog-multiplier-voltage-and-current.cir) | Multiplier built from behavioral voltage and current sources | Transient | `B-Sources/B-sources_updated.sch` | A 1 Gohm resistor loads each of the outputs in1, in2 and vmul, which RigelSpice requires to be connected; it changes no voltage |
+| Basics | [voltage-divider.cir](basics/voltage-divider.cir) | Two resistive voltage dividers on one 10 V source | Operating point | `circuits/voltdivide.txt` | A ground symbol marks the reference node, which the original does not draw |
+| Basics | [lrc-circuit.cir](basics/lrc-circuit.cir) | Damped ringing of an inductor and a capacitor, with a source switched in and out | Transient | `circuits/lrc.txt` | Each click of a switch is made by voltage-controlled switches and a pulse source, at 100 ms and 200 ms |
+| Basics | [potentiometer.cir](basics/potentiometer.cir) | Two sources share the two halves of a potentiometer through its wiper | Operating point | `circuits/pot.txt` | A potentiometer of 1k ohms is two resistors, at position 0.5; a ground symbol marks the reference node, which the original does not draw |
+| Basics | [ohms-law.cir](basics/ohms-law.cir) | Current through 100 ohm and 1 kohm resistors over the source voltage | DC sweep | `circuits/ohms.txt` | A variable source is a DC source at its value of 5 V |
+| Basics | [potentiometer-divider.cir](basics/potentiometer-divider.cir) | A potentiometer across a source divides its voltage at the wiper | Operating point | `circuits/potdivide.txt` | A potentiometer of 1k ohms is two resistors, at position 0.5; a ground symbol marks the reference node, which the original does not draw |
+| Basics | [resistors.cir](basics/resistors.cir) | Switches change a network of series and parallel resistors, and the current with it | Transient | `circuits/resistors.txt` | A switch that stays closed is a wire; each click of a switch is made by voltage-controlled switches and a pulse source, at 10 ms and 20 ms and 30 ms; a ground symbol marks the reference node, which the original does not draw |
+| Basics | [capacitor.cir](basics/capacitor.cir) | A capacitor charges through a resistor, then a switch lets it discharge | Transient | `circuits/cap.txt` | Each click of a switch is made by voltage-controlled switches and a pulse source, at 100 ms; a ground symbol marks the reference node, which the original does not draw |
+| Basics | [inductor.cir](basics/inductor.cir) | The current of an inductor rises through a resistor, then dies away through another | Transient | `circuits/induct.txt` | Each click of a switch is made by voltage-controlled switches and a pulse source, at 100 ms; a ground symbol marks the reference node, which the original does not draw |
+| Basics | [thevenins-theorem.cir](basics/thevenins-theorem.cir) | A network of sources and resistors behaves like one source in series with one resistor | Transient | `circuits/thevenin.txt` | The slanted parts of the original are drawn level or upright |
+| Basics | [nortons-theorem.cir](basics/nortons-theorem.cir) | A network of sources and resistors behaves like one current source across one resistor | Transient | `circuits/norton.txt` | The slanted parts of the original are drawn level or upright |
 | Devices | [bjt-dc-curves.cir](devices/bjt-dc-curves.cir) | Current-voltage curves of a bipolar transistor, base current sweep | DC sweep, operating point | `Devices/BJT_dc.sch` | The sweep steps are signals of one plot; the current probe is a 0 V source |
 | Devices | [bjt-temperature-sweep.cir](devices/bjt-temperature-sweep.cir) | Bias point of a bipolar transistor over temperature | DC temperature sweep, operating point | `Devices/BJT_T_swp.sch` | The current probe is a 0 V source |
 | Devices | [bjt-temper-sweep.cir](devices/bjt-temper-sweep.cir) | Bias point of a bipolar transistor over temperature | DC temperature sweep, operating point | `Devices/BJT_TEMPER_swp.sch` | The current probe is a 0 V source; TEMP=TEMPER, the default of ngspice, is not written on the transistor |
@@ -44,6 +84,10 @@ of Qucs-S (former developers and contributors).
 | Devices | [diode-sweep.cir](devices/diode-sweep.cir) | Current-voltage curve of a rectifier diode | DC sweep, operating point | `Devices/diode.sch` | The current probe is a 0 V source |
 | Devices | [diode-double-sweep.cir](devices/diode-double-sweep.cir) | Rectifier diode curves, sweep of a series resistance | DC sweep, operating point | `Devices/diode_dblswp_qucs.sch` | The sweep steps are signals of one plot; the current probe is a 0 V source |
 | Devices | [bjt-gyrator.cir](devices/bjt-gyrator.cir) | Gyrator: a transistor and a capacitor act as an inductor | Transient, AC, operating point | `Devices/gyrator.sch` | None |
+| Devices | [half-wave-rectifier.cir](devices/diodes/half-wave-rectifier.cir) | One diode passes the positive half of a 40 Hz sine | Transient | `circuits/rectify.txt` | A ground symbol marks the reference node, which the original does not draw |
+| Devices | [zener-diode-current.cir](devices/diodes/zener-diode-current.cir) | A triangle wave shows both sides of the Zener diode characteristic | Transient | `circuits/zeneriv.txt` | None |
+| Devices | [common-emitter-amplifier.cir](devices/transistors/common-emitter-amplifier.cir) | One transistor amplifies an 80 Hz sine about ten times and inverts it | Transient | `circuits/ceamp.txt` | None |
+| Devices | [cmos-inverter.cir](devices/mosfets/cmos-inverter.cir) | Transfer curve of an inverter made of a P and an N channel transistor | DC sweep | `circuits/cmosinverter.txt` | A logic input is a DC source at its saved level; the logic input is swept to show the transfer curve |
 | General Electronics | [2n3904-follower.cir](general-electronics/2n3904-follower.cir) | Emitter follower amplifier with a 2N3904 transistor | AC, transient, operating point | `General Electronics/2N3904_follower.sch` | The current probes are 0 V sources |
 | General Electronics | [active-bandpass.cir](general-electronics/active-filters/active-bandpass.cir) | Active band-pass filter with one op-amp | AC, operating point | `General Electronics/Active Filters/active_bp.sch` | The op-amp is the ideal op-amp (1 Tohm input, 1 mohm output); the output stays within the 15 V limit of the original |
 | General Electronics | [notch-filter.cir](general-electronics/active-filters/notch-filter.cir) | Notch filter with a two op-amp gyrator | AC, operating point | `General Electronics/Active Filters/notch.sch` | The op-amps are ideal op-amps (1 Tohm input, 1 mohm output); their outputs stay within the 15 V limit of the original |
@@ -56,10 +100,26 @@ of Qucs-S (former developers and contributors).
 | General Electronics | [sawtooth-opamp.cir](general-electronics/waveform-generation/sawtooth-opamp.cir) | Sawtooth oscillator and comparator with three op-amps | Transient | `General Electronics/Waveform Generation/sawtooth-2.sch` | The op-amps are behavioral sources with the 15 V limit of the original, since the RigelSpice op-amp does not clip; the script selects Gear integration, set in the original schematic but missing from the exported netlist, without which the run fails; a 1 Tohm resistor connects each node that only a formula reads |
 | General Electronics | [sawtooth-transistor.cir](general-electronics/waveform-generation/sawtooth-transistor.cir) | Sawtooth oscillator from two cross-coupled transistors | Transient | `General Electronics/Waveform Generation/sawtooth-3.sch` | None |
 | General Electronics | [triangle-wave-generator.cir](general-electronics/waveform-generation/triangle-wave-generator.cir) | Triangle wave generator with current sources and a reference pulse | Transient | `General Electronics/Waveform Generation/Triangle_Wave_Generator.sch` | None |
+| General Electronics | [allpass-filter.cir](general-electronics/active-filters/allpass-filter.cir) | First order all-pass filter: constant gain, phase that turns with frequency | Transient | `circuits/allpass1.txt` | The op-amp is the ideal op-amp (1 Tohm input, 1 mohm output); its output stays inside the limits of -15 V and 15 V of the original; the frequency sweep from 10 Hz to 2000 Hz is a behavioral source |
+| General Electronics | [inverting-amplifier.cir](general-electronics/op-amps/inverting-amplifier.cir) | Op-amp with a gain of -3 that reaches its 15 V limits | Transient | `circuits/amp-invert.txt` | An op-amp that reaches its limits is a behavioral source with a tanh limit of -15 V and 15 V; a 1 Tohm resistor connects each node that only a formula reads |
+| Logic Families | [nmos-inverter.cir](logic-families/nmos-inverter.cir) | Transfer curve of an inverter with one transistor and a load resistor | DC sweep | `circuits/nmosinverter.txt` | A logic input is a DC source at its saved level; the logic input is swept to show the transfer curve |
+| Misc Devices | [jfet-common-source-amplifier.cir](misc-devices/jfet-common-source-amplifier.cir) | A junction transistor amplifies a small 40 Hz sine and inverts it | Transient | `circuits/jfetamp.txt` | A junction transistor is a depletion MOS transistor and a diode for its gate junction |
+| Misc Devices | [tunnel-diode-lc-oscillator.cir](misc-devices/tunnel-diode-lc-oscillator.cir) | A tunnel diode keeps an LC circuit oscillating | Transient | `circuits/tdosc.txt` | The tunnel diode is a behavioral current source with the equation of the original |
 | NGspice features | [nutmeg-script.cir](ngspice-features/nutmeg-script.cir) | Scripted amplifier measurements: AC, transient, FFT spectrum, noise, distortion and THD sweep | Operating point, AC, transient, FFT, noise, distortion, Fourier | `NGspice features/nutmeg_script.sch` | The script writes no files, so every plot reaches the plot list; the parameters Vin and Fin are written as values on V1 and changed with alter; distortion results are the two plots of each distortion analysis; the harmonic distortion sweep uses reltol=1e-6, because at the default tolerance its values vary by about 3 percent with the order of the elements |
 | NGspice features | [parameter-sweep.cir](ngspice-features/parameter-sweep.cir) | Parameter sweep: resonance of an RLC circuit for five resistances | AC sweep, transient | `NGspice features/par_sweep_test.sch` | The sweep steps are signals of one plot; the current probe is a 0 V source |
 | NGspice features | [sensitivity-ac-and-dc.cir](ngspice-features/sensitivity-ac-and-dc.cir) | Sensitivity of a voltage divider: against frequency, and at DC for ten resistances | AC sensitivity, DC sensitivity | `NGspice features/sensitivityACandDC.sch` | The DC sensitivities of R1 and R2 are gathered in one plot instead of a text file |
+| Other Passive Circuits | [3-way-light-switches.cir](passive-circuits/3-way-light-switches.cir) | Two selector switches turn one lamp off and on from two places | Transient | `circuits/3way.txt` | Each click of a switch is made by voltage-controlled switches and a pulse source, at 50 ms and 100 ms |
+| Other Passive Circuits | [wheatstone-bridge.cir](passive-circuits/wheatstone-bridge.cir) | A balanced resistor bridge: no current through the meter between its arms | Operating point | `circuits/wheatstone.txt` | An ammeter is a voltage source of 0 V; a ground symbol marks the reference node, which the original does not draw; the diamond of the original is drawn as a rectangle |
+| Other Passive Circuits | [transformer.cir](passive-circuits/transformer.cir) | A 1 to 1 transformer passes a 60 Hz sine to a resistive load | Transient | `circuits/transformer.txt` | A transformer is its leakage and magnetizing inductors and an ideal transformer made of the controlled sources F and E |
+| Passive Filters | [low-pass-filter-rc.cir](passive-filters/low-pass-filter-rc.cir) | RC low-pass filter driven by a frequency sweep from 20 Hz to 1 kHz | Transient | `circuits/filt-lopass.txt` | The frequency sweep from 20 Hz to 1000 Hz is a behavioral source |
+| Passive Filters | [high-pass-filter-rc.cir](passive-filters/high-pass-filter-rc.cir) | RC high-pass filter driven by a frequency sweep from 20 Hz to 1 kHz | Transient | `circuits/filt-hipass.txt` | The frequency sweep from 20 Hz to 1000 Hz is a behavioral source |
+| Passive Filters | [band-pass-filter.cir](passive-filters/band-pass-filter.cir) | A resistor into a parallel LC circuit passes the frequencies near 40 Hz | Transient | `circuits/bandpass.txt` | The frequency sweep from 10 Hz to 150 Hz is a behavioral source |
+| Passive Filters | [butterworth-low-pass-10-pole.cir](passive-filters/butterworth-low-pass-10-pole.cir) | A tenth order ladder filter passes up to 1 kHz and cuts off sharply above it | Transient | `circuits/butter10lo.txt` | The frequency sweep from 100 Hz to 2000 Hz is a behavioral source |
+| Passive Filters | [bessel-vs-butterworth.cir](passive-filters/bessel-vs-butterworth.cir) | Two tenth order low-pass filters on one square wave: one rings, one settles cleanly | Transient | `circuits/besselbutter.txt` | The square wave source is a pulse source with edges of 1.25 us |
+| Passive Filters | [butterworth-high-pass-10-pole.cir](passive-filters/butterworth-high-pass-10-pole.cir) | A tenth order ladder filter passes above 2 kHz and cuts off sharply below it | Transient | `circuits/butter10hi.txt` | The frequency sweep from 500 Hz to 8000 Hz is a behavioral source |
+| Passive Filters | [butterworth-band-stop.cir](passive-filters/butterworth-band-stop.cir) | A ladder of resonant circuits blocks the frequencies from about 650 Hz to 2.5 kHz | Transient | `circuits/butterbandstop.txt` | The frequency sweep from 20 Hz to 4000 Hz is a behavioral source |
 | Power Electronics | [preregulator.cir](power-electronics/preregulator.cir) | Series regulator with a Zener reference and a pass transistor | DC sweep, operating point | `Power Electronics/preregulator.sch` | None |
+| Power Electronics | [boost-converter.cir](power-electronics/boost-converter.cir) | A switching converter raises 5 V to more than 5 V | Transient | `circuits/conv-boost.txt` | None |
 | RF | [distortion.cir](rf/amplifiers/distortion-simulations/distortion.cir) | Harmonic and intermodulation distortion of a transistor amplifier | Distortion, AC, operating point | `RF/Amplifiers/Distortion simulations/Distortion.sch` | The exported Qucs-S script fails with ngspice because it reads plots that do not exist; here each distortion result is kept as its own plot; the distortion amplitudes of V2 and V3 are set by the script; the current probe is a 0 V source |
 | RF | [bjt-fourier.cir](rf/amplifiers/q2n2222a/bjt-fourier.cir) | Harmonics of an overdriven transistor amplifier by Fourier analysis | Transient, Fourier, AC, operating point | `RF/Amplifiers/Q2N2222A/BJT-four.sch` | The Fourier tables are printed to the output log; the current probe is a 0 V source |
 | RF | [bjt-noise.cir](rf/amplifiers/q2n2222a/bjt-noise.cir) | Noise of a transistor amplifier for twenty collector resistances | Noise, resistor sweep | `RF/Amplifiers/Q2N2222A/BJT-noise.sch` | The spectra of the sweep are signals of one plot and the integrated noise is gathered in another instead of a text file; the current probe is a 0 V source |

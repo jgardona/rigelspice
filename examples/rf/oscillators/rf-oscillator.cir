@@ -89,5 +89,4 @@ QT2 out n001 n002 QMOD_T2
 *@rigel {"at":[300,60],"p":"text","size":16,"text":"Peltz oscillator"}
 *@rigel {"at":[110,-80],"p":"text","size":18,"text":"Peltz oscillator"}
 *@rigel {"at":[110,-44],"p":"text","text":"A two-transistor Peltz oscillator.\nTransient plot: display v(out). Spectrum plot: display s, the output in dB."}
-*@rigel {"at":[110,16],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/rf_{_}osci.sch"}
 .end

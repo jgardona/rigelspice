@@ -84,5 +84,4 @@ QT_BC817_16_2 n001 VfT2 0 Transistors_BC817_16
 *@rigel {"at":[190,40],"p":"text","size":14,"text":"Saw-Tooth Generator"}
 *@rigel {"at":[100,-100],"p":"text","size":18,"text":"Two-transistor sawtooth generator"}
 *@rigel {"at":[100,-64],"p":"text","text":"An astable pair of transistors.\nRun the transient analysis and display v(vft1) and v(vft2)."}
-*@rigel {"at":[100,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Waveform Generation/sawtooth-3.sch"}
 .end

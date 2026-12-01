@@ -68,5 +68,4 @@ Rout int out r=1m
 *@rigel {"at":[40,0],"p":"text","size":14,"text":"active bandpass filter"}
 *@rigel {"at":[30,-140],"p":"text","size":18,"text":"Active band-pass filter"}
 *@rigel {"at":[30,-104],"p":"text","text":"A band-pass filter around one op-amp.\nRun the AC analysis and display v(out) in dB; v(in) is the 1 V input."}
-*@rigel {"at":[30,-44],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Active Filters/active_{_}bp.sch"}
 .end

@@ -63,5 +63,4 @@ QT1 Input n001 Output QMOD_T1
 *@rigel {"at":[190,0],"p":"text","text":"This circuit is a primitive gyrator. It simulates an inductor\nby taking a capacitor and an transistor inverter. At the\noutput there should be only little ac voltage."}
 *@rigel {"at":[130,-140],"p":"text","size":18,"text":"Transistor gyrator"}
 *@rigel {"at":[130,-104],"p":"text","text":"A capacitor and a transistor behave like an inductor.\nDisplay v(input) and v(output) in the transient and the AC plot."}
-*@rigel {"at":[130,-44],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/gyrator.sch"}
 .end

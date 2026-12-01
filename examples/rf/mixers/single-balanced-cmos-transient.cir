@@ -91,5 +91,4 @@ MT3 n004 n005 0 0 MMOD_T3 w=1UM l=1UM
 *@rigel {"at":[200,-40],"p":"text","size":16,"text":"single balanced active CMOS mixer"}
 *@rigel {"at":[200,-180],"p":"text","size":18,"text":"Single balanced CMOS mixer waveforms"}
 *@rigel {"at":[200,-144],"p":"text","text":"An active mixer: a 1 MHz signal and a 10 MHz local oscillator.\nRun the transient analysis and display v(pos), v(neg) and out = v(pos) - v(neg)."}
-*@rigel {"at":[200,-84],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Mixers/single_{_}balanced_{_}CMOS_{_}TRAN.sch"}
 .end

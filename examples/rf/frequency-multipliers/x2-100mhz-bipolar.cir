@@ -184,5 +184,4 @@ QBFP420_3 n002 n004 0 Transistors_BFP420 AREA=1
 *@rigel {"at":[660,770],"p":"text","text":"Vary the frequency of V3 and observe the output spectrum (note that the doubler has gain).  May need\nto change the parameters of the transient simulation if simulation frequencies are not decade multiples."}
 *@rigel {"at":[650,26],"p":"text","size":18,"text":"Transformerless frequency doubler"}
 *@rigel {"at":[650,62],"p":"text","text":"A 100 MHz input drives a transistor phase splitter and a push-pull pair.\nTransient plot: display v(in) and v(out), the 200 MHz output.\nSpectrum plot: display s, the output in dB."}
-*@rigel {"at":[650,146],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Frequency Multipliers/X2_{_}100_{_}Bipolar.sch"}
 .end

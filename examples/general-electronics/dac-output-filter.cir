@@ -162,5 +162,4 @@ Rout int out r=1m
 *@rigel {"text_end":1}
 *@rigel {"at":[10,270],"p":"text","size":18,"text":"DAC output filter"}
 *@rigel {"at":[10,306],"p":"text","text":"The low-pass filter and difference amplifier behind a current output DAC.\nRun the AC analysis and display v(amp), after the op-amp, and v(out), the output."}
-*@rigel {"at":[10,366],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/DAC_{_}out.sch"}
 .end

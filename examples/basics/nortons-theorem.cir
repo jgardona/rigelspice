@@ -1,0 +1,122 @@
+Norton's theorem
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,59],"c":"I1","mir":false,"rot":270}
+*@rigel {"at":[27,23],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[28,9],"c":"R10","mir":false,"rot":180}
+*@rigel {"at":[69,36],"c":"R11","mir":false,"rot":90}
+*@rigel {"at":[58,25],"c":"R12","mir":false,"rot":0}
+*@rigel {"at":[19,19],"c":"R13","mir":false,"rot":90}
+*@rigel {"at":[42,64],"c":"R14","mir":false,"rot":0}
+*@rigel {"at":[36,27],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[45,31],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[41,20],"c":"R4","mir":false,"rot":0}
+*@rigel {"at":[49,16],"c":"R5","mir":false,"rot":90}
+*@rigel {"at":[44,46],"c":"R6","mir":false,"rot":0}
+*@rigel {"at":[16,41],"c":"R7","mir":false,"rot":90}
+*@rigel {"at":[69,24],"c":"R8","mir":false,"rot":0}
+*@rigel {"at":[58,41],"c":"R9","mir":false,"rot":0}
+*@rigel {"at":[56,20],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[42,53],"c":"V10","mir":false,"rot":90}
+*@rigel {"at":[53,33],"c":"V2","mir":false,"rot":180}
+*@rigel {"at":[20,32],"c":"V3","mir":false,"rot":180}
+*@rigel {"at":[44,9],"c":"V4","mir":false,"rot":270}
+*@rigel {"at":[37,40],"c":"V5","mir":false,"rot":180}
+*@rigel {"at":[27,15],"c":"V6","mir":false,"rot":90}
+*@rigel {"at":[24,45],"c":"V7","mir":false,"rot":90}
+*@rigel {"at":[57,45],"c":"V8","mir":false,"rot":0}
+*@rigel {"at":[43,3],"c":"V9","mir":false,"rot":90}
+*@rigel {"at":[75,29],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[64,64],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[11,45],[11,3]]}
+*@rigel {"w":[[75,3],[75,29]]}
+*@rigel {"w":[[64,53],[64,59]]}
+*@rigel {"w":[[64,59],[64,64]]}
+*@rigel {"w":[[21,59],[21,64]]}
+*@rigel {"w":[[21,53],[21,59]]}
+*@rigel {"w":[[53,35],[53,40]]}
+*@rigel {"w":[[53,31],[53,27]]}
+*@rigel {"w":[[37,42],[37,45]]}
+*@rigel {"w":[[37,38],[37,35]]}
+*@rigel {"w":[[26,45],[37,45]]}
+*@rigel {"w":[[22,45],[11,45]]}
+*@rigel {"w":[[57,43],[64,43]]}
+*@rigel {"w":[[19,17],[19,15]]}
+*@rigel {"w":[[19,21],[19,27]]}
+*@rigel {"w":[[40,64],[21,64]]}
+*@rigel {"w":[[44,64],[64,64]]}
+*@rigel {"w":[[40,59],[21,59]]}
+*@rigel {"w":[[44,59],[64,59]]}
+*@rigel {"w":[[45,3],[75,3]]}
+*@rigel {"w":[[41,3],[11,3]]}
+*@rigel {"w":[[44,53],[64,53]]}
+*@rigel {"w":[[40,53],[21,53]]}
+*@rigel {"w":[[69,34],[69,29],[75,29]]}
+*@rigel {"w":[[71,24],[75,24]]}
+*@rigel {"w":[[20,30],[20,27],[19,27]]}
+*@rigel {"w":[[25,23],[19,23]]}
+*@rigel {"w":[[29,15],[29,23]]}
+*@rigel {"w":[[36,25],[36,20],[39,20]]}
+*@rigel {"w":[[29,20],[36,20]]}
+*@rigel {"w":[[36,29],[36,35],[37,35]]}
+*@rigel {"w":[[43,31],[36,31]]}
+*@rigel {"w":[[47,31],[53,31]]}
+*@rigel {"w":[[56,25],[53,25],[53,27]]}
+*@rigel {"w":[[43,20],[49,20],[49,18]]}
+*@rigel {"w":[[54,20],[49,20]]}
+*@rigel {"w":[[46,9],[49,9],[49,14]]}
+*@rigel {"w":[[58,20],[60,20],[60,25]]}
+*@rigel {"w":[[67,24],[60,24]]}
+*@rigel {"w":[[56,41],[53,41],[53,40]]}
+*@rigel {"w":[[16,39],[16,34],[20,34]]}
+*@rigel {"w":[[30,9],[42,9]]}
+*@rigel {"w":[[42,46],[37,46],[37,45]]}
+*@rigel {"w":[[46,46],[46,47],[57,47]]}
+*@rigel {"w":[[16,43],[16,45]]}
+*@rigel {"w":[[60,41],[60,43]]}
+*@rigel {"w":[[69,38],[69,43],[64,43]]}
+*@rigel {"w":[[25,15],[19,15]]}
+*@rigel {"w":[[26,9],[24,9],[24,15]]}
+*@rigel {"j":[21,59]}
+*@rigel {"j":[36,20]}
+*@rigel {"j":[37,45]}
+*@rigel {"j":[49,20]}
+*@rigel {"j":[53,31]}
+*@rigel {"j":[64,59]}
+*@rigel {"j":[64,64]}
+*@rigel {"j":[75,29]}
+R1 n008 n005 100
+R2 n005 n010 100
+R3 n010 n009 200
+R4 n005 n006 100
+R5 n004 n006 100
+R6 n014 n015 200
+R7 n011 n001 400
+R8 n007 0 100
+R9 n012 n013 100
+R10 n003 n002 1k
+R11 0 n013 100
+R12 n009 n007 100
+R13 n002 n008 100
+R14 n016 0 117.784267
+V1 n007 n006 DC 5
+V2 n012 n009 DC 5
+V3 n011 n008 DC 5
+V4 n003 n004 DC 5
+V5 n014 n010 DC 5
+V6 n005 n002 DC 5
+V7 n014 n001 DC 2
+V8 n013 n015 DC 5
+V9 0 n001 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+V10 0 n016 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+I1 n016 0 DC 23.83663m
+*@rigel {"at":[11,71],"text_begin":1}
+.control
+  tran 50u 0.05 0 50u uic
+  let inetwork = i(V9)
+  let iequivalent = i(V10)
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[110,-196],"p":"text","size":18,"text":"Norton's theorem"}
+*@rigel {"at":[110,-160],"p":"text","text":"Norton's theorem: seen from two terminals, any network of sources and\nresistors acts as one current source across one resistor. The large network\nand its equivalent, 23.8 mA with 118 ohm, are each driven by the same 40 Hz\nsource. In the transient plot display i(inetwork) and i(iequivalent): the\ntwo source currents lie on each other."}
+.end

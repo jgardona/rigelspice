@@ -59,5 +59,4 @@ QT1 in n001 out QMOD_T1
 *@rigel {"at":[90,20],"p":"text","size":16,"text":"Simple series regulator circuit."}
 *@rigel {"at":[80,-120],"p":"text","size":18,"text":"Series preregulator"}
 *@rigel {"at":[80,-84],"p":"text","text":"A Zener diode and a transistor hold the output while the input voltage rises.\nRun the DC sweep of the input from 4 V to 14 V and display v(in) and v(out)."}
-*@rigel {"at":[80,-24],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Power Electronics/preregulator.sch"}
 .end

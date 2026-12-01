@@ -47,8 +47,6 @@ QX2N2222A_1 Vce n003 0 BJT_Extended_2N2222A AREA=1
 .endc
 *@rigel {"text_end":1}
 *@rigel {"at":[50,-100],"p":"text","text":"ra3xdh:\nI have added the property UseGlobTemp=yes/no \nThe default is yes. If set to yes it uses global temperature. \nOtherwise the device uses temperature defined in Temp. \nThe temperature sweep will be possible for device using default parameters."}
-*@rigel {"at":[50,-130],"p":"text","text":"https://github.com/ra3xdh/qucs_{_}s/pull/925"}
 *@rigel {"at":[50,-270],"p":"text","size":18,"text":"Transistor temperature sweep"}
 *@rigel {"at":[50,-234],"p":"text","text":"The transistor follows the global temperature.\nRun the sweep of the temperature from -40 to 85 degrees and display v(vce) and i(vpr1)."}
-*@rigel {"at":[50,-174],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/BJT_{_}T_{_}swp.sch"}
 .end

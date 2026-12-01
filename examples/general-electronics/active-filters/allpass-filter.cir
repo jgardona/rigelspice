@@ -1,0 +1,51 @@
+All-pass filter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[26,26],"c":"B1","mir":false,"rot":90}
+*@rigel {"at":[40,35],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[35,26],"c":"R1","mir":false,"rot":180}
+*@rigel {"at":[35,30],"c":"R2","mir":false,"rot":180}
+*@rigel {"at":[46,18],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[46,28],"c":"X1","k":"opamp","mir":false,"rot":0}
+*@rigel {"at":[24,29],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[40,40],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[40,26],[40,18]]}
+*@rigel {"w":[[52,18],[52,28]]}
+*@rigel {"w":[[30,26],[30,30]]}
+*@rigel {"w":[[24,26],[24,29]]}
+*@rigel {"w":[[37,26],[40,26]]}
+*@rigel {"w":[[33,26],[30,26]]}
+*@rigel {"w":[[37,30],[40,30]]}
+*@rigel {"w":[[33,30],[30,30]]}
+*@rigel {"w":[[44,18],[40,18]]}
+*@rigel {"w":[[48,18],[52,18]]}
+*@rigel {"w":[[40,33],[40,30]]}
+*@rigel {"w":[[40,37],[40,40]]}
+*@rigel {"w":[[48,28],[52,28]]}
+*@rigel {"w":[[28,26],[30,26]]}
+*@rigel {"w":[[44,27],[44,26],[40,26]]}
+*@rigel {"w":[[44,29],[44,30],[40,30]]}
+*@rigel {"j":[30,26]}
+*@rigel {"j":[40,26]}
+*@rigel {"j":[40,30]}
+*@rigel {"at":[30,26],"l":"in"}
+*@rigel {"at":[52,28],"l":"out"}
+R1 n001 in 1k
+R2 n002 in 1k
+R3 n001 out 1k
+C1 n002 0 1u ic=-3.13816873693
+B1 in 0 V=5*sin(6.283185307179586*(((time-200m*floor(time/200m))<100m ? 188.739165818m*(exp(52.9831736655*(time-200m*floor(time/200m)))-1) : 37.5590939977+37.7478331636*(1-exp(-52.9831736655*((time-200m*floor(time/200m))-100m))))+75.1181879955*floor(time/200m)))
+X1 n002 n001 out opamp_X1
+.subckt opamp_X1 inp inn out
+Rin inp inn r=1t
+E1 int 0 inp inn 100k
+Rout int out r=1m
+.ends opamp_X1
+*@rigel {"at":[22,47],"text_begin":1}
+.control
+  tran 10u 0.2 0 10u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[220,-2],"p":"text","size":18,"text":"All-pass filter"}
+*@rigel {"at":[220,34],"p":"text","text":"An all-pass filter: the output has the amplitude of the input at every\nfrequency, only its phase changes. The input sweeps from 10 Hz to 2 kHz.\nIn the transient plot display v(in) and v(out)."}
+.end

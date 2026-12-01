@@ -79,5 +79,4 @@ QT2 Output n002 0 QMOD_T2
 *@rigel {"at":[230,470],"p":"text","text":"This Schmitt-Trigger switches on at 1.7V and\nswitches off at approximately -2.7V."}
 *@rigel {"at":[60,-100],"p":"text","size":18,"text":"Schmitt trigger"}
 *@rigel {"at":[60,-64],"p":"text","text":"Two transistors switch the output when the input ramp crosses a threshold.\nRun the transient analysis and display v(input) and v(output)."}
-*@rigel {"at":[60,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/schmitt.sch"}
 .end

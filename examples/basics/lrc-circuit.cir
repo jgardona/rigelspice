@@ -1,0 +1,51 @@
+LRC circuit
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[35,44],"c":"C1","mir":false,"rot":180}
+*@rigel {"at":[48,27],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[35,10],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[52,44],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[52,10],"c":"S1","mir":false,"rot":0}
+*@rigel {"at":[42,20],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[56,27],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[42,24],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[22,10],[22,44]]}
+*@rigel {"w":[[42,22],[42,24]]}
+*@rigel {"w":[[33,10],[22,10]]}
+*@rigel {"w":[[37,10],[48,10]]}
+*@rigel {"w":[[50,10],[48,10]]}
+*@rigel {"w":[[54,10],[56,10]]}
+*@rigel {"w":[[37,44],[48,44]]}
+*@rigel {"w":[[33,44],[22,44]]}
+*@rigel {"w":[[48,25],[48,10]]}
+*@rigel {"w":[[48,29],[48,44]]}
+*@rigel {"w":[[56,25],[56,10]]}
+*@rigel {"w":[[56,29],[56,44]]}
+*@rigel {"w":[[50,44],[48,44]]}
+*@rigel {"w":[[54,44],[56,44]]}
+*@rigel {"w":[[42,18],[42,12],[50,12]]}
+*@rigel {"w":[[54,12],[54,29],[56,29]]}
+*@rigel {"w":[[42,23],[54,23]]}
+*@rigel {"j":[48,10]}
+*@rigel {"j":[48,44]}
+*@rigel {"j":[56,29]}
+*@rigel {"at":[22,10],"l":"a"}
+*@rigel {"at":[48,10],"l":"b"}
+*@rigel {"at":[48,44],"l":"c"}
+*@rigel {"at":[42,18],"l":"click1"}
+R1 a b 10
+R2 c 0 100
+C1 c a 15u ic=-9.86
+L1 b c 1 ic=30m
+V1 click1 0 PULSE(0 1 100m 1u 1u 100m 2k)
+V2 n001 0 DC 5
+S1 b n001 click1 0 sw_S1 OFF
+.model sw_S1 SW VT=0.5 VH=0 RON=1m ROFF=1g
+*@rigel {"at":[22,51],"text_begin":1}
+.control
+  tran 20u 0.3 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[220,-82],"p":"text","size":18,"text":"LRC circuit"}
+*@rigel {"at":[220,-46],"p":"text","text":"The capacitor starts charged and the circuit rings at about 41 Hz while the\noscillation dies out. At 100 ms a switch connects the 5 V source and at\n200 ms it opens again. In the transient plot display v(a), v(b) and v(c)."}
+.end

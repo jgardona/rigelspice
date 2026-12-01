@@ -12,10 +12,13 @@ mod common;
 #[path = "common/example_rules.rs"]
 mod example_rules;
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 use std::process::{Command, Stdio};
-use std::thread::sleep;
+use std::sync::Mutex;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread::{scope, sleep};
 use std::time::{Duration, Instant};
 
 use common::{TempDir, data_text};
@@ -34,8 +37,16 @@ use serde_json::Value as Json;
 /// The longest an example may simulate (SC-006).
 const LIMIT: Duration = Duration::from_secs(30);
 
-/// The accepted relative difference from the reference value (SC-003).
+/// How many examples are simulated at a time.
+const WORKERS: usize = 4;
+
+/// The accepted relative difference from the reference value (feature 009 SC-003, and feature
+/// 014 SC-003 for circuits of resistors, capacitors, inductors and independent sources).
 const TOLERANCE: f64 = 0.01;
+
+/// The accepted difference for circuits with other parts (feature 014 SC-003), which a
+/// checkpoint has to state.
+const WIDE_TOLERANCE: f64 = 0.05;
 
 // ---------------------------------------------------------------- checkpoints
 
@@ -59,6 +70,7 @@ struct Checkpoint {
     measure: Measure,
     expected: f64,
     floor: f64,
+    tolerance: f64,
     origin: String,
 }
 
@@ -83,6 +95,13 @@ fn checkpoint(v: &Json) -> Result<Checkpoint, String> {
         "frequency" => Measure::Frequency,
         other => return Err(format!("unknown measure `{other}`")),
     };
+    let tolerance = match v.get("tolerance") {
+        None => TOLERANCE,
+        Some(t) => t
+            .as_f64()
+            .filter(|t| *t == TOLERANCE || *t == WIDE_TOLERANCE)
+            .ok_or_else(|| format!("`tolerance` is neither 0.01 nor 0.05 in {v}"))?,
+    };
     Ok(Checkpoint {
         example: text("example")?,
         plot: text("plot")?,
@@ -90,6 +109,7 @@ fn checkpoint(v: &Json) -> Result<Checkpoint, String> {
         measure,
         expected: number("expected")?,
         floor: v.get("floor").and_then(Json::as_f64).unwrap_or(0.0),
+        tolerance,
         origin: text("origin")?,
     })
 }
@@ -152,8 +172,8 @@ fn read(measure: Measure, xs: &[f64], ys: &[f64]) -> Result<f64, String> {
     }
 }
 
-fn passes(actual: f64, expected: f64, floor: f64) -> bool {
-    (actual - expected).abs() <= (TOLERANCE * expected.abs()).max(floor)
+fn passes(actual: f64, expected: f64, tolerance: f64, floor: f64) -> bool {
+    (actual - expected).abs() <= (tolerance * expected.abs()).max(floor)
 }
 
 /// Checks one checkpoint against the results (E15).
@@ -166,7 +186,7 @@ fn check_point(results: &ResultSet, c: &Checkpoint) -> Result<(), String> {
     let xs = plot.scale.data.real_parts();
     let actual =
         read(c.measure, &xs, &values(&vector.data)).map_err(|e| format!("{label}: {e}"))?;
-    if passes(actual, c.expected, c.floor) {
+    if passes(actual, c.expected, c.tolerance, c.floor) {
         Ok(())
     } else {
         Err(format!(
@@ -331,11 +351,43 @@ fn every_example_simulates_and_matches_the_original() {
     let files = examples(&root);
     assert!(!files.is_empty(), "there is no example");
     let expected = checkpoints();
-    let failures: Vec<String> = files
-        .iter()
-        .flat_map(|file| check_simulation(&root, file, &expected))
-        .collect();
+    let failures = in_parallel(&files, |file| check_simulation(&root, file, &expected));
     assert!(failures.is_empty(), "\n{}", failures.join("\n"));
+}
+
+/// Runs `check` on every file, [`WORKERS`] files at a time, and returns the failures in the
+/// order of the files.
+fn in_parallel(files: &[String], check: impl Fn(&str) -> Vec<String> + Sync) -> Vec<String> {
+    let next = AtomicUsize::new(0);
+    let found = Mutex::new(BTreeMap::new());
+    scope(|threads| {
+        for _ in 0..WORKERS {
+            threads.spawn(|| {
+                loop {
+                    let index = next.fetch_add(1, Ordering::Relaxed);
+                    let Some(file) = files.get(index) else {
+                        break;
+                    };
+                    let failures = check(file);
+                    found
+                        .lock()
+                        .expect("no worker panicked while it held the lock")
+                        .insert(index, failures);
+                }
+            });
+        }
+    });
+    let found = found.into_inner().expect("every worker ended");
+    found.into_values().flatten().collect()
+}
+
+#[test]
+fn every_file_is_checked_and_the_failures_keep_their_order() {
+    let files: Vec<String> = (0..50).map(|i| format!("{i:02}")).collect();
+    let failures = in_parallel(&files, |file| vec![format!("{file}: broken")]);
+    let expected: Vec<String> = files.iter().map(|f| format!("{f}: broken")).collect();
+    assert_eq!(failures, expected);
+    assert!(in_parallel(&[], |_| vec!["never".to_owned()]).is_empty());
 }
 
 // ---------------------------------------------------------------- spec 011: listed signals
@@ -442,13 +494,35 @@ fn only_what_is_not_offered_leaves_the_results_of_the_examples() {
 // ---------------------------------------------------------------- the checks themselves
 
 #[test]
-fn values_pass_within_one_percent_or_the_floor() {
-    assert!(passes(1.009, 1.0, 0.0));
-    assert!(passes(-1.009, -1.0, 0.0));
-    assert!(!passes(1.011, 1.0, 0.0));
-    assert!(passes(1e-9, 0.0, 1e-8));
-    assert!(!passes(1e-7, 0.0, 1e-8));
-    assert!(!passes(f64::NAN, 1.0, 0.0));
+fn values_pass_within_the_tolerance_or_the_floor() {
+    assert!(passes(1.009, 1.0, TOLERANCE, 0.0));
+    assert!(passes(-1.009, -1.0, TOLERANCE, 0.0));
+    assert!(!passes(1.011, 1.0, TOLERANCE, 0.0));
+    assert!(passes(1.049, 1.0, WIDE_TOLERANCE, 0.0));
+    assert!(!passes(1.051, 1.0, WIDE_TOLERANCE, 0.0));
+    assert!(passes(1e-9, 0.0, TOLERANCE, 1e-8));
+    assert!(!passes(1e-7, 0.0, TOLERANCE, 1e-8));
+    assert!(!passes(f64::NAN, 1.0, TOLERANCE, 0.0));
+}
+
+#[test]
+fn a_checkpoint_states_one_of_two_tolerances() {
+    let with = |tolerance: Option<Json>| {
+        let mut v = serde_json::json!({
+            "example": "a.cir", "plot": "operating point", "signal": "v(out)", "measure": "max",
+            "expected": 1.0, "origin": "v(out)"
+        });
+        if let Some(t) = tolerance {
+            v["tolerance"] = t;
+        }
+        checkpoint(&v).map(|c| c.tolerance)
+    };
+    assert_eq!(with(None), Ok(TOLERANCE));
+    assert_eq!(with(Some(0.01.into())), Ok(TOLERANCE));
+    assert_eq!(with(Some(0.05.into())), Ok(WIDE_TOLERANCE));
+    for bad in [Json::from(0.1), Json::from(0.0), Json::from("0.05")] {
+        assert!(with(Some(bad.clone())).is_err(), "{bad}");
+    }
 }
 
 #[test]
@@ -460,11 +534,11 @@ fn each_measure_reads_its_value() {
         .collect();
     let value = |m| read(m, &xs, &ys).expect("a value");
     // Analytical values of the sine 1 + 2·sin(2πx).
-    assert!(passes(value(Measure::At(0.25)), 3.0, 0.0));
-    assert!(passes(value(Measure::Max), 3.0, 0.0));
-    assert!(passes(value(Measure::Min), -1.0, 0.0));
-    assert!(passes(value(Measure::PeakToPeak), 4.0, 0.0));
-    assert!(passes(value(Measure::Frequency), 1.0, 0.0));
+    assert!(passes(value(Measure::At(0.25)), 3.0, TOLERANCE, 0.0));
+    assert!(passes(value(Measure::Max), 3.0, TOLERANCE, 0.0));
+    assert!(passes(value(Measure::Min), -1.0, TOLERANCE, 0.0));
+    assert!(passes(value(Measure::PeakToPeak), 4.0, TOLERANCE, 0.0));
+    assert!(passes(value(Measure::Frequency), 1.0, TOLERANCE, 0.0));
     assert!(read(Measure::At(5.0), &xs, &ys).is_err());
     assert_eq!(read(Measure::At(7.0), &[0.0], &[2.5]), Ok(2.5));
 }

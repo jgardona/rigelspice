@@ -86,5 +86,4 @@ Q2N3904_1 n001 B Vout Transistors_2N3904 AREA=1
 *@rigel {"text_end":2}
 *@rigel {"at":[330,20],"p":"text","size":18,"text":"2N3904 emitter follower"}
 *@rigel {"at":[330,56],"p":"text","text":"An emitter follower with a 2N3904 transistor.\nIn the AC plot display av (gain in dB); in the transient plot v(uin) and v(vout)."}
-*@rigel {"at":[330,116],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/2N3904_{_}follower.sch"}
 .end

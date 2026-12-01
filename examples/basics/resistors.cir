@@ -1,0 +1,107 @@
+Resistors in series and parallel
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[24,20],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[36,20],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[48,20],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[24,42],"c":"R4","mir":false,"rot":90}
+*@rigel {"at":[36,42],"c":"R5","mir":false,"rot":90}
+*@rigel {"at":[33,11],"c":"S1","mir":false,"rot":90}
+*@rigel {"at":[21,33],"c":"S2","mir":false,"rot":90}
+*@rigel {"at":[45,35],"c":"S3","mir":false,"rot":90}
+*@rigel {"at":[12,26],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[60,12],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[60,26],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[60,40],"c":"V4","mir":false,"rot":0}
+*@rigel {"at":[31,15],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[60,16],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[60,30],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[19,37],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[43,39],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[60,44],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[12,48],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"w":[[12,6],[24,6]]}
+*@rigel {"w":[[24,6],[36,6]]}
+*@rigel {"w":[[36,6],[48,6]]}
+*@rigel {"w":[[24,6],[24,16]]}
+*@rigel {"w":[[48,6],[48,16]]}
+*@rigel {"w":[[24,24],[36,24]]}
+*@rigel {"w":[[36,24],[48,24]]}
+*@rigel {"w":[[36,28],[36,24]]}
+*@rigel {"w":[[36,28],[48,28]]}
+*@rigel {"w":[[36,28],[24,28]]}
+*@rigel {"w":[[36,28],[36,38]]}
+*@rigel {"w":[[12,46],[24,46]]}
+*@rigel {"w":[[24,46],[36,46]]}
+*@rigel {"w":[[36,46],[48,46]]}
+*@rigel {"w":[[31,9],[25,9]]}
+*@rigel {"w":[[31,13],[31,15]]}
+*@rigel {"w":[[19,31],[13,31]]}
+*@rigel {"w":[[19,35],[19,37]]}
+*@rigel {"w":[[43,33],[37,33]]}
+*@rigel {"w":[[43,37],[43,39]]}
+*@rigel {"w":[[12,46],[12,48]]}
+*@rigel {"w":[[33,9],[36,9]]}
+*@rigel {"w":[[36,9],[36,6]]}
+*@rigel {"w":[[33,13],[36,13]]}
+*@rigel {"w":[[36,13],[36,16]]}
+*@rigel {"w":[[45,33],[48,33]]}
+*@rigel {"w":[[48,33],[48,28]]}
+*@rigel {"w":[[45,37],[48,37]]}
+*@rigel {"w":[[48,37],[48,46]]}
+*@rigel {"w":[[21,31],[24,31]]}
+*@rigel {"w":[[24,31],[24,28]]}
+*@rigel {"w":[[21,35],[24,35]]}
+*@rigel {"w":[[24,35],[24,38]]}
+*@rigel {"w":[[60,14],[60,16]]}
+*@rigel {"w":[[60,28],[60,30]]}
+*@rigel {"w":[[60,42],[60,44]]}
+*@rigel {"w":[[12,24],[12,6]]}
+*@rigel {"w":[[12,28],[12,46]]}
+*@rigel {"w":[[24,18],[24,16]]}
+*@rigel {"w":[[24,22],[24,24]]}
+*@rigel {"w":[[36,18],[36,16]]}
+*@rigel {"w":[[36,22],[36,24]]}
+*@rigel {"w":[[48,18],[48,16]]}
+*@rigel {"w":[[48,22],[48,24]]}
+*@rigel {"w":[[24,40],[24,38]]}
+*@rigel {"w":[[24,44],[24,46]]}
+*@rigel {"w":[[36,40],[36,38]]}
+*@rigel {"w":[[36,44],[36,46]]}
+*@rigel {"j":[12,46]}
+*@rigel {"j":[24,6]}
+*@rigel {"j":[24,46]}
+*@rigel {"j":[36,6]}
+*@rigel {"j":[36,24]}
+*@rigel {"j":[36,28]}
+*@rigel {"j":[36,46]}
+*@rigel {"at":[24,24],"l":"mid"}
+*@rigel {"at":[60,10],"l":"at10ms"}
+*@rigel {"at":[60,24],"l":"at20ms"}
+*@rigel {"at":[60,38],"l":"at30ms"}
+*@rigel {"at":[25,9],"l":"at10ms"}
+*@rigel {"at":[13,31],"l":"at20ms"}
+*@rigel {"at":[37,33],"l":"at30ms"}
+R1 n001 mid 100
+R2 n002 mid 400
+R3 n001 mid 800
+R4 n003 0 600
+R5 mid 0 200
+V1 n001 0 DC 5
+V2 at10ms 0 PULSE(0 1 10m 1u 1u 1k 2k)
+V3 at20ms 0 PULSE(0 1 20m 1u 1u 1k 2k)
+V4 at30ms 0 PULSE(0 1 30m 1u 1u 1k 2k)
+S1 n001 n002 at10ms 0 sw_S1 OFF
+S2 mid n003 at20ms 0 sw_S2 OFF
+S3 mid 0 at30ms 0 sw_S3 OFF
+.model sw_S1 SW VT=0.5 VH=0 RON=1m ROFF=1g
+.model sw_S2 SW VT=0.5 VH=0 RON=1m ROFF=1g
+.model sw_S3 SW VT=0.5 VH=0 RON=1m ROFF=1g
+*@rigel {"at":[10,55],"text_begin":1}
+.control
+  tran 20u 0.04 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[100,-114],"p":"text","size":18,"text":"Resistors in series and parallel"}
+*@rigel {"at":[100,-78],"p":"text","text":"Resistors in parallel share the current, resistors in series add up. Switches\nclose at 10 ms, 20 ms and 30 ms: first one more upper resistor, then one more\nlower resistor, then a short across the lower group. In the transient plot\ndisplay i(v1), the source current (17, 18, 22, 69 mA), and v(mid)."}
+.end

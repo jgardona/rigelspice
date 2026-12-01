@@ -1,0 +1,38 @@
+Band-pass filter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[28,18],"c":"B1","mir":false,"rot":90}
+*@rigel {"at":[50,31],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[38,31],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[37,18],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[26,21],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[44,42],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[44,18],[44,26]]}
+*@rigel {"w":[[44,36],[44,42]]}
+*@rigel {"w":[[38,36],[44,36]]}
+*@rigel {"w":[[44,36],[50,36]]}
+*@rigel {"w":[[38,26],[44,26]]}
+*@rigel {"w":[[44,26],[50,26]]}
+*@rigel {"w":[[26,18],[26,21]]}
+*@rigel {"w":[[38,29],[38,26]]}
+*@rigel {"w":[[38,33],[38,36]]}
+*@rigel {"w":[[50,29],[50,26]]}
+*@rigel {"w":[[50,33],[50,36]]}
+*@rigel {"w":[[35,18],[30,18]]}
+*@rigel {"w":[[39,18],[44,18]]}
+*@rigel {"j":[44,26]}
+*@rigel {"j":[44,36]}
+*@rigel {"at":[30,18],"l":"in"}
+*@rigel {"at":[44,18],"l":"out"}
+R1 in out 250
+C1 out 0 31.7u
+L1 out 0 500m
+B1 in 0 V=5*sin(6.283185307179586*(((time-1*floor(time/1))<500m ? 1.84634686534*(exp(5.4161004022*(time-1*floor(time/1)))-1) : 25.8488561148+27.6952029802*(1-exp(-5.4161004022*((time-1*floor(time/1))-500m))))+51.6977122296*floor(time/1)))
+*@rigel {"at":[24,49],"text_begin":1}
+.control
+  tran 100u 1.0 0 100u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[240,-24],"p":"text","size":18,"text":"Band-pass filter"}
+*@rigel {"at":[240,12],"p":"text","text":"A sine sweeps from 10 Hz to 150 Hz in 0.5 s and back. The inductor and the\ncapacitor resonate at 40 Hz, where they take almost no current, so the\noutput is largest near 0.26 s and 0.74 s. In the transient plot display\nv(in) and v(out)."}
+.end

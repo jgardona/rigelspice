@@ -120,5 +120,4 @@ MT3 n004 n005 0 0 MMOD_T3 w=200UM l=1UM
 *@rigel {"at":[240,300],"p":"text","size":14,"text":"frequency = 1 / 2π · sqrt(L·C)\n\nAs this is a symmetrical oscillator,\nthe output spectrum contains no\neven harmonics."}
 *@rigel {"at":[20,-144],"p":"text","size":18,"text":"Symmetrical LC oscillator"}
 *@rigel {"at":[20,-108],"p":"text","text":"A cross-coupled MOS pair with a tail current drives an LC tank.\nTransient plot: display v(pos) and v(neg). Spectrum plot: display s, the\ndifferential output in dB."}
-*@rigel {"at":[20,-24],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/lc_{_}osc.sch"}
 .end

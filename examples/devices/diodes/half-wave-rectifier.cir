@@ -1,0 +1,29 @@
+Half-wave rectifier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[33,12],"c":"D1","k":"diode","mir":false,"rot":0}
+*@rigel {"at":[52,26],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[14,26],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[14,40],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[14,40],[52,40]]}
+*@rigel {"w":[[14,24],[14,12]]}
+*@rigel {"w":[[14,28],[14,40]]}
+*@rigel {"w":[[52,24],[52,12]]}
+*@rigel {"w":[[52,28],[52,40]]}
+*@rigel {"w":[[31,12],[14,12]]}
+*@rigel {"w":[[35,12],[52,12]]}
+*@rigel {"j":[14,40]}
+*@rigel {"at":[14,24],"l":"in"}
+*@rigel {"at":[52,24],"l":"out"}
+R1 out 0 640
+V1 in 0 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+D1 in out d_D1
+.model d_D1 D is=171.435281928n rs=0 n=2 cjo=0 tt=0
+*@rigel {"at":[12,47],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[120,-62],"p":"text","size":18,"text":"Half-wave rectifier"}
+*@rigel {"at":[120,-26],"p":"text","text":"A diode lets current through in one direction only, so that the load gets\nthe positive half waves, about 0.55 V below the source.\nIn the transient plot display v(in) and v(out)."}
+.end

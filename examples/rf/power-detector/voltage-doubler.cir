@@ -60,5 +60,4 @@ D2 Vmid Vout DMOD_D2
 *@rigel {"text_end":2}
 *@rigel {"at":[150,-30],"p":"text","size":18,"text":"RF voltage doubler"}
 *@rigel {"at":[150,6],"p":"text","text":"Two diodes rectify a 500 MHz signal to about twice its amplitude.\nThe transient starts after 10 us; display v(vin), v(vmid) and v(vout)."}
-*@rigel {"at":[150,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Power Detector/VoltageDoubler.sch"}
 .end

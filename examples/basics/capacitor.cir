@@ -1,0 +1,55 @@
+Capacitor
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[32,25],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[32,37],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[26,8],"c":"S1","mir":true,"rot":0}
+*@rigel {"at":[38,8],"c":"S2","mir":false,"rot":0}
+*@rigel {"at":[12,25],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[58,18],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[24,12],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[36,12],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[58,22],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[12,44],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[50,8],[50,42]]}
+*@rigel {"w":[[12,42],[32,42]]}
+*@rigel {"w":[[32,42],[50,42]]}
+*@rigel {"w":[[28,10],[28,13]]}
+*@rigel {"w":[[24,10],[24,12]]}
+*@rigel {"w":[[36,10],[36,12]]}
+*@rigel {"w":[[40,10],[40,13]]}
+*@rigel {"w":[[12,42],[12,44]]}
+*@rigel {"w":[[58,20],[58,22]]}
+*@rigel {"w":[[12,23],[12,8]]}
+*@rigel {"w":[[12,27],[12,42]]}
+*@rigel {"w":[[32,23],[32,18]]}
+*@rigel {"w":[[32,27],[32,32]]}
+*@rigel {"w":[[32,35],[32,32]]}
+*@rigel {"w":[[32,39],[32,42]]}
+*@rigel {"w":[[40,8],[50,8]]}
+*@rigel {"w":[[24,8],[12,8]]}
+*@rigel {"w":[[28,8],[36,8]]}
+*@rigel {"w":[[32,18],[32,8]]}
+*@rigel {"j":[12,42]}
+*@rigel {"j":[32,42]}
+*@rigel {"at":[32,23],"l":"a"}
+*@rigel {"at":[32,35],"l":"b"}
+*@rigel {"at":[58,16],"l":"click"}
+*@rigel {"at":[28,13],"l":"click"}
+*@rigel {"at":[40,13],"l":"click"}
+R1 b 0 100
+C1 a b 200u
+V1 n001 0 DC 5
+V2 click 0 PULSE(1 0 100m 1u 1u 1k 2k)
+S1 a n001 click 0 sw_S1 ON
+S2 a 0 0 click sw_S2 OFF
+.model sw_S1 SW VT=0.5 VH=0 RON=1m ROFF=1g
+.model sw_S2 SW VT=-0.5 VH=0 RON=1m ROFF=1g
+*@rigel {"at":[10,51],"text_begin":1}
+.control
+  tran 50u 0.2 0 50u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[100,-124],"p":"text","size":18,"text":"Capacitor"}
+*@rigel {"at":[100,-88],"p":"text","text":"A 200 uF capacitor in series with 100 ohm: a time constant of 20 ms. The\nswitch connects them to the 5 V source at the start and shorts them at 100 ms.\nIn the transient plot display v(a) and v(b). v(b) is the voltage over the\nresistor, which follows the current; v(a) - v(b) is on the capacitor."}
+.end

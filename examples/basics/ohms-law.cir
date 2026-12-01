@@ -1,0 +1,31 @@
+Ohm's law
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[32,30],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[44,30],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[34,18],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[32,21],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[32,42],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[44,42],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[32,38],[32,42]]}
+*@rigel {"w":[[44,38],[44,42]]}
+*@rigel {"w":[[38,22],[44,22]]}
+*@rigel {"w":[[32,18],[32,21]]}
+*@rigel {"w":[[32,32],[32,38]]}
+*@rigel {"w":[[44,28],[44,22]]}
+*@rigel {"w":[[44,32],[44,38]]}
+*@rigel {"w":[[32,28],[44,28]]}
+*@rigel {"w":[[36,18],[38,18],[38,22]]}
+*@rigel {"j":[44,28]}
+*@rigel {"at":[38,22],"l":"in"}
+R1 in 0 100
+R2 in 0 1k
+V1 in 0 DC 5
+*@rigel {"at":[30,49],"text_begin":1}
+.control
+  dc V1 0 5.1 0.1
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[300,-2],"p":"text","size":18,"text":"Ohm's law"}
+*@rigel {"at":[300,34],"p":"text","text":"Ohm's law: the current is the voltage divided by the resistance. The source\nV1 is swept from 0 V to 5 V across 100 ohm and 1 kohm in parallel.\nDisplay i(v1): it falls by 11 mA for each volt."}
+.end

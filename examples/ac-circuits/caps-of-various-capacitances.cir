@@ -1,0 +1,59 @@
+Capacitors of various capacitances
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,8],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[42,23],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[42,38],"c":"C3","mir":false,"rot":90}
+*@rigel {"at":[32,4],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[32,19],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[32,34],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[22,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[22,23],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[22,38],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[22,12],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[22,27],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[22,42],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[22,12],[42,12]]}
+*@rigel {"w":[[22,27],[42,27]]}
+*@rigel {"w":[[22,42],[42,42]]}
+*@rigel {"w":[[22,6],[22,4]]}
+*@rigel {"w":[[22,10],[22,12]]}
+*@rigel {"w":[[30,4],[22,4]]}
+*@rigel {"w":[[34,4],[42,4]]}
+*@rigel {"w":[[42,6],[42,4]]}
+*@rigel {"w":[[42,10],[42,12]]}
+*@rigel {"w":[[22,21],[22,19]]}
+*@rigel {"w":[[22,25],[22,27]]}
+*@rigel {"w":[[30,19],[22,19]]}
+*@rigel {"w":[[34,19],[42,19]]}
+*@rigel {"w":[[42,21],[42,19]]}
+*@rigel {"w":[[42,25],[42,27]]}
+*@rigel {"w":[[22,36],[22,34]]}
+*@rigel {"w":[[22,40],[22,42]]}
+*@rigel {"w":[[42,36],[42,34]]}
+*@rigel {"w":[[42,40],[42,42]]}
+*@rigel {"w":[[30,34],[22,34]]}
+*@rigel {"w":[[34,34],[42,34]]}
+*@rigel {"j":[22,12]}
+*@rigel {"j":[22,27]}
+*@rigel {"j":[22,42]}
+*@rigel {"at":[42,21],"l":"c10u"}
+*@rigel {"at":[42,36],"l":"c1u"}
+*@rigel {"at":[42,6],"l":"c80u"}
+R1 n001 c80u 200
+R2 n002 c10u 200
+R3 n003 c1u 200
+C1 c80u 0 80u ic=-510.2063629m
+C2 c10u 0 10u ic=-3.48554702351
+C3 c1u 0 1u ic=-3.3214280822
+V1 n001 0 DC 0 AC 1 0 SIN(0 5 80 0 0 0)
+V2 n002 0 DC 0 AC 1 0 SIN(0 5 80 0 0 0)
+V3 n003 0 DC 0 AC 1 0 SIN(0 5 80 0 0 0)
+*@rigel {"at":[20,49],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[200,-164],"p":"text","size":18,"text":"Capacitors of various capacitances"}
+*@rigel {"at":[200,-128],"p":"text","text":"Three equal sources, 5 V at 80 Hz, each charge a capacitor through 200 ohm.\nA larger capacitance passes the sine more easily, so less voltage is left on\nit: about 0.6 V on 80 uF, 3.5 V on 10 uF and 5 V on 1 uF. In the transient\nplot display v(c80u), v(c10u) and v(c1u)."}
+.end

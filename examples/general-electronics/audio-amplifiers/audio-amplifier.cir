@@ -473,5 +473,4 @@ QKT819A_1 n023 n031 n032 BJT_Extended_KT819A AREA=1
 *@rigel {"at":[140,860],"p":"text","text":"It is an example of Hi-Fi audio amplifier. It uses USSR\nsemiconductor devices. It illustrates how realistic \ncircuits could be simulated with Ngspice and Xyce. \nYou can perform AC and TRAN simulations and plot \noutout voltage in time- and frequency domain.\nNOTE: Example could be run only with Ngspice/Xyce"}
 *@rigel {"at":[140,-124],"p":"text","size":18,"text":"Hi-Fi audio power amplifier"}
 *@rigel {"at":[140,-88],"p":"text","text":"A push-pull power amplifier built from discrete transistors, loaded with 8 ohm.\nIn the transient plot display v(input) and v(output).\nIn the AC plot display gain (dB) and phase_{_}deg (degrees)."}
-*@rigel {"at":[140,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Audio Amplifiers/audio_{_}amp.sch"}
 .end

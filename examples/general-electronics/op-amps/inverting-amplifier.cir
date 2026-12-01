@@ -1,0 +1,33 @@
+Inverting amplifier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,26],"c":"B1","mir":false,"rot":0}
+*@rigel {"at":[18,14],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[33,18],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[12,23],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[42,30],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[12,32],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[42,18],[42,24]]}
+*@rigel {"w":[[24,14],[24,18]]}
+*@rigel {"w":[[42,28],[42,30]]}
+*@rigel {"w":[[12,21],[12,14]]}
+*@rigel {"w":[[12,25],[12,32]]}
+*@rigel {"w":[[16,14],[12,14]]}
+*@rigel {"w":[[20,14],[24,14]]}
+*@rigel {"w":[[31,18],[24,18]]}
+*@rigel {"w":[[35,18],[42,18]]}
+*@rigel {"at":[14,14],"l":"in"}
+*@rigel {"at":[24,18],"l":"minus"}
+*@rigel {"at":[42,24],"l":"out"}
+R1 in minus 1k
+R2 minus out 3k
+V1 in 0 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+B1 out 0 V=15*tanh(100k*(0-v(minus))/15)
+*@rigel {"at":[10,39],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[100,-42],"p":"text","size":18,"text":"Inverting amplifier"}
+*@rigel {"at":[100,-6],"p":"text","text":"The gain is minus the ratio of the resistors, here -3. A 5 V input asks for\n15 V, exactly the limit of the op-amp, so that a larger input would be clipped.\nIn the transient plot display v(in) and v(out)."}
+.end

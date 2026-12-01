@@ -109,5 +109,4 @@ Q2N2222A_1 c b e Transistors_2N2222A AREA=1
 *@rigel {"at":[110,80],"p":"text","size":10,"text":"DISTORTION analysis example.\n\nNOTE: This Example could be run \nonly with Ngspice"}
 *@rigel {"at":[70,-114],"p":"text","size":18,"text":"Distortion analysis of an amplifier"}
 *@rigel {"at":[70,-78],"p":"text","text":"Harmonic and intermodulation distortion of a one-transistor amplifier.\nChoose a distortion plot in the plot list and display v(out): harmonics for one\ntone, and the products f1+f2, f1-f2 and 2f1-f2 for two tones (f2 = 0.9 f1)."}
-*@rigel {"at":[70,6],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Distortion simulations/Distortion.sch"}
 .end

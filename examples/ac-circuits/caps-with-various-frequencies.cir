@@ -1,0 +1,59 @@
+Capacitors with various frequencies
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[48,14],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[48,29],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[48,44],"c":"C3","mir":false,"rot":90}
+*@rigel {"at":[38,10],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[38,25],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[38,40],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[28,14],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[28,29],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[28,44],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[28,18],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[28,33],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[28,48],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[28,18],[48,18]]}
+*@rigel {"w":[[28,33],[48,33]]}
+*@rigel {"w":[[28,48],[48,48]]}
+*@rigel {"w":[[28,12],[28,10]]}
+*@rigel {"w":[[28,16],[28,18]]}
+*@rigel {"w":[[36,10],[28,10]]}
+*@rigel {"w":[[40,10],[48,10]]}
+*@rigel {"w":[[48,12],[48,10]]}
+*@rigel {"w":[[48,16],[48,18]]}
+*@rigel {"w":[[28,27],[28,25]]}
+*@rigel {"w":[[28,31],[28,33]]}
+*@rigel {"w":[[36,25],[28,25]]}
+*@rigel {"w":[[40,25],[48,25]]}
+*@rigel {"w":[[48,27],[48,25]]}
+*@rigel {"w":[[48,31],[48,33]]}
+*@rigel {"w":[[28,42],[28,40]]}
+*@rigel {"w":[[28,46],[28,48]]}
+*@rigel {"w":[[48,42],[48,40]]}
+*@rigel {"w":[[48,46],[48,48]]}
+*@rigel {"w":[[36,40],[28,40]]}
+*@rigel {"w":[[40,40],[48,40]]}
+*@rigel {"j":[28,18]}
+*@rigel {"j":[28,33]}
+*@rigel {"j":[28,48]}
+*@rigel {"at":[48,12],"l":"f15"}
+*@rigel {"at":[48,27],"l":"f40"}
+*@rigel {"at":[48,42],"l":"f80"}
+R1 n001 f15 200
+R2 n002 f40 200
+R3 n003 f80 200
+C1 f15 0 30u ic=470.392871942m
+C2 f40 0 30u ic=2.24579742709
+C3 f80 0 30u ic=-1.45362044236
+V1 n001 0 DC 0 AC 1 0 SIN(0 5 15 0 0 0)
+V2 n002 0 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+V3 n003 0 DC 0 AC 1 0 SIN(0 5 80 0 0 0)
+*@rigel {"at":[26,55],"text_begin":1}
+.control
+  tran 20u 0.2 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[260,-104],"p":"text","size":18,"text":"Capacitors with various frequencies"}
+*@rigel {"at":[260,-68],"p":"text","text":"Sines of 5 V at 15, 40 and 80 Hz each charge 30 uF through 200 ohm. The\nhigher the frequency, the less voltage is left on the capacitor: once settled\nabout 4.3, 2.8 and 1.6 V. In the transient plot display v(f15), v(f40) and\nv(f80)."}
+.end

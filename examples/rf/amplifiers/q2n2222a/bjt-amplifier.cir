@@ -93,8 +93,7 @@ Q2N2222A_1 n003 n004 n005 Transistors_2N2222A AREA=1
 *@rigel {"at":[30,89],"text_begin":2}
 .PARAM Rload=47k
 *@rigel {"text_end":2}
-*@rigel {"at":[110,580],"p":"text","text":"This example shows the following \nfeatures of Ngspice support:\n1. Semiconductor devices usage\n2. AC and TRAN analysis\n3. Current probes usage\n4. Parametrization usage. Rload is parameter.\n5. Postprocessing usage in frequency domain.\n Voltage gain K calculation.\n6. Postrprocessing usage in time domain.\n\nNOTE: You can run this example with Qucsator and\n Ngspice and compare results."}
+*@rigel {"at":[110,580],"p":"text","text":"This example shows the following \nfeatures of Ngspice support:\n1. Semiconductor devices usage\n2. AC and TRAN analysis\n3. Current probes usage\n4. Parametrization usage. Rload is parameter.\n5. Postprocessing usage in frequency domain.\n Voltage gain K calculation.\n6. Postrprocessing usage in time domain."}
 *@rigel {"at":[90,-134],"p":"text","size":18,"text":"Common-emitter amplifier with a 2N2222A"}
 *@rigel {"at":[90,-98],"p":"text","text":"A one-transistor amplifier with a parametrized load resistor.\nIn the transient plot display v(in), v(out) and pwr (load power).\nIn the AC plot display k, the voltage gain."}
-*@rigel {"at":[90,-14],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Q2N2222A/BJT.sch"}
 .end

@@ -1,0 +1,74 @@
+Butterworth low-pass filter, 10 poles
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[30,44],"c":"B1","mir":false,"rot":90}
+*@rigel {"at":[52,58],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[68,58],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[84,58],"c":"C3","mir":false,"rot":90}
+*@rigel {"at":[100,58],"c":"C4","mir":false,"rot":90}
+*@rigel {"at":[116,58],"c":"C5","mir":false,"rot":90}
+*@rigel {"at":[44,44],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[60,44],"c":"L2","mir":false,"rot":0}
+*@rigel {"at":[76,44],"c":"L3","mir":false,"rot":0}
+*@rigel {"at":[92,44],"c":"L4","mir":false,"rot":0}
+*@rigel {"at":[108,44],"c":"L5","mir":false,"rot":0}
+*@rigel {"at":[132,58],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[28,47],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[52,72],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[68,72],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[84,72],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[100,72],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[116,72],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[132,72],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"w":[[116,44],[132,44]]}
+*@rigel {"w":[[28,44],[28,47]]}
+*@rigel {"w":[[52,56],[52,44]]}
+*@rigel {"w":[[52,60],[52,72]]}
+*@rigel {"w":[[42,44],[36,44]]}
+*@rigel {"w":[[46,44],[52,44]]}
+*@rigel {"w":[[132,56],[132,44]]}
+*@rigel {"w":[[132,60],[132,72]]}
+*@rigel {"w":[[68,56],[68,44]]}
+*@rigel {"w":[[68,60],[68,72]]}
+*@rigel {"w":[[58,44],[52,44]]}
+*@rigel {"w":[[62,44],[68,44]]}
+*@rigel {"w":[[84,56],[84,44]]}
+*@rigel {"w":[[84,60],[84,72]]}
+*@rigel {"w":[[74,44],[68,44]]}
+*@rigel {"w":[[78,44],[84,44]]}
+*@rigel {"w":[[100,56],[100,44]]}
+*@rigel {"w":[[100,60],[100,72]]}
+*@rigel {"w":[[90,44],[84,44]]}
+*@rigel {"w":[[94,44],[100,44]]}
+*@rigel {"w":[[116,56],[116,44]]}
+*@rigel {"w":[[116,60],[116,72]]}
+*@rigel {"w":[[106,44],[100,44]]}
+*@rigel {"w":[[110,44],[116,44]]}
+*@rigel {"w":[[32,44],[36,44]]}
+*@rigel {"j":[52,44]}
+*@rigel {"j":[68,44]}
+*@rigel {"j":[84,44]}
+*@rigel {"j":[100,44]}
+*@rigel {"j":[116,44]}
+*@rigel {"at":[32,44],"l":"in"}
+*@rigel {"at":[132,44],"l":"out"}
+R1 out 0 50
+C1 n001 0 5.90516462506u ic=4.06263321143
+C2 n002 0 5.36954303106u ic=5.12570830298
+C3 n003 0 4.11285819891u ic=4.15751198261
+C4 n004 0 2.42751729368u ic=2.71755329014
+C5 out 0 497.946367622n ic=1.94341018658
+L1 in n001 12.4486591905m ic=53.1400786788m
+L2 n001 n002 14.4203331092m ic=98.3285291111m
+L3 n002 n003 12.0161786538m ic=96.0688321109m
+L4 n003 n004 8.2809859705m ic=68.0908783803m
+L5 n004 out 3.70336951015m ic=44.1989062259m
+B1 in 0 V=5*sin(6.283185307179586*(((time-300m*floor(time/300m))<150m ? 100*(time-300m*floor(time/300m))+6.33333333333k*(time-300m*floor(time/300m))*(time-300m*floor(time/300m)) : 157.5+2k*((time-300m*floor(time/300m))-150m)-6.33333333333k*((time-300m*floor(time/300m))-150m)*((time-300m*floor(time/300m))-150m))+315*floor(time/300m)))
+*@rigel {"at":[26,79],"text_begin":1}
+.control
+  tran 10u 0.3 0 10u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[260,236],"p":"text","size":18,"text":"Butterworth low-pass filter, 10 poles"}
+*@rigel {"at":[260,272],"p":"text","text":"A sine sweeps from 100 Hz to 2 kHz in 150 ms and back, into a tenth order\nButterworth ladder of inductors and capacitors. The output keeps its size up\nto about 1 kHz, near 70 ms, and then drops away steeply. In the transient\nplot display v(in) and v(out)."}
+.end

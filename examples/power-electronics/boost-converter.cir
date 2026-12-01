@@ -1,0 +1,55 @@
+Boost converter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[40,25],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[36,18],"c":"D1","k":"diode","mir":false,"rot":0}
+*@rigel {"at":[28,18],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[32,24],"c":"M1","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[56,25],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[20,18],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[26,28],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[18,21],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[32,32],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[32,22],[32,18]]}
+*@rigel {"w":[[40,32],[32,32]]}
+*@rigel {"w":[[32,32],[32,26]]}
+*@rigel {"w":[[56,32],[40,32]]}
+*@rigel {"w":[[40,18],[56,18]]}
+*@rigel {"w":[[26,32],[32,32]]}
+*@rigel {"w":[[18,18],[18,21]]}
+*@rigel {"w":[[30,24],[26,24]]}
+*@rigel {"w":[[22,18],[24,18]]}
+*@rigel {"w":[[26,18],[24,18]]}
+*@rigel {"w":[[30,18],[32,18]]}
+*@rigel {"w":[[34,18],[32,18]]}
+*@rigel {"w":[[38,18],[40,18]]}
+*@rigel {"w":[[56,23],[56,18]]}
+*@rigel {"w":[[56,27],[56,32]]}
+*@rigel {"w":[[26,26],[26,24]]}
+*@rigel {"w":[[26,30],[26,32]]}
+*@rigel {"w":[[40,23],[40,18]]}
+*@rigel {"w":[[40,27],[40,32]]}
+*@rigel {"j":[32,18]}
+*@rigel {"j":[32,32]}
+*@rigel {"j":[40,18]}
+*@rigel {"j":[40,32]}
+*@rigel {"at":[26,26],"l":"gate"}
+*@rigel {"at":[56,18],"l":"out"}
+*@rigel {"at":[32,18],"l":"sw"}
+R1 out 0 1k
+C1 out 0 10u ic=6.04061567522
+L1 n001 sw 1 ic=48.1099337423m
+V1 n001 0 DC 5
+V2 gate 0 PULSE(0 10 0 100n 100n 679.9u 1m)
+D1 sw out d_D1
+M1 sw gate 0 0 m_M1 w=1u l=1u
+.model d_D1 D is=171.435281928n rs=0 n=2 cjo=0 tt=0
+.model m_M1 NMOS vto=1.5 kp=20m lambda=0
+*@rigel {"at":[16,39],"text_begin":1}
+.control
+  tran 5u 0.1 0 5u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[160,-2],"p":"text","size":18,"text":"Boost converter"}
+*@rigel {"at":[160,34],"p":"text","text":"A boost converter: while the transistor conducts the inductor gathers current,\nand when it opens that current charges the capacitor above the 5 V supply.\nIn the transient plot display v(gate), v(sw) and v(out)."}
+.end

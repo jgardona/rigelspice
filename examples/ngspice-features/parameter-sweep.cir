@@ -72,5 +72,4 @@ VPr1 n001 vIn DC 0
 *@rigel {"at":[180,-100],"p":"text","text":"This examples shows how to use \nparameter sweep with passive circuit and AC and TRAN\nsimulations. For Ngspice both AC and TRAN are \nsupporrted. For Xyce there is no warranty of proper \nTRAN+ParSweep operation.\n\nNOTE: This Example could be run only with Ngspice/Xyce"}
 *@rigel {"at":[50,-264],"p":"text","size":18,"text":"Parameter sweep of a series RLC circuit"}
 *@rigel {"at":[50,-228],"p":"text","text":"The AC analysis runs for five values of R1, then one transient analysis with R1 = 30 ohm.\nDisplay vr_{_}5 to vr_{_}50 (voltage across R1) and i_{_}5 to i_{_}50 (current): the number is R1.\nIn the transient plot, display v(vin) and v(vr)."}
-*@rigel {"at":[50,-144],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/NGspice features/par_{_}sweep_{_}test.sch"}
 .end

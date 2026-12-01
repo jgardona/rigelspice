@@ -1,0 +1,59 @@
+Inductors with various frequencies
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,8],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[42,23],"c":"L2","mir":false,"rot":90}
+*@rigel {"at":[42,38],"c":"L3","mir":false,"rot":90}
+*@rigel {"at":[32,4],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[32,19],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[32,34],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[22,8],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[22,23],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[22,38],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[22,12],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[22,27],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[22,42],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[22,12],[42,12]]}
+*@rigel {"w":[[22,27],[42,27]]}
+*@rigel {"w":[[22,42],[42,42]]}
+*@rigel {"w":[[22,6],[22,4]]}
+*@rigel {"w":[[22,10],[22,12]]}
+*@rigel {"w":[[30,4],[22,4]]}
+*@rigel {"w":[[34,4],[42,4]]}
+*@rigel {"w":[[22,21],[22,19]]}
+*@rigel {"w":[[22,25],[22,27]]}
+*@rigel {"w":[[30,19],[22,19]]}
+*@rigel {"w":[[34,19],[42,19]]}
+*@rigel {"w":[[22,36],[22,34]]}
+*@rigel {"w":[[22,40],[22,42]]}
+*@rigel {"w":[[30,34],[22,34]]}
+*@rigel {"w":[[34,34],[42,34]]}
+*@rigel {"w":[[42,6],[42,4]]}
+*@rigel {"w":[[42,10],[42,12]]}
+*@rigel {"w":[[42,21],[42,19]]}
+*@rigel {"w":[[42,25],[42,27]]}
+*@rigel {"w":[[42,36],[42,34]]}
+*@rigel {"w":[[42,40],[42,42]]}
+*@rigel {"j":[22,12]}
+*@rigel {"j":[22,27]}
+*@rigel {"j":[22,42]}
+*@rigel {"at":[42,36],"l":"f200"}
+*@rigel {"at":[42,6],"l":"f30"}
+*@rigel {"at":[42,21],"l":"f80"}
+R1 n001 f30 200
+R2 n002 f80 200
+R3 n003 f200 200
+L1 f30 0 400m ic=12.6679963537m
+L2 f80 0 400m ic=5.30277503045m
+L3 f200 0 400m ic=9.24148051535m
+V1 n001 0 DC 0 AC 1 0 SIN(0 5 30 0 0 90)
+V2 n002 0 DC 0 AC 1 0 SIN(0 5 80 0 0 90)
+V3 n003 0 DC 0 AC 1 0 SIN(0 5 200 0 0 90)
+*@rigel {"at":[20,49],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[200,-164],"p":"text","size":18,"text":"Inductors with various frequencies"}
+*@rigel {"at":[200,-128],"p":"text","text":"Sines of 5 V at 30, 80 and 200 Hz each drive 0.4 H through 200 ohm. The\nhigher the frequency, the more voltage falls on the inductor: once settled\nabout 1.8, 3.5 and 4.6 V. In the transient plot display v(f30), v(f80) and\nv(f200)."}
+.end

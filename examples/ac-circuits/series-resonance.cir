@@ -1,0 +1,68 @@
+Series resonance
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[54,9],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[54,28],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[54,47],"c":"C3","mir":false,"rot":90}
+*@rigel {"at":[32,14],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[32,33],"c":"L2","mir":false,"rot":0}
+*@rigel {"at":[32,52],"c":"L3","mir":false,"rot":0}
+*@rigel {"at":[32,4],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[32,23],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[32,42],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[10,9],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[10,28],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[10,47],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[10,14],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[10,33],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[10,52],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[10,7],[10,4]]}
+*@rigel {"w":[[10,11],[10,14]]}
+*@rigel {"w":[[10,26],[10,23]]}
+*@rigel {"w":[[10,30],[10,33]]}
+*@rigel {"w":[[10,45],[10,42]]}
+*@rigel {"w":[[10,49],[10,52]]}
+*@rigel {"w":[[30,4],[10,4]]}
+*@rigel {"w":[[34,4],[54,4]]}
+*@rigel {"w":[[54,7],[54,4]]}
+*@rigel {"w":[[54,11],[54,14]]}
+*@rigel {"w":[[30,14],[10,14]]}
+*@rigel {"w":[[34,14],[54,14]]}
+*@rigel {"w":[[30,23],[10,23]]}
+*@rigel {"w":[[34,23],[54,23]]}
+*@rigel {"w":[[54,26],[54,23]]}
+*@rigel {"w":[[54,30],[54,33]]}
+*@rigel {"w":[[30,33],[10,33]]}
+*@rigel {"w":[[34,33],[54,33]]}
+*@rigel {"w":[[30,42],[10,42]]}
+*@rigel {"w":[[34,42],[54,42]]}
+*@rigel {"w":[[54,45],[54,42]]}
+*@rigel {"w":[[54,49],[54,52]]}
+*@rigel {"w":[[30,52],[10,52]]}
+*@rigel {"w":[[34,52],[54,52]]}
+*@rigel {"j":[10,14]}
+*@rigel {"j":[10,33]}
+*@rigel {"j":[10,52]}
+R1 n001 n002 10
+R2 n004 n005 10
+R3 n007 n008 10
+C1 n002 n003 15u
+C2 n005 n006 15u
+C3 n008 n009 15u
+L1 0 n003 1
+L2 0 n006 1
+L3 0 n009 1
+V1 n001 0 DC 0 AC 1 0 SIN(0 5 35 0 0 0)
+V2 n004 0 DC 0 AC 1 0 SIN(0 5 41.09 0 0 0)
+V3 n007 0 DC 0 AC 1 0 SIN(0 5 45 0 0 0)
+*@rigel {"at":[8,59],"text_begin":1}
+.control
+  tran 50u 0.6 0 50u uic
+  let below = -i(V1)
+  let resonance = -i(V2)
+  let above = -i(V3)
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[80,-164],"p":"text","size":18,"text":"Series resonance"}
+*@rigel {"at":[80,-128],"p":"text","text":"Three equal series circuits of 10 ohm, 15 uF and 1 H resonate at 41 Hz and\nare driven at 35, 41 and 45 Hz. At resonance the current keeps growing, to\nseveral times that of the others. In the transient plot display i(below),\ni(resonance) and i(above)."}
+.end

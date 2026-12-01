@@ -1,10 +1,11 @@
-//! The rules of the examples folder
-//! (specs/009-qucs-ngspice-examples/contracts/examples.md).
+//! The rules of the examples folder (specs/009-qucs-ngspice-examples/contracts/examples.md, as
+//! changed by specs/014-prometheuscs-examples/contracts/examples.md).
 //!
 //! The checks take the folder as a parameter, so that tests can also run them on damaged copies.
 
 #![allow(dead_code)] // reason: each test binary uses a different subset of these checks.
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -15,12 +16,13 @@ use rigelspice_core::document::io::load;
 use rigelspice_core::netlist::{generate, writer::text_tokens};
 use rigelspice_core::painting::Shape;
 use rigelspice_core::schematic::Schematic;
-
-/// The start of the line that names the schematic an example comes from.
-pub const SOURCE_PREFIX: &str = "Source: Qucs-S examples/ngspice/";
+use serde_json::Value as Json;
 
 /// The longest line a text block may have, so that it does not dwarf the drawing.
 pub const MAX_TEXT_LINE: usize = 90;
+
+/// Names of other programs that no example may hold: credits belong in the index.
+pub const OTHER_PROGRAMS: [&str; 3] = ["qucs", "circuitjs", "prometheuscs"];
 
 /// The index file of the examples folder.
 pub const INDEX: &str = "README.md";
@@ -57,21 +59,6 @@ pub fn examples(root: &Path) -> Vec<String> {
         .into_iter()
         .filter(|f| f.ends_with(".cir"))
         .collect()
-}
-
-/// A literal underscore in painted text, where a single one starts a subscript.
-pub const UNDERSCORE: &str = "_{_}";
-
-/// The source schematic that a drawing names, relative to the Qucs-S `examples/ngspice` folder.
-pub fn source_of(s: &Schematic) -> Option<String> {
-    s.paintings.iter().find_map(|p| match &p.shape {
-        Shape::Text { text, .. } => text.lines().find_map(|l| {
-            l.trim()
-                .strip_prefix(SOURCE_PREFIX)
-                .map(|source| source.replace(UNDERSCORE, "_"))
-        }),
-        _ => None,
-    })
 }
 
 /// Checks the file rules E1 to E10 for every example below `root`. Returns one message
@@ -128,8 +115,12 @@ pub fn check_example(path: &Path) -> Vec<String> {
         fail("E3", format!("pre-run warning: {warning}"));
     }
 
-    if source_of(s).is_none_or(|source| source.trim().is_empty()) {
-        fail("E4", format!("no text names `{SOURCE_PREFIX}…`"));
+    // a drawing escapes `_` as `_{_}`
+    let plain = text.to_lowercase().replace("_{_}", "_");
+    for name in OTHER_PROGRAMS {
+        if plain.contains(name) {
+            fail("E4", format!("names {name}"));
+        }
     }
 
     let title = s.title.trim();
@@ -137,7 +128,7 @@ pub fn check_example(path: &Path) -> Vec<String> {
         fail("E5", "has no title".to_owned());
     }
     let described = s.paintings.iter().any(|p| match &p.shape {
-        Shape::Text { text, .. } => !text.contains(SOURCE_PREFIX) && !text.trim().is_empty(),
+        Shape::Text { text, .. } => !text.trim().is_empty(),
         _ => false,
     });
     if !described {
@@ -237,7 +228,54 @@ fn check_script(s: &Schematic) -> Vec<(&'static str, String)> {
 // ---------------------------------------------------------------- the index
 
 /// The number of Qucs-S ngspice schematics that the index accounts for.
-pub const SOURCES: usize = 109;
+pub const SCHEMATICS: usize = 109;
+
+/// Where each example comes from, and which sources have no example.
+#[derive(Clone, Debug, Default)]
+pub struct Pins {
+    /// The source of every example, by its path relative to the examples folder.
+    pub ported: BTreeMap<String, String>,
+    /// The sources without an example.
+    pub not_ported: Vec<String>,
+}
+
+impl Pins {
+    /// Reads the form of `tests/data/examples/sources.json`.
+    pub fn parse(text: &str) -> Result<Pins, String> {
+        let json: Json = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        let source = |v: &Json| {
+            v.as_str()
+                .map(str::to_owned)
+                .ok_or_else(|| format!("a source is not a text: {v}"))
+        };
+        let ported = json["ported"]
+            .as_object()
+            .ok_or("`ported` is not an object")?
+            .iter()
+            .map(|(file, v)| Ok((file.clone(), source(v)?)))
+            .collect::<Result<_, String>>()?;
+        let not_ported = json["not_ported"]
+            .as_array()
+            .ok_or("`not_ported` is not a list")?
+            .iter()
+            .map(source)
+            .collect::<Result<_, String>>()?;
+        Ok(Pins { ported, not_ported })
+    }
+}
+
+/// Whether `source` has one of the two forms: a Qucs-S schematic `<path>.sch`, or a
+/// prometheuscs circuit `circuits/<name>.txt`.
+fn has_a_source_form(source: &str) -> bool {
+    let named = |name: &str| !name.is_empty() && !name.contains('/');
+    source
+        .strip_suffix(".sch")
+        .is_some_and(|path| !path.is_empty())
+        || source
+            .strip_prefix("circuits/")
+            .and_then(|rest| rest.strip_suffix(".txt"))
+            .is_some_and(named)
+}
 
 /// The prefixes a reason for not porting may begin with.
 pub const REASONS: [&str; 4] = [
@@ -272,9 +310,9 @@ fn link(cell: &str) -> Option<&str> {
     cell.split_once("](")?.1.strip_suffix(')')
 }
 
-/// Checks the index rules I1 to I4 of `<root>/README.md`. Returns one message for each broken
-/// rule, naming the file or source.
-pub fn check_index(root: &Path) -> Vec<String> {
+/// Checks the index rules I1 to I4 of `<root>/README.md` against the pinned sources. Returns one
+/// message for each broken rule, naming the file or source.
+pub fn check_index(root: &Path, pins: &Pins) -> Vec<String> {
     let index = match fs::read_to_string(root.join(INDEX)) {
         Ok(index) => index,
         Err(e) => return vec![format!("{INDEX}: I1: cannot be read: {e}")],
@@ -310,12 +348,10 @@ pub fn check_index(root: &Path) -> Vec<String> {
             failures.push(format!("{file}: I1: listed, but there is no such file"));
             continue;
         }
-        let named = load(&root.join(file))
-            .ok()
-            .and_then(|l| source_of(&l.document.schematic));
-        if named.as_deref() != Some(source.as_str()) {
+        let pinned = pins.ported.get(file);
+        if pinned != Some(&source) {
             failures.push(format!(
-                "{file}: I3: the row names {source}, the file {named:?}"
+                "{file}: I3: the row names {source}, the pinned source is {pinned:?}"
             ));
         }
     }
@@ -345,14 +381,47 @@ pub fn check_index(root: &Path) -> Vec<String> {
         }
     }
 
-    let rows = sources.len();
-    sources.sort();
-    sources.dedup();
-    if sources.len() != rows || rows != SOURCES {
-        failures.push(format!(
-            "{INDEX}: I2: {rows} rows for {} different sources instead of {SOURCES}",
-            sources.len()
-        ));
+    failures.extend(check_sources(sources, pins));
+    failures
+}
+
+/// Rule I2: the rows hold exactly the pinned sources, each once, and every Qucs-S schematic.
+fn check_sources(mut listed: Vec<String>, pins: &Pins) -> Vec<String> {
+    let fail = |what: String| format!("{INDEX}: I2: {what}");
+    let mut failures = Vec::new();
+    let mut pinned: Vec<&String> = pins.ported.values().chain(&pins.not_ported).collect();
+    pinned.sort();
+    for pair in pinned.windows(2) {
+        if pair[0] == pair[1] {
+            failures.push(fail(format!("{} is pinned twice", pair[0])));
+        }
+    }
+    pinned.dedup();
+    listed.sort();
+    for pair in listed.windows(2) {
+        if pair[0] == pair[1] {
+            failures.push(fail(format!("{} has two rows", pair[0])));
+        }
+    }
+    listed.dedup();
+    for source in &listed {
+        if !has_a_source_form(source) {
+            failures.push(fail(format!("{source} is not a source")));
+        }
+        if !pinned.contains(&source) {
+            failures.push(fail(format!("{source} is not pinned")));
+        }
+    }
+    for source in &pinned {
+        if !listed.contains(source) {
+            failures.push(fail(format!("{source} is pinned but has no row")));
+        }
+    }
+    let schematics = listed.iter().filter(|s| s.ends_with(".sch")).count();
+    if schematics != SCHEMATICS {
+        failures.push(fail(format!(
+            "{schematics} Qucs-S schematics instead of {SCHEMATICS}"
+        )));
     }
     failures
 }

@@ -49,5 +49,4 @@ Q2N2222A_1 Vce n003 0 Transistors_2N2222A AREA=1
 *@rigel {"at":[40,-80],"p":"text","text":"ra3xdh:\nThe TEMPER represents a global temperature in Ngspice. \nBut the DC sweep requires TEMP as the parameter to sweep. \nThese variable names are a bit ambiguous. \nHere is an example of the temperature sweep."}
 *@rigel {"at":[40,-220],"p":"text","size":18,"text":"Transistor temperature sweep with TEMPER"}
 *@rigel {"at":[40,-184],"p":"text","text":"The transistor follows the global temperature (TEMPER).\nRun the sweep of the temperature from -40 to 85 degrees and display v(vce) and i(vpr1)."}
-*@rigel {"at":[40,-124],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/BJT_{_}TEMPER_{_}swp.sch"}
 .end

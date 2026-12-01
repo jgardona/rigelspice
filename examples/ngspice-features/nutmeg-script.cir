@@ -523,5 +523,4 @@ QKT819A_1 n023 n031 n032 BJT_Extended_KT819A AREA=1
 *@rigel {"text_end":2}
 *@rigel {"at":[140,-148],"p":"text","size":18,"text":"Amplifier measurements by script"}
 *@rigel {"at":[140,-112],"p":"text","text":"One ngspice script runs many analyses of the audio amplifier: operating point,\nAC, transient, spectra, noise, distortion, and the harmonic distortion for five\ninput amplitudes. Choose a plot in the plot list; v(output) is the amplifier output.\nIn the last plot display thd_{_}v (percent) against the amplitude vin_{_}v."}
-*@rigel {"at":[140,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/NGspice features/nutmeg_{_}script.sch"}
 .end

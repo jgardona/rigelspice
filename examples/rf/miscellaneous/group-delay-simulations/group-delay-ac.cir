@@ -63,5 +63,4 @@ V1 n001 0 DC 0 AC 1 0 SIN(0 1 1G 0 0 0)
 *@rigel {"at":[200,290],"p":"text","text":"3rd order Butterworth low-pass filter\n68MHz cutoff, PI-type,\nImpedance 60 Ohms"}
 *@rigel {"at":[30,-110],"p":"text","size":18,"text":"Group delay of a Butterworth filter"}
 *@rigel {"at":[30,-74],"p":"text","text":"A third-order low-pass filter for 68 MHz in a 60 ohm system.\nRun the AC analysis and display gain_{_}db, phase_{_}deg and group_{_}delay (seconds)."}
-*@rigel {"at":[30,-14],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Miscellaneous/Group Delay Simulations/groupdelay_{_}ac.sch"}
 .end

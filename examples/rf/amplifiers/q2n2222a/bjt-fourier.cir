@@ -94,5 +94,4 @@ Q2N2222A_1 out2 n003 n004 Transistors_2N2222A AREA=1
 *@rigel {"at":[-40,90],"p":"text","text":"Fourier analysis example.\nCould be run only with Ngspice or Xyce"}
 *@rigel {"at":[-40,-114],"p":"text","size":18,"text":"Fourier analysis of an amplifier"}
 *@rigel {"at":[-40,-78],"p":"text","text":"A one-transistor amplifier driven into distortion.\nDisplay v(in), v(out) and v(out2); the Fourier tables and the distortion of\nboth outputs are printed to the output log. The AC plot holds k, the gain."}
-*@rigel {"at":[-40,6],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Q2N2222A/BJT-four.sch"}
 .end

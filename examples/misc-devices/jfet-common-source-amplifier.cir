@@ -1,0 +1,62 @@
+JFET common-source amplifier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[41,24],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[40,34],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[30,30],"c":"D1","k":"diode","mir":false,"rot":0}
+*@rigel {"at":[34,26],"c":"M1","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[34,34],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[34,17],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[48,32],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[24,26],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[30,10],"c":"V2","mir":false,"rot":90}
+*@rigel {"at":[28,13],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[22,29],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[34,40],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[48,40],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[34,28],[40,28]]}
+*@rigel {"w":[[34,40],[40,40]]}
+*@rigel {"w":[[22,26],[22,29]]}
+*@rigel {"w":[[28,10],[28,13]]}
+*@rigel {"w":[[34,32],[34,28]]}
+*@rigel {"w":[[34,36],[34,40]]}
+*@rigel {"w":[[32,26],[28,26]]}
+*@rigel {"w":[[28,30],[28,26]]}
+*@rigel {"w":[[26,26],[28,26]]}
+*@rigel {"w":[[32,10],[34,10]]}
+*@rigel {"w":[[34,15],[34,10]]}
+*@rigel {"w":[[34,19],[34,24]]}
+*@rigel {"w":[[39,24],[34,24]]}
+*@rigel {"w":[[43,24],[48,24]]}
+*@rigel {"w":[[48,30],[48,24]]}
+*@rigel {"w":[[48,34],[48,40]]}
+*@rigel {"w":[[40,32],[40,28]]}
+*@rigel {"w":[[40,36],[40,40]]}
+*@rigel {"w":[[32,30],[34,30]]}
+*@rigel {"j":[28,26]}
+*@rigel {"j":[34,24]}
+*@rigel {"j":[34,28]}
+*@rigel {"j":[34,40]}
+*@rigel {"at":[34,24],"l":"drain"}
+*@rigel {"at":[26,26],"l":"in"}
+*@rigel {"at":[43,24],"l":"out"}
+*@rigel {"at":[34,29],"l":"source"}
+R1 source 0 1.675k
+R2 n001 drain 1.675k
+R3 out 0 50k
+C1 drain out 1u ic=7.55716681191
+C2 source 0 100u ic=2.45918682984
+V1 in 0 DC 0 AC 1 0 SIN(0 100m 40 0 0 0)
+V2 n001 0 DC 10
+D1 in source d_D1
+M1 drain in source source m_M1 w=1u l=1u
+.model d_D1 D is=171.435281928n rs=0 n=2 cjo=0 tt=0
+.model m_M1 NMOS vto=-4 kp=1.25m lambda=0
+*@rigel {"at":[20,47],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[200,-82],"p":"text","size":18,"text":"JFET common-source amplifier"}
+*@rigel {"at":[200,-46],"p":"text","text":"A common-source stage with an N channel junction transistor amplifies a\n0.1 V sine about three times and inverts it.\nIn the transient plot display v(in) and v(out)."}
+.end

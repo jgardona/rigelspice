@@ -1,0 +1,66 @@
+Common-emitter amplifier
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[25,26],"c":"C1","mir":false,"rot":180}
+*@rigel {"at":[47,24],"c":"C2","mir":false,"rot":0}
+*@rigel {"at":[42,26],"c":"Q1","k":"npn","mir":false,"rot":0}
+*@rigel {"at":[30,16],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[30,35],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[42,15],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[42,36],"c":"R4","mir":false,"rot":90}
+*@rigel {"at":[52,29],"c":"R5","mir":false,"rot":90}
+*@rigel {"at":[20,6],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[16,26],"c":"V2","mir":false,"rot":90}
+*@rigel {"at":[18,9],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[14,29],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[52,34],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[30,44],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"w":[[30,6],[42,6]]}
+*@rigel {"w":[[30,44],[42,44]]}
+*@rigel {"w":[[18,6],[18,9]]}
+*@rigel {"w":[[14,26],[14,29]]}
+*@rigel {"w":[[30,14],[30,6]]}
+*@rigel {"w":[[30,18],[30,26]]}
+*@rigel {"w":[[30,33],[30,26]]}
+*@rigel {"w":[[30,37],[30,44]]}
+*@rigel {"w":[[40,26],[30,26]]}
+*@rigel {"w":[[22,6],[30,6]]}
+*@rigel {"w":[[42,13],[42,6]]}
+*@rigel {"w":[[42,17],[42,24]]}
+*@rigel {"w":[[42,34],[42,28]]}
+*@rigel {"w":[[42,38],[42,44]]}
+*@rigel {"w":[[27,26],[30,26]]}
+*@rigel {"w":[[23,26],[20,26]]}
+*@rigel {"w":[[18,26],[20,26]]}
+*@rigel {"w":[[45,24],[42,24]]}
+*@rigel {"w":[[49,24],[52,24]]}
+*@rigel {"w":[[52,27],[52,24]]}
+*@rigel {"w":[[52,31],[52,34]]}
+*@rigel {"j":[30,6]}
+*@rigel {"j":[30,26]}
+*@rigel {"j":[30,44]}
+*@rigel {"j":[42,24]}
+*@rigel {"at":[27,26],"l":"base"}
+*@rigel {"at":[42,24],"l":"col"}
+*@rigel {"at":[42,29],"l":"emit"}
+*@rigel {"at":[18,26],"l":"in"}
+*@rigel {"at":[49,24],"l":"out"}
+R1 n001 base 110k
+R2 base 0 10k
+R3 n001 col 10k
+R4 emit 0 1k
+R5 out 0 1meg
+C1 base in 5u ic=1.55423751589
+C2 col out 5u ic=10.0885187989
+V1 n001 0 DC 20
+V2 in 0 DC 0 AC 1 0 SIN(0 500m 80 0 0 0)
+Q1 col base emit q_Q1
+.model q_Q1 NPN is=100f bf=100 br=1
+*@rigel {"at":[12,51],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[120,-122],"p":"text","size":18,"text":"Common-emitter amplifier"}
+*@rigel {"at":[120,-86],"p":"text","text":"A common-emitter stage: the output is about ten times the input of 0.5 V,\ninverted, set by the ratio of the collector and emitter resistors.\nIn the transient plot display v(in), v(col) and v(out)."}
+.end

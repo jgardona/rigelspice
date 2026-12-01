@@ -1,0 +1,45 @@
+Wheatstone bridge
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[64,38],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[80,38],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[64,46],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[80,46],"c":"R4","mir":false,"rot":270}
+*@rigel {"at":[54,44],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[72,42],"c":"V2","mir":false,"rot":270}
+*@rigel {"at":[54,62],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[72,26],[72,34]]}
+*@rigel {"w":[[72,50],[72,62]]}
+*@rigel {"w":[[72,62],[54,62]]}
+*@rigel {"w":[[54,26],[72,26]]}
+*@rigel {"w":[[54,42],[54,26]]}
+*@rigel {"w":[[54,46],[54,62]]}
+*@rigel {"w":[[64,40],[64,42]]}
+*@rigel {"w":[[80,40],[80,42]]}
+*@rigel {"w":[[64,44],[64,42]]}
+*@rigel {"w":[[80,44],[80,42]]}
+*@rigel {"w":[[70,42],[64,42]]}
+*@rigel {"w":[[74,42],[80,42]]}
+*@rigel {"w":[[64,48],[54,48]]}
+*@rigel {"w":[[80,48],[80,50],[72,50]]}
+*@rigel {"w":[[64,36],[64,26]]}
+*@rigel {"w":[[80,36],[80,34],[72,34]]}
+*@rigel {"j":[54,62]}
+*@rigel {"j":[64,42]}
+*@rigel {"j":[80,42]}
+*@rigel {"at":[64,41],"l":"a"}
+*@rigel {"at":[80,41],"l":"b"}
+R1 a n001 200
+R2 n001 b 400
+R3 a 0 100
+R4 0 b 200
+V1 n001 0 DC 5
+V2 a b DC 0
+*@rigel {"at":[52,69],"text_begin":1}
+.control
+  op
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[520,108],"p":"text","size":18,"text":"Wheatstone bridge"}
+*@rigel {"at":[520,144],"p":"text","text":"A Wheatstone bridge: both arms divide the 5 V in the ratio 1 to 2, so a and\nb are at the same voltage and no current flows through the meter V2.\nIn the operating point compare v(a) with v(b) and read i(v2)."}
+.end

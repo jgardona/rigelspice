@@ -2,11 +2,11 @@
 
 use std::path::PathBuf;
 
-use eframe::egui::{self, Color32, RichText, TextStyle};
+use eframe::egui::{self, Color32, ComboBox, Key, Modifiers, RichText, TextStyle};
 use rigelspice_core::check::CheckWarning;
 use rigelspice_core::netlist::ImportReport;
 use rigelspice_core::sim::ngspice::locate;
-use rigelspice_core::sim::{RunOutput, Stream};
+use rigelspice_core::sim::{CompatMode, RunOutput, Stream};
 
 use crate::platform::file_dialogs::FileDialogs;
 use crate::ui::modal::{self, DialogSize};
@@ -27,6 +27,8 @@ pub enum PendingAction {
 pub struct SettingsDialog {
     /// ngspice path text; empty means search `PATH`.
     pub path: String,
+    /// The compatibility mode chosen in the list, not yet confirmed.
+    pub compat_mode: CompatMode,
 }
 
 impl SettingsDialog {
@@ -107,14 +109,21 @@ pub enum DialogOutcome {
     Save(PendingAction),
     /// Unsaved changes: discard, then continue.
     Discard(PendingAction),
-    /// Settings confirmed with this path.
-    SettingsOk(Option<PathBuf>),
+    /// Settings confirmed.
+    SettingsOk {
+        /// The ngspice executable; `None` searches `PATH`.
+        ngspice_path: Option<PathBuf>,
+        /// The compatibility mode of later runs.
+        compat_mode: CompatMode,
+    },
 }
 
 /// The width of a dialog that asks or reports something.
 const SIZE: DialogSize = DialogSize::Short { width: 440.0 };
 /// The width of the settings dialog, which holds a path.
 const SETTINGS_SIZE: DialogSize = DialogSize::Short { width: 520.0 };
+/// Room kept between the open compatibility list and the edges of the window.
+const LIST_GAP: f32 = 8.0;
 const ERROR: Color32 = Color32::from_rgb(230, 70, 70);
 
 /// The color of warnings: orange, darker on a light background so that it can be read.
@@ -212,8 +221,7 @@ pub fn show(
                 if clicked(ui, "Copy address") {
                     ui.ctx().copy_text(url.clone());
                 }
-                let escape =
-                    ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+                let escape = ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
                 if confirmed(ui, "OK") || escape {
                     *outcome = DialogOutcome::Close;
                 }
@@ -297,9 +305,14 @@ pub fn show(
             |ui, (state, _)| settings(ui, state, dialogs),
             |ui, (state, outcome)| {
                 if confirmed(ui, "OK") {
-                    **outcome = DialogOutcome::SettingsOk(state.configured());
+                    **outcome = DialogOutcome::SettingsOk {
+                        ngspice_path: state.configured(),
+                        compat_mode: state.compat_mode,
+                    };
                 }
-                if clicked(ui, "Cancel") {
+                // Escape does what Cancel does. The open list has already taken the key.
+                let escape = ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+                if clicked(ui, "Cancel") || escape {
                     **outcome = DialogOutcome::Close;
                 }
             },
@@ -338,7 +351,7 @@ fn output_log(ui: &mut egui::Ui, log: Option<&RunOutput>) {
     }
 }
 
-/// The ngspice path with its buttons, and the program that will be used.
+/// The ngspice path with its buttons, the program that will be used, and the compatibility mode.
 fn settings(ui: &mut egui::Ui, state: &mut SettingsDialog, dialogs: &mut dyn FileDialogs) {
     let label = ui.label("ngspice path");
     ui.add(
@@ -362,6 +375,50 @@ fn settings(ui: &mut egui::Ui, state: &mut SettingsDialog, dialogs: &mut dyn Fil
         Ok(path) => ui.label(format!("Will use: {}", path.display())),
         Err(_) => ui.colored_label(ERROR, "ngspice: not found"),
     };
+    ui.separator();
+    compatibility(ui, &mut state.compat_mode);
+}
+
+/// The drop-down list of compatibility modes, and what the chosen one does (spec 013,
+/// contracts/compatibility-mode.md).
+fn compatibility(ui: &mut egui::Ui, mode: &mut CompatMode) {
+    let label = ui.label("Compatibility mode");
+    // One width for every entry, that of the longest name.
+    let font = TextStyle::Button.resolve(ui.style());
+    let widest = CompatMode::ALL
+        .into_iter()
+        .map(|entry| {
+            let text = entry.label().to_owned();
+            let galley = ui
+                .painter()
+                .layout_no_wrap(text, font.clone(), Color32::PLACEHOLDER);
+            galley.size().x
+        })
+        .fold(0.0, f32::max);
+    let spacing = ui.spacing();
+    let width = widest + spacing.icon_spacing + spacing.icon_width + 2.0 * spacing.button_padding.x;
+    // As high as the window allows, so that the list scrolls only in a small one.
+    let height = ui.ctx().content_rect().height() - 2.0 * LIST_GAP;
+    let list = ComboBox::from_id_salt("compat_mode")
+        .width(width.min(ui.available_width()))
+        .height(height)
+        .selected_text(mode.label())
+        .show_ui(ui, |ui| {
+            for entry in CompatMode::ALL {
+                ui.selectable_value(mode, entry, entry.label());
+            }
+        });
+    list.response.labelled_by(label.id);
+    // The key that closed the open list must not close the dialog too.
+    if list.inner.is_some() {
+        ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+    }
+    // Room for two lines, so that the actions stay where they are when the mode changes.
+    let two_lines = 2.0 * ui.text_style_height(&TextStyle::Body);
+    ui.scope(|ui| {
+        ui.set_min_height(two_lines);
+        ui.label(mode.description());
+    });
 }
 
 #[cfg(test)]

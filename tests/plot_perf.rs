@@ -8,10 +8,11 @@
 mod common;
 
 use std::f64::consts::TAU;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use common::{
-    AC_VIEWS, Fixture, ac_view_list, dialog_rect, fixture, signal_row, signals_button, simulate,
+    AC_VIEWS, Fixture, ac_view_list, assert_60_fps, dialog_rect, fixture, frame_time, signal_row,
+    signals_button, simulate,
 };
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Modifiers, MouseWheelUnit, PointerButton, Pos2, TouchPhase, pos2, vec2};
@@ -46,17 +47,6 @@ fn million() -> ResultSet {
             },
         }],
     }
-}
-
-/// Draws one frame, including turning its shapes into triangles, and returns how long it took.
-fn frame_time(f: &mut Fixture) -> Duration {
-    let start = Instant::now();
-    f.harness.step();
-    let shapes = f.harness.output().shapes.clone();
-    let pixels_per_point = f.harness.output().pixels_per_point;
-    let triangles = f.harness.ctx.tessellate(shapes, pixels_per_point);
-    assert!(!triangles.is_empty());
-    start.elapsed()
 }
 
 fn pointer(f: &mut Fixture, at: Pos2, pressed: Option<bool>) {
@@ -150,20 +140,9 @@ fn nodes(count: usize) -> ResultSet {
     }
 }
 
-/// The longest that 95 % of the frames of an interaction may take (constitution, Principle X).
-const FRAME: Duration = Duration::from_micros(16_700);
-
 /// The times of `n` frames.
 fn frame_times(f: &mut Fixture, n: usize) -> Vec<Duration> {
     (0..n).map(|_| frame_time(f)).collect()
-}
-
-/// Checks that 95 % of the frames of an interaction took at most a frame.
-fn assert_60_fps(what: &str, mut times: Vec<Duration>) {
-    assert!(times.len() >= 20, "{what}: only {} frames", times.len());
-    times.sort_unstable();
-    let percentile = times[(times.len() * 95).div_ceil(100) - 1];
-    assert!(percentile <= FRAME, "{what}: {percentile:?}");
 }
 
 /// Scrolls down under the pointer, one step per frame, and returns the frame times.

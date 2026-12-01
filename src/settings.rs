@@ -3,6 +3,7 @@
 use std::path::PathBuf;
 
 use eframe::egui::ThemePreference;
+use rigelspice_core::sim::CompatMode;
 use serde::{Deserialize, Serialize};
 
 /// Storage key of the settings.
@@ -96,6 +97,32 @@ pub struct Settings {
     pub plot_visible: bool,
     /// Dark, light, or as the platform says.
     pub theme: ThemeChoice,
+    /// The netlist dialect ngspice is told to read (spec 013).
+    #[serde(with = "compat_code")]
+    pub compat_mode: CompatMode,
+}
+
+/// The stored form of a compatibility mode: its code, or an empty text when none is set.
+///
+/// A name that is not known loads as [`CompatMode::NotSet`]. A failure would make
+/// [`Settings::load`] drop every setting (spec 013, research R6).
+mod compat_code {
+    use rigelspice_core::sim::CompatMode;
+    use serde::{Deserialize, Deserializer, Serializer};
+
+    pub(super) fn serialize<S: Serializer>(
+        mode: &CompatMode,
+        serializer: S,
+    ) -> Result<S::Ok, S::Error> {
+        serializer.serialize_str(mode.code().unwrap_or(""))
+    }
+
+    pub(super) fn deserialize<'de, D: Deserializer<'de>>(
+        deserializer: D,
+    ) -> Result<CompatMode, D::Error> {
+        let code = String::deserialize(deserializer)?;
+        Ok(CompatMode::from_code(&code).unwrap_or_default())
+    }
 }
 
 impl Default for Settings {
@@ -106,6 +133,7 @@ impl Default for Settings {
             plot_size: 320.0,
             plot_visible: false,
             theme: ThemeChoice::default(),
+            compat_mode: CompatMode::default(),
         }
     }
 }
@@ -190,9 +218,64 @@ mod tests {
             plot_size: 321.0,
             plot_visible: true,
             theme: ThemeChoice::Light,
+            compat_mode: CompatMode::Spectre,
         };
         settings.save(&mut storage);
         // A "restart": a fresh load from the same storage.
         assert_eq!(Settings::load(Some(&storage)), settings);
+    }
+
+    /// The settings loaded from this stored text.
+    fn loaded(text: &str) -> Settings {
+        let mut storage = MemoryStorage::default();
+        eframe::Storage::set_string(&mut storage, SETTINGS_KEY, text.to_owned());
+        Settings::load(Some(&storage))
+    }
+
+    /// Settings that differ from the defaults in what the tests below check.
+    fn changed(compat_mode: CompatMode) -> Settings {
+        Settings {
+            ngspice_path: Some(PathBuf::from("/opt/ngspice/bin/ngspice")),
+            dock_side: DockSide::Left,
+            theme: ThemeChoice::Light,
+            compat_mode,
+            ..Settings::default()
+        }
+    }
+
+    #[test]
+    fn every_compatibility_mode_is_kept_as_its_code() {
+        for mode in CompatMode::ALL {
+            let mut storage = MemoryStorage::default();
+            changed(mode).save(&mut storage);
+            let text = &storage.0[SETTINGS_KEY];
+            let code = mode.code().unwrap_or("");
+            assert!(
+                text.contains(&format!("compat_mode:\"{code}\"")),
+                "{mode:?}: {text}"
+            );
+            assert_eq!(Settings::load(Some(&storage)), changed(mode), "{mode:?}");
+        }
+    }
+
+    #[test]
+    fn settings_stored_without_a_mode_have_none_and_keep_the_rest() {
+        // As version 0.4.5 stored them.
+        let settings = loaded(
+            "(ngspice_path:Some(\"/opt/ngspice/bin/ngspice\"),dock_side:Left,plot_size:320.0,\
+             plot_visible:false,theme:Light)",
+        );
+        assert_eq!(settings, changed(CompatMode::NotSet));
+    }
+
+    #[test]
+    fn a_mode_that_is_not_known_is_none_and_loses_nothing_else() {
+        for code in ["xyz", "", "eg"] {
+            let settings = loaded(&format!(
+                "(ngspice_path:Some(\"/opt/ngspice/bin/ngspice\"),dock_side:Left,\
+                 plot_size:320.0,plot_visible:false,theme:Light,compat_mode:\"{code}\")",
+            ));
+            assert_eq!(settings, changed(CompatMode::NotSet), "{code:?}");
+        }
     }
 }

@@ -28,8 +28,9 @@ use std::time::{Duration, Instant};
 
 use assets::{repo_path, update_requested};
 use common::{
-    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, ac_view_list, dialog_rect,
-    drawn_texts, open_signals, settle, toggle_signal, wait_for_library,
+    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, ac_view_list, compat_list,
+    dialog_rect, drawn_texts, open_compat_list, open_settings, open_signals, settle, toggle_signal,
+    wait_for_library,
 };
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, Rect, pos2, vec2};
@@ -57,7 +58,9 @@ use rigelspice_core::schematic::edit::{
 };
 use rigelspice_core::schematic::{ComponentKind, NodeName, Schematic, TextOrigin};
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
-use rigelspice_core::sim::{AnalysisKind, ResultSet, RunRequest, RunStatus, Simulator, VectorData};
+use rigelspice_core::sim::{
+    AnalysisKind, CompatMode, ResultSet, RunRequest, RunStatus, Simulator, VectorData,
+};
 use rigelspice_core::units::Value;
 
 /// The window of the documented setup.
@@ -312,6 +315,7 @@ fn run(schematic: &Schematic) -> ResultSet {
             netlist,
             working_dir_hint: None,
             ngspice_path: None,
+            compat_mode: Default::default(),
         })
         .expect("start ngspice");
     let start = Instant::now();
@@ -887,9 +891,33 @@ fn menu_scenes() {
     capture(
         &mut f,
         "settings-dialog",
-        &["ngspice path", "Will use"],
+        &["ngspice path", "Will use", "Compatibility mode", "Not set"],
         region,
     );
+
+    // Taller than usual, so that the whole list opens below the dialog's controls.
+    let mut f = app_sized(1200.0, Settings::default());
+    open_settings(&mut f);
+    open_compat_list(&mut f);
+    let id = f.app().dialog.as_ref().expect("a dialog").area_id();
+    let mut shown = dialog_rect(&f, id);
+    let list = compat_list(&f).expect("a list").rect();
+    for mode in CompatMode::ALL {
+        let entry = f
+            .harness
+            .query_all_by_label(mode.label())
+            .last()
+            .expect("an entry")
+            .rect();
+        assert!(
+            entry.top() >= list.bottom(),
+            "{mode:?} is not below the list"
+        );
+        shown = shown.union(entry);
+    }
+    let region = Region::Part(shown.expand(16.0));
+    let labels = CompatMode::ALL.map(CompatMode::label);
+    capture(&mut f, "compatibility-list", &labels, region);
 }
 
 #[test]

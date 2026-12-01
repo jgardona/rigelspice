@@ -30,7 +30,8 @@ use rigelspice_core::schematic::{
 use rigelspice_core::signal::unlabeled::UnlabeledNodes;
 use rigelspice_core::sim::ngspice::NgspiceSimulator;
 use rigelspice_core::sim::{
-    AnalysisKind, ResultSet, RunHandle, RunRequest, RunStatus, SimError, Simulator, VectorData,
+    AnalysisKind, CompatMode, LogLine, ResultSet, RunHandle, RunOutput, RunRequest, RunStatus,
+    SimError, Simulator, VectorData,
 };
 use rigelspice_core::units::Value;
 
@@ -54,6 +55,7 @@ fn request(netlist: &str) -> RunRequest {
         netlist: netlist.to_owned(),
         working_dir_hint: None,
         ngspice_path: None,
+        compat_mode: Default::default(),
     }
 }
 
@@ -1527,5 +1529,147 @@ fn saved_device_currents_inside_a_subcircuit_are_hidden() {
     let plots = offered_per_plot(".options savecurrents", "op\ntran 1u 3u");
     for (kind, offered) in &plots {
         assert!(has(offered, "i(@r9[i])"), "{kind:?}: {offered:?}");
+    }
+}
+
+// ---------------------------------------------------------------- spec 013: compatibility modes
+
+/// A working folder whose start-up file keeps the developer's own configuration out of a test:
+/// ngspice looks there before `HOME`.
+fn configured(spiceinit: &str) -> TempDir {
+    assert!(
+        std::env::var_os("SPICE_USERINIT_DIR").is_none(),
+        "unset SPICE_USERINIT_DIR: ngspice would read that folder first"
+    );
+    let dir = TempDir::new("compat");
+    std::fs::write(dir.path().join(".spiceinit"), spiceinit).expect("write .spiceinit");
+    dir
+}
+
+/// Runs a netlist in `dir` with a compatibility mode.
+fn run_in_mode(netlist: &str, dir: &TempDir, mode: CompatMode) -> std::sync::Arc<RunOutput> {
+    let mut run = request(netlist);
+    run.working_dir_hint = Some(dir.path().to_path_buf());
+    run.compat_mode = mode;
+    let mut handle = NgspiceSimulator::new().start(run).expect("start");
+    match wait(handle.as_mut(), Duration::from_secs(60)) {
+        RunStatus::Succeeded(out) => out,
+        other => panic!("run in {mode:?} failed: {other:?}\n{netlist}"),
+    }
+}
+
+/// The last line in which ngspice says which compatibility modes it selected.
+fn reported_mode(log: &[LogLine]) -> &str {
+    log.iter()
+        .rev()
+        .map(|line| line.text.trim())
+        .find(|text| {
+            text.contains("Compatibility modes selected:")
+                || text.contains("No compatibility mode selected!")
+        })
+        .expect("ngspice reports the mode")
+}
+
+/// A resistor written `4K7` is 4 kΩ for ngspice and 4.7 kΩ in the LTspice modes.
+const RKM: &str = "compat\nV1 a 0 DC 1\nR9 a 0 4K7\n.op\n.end\n";
+
+#[test]
+fn a_mode_changes_how_a_value_is_read() {
+    let dir = configured("* test\n");
+    // Ohm's law across 1 V; ngspice 47 reads the value so (spec 013, research R5).
+    for (mode, ohms) in [
+        (CompatMode::NotSet, 4000.0),
+        (CompatMode::LtNetlist, 4700.0),
+    ] {
+        let out = run_in_mode(RKM, &dir, mode);
+        let results = out.results.as_ref().expect("results");
+        let current = results.plots[0].vector("i(v1)").expect("i(v1)");
+        let amperes = current.data.real_parts()[0].abs();
+        let expected = 1.0 / ohms;
+        assert!(
+            (amperes - expected).abs() / expected < 1e-3,
+            "{mode:?}: {amperes} A, expected {expected} A"
+        );
+    }
+}
+
+#[test]
+fn every_mode_is_the_one_ngspice_reports() {
+    let dir = configured("* test\n");
+    let reports = [
+        "ps", "ps a", "lt", "lt a", "ps lt", "ps lt a", "hs", "hs a", "spe", "ki", "s3",
+    ];
+    let modes = CompatMode::ALL.into_iter().filter(|m| m.code().is_some());
+    assert_eq!(modes.clone().count(), reports.len());
+    for (mode, report) in modes.zip(reports) {
+        let out = run_in_mode(RKM, &dir, mode);
+        assert_eq!(
+            reported_mode(&out.log),
+            format!("Note: Compatibility modes selected: {report}"),
+            "{mode:?}"
+        );
+    }
+}
+
+#[test]
+fn the_chosen_mode_wins_and_the_other_settings_stay() {
+    let config = "set ngbehavior=ps\necho kept-user-setting\n";
+    let dir = configured(config);
+    for (mode, report) in [(CompatMode::LtNetlist, "lt a"), (CompatMode::NotSet, "ps")] {
+        let out = run_in_mode(RKM, &dir, mode);
+        assert!(
+            reported_mode(&out.log).ends_with(&format!(": {report}")),
+            "{:?}",
+            out.log
+        );
+        assert!(
+            out.log.iter().any(|l| l.text.contains("kept-user-setting")),
+            "{mode:?}: {:?}",
+            out.log
+        );
+    }
+    // Nothing is written beside the circuit, and the user's file is as it was.
+    let files: Vec<_> = std::fs::read_dir(dir.path())
+        .expect("list")
+        .map(|entry| entry.expect("entry").file_name())
+        .collect();
+    assert_eq!(files, [".spiceinit"]);
+    assert_eq!(
+        std::fs::read_to_string(dir.path().join(".spiceinit")).expect("read"),
+        config
+    );
+}
+
+#[test]
+fn every_mode_names_the_signals_alike() {
+    let netlist = "ref\n.param rl=1k\nV1 in 0 DC 0 AC 1 PULSE(0 1 0 1n 1n 1m 2m)\n\
+                   R1 in out {rl}\nC1 out 0 1u\nD1 out 0 dm\n.model dm D(IS=1n N=1.8)\n\
+                   B1 b 0 V=v(out)^2\nR2 b 0 1k\n.tran 10u 1m\n.ac dec 2 10 1k\n.end\n";
+    let dir = configured("* test\n");
+    let names = |mode| -> Vec<(String, Vec<String>)> {
+        let out = run_in_mode(netlist, &dir, mode);
+        out.results
+            .as_ref()
+            .expect("results")
+            .plots
+            .iter()
+            .map(|plot| {
+                let mut vectors: Vec<String> =
+                    plot.vectors.iter().map(|v| v.name.clone()).collect();
+                vectors.sort();
+                (plot.name.clone(), vectors)
+            })
+            .collect()
+    };
+    let expected = names(CompatMode::NotSet);
+    assert_eq!(expected.len(), 2, "{expected:?}");
+    assert!(
+        expected
+            .iter()
+            .all(|(_, v)| v.iter().any(|n| n == "v(out)")),
+        "{expected:?}"
+    );
+    for mode in CompatMode::ALL {
+        assert_eq!(names(mode), expected, "{mode:?}");
     }
 }

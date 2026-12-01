@@ -6,12 +6,15 @@ mod common;
 use std::sync::Arc;
 
 use common::{
-    Fixture, assert_inside, dialog_rect, fixture, fixture_with_size, settle, simulate,
-    tran_results, window_rect,
+    Fixture, assert_60_fps, assert_inside, choose_compat_mode, compat_list, dialog_rect,
+    draw_labeled, drawn_texts, fixture, fixture_with_settings, fixture_with_size, frame_time,
+    open_compat_list, open_settings, settle, simulate, tran_results, window_rect,
 };
-use eframe::egui::accesskit::Role;
+use eframe::egui::accesskit::{Role, Toggled};
 use eframe::egui::{self, Id, Key, Modifiers, Rect, vec2};
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
+use rigelspice::settings::Settings;
+use rigelspice::ui::canvas::Tool;
 use rigelspice::ui::dialogs::{Dialog, PendingAction, SettingsDialog};
 use rigelspice::ui::param_dialog::ParamDialog;
 use rigelspice::ui::plot_pane::{MathDialog, MathSignal};
@@ -20,7 +23,7 @@ use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::netlist::ImportReport;
 use rigelspice_core::schematic::edit::place_component;
 use rigelspice_core::schematic::{ComponentKind, NodeName};
-use rigelspice_core::sim::{LogLine, RunOutput, Stream};
+use rigelspice_core::sim::{CompatMode, LogLine, RunOutput, Stream};
 
 /// The default and the smallest window.
 fn windows() -> [Fixture; 2] {
@@ -175,6 +178,7 @@ fn long_content_stays_inside_and_keeps_title_and_buttons() {
         (
             Dialog::Settings(SettingsDialog {
                 path: "/very/long".repeat(50),
+                ..SettingsDialog::default()
             }),
             "Simulation settings",
             &["Browse…", "Use PATH", "OK", "Cancel"],
@@ -618,4 +622,292 @@ fn the_node_label_prompt_shows_errors_and_keeps_its_keys() {
     f.key(Key::Enter, Modifiers::NONE);
     assert!(f.app().canvas.label_prompt.is_none());
     assert_eq!(f.app().doc.schematic.labels.len(), 1);
+}
+
+// ---------------------------------------------------------------- spec 013: compatibility modes
+
+/// The value of the closed compatibility list.
+fn mode_shown(f: &Fixture) -> Option<String> {
+    compat_list(f).and_then(|list| list.value())
+}
+
+/// Whether the compatibility list offers its entries: then it is open. The entry asked for is
+/// never the chosen one in these tests.
+fn compat_list_open(f: &Fixture) -> bool {
+    f.harness.query_by_label("KiCad (ki)").is_some()
+}
+
+/// Draws a circuit that runs without warnings that matter and starts a run of it.
+fn start_run(f: &mut Fixture) {
+    if f.app().doc.schematic.components.is_empty() {
+        draw_labeled(f);
+    }
+    f.key(Key::F5, Modifiers::NONE);
+    f.frames(2);
+    if f.harness.query_by_label("Run anyway").is_some() {
+        f.harness.get_by_label("Run anyway").click();
+    }
+    f.frames(4);
+}
+
+fn confirm(f: &mut Fixture) {
+    f.harness.get_by_label("OK").click();
+    f.frames(4);
+    assert!(f.app().dialog.is_none(), "the dialog closed");
+}
+
+#[test]
+fn the_settings_show_the_mode_in_use_below_the_program() {
+    let mut f = fixture();
+    open_settings(&mut f);
+    assert_eq!(mode_shown(&f).as_deref(), Some("Not set"));
+    // The line under the buttons names the program, or says that there is none.
+    let program = f
+        .harness
+        .query_by_label_contains("Will use")
+        .unwrap_or_else(|| f.harness.get_by_label("ngspice: not found"))
+        .rect();
+    let list = compat_list(&f).expect("a list").rect();
+    // The label names the list for accessibility, and is written above it.
+    let named = f
+        .harness
+        .get_by_role_and_label(Role::ComboBox, "Compatibility mode");
+    assert_eq!(named.rect(), list);
+    let (_, label) = drawn_texts(&f)
+        .into_iter()
+        .find(|(text, _)| text == "Compatibility mode")
+        .expect("the label is written");
+    let description = label_rect(&f, CompatMode::NotSet.description());
+    assert!(program.bottom() <= label.y, "{program:?} {label:?}");
+    assert!(label.y < list.top(), "{label:?} {list:?}");
+    assert!(
+        list.bottom() <= description.top(),
+        "{list:?} {description:?}"
+    );
+    assert!(!compat_list_open(&f));
+}
+
+#[test]
+fn the_open_list_offers_every_mode_in_order_and_marks_the_one_in_use() {
+    let mut f = fixture();
+    open_settings(&mut f);
+    open_compat_list(&mut f);
+    let mut above = f32::NEG_INFINITY;
+    for mode in CompatMode::ALL {
+        let entry = f.harness.get_by_label(mode.label());
+        assert!(entry.rect().top() > above, "{mode:?} is out of order");
+        above = entry.rect().top();
+        // All entries are in view at once in the default window.
+        assert_inside(window_rect(&f), entry.rect(), mode.label());
+        let marked = entry.accesskit_node().toggled() == Some(Toggled::True);
+        assert_eq!(marked, mode == CompatMode::NotSet, "{mode:?}");
+    }
+}
+
+#[test]
+fn choosing_a_mode_shows_what_it_does() {
+    let mut f = fixture();
+    open_settings(&mut f);
+    for mode in [CompatMode::LtNetlist, CompatMode::LtLibraries] {
+        choose_compat_mode(&mut f, mode.label());
+        assert!(!compat_list_open(&f), "closed by the choice");
+        assert_eq!(mode_shown(&f).as_deref(), Some(mode.label()));
+        assert!(
+            f.harness.query_by_label(mode.description()).is_some(),
+            "{mode:?}"
+        );
+    }
+    assert_eq!(f.app().settings.compat_mode, CompatMode::NotSet, "not yet");
+}
+
+#[test]
+fn the_actions_stay_in_place_whatever_the_mode_says() {
+    let mut f = fixture();
+    open_settings(&mut f);
+    let at = label_rect(&f, "OK");
+    for mode in CompatMode::ALL {
+        choose_compat_mode(&mut f, mode.label());
+        assert_eq!(label_rect(&f, "OK"), at, "{mode:?}");
+    }
+}
+
+#[test]
+fn a_confirmed_mode_goes_with_the_next_run_and_changes_nothing_else() {
+    let mut f = fixture();
+    start_run(&mut f);
+    open_settings(&mut f);
+    choose_compat_mode(&mut f, "LTspice netlist (lta)");
+    let dirty = f.app().doc.is_dirty();
+    confirm(&mut f);
+    assert_eq!(f.app().settings.compat_mode, CompatMode::LtNetlist);
+    assert_eq!(f.app().doc.is_dirty(), dirty);
+    // The run that was under way keeps its own mode.
+    assert_eq!(f.sim.runs(), 1);
+    f.key(Key::F5, Modifiers::SHIFT);
+    f.frames(4);
+    start_run(&mut f);
+    let requests = f.sim.requests.lock().unwrap().clone();
+    assert_eq!(requests.len(), 2);
+    assert_eq!(requests[0].compat_mode, CompatMode::NotSet);
+    assert_eq!(requests[1].compat_mode, CompatMode::LtNetlist);
+    assert_eq!(requests[0].netlist, requests[1].netlist);
+}
+
+#[test]
+fn choosing_a_mode_does_not_mark_the_circuit_as_changed() {
+    let mut f = fixture();
+    open_settings(&mut f);
+    choose_compat_mode(&mut f, "HSPICE (hs)");
+    confirm(&mut f);
+    assert!(!f.app().doc.is_dirty());
+}
+
+#[test]
+fn every_mode_can_be_reached_in_the_smallest_window() {
+    let mut f = fixture_with_size(640.0, 420.0);
+    open_settings(&mut f);
+    open_compat_list(&mut f);
+    for mode in CompatMode::ALL {
+        f.harness.get_by_label(mode.label()).scroll_to_me();
+        f.frames(3);
+        let entry = f.harness.get_by_label(mode.label()).rect();
+        assert_inside(window_rect(&f), entry, mode.label());
+    }
+    f.harness.get_by_label("SPICE3 (s3)").click();
+    f.frames(4);
+    assert_eq!(mode_shown(&f).as_deref(), Some("SPICE3 (s3)"));
+    let id = f.app().dialog.as_ref().expect("open").area_id();
+    check_buttons(&f, dialog_rect(&f, id), &["OK", "Cancel"]);
+}
+
+/// The application started with this mode kept from before.
+fn started_with(compat_mode: CompatMode) -> Fixture {
+    fixture_with_settings(Settings {
+        compat_mode,
+        ..Settings::default()
+    })
+}
+
+#[test]
+fn a_kept_mode_is_shown_and_used() {
+    let mut f = started_with(CompatMode::LtNetlist);
+    start_run(&mut f);
+    assert_eq!(
+        f.sim.requests.lock().unwrap()[0].compat_mode,
+        CompatMode::LtNetlist
+    );
+    open_settings(&mut f);
+    assert_eq!(mode_shown(&f).as_deref(), Some("LTspice netlist (lta)"));
+}
+
+#[test]
+fn cancel_keeps_the_mode_in_use() {
+    let mut f = started_with(CompatMode::LtNetlist);
+    open_settings(&mut f);
+    choose_compat_mode(&mut f, "KiCad (ki)");
+    f.harness.get_by_label("Cancel").click();
+    f.frames(4);
+    assert!(f.app().dialog.is_none());
+    assert_eq!(f.app().settings.compat_mode, CompatMode::LtNetlist);
+}
+
+#[test]
+fn not_set_can_be_chosen_again() {
+    let mut f = started_with(CompatMode::LtNetlist);
+    open_settings(&mut f);
+    choose_compat_mode(&mut f, "Not set");
+    confirm(&mut f);
+    start_run(&mut f);
+    assert_eq!(
+        f.sim.requests.lock().unwrap()[0].compat_mode,
+        CompatMode::NotSet
+    );
+}
+
+#[test]
+fn escape_closes_the_open_list_only() {
+    let mut f = fixture();
+    open_settings(&mut f);
+    open_compat_list(&mut f);
+    assert!(compat_list_open(&f));
+    f.key(Key::Escape, Modifiers::NONE);
+    f.frames(3);
+    assert!(!compat_list_open(&f));
+    assert!(f.app().dialog.is_some(), "the dialog stays");
+    assert_eq!(mode_shown(&f).as_deref(), Some("Not set"));
+}
+
+#[test]
+fn escape_then_closes_the_dialog_as_cancel_does() {
+    let mut f = started_with(CompatMode::LtNetlist);
+    open_settings(&mut f);
+    choose_compat_mode(&mut f, "KiCad (ki)");
+    let path = f.app().settings.ngspice_path.clone();
+    if let Some(Dialog::Settings(state)) = &mut f.app_mut().dialog {
+        state.path = "/somewhere/else".to_owned();
+    }
+    f.key(Key::Escape, Modifiers::NONE);
+    f.frames(3);
+    assert!(f.app().dialog.is_none());
+    assert_eq!(f.app().settings.compat_mode, CompatMode::LtNetlist);
+    assert_eq!(f.app().settings.ngspice_path, path);
+}
+
+#[test]
+fn the_escape_that_closes_the_settings_leaves_the_schematic_alone() {
+    let mut f = fixture();
+    f.harness.get_by_label("Wire").click();
+    f.frames(2);
+    assert!(matches!(f.app().canvas.tool.0, Tool::Wire { .. }));
+    open_settings(&mut f);
+    open_compat_list(&mut f);
+    for _ in 0..2 {
+        f.key(Key::Escape, Modifiers::NONE);
+        f.frames(3);
+        assert!(matches!(f.app().canvas.tool.0, Tool::Wire { .. }));
+    }
+    assert!(f.app().dialog.is_none());
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test dialogs"
+)]
+fn the_compatibility_list_keeps_60_fps() {
+    // Spec 013, SC-005: over a drawn circuit and a shown plot.
+    let mut f = fixture();
+    draw_labeled(&mut f);
+    simulate(&mut f, tran_results());
+    assert!(f.app().settings.plot_visible, "the plot is shown");
+    open_settings(&mut f);
+    let mut times = Vec::new();
+    for mode in [
+        CompatMode::LtPsNetlist,
+        CompatMode::Spice3,
+        CompatMode::NotSet,
+    ] {
+        compat_list(&f).expect("a list").click();
+        times.extend((0..4).map(|_| frame_time(&mut f)));
+        for entry in CompatMode::ALL {
+            // The chosen entry is also the value of the closed list: take the offered one.
+            let at = f
+                .harness
+                .query_all_by_label(entry.label())
+                .last()
+                .expect("an entry")
+                .rect()
+                .center();
+            f.harness.event(egui::Event::PointerMoved(at));
+            times.push(frame_time(&mut f));
+        }
+        f.harness
+            .query_all_by_label(mode.label())
+            .last()
+            .expect("an entry")
+            .click();
+        times.extend((0..4).map(|_| frame_time(&mut f)));
+        assert_eq!(mode_shown(&f).as_deref(), Some(mode.label()));
+    }
+    assert_60_fps("the compatibility list", times);
 }

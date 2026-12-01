@@ -296,7 +296,11 @@ impl RigelApp {
                 ui.ctx().request_repaint();
             }
         }
-        self.canvas.keyboard_taken = self.plot.signal_list_open || self.painting_dialog.is_some();
+        // The canvas reads its keys before a dialog takes them: the settings dialog closes on
+        // Escape, which must not also drop the tool in use.
+        self.canvas.keyboard_taken = self.plot.signal_list_open
+            || self.painting_dialog.is_some()
+            || matches!(self.dialog, Some(Dialog::Settings(_)));
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
         let out = CentralPanel::no_frame()
             .show(ui, |ui| {
@@ -473,6 +477,7 @@ impl RigelApp {
                         .as_ref()
                         .map(|p| p.display().to_string())
                         .unwrap_or_default(),
+                    compat_mode: self.settings.compat_mode,
                 }));
             }
             Command::UserManual => self.open_manual(),
@@ -628,6 +633,7 @@ impl RigelApp {
                 .and_then(Path::parent)
                 .map(Path::to_path_buf),
             ngspice_path: self.settings.ngspice_path.clone(),
+            compat_mode: self.settings.compat_mode,
         };
         self.run_netlist.clone_from(&request.netlist);
         self.run_unlabeled = UnlabeledNodes::of(&netlist);
@@ -669,8 +675,12 @@ impl RigelApp {
                 self.dialog = None;
                 self.perform(ctx, action);
             }
-            DialogOutcome::SettingsOk(path) => {
-                self.settings.ngspice_path = path;
+            DialogOutcome::SettingsOk {
+                ngspice_path,
+                compat_mode,
+            } => {
+                self.settings.ngspice_path = ngspice_path;
+                self.settings.compat_mode = compat_mode;
                 self.dialog = None;
             }
         }

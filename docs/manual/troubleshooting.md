@@ -25,6 +25,16 @@ Common causes:
 
 **Simulation → Show Netlist** shows exactly what ngspice received.
 
+## A circuit fails or gives other values after a settings change
+
+The [compatibility mode](simulation.md#compatibility-modes) changes how ngspice reads a circuit.
+The [output log](simulation.md#the-output-log) says which mode ngspice selected. To run the circuit
+as before, choose **Simulation → Settings…**, set **Compatibility mode** to **Not set** and press
+**OK**.
+
+If the log does not name the mode you chose, look at your `.spiceinit` file: an unfinished
+structure in it, such as an `if` without `end`, swallows the line that sets the mode.
+
 ## A library part does not work as expected
 
 Check that every terminal is wired: a library op-amp needs both supplies, and RigelSpice names the

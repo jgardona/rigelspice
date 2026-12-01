@@ -213,6 +213,7 @@ fn run_in_rigelspice(path: &Path, expected: &[Checkpoint]) -> Vec<String> {
         netlist,
         working_dir_hint: Some(dir.path().to_path_buf()),
         ngspice_path: None,
+        compat_mode: Default::default(),
     });
     let mut handle = match handle {
         Ok(handle) => handle,
@@ -349,6 +350,7 @@ fn simulate(path: &Path) -> Result<(Netlist, ResultSet), String> {
             netlist: netlist.text(),
             working_dir_hint: Some(dir.path().to_path_buf()),
             ngspice_path: None,
+            compat_mode: Default::default(),
         })
         .map_err(|e| e.to_string())?;
     let start = Instant::now();

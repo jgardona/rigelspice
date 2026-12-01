@@ -44,9 +44,13 @@ RigelSpice looks for `ngspice` in the folders of your `PATH`. If it is somewhere
 **Browse…**. The line under the buttons says which program will be used. **Use PATH** clears the
 field and searches `PATH` again.
 
-![The simulation settings dialog, with the ngspice path field and the program that will be used](images/settings-dialog.png)
+![The simulation settings dialog, with the ngspice path field, the program that will be used and the compatibility mode list](images/settings-dialog.png)
 
-The setting is kept for the next time.
+The same dialog holds the **Compatibility mode** list, for models and netlists written for another
+simulator; leave it at **Not set** unless you need one. See
+[compatibility modes](simulation.md#compatibility-modes).
+
+The settings are kept for the next time.
 
 ## Try an example
 

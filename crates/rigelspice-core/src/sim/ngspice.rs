@@ -3,7 +3,8 @@
 //! Each run writes the netlist into a fresh temporary directory, starts
 //! `ngspice -b -r <run>/result.raw <run>/circuit.cir`, drains stdout and stderr on reader
 //! threads, and supervises the child on a separate thread that polls for exit every 20 ms and
-//! honors cancellation. The integration follows the role of
+//! honors cancellation. A run with a compatibility mode also gets a start-up file in that
+//! directory (see `startup.rs`). The integration follows the role of
 //! `../qucs_s/qucs/extsimkernels/ngspice.cpp` (batch run plus raw output) re-expressed in Rust.
 
 use std::io::{BufRead, BufReader, Read};
@@ -15,6 +16,7 @@ use std::thread::{self, JoinHandle};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use super::rawfile::read_raw;
+use super::startup::{self, UserDirs};
 use super::{LogLine, RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator, Stream};
 
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
@@ -187,7 +189,10 @@ impl NgspiceSimulator {
         let raw_path = run_dir.join(RAW_NAME);
         let netlist_path = run_dir.join(NETLIST_NAME);
         let netlist = prepare_netlist(&request.netlist, &raw_path);
-        if let Err(e) = std::fs::write(&netlist_path, netlist) {
+        let user_dirs = UserDirs::from_env(request.working_dir_hint.as_deref());
+        let written = std::fs::write(&netlist_path, netlist)
+            .and_then(|()| startup::write(&run_dir, request.compat_mode, &user_dirs));
+        if let Err(e) = written {
             let _ = std::fs::remove_dir_all(&run_dir);
             return Err(SimError::Io(e.to_string()));
         }

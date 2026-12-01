@@ -1,6 +1,6 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.4.5. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.4.6. The **Help** menu shows the version you have installed.
 
 RigelSpice is a desktop program for drawing electronic circuits and simulating them with
 [ngspice](https://ngspice.sourceforge.io/). You draw the circuit, set component values, write the

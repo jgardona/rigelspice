@@ -7,6 +7,7 @@ use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, Pos2, Rect, vec2};
@@ -16,13 +17,14 @@ use rigelspice::app::RigelApp;
 use rigelspice::platform::file_dialogs::{ExportKind, FileDialogs};
 use rigelspice::platform::web_browser::{BrowserError, WebBrowser};
 use rigelspice::settings::Settings;
+use rigelspice::ui::menu::Command;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::schematic::edit::{add_label, add_text_block, place_component};
 use rigelspice_core::schematic::{ComponentKind, NodeName, TextOrigin};
 use rigelspice_core::sim::rawfile::read_raw;
 use rigelspice_core::sim::{
-    AnalysisKind, PlotData, Quantity, ResultSet, RunHandle, RunOutput, RunRequest, RunStatus,
-    SimError, Simulator, Vector, VectorData,
+    AnalysisKind, CompatMode, PlotData, Quantity, ResultSet, RunHandle, RunOutput, RunRequest,
+    RunStatus, SimError, Simulator, Vector, VectorData,
 };
 
 /// A simulator whose runs follow a script: each `start` takes the next script, and each `poll`
@@ -445,6 +447,39 @@ pub fn choose_ac_view(f: &mut Fixture, label: &str) {
     f.frames(4);
 }
 
+/// Opens **Simulation → Settings…**.
+pub fn open_settings(f: &mut Fixture) {
+    f.app_mut()
+        .execute(&egui::Context::default(), Command::Settings);
+    settle(f);
+}
+
+/// The closed compatibility list of the settings dialog, told from other drop-down lists by its
+/// value, when there is one.
+pub fn compat_list(f: &Fixture) -> Option<Node<'_>> {
+    f.harness.query_all_by_role(Role::ComboBox).find(|node| {
+        node.value()
+            .is_some_and(|value| CompatMode::ALL.iter().any(|mode| mode.label() == value))
+    })
+}
+
+/// Opens the compatibility list, scrolling the dialog to it first.
+pub fn open_compat_list(f: &mut Fixture) {
+    compat_list(f).expect("a compatibility list").scroll_to_me();
+    settle(f);
+    compat_list(f).expect("a compatibility list").click();
+    f.frames(3);
+}
+
+/// Chooses an entry of the compatibility list by its name.
+pub fn choose_compat_mode(f: &mut Fixture, label: &str) {
+    open_compat_list(f);
+    f.harness.get_by_label(label).scroll_to_me();
+    f.frames(3);
+    f.harness.get_by_label(label).click();
+    f.frames(4);
+}
+
 /// The area of the window.
 pub fn window_rect(f: &Fixture) -> Rect {
     f.harness.ctx.content_rect()
@@ -486,6 +521,29 @@ pub fn drawn_texts(f: &Fixture) -> Vec<(String, Pos2)> {
         walk(&clipped.shape, &mut out);
     }
     out
+}
+
+/// Draws one frame, including turning its shapes into triangles, and returns how long it took.
+pub fn frame_time(f: &mut Fixture) -> Duration {
+    let start = Instant::now();
+    f.harness.step();
+    let shapes = f.harness.output().shapes.clone();
+    let pixels_per_point = f.harness.output().pixels_per_point;
+    let triangles = f.harness.ctx.tessellate(shapes, pixels_per_point);
+    assert!(!triangles.is_empty());
+    start.elapsed()
+}
+
+/// The longest that 95 % of the frames of an interaction may take (constitution, Principle X).
+pub const FRAME: Duration = Duration::from_micros(16_700);
+
+/// Checks that 95 % of the frames of an interaction took at most a frame.
+#[track_caller]
+pub fn assert_60_fps(what: &str, mut times: Vec<Duration>) {
+    assert!(times.len() >= 20, "{what}: only {} frames", times.len());
+    times.sort_unstable();
+    let percentile = times[(times.len() * 95).div_ceil(100) - 1];
+    assert!(percentile <= FRAME, "{what}: {percentile:?}");
 }
 
 /// A unique temporary directory removed on drop.

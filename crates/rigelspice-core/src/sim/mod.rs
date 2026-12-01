@@ -5,9 +5,11 @@
 //! `specs/001-ngspice-circuit-editor/contracts/simulator.md` for the contract every
 //! implementation honors.
 
+pub mod compat;
 pub mod ngspice;
 pub mod rawfile;
 pub mod results;
+mod startup;
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -15,6 +17,7 @@ use std::time::Duration;
 
 use thiserror::Error;
 
+pub use compat::CompatMode;
 pub use rawfile::RawError;
 pub use results::{AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData};
 
@@ -28,6 +31,8 @@ pub struct RunRequest {
     pub working_dir_hint: Option<PathBuf>,
     /// Simulator executable chosen in Simulation → Settings…; `None` searches `PATH` (FR-041).
     pub ngspice_path: Option<PathBuf>,
+    /// The netlist dialect ngspice is told to read, chosen in Simulation → Settings… (spec 013).
+    pub compat_mode: CompatMode,
 }
 
 /// Output stream of a log line.

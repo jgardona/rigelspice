@@ -46,7 +46,8 @@ page [Example circuits](docs/manual/example-circuits.md) says how to read the re
 - **Text blocks**: hold `.param`, `.tran`, `.ac`, `.dc`, `.op`, `.model`, `.include`, `.control`
   sections and any other ngspice directives.
 - **Simulation**: ngspice runs as a child process. Stop works at any time, and ngspice's messages
-  appear in an output log.
+  appear in an output log. **Simulation → Settings…** chooses ngspice's compatibility mode, for
+  models and netlists written for PSpice, LTspice, HSPICE and other simulators.
 - **Plot pane**: docks at the top (the default), bottom, left or right. It has:
   - a **Signals** list to choose what is drawn: a filter, groups for voltages, currents, other
     values and math signals, **Show listed**, **Hide all**, and **Only** to look at one signal
@@ -143,8 +144,9 @@ The specifications, plans and validation guides are in
 [`specs/006-user-manual-identity/`](specs/006-user-manual-identity/),
 [`specs/007-paintings-panel/`](specs/007-paintings-panel/),
 [`specs/008-theme-choice/`](specs/008-theme-choice/),
-[`specs/009-qucs-ngspice-examples/`](specs/009-qucs-ngspice-examples/) and
-[`specs/010-qucs-component-library/`](specs/010-qucs-component-library/). The `quickstart.md`
+[`specs/009-qucs-ngspice-examples/`](specs/009-qucs-ngspice-examples/),
+[`specs/010-qucs-component-library/`](specs/010-qucs-component-library/) and
+[`specs/013-ngspice-compat-modes/`](specs/013-ngspice-compat-modes/). The `quickstart.md`
 files list the manual validation scenarios.
 
 Parts of the schematic symbols and the names of the special characters of painted text are

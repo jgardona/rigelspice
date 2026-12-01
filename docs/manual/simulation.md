@@ -56,3 +56,50 @@ remain.
 
 The location of ngspice is set in **Simulation → Settings…**, described in
 [getting started](getting-started.md#telling-rigelspice-where-ngspice-is).
+
+## Compatibility modes
+
+Models and netlists from semiconductor makers are often written for another simulator, such as
+PSpice, LTspice or HSPICE. ngspice reads many of them only when it is told which dialect to
+expect: its *compatibility mode*.
+
+To choose one, open **Simulation → Settings…**, pick an entry of **Compatibility mode** and press
+**OK**. The line under the list says what the chosen entry does. The next run uses it. **Cancel**
+or `Esc` keeps the mode in use; while the list is open, `Esc` closes the list only.
+
+![The simulation settings with the compatibility mode list open, offering Not set and the PSpice, LTspice, HSPICE, Spectre, KiCad and SPICE3 modes](images/compatibility-list.png)
+
+| Entry | What it does |
+|-------|--------------|
+| **Not set** | RigelSpice sets nothing; the configuration of ngspice decides. This is the default |
+| **PSpice libraries (ps)** | translates included files from PSpice syntax |
+| **PSpice netlist (psa)** | translates the whole netlist from PSpice syntax |
+| **LTspice libraries (lt)** | translates included files from LTspice syntax; reads `4K7` as 4.7 kΩ everywhere |
+| **LTspice netlist (lta)** | translates the whole netlist from LTspice syntax |
+| **LTspice and PSpice libraries (ltps)** | both translations, for included files |
+| **LTspice and PSpice netlist (ltpsa)** | both translations, for the whole netlist |
+| **HSPICE (hs)** | reads libraries as HSPICE process design kits need |
+| **HSPICE netlist (hsa)** | the HSPICE mode for the whole netlist |
+| **Spectre (spe)** | limited: only the `nf` finger count of MOS transistors |
+| **KiCad (ki)** | accepts signal names that contain `/` |
+| **SPICE3 (s3)** | turns off some newer ngspice features |
+
+The letters in parentheses are the names that ngspice gives these modes. The
+[output log](#the-output-log) of a run says which ones it selected, for example
+`Compatibility modes selected: lt a` for **LTspice netlist (lta)**.
+
+Keep in mind:
+
+- A mode can change how a circuit is read, not only an included model. Without a mode, a
+  resistor written `4K7` is 4 kΩ, because letters after the suffix are ignored; in the LTspice
+  modes it is 4.7 kΩ.
+- ngspice may reject a circuit in a mode that translates the whole netlist, or in an older one. For
+  example, the example circuit `tunnel-diode-b-source.cir` fails in **SPICE3 (s3)**. If a circuit
+  stops working, choose **Not set** again.
+- The mode is a setting of RigelSpice and applies to every circuit. It is kept for the next time,
+  but it is **not saved in circuit files**: on another computer, or run with `ngspice -b`, a file
+  does not carry it.
+- A mode chosen here wins over `set ngbehavior=…` in your `.spiceinit` (or `spice.rc`) file. The
+  other settings of that file still apply. With **Not set**, your file decides, as ngspice alone
+  would. For a run with a mode, RigelSpice copies that file into the temporary folder of the run
+  and adds the mode to the copy; your file is not changed.

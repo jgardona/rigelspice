@@ -49,6 +49,9 @@ Write `rload` or `{2*rload}` as the [value](components.md#values) of a component
 Set a semiconductor to **External** and enter the model name. A relative path in `.include` or
 `.lib` is looked up from the folder of the saved circuit file, so save the circuit first.
 
+A model written for another simulator may need a
+[compatibility mode](simulation.md#compatibility-modes).
+
 ## Elements and control sections
 
 Any netlist line works, connected to the drawing through node names:

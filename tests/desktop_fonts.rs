@@ -7,7 +7,7 @@ use std::path::Path;
 
 use common::{
     FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, ac_view_list, assert_inside,
-    dialog_rect, drawn_texts, settle, simulate, window_rect,
+    compat_list, dialog_rect, drawn_texts, settle, simulate, window_rect,
 };
 use eframe::egui::{self, TextStyle, Theme, vec2};
 use egui_kittest::Harness;
@@ -19,7 +19,7 @@ use rigelspice::ui::dialogs::{Dialog, PendingAction, SettingsDialog};
 use rigelspice::ui::plot_pane::AcMode;
 use rigelspice::ui::theme::TextScale;
 use rigelspice_core::sim::{
-    AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
+    AnalysisKind, CompatMode, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
 };
 
 /// One KDE point in interface points: 96 to the inch against 72.
@@ -291,5 +291,48 @@ fn the_ac_view_list_shows_its_longest_entry_at_the_largest_size() {
             at.x + width <= list.right(),
             "{view:?} is cut off in {list:?}"
         );
+    }
+}
+
+#[test]
+fn the_compatibility_list_shows_its_longest_entry_at_the_largest_size() {
+    // Spec 013: the longest name fits the closed list, which fits the dialog.
+    let mode = CompatMode::LtPsNetlist;
+    for (width, height) in [(1280.0, 820.0), (640.0, 420.0)] {
+        let mut f = application(width, height, TextScale::new(32.0, 32.0, 32.0));
+        let dialog = Dialog::Settings(SettingsDialog {
+            compat_mode: mode,
+            ..SettingsDialog::default()
+        });
+        let id = dialog.area_id();
+        f.app_mut().dialog = Some(dialog);
+        settle(&mut f);
+        compat_list(&f).expect("a list").scroll_to_me();
+        settle(&mut f);
+        let rect = dialog_rect(&f, id);
+        assert_inside(window_rect(&f), rect, "the dialog");
+        let list = compat_list(&f).expect("a list").rect();
+        assert!(
+            list.left() >= rect.left() && list.right() <= rect.right(),
+            "{width}: {list:?} is wider than {rect:?}"
+        );
+        let (text, at) = drawn_texts(&f)
+            .into_iter()
+            .find(|(text, at)| text == mode.label() && list.contains(*at))
+            .unwrap_or_else(|| panic!("{width}: the mode is not written in {list:?}"));
+        let style = f.harness.ctx.global_style();
+        let font = TextStyle::Button.resolve(&style);
+        let written = f.harness.ctx.fonts_mut(|fonts| {
+            fonts
+                .layout_no_wrap(text, font, egui::Color32::WHITE)
+                .size()
+                .x
+        });
+        assert!(
+            at.x + written <= list.right(),
+            "{width}: cut off in {list:?}"
+        );
+        let ok = f.harness.get_by_label("OK").rect();
+        assert_inside(rect, ok, "OK");
     }
 }

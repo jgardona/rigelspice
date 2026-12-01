@@ -10,6 +10,7 @@ use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
 
+use super::ac::{AcMode, AcQuantity};
 use super::axes::{AxisAssignment, RightView, YCursor, retain_on_panes, secondary_axis};
 use super::cursors::{CursorRef, XCursor};
 use super::export::ExportRequest;
@@ -18,18 +19,6 @@ use super::math_dialog::MathDialog;
 use super::measurements::{MeasureKey, MeasuredSignal, Measurements};
 use super::spectrum_view::SpectrumView;
 use super::traces::{PlotX, PointsCache, Trace, TraceCache, axis_scale};
-
-/// How AC data is shown.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub enum AcMode {
-    /// Magnitude in dB.
-    #[default]
-    MagDb,
-    /// Phase in degrees.
-    Phase,
-    /// Both.
-    Both,
-}
 
 /// How the signals of different units are arranged.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -74,8 +63,10 @@ pub struct PlotView {
     pub filter: String,
     /// Set when the signal list has been opened and nothing in it has the focus yet.
     pub(super) list_needs_focus: bool,
-    /// AC display mode.
+    /// AC display mode. [`PlotView::set_ac_mode`] changes it for a plot that is on screen.
     pub ac_mode: AcMode,
+    /// Set by a change of the AC view: the next drawing fits the Y axes to the new values.
+    pub(super) refit_y: bool,
     /// X cursors.
     pub x_cursors: [Option<XCursor>; 2],
     /// Per X cursor, the feature that its previous and next buttons look for.
@@ -145,6 +136,7 @@ impl Default for PlotView {
             filter: String::new(),
             list_needs_focus: false,
             ac_mode: AcMode::default(),
+            refit_y: false,
             x_cursors: [None, None],
             features: [Feature::default(); 2],
             message: None,
@@ -208,13 +200,11 @@ impl PlotView {
             .retain(|s| names.iter().any(|n| n.eq_ignore_ascii_case(s)));
         // Measurements of signals that are gone are dropped (FR-036), and a comparison that
         // loses either of its signals.
-        let exists = |trace: &str| {
-            let vector = trace
-                .strip_suffix(" dB")
-                .or_else(|| trace.strip_suffix(" phase"))
-                .unwrap_or(trace);
-            names.iter().any(|n| n.eq_ignore_ascii_case(vector))
-        };
+        // A trace is named after its signal, with or without the suffix of an AC quantity. A
+        // signal may itself be named like such a trace, so the whole name counts too.
+        let is_signal = |name: &str| names.iter().any(|n| n.eq_ignore_ascii_case(name));
+        let exists =
+            |trace: &str| is_signal(trace) || AcQuantity::strip(trace).is_some_and(is_signal);
         self.measured.retain(|m| exists(&m.signal));
         if self.compare.iter().flatten().any(|trace| !exists(trace)) {
             self.compare = [None, None];
@@ -235,6 +225,20 @@ impl PlotView {
         self.reset = true;
         self.zoom_request = None;
         self.last_x_range = None;
+    }
+
+    /// Changes what is shown of AC data. From the next frame on, the Y axes fit the new values,
+    /// while the X range on screen stays. Nothing happens when `mode` is already on show.
+    pub fn set_ac_mode(&mut self, mode: AcMode) {
+        if self.ac_mode == mode {
+            return;
+        }
+        self.ac_mode = mode;
+        // Fitting resets both axes, so the X range is asked for again, as `set_layout` does.
+        self.zoom_request = self.last_x_range;
+        self.refit_y = true;
+        self.y_request = None;
+        self.right_view = RightView::default();
     }
 
     /// Tells which signals were taken out of the results, so that math can say why it refuses
@@ -371,6 +375,73 @@ mod tests {
             view.selected.names().collect::<Vec<_>>(),
             ["v(out)", "i(v1)"]
         );
+    }
+
+    #[test]
+    fn a_signal_whose_name_ends_like_a_trace_keeps_its_measurements() {
+        // Regression: the name was taken for a trace of a signal `gain`, which does not exist.
+        let mut view = PlotView::default();
+        view.math.push(MathSignal {
+            name: "gain dB".into(),
+            expression: "v(out)".into(),
+        });
+        view.set_measured("gain dB", true, &AnalysisKind::Transient);
+        view.compare = [Some("gain dB".into()), Some("v(out)".into())];
+        view.on_new_results(&ResultSet {
+            plots: vec![tran()],
+        });
+        assert!(view.is_measured("gain dB"));
+        assert_eq!(view.compare[0].as_deref(), Some("gain dB"));
+    }
+
+    #[test]
+    fn a_view_change_keeps_the_x_range_and_asks_for_new_y_ranges() {
+        let mut view = PlotView {
+            last_x_range: Some((1.0, 3.0)),
+            y_request: Some((Unit::Decibel, (-10.0, 0.0))),
+            right_view: RightView::default().zoomed(2.0, 0.0),
+            ..PlotView::default()
+        };
+        view.set_ac_mode(AcMode::Linear);
+        assert_eq!(view.ac_mode, AcMode::Linear);
+        assert!(view.refit_y);
+        assert_eq!(view.zoom_request, Some((1.0, 3.0)));
+        assert_eq!(view.y_request, None);
+        assert_eq!(view.right_view, RightView::default());
+    }
+
+    #[test]
+    fn choosing_the_view_on_show_changes_nothing() {
+        let right = RightView::default().zoomed(2.0, 0.0);
+        let mut view = PlotView {
+            last_x_range: Some((1.0, 3.0)),
+            right_view: right,
+            ..PlotView::default()
+        };
+        view.set_ac_mode(AcMode::MagDb);
+        assert!(!view.refit_y);
+        assert_eq!(view.zoom_request, None);
+        assert_eq!(view.right_view, right);
+    }
+
+    #[test]
+    fn measurements_of_linear_traces_follow_runs_and_math_signals() {
+        let results = ResultSet {
+            plots: vec![tran()],
+        };
+        let mut view = PlotView::default();
+        view.save_math(None, "gain", "v(out)", &results.plots[0])
+            .expect("a good expression");
+        view.set_measured("v(out) mag", true, &AnalysisKind::Ac);
+        view.set_measured("gain mag", true, &AnalysisKind::Ac);
+        view.on_new_results(&results);
+        assert!(view.is_measured("v(out) mag"), "kept on a new run");
+        view.save_math(Some(0), "ratio", "v(out)", &results.plots[0])
+            .expect("renamed");
+        assert!(view.is_measured("ratio mag"), "renamed with its signal");
+        view.remove_math(0);
+        assert!(!view.is_measured("ratio mag"), "removed with its signal");
+        assert!(view.is_measured("v(out) mag"));
     }
 
     #[test]

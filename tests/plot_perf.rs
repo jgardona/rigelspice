@@ -1,5 +1,6 @@
-//! The plot stays responsive with a million samples (spec 003, SC-006), and the signal list and
-//! the **Math…** dialog keep 60 frames per second with a thousand signals (spec 011, SC-004).
+//! The plot stays responsive with a million samples (spec 003, SC-006), the signal list and the
+//! **Math…** dialog keep 60 frames per second with a thousand signals (spec 011, SC-004), and so
+//! do the AC view list and a linear AC plot with many samples (spec 012, SC-005).
 //!
 //! The thresholds only hold for optimized builds, so the test is ignored in debug builds and runs
 //! in the quality gate with: `cargo test --release --test plot_perf -- --include-ignored`.
@@ -9,11 +10,16 @@ mod common;
 use std::f64::consts::TAU;
 use std::time::{Duration, Instant};
 
-use common::{Fixture, dialog_rect, fixture, signal_row, signals_button, simulate};
+use common::{
+    AC_VIEWS, Fixture, ac_view_list, dialog_rect, fixture, signal_row, signals_button, simulate,
+};
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Modifiers, MouseWheelUnit, PointerButton, Pos2, TouchPhase, pos2, vec2};
 use egui_kittest::kittest::Queryable;
-use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
+use rigelspice::ui::plot_pane::AcMode;
+use rigelspice_core::sim::{
+    AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
+};
 
 /// A million samples of two noisy sines.
 fn million() -> ResultSet {
@@ -252,4 +258,126 @@ fn the_math_dialog_keeps_60_fps_with_1000_signals() {
     let moved = f.harness.get_by_label("+ v(n1)").rect();
     assert!(moved.top() < first.top() - 100.0, "the dialog scrolled");
     assert_60_fps("scrolling", scrolling);
+}
+
+/// `signals` first-order low-passes of `samples` frequencies each, from 10 Hz to 10 MHz.
+fn low_passes(signals: usize, samples: usize) -> ResultSet {
+    let frequencies: Vec<f64> = (0..samples)
+        .map(|i| 10f64.powf(1.0 + 6.0 * i as f64 / (samples - 1) as f64))
+        .collect();
+    let vector = |name: String, quantity, data| Vector {
+        name,
+        quantity,
+        data: VectorData::Complex(data),
+    };
+    let response = |cutoff: f64| {
+        frequencies
+            .iter()
+            .map(|f| {
+                let r = f / cutoff;
+                Complex64::new(1.0 / (1.0 + r * r), -r / (1.0 + r * r))
+            })
+            .collect()
+    };
+    ResultSet {
+        plots: vec![PlotData {
+            name: "AC Analysis".into(),
+            analysis: AnalysisKind::Ac,
+            scale: vector(
+                "frequency".into(),
+                Quantity::Frequency,
+                frequencies
+                    .iter()
+                    .map(|&f| Complex64::new(f, 0.0))
+                    .collect(),
+            ),
+            vectors: (1..=signals)
+                .map(|i| {
+                    let cutoff = 1e3 * i as f64;
+                    vector(format!("v(n{i})"), Quantity::Voltage, response(cutoff))
+                })
+                .collect(),
+        }],
+    }
+}
+
+/// The application showing all of `signals` low-passes.
+fn showing_low_passes(signals: usize, samples: usize) -> Fixture {
+    let mut f = fixture();
+    simulate(&mut f, low_passes(signals, samples));
+    f.app_mut().plot.selected = (1..=signals).map(|i| format!("v(n{i})")).collect();
+    f.frames(6);
+    f
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn the_ac_view_list_keeps_60_fps() {
+    let mut f = showing_low_passes(8, 20_000);
+    let mut times = Vec::new();
+    // Every view in turn, ending where it began: each choice changes what is drawn.
+    for view in AC_VIEWS.into_iter().cycle().skip(1).take(AC_VIEWS.len()) {
+        ac_view_list(&f).expect("an AC view list").click();
+        times.extend(frame_times(&mut f, 4));
+        for entry in AC_VIEWS {
+            let over = f.harness.query_all_by_label(entry).last().expect("open");
+            let at = over.rect().center();
+            pointer(&mut f, at, None);
+            times.push(frame_time(&mut f));
+        }
+        f.harness
+            .query_all_by_label(view)
+            .last()
+            .expect("open")
+            .click();
+        times.extend(frame_times(&mut f, 6));
+        let shown = ac_view_list(&f).and_then(|list| list.value());
+        assert_eq!(shown.as_deref(), Some(view));
+    }
+    assert_60_fps("the AC view list", times);
+}
+
+/// Drags from `from` in 24 steps and returns the frame times.
+fn drag_times(f: &mut Fixture, from: Pos2, step: egui::Vec2) -> Vec<Duration> {
+    pointer(f, from, None);
+    let mut times = vec![frame_time(f)];
+    pointer(f, from, Some(true));
+    times.push(frame_time(f));
+    for i in 1..=24 {
+        pointer(f, from + step * i as f32, None);
+        times.push(frame_time(f));
+    }
+    pointer(f, from + step * 24.0, Some(false));
+    times.push(frame_time(f));
+    times
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn a_linear_ac_plot_keeps_60_fps() {
+    let mut f = showing_low_passes(4, 100_000);
+    f.app_mut().plot.set_ac_mode(AcMode::LinearPhase);
+    f.frames(6);
+    let area = *f.app().plot.transform().expect("plot drawn").frame();
+
+    let before = f.app().plot.transform().expect("plot drawn").bounds().min()[0];
+    let panning = drag_times(&mut f, area.center() + vec2(40.0, 30.0), vec2(6.0, 0.0));
+    let after = f.app().plot.transform().expect("plot drawn").bounds().min()[0];
+    assert!(after < before, "the plot was panned");
+    assert_60_fps("panning", panning);
+
+    f.app_mut().plot.place_x(0, 3.0);
+    f.frames(6);
+    let transform = f.app().plot.transform().expect("plot drawn");
+    let from = pos2(transform.position_from_point_x(3.0), area.center().y);
+    let dragging = drag_times(&mut f, from, vec2(6.0, 0.0));
+    let moved = f.app().plot.x_cursors[0].as_ref().expect("placed").x;
+    assert!(moved > 3.0, "the cursor was dragged");
+    assert_60_fps("dragging a cursor", dragging);
 }

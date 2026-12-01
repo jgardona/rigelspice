@@ -64,6 +64,10 @@ periods.
 
 ### Frequency response (AC, dB signals)
 
+These need a trace in decibels, so choose the **dB** or **dB + Phase** view
+([AC results](plot-pane.md#ac-results)). Linear magnitudes (traces named `… mag`) and phases offer
+**Minimum**, **Maximum** and **Peak-to-peak**, in their own units.
+
 | Name | Meaning |
 |------|---------|
 | **Peak gain**, **Peak frequency** | the highest gain in the range, and where it is |

@@ -425,6 +425,26 @@ pub fn toggle_signal(f: &mut Fixture, name: &str) {
     f.key(Key::Escape, Modifiers::NONE);
 }
 
+/// The names of the AC views, in the order in which they are offered.
+pub const AC_VIEWS: [&str; 5] = ["dB", "Linear", "Phase", "dB + Phase", "Linear + Phase"];
+
+/// The closed AC view list of the plot header, told from the other drop-down lists by its value,
+/// when there is one.
+pub fn ac_view_list(f: &Fixture) -> Option<Node<'_>> {
+    f.harness.query_all_by_role(Role::ComboBox).find(|node| {
+        node.value()
+            .is_some_and(|value| AC_VIEWS.contains(&value.as_str()))
+    })
+}
+
+/// Chooses the view of an AC result by its name.
+pub fn choose_ac_view(f: &mut Fixture, label: &str) {
+    ac_view_list(f).expect("an AC view list").click();
+    f.frames(3);
+    f.harness.get_by_label(label).click();
+    f.frames(4);
+}
+
 /// The area of the window.
 pub fn window_rect(f: &Fixture) -> Rect {
     f.harness.ctx.content_rect()

@@ -6,8 +6,8 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use common::{
-    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, assert_inside, dialog_rect, settle,
-    window_rect,
+    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, ac_view_list, assert_inside,
+    dialog_rect, drawn_texts, settle, simulate, window_rect,
 };
 use eframe::egui::{self, TextStyle, Theme, vec2};
 use egui_kittest::Harness;
@@ -16,7 +16,11 @@ use rigelspice::app::RigelApp;
 use rigelspice::platform::desktop_fonts::{FontSizes, kde_font_sizes_with};
 use rigelspice::settings::Settings;
 use rigelspice::ui::dialogs::{Dialog, PendingAction, SettingsDialog};
+use rigelspice::ui::plot_pane::AcMode;
 use rigelspice::ui::theme::TextScale;
+use rigelspice_core::sim::{
+    AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
+};
 
 /// One KDE point in interface points: 96 to the inch against 72.
 const POINT: f32 = 4.0 / 3.0;
@@ -241,5 +245,51 @@ fn dialogs_stay_inside_the_window_at_the_smallest_and_largest_sizes() {
                 }
             }
         }
+    }
+}
+
+#[test]
+fn the_ac_view_list_shows_its_longest_entry_at_the_largest_size() {
+    // Spec 012: every entry fits the closed list, which stays narrower than the three buttons
+    // it replaces; at 32 points those took 266 points.
+    let mut f = application(1280.0, 820.0, TextScale::new(32.0, 32.0, 32.0));
+    let value = |re: f64| Complex64::new(re, 0.0);
+    let vector = |name: &str, quantity, data: [f64; 2]| Vector {
+        name: name.into(),
+        quantity,
+        data: VectorData::Complex(data.map(value).to_vec()),
+    };
+    simulate(
+        &mut f,
+        ResultSet {
+            plots: vec![PlotData {
+                name: "AC Analysis".into(),
+                analysis: AnalysisKind::Ac,
+                scale: vector("frequency", Quantity::Frequency, [10.0, 100.0]),
+                vectors: vec![vector("v(out)", Quantity::Voltage, [1.0, 0.5])],
+            }],
+        },
+    );
+    for view in AcMode::ALL {
+        f.app_mut().plot.set_ac_mode(view);
+        f.frames(4);
+        let list = ac_view_list(&f).expect("an AC view list").rect();
+        assert!(list.width() < 266.0, "{view:?}: {list:?}");
+        let (text, at) = drawn_texts(&f)
+            .into_iter()
+            .find(|(text, at)| text == view.label() && list.contains(*at))
+            .unwrap_or_else(|| panic!("{view:?} is not written in {list:?}"));
+        let style = f.harness.ctx.global_style();
+        let font = TextStyle::Button.resolve(&style);
+        let width = f.harness.ctx.fonts_mut(|fonts| {
+            fonts
+                .layout_no_wrap(text, font, egui::Color32::WHITE)
+                .size()
+                .x
+        });
+        assert!(
+            at.x + width <= list.right(),
+            "{view:?} is cut off in {list:?}"
+        );
     }
 }

@@ -2,14 +2,17 @@
 
 mod common;
 
-use std::f64::consts::TAU;
+use std::f64::consts::{FRAC_1_SQRT_2, TAU};
 
-use common::{Fixture, drawn_texts, fixture, fixture_with_tall_pane, simulate, toggle_signal};
+use common::{
+    Fixture, choose_ac_view, drawn_texts, fixture, fixture_with_tall_pane, simulate, toggle_signal,
+};
 use eframe::egui::{self, OutputCommand, pos2};
 use egui_kittest::kittest::Queryable;
 use rigelspice_core::sim::{
     AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
 };
+use rigelspice_core::units::format_engineering;
 
 fn vector(name: &str, quantity: Quantity, data: Vec<f64>) -> Vector {
     Vector {
@@ -340,8 +343,7 @@ fn a_gain_in_decibels_offers_the_frequency_response() {
 fn a_phase_in_degrees_offers_no_frequency_response() {
     let mut f = fixture();
     simulate(&mut f, low_pass());
-    f.harness.get_by_label("Phase").click();
-    f.frames(3);
+    choose_ac_view(&mut f, "Phase");
     measure(&mut f, "v(out) phase");
     open_choices(&mut f);
     // The menu's check box, beside the row of that name.
@@ -349,6 +351,106 @@ fn a_phase_in_degrees_offers_no_frequency_response() {
     for label in RESPONSE {
         assert!(f.harness.query_by_label(label).is_none(), "{label}");
     }
+}
+
+// --- Spec 012: linear AC views ---------------------------------------------------------------
+
+/// The number in an engineering text such as `999.9 mV`, in the unit itself.
+fn volts(text: &str) -> f64 {
+    let (number, unit) = text.split_once(' ').expect("a number and a unit");
+    let scale = match unit {
+        "V" => 1.0,
+        "mV" => 1e-3,
+        other => panic!("not volts: {other}"),
+    };
+    number.parse::<f64>().expect("a number") * scale
+}
+
+#[test]
+fn the_linear_view_reads_magnitudes_at_the_cursor() {
+    let mut f = fixture_with_tall_pane();
+    simulate(&mut f, low_pass());
+    choose_ac_view(&mut f, "Linear");
+    // Analytical first-order response: |H| = 1/√2 at the cutoff 1 / (2π · 100 µs), and
+    // 1/√(1 + (10 Hz / fc)²) at 10 Hz. Tolerance 0.1 % (SC-002).
+    let cutoff: f64 = 1.0 / (TAU * 1e-4);
+    f.app_mut().plot.place_x(0, cutoff.log10());
+    f.frames(4);
+    let at_cutoff = shown(&f, "  v(out) mag @X1").expect("readout");
+    assert_eq!(at_cutoff, format_engineering(FRAC_1_SQRT_2, "V"));
+    f.app_mut().plot.place_x(0, 1.0);
+    f.frames(4);
+    let low = volts(&shown(&f, "  v(out) mag @X1").expect("readout"));
+    let expected = 1.0 / (1.0 + (10.0 / cutoff).powi(2)).sqrt();
+    assert!((low - expected).abs() <= 1e-3 * expected, "{low}");
+}
+
+#[test]
+fn a_gain_of_20_db_reads_ten_in_the_linear_view() {
+    let mut results = low_pass();
+    results.plots[0].scale.data =
+        VectorData::Complex(vec![Complex64::new(10.0, 0.0), Complex64::new(100.0, 0.0)]);
+    results.plots[0].vectors[0].data =
+        VectorData::Complex(vec![Complex64::new(1.0, 0.0), Complex64::new(0.0, 10.0)]);
+    let mut f = fixture_with_tall_pane();
+    simulate(&mut f, results);
+    f.app_mut().plot.place_x(0, 2.0);
+    f.frames(4);
+    assert_eq!(shown(&f, "  v(out) dB @X1").as_deref(), Some("20 dB"));
+    choose_ac_view(&mut f, "Linear");
+    f.frames(4);
+    assert_eq!(shown(&f, "  v(out) mag @X1").as_deref(), Some("10 V"));
+}
+
+#[test]
+fn a_ratio_is_drawn_and_measured_without_a_unit() {
+    let mut results = low_pass();
+    let VectorData::Complex(out) = &results.plots[0].vectors[0].data else {
+        panic!("complex");
+    };
+    let input = Vector {
+        name: "v(in)".into(),
+        quantity: Quantity::Voltage,
+        data: VectorData::Complex(vec![Complex64::new(2.0, 0.0); out.len()]),
+    };
+    results.plots[0].vectors.push(input);
+    let mut f = fixture_with_tall_pane();
+    simulate(&mut f, results.clone());
+    f.app_mut()
+        .plot
+        .save_math(None, "gain", "v(out)/v(in)", &results.plots[0])
+        .expect("a good expression");
+    f.app_mut().plot.selected = ["gain"].into_iter().collect();
+    choose_ac_view(&mut f, "Linear");
+    assert!(has_text(&f, "gain mag"), "{:?}", drawn_texts(&f));
+    measure(&mut f, "gain mag");
+    // The largest gain is at 10 Hz: just under 1 V / 2 V.
+    let maximum = shown(&f, "Maximum").expect("row");
+    assert!(
+        maximum.starts_with("500") && maximum.ends_with('m'),
+        "{maximum}"
+    );
+}
+
+#[test]
+fn a_linear_trace_offers_extremes_only_and_stays_measured() {
+    let mut f = fixture_with_tall_pane();
+    simulate(&mut f, low_pass());
+    choose_ac_view(&mut f, "Linear");
+    measure(&mut f, "v(out) mag");
+    for (label, unit) in [("Minimum", "V"), ("Maximum", "V"), ("Peak-to-peak", "V")] {
+        let value = shown(&f, label).expect("row");
+        assert!(value.ends_with(unit), "{label}: {value}");
+    }
+    open_choices(&mut f);
+    for label in RESPONSE {
+        assert!(f.harness.query_by_label(label).is_none(), "{label}");
+    }
+    f.harness.key_press(egui::Key::Escape);
+    f.frames(3);
+    simulate(&mut f, low_pass());
+    assert!(f.app().plot.is_measured("v(out) mag"));
+    assert!(has_text(&f, "Peak-to-peak"));
 }
 
 /// The visible X range in plot coordinates.

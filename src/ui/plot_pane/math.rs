@@ -5,6 +5,7 @@ use rigelspice_core::signal::math::{Expression, MathError};
 use rigelspice_core::signal::unlabeled::Reason;
 use rigelspice_core::sim::PlotData;
 
+use super::ac::AcQuantity;
 use super::view::PlotView;
 
 /// A signal defined by an expression, calculated again for every result.
@@ -25,9 +26,11 @@ impl MathSignal {
 
 /// The trace name `trace` of the signal `old` under the name `new`: AC traces add a suffix.
 fn renamed(trace: &str, old: &str, new: &str) -> Option<String> {
-    ["", " dB", " phase"].iter().find_map(|suffix| {
-        (trace.strip_suffix(suffix) == Some(old)).then(|| format!("{new}{suffix}"))
-    })
+    if trace == old {
+        return Some(new.to_owned());
+    }
+    let signal = AcQuantity::strip(trace)?;
+    (signal == old).then(|| format!("{new}{}", &trace[signal.len()..]))
 }
 
 impl PlotView {

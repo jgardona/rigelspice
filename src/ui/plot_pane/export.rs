@@ -11,7 +11,7 @@ use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
 use super::traces::axis_scale;
-use super::view::{AcMode, PlotView};
+use super::view::PlotView;
 
 /// What the user asked to export.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -86,22 +86,10 @@ impl PlotView {
                     columns.push((heading(&name, unit.symbol()), values));
                 }
                 VectorData::Complex(values) => {
-                    if matches!(self.ac_mode, AcMode::MagDb | AcMode::Both) {
+                    for &quantity in self.ac_mode.quantities() {
                         columns.push((
-                            format!("{name} magnitude (dB)"),
-                            values
-                                .iter()
-                                .map(|&c| rigelspice_core::measure::to_db(c))
-                                .collect(),
-                        ));
-                    }
-                    if matches!(self.ac_mode, AcMode::Phase | AcMode::Both) {
-                        columns.push((
-                            format!("{name} phase (°)"),
-                            values
-                                .iter()
-                                .map(|&c| rigelspice_core::measure::to_phase_deg(c))
-                                .collect(),
+                            quantity.heading(&name, unit),
+                            values.iter().map(|&c| quantity.value(c)).collect(),
                         ));
                     }
                 }

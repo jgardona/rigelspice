@@ -73,8 +73,34 @@ with a common X axis.
 
 ## AC results
 
-An AC analysis is drawn against a logarithmic frequency axis. Choose **dB** for the magnitude in
-decibels, **Phase** for the phase in degrees, or **Both**.
+An AC analysis is drawn against a logarithmic frequency axis. The list in the header (its hint
+reads **AC view**) chooses what is drawn of each signal; closed, it names the view on show:
+
+| View | Draws |
+|------|-------|
+| **dB** | the magnitude in decibels; the view when RigelSpice starts |
+| **Linear** | the magnitude as it is, in volts or amperes |
+| **Phase** | the phase in degrees |
+| **dB + Phase** | the magnitude in decibels, and the phase |
+| **Linear + Phase** | the magnitude as it is, and the phase |
+
+![The open AC view list with its five views, over a plot of linear magnitudes and phases](images/ac-view-list.png)
+
+The legend names each trace after what it shows, such as `v(out) dB`, `v(out) mag` (the linear
+magnitude) and `v(out) phase`. A linear magnitude keeps the unit of its signal. A
+[math signal](math-and-spectrum.md#math-signals) that is a ratio, such as `v(out)/v(in)`, has no
+unit and reads as a gain.
+
+A magnitude has no sign. In an AC result this also holds for the values that a script between
+`.control` and `.endc` calculates: one that is −20, such as a gain in decibels from `db()`, reads
+20 in **Linear**, and its phase of 180° shows that it is negative.
+
+Changing the view keeps the frequency range and the X cursors, and fits the Y axes to the new
+values. A Y cursor is removed when its unit is no longer shown. The chosen view stays for later
+runs until you close RigelSpice.
+
+With voltages, currents and phases in one plot, the currents and the phases share the right axis,
+where small currents look flat. **View → Stacked plots** gives each unit a plot of its own.
 
 ![The magnitude and phase of a low-pass filter against frequency](images/ac-plot.png)
 

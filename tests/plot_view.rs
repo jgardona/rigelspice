@@ -3,15 +3,16 @@
 mod common;
 
 use common::{
-    Fixture, TempDir, draw_labeled, drawn_texts, fixture, fixture_with_size,
-    fixture_with_tall_pane, label_right_node, open_signals, signal_row, simulate, toggle_signal,
-    tran_results, transient,
+    AC_VIEWS, Fixture, TempDir, ac_view_list, choose_ac_view, draw_labeled, drawn_texts, fixture,
+    fixture_with_size, fixture_with_tall_pane, label_right_node, open_signals, signal_row,
+    signals_button, simulate, toggle_signal, tran_results, transient,
 };
-use eframe::egui::accesskit::Role;
+use eframe::egui::accesskit::{Role, Toggled};
 use eframe::egui::{self, Key, Modifiers, MouseWheelUnit, Pos2, Rect, TouchPhase, pos2, vec2};
-use egui_kittest::kittest::Queryable;
+use egui_kittest::kittest::{NodeT, Queryable};
+use rigelspice::ui::canvas::Tool;
 use rigelspice::ui::dialogs::Dialog;
-use rigelspice::ui::plot_pane::{Layout, Mode, RightView};
+use rigelspice::ui::plot_pane::{AcMode, Layout, Mode, PlotView, RightView};
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{
     AnalysisKind, Complex64, PlotData, Quantity, ResultSet, Vector, VectorData,
@@ -724,8 +725,7 @@ fn ac_data_is_exported_as_the_columns_shown() {
         }],
     };
     simulate(&mut f, ac);
-    f.harness.get_by_label("Both").click();
-    f.frames(3);
+    choose_ac_view(&mut f, "dB + Phase");
     let dir = TempDir::new("export-ac");
     let path = dir.path().join("ac.csv");
     f.dialogs.export.lock().unwrap().push_back(path.clone());
@@ -735,6 +735,361 @@ fn ac_data_is_exported_as_the_columns_shown() {
         text,
         "frequency (Hz),v(out) magnitude (dB),v(out) phase (°)\n10,0,0\n100,20,90\n"
     );
+}
+
+// --- Spec 012: linear AC views ---------------------------------------------------------------
+
+/// An AC result of `signals`, one complex value per frequency.
+fn ac_results(frequencies: &[f64], signals: Vec<(&str, Quantity, Vec<Complex64>)>) -> ResultSet {
+    ResultSet {
+        plots: vec![PlotData {
+            name: "AC Analysis".into(),
+            analysis: AnalysisKind::Ac,
+            scale: Vector {
+                name: "frequency".into(),
+                quantity: Quantity::Frequency,
+                data: VectorData::Complex(
+                    frequencies
+                        .iter()
+                        .map(|&f| Complex64::new(f, 0.0))
+                        .collect(),
+                ),
+            },
+            vectors: signals
+                .into_iter()
+                .map(|(name, quantity, data)| Vector {
+                    name: name.into(),
+                    quantity,
+                    data: VectorData::Complex(data),
+                })
+                .collect(),
+        }],
+    }
+}
+
+/// `v(in)`, `v(out)`, which rises from 0 dB to 20 dB, and the current `i(v1)`.
+fn amplifier() -> ResultSet {
+    let c = Complex64::new;
+    ac_results(
+        &[10.0, 100.0],
+        vec![
+            ("v(in)", Quantity::Voltage, vec![c(1.0, 0.0), c(1.0, 0.0)]),
+            ("v(out)", Quantity::Voltage, vec![c(1.0, 0.0), c(0.0, 10.0)]),
+            ("i(v1)", Quantity::Current, vec![c(1e-3, 0.0), c(2e-3, 0.0)]),
+        ],
+    )
+}
+
+/// The application showing `names` of an AC result.
+fn showing_ac(results: ResultSet, names: &[&str]) -> Fixture {
+    let mut f = fixture();
+    simulate(&mut f, results);
+    f.app_mut().plot.selected = names.iter().copied().collect();
+    f.frames(4);
+    f
+}
+
+fn drawn(f: &Fixture, text: &str) -> bool {
+    drawn_texts(f).iter().any(|(t, _)| t == text)
+}
+
+/// Exports the whole result and returns the file's text.
+fn exported(f: &mut Fixture) -> String {
+    let dir = TempDir::new("export-view");
+    let path = dir.path().join("view.csv");
+    f.dialogs.export.lock().unwrap().push_back(path.clone());
+    export(f, "Data (whole result)…");
+    std::fs::read_to_string(&path).expect("written")
+}
+
+#[test]
+fn the_linear_view_draws_magnitudes_on_axes_of_their_units() {
+    let mut f = showing_ac(amplifier(), &["v(out)", "i(v1)"]);
+    choose_ac_view(&mut f, "Linear");
+    for text in ["v(out) mag", "i(v1) mag (right)", "V", "A (right axis)"] {
+        assert!(drawn(&f, text), "{text}: {:?}", drawn_texts(&f));
+    }
+    assert!(!drawn(&f, "v(out) dB"));
+    let units: Vec<Unit> = f.app().plot.panes().iter().map(|p| p.unit).collect();
+    assert_eq!(units, [Unit::Volt]);
+}
+
+#[test]
+fn the_linear_view_exports_magnitudes() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    choose_ac_view(&mut f, "Linear");
+    assert_eq!(
+        exported(&mut f),
+        "frequency (Hz),v(out) magnitude (V)\n10,1\n100,10\n"
+    );
+}
+
+#[test]
+fn linear_and_phase_are_drawn_and_exported_together() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    choose_ac_view(&mut f, "Linear + Phase");
+    for text in ["v(out) mag", "v(out) phase (right)", "V", "° (right axis)"] {
+        assert!(drawn(&f, text), "{text}: {:?}", drawn_texts(&f));
+    }
+    assert_eq!(
+        exported(&mut f),
+        "frequency (Hz),v(out) magnitude (V),v(out) phase (°)\n10,1,0\n100,10,90\n"
+    );
+}
+
+#[test]
+fn a_zero_magnitude_is_drawn_at_zero() {
+    let zero = Complex64::new(0.0, 0.0);
+    let results = ac_results(
+        &[10.0, 100.0],
+        vec![(
+            "v(out)",
+            Quantity::Voltage,
+            vec![zero, Complex64::new(1.0, 0.0)],
+        )],
+    );
+    let mut view = PlotView::default();
+    view.selected.show("v(out)");
+    view.set_ac_mode(AcMode::Linear);
+    assert_eq!(view.traces(&results.plots[0])[0].ys, [0.0, 1.0]);
+}
+
+/// A first-order low-pass at 100 Hz, with the current into it.
+fn filtered() -> ResultSet {
+    let frequencies: Vec<f64> = (0..=100)
+        .map(|i| 10f64.powf(1.0 + f64::from(i) / 25.0))
+        .collect();
+    let gain: Vec<Complex64> = frequencies
+        .iter()
+        .map(|f| {
+            let r = f / 100.0;
+            Complex64::new(1.0 / (1.0 + r * r), -r / (1.0 + r * r))
+        })
+        .collect();
+    let current = gain
+        .iter()
+        .map(|g| Complex64::new(g.re * 1e-3, g.im * 1e-3))
+        .collect();
+    ac_results(
+        &frequencies,
+        vec![
+            ("v(out)", Quantity::Voltage, gain),
+            ("i(v1)", Quantity::Current, current),
+        ],
+    )
+}
+
+/// Checks that every plot's Y range holds its samples of the visible X range and is not much
+/// wider than them, with the traces of the right axis mapped as drawn.
+#[track_caller]
+fn assert_y_fits(f: &mut Fixture) {
+    let plot = filtered().plots.remove(0);
+    let traces = f.app().plot.traces(&plot);
+    let stacked = f.app().plot.layout == Layout::Stacked;
+    for (pane, shown) in f.app().plot.panes().to_vec().into_iter().enumerate() {
+        let (x, y) = bounds(f, pane);
+        // The left axis, or in stacked layout the only one.
+        let values: Vec<f64> = traces
+            .iter()
+            .filter(|t| t.unit == shown.unit)
+            .flat_map(|t| t.xs.iter().zip(&t.ys))
+            .filter(|(at, _)| (x[0]..=x[1]).contains(at))
+            .map(|(_, v)| *v)
+            .collect();
+        let low = values.iter().copied().fold(f64::INFINITY, f64::min);
+        let high = values.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+        assert!(
+            y[0] <= low && high <= y[1],
+            "plot {pane}: {y:?} misses {low}..{high}"
+        );
+        if stacked {
+            assert!(
+                y[1] - y[0] <= 1.5 * (high - low),
+                "plot {pane}: {y:?} for {low}..{high}"
+            );
+        }
+    }
+}
+
+#[test]
+fn a_view_change_keeps_the_x_range_and_fits_the_y_axes() {
+    for layout in [Layout::Combined, Layout::Stacked] {
+        let mut f = showing_ac(filtered(), &["v(out)", "i(v1)"]);
+        f.app_mut().plot.set_layout(layout);
+        f.frames(8);
+        f.app_mut().plot.zoom_x(1.5, 3.0);
+        f.app_mut().plot.place_x(0, 2.0);
+        f.frames(6);
+        // Into a small part of the left axis, and back again through every kind of change: to
+        // units that had no plot yet, and to one whose plot was zoomed before.
+        let x = bounds(&f, 0).0;
+        let fitted = bounds(&f, 0).1;
+        let at = left_axis(&f);
+        scroll(&mut f, at, 300.0);
+        assert!(!same(bounds(&f, 0).1, fitted), "the left axis was zoomed");
+        for view in ["Linear", "Linear + Phase", "Phase", "dB"] {
+            choose_ac_view(&mut f, view);
+            f.frames(6);
+            for pane in 0..f.app().plot.panes().len() {
+                assert!(
+                    same(bounds(&f, pane).0, x),
+                    "{layout:?} {view}: X is {:?}, was {x:?}",
+                    bounds(&f, pane).0
+                );
+            }
+            assert_y_fits(&mut f);
+            let cursor = f.app().plot.x_cursors[0].as_ref().expect("kept").x;
+            assert!((cursor - 2.0).abs() < 1e-9, "{view}: {cursor}");
+        }
+    }
+}
+
+#[test]
+fn a_view_change_resets_the_right_axis_zoom() {
+    let mut f = showing_ac(filtered(), &["v(out)"]);
+    choose_ac_view(&mut f, "dB + Phase");
+    f.app_mut().plot.right_view = RightView::default().zoomed(2.0, 0.0);
+    f.frames(4);
+    assert_ne!(f.app().plot.right_view, RightView::default());
+    choose_ac_view(&mut f, "Linear + Phase");
+    assert_eq!(f.app().plot.right_view, RightView::default());
+}
+
+#[test]
+fn a_y_cursor_goes_with_the_unit_of_its_plot() {
+    let mut f = showing_ac(filtered(), &["v(out)"]);
+    f.app_mut().plot.place_y(0, -10.0);
+    f.frames(4);
+    assert!(f.app().plot.y_cursors[0].is_some());
+    choose_ac_view(&mut f, "Linear");
+    assert!(f.app().plot.y_cursors.iter().all(Option::is_none));
+}
+
+// --- Spec 012: the AC view list --------------------------------------------------------------
+
+fn view_list_value(f: &Fixture) -> Option<String> {
+    ac_view_list(f).and_then(|list| list.value())
+}
+
+fn open_view_list(f: &mut Fixture) {
+    ac_view_list(f).expect("an AC view list").click();
+    f.frames(3);
+}
+
+/// Whether the list offers its entries: then it is open.
+fn view_list_open(f: &Fixture) -> bool {
+    f.harness.query_by_label("Linear + Phase").is_some()
+}
+
+#[test]
+fn one_list_replaces_the_view_buttons() {
+    let f = showing_ac(amplifier(), &["v(out)"]);
+    assert_eq!(view_list_value(&f).as_deref(), Some("dB"));
+    for label in ["Linear", "Phase", "dB + Phase", "Linear + Phase", "Both"] {
+        assert!(f.harness.query_by_label(label).is_none(), "{label}");
+    }
+}
+
+#[test]
+fn the_open_list_offers_every_view_and_marks_the_one_on_show() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    open_view_list(&mut f);
+    let mut above = f32::NEG_INFINITY;
+    for label in AC_VIEWS {
+        let entry = f.harness.get_by_label(label);
+        assert!(entry.rect().top() > above, "{label} is out of order");
+        above = entry.rect().top();
+        let marked = entry.accesskit_node().toggled() == Some(Toggled::True);
+        assert_eq!(marked, label == "dB", "{label}");
+    }
+    f.harness.get_by_label("Linear").click();
+    f.frames(4);
+    assert!(!view_list_open(&f), "closed by the choice");
+    assert_eq!(view_list_value(&f).as_deref(), Some("Linear"));
+    assert!(drawn(&f, "v(out) mag"));
+}
+
+#[test]
+fn escape_and_an_outside_click_close_the_list_and_keep_the_view() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    open_view_list(&mut f);
+    assert!(view_list_open(&f));
+    f.key(Key::Escape, Modifiers::NONE);
+    f.frames(3);
+    assert!(!view_list_open(&f), "Escape");
+    assert_eq!(view_list_value(&f).as_deref(), Some("dB"));
+    open_view_list(&mut f);
+    let outside = frame(&f, 0).center();
+    f.drag(outside, outside, Modifiers::NONE);
+    f.frames(3);
+    assert!(!view_list_open(&f), "a click outside");
+    assert_eq!(view_list_value(&f).as_deref(), Some("dB"));
+}
+
+#[test]
+fn the_escape_that_closes_the_list_leaves_the_schematic_alone() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    let over = frame(&f, 0).center();
+    f.harness.event(egui::Event::PointerMoved(over));
+    f.frames(2);
+    f.harness.key_press(Key::W);
+    f.frames(2);
+    assert!(matches!(f.app().canvas.tool.0, Tool::Wire { .. }));
+    open_view_list(&mut f);
+    f.key(Key::Escape, Modifiers::NONE);
+    f.frames(3);
+    assert!(!view_list_open(&f));
+    assert!(matches!(f.app().canvas.tool.0, Tool::Wire { .. }));
+}
+
+#[test]
+fn only_ac_results_have_the_view_list() {
+    let mut f = fixture();
+    simulate(&mut f, tran_results());
+    assert!(ac_view_list(&f).is_none());
+}
+
+#[test]
+fn the_closed_list_keeps_its_width_and_saves_room() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    let mut widths = Vec::new();
+    for view in AC_VIEWS {
+        choose_ac_view(&mut f, view);
+        assert_eq!(view_list_value(&f).as_deref(), Some(view));
+        widths.push(ac_view_list(&f).expect("a list").rect().width());
+    }
+    // The three buttons that the list replaces took 158.9 points at the default text size.
+    for width in &widths {
+        assert!((width - widths[0]).abs() < 0.5, "{widths:?}");
+        assert!(*width < 158.0, "{widths:?}");
+    }
+}
+
+#[test]
+fn the_list_is_spaced_like_the_buttons_beside_it() {
+    // Regression: a separator on each side set the list apart from the other buttons.
+    let f = showing_ac(amplifier(), &["v(out)"]);
+    let rect = |label: &str| f.harness.get_by_label(label).rect();
+    let math = rect("Math…");
+    let list = ac_view_list(&f).expect("an AC view list").rect();
+    let reset = rect("Reset view");
+    let usual = math.left() - signals_button(&f).rect().right();
+    for (what, gap, y) in [
+        ("before", list.left() - math.right(), math.center().y),
+        ("after", reset.left() - list.right(), reset.center().y),
+    ] {
+        assert!((list.center().y - y).abs() < 0.5, "{what}: not in one row");
+        assert!((gap - usual).abs() < 0.5, "{what}: {gap} for {usual}");
+    }
+}
+
+#[test]
+fn the_chosen_view_stays_after_a_new_run() {
+    let mut f = showing_ac(amplifier(), &["v(out)"]);
+    choose_ac_view(&mut f, "Linear + Phase");
+    simulate(&mut f, amplifier());
+    assert_eq!(view_list_value(&f).as_deref(), Some("Linear + Phase"));
+    assert!(drawn(&f, "v(out) mag"));
 }
 
 #[test]

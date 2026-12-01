@@ -5,16 +5,17 @@ use std::borrow::Cow;
 use std::ops::Range;
 use std::sync::Arc;
 
-use rigelspice_core::measure::{AxisScale, XOrder, decimate, monotonic_runs, to_db, to_phase_deg};
+use rigelspice_core::measure::{AxisScale, XOrder, decimate, monotonic_runs};
 use rigelspice_core::signal::math::Expression;
 use rigelspice_core::signal::selection::{ColorSlot, Selection};
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
+use super::ac::AcMode;
 use super::axes::{AxisAssignment, RightView, secondary_axis};
 use super::cursors::settle_attachments;
 use super::math::MathSignal;
-use super::view::{AcMode, PlotView};
+use super::view::PlotView;
 
 /// Inputs that determine the traces.
 #[derive(Clone, Debug, PartialEq)]
@@ -370,18 +371,11 @@ impl PlotView {
                         .filter(|(i, _)| keep(*i))
                         .map(|(_, c)| *c)
                         .collect();
-                    if matches!(self.ac_mode, AcMode::MagDb | AcMode::Both) {
+                    for &quantity in self.ac_mode.quantities() {
                         out.push(trace(
-                            format!("{} dB", signal.name),
-                            Unit::Decibel,
-                            kept.iter().map(|&c| to_db(c)).collect(),
-                        ));
-                    }
-                    if matches!(self.ac_mode, AcMode::Phase | AcMode::Both) {
-                        out.push(trace(
-                            format!("{} phase", signal.name),
-                            Unit::Degree,
-                            kept.iter().map(|&c| to_phase_deg(c)).collect(),
+                            quantity.trace_name(signal.name),
+                            quantity.unit(signal.unit),
+                            kept.iter().map(|&c| quantity.value(c)).collect(),
                         ));
                     }
                 }
@@ -539,7 +533,7 @@ mod tests {
         };
         let mut view = PlotView {
             selected: ["v(out)"].into_iter().collect(),
-            ac_mode: AcMode::Both,
+            ac_mode: AcMode::DbPhase,
             ..PlotView::default()
         };
         let traces = view.traces(&plot);

@@ -104,6 +104,8 @@ fn pane_specs(view: &PlotView, cache: &TraceCache) -> Vec<PaneSpec> {
 struct PaneFrame {
     /// Show all data again.
     reset: bool,
+    /// Fit the Y axis to the values again: the AC view changed.
+    refit_y: bool,
     /// X range to show.
     zoom: Option<(f64, f64)>,
     /// Y range to show.
@@ -138,6 +140,7 @@ pub(super) fn draw_plot(
     if reset {
         view.right_view = RightView::default();
     }
+    let refit_y = std::mem::take(&mut view.refit_y);
     let zoom = view.zoom_request.take();
     if zoom.is_some() {
         // Reduce the points for the range that is about to be shown.
@@ -163,6 +166,7 @@ pub(super) fn draw_plot(
         let last = previous.iter().find(|p| p.unit == spec.unit);
         let frame = PaneFrame {
             reset,
+            refit_y,
             zoom,
             y: y_request
                 .filter(|(unit, _)| *unit == spec.unit)
@@ -329,10 +333,11 @@ fn draw_pane(
     let width = trace_width(ui.ctx().pixels_per_point());
     // The area the widget is about to take, axes included.
     let widget = Rect::from_min_size(ui.cursor().min, vec2(frame.width, frame.height));
-    let (reset, zoom, y) = (frame.reset, frame.zoom, frame.y);
+    // A refit shows everything and then asks for the X range again, which the zoom holds.
+    let (fit, zoom, y) = (frame.reset || frame.refit_y, frame.zoom, frame.y);
     let response = theme::with_stock_widgets(ui, |ui| {
         plot_widget.show(ui, move |pui| {
-            if reset {
+            if fit {
                 pui.set_auto_bounds(true);
             }
             if let Some((lo, hi)) = zoom {

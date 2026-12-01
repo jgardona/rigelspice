@@ -214,8 +214,8 @@ Drive the network with an AC source, measure its current with a 0 V source, and 
 | series | Z = V / I | Rs = Re(Z) | Cs = −1 / (2πf · Im(Z)), Ls = Im(Z) / (2πf) |
 | parallel | Y = I / V | Rp = 1 / Re(Y) | Cp = Im(Y) / (2πf), Lp = −1 / (2πf · Im(Y)) |
 
-RigelSpice shows every signal of an AC result in decibels or as a phase. Real quantities such as
-Rs are easier to read in a plot of their own:
+RigelSpice shows every signal of an AC result in decibels, as a magnitude or as a phase. Real
+quantities such as Rs are easier to read in a plot of their own:
 
 ```spice
   ac lin 100 1k 100k
@@ -309,7 +309,8 @@ The loop gain is −V(out) / V(fb):
   let loopgain = -v(out)/v(fb)
 ```
 
-Display `loopgain` in the AC result and choose **Both** to see magnitude and phase.
+Display `loopgain` in the AC result and choose **dB + Phase** in the **AC view** list to see
+magnitude and phase.
 
 ![The loop gain of the plant 1/(s+1) in decibels, and its phase on the right axis](images/loop-gain.png)
 

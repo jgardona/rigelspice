@@ -19,7 +19,9 @@ The file is CSV (comma-separated values) that spreadsheets and scripts read:
 - numbers keep their full precision and use `.` as the decimal separator
 - values that are not numbers are left empty
 
-AC signals are exported as you see them, such as magnitude in dB or phase.
+AC signals are exported as the [AC view](plot-pane.md#ac-results) shows them: the magnitude in dB or
+as it is, the phase, or both, in columns such as `v(out) magnitude (dB)`, `v(out) magnitude (V)`
+and `v(out) phase (°)`.
 
 ## Image
 

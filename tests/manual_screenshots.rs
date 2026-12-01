@@ -28,8 +28,8 @@ use std::time::{Duration, Instant};
 
 use assets::{repo_path, update_requested};
 use common::{
-    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, dialog_rect, drawn_texts,
-    open_signals, settle, toggle_signal, wait_for_library,
+    FakeBrowser, FakeDialogs, FakeSimulator, Fixture, TempDir, ac_view_list, dialog_rect,
+    drawn_texts, open_signals, settle, toggle_signal, wait_for_library,
 };
 use eframe::egui::accesskit::Role;
 use eframe::egui::{self, Key, Modifiers, Rect, pos2, vec2};
@@ -1082,11 +1082,36 @@ fn plot_pane_scenes() {
     capture(&mut f, "stacked-plots", &["Signals 3/"], region);
 
     let mut f = filter(AnalysisKind::Ac);
-    f.app_mut().plot.ac_mode = AcMode::Both;
+    f.app_mut().plot.set_ac_mode(AcMode::DbPhase);
     settle(&mut f);
     click(&mut f, "Reset view");
     let region = pane(&f);
-    capture(&mut f, "ac-plot", &["dB", "Phase"], region);
+    capture(
+        &mut f,
+        "ac-plot",
+        &["dB + Phase", "v(out) dB", "v(out) phase"],
+        region,
+    );
+
+    let mut f = filter(AnalysisKind::Ac);
+    f.app_mut().plot.set_ac_mode(AcMode::LinearPhase);
+    settle(&mut f);
+    ac_view_list(&f).expect("the AC view list").click();
+    settle(&mut f);
+    let region = pane(&f);
+    capture(
+        &mut f,
+        "ac-view-list",
+        &[
+            "dB",
+            "Linear",
+            "Phase",
+            "dB + Phase",
+            "Linear + Phase",
+            "v(out) mag",
+        ],
+        region,
+    );
 }
 
 #[test]

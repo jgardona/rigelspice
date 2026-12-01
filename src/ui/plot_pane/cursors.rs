@@ -478,9 +478,9 @@ impl PlotView {
 
 #[cfg(test)]
 mod tests {
+    use super::super::ac::AcMode;
     use super::super::axes::secondary_axis;
     use super::super::fixtures::*;
-    use super::super::view::AcMode;
     use super::*;
     use rigelspice_core::sim::{AnalysisKind, Complex64, Quantity, ResultSet, Vector, VectorData};
 
@@ -629,7 +629,7 @@ mod tests {
     fn ac_slopes_are_per_decade() {
         let plot = ac();
         let mut view = with_cursors(&plot, [Some(1.0), Some(3.0)]);
-        view.ac_mode = AcMode::Both;
+        view.ac_mode = AcMode::DbPhase;
         let r = readout_of(&view, &plot);
         assert_eq!(value_of(&r, "Δ v(out) dB"), "-40 dB");
         assert_eq!(value_of(&r, "slope v(out) dB"), "-20 dB/dec");
@@ -678,7 +678,9 @@ mod tests {
             (plot_of(&["temp", "i(v1)", "v(out)"]), AcMode::MagDb),
             (ac(), AcMode::MagDb),
             (ac(), AcMode::Phase),
-            (ac(), AcMode::Both),
+            (ac(), AcMode::DbPhase),
+            (ac(), AcMode::Linear),
+            (ac(), AcMode::LinearPhase),
         ];
         for (plot, mode) in results {
             let is_ac = plot.analysis == AnalysisKind::Ac;

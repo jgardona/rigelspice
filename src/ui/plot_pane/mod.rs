@@ -3,6 +3,7 @@
 //! [`show`] lays out the header, the plot and the readout. The state is [`PlotView`]; building the
 //! traces, assigning the Y axes, drawing and the cursors each have their own module.
 
+mod ac;
 mod axes;
 mod cursor_controls;
 mod cursors;
@@ -30,6 +31,7 @@ use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
 use rigelspice_core::units::format_engineering;
 
+pub use ac::AcMode;
 pub use axes::{AxisAssignment, AxisMap, RightView, YCursor, secondary_axis};
 pub use cursors::{Attach, Snap, XCursor};
 pub use export::{ExportRequest, Table, write_png};
@@ -38,7 +40,7 @@ pub use math_dialog::MathDialog;
 pub use measurements::MeasuredSignal;
 pub use spectrum_view::SpectrumView;
 pub use traces::{OVERVIEW_THRESHOLD, PlotX, Trace, TraceCache, axis_scale, plot_x};
-pub use view::{AcMode, Layout, Mode, Pane, PlotView};
+pub use view::{Layout, Mode, Pane, PlotView};
 
 use draw::draw_plot;
 use measurements::Measurements;
@@ -90,10 +92,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             view.math_dialog = Some(MathDialog::default());
         }
         if plot.analysis == AnalysisKind::Ac {
-            ui.separator();
-            ui.selectable_value(&mut view.ac_mode, AcMode::MagDb, "dB");
-            ui.selectable_value(&mut view.ac_mode, AcMode::Phase, "Phase");
-            ui.selectable_value(&mut view.ac_mode, AcMode::Both, "Both");
+            ac::selector(ui, view);
         }
         if plot.analysis == AnalysisKind::Transient {
             let mut spectrum = view.mode == Mode::Spectrum;
@@ -105,7 +104,10 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
                 };
             }
         }
-        ui.separator();
+        // The AC view list is spaced like the buttons beside it, so no line sets it apart.
+        if plot.analysis != AnalysisKind::Ac {
+            ui.separator();
+        }
         if shows_spectrum(view, plot) {
             // The controls of the waveform view do not apply to a spectrum.
             spectrum_view::header(ui, view);

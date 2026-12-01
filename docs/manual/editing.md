@@ -24,12 +24,12 @@ Each component gets the lowest free designator, such as `R1`, `R2`, `C1`.
 
 Wires run horizontally and vertically. These points connect:
 
-- terminals, labels and wire ends that lie on a wire, including in its middle (a T-junction, shown
-  with a dot)
+- terminals, labels and wire ends that lie on a wire, including in its middle (a T-junction)
 - two terminals at the same point
 - node labels with the same name, wherever they are
 
-Two wires that merely cross are **not** connected.
+A dot marks each point where three or more connections meet, such as a T-junction, four wire ends,
+or two wires on one terminal. Two wires that merely cross are **not** connected and get no dot.
 
 ## Node labels
 

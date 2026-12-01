@@ -1,5 +1,6 @@
 //! Canvas tools and input handling (contracts/ui.md, "Canvas interactions").
 
+use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
 use eframe::egui::{
@@ -910,20 +911,56 @@ pub fn show(
     out
 }
 
-/// Points where a wire end lands on another wire's interior (drawn as junction dots).
+/// The points drawn as junction dots besides the explicit junctions: those where three or more
+/// connections meet. A wire counts one where it ends and two where it bends or passes through,
+/// and each component terminal counts one. What connects is decided as by
+/// [`rigelspice_core::connectivity::Connectivity::build`], so a wire that only crosses another,
+/// or turns over its middle, gets no dot.
 fn implicit_junctions(s: &Schematic) -> Vec<GridPoint> {
-    let mut out = Vec::new();
+    let mut arms: HashMap<GridPoint, usize> = HashMap::new();
+    // the points that connect to a wire anywhere along it
+    let mut attach: HashSet<GridPoint> = s.junctions.iter().copied().collect();
+    // segments by the row or column they lie in, so that a point is compared with few of them
+    let mut rows: HashMap<i32, Vec<Segment>> = HashMap::new();
+    let mut columns: HashMap<i32, Vec<Segment>> = HashMap::new();
     for w in &s.wires {
+        let points = w.points();
+        for (i, &p) in points.iter().enumerate() {
+            let end = i == 0 || i + 1 == points.len();
+            *arms.entry(p).or_default() += if end { 1 } else { 2 };
+        }
         let (a, b) = w.ends();
-        for p in [a, b] {
-            if s.wires
-                .iter()
-                .any(|o| o.id != w.id && o.segments().iter().any(|seg| seg.contains_interior(p)))
-            {
-                out.push(p);
+        attach.extend([a, b]);
+        for segment in w.segments() {
+            if segment.is_horizontal() {
+                rows.entry(segment.a().y).or_default().push(segment);
+            } else {
+                columns.entry(segment.a().x).or_default().push(segment);
             }
         }
     }
+    for p in s.components.iter().flat_map(|c| c.terminal_points()) {
+        *arms.entry(p).or_default() += 1;
+        attach.insert(p);
+    }
+    attach.extend(s.labels.iter().map(|l| l.anchor));
+    for p in attach {
+        let through = rows
+            .get(&p.y)
+            .into_iter()
+            .chain(columns.get(&p.x))
+            .flatten()
+            .filter(|segment| segment.contains_interior(p))
+            .count();
+        if through > 0 {
+            *arms.entry(p).or_default() += 2 * through;
+        }
+    }
+    let mut out: Vec<GridPoint> = arms
+        .into_iter()
+        .filter_map(|(p, count)| (count >= 3).then_some(p))
+        .collect();
+    out.sort_unstable();
     out
 }
 
@@ -1061,5 +1098,91 @@ mod tests {
         commit_wire(&mut doc, &[p(5, 5), p(5, 0)]);
         assert_eq!(doc.schematic.junctions, vec![p(5, 0)]);
         assert_eq!(implicit_junctions(&doc.schematic), vec![p(5, 0)]);
+    }
+
+    fn wired(paths: &[&[(i32, i32)]]) -> Schematic {
+        let mut s = Schematic::default();
+        for path in paths {
+            let points: Vec<GridPoint> = path.iter().map(|&(x, y)| p(x, y)).collect();
+            add_wire(&mut s, &points).unwrap();
+        }
+        s
+    }
+
+    /// A resistor whose terminals are at (-2, 0) and (2, 0).
+    fn resistor(s: &mut Schematic) {
+        place_component(s, ComponentKind::Resistor, p(0, 0), Orientation::default());
+    }
+
+    #[test]
+    fn three_or_more_wire_ends_at_one_point_get_a_dot() {
+        let three = wired(&[&[(0, 0), (5, 0)], &[(10, 0), (5, 0)], &[(5, 5), (5, 0)]]);
+        assert_eq!(implicit_junctions(&three), vec![p(5, 0)]);
+        let four = wired(&[
+            &[(0, 0), (5, 0)],
+            &[(10, 0), (5, 0)],
+            &[(5, 5), (5, 0)],
+            &[(5, -5), (5, 0)],
+        ]);
+        assert_eq!(implicit_junctions(&four), vec![p(5, 0)]);
+    }
+
+    #[test]
+    fn two_wires_on_a_terminal_get_a_dot() {
+        let mut s = wired(&[&[(2, 0), (6, 0)], &[(2, 0), (2, 4)]]);
+        resistor(&mut s);
+        assert_eq!(implicit_junctions(&s), vec![p(2, 0)]);
+    }
+
+    #[test]
+    fn a_wire_through_a_terminal_gets_a_dot() {
+        let mut s = wired(&[&[(2, -4), (2, 4)]]);
+        resistor(&mut s);
+        assert_eq!(implicit_junctions(&s), vec![p(2, 0)]);
+    }
+
+    #[test]
+    fn a_wire_ending_on_a_bend_gets_a_dot() {
+        let s = wired(&[&[(0, 0), (5, 0), (5, 5)], &[(10, 0), (5, 0)]]);
+        assert_eq!(implicit_junctions(&s), vec![p(5, 0)]);
+    }
+
+    #[test]
+    fn two_wires_bending_at_one_point_get_a_dot() {
+        let s = wired(&[&[(0, 0), (5, 0), (5, 5)], &[(10, 0), (5, 0), (5, -5)]]);
+        assert_eq!(implicit_junctions(&s), vec![p(5, 0)]);
+    }
+
+    #[test]
+    fn a_label_that_joins_a_crossing_gets_a_dot() {
+        let mut s = wired(&[&[(0, 0), (10, 0)], &[(5, -5), (5, 5)]]);
+        add_label(&mut s, p(5, 0), NodeName::new("a").unwrap());
+        assert_eq!(implicit_junctions(&s), vec![p(5, 0)]);
+    }
+
+    #[test]
+    fn joints_of_two_and_crossings_get_no_dot() {
+        let none: Vec<GridPoint> = Vec::new();
+        // a corner of one wire
+        assert_eq!(
+            implicit_junctions(&wired(&[&[(0, 0), (5, 0), (5, 5)]])),
+            none
+        );
+        // two ends that meet, in a line and at a right angle
+        let line = wired(&[&[(0, 0), (5, 0)], &[(10, 0), (5, 0)]]);
+        assert_eq!(implicit_junctions(&line), none);
+        let angle = wired(&[&[(0, 0), (5, 0)], &[(5, 5), (5, 0)]]);
+        assert_eq!(implicit_junctions(&angle), none);
+        // two wires that only cross
+        let cross = wired(&[&[(0, 0), (10, 0)], &[(5, -5), (5, 5)]]);
+        assert_eq!(implicit_junctions(&cross), none);
+        // a wire that turns over the middle of another does not connect to it
+        let turn = wired(&[&[(0, 0), (10, 0)], &[(0, 5), (5, 5), (5, 0), (8, 0)]]);
+        assert!(!implicit_junctions(&turn).contains(&p(5, 0)));
+        // one wire on a terminal, and a label on the middle of one wire
+        let mut s = wired(&[&[(2, 0), (6, 0)]]);
+        resistor(&mut s);
+        add_label(&mut s, p(4, 0), NodeName::new("a").unwrap());
+        assert_eq!(implicit_junctions(&s), none);
     }
 }

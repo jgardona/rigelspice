@@ -32,6 +32,7 @@ These are ignored while you type in a field or text block, and while the signal 
 | `Esc` | **Select** tool; finishes a wire |
 | `W` | **Wire** tool |
 | `L` | **Node Label** tool |
+| `P` | **Probe** tool |
 | `R` or `Ctrl+R` | rotate |
 | `M` | mirror |
 | `F` | fit the view to the circuit |

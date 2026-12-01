@@ -66,9 +66,20 @@ impl Names {
     }
 }
 
-/// The names of the signals that were taken out of one result set, each with the reason.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct HiddenSignals(HashMap<String, Reason>);
+/// The signals that were taken out of one result set: their names with the reason, and their
+/// data, which a probe can bring back (spec 015).
+///
+/// The data is moved out of the results, not copied, so it costs no memory beyond what the
+/// results held before.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct HiddenSignals {
+    /// Why each removed signal was removed, by normalized name.
+    reasons: HashMap<String, Reason>,
+    /// The removed vectors of each plot, by normalized name; the index is that of the plot.
+    withheld: Vec<HashMap<String, Vector>>,
+    /// Names, normalized, that a probe brought back: they are no longer refused.
+    revealed: HashSet<String>,
+}
 
 /// Why a signal is not offered.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -132,17 +143,23 @@ impl UnlabeledNodes {
     pub fn remove_from(&self, results: &mut ResultSet) -> HiddenSignals {
         let mut hidden = HiddenSignals::default();
         for plot in &mut results.plots {
-            let mut note = |vector: &Vector| {
-                let reason = self.reason(vector);
-                if let Some(reason) = reason {
-                    hidden.0.insert(normalized(&vector.name), reason);
-                }
-                reason.is_some()
-            };
-            if plot.is_operating_point() {
-                note(&plot.scale);
+            if plot.is_operating_point()
+                && let Some(reason) = self.reason(&plot.scale)
+            {
+                hidden.reasons.insert(normalized(&plot.scale.name), reason);
             }
-            plot.vectors.retain(|vector| !note(vector));
+            let mut withheld = HashMap::new();
+            let (gone, kept): (Vec<Vector>, Vec<Vector>) = std::mem::take(&mut plot.vectors)
+                .into_iter()
+                .partition(|vector| self.contains(vector));
+            plot.vectors = kept;
+            for vector in gone {
+                let reason = self.reason(&vector).unwrap_or(Reason::Inside);
+                let name = normalized(&vector.name);
+                hidden.reasons.insert(name.clone(), reason);
+                withheld.insert(name, vector);
+            }
+            hidden.withheld.push(withheld);
         }
         hidden
     }
@@ -156,9 +173,25 @@ impl HiddenSignals {
     }
 
     /// Why the signal `name`, as written in a math expression, was removed; `None` when it was
-    /// not. Spaces and letter case are ignored.
+    /// not, or when a probe brought it back. Spaces and letter case are ignored.
     pub fn reason(&self, name: &str) -> Option<Reason> {
-        self.0.get(&normalized(name)).copied()
+        let name = normalized(name);
+        if self.revealed.contains(&name) {
+            return None;
+        }
+        self.reasons.get(&name).copied()
+    }
+
+    /// The data of the removed signal `name` in the plot with index `plot`, whether or not it is
+    /// revealed; `None` when that plot never held it.
+    pub fn withheld(&self, plot: usize, name: &str) -> Option<&Vector> {
+        self.withheld.get(plot)?.get(&normalized(name))
+    }
+
+    /// Sets the signals that probes bring back: exactly these stop being refused, and no other.
+    /// Names that were not removed have no effect.
+    pub fn set_revealed<S: AsRef<str>>(&mut self, names: impl IntoIterator<Item = S>) {
+        self.revealed = names.into_iter().map(|n| normalized(n.as_ref())).collect();
     }
 }
 
@@ -337,6 +370,54 @@ mod tests {
         ] {
             assert!(!rules.contains(&v), "{} is hidden", v.name);
         }
+    }
+
+    /// Two plots, each with the unlabeled `v(n001)` and the labeled `v(Vin)`; the data of
+    /// `v(n001)` is `[5, 5]` in the first and `[7, 7]` in the second (spec 015, research R1).
+    fn two_plots() -> ResultSet {
+        let plot = |level: f64| PlotData {
+            name: "p".into(),
+            analysis: AnalysisKind::Transient,
+            scale: vector("time", Quantity::Time),
+            vectors: vec![
+                Vector {
+                    name: "v(n001)".into(),
+                    quantity: Quantity::Voltage,
+                    data: VectorData::Real(vec![level, level]),
+                },
+                voltage("v(Vin)"),
+            ],
+        };
+        ResultSet {
+            plots: vec![plot(5.0), plot(7.0)],
+        }
+    }
+
+    #[test]
+    fn removed_vectors_are_kept_with_their_samples() {
+        let mut results = two_plots();
+        let hidden = nodes("X1 a 0 s", &["n001"], &["Vin"]).remove_from(&mut results);
+        for (index, level) in [(0, 5.0), (1, 7.0)] {
+            assert!(results.plots[index].vector("v(n001)").is_none());
+            let kept = hidden.withheld(index, "V(N001)").expect("withheld");
+            assert_eq!(kept.data, VectorData::Real(vec![level, level]));
+        }
+        assert!(hidden.withheld(0, "v(vin)").is_none(), "a listed signal");
+        assert!(hidden.withheld(2, "v(n001)").is_none(), "no such plot");
+    }
+
+    #[test]
+    fn revealing_frees_the_named_signals_and_no_other() {
+        let mut results = two_plots();
+        let mut hidden = nodes("X1 a 0 s", &["n001"], &["Vin"]).remove_from(&mut results);
+        hidden.set_revealed(["v(N001)"]);
+        assert!(!hidden.contains("v(n001)"));
+        // The data stays available, and a signal that was never removed is not affected.
+        assert!(hidden.withheld(0, "v(n001)").is_some());
+        assert!(!hidden.contains("v(vin)"));
+        // Replacing the set refuses it again; nothing else was revealed.
+        hidden.set_revealed(Vec::<String>::new());
+        assert!(hidden.contains("v(n001)"));
     }
 
     #[test]

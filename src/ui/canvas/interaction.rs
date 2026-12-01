@@ -4,8 +4,8 @@ use std::collections::{HashMap, HashSet};
 use std::time::Duration;
 
 use eframe::egui::{
-    self, Align2, Color32, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, TextStyle,
-    Ui, Vec2, vec2,
+    self, Color32, Key, PointerButton, Pos2, Rect, Sense, Stroke, StrokeKind, TextStyle, Ui, Vec2,
+    vec2,
 };
 use rigelspice_core::document::Document;
 use rigelspice_core::geometry::{GridPoint, Orientation, Segment};
@@ -20,10 +20,11 @@ use rigelspice_core::schematic::{
     ComponentId, ComponentKind, LabelId, NodeName, Schematic, TextBlockId, TextOrigin, WireId,
 };
 
+use super::probe::{self, ProbeClick, ProbeMarker, ProbeMode, ProbeNote, ProbeTarget};
 use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
 use super::text::{self as canvas_text, ZoomMotion};
 use super::text_block::TextEditState;
-use super::{View, gv, painting_tools};
+use super::{View, gv, painting_tools, round_half_up};
 use crate::ui::modal;
 use crate::ui::painting::{self, FontMetrics, PaintingCache};
 
@@ -65,6 +66,8 @@ pub enum Tool {
     },
     /// Place node labels.
     Label,
+    /// Probe signals of the shown result (spec 015); stays active until Esc.
+    Probe(ProbeMode),
     /// Place paintings of one kind; stays active until Esc.
     Paint(Draft),
 }
@@ -146,6 +149,13 @@ pub struct CanvasState {
     pub painting_cache: PaintingCache,
     /// Whether the zoom is moving, which decides how text is drawn.
     zoom_motion: ZoomMotion,
+    /// Whether a differential probe waits for its second click; the application sets it, and
+    /// `Esc` then cancels that click and keeps the tool.
+    pub probe_pending: bool,
+    /// The probes to draw over the circuit; the application sets them before every frame.
+    pub probe_markers: Vec<ProbeMarker>,
+    /// Why the last click of the Probe tool added nothing, while it is worth telling.
+    pub probe_note: Option<ProbeNote>,
 }
 
 /// Wrapper giving [`Tool`] a default.
@@ -167,6 +177,10 @@ pub struct CanvasOutput {
     pub open_painting: Option<PaintingId>,
     /// Describe a new painting at this point in a dialog.
     pub new_painting: Option<(PaintingTool, PaintPoint)>,
+    /// A click of the Probe tool, for the application to resolve against the results.
+    pub probe_click: Option<ProbeClick>,
+    /// Forget the first click of a differential probe: `Esc`, or the mode changed.
+    pub probe_cancel: bool,
 }
 
 impl CanvasState {
@@ -349,6 +363,56 @@ pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
     None
 }
 
+/// What a click of the Probe tool at the fractional grid position `g` points at: a marker, a
+/// pin or the corner of a wire for a net, or the body of an element.
+fn resolve_probe(
+    s: &Schematic,
+    g: Vec2,
+    markers: &[ProbeMarker],
+    differential: bool,
+    pending: bool,
+) -> ProbeClick {
+    let snapped = GridPoint::new(round_half_up(g.x), round_half_up(g.y));
+    // A marker removes its probe, except while a difference is being made: there a click on a
+    // net that already has a marker is the click of the difference.
+    let marker = probe::marker_at(markers, g).filter(|_| !differential && !pending);
+    let target = if let Some(probe) = marker {
+        ProbeTarget::Marker(probe)
+    } else if (g - gv(snapped)).length() < 0.45 && terminal_at(s, snapped) {
+        ProbeTarget::Net(snapped)
+    } else {
+        match hit_test(s, g) {
+            Some(Item::Component(component)) => ProbeTarget::Element {
+                component,
+                at: snapped,
+            },
+            Some(Item::Junction(p)) => ProbeTarget::Net(p),
+            Some(Item::Label(id)) => s
+                .labels
+                .iter()
+                .find(|l| l.id == id)
+                .map_or(ProbeTarget::Nothing, |l| ProbeTarget::Net(l.anchor)),
+            Some(Item::Wire(id)) => s
+                .wires
+                .iter()
+                .find(|w| w.id == id)
+                .and_then(|w| {
+                    // The corner nearest to the click: the net is known by its corners.
+                    w.points()
+                        .iter()
+                        .copied()
+                        .min_by(|a, b| (gv(*a) - g).length().total_cmp(&(gv(*b) - g).length()))
+                })
+                .map_or(ProbeTarget::Nothing, ProbeTarget::Net),
+            _ => ProbeTarget::Nothing,
+        }
+    };
+    ProbeClick {
+        target,
+        differential,
+    }
+}
+
 /// Finds what a click at grid position `g` selects: a circuit item, or else the topmost
 /// painting.
 fn item_at(s: &Schematic, g: Vec2, metrics: &dyn TextMetrics) -> Option<Item> {
@@ -517,15 +581,25 @@ pub fn show(
     }
 
     if keyboard_free {
-        let (esc, w, l) = ui.input(|i| {
+        let (esc, w, l, p) = ui.input(|i| {
             (
                 i.key_pressed(Key::Escape),
                 i.key_pressed(Key::W) && i.modifiers.is_none(),
                 i.key_pressed(Key::L) && i.modifiers.is_none(),
+                i.key_pressed(Key::P) && i.modifiers.is_none(),
             )
         });
         if esc {
+            if matches!(state.tool.0, Tool::Probe(_)) && state.probe_pending {
+                // The first click of a difference is forgotten; the tool stays.
+                out.probe_cancel = true;
+            } else {
+                state.cancel_tool(doc);
+            }
+        }
+        if p {
             state.cancel_tool(doc);
+            state.tool = ToolState(Tool::Probe(ProbeMode::default()));
         }
         if w {
             state.cancel_tool(doc);
@@ -580,6 +654,32 @@ pub fn show(
                     text: String::new(),
                     error: None,
                 });
+            }
+        }
+        Tool::Probe(mode) => {
+            // A right-click on a marker, or on the line of a difference, removes its probe in
+            // either mode, even while a difference waits for its second click.
+            if response.clicked_by(PointerButton::Secondary)
+                && let Some(p) = pointer
+                && let Some(probe) =
+                    probe::marker_at(&state.probe_markers, state.view.to_grid(rect, p))
+            {
+                out.probe_click = Some(ProbeClick {
+                    target: ProbeTarget::Marker(probe),
+                    differential: false,
+                });
+            }
+            if response.clicked_by(PointerButton::Primary)
+                && let Some(p) = pointer
+            {
+                let g = state.view.to_grid(rect, p);
+                out.probe_click = Some(resolve_probe(
+                    &doc.schematic,
+                    g,
+                    &state.probe_markers,
+                    mode == ProbeMode::Differential || shift,
+                    state.probe_pending,
+                ));
             }
         }
         Tool::Paint(mut draft) => {
@@ -894,16 +994,46 @@ pub fn show(
             Some("Wire — click to add corners, double-click or Esc to finish".to_owned())
         }
         Tool::Label => Some("Label — click where the node label goes, Esc to stop".to_owned()),
+        Tool::Probe(mode) => Some(probe::hint(*mode, state.probe_pending).to_owned()),
         Tool::Paint(draft) => Some(painting_tools::hint(draft)),
     };
+    probe::draw(
+        &painter,
+        &state.view,
+        rect,
+        &state.probe_markers,
+        palette.background,
+        palette.text,
+        probe::font(ui),
+    );
+    if !matches!(state.tool.0, Tool::Probe(_)) {
+        state.probe_note = None;
+    }
+    if let Some(note) = &state.probe_note {
+        let age = note.since.elapsed();
+        if age >= probe::NOTE_TIME {
+            state.probe_note = None;
+        } else {
+            probe::draw_note(ui, &painter, rect, &note.text, palette.text);
+            ui.ctx().request_repaint_after(probe::NOTE_TIME - age);
+        }
+    }
+    if let Tool::Probe(mode) = &mut state.tool.0
+        && probe::mode_switch(ui, mode, rect)
+    {
+        out.probe_cancel = true;
+    }
     if let Some(hint) = hint {
-        painter.text(
-            rect.left_top() + vec2(8.0, 6.0),
-            Align2::LEFT_TOP,
-            hint,
-            TextStyle::Body.resolve(ui.style()),
-            palette.text,
+        // On a pill of the canvas color: a circuit that was moved under it must not hide it.
+        let galley =
+            painter.layout_no_wrap(hint, TextStyle::Body.resolve(ui.style()), palette.text);
+        let at = rect.left_top() + vec2(8.0, 6.0);
+        painter.rect_filled(
+            Rect::from_min_size(at, galley.size()).expand(4.0),
+            egui::CornerRadius::same(4),
+            palette.background.gamma_multiply(0.92),
         );
+        painter.galley(at, galley, palette.text);
     }
 
     super::text_block::show_editor(ui, state, doc, rect);

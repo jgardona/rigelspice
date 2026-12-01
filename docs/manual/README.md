@@ -1,6 +1,6 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.4.7. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.4.8. The **Help** menu shows the version you have installed.
 
 RigelSpice is a desktop program for drawing electronic circuits and simulating them with
 [ngspice](https://ngspice.sourceforge.io/). You draw the circuit, set component values, write the
@@ -30,6 +30,7 @@ measure.
 
 - [Simulation](simulation.md): running, checks, netlist and output log
 - [The plot pane](plot-pane.md): choosing signals, zooming and arranging plots
+- [Probing a circuit](probe.md): click a net or a part to plot its voltage or current
 - [Cursors and measurements](measurements.md)
 - [Math signals and spectrum](math-and-spectrum.md)
 - [Export](export.md): data and images

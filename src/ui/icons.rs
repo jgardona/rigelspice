@@ -29,6 +29,7 @@ pub fn draw(painter: &Painter, rect: Rect, item: PanelItem, color: Color32) {
         PanelItem::Tool(ToolKind::Select) => pointer(painter, rect, stroke),
         PanelItem::Tool(ToolKind::Wire) => wire(painter, rect, stroke),
         PanelItem::Tool(ToolKind::Label) => label(painter, rect, stroke),
+        PanelItem::Tool(ToolKind::Probe) => probe(painter, rect, stroke),
         PanelItem::Paint(tool) => painting(painter, rect, tool, stroke),
     }
 }
@@ -91,6 +92,36 @@ fn wire(painter: &Painter, rect: Rect, stroke: Stroke) {
     for p in at(rect, &[path[0], path[3]]) {
         painter.circle_filled(p, radius, stroke.color);
     }
+}
+
+/// A test probe: a slanted handle ending in a tip, over a small waveform (spec 015).
+fn probe(painter: &Painter, rect: Rect, stroke: Stroke) {
+    // The handle and the tip, from the upper right to the lower left.
+    outline(
+        painter,
+        rect,
+        &[(0.34, -0.34), (0.40, -0.28), (0.10, 0.02), (0.02, -0.06)],
+        stroke,
+    );
+    line(
+        painter,
+        rect,
+        &[(0.06, -0.02), (-0.14, 0.18), (-0.20, 0.24)],
+        stroke,
+    );
+    // The wave it touches.
+    line(
+        painter,
+        rect,
+        &[
+            (-0.38, 0.30),
+            (-0.28, 0.18),
+            (-0.18, 0.30),
+            (-0.08, 0.38),
+            (0.02, 0.30),
+        ],
+        stroke,
+    );
 }
 
 /// A tag with a pointed end.

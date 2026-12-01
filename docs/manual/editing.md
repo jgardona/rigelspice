@@ -37,6 +37,9 @@ Choose **Node Label** (key `L`), click a wire or terminal, type the name and pre
 name has no spaces, parentheses, `=` or commas. `0` and `gnd` are reserved: use a **Ground** for
 them. Two different names on one node are an error, reported when you run the simulation.
 
+To see the voltage of a node that has no label, you do not need to name it: click it with the
+**Probe** tool (key `P`) after a simulation. See [probing a circuit](probe.md).
+
 ## Selecting and changing
 
 With the **Select** tool:

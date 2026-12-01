@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use eframe::egui::Rect;
+use eframe::egui::{Color32, Rect};
 use egui_plot::PlotTransform;
 use rigelspice_core::measure::{Feature, Unavailable};
 use rigelspice_core::signal::selection::Selection;
@@ -94,6 +94,17 @@ pub struct PlotView {
     /// The signals that were taken out of the shown results: voltages of unlabeled nodes and
     /// currents inside subcircuits (spec 011).
     pub(super) hidden: HiddenSignals,
+    /// The signals that probes name, in the order the probes were made (spec 015).
+    pub probed: Vec<String>,
+    /// How often the probed signals changed, so that a table of values starts at its top again
+    /// when its first rows change.
+    pub(super) probed_changes: u64,
+    /// The signal whose trace is drawn thicker, because its probe is under the pointer or
+    /// selected on the drawing (spec 015).
+    pub emphasized: Option<String>,
+    /// The signal whose row of the signal list the pointer is over; the application reads it
+    /// every frame, to show where that signal sits on the drawing (spec 015).
+    pub list_hover: Option<String>,
     /// Per plot of the results, what its DC sweep sweeps, when known.
     pub(super) sweep_sources: Vec<Option<String>>,
     /// How signals of different units are arranged (spec 003, FR-024).
@@ -150,6 +161,10 @@ impl Default for PlotView {
             math: Vec::new(),
             math_dialog: None,
             hidden: HiddenSignals::default(),
+            probed: Vec::new(),
+            probed_changes: 0,
+            emphasized: None,
+            list_hover: None,
             sweep_sources: Vec::new(),
             layout: Layout::default(),
             right_view: RightView::default(),
@@ -246,6 +261,31 @@ impl PlotView {
     /// [`PlotView::on_new_results`].
     pub fn set_hidden(&mut self, hidden: HiddenSignals) {
         self.hidden = hidden;
+    }
+
+    /// The signals that were taken out of the shown results, with their data.
+    pub fn hidden(&self) -> &HiddenSignals {
+        &self.hidden
+    }
+
+    /// Tells the signal list which signals probes name, in the order of the probes.
+    pub fn set_probed(&mut self, names: Vec<String>) {
+        if self.probed != names {
+            self.probed_changes += 1;
+        }
+        self.probed = names;
+    }
+
+    /// Sets which removed signals probes bring back, so that math accepts exactly these.
+    pub fn set_revealed<S: AsRef<str>>(&mut self, names: impl IntoIterator<Item = S>) {
+        self.hidden.set_revealed(names);
+    }
+
+    /// The color of the trace of `signal` in the theme in use, when it is displayed.
+    pub fn trace_color(&self, signal: &str, dark_mode: bool) -> Option<Color32> {
+        self.selected
+            .slot(signal)
+            .map(|slot| super::palette::color(slot, dark_mode))
     }
 
     /// Shows the X range from `lo` to `hi`, in plot coordinates, from the next frame on. Nothing

@@ -22,19 +22,36 @@ const SWATCH: f32 = 12.0;
 /// Room kept between the list and the edges of the window.
 const MARGIN: f32 = 8.0;
 
-/// The signals that the list offers: those of `plot` and the math signals.
+/// The signals that the list offers: those of `plot` and the math signals. The signals that
+/// probes name come under their own group, in the order of the probes (spec 015).
 fn entries(view: &PlotView, plot: &PlotData) -> Vec<SignalEntry> {
+    let probed = |name: &str| view.probed.iter().any(|p| p.eq_ignore_ascii_case(name));
+    let group = |name: &str, other: SignalGroup| {
+        if probed(name) {
+            SignalGroup::Probed
+        } else {
+            other
+        }
+    };
     let results = plot.vectors.iter().map(|v| SignalEntry {
         name: v.name.clone(),
-        group: SignalGroup::from(&v.quantity),
+        group: group(&v.name, SignalGroup::from(&v.quantity)),
         available: true,
     });
     let math = view.math.iter().map(|m| SignalEntry {
         name: m.name.clone(),
-        group: SignalGroup::Math,
+        group: group(&m.name, SignalGroup::Math),
         available: m.available(plot),
     });
-    results.chain(math).collect()
+    let mut entries: Vec<SignalEntry> = results.chain(math).collect();
+    // Stable: only the probed entries move, to the order of their probes.
+    entries.sort_by_key(|e| {
+        view.probed
+            .iter()
+            .position(|p| p.eq_ignore_ascii_case(&e.name))
+            .unwrap_or(usize::MAX)
+    });
+    entries
 }
 
 /// What the list calls a signal.
@@ -206,6 +223,9 @@ fn signal_row(ui: &mut Ui, view: &mut PlotView, entry: &SignalEntry) {
             .inner;
         if cut {
             check = check.on_hover_text(label.as_ref());
+        }
+        if check.hovered() {
+            view.list_hover = Some(entry.name.clone());
         }
         ui.add_space((ui.available_width() - only).max(0.0));
         let alone = ui.button("Only");

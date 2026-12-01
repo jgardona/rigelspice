@@ -86,12 +86,8 @@ impl RigelApp {
     }
 
     fn export_data(&mut self, window: bool) {
-        let Some(output) = self.last_success.clone() else {
-            return;
-        };
-        let Some(plot) = output
-            .results
-            .as_ref()
+        let Some(plot) = self
+            .shown_results()
             .and_then(|r| r.plots.get(self.plot.plot_index))
         else {
             return;

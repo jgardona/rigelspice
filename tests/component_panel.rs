@@ -51,8 +51,8 @@ fn every_kind_is_offered_exactly_once() {
     let paintings = PanelGroup::Paintings.items().len();
     assert_eq!(
         items.len(),
-        ComponentKind::ALL.len() + 4 + paintings,
-        "plus 4 tools and the paintings"
+        ComponentKind::ALL.len() + 5 + paintings,
+        "plus 5 tools and the paintings"
     );
 }
 
@@ -79,9 +79,14 @@ fn groups_are_in_order_and_items_wrap_four_per_row() {
         .into_iter()
         .map(PanelItem::name)
         .collect();
-    assert_eq!(names, ["Select", "Wire", "Node Label", "Text Block"]);
+    assert_eq!(
+        names,
+        ["Select", "Wire", "Node Label", "Probe", "Text Block"]
+    );
     let tops: Vec<f32> = names.iter().map(|n| rect_of(&f, n).top()).collect();
-    assert!(tops.iter().all(|&y| y == tops[0]), "one row: {tops:?}");
+    // Four to a row: the fifth tool starts the next one.
+    assert!(tops[..4].iter().all(|&y| y == tops[0]), "one row: {tops:?}");
+    assert!(tops[4] > tops[0], "wraps: {tops:?}");
     assert!(rect_of(&f, "Resistor").top() > tops[0]);
 }
 
@@ -95,7 +100,7 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
         .filter(|g| *g != PanelGroup::Paintings)
         .flat_map(PanelGroup::items)
         .collect();
-    assert_eq!(items.len(), 33, "29 components and 4 tools (SC-001)");
+    assert_eq!(items.len(), 34, "29 components and 5 tools (SC-001)");
     for item in items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());

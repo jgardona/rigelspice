@@ -331,6 +331,8 @@ fn draw_pane(
         })
         .collect();
     let width = trace_width(ui.ctx().pixels_per_point());
+    // The trace of the probe under the pointer or selected on the drawing is drawn thicker.
+    let emphasized = view.emphasized.clone();
     // The area the widget is about to take, axes included.
     let widget = Rect::from_min_size(ui.cursor().min, vec2(frame.width, frame.height));
     // A refit shows everything and then asks for the X range again, which the zoom holds.
@@ -348,6 +350,14 @@ fn draw_pane(
             }
             for (name, lines, marked, color) in plotted {
                 // One line per run, all under the same name and so one legend entry.
+                let width = if emphasized
+                    .as_deref()
+                    .is_some_and(|e| e.eq_ignore_ascii_case(&name))
+                {
+                    width * 2.5
+                } else {
+                    width
+                };
                 for points in lines {
                     // No band: for dense data the library would otherwise fill one-point-wide
                     // buckets instead of stroking the line, which breaks steep edges into bright

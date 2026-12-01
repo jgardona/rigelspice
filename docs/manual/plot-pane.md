@@ -26,7 +26,7 @@ The **Signals** button says how many signals are shown out of those available. I
 - **Show listed** shows every signal in the filtered list; **Hide all** hides everything.
 - **Only** shows that signal alone.
 
-Signals are grouped as **Voltages**, **Currents**, **Other** and **Math**. Up to ten shown signals
+Signals are grouped as **Probed**, **Voltages**, **Currents**, **Other** and **Math**. Up to ten shown signals
 always have different colors, and a signal keeps its color while it is shown. Press `Esc` or click
 outside to close the list.
 
@@ -43,7 +43,11 @@ The list holds what you named or calculated:
 
 Voltages of nodes without a label, which have generated names such as `n001`, are not listed.
 Neither are the voltages and currents inside subcircuits and devices, such as those inside an
-op-amp. To see the voltage of a node, give it a label and run the simulation again.
+op-amp. To see the voltage of a node without a label, click it with the **Probe** tool: no label
+and no new simulation are needed. See [probing a circuit](probe.md). Or give the node a label and
+run the simulation again.
+
+The signals that you probe are listed in their own group, **Probed**, at the top of the list.
 
 This holds for every analysis. The table of an operating point leaves out the same signals.
 

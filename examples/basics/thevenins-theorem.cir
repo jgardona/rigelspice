@@ -1,0 +1,117 @@
+Thevenin's theorem
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[27,25],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[28,12],"c":"R10","mir":false,"rot":180}
+*@rigel {"at":[69,38],"c":"R11","mir":false,"rot":90}
+*@rigel {"at":[58,27],"c":"R12","mir":false,"rot":0}
+*@rigel {"at":[19,21],"c":"R13","mir":false,"rot":90}
+*@rigel {"at":[33,64],"c":"R14","mir":false,"rot":180}
+*@rigel {"at":[36,29],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[45,33],"c":"R3","mir":false,"rot":0}
+*@rigel {"at":[41,22],"c":"R4","mir":false,"rot":0}
+*@rigel {"at":[49,18],"c":"R5","mir":false,"rot":90}
+*@rigel {"at":[44,50],"c":"R6","mir":false,"rot":0}
+*@rigel {"at":[16,44],"c":"R7","mir":false,"rot":90}
+*@rigel {"at":[69,26],"c":"R8","mir":false,"rot":0}
+*@rigel {"at":[58,44],"c":"R9","mir":false,"rot":0}
+*@rigel {"at":[56,22],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[43,3],"c":"V10","mir":false,"rot":90}
+*@rigel {"at":[42,56],"c":"V11","mir":false,"rot":90}
+*@rigel {"at":[53,36],"c":"V2","mir":false,"rot":180}
+*@rigel {"at":[20,34],"c":"V3","mir":false,"rot":180}
+*@rigel {"at":[44,12],"c":"V4","mir":false,"rot":270}
+*@rigel {"at":[37,42],"c":"V5","mir":false,"rot":180}
+*@rigel {"at":[27,17],"c":"V6","mir":false,"rot":90}
+*@rigel {"at":[24,48],"c":"V7","mir":false,"rot":90}
+*@rigel {"at":[57,48],"c":"V8","mir":false,"rot":0}
+*@rigel {"at":[54,64],"c":"V9","mir":false,"rot":90}
+*@rigel {"at":[75,32],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[64,64],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[11,48],[11,3]]}
+*@rigel {"w":[[75,3],[75,32]]}
+*@rigel {"w":[[21,64],[21,56]]}
+*@rigel {"w":[[64,56],[64,64]]}
+*@rigel {"w":[[53,38],[53,43]]}
+*@rigel {"w":[[53,34],[53,29]]}
+*@rigel {"w":[[37,44],[37,48]]}
+*@rigel {"w":[[37,40],[37,37]]}
+*@rigel {"w":[[26,48],[37,48]]}
+*@rigel {"w":[[22,48],[11,48]]}
+*@rigel {"w":[[19,19],[19,17]]}
+*@rigel {"w":[[19,23],[19,29]]}
+*@rigel {"w":[[35,64],[45,64]]}
+*@rigel {"w":[[31,64],[21,64]]}
+*@rigel {"w":[[56,64],[64,64]]}
+*@rigel {"w":[[52,64],[45,64]]}
+*@rigel {"w":[[45,3],[75,3]]}
+*@rigel {"w":[[41,3],[11,3]]}
+*@rigel {"w":[[44,56],[64,56]]}
+*@rigel {"w":[[40,56],[21,56]]}
+*@rigel {"w":[[69,36],[69,32],[75,32]]}
+*@rigel {"w":[[71,26],[75,26]]}
+*@rigel {"w":[[20,32],[20,29],[19,29]]}
+*@rigel {"w":[[25,25],[19,25]]}
+*@rigel {"w":[[29,17],[29,25]]}
+*@rigel {"w":[[36,27],[36,22],[39,22]]}
+*@rigel {"w":[[29,22],[36,22]]}
+*@rigel {"w":[[36,31],[36,37],[37,37]]}
+*@rigel {"w":[[43,33],[36,33]]}
+*@rigel {"w":[[47,33],[53,33]]}
+*@rigel {"w":[[56,27],[53,27],[53,29]]}
+*@rigel {"w":[[43,22],[49,22],[49,20]]}
+*@rigel {"w":[[54,22],[49,22]]}
+*@rigel {"w":[[46,12],[49,12],[49,16]]}
+*@rigel {"w":[[58,22],[60,22],[60,27]]}
+*@rigel {"w":[[67,26],[60,26]]}
+*@rigel {"w":[[56,44],[53,44],[53,43]]}
+*@rigel {"w":[[16,42],[16,36],[20,36]]}
+*@rigel {"w":[[30,12],[42,12]]}
+*@rigel {"w":[[46,50],[57,50]]}
+*@rigel {"w":[[16,46],[16,48]]}
+*@rigel {"w":[[57,46],[60,46],[60,44]]}
+*@rigel {"w":[[69,40],[69,44],[60,44]]}
+*@rigel {"w":[[25,17],[19,17]]}
+*@rigel {"w":[[26,12],[24,12],[24,17]]}
+*@rigel {"w":[[42,50],[37,50],[37,48]]}
+*@rigel {"j":[36,22]}
+*@rigel {"j":[37,48]}
+*@rigel {"j":[49,22]}
+*@rigel {"j":[60,44]}
+*@rigel {"j":[64,64]}
+*@rigel {"j":[75,32]}
+R1 n008 n005 100
+R2 n005 n010 100
+R3 n010 n009 200
+R4 n005 n006 100
+R5 n004 n006 100
+R6 n014 n015 200
+R7 n011 n001 400
+R8 n007 0 100
+R9 n012 n013 100
+R10 n003 n002 1k
+R11 0 n013 100
+R12 n009 n007 100
+R13 n002 n008 100
+R14 n017 n016 117.784267
+V1 n007 n006 DC 5
+V2 n012 n009 DC 5
+V3 n011 n008 DC 5
+V4 n003 n004 DC 5
+V5 n014 n010 DC 5
+V6 n005 n002 DC 5
+V7 n014 n001 DC 2
+V8 n013 n015 DC 5
+V9 0 n017 DC 2.80758
+V10 0 n001 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+V11 0 n016 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+*@rigel {"at":[11,71],"text_begin":1}
+.control
+  tran 50u 0.05 0 50u uic
+  let inetwork = i(V10)
+  let iequivalent = i(V11)
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[110,-196],"p":"text","size":18,"text":"Thevenin's theorem"}
+*@rigel {"at":[110,-160],"p":"text","text":"Thevenin's theorem: seen from two terminals, any network of sources and\nresistors acts as one voltage source in series with one resistor. The large\nnetwork and its equivalent, 2.81 V with 118 ohm, are each driven by the same\n40 Hz source. In the transient plot display i(inetwork) and i(iequivalent):\nthe two source currents lie on each other."}
+.end

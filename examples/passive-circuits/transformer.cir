@@ -1,0 +1,59 @@
+Transformer
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[62,27],"c":"E1","mir":false,"rot":0}
+*@rigel {"at":[48,27],"c":"F1","mir":true,"rot":0}
+*@rigel {"at":[37,24],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[40,28],"c":"L2","mir":false,"rot":90}
+*@rigel {"at":[28,18],"c":"R1","mir":false,"rot":180}
+*@rigel {"at":[92,26],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[22,26],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[22,34],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[80,34],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[80,29],[80,34]]}
+*@rigel {"w":[[34,24],[34,18]]}
+*@rigel {"w":[[34,30],[34,34]]}
+*@rigel {"w":[[22,34],[34,34]]}
+*@rigel {"w":[[80,34],[92,34]]}
+*@rigel {"w":[[80,18],[92,18]]}
+*@rigel {"w":[[80,24],[80,18]]}
+*@rigel {"w":[[22,24],[22,18]]}
+*@rigel {"w":[[22,28],[22,34]]}
+*@rigel {"w":[[35,24],[34,24]]}
+*@rigel {"w":[[39,24],[40,24]]}
+*@rigel {"w":[[30,18],[34,18]]}
+*@rigel {"w":[[26,18],[22,18]]}
+*@rigel {"w":[[92,24],[92,18]]}
+*@rigel {"w":[[92,28],[92,34]]}
+*@rigel {"w":[[50,25],[50,24],[64,24],[64,25]]}
+*@rigel {"w":[[40,26],[40,24]]}
+*@rigel {"w":[[46,25],[40,25]]}
+*@rigel {"w":[[60,25],[60,23],[46,23],[46,25]]}
+*@rigel {"w":[[40,30],[34,30]]}
+*@rigel {"w":[[46,29],[46,30],[40,30]]}
+*@rigel {"w":[[60,29],[64,29]]}
+*@rigel {"w":[[64,29],[80,29]]}
+*@rigel {"w":[[50,29],[50,30],[79,30],[79,24],[80,24]]}
+*@rigel {"j":[22,34]}
+*@rigel {"j":[40,30]}
+*@rigel {"j":[46,25]}
+*@rigel {"j":[64,29]}
+*@rigel {"j":[80,34]}
+*@rigel {"at":[24,18],"l":"in"}
+*@rigel {"at":[92,18],"l":"sec"}
+R1 n001 in 100m
+R2 sec 0 1k
+L1 n001 n002 199.9m
+L2 n002 0 99.8001
+V1 in 0 DC 0 AC 1 0 SIN(0 10 60 0 0 0)
+E1 n003 0 n002 0 1.001001
+F1 n002 0 V_F1 1.001001
+V_F1 n003 sec DC 0
+*@rigel {"at":[20,41],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[200,-2],"p":"text","size":18,"text":"Transformer"}
+*@rigel {"at":[200,34],"p":"text","text":"A transformer with a turns ratio of 1, 100 H and coupling 0.999 passes a\n60 Hz sine of 10 V to a 1 kohm load.\nIn the transient plot display v(in) and v(sec)."}
+.end

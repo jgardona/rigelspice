@@ -1,0 +1,36 @@
+Potentiometer
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[33,40],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[47,40],"c":"R2","mir":false,"rot":0}
+*@rigel {"at":[26,30],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[54,30],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[26,40],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[40,28],[40,20]]}
+*@rigel {"w":[[40,20],[26,20]]}
+*@rigel {"w":[[40,20],[54,20]]}
+*@rigel {"w":[[40,40],[40,28]]}
+*@rigel {"w":[[26,28],[26,20]]}
+*@rigel {"w":[[26,32],[26,40]]}
+*@rigel {"w":[[54,28],[54,20]]}
+*@rigel {"w":[[54,32],[54,40]]}
+*@rigel {"w":[[31,40],[26,40]]}
+*@rigel {"w":[[35,40],[40,40]]}
+*@rigel {"w":[[45,40],[40,40]]}
+*@rigel {"w":[[49,40],[54,40]]}
+*@rigel {"j":[26,40]}
+*@rigel {"j":[40,20]}
+*@rigel {"j":[40,40]}
+*@rigel {"at":[26,20],"l":"wiper"}
+R1 0 wiper 500
+R2 wiper n001 500
+V1 wiper 0 DC 5
+V2 wiper n001 DC 5
+*@rigel {"at":[24,47],"text_begin":1}
+.control
+  op
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[240,70],"p":"text","size":18,"text":"Potentiometer"}
+*@rigel {"at":[240,106],"p":"text","text":"Two 5 V sources feed a 1 kohm potentiometer, drawn as its two halves, from\nthe two ends. In the operating point read v(wiper) and the source currents."}
+.end

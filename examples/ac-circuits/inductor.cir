@@ -1,0 +1,28 @@
+Inductor on alternating current
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,21],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[32,10],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[22,21],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[22,32],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[22,32],[42,32]]}
+*@rigel {"w":[[22,19],[22,10]]}
+*@rigel {"w":[[22,23],[22,32]]}
+*@rigel {"w":[[30,10],[22,10]]}
+*@rigel {"w":[[34,10],[42,10]]}
+*@rigel {"w":[[42,19],[42,10]]}
+*@rigel {"w":[[42,23],[42,32]]}
+*@rigel {"j":[22,32]}
+*@rigel {"at":[28,10],"l":"in"}
+*@rigel {"at":[34,10],"l":"out"}
+R1 in out 180
+L1 out 0 1 ic=-2.90094410564m
+V1 in 0 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+*@rigel {"at":[20,39],"text_begin":1}
+.control
+  tran 20u 0.1 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[200,-82],"p":"text","size":18,"text":"Inductor on alternating current"}
+*@rigel {"at":[200,-46],"p":"text","text":"A 40 Hz sine of 5 V drives 1 H through 180 ohm. The inductor voltage is\nsmaller than the source voltage and leads it, and the current lags.\nIn the transient plot display v(in) and v(out)."}
+.end

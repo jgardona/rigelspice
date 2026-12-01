@@ -1,0 +1,69 @@
+3-way light switches
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[62,25],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[19,22],"c":"S1","mir":false,"rot":0}
+*@rigel {"at":[19,30],"c":"S2","mir":false,"rot":0}
+*@rigel {"at":[47,30],"c":"S3","mir":true,"rot":0}
+*@rigel {"at":[47,22],"c":"S4","mir":true,"rot":0}
+*@rigel {"at":[4,25],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[6,48],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[56,48],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[6,52],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[56,52],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[4,10],[14,10]]}
+*@rigel {"w":[[52,10],[62,10]]}
+*@rigel {"w":[[14,10],[14,26]]}
+*@rigel {"w":[[52,10],[52,26]]}
+*@rigel {"w":[[24,24],[42,24]]}
+*@rigel {"w":[[42,28],[24,28]]}
+*@rigel {"w":[[4,40],[62,40]]}
+*@rigel {"w":[[6,50],[6,52]]}
+*@rigel {"w":[[56,50],[56,52]]}
+*@rigel {"w":[[4,23],[4,10]]}
+*@rigel {"w":[[4,27],[4,40]]}
+*@rigel {"w":[[62,23],[62,10]]}
+*@rigel {"w":[[62,27],[62,40]]}
+*@rigel {"w":[[45,24],[45,27],[50,27],[50,32],[49,32]]}
+*@rigel {"w":[[56,46],[56,32],[50,32]]}
+*@rigel {"w":[[6,46],[21,46],[21,32]]}
+*@rigel {"w":[[17,24],[16,24],[16,33],[21,33]]}
+*@rigel {"w":[[17,32],[17,40]]}
+*@rigel {"w":[[21,24],[22,24],[22,40]]}
+*@rigel {"w":[[45,32],[45,40]]}
+*@rigel {"w":[[49,24],[51,24],[51,27],[62,27]]}
+*@rigel {"w":[[56,50],[53,50],[53,40]]}
+*@rigel {"w":[[17,22],[14,22]]}
+*@rigel {"w":[[17,30],[14,30],[14,26]]}
+*@rigel {"w":[[49,22],[52,22]]}
+*@rigel {"w":[[49,30],[52,30],[52,26]]}
+*@rigel {"w":[[21,22],[24,22],[24,24]]}
+*@rigel {"w":[[45,22],[42,22],[42,24]]}
+*@rigel {"w":[[21,30],[24,30],[24,28]]}
+*@rigel {"w":[[45,30],[42,30],[42,28]]}
+*@rigel {"j":[50,32]}
+*@rigel {"j":[56,50]}
+*@rigel {"j":[62,27]}
+*@rigel {"at":[62,10],"l":"load"}
+*@rigel {"at":[6,46],"l":"click2"}
+*@rigel {"at":[56,46],"l":"click4"}
+R1 load 0 150
+V1 n001 0 DC 0 AC 1 0 SIN(0 169.705627485 60 0 0 0)
+V2 click2 0 PULSE(0 1 50m 1u 1u 1k 2k)
+V3 click4 0 PULSE(1 0 100m 1u 1u 1k 2k)
+S1 n001 n002 click2 0 sw_S1 OFF
+S2 n001 n003 0 click2 sw_S2 ON
+S3 load n003 click4 0 sw_S3 ON
+S4 load n002 0 click4 sw_S4 OFF
+.model sw_S1 SW VT=0.5 VH=0 RON=1m ROFF=1g
+.model sw_S2 SW VT=-0.5 VH=0 RON=1m ROFF=1g
+.model sw_S3 SW VT=0.5 VH=0 RON=1m ROFF=1g
+.model sw_S4 SW VT=-0.5 VH=0 RON=1m ROFF=1g
+*@rigel {"at":[2,59],"text_begin":1}
+.control
+  tran 50u 0.15 0 50u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[20,-52],"p":"text","size":18,"text":"3-way light switches"}
+*@rigel {"at":[20,-16],"p":"text","text":"Two selector switches share two wires, so that either one turns the lamp\n(150 ohm) off and on. The first is clicked at 50 ms and the second at\n100 ms. In the transient plot display v(load): on, off, on again."}
+.end

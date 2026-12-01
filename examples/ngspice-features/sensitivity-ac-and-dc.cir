@@ -62,5 +62,4 @@ V1 n001 0 DC 5 AC 5 0 SIN(5 0 1k 0 0 0)
 *@rigel {"at":[40,10],"p":"text","text":"This is example of sensitivity analysis (DC and AC) usage \nwith Ngspice. It simulates an influence of resistor tolerance \non divider output voltage"}
 *@rigel {"at":[40,-154],"p":"text","size":18,"text":"Sensitivity of a voltage divider"}
 *@rigel {"at":[40,-118],"p":"text","text":"How the voltage of node dv depends on each part.\nThe AC sensitivity plot shows it against frequency (display v(r1), v(r2) and v(c1)).\nThe plot of the DC sensitivity shows sens_{_}r1 and sens_{_}r2 against R1."}
-*@rigel {"at":[40,-34],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/NGspice features/sensitivityACandDC.sch"}
 .end

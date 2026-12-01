@@ -100,5 +100,4 @@ Rout int out r=1m
 *@rigel {"at":[420,520],"p":"text","text":"OpAmp gyrator fakes:\ninductance = C1*R1*R2*R4/R3\nresistance = 0.5*R2*R4/R3/OpAmpGain"}
 *@rigel {"at":[70,-50],"p":"text","size":18,"text":"50 Hz notch filter"}
 *@rigel {"at":[70,-14],"p":"text","text":"Two op-amps act as a large inductor that resonates with C2 near 50 Hz.\nRun the AC analysis and display gain, in dB."}
-*@rigel {"at":[70,46],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Active Filters/notch.sch"}
 .end

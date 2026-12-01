@@ -101,5 +101,4 @@ QT1 out n002 n003 QMOD_T1
 *@rigel {"at":[620,60],"p":"text","text":"Classical design of selective voltage amplifier:\n- common-emitter circuit\n- bias control with voltage divider R1, R2\n- bias stabilisation with negative current\n  feedback R3\n- use C2 to prevent R3 from decreasing gain\n- filtering with high Q resonance C1/L1/R4 load"}
 *@rigel {"at":[-30,-80],"p":"text","size":18,"text":"Selective voltage amplifier"}
 *@rigel {"at":[-30,-44],"p":"text","text":"A common-emitter amplifier tuned by a parallel resonant circuit.\nRun the AC analysis and display gain_{_}db and phase."}
-*@rigel {"at":[-30,16],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/selective_{_}amp.sch"}
 .end

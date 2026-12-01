@@ -1,5 +1,6 @@
-//! Feature 009: the example circuits keep the rules of
-//! specs/009-qucs-ngspice-examples/contracts/examples.md. No simulator is needed.
+//! Features 009 and 014: the example circuits keep the rules of
+//! specs/009-qucs-ngspice-examples/contracts/examples.md, as changed by
+//! specs/014-prometheuscs-examples/contracts/examples.md. No simulator is needed.
 
 mod common;
 #[path = "common/example_rules.rs"]
@@ -9,8 +10,10 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::PathBuf;
 
-use common::TempDir;
-use example_rules::{SOURCES, check_examples, check_index, examples, files, repository_examples};
+use common::{TempDir, data_text};
+use example_rules::{
+    Pins, SCHEMATICS, check_examples, check_index, examples, files, repository_examples,
+};
 use rigelspice_core::document::Document;
 use rigelspice_core::document::io::{load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation};
@@ -167,11 +170,6 @@ fn valid(script: &str) -> Schematic {
         -100,
         "A divider. Look at the voltage of the source.",
     );
-    text(
-        &mut s,
-        -80,
-        "Source: Qucs-S examples/ngspice/Devices/divider.sch",
-    );
     s
 }
 
@@ -225,25 +223,14 @@ fn a_missing_wire_breaks_e3() {
 }
 
 #[test]
-fn a_missing_source_line_breaks_e4() {
-    let mut s = valid(SCRIPT);
-    s.paintings.pop();
-    assert_breaks(&saved(s), "E4");
-}
-
-#[test]
-fn a_source_with_underscores_is_written_with_literal_ones() {
-    let mut s = valid(SCRIPT);
-    s.paintings.pop();
-    text(
-        &mut s,
-        -80,
-        "Source: Qucs-S examples/ngspice/Devices/a_{_}divider.sch",
-    );
-    assert_eq!(
-        example_rules::source_of(&s).as_deref(),
-        Some("Devices/a_divider.sch")
-    );
+fn a_drawing_that_names_another_program_breaks_e4() {
+    for name in ["Qucs", "qucs_{_}s", "CircuitJS1", "PrometheusCS"] {
+        let mut s = valid(SCRIPT);
+        text(&mut s, -60, &format!("Taken from {name}."));
+        assert_breaks(&saved(s), "E4");
+    }
+    let script = format!("* as in QUCS\n{SCRIPT}");
+    assert_breaks(&saved(valid(&script)), "E4");
 }
 
 #[test]
@@ -319,37 +306,61 @@ fn a_foreign_file_in_the_folder_is_reported() {
 
 // ---------------------------------------------------------------- the index
 
+fn repository_pins() -> Pins {
+    Pins::parse(&data_text("examples/sources.json")).expect("sources.json")
+}
+
 #[test]
 fn the_index_lists_every_example_and_explains_every_omission() {
-    let failures = check_index(&repository_examples());
+    let failures = check_index(&repository_examples(), &repository_pins());
     assert!(failures.is_empty(), "\n{}", failures.join("\n"));
 }
 
+/// The rows and pins of a folder with one example and every other schematic left out.
+#[derive(Clone)]
+struct Index {
+    ported: Vec<String>,
+    omitted: Vec<String>,
+    pins: Pins,
+}
+
 /// The failures for a folder with one example and an index changed by `change`.
-fn index_failures(
-    change: impl Fn(Vec<String>, Vec<String>) -> (Vec<String>, Vec<String>),
-) -> Vec<String> {
+fn index_failures(change: impl Fn(&mut Index)) -> Vec<String> {
     let dir = TempDir::new("index");
     let folder = dir.path().join("devices");
     fs::create_dir_all(&folder).expect("folder");
     fs::write(folder.join("divider.cir"), saved(valid(SCRIPT))).expect("write");
-    let ported = vec![
-        "| Devices | [divider.cir](devices/divider.cir) | A divider | Transient | \
-         `Devices/divider.sch` | None |"
-            .to_owned(),
-    ];
-    let omitted = (1..SOURCES)
-        .map(|i| format!("| `Devices/other{i}.sch` | Missing part: relay |"))
+    let others: Vec<String> = (1..SCHEMATICS)
+        .map(|i| format!("Devices/other{i}.sch"))
         .collect();
-    let (ported, omitted) = change(ported, omitted);
-    let index = format!(
+    let mut index = Index {
+        ported: vec![
+            "| Devices | [divider.cir](devices/divider.cir) | A divider | Transient | \
+             `Devices/divider.sch` | None |"
+                .to_owned(),
+        ],
+        omitted: others
+            .iter()
+            .map(|source| format!("| `{source}` | Missing part: relay |"))
+            .collect(),
+        pins: Pins {
+            ported: [(
+                "devices/divider.cir".to_owned(),
+                "Devices/divider.sch".to_owned(),
+            )]
+            .into(),
+            not_ported: others,
+        },
+    };
+    change(&mut index);
+    let text = format!(
         "# Examples\n\n## Ported\n\n| a | b | c | d | e | f |\n|-|-|-|-|-|-|\n{}\n\n\
          ## Not ported\n\n| a | b |\n|-|-|\n{}\n",
-        ported.join("\n"),
-        omitted.join("\n")
+        index.ported.join("\n"),
+        index.omitted.join("\n")
     );
-    fs::write(dir.path().join("README.md"), index).expect("write the index");
-    check_index(dir.path())
+    fs::write(dir.path().join("README.md"), text).expect("write the index");
+    check_index(dir.path(), &index.pins)
 }
 
 #[track_caller]
@@ -362,46 +373,78 @@ fn assert_index_breaks(failures: Vec<String>, rule: &str, about: &str) {
     );
 }
 
+/// Adds a source without an example to the rows and to the pins.
+fn omit(index: &mut Index, source: &str) {
+    index
+        .omitted
+        .push(format!("| `{source}` | Missing part: relay |"));
+    index.pins.not_ported.push(source.to_owned());
+}
+
 #[test]
 fn a_complete_index_breaks_nothing() {
-    assert_eq!(index_failures(|p, o| (p, o)), Vec::<String>::new());
+    assert_eq!(index_failures(|_| ()), Vec::<String>::new());
+    let with_a_circuit = index_failures(|i| omit(i, "circuits/neon.txt"));
+    assert_eq!(with_a_circuit, Vec::<String>::new());
 }
 
 #[test]
 fn an_unlisted_doubled_or_missing_file_breaks_i1() {
-    let unlisted = index_failures(|_, mut o| {
-        o.push("| `Devices/divider.sch` | License: unclear |".to_owned());
-        (Vec::new(), o)
+    let unlisted = index_failures(|i| {
+        i.ported.clear();
+        i.omitted
+            .push("| `Devices/divider.sch` | License: unclear |".to_owned());
     });
     assert_index_breaks(unlisted, "I1", "devices/divider.cir");
-    let doubled = index_failures(|p, o| ([p.clone(), p].concat(), o));
+    let doubled = index_failures(|i| i.ported.push(i.ported[0].clone()));
     assert_index_breaks(doubled, "I1", "devices/divider.cir");
-    let missing = index_failures(|p, o| {
-        let moved = p[0].replace("devices/divider.cir)", "devices/gone.cir)");
-        (vec![moved], o)
+    let missing = index_failures(|i| {
+        i.ported[0] = i.ported[0].replace("devices/divider.cir)", "devices/gone.cir)");
     });
     assert_index_breaks(missing, "I1", "devices/gone.cir");
 }
 
 #[test]
-fn a_source_left_out_or_listed_twice_breaks_i2() {
-    let left_out = index_failures(|p, mut o| {
-        o.pop();
-        (p, o)
+fn a_source_without_a_row_or_a_pin_breaks_i2() {
+    let no_row = index_failures(|i| {
+        i.omitted.pop();
     });
-    assert_index_breaks(left_out, "I2", "README.md");
-    let twice = index_failures(|p, mut o| {
-        o[0] = o[1].clone();
-        (p, o)
+    assert_index_breaks(no_row, "I2", "pinned but has no row");
+    let no_pin = index_failures(|i| {
+        i.pins.not_ported.pop();
     });
-    assert_index_breaks(twice, "I2", "README.md");
+    assert_index_breaks(no_pin, "I2", "is not pinned");
 }
 
 #[test]
-fn a_row_naming_another_source_breaks_i3() {
-    let other = index_failures(|p, o| {
-        let row = p[0].replace("Devices/divider.sch", "Devices/else.sch");
-        (vec![row], o)
+fn a_source_listed_or_pinned_twice_breaks_i2() {
+    let listed = index_failures(|i| i.omitted.push(i.omitted[0].clone()));
+    assert_index_breaks(listed, "I2", "has two rows");
+    let pinned = index_failures(|i| i.pins.not_ported.push("Devices/divider.sch".to_owned()));
+    assert_index_breaks(pinned, "I2", "is pinned twice");
+}
+
+#[test]
+fn a_schematic_missing_from_rows_and_pins_breaks_i2() {
+    let failures = index_failures(|i| {
+        i.omitted.pop();
+        i.pins.not_ported.pop();
+    });
+    assert_index_breaks(failures, "I2", "108 Qucs-S schematics");
+}
+
+#[test]
+fn a_source_of_an_unknown_form_breaks_i2() {
+    for source in ["circuits/.txt", "circuits/a/b.txt", "neon.txt", ".sch"] {
+        let failures = index_failures(|i| omit(i, source));
+        assert_index_breaks(failures, "I2", "is not a source");
+    }
+}
+
+#[test]
+fn a_row_naming_another_source_than_its_pin_breaks_i3() {
+    let other = index_failures(|i| {
+        i.ported[0] = i.ported[0].replace("Devices/divider.sch", "Devices/else.sch");
     });
     assert_index_breaks(other, "I3", "devices/divider.cir");
 }
@@ -409,11 +452,22 @@ fn a_row_naming_another_source_breaks_i3() {
 #[test]
 fn an_omission_without_an_accepted_reason_breaks_i4() {
     for reason in ["Too hard", "Missing part:", ""] {
-        let failures = index_failures(|p, mut o| {
-            o[0] = format!("| `Devices/other1.sch` | {reason} |");
-            (p, o)
+        let failures = index_failures(|i| {
+            i.omitted[0] = format!("| `Devices/other1.sch` | {reason} |");
         });
         assert_index_breaks(failures, "I4", "Devices/other1.sch");
+    }
+}
+
+#[test]
+fn pins_that_are_not_the_expected_json_are_refused() {
+    for text in [
+        "",
+        "{}",
+        "{\"ported\": {}, \"not_ported\": [1]}",
+        "{\"ported\": [], \"not_ported\": []}",
+    ] {
+        assert!(Pins::parse(text).is_err(), "{text}");
     }
 }
 
@@ -464,12 +518,16 @@ fn an_added_file_is_reported() {
         dir.path().join("devices/extra.cir"),
     )
     .expect("copy");
-    assert_index_breaks(check_index(dir.path()), "I1", "devices/extra.cir");
+    assert_index_breaks(
+        check_index(dir.path(), &repository_pins()),
+        "I1",
+        "devices/extra.cir",
+    );
 }
 
 #[test]
 fn a_deleted_file_is_reported() {
     let dir = copy_of_the_examples();
     fs::remove_file(dir.path().join(SAMPLE)).expect("delete");
-    assert_index_breaks(check_index(dir.path()), "I1", SAMPLE);
+    assert_index_breaks(check_index(dir.path(), &repository_pins()), "I1", SAMPLE);
 }

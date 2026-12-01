@@ -1,0 +1,134 @@
+Bessel and Butterworth filters
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,28],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[42,62],"c":"C10","mir":false,"rot":90}
+*@rigel {"at":[54,28],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[67,28],"c":"C3","mir":false,"rot":90}
+*@rigel {"at":[80,28],"c":"C4","mir":false,"rot":90}
+*@rigel {"at":[93,28],"c":"C5","mir":false,"rot":90}
+*@rigel {"at":[93,62],"c":"C6","mir":false,"rot":90}
+*@rigel {"at":[80,62],"c":"C7","mir":false,"rot":90}
+*@rigel {"at":[67,62],"c":"C8","mir":false,"rot":90}
+*@rigel {"at":[54,62],"c":"C9","mir":false,"rot":90}
+*@rigel {"at":[35,19],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[35,54],"c":"L10","mir":false,"rot":0}
+*@rigel {"at":[48,19],"c":"L2","mir":false,"rot":0}
+*@rigel {"at":[60,19],"c":"L3","mir":false,"rot":0}
+*@rigel {"at":[73,19],"c":"L4","mir":false,"rot":0}
+*@rigel {"at":[86,19],"c":"L5","mir":false,"rot":0}
+*@rigel {"at":[86,54],"c":"L6","mir":false,"rot":0}
+*@rigel {"at":[73,54],"c":"L7","mir":false,"rot":0}
+*@rigel {"at":[60,54],"c":"L8","mir":false,"rot":0}
+*@rigel {"at":[48,54],"c":"L9","mir":false,"rot":0}
+*@rigel {"at":[106,28],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[106,62],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[21,38],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[42,38],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[54,38],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[67,38],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[80,38],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[93,38],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[106,38],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[19,41],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"at":[42,70],"c":"#gnd8","mir":false,"rot":0}
+*@rigel {"at":[54,70],"c":"#gnd9","mir":false,"rot":0}
+*@rigel {"at":[67,70],"c":"#gnd10","mir":false,"rot":0}
+*@rigel {"at":[80,70],"c":"#gnd11","mir":false,"rot":0}
+*@rigel {"at":[93,70],"c":"#gnd12","mir":false,"rot":0}
+*@rigel {"at":[106,70],"c":"#gnd13","mir":false,"rot":0}
+*@rigel {"w":[[93,19],[106,19]]}
+*@rigel {"w":[[93,54],[106,54]]}
+*@rigel {"w":[[29,19],[29,38]]}
+*@rigel {"w":[[29,38],[29,54]]}
+*@rigel {"w":[[19,38],[19,41]]}
+*@rigel {"w":[[42,26],[42,19]]}
+*@rigel {"w":[[42,30],[42,38]]}
+*@rigel {"w":[[33,19],[29,19]]}
+*@rigel {"w":[[37,19],[42,19]]}
+*@rigel {"w":[[106,26],[106,19]]}
+*@rigel {"w":[[106,30],[106,38]]}
+*@rigel {"w":[[54,26],[54,19]]}
+*@rigel {"w":[[54,30],[54,38]]}
+*@rigel {"w":[[46,19],[42,19]]}
+*@rigel {"w":[[50,19],[54,19]]}
+*@rigel {"w":[[67,26],[67,19]]}
+*@rigel {"w":[[67,30],[67,38]]}
+*@rigel {"w":[[58,19],[54,19]]}
+*@rigel {"w":[[62,19],[67,19]]}
+*@rigel {"w":[[80,26],[80,19]]}
+*@rigel {"w":[[80,30],[80,38]]}
+*@rigel {"w":[[71,19],[67,19]]}
+*@rigel {"w":[[75,19],[80,19]]}
+*@rigel {"w":[[93,26],[93,19]]}
+*@rigel {"w":[[93,30],[93,38]]}
+*@rigel {"w":[[84,19],[80,19]]}
+*@rigel {"w":[[88,19],[93,19]]}
+*@rigel {"w":[[84,54],[80,54]]}
+*@rigel {"w":[[88,54],[93,54]]}
+*@rigel {"w":[[93,60],[93,54]]}
+*@rigel {"w":[[93,64],[93,70]]}
+*@rigel {"w":[[71,54],[67,54]]}
+*@rigel {"w":[[75,54],[80,54]]}
+*@rigel {"w":[[80,60],[80,54]]}
+*@rigel {"w":[[80,64],[80,70]]}
+*@rigel {"w":[[58,54],[54,54]]}
+*@rigel {"w":[[62,54],[67,54]]}
+*@rigel {"w":[[67,60],[67,54]]}
+*@rigel {"w":[[67,64],[67,70]]}
+*@rigel {"w":[[46,54],[42,54]]}
+*@rigel {"w":[[50,54],[54,54]]}
+*@rigel {"w":[[54,60],[54,54]]}
+*@rigel {"w":[[54,64],[54,70]]}
+*@rigel {"w":[[106,60],[106,54]]}
+*@rigel {"w":[[106,64],[106,70]]}
+*@rigel {"w":[[33,54],[29,54]]}
+*@rigel {"w":[[37,54],[42,54]]}
+*@rigel {"w":[[42,60],[42,54]]}
+*@rigel {"w":[[42,64],[42,70]]}
+*@rigel {"w":[[23,38],[29,38]]}
+*@rigel {"j":[29,38]}
+*@rigel {"j":[42,19]}
+*@rigel {"j":[42,54]}
+*@rigel {"j":[54,19]}
+*@rigel {"j":[54,54]}
+*@rigel {"j":[67,19]}
+*@rigel {"j":[67,54]}
+*@rigel {"j":[80,19]}
+*@rigel {"j":[80,54]}
+*@rigel {"j":[93,19]}
+*@rigel {"j":[93,54]}
+*@rigel {"at":[106,19],"l":"bessel"}
+*@rigel {"at":[106,54],"l":"butterworth"}
+*@rigel {"at":[29,38],"l":"in"}
+R1 bessel 0 50
+R2 butterworth 0 50
+C1 n001 0 6.08308459914u ic=-4.99999338701
+C2 n002 0 4.39481213695u ic=-5.00048050772
+C3 n003 0 3.27048569491u ic=-4.9993335127
+C4 n004 0 1.92674324785u ic=-4.99853684144
+C5 bessel 0 395.371248497n ic=-4.99868176001
+C6 butterworth 0 497.946367622n ic=-5.22685356016
+C7 n008 0 2.42751729368u ic=-5.0455424921
+C8 n007 0 4.11285819891u ic=-4.70629276651
+C9 n006 0 5.36954303106u ic=-4.87885215581
+C10 n005 0 5.90516462506u ic=-5.18402792862
+L1 in n001 22.668006177m ic=-99.9992121061m
+L2 n001 n002 12.5606855756m ic=-100.005829696m
+L3 n002 n003 9.62122666444m ic=-100.001786313m
+L4 n003 n004 6.57361374487m ic=-99.9748516251m
+L5 n004 bessel 2.94001481532m ic=-99.9717806047m
+L6 n008 butterworth 3.70336951015m ic=-103.368338727m
+L7 n007 n008 8.2809859705m ic=-97.3916022814m
+L8 n006 n007 12.0161786538m ic=-93.6319745576m
+L9 n005 n006 14.4203331092m ic=-103.084129627m
+L10 in n005 12.4486591905m ic=-99.5075267085m
+V1 in 0 PULSE(-5 5 0 1.25u 1.25u 6.24875m 12.5m)
+*@rigel {"at":[17,77],"text_begin":1}
+.control
+  tran 2u 0.05 0 2u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[170,-14],"p":"text","size":18,"text":"Bessel and Butterworth filters"}
+*@rigel {"at":[170,22],"p":"text","text":"An 80 Hz square wave drives two tenth order low-pass ladders. The Butterworth\nfilter, flat up to 1 kHz, overshoots and rings after each edge. The Bessel\nfilter cuts off earlier, near 530 Hz, and settles with hardly any overshoot.\nIn the transient plot display v(in), v(bessel) and v(butterworth)."}
+.end

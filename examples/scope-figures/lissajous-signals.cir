@@ -1,0 +1,77 @@
+Lissajous signals
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[32,18],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[32,41],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[48,18],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[48,41],"c":"R4","mir":false,"rot":90}
+*@rigel {"at":[64,41],"c":"R5","mir":false,"rot":90}
+*@rigel {"at":[64,18],"c":"R6","mir":false,"rot":90}
+*@rigel {"at":[20,18],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[20,41],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[36,18],"c":"V3","mir":false,"rot":0}
+*@rigel {"at":[36,41],"c":"V4","mir":false,"rot":0}
+*@rigel {"at":[52,18],"c":"V5","mir":false,"rot":0}
+*@rigel {"at":[52,41],"c":"V6","mir":false,"rot":0}
+*@rigel {"at":[32,22],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[48,22],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[64,22],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[26,26],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[42,26],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[58,26],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"at":[32,45],"c":"#gnd7","mir":false,"rot":0}
+*@rigel {"at":[48,45],"c":"#gnd8","mir":false,"rot":0}
+*@rigel {"at":[64,45],"c":"#gnd9","mir":false,"rot":0}
+*@rigel {"at":[26,50],"c":"#gnd10","mir":false,"rot":0}
+*@rigel {"at":[42,50],"c":"#gnd11","mir":false,"rot":0}
+*@rigel {"at":[58,50],"c":"#gnd12","mir":false,"rot":0}
+*@rigel {"w":[[20,26],[26,26]]}
+*@rigel {"w":[[20,50],[26,50]]}
+*@rigel {"w":[[36,26],[42,26]]}
+*@rigel {"w":[[36,50],[42,50]]}
+*@rigel {"w":[[52,26],[58,26]]}
+*@rigel {"w":[[52,50],[58,50]]}
+*@rigel {"w":[[32,20],[32,22]]}
+*@rigel {"w":[[32,43],[32,45]]}
+*@rigel {"w":[[48,20],[48,22]]}
+*@rigel {"w":[[48,43],[48,45]]}
+*@rigel {"w":[[64,43],[64,45]]}
+*@rigel {"w":[[64,20],[64,22]]}
+*@rigel {"w":[[20,20],[20,26]]}
+*@rigel {"w":[[20,43],[20,50]]}
+*@rigel {"w":[[36,20],[36,26]]}
+*@rigel {"w":[[36,43],[36,50]]}
+*@rigel {"w":[[52,20],[52,26]]}
+*@rigel {"w":[[52,43],[52,50]]}
+*@rigel {"w":[[32,16],[20,16]]}
+*@rigel {"w":[[32,39],[20,39]]}
+*@rigel {"w":[[48,16],[36,16]]}
+*@rigel {"w":[[48,39],[36,39]]}
+*@rigel {"w":[[64,39],[52,39]]}
+*@rigel {"w":[[64,16],[52,16]]}
+*@rigel {"at":[26,16],"l":"x1"}
+*@rigel {"at":[42,16],"l":"x2"}
+*@rigel {"at":[58,16],"l":"x3"}
+*@rigel {"at":[26,39],"l":"y1"}
+*@rigel {"at":[42,39],"l":"y2"}
+*@rigel {"at":[58,39],"l":"y3"}
+R1 x1 0 1g
+R2 y1 0 1g
+R3 x2 0 1g
+R4 y2 0 1g
+R5 y3 0 1g
+R6 x3 0 1g
+V1 x1 0 DC 0 AC 1 0 SIN(0 5 100 0 0 0)
+V2 y1 0 DC 0 AC 1 0 SIN(0 5 104 0 0 0)
+V3 x2 0 DC 0 AC 1 0 SIN(0 5 40 0 0 0)
+V4 y2 0 DC 0 AC 1 0 SIN(0 5 101 0 0 0)
+V5 x3 0 DC 0 AC 1 0 SIN(0 5 91 0 0 0)
+V6 y3 0 DC 0 AC 1 0 SIN(0 5 30 0 0 0)
+*@rigel {"at":[18,57],"text_begin":1}
+.control
+  tran 50u 0.2 0 50u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[180,-2],"p":"text","size":18,"text":"Lissajous signals"}
+*@rigel {"at":[180,34],"p":"text","text":"Three pairs of sines: 100 and 104 Hz, 40 and 101 Hz, 91 and 30 Hz. The original\nplots one signal of a pair against the other, which draws a Lissajous figure.\nHere compare them over time: display v(x1) and v(y1), then the other pairs."}
+.end

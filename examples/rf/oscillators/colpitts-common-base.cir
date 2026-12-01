@@ -71,5 +71,4 @@ QT1 out 0 n001 QMOD_T1
 *@rigel {"at":[40,20],"p":"text","size":16,"text":"Yet another Colpitts oscillator."}
 *@rigel {"at":[40,-120],"p":"text","size":18,"text":"Colpitts oscillator in common base"}
 *@rigel {"at":[40,-84],"p":"text","text":"A Colpitts oscillator around a common-base transistor.\nRun the transient analysis and display v(out)."}
-*@rigel {"at":[40,-24],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/colpitts_{_}base.sch"}
 .end

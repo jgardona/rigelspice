@@ -109,5 +109,4 @@ QT1 n002 step3 0 QMOD_T1
 *@rigel {"at":[740,410],"p":"text","text":"Freq = sqrt(6 /(2*pi*R*C)"}
 *@rigel {"at":[40,-134],"p":"text","size":18,"text":"Transistor phase shift oscillator"}
 *@rigel {"at":[40,-98],"p":"text","text":"Three RC stages shift the phase by 60 degrees each and close the loop.\nTransient plot: display v(out), v(step1), v(step2) and v(step3).\nSpectrum plot: display s, the output in dB."}
-*@rigel {"at":[40,-14],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/BJT_{_}Phase_{_}Shift_{_}Osc.sch"}
 .end

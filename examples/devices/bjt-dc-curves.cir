@@ -66,5 +66,4 @@ QT1 n001 n003 0 Transistors_2N2222
 *@rigel {"at":[530,500],"p":"text","text":"This is an example of DC sweep usage with \nNgspice. It shows how to sweep model \nparameters with Ngspice. Simulate it with Ngspice\n and obtain IV-chart of BJT.\n\nNOTE: This Example could be run only with Ngspice"}
 *@rigel {"at":[140,30],"p":"text","size":18,"text":"Transistor current-voltage curves"}
 *@rigel {"at":[140,66],"p":"text","text":"Collector current against supply voltage for five base currents.\nRun, then display the signals ic_{_}20u to ic_{_}200u: the number is the base current."}
-*@rigel {"at":[140,126],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/BJT_{_}dc.sch"}
 .end

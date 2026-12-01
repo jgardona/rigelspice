@@ -43,8 +43,7 @@ VPr1 in n001 DC 0
   quit
 .endc
 *@rigel {"text_end":1}
-*@rigel {"at":[30,250],"p":"text","text":"It is a simple series RCL circuit. \nYou can simulate it with Ngspice and Xyce. \nAC and TRAN analysis are allowed.\n\nNOTE: This Example could be run with Qucs and\n Ngspice/Xyce"}
+*@rigel {"at":[30,250],"p":"text","text":"It is a simple series RCL circuit. \nYou can simulate it with Ngspice and Xyce. \nAC and TRAN analysis are allowed.\n\nNOTE: This Example could be run with\n Ngspice/Xyce"}
 *@rigel {"at":[0,-114],"p":"text","size":18,"text":"Series RCL resonance"}
 *@rigel {"at":[0,-78],"p":"text","text":"Resonance of a series RCL circuit near 8 MHz.\nIn the AC plot display gain_{_}db and phase (the script computes them from v(in) and v(out)).\nIn the transient plot display v(in) and v(out)."}
-*@rigel {"at":[0,6],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Miscellaneous/RCL_{_}resonance.sch"}
 .end

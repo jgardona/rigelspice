@@ -85,5 +85,4 @@ QT1 n001 n003 0 QMOD_T1
 *@rigel {"text_end":2}
 *@rigel {"at":[190,-50],"p":"text","size":18,"text":"Transistor output characteristics"}
 *@rigel {"at":[190,-14],"p":"text","text":"Collector current against collector-emitter voltage for eight base currents.\nRun, then display the signals ic_{_}1u to ic_{_}100u: the number is the base current."}
-*@rigel {"at":[190,46],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/charac.sch"}
 .end

@@ -187,5 +187,4 @@ Qbtgn6 n002 n003 n007 QMOD_btgn6
 *@rigel {"at":[50,-20],"p":"text","size":14,"text":"Signetics NE520 broadband amplifier"}
 *@rigel {"at":[-90,-160],"p":"text","size":18,"text":"Signetics NE520 broadband amplifier"}
 *@rigel {"at":[-90,-124],"p":"text","text":"The transistor circuit of a broadband amplifier.\nRun the AC analysis and display gain_{_}db; gain is the same as a ratio."}
-*@rigel {"at":[-90,-64],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Amplifiers/Signetics_{_}NE520.sch"}
 .end

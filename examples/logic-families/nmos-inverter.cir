@@ -1,0 +1,33 @@
+NMOS inverter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[34,28],"c":"M1","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[34,21],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[28,16],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[24,28],"c":"V2","mir":false,"rot":90}
+*@rigel {"at":[26,19],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[22,31],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[34,36],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[34,30],[34,36]]}
+*@rigel {"w":[[26,16],[26,19]]}
+*@rigel {"w":[[22,28],[22,31]]}
+*@rigel {"w":[[30,16],[34,16]]}
+*@rigel {"w":[[26,28],[28,28]]}
+*@rigel {"w":[[34,19],[34,16]]}
+*@rigel {"w":[[34,23],[34,26]]}
+*@rigel {"w":[[32,28],[28,28]]}
+*@rigel {"at":[26,28],"l":"in"}
+*@rigel {"at":[34,26],"l":"out"}
+R1 n001 out 5k
+V1 n001 0 DC 5
+V2 in 0 DC 5
+M1 out in 0 0 m_M1 w=1u l=1u
+.model m_M1 NMOS vto=1.5 kp=20m lambda=0
+*@rigel {"at":[20,43],"text_begin":1}
+.control
+  dc V2 0 5.1 0.02
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[200,-22],"p":"text","size":18,"text":"NMOS inverter"}
+*@rigel {"at":[200,14],"p":"text","text":"An NMOS inverter: the transistor pulls the output low when the input is high.\nThe input source is swept from 0 V to 5 V.\nIn the DC plot display v(out)."}
+.end

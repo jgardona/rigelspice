@@ -1,0 +1,215 @@
+Switch-tree digital to analog converter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[42,58],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[42,70],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[42,82],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[42,94],"c":"R4","mir":false,"rot":90}
+*@rigel {"at":[42,46],"c":"R5","mir":false,"rot":270}
+*@rigel {"at":[42,34],"c":"R6","mir":false,"rot":270}
+*@rigel {"at":[42,22],"c":"R7","mir":false,"rot":270}
+*@rigel {"at":[70,50],"c":"S1","mir":true,"rot":0}
+*@rigel {"at":[86,36],"c":"S10","mir":false,"rot":180}
+*@rigel {"at":[86,80],"c":"S11","mir":true,"rot":0}
+*@rigel {"at":[86,76],"c":"S12","mir":false,"rot":180}
+*@rigel {"at":[102,60],"c":"S13","mir":true,"rot":0}
+*@rigel {"at":[102,56],"c":"S14","mir":false,"rot":180}
+*@rigel {"at":[70,46],"c":"S2","mir":false,"rot":180}
+*@rigel {"at":[70,70],"c":"S3","mir":true,"rot":0}
+*@rigel {"at":[70,66],"c":"S4","mir":false,"rot":180}
+*@rigel {"at":[70,90],"c":"S5","mir":true,"rot":0}
+*@rigel {"at":[70,86],"c":"S6","mir":false,"rot":180}
+*@rigel {"at":[70,30],"c":"S7","mir":true,"rot":0}
+*@rigel {"at":[70,26],"c":"S8","mir":false,"rot":180}
+*@rigel {"at":[86,40],"c":"S9","mir":true,"rot":0}
+*@rigel {"at":[38,10],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[114,92],"c":"V2","mir":false,"rot":270}
+*@rigel {"at":[114,100],"c":"V3","mir":false,"rot":270}
+*@rigel {"at":[114,108],"c":"V4","mir":false,"rot":270}
+*@rigel {"at":[36,13],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[116,95],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[42,100],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[116,103],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[116,111],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[94,38],[94,54]]}
+*@rigel {"w":[[94,62],[94,76]]}
+*@rigel {"w":[[78,68],[78,74]]}
+*@rigel {"w":[[78,82],[78,86]]}
+*@rigel {"w":[[78,42],[78,46]]}
+*@rigel {"w":[[78,28],[78,34]]}
+*@rigel {"w":[[42,16],[62,16]]}
+*@rigel {"w":[[62,16],[62,24]]}
+*@rigel {"w":[[42,28],[54,28]]}
+*@rigel {"w":[[42,40],[62,40]]}
+*@rigel {"w":[[62,40],[62,44]]}
+*@rigel {"w":[[42,52],[62,52]]}
+*@rigel {"w":[[42,64],[62,64]]}
+*@rigel {"w":[[42,76],[62,76]]}
+*@rigel {"w":[[62,76],[62,72]]}
+*@rigel {"w":[[42,88],[52,88]]}
+*@rigel {"w":[[52,88],[52,84]]}
+*@rigel {"w":[[52,84],[62,84]]}
+*@rigel {"w":[[42,100],[62,100]]}
+*@rigel {"w":[[62,100],[62,92]]}
+*@rigel {"w":[[54,28],[54,32]]}
+*@rigel {"w":[[54,32],[62,32]]}
+*@rigel {"w":[[102,62],[102,92]]}
+*@rigel {"w":[[86,82],[86,92]]}
+*@rigel {"w":[[86,92],[86,100]]}
+*@rigel {"w":[[70,92],[70,108]]}
+*@rigel {"w":[[36,10],[36,13]]}
+*@rigel {"w":[[116,92],[116,95]]}
+*@rigel {"w":[[116,100],[116,103]]}
+*@rigel {"w":[[116,108],[116,111]]}
+*@rigel {"w":[[68,52],[70,52]]}
+*@rigel {"w":[[68,72],[70,72]]}
+*@rigel {"w":[[68,92],[70,92]]}
+*@rigel {"w":[[84,42],[86,42]]}
+*@rigel {"w":[[84,82],[86,82]]}
+*@rigel {"w":[[100,62],[102,62]]}
+*@rigel {"w":[[42,56],[42,52]]}
+*@rigel {"w":[[42,60],[42,64]]}
+*@rigel {"w":[[42,68],[42,64]]}
+*@rigel {"w":[[42,72],[42,76]]}
+*@rigel {"w":[[42,80],[42,76]]}
+*@rigel {"w":[[42,84],[42,88]]}
+*@rigel {"w":[[42,92],[42,88]]}
+*@rigel {"w":[[42,96],[42,100]]}
+*@rigel {"w":[[42,48],[42,52]]}
+*@rigel {"w":[[42,44],[42,40]]}
+*@rigel {"w":[[42,36],[42,40]]}
+*@rigel {"w":[[42,32],[42,28]]}
+*@rigel {"w":[[42,24],[42,28]]}
+*@rigel {"w":[[42,20],[42,16]]}
+*@rigel {"w":[[112,92],[102,92]]}
+*@rigel {"w":[[112,100],[86,100]]}
+*@rigel {"w":[[112,108],[70,108]]}
+*@rigel {"w":[[68,24],[68,23],[73,23],[73,32],[72,32]]}
+*@rigel {"w":[[68,44],[68,33],[72,33],[72,32]]}
+*@rigel {"w":[[68,64],[68,53],[72,53],[72,52]]}
+*@rigel {"w":[[68,84],[67,84],[67,90],[68,90]]}
+*@rigel {"w":[[72,72],[73,72],[73,63],[68,63]]}
+*@rigel {"w":[[72,92],[73,92],[73,88],[67,88]]}
+*@rigel {"w":[[84,34],[84,35],[68,35]]}
+*@rigel {"w":[[84,74],[84,67],[73,67]]}
+*@rigel {"w":[[88,42],[88,43],[83,43],[83,35]]}
+*@rigel {"w":[[88,82],[89,82],[89,73],[84,73]]}
+*@rigel {"w":[[100,54],[100,53],[105,53],[105,62],[104,62]]}
+*@rigel {"w":[[100,53],[100,43],[88,43]]}
+*@rigel {"w":[[67,90],[67,92],[62,92]]}
+*@rigel {"w":[[68,53],[67,53],[67,44],[68,44]]}
+*@rigel {"w":[[73,88],[73,72]]}
+*@rigel {"w":[[72,46],[72,50]]}
+*@rigel {"w":[[84,40],[78,40],[78,42]]}
+*@rigel {"w":[[72,46],[78,46]]}
+*@rigel {"w":[[68,50],[62,50],[62,52]]}
+*@rigel {"w":[[68,46],[62,46],[62,44]]}
+*@rigel {"w":[[72,24],[72,22],[67,22],[67,32],[68,32]]}
+*@rigel {"w":[[72,44],[72,36],[67,36],[67,32]]}
+*@rigel {"w":[[72,64],[70,64],[70,52]]}
+*@rigel {"w":[[72,84],[70,84],[70,72]]}
+*@rigel {"w":[[70,62],[67,62],[67,72],[68,72]]}
+*@rigel {"w":[[72,44],[73,44],[73,54],[70,54]]}
+*@rigel {"w":[[70,93],[74,93],[74,84],[72,84]]}
+*@rigel {"w":[[72,66],[72,70]]}
+*@rigel {"w":[[84,76],[78,76],[78,74]]}
+*@rigel {"w":[[72,68],[78,68]]}
+*@rigel {"w":[[68,70],[62,70],[62,72]]}
+*@rigel {"w":[[68,66],[62,66],[62,64]]}
+*@rigel {"w":[[72,86],[72,90]]}
+*@rigel {"w":[[84,80],[78,80],[78,82]]}
+*@rigel {"w":[[72,86],[78,86]]}
+*@rigel {"w":[[68,86],[62,86],[62,84]]}
+*@rigel {"w":[[72,26],[72,30]]}
+*@rigel {"w":[[84,36],[78,36],[78,34]]}
+*@rigel {"w":[[72,28],[78,28]]}
+*@rigel {"w":[[68,30],[62,30],[62,32]]}
+*@rigel {"w":[[40,10],[42,10],[42,16]]}
+*@rigel {"w":[[68,26],[62,26],[62,24]]}
+*@rigel {"w":[[88,36],[88,40]]}
+*@rigel {"w":[[100,56],[94,56],[94,54]]}
+*@rigel {"w":[[88,38],[94,38]]}
+*@rigel {"w":[[88,34],[89,34],[89,44],[86,44],[86,42]]}
+*@rigel {"w":[[88,74],[90,74],[90,83],[86,83]]}
+*@rigel {"w":[[89,44],[90,44],[90,74]]}
+*@rigel {"w":[[88,76],[88,80]]}
+*@rigel {"w":[[100,60],[94,60],[94,62]]}
+*@rigel {"w":[[88,76],[94,76]]}
+*@rigel {"w":[[104,56],[104,60]]}
+*@rigel {"w":[[104,54],[106,54],[106,63],[102,63]]}
+*@rigel {"j":[42,16]}
+*@rigel {"j":[42,28]}
+*@rigel {"j":[42,40]}
+*@rigel {"j":[42,52]}
+*@rigel {"j":[42,64]}
+*@rigel {"j":[42,76]}
+*@rigel {"j":[42,88]}
+*@rigel {"j":[42,100]}
+*@rigel {"j":[67,32]}
+*@rigel {"j":[67,90]}
+*@rigel {"j":[68,44]}
+*@rigel {"j":[68,53]}
+*@rigel {"j":[68,72]}
+*@rigel {"j":[72,32]}
+*@rigel {"j":[72,44]}
+*@rigel {"j":[72,46]}
+*@rigel {"j":[72,84]}
+*@rigel {"j":[72,86]}
+*@rigel {"j":[73,72]}
+*@rigel {"j":[73,88]}
+*@rigel {"j":[88,43]}
+*@rigel {"j":[88,76]}
+*@rigel {"j":[89,44]}
+*@rigel {"j":[90,74]}
+*@rigel {"j":[100,53]}
+*@rigel {"at":[102,92],"l":"bit0"}
+*@rigel {"at":[86,100],"l":"bit1"}
+*@rigel {"at":[70,108],"l":"bit2"}
+*@rigel {"at":[104,58],"l":"out"}
+R1 n007 n008 100
+R2 n008 n011 100
+R3 n011 n013 100
+R4 n013 0 100
+R5 n007 n004 100
+R6 n004 n002 100
+R7 n002 n001 100
+V1 n001 0 DC 7.001
+V2 bit0 0 DC 5
+V3 bit1 0 DC 5
+V4 bit2 0 DC 5
+S1 n006 n007 0 bit2 sw_S1 OFF
+S2 n006 n004 bit2 0 sw_S2 OFF
+S3 n010 n011 0 bit2 sw_S3 OFF
+S4 n010 n008 bit2 0 sw_S4 OFF
+S5 n012 0 0 bit2 sw_S5 OFF
+S6 n012 n013 bit2 0 sw_S6 OFF
+S7 n003 n002 0 bit2 sw_S7 OFF
+S8 n003 n001 bit2 0 sw_S8 OFF
+S9 n005 n006 0 bit1 sw_S9 OFF
+S10 n005 n003 bit1 0 sw_S10 OFF
+S11 n009 n012 0 bit1 sw_S11 OFF
+S12 n009 n010 bit1 0 sw_S12 OFF
+S13 out n009 0 bit0 sw_S13 OFF
+S14 out n005 bit0 0 sw_S14 OFF
+.model sw_S1 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S2 SW VT=2.5 VH=0 RON=20 ROFF=10g
+.model sw_S3 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S4 SW VT=2.5 VH=0 RON=20 ROFF=10g
+.model sw_S5 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S6 SW VT=2.5 VH=0 RON=20 ROFF=10g
+.model sw_S7 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S8 SW VT=2.5 VH=0 RON=20 ROFF=10g
+.model sw_S9 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S10 SW VT=2.5 VH=0 RON=20 ROFF=10g
+.model sw_S11 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S12 SW VT=2.5 VH=0 RON=20 ROFF=10g
+.model sw_S13 SW VT=-2.5 VH=0 RON=20 ROFF=10g
+.model sw_S14 SW VT=2.5 VH=0 RON=20 ROFF=10g
+*@rigel {"at":[34,118],"text_begin":1}
+.control
+  op
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[340,-82],"p":"text","size":18,"text":"Switch-tree digital to analog converter"}
+*@rigel {"at":[340,-46],"p":"text","text":"A resistor chain makes the voltages 0 V to 7 V. Three digital inputs steer a\ntree of switches that connects one of them to the output; all three are high.\nIn the operating point read v(out)."}
+.end

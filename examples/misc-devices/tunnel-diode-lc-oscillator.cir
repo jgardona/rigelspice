@@ -1,0 +1,50 @@
+Tunnel diode LC oscillator
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[35,22],"c":"B1","mir":false,"rot":270}
+*@rigel {"at":[48,29],"c":"C1","mir":false,"rot":90}
+*@rigel {"at":[56,29],"c":"L1","mir":false,"rot":90}
+*@rigel {"at":[25,22],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[30,29],"c":"R2","mir":false,"rot":90}
+*@rigel {"at":[40,29],"c":"R3","mir":false,"rot":90}
+*@rigel {"at":[18,22],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[16,25],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[30,36],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[40,36],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[48,36],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[56,36],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"w":[[40,22],[48,22]]}
+*@rigel {"w":[[48,22],[56,22]]}
+*@rigel {"w":[[16,22],[16,25]]}
+*@rigel {"w":[[23,22],[20,22]]}
+*@rigel {"w":[[27,22],[30,22]]}
+*@rigel {"w":[[30,27],[30,22]]}
+*@rigel {"w":[[30,31],[30,36]]}
+*@rigel {"w":[[40,27],[40,22]]}
+*@rigel {"w":[[40,31],[40,36]]}
+*@rigel {"w":[[56,27],[56,22]]}
+*@rigel {"w":[[56,31],[56,36]]}
+*@rigel {"w":[[48,27],[48,22]]}
+*@rigel {"w":[[48,31],[48,36]]}
+*@rigel {"w":[[33,22],[30,22]]}
+*@rigel {"w":[[37,22],[40,22]]}
+*@rigel {"j":[30,22]}
+*@rigel {"j":[40,22]}
+*@rigel {"j":[48,22]}
+*@rigel {"at":[27,22],"l":"anode"}
+*@rigel {"at":[56,22],"l":"out"}
+R1 n001 anode 80
+R2 anode 0 24
+R3 out 0 75
+C1 out 0 40u ic=-97.3586411334m
+L1 out 0 200m ic=1.480180518m
+V1 n001 0 DC 1.5
+B1 anode out I=4.7m*exp(-0.525/0.026)*(exp((v(anode)-v(out))/0.026)-1)+4.7m*((v(anode)-v(out))/0.1)*exp(1-(v(anode)-v(out))/0.1)+370u*exp((v(anode)-v(out))-0.37)
+*@rigel {"at":[14,43],"text_begin":1}
+.control
+  tran 20u 0.2 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[140,38],"p":"text","size":18,"text":"Tunnel diode LC oscillator"}
+*@rigel {"at":[140,74],"p":"text","text":"The tunnel diode is biased where its current falls as the voltage rises. This\nnegative resistance feeds the LC circuit, which oscillates.\nIn the transient plot display v(anode) and v(out)."}
+.end

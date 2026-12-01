@@ -67,5 +67,4 @@ B2 0 Imul I=V(in1)*V(in2)
 *@rigel {"at":[80,10],"p":"text","text":"This is voltage multipliers that use B-type spice sources.\nNOTE: This Example could be run only with Ngspice/Xyce"}
 *@rigel {"at":[10,-130],"p":"text","size":18,"text":"Analog multiplier with voltage and current B sources"}
 *@rigel {"at":[10,-94],"p":"text","text":"Behavioral sources multiply two sines of 10 kHz and 7 kHz.\nRun the transient analysis and display v(in1), v(in2), v(vmul) and v(imul)."}
-*@rigel {"at":[10,-34],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/B-Sources/B-sources_{_}updated.sch"}
 .end

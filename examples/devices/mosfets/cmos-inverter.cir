@@ -1,0 +1,38 @@
+CMOS inverter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[34,22],"c":"M1","k":"pmos","mir":true,"rot":180}
+*@rigel {"at":[34,34],"c":"M2","k":"nmos","mir":false,"rot":0}
+*@rigel {"at":[22,28],"c":"V1","mir":false,"rot":90}
+*@rigel {"at":[30,16],"c":"V2","mir":false,"rot":90}
+*@rigel {"at":[28,19],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[20,31],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[34,38],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[34,24],[34,28]]}
+*@rigel {"w":[[34,28],[34,32]]}
+*@rigel {"w":[[26,22],[26,28]]}
+*@rigel {"w":[[26,28],[26,34]]}
+*@rigel {"w":[[20,28],[20,31]]}
+*@rigel {"w":[[28,16],[28,19]]}
+*@rigel {"w":[[34,36],[34,38]]}
+*@rigel {"w":[[32,22],[26,22]]}
+*@rigel {"w":[[32,34],[26,34]]}
+*@rigel {"w":[[24,28],[26,28]]}
+*@rigel {"w":[[32,16],[34,16],[34,20]]}
+*@rigel {"j":[26,28]}
+*@rigel {"at":[26,28],"l":"in"}
+*@rigel {"at":[34,28],"l":"out"}
+V1 in 0 DC 5
+V2 n001 0 DC 5
+M1 out in n001 n001 m_M1 w=1u l=1u
+M2 out in 0 0 m_M2 w=1u l=1u
+.model m_M1 PMOS vto=-1.5 kp=20m lambda=0
+.model m_M2 NMOS vto=1.5 kp=20m lambda=0
+*@rigel {"at":[18,45],"text_begin":1}
+.control
+  dc V1 0 5.1 0.02
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[180,-22],"p":"text","size":18,"text":"CMOS inverter"}
+*@rigel {"at":[180,14],"p":"text","text":"A CMOS inverter. The input source is swept from 0 V to 5 V: the output is\nhigh while the input is low and falls to 0 V as the input rises.\nIn the DC plot display v(out)."}
+.end

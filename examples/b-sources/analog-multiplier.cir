@@ -48,5 +48,4 @@ B1 mul 0 V=V(in1)*V(in2)
 *@rigel {"at":[90,470],"p":"text","text":"This is a voltage multiplier that \nuses B-type spice sources.\nNOTE: This Example could be run \nonly with Ngspice/Xyce"}
 *@rigel {"at":[10,-30],"p":"text","size":18,"text":"Analog multiplier with a B source"}
 *@rigel {"at":[10,6],"p":"text","text":"A behavioral source multiplies two sines of 10 kHz and 7 kHz.\nRun the transient analysis and display v(in1), v(in2) and v(mul)."}
-*@rigel {"at":[10,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/B-Sources/B-sources.sch"}
 .end

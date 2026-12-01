@@ -1,0 +1,29 @@
+Potentiometer divider
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[40,36],"c":"R1","mir":false,"rot":270}
+*@rigel {"at":[40,20],"c":"R2","mir":false,"rot":270}
+*@rigel {"at":[30,28],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[40,44],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"w":[[30,12],[40,12]]}
+*@rigel {"w":[[30,44],[40,44]]}
+*@rigel {"w":[[40,38],[40,44]]}
+*@rigel {"w":[[40,34],[40,28]]}
+*@rigel {"w":[[40,22],[40,28]]}
+*@rigel {"w":[[40,18],[40,12]]}
+*@rigel {"w":[[30,26],[30,12]]}
+*@rigel {"w":[[30,30],[30,44]]}
+*@rigel {"j":[40,44]}
+*@rigel {"at":[40,12],"l":"top"}
+*@rigel {"at":[40,28],"l":"wiper"}
+R1 0 wiper 500
+R2 wiper top 500
+V1 top 0 DC 5
+*@rigel {"at":[28,51],"text_begin":1}
+.control
+  op
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[280,-32],"p":"text","size":18,"text":"Potentiometer divider"}
+*@rigel {"at":[280,4],"p":"text","text":"A 1 kohm potentiometer across 5 V, drawn as its two halves. The wiper takes\nthe share of the lower half. In the operating point read v(top) and\nv(wiper). To move the wiper, change both halves and keep their sum at 1 k."}
+.end

@@ -43,5 +43,4 @@ D_1N4148_1 0 n001 Diodes_1N4148
 *@rigel {"a":[370,230],"b":[410,290],"p":"arrow","pen":{"width":2}}
 *@rigel {"at":[60,-60],"p":"text","size":18,"text":"Junction capacitance of a diode"}
 *@rigel {"at":[60,-24],"p":"text","text":"The script takes an AC analysis at 1 MHz for six bias voltages.\nDisplay veccj (capacitance in farad) against the bias voltage vecv1."}
-*@rigel {"at":[60,36],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/CV_{_}curve.sch"}
 .end

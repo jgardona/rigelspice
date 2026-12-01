@@ -1,0 +1,26 @@
+High-pass filter (RC)
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[28,20],"c":"B1","mir":false,"rot":90}
+*@rigel {"at":[40,20],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[50,28],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[26,23],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[50,36],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[26,20],[26,23]]}
+*@rigel {"w":[[38,20],[30,20]]}
+*@rigel {"w":[[42,20],[50,20]]}
+*@rigel {"w":[[50,26],[50,20]]}
+*@rigel {"w":[[50,30],[50,36]]}
+*@rigel {"at":[30,20],"l":"in"}
+*@rigel {"at":[50,26],"l":"out"}
+R1 out 0 35
+C1 in out 10u
+B1 in 0 V=5*sin(6.283185307179586*(((time-200m*floor(time/200m))<100m ? 511.244437271m*(exp(39.1202300543*(time-200m*floor(time/200m)))-1) : 25.0509774263+25.5622218635*(1-exp(-39.1202300543*((time-200m*floor(time/200m))-100m))))+50.1019548525*floor(time/200m)))
+*@rigel {"at":[24,43],"text_begin":1}
+.control
+  tran 20u 0.2 0 20u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[240,18],"p":"text","size":18,"text":"High-pass filter (RC)"}
+*@rigel {"at":[240,54],"p":"text","text":"A sine sweeps from 20 Hz to 1 kHz in 100 ms and back, into a first order RC\nhigh-pass filter with its corner near 450 Hz. The output grows as the\nfrequency rises. In the transient plot display v(in) and v(out)."}
+.end

@@ -75,8 +75,7 @@ I3 out2 0 DC 0 AC 0 PULSE(0 -1M 0N 1M 1M 1e-09 0.002)
 *@rigel {"text_end":1}
 *@rigel {"at":[20,0],"p":"text","size":14,"text":"Triangle Wave Generator via current sources\nRL must be high, ie \"perfect\" integrator"}
 *@rigel {"area":[20,60,460,220],"p":"rect","pen":{"rgb":[170,85,0],"style":"dash"}}
-*@rigel {"at":[30,620],"p":"text","size":14,"text":"For Qucs-S:\nTriangle Wave Generator via rectangular voltage source\nTH does-not include Tr and TL does-not include Tf"}
+*@rigel {"at":[30,620],"p":"text","size":14,"text":"Note:\nTriangle Wave Generator via rectangular voltage source\nTH does-not include Tr and TL does-not include Tf"}
 *@rigel {"at":[20,-140],"p":"text","size":18,"text":"Triangle wave generator"}
 *@rigel {"at":[20,-104],"p":"text","text":"An integrator made of current sources, compared with a pulse voltage source.\nRun the transient analysis and display v(out1), v(out2) and v(out3)."}
-*@rigel {"at":[20,-44],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Waveform Generation/Triangle_{_}Wave_{_}Generator.sch"}
 .end

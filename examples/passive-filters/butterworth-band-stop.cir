@@ -1,0 +1,105 @@
+Butterworth band-stop filter
+*@rigel {"format":"rigelspice","version":3}
+*@rigel {"at":[66,61],"c":"B1","mir":false,"rot":90}
+*@rigel {"at":[78,61],"c":"C1","mir":false,"rot":0}
+*@rigel {"at":[86,88],"c":"C2","mir":false,"rot":90}
+*@rigel {"at":[94,61],"c":"C3","mir":false,"rot":0}
+*@rigel {"at":[102,88],"c":"C4","mir":false,"rot":90}
+*@rigel {"at":[110,61],"c":"C5","mir":false,"rot":0}
+*@rigel {"at":[118,88],"c":"C6","mir":false,"rot":90}
+*@rigel {"at":[126,61],"c":"C7","mir":false,"rot":0}
+*@rigel {"at":[134,88],"c":"C8","mir":false,"rot":90}
+*@rigel {"at":[78,51],"c":"L1","mir":false,"rot":0}
+*@rigel {"at":[86,70],"c":"L2","mir":false,"rot":90}
+*@rigel {"at":[94,51],"c":"L3","mir":false,"rot":0}
+*@rigel {"at":[102,70],"c":"L4","mir":false,"rot":90}
+*@rigel {"at":[110,51],"c":"L5","mir":false,"rot":0}
+*@rigel {"at":[118,70],"c":"L6","mir":false,"rot":90}
+*@rigel {"at":[126,51],"c":"L7","mir":false,"rot":0}
+*@rigel {"at":[134,70],"c":"L8","mir":false,"rot":90}
+*@rigel {"at":[147,78],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[64,64],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[86,96],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[102,96],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"at":[118,96],"c":"#gnd4","mir":false,"rot":0}
+*@rigel {"at":[134,96],"c":"#gnd5","mir":false,"rot":0}
+*@rigel {"at":[147,96],"c":"#gnd6","mir":false,"rot":0}
+*@rigel {"w":[[70,51],[70,61]]}
+*@rigel {"w":[[86,51],[86,61]]}
+*@rigel {"w":[[134,61],[147,61]]}
+*@rigel {"w":[[102,51],[102,61]]}
+*@rigel {"w":[[118,51],[118,61]]}
+*@rigel {"w":[[134,51],[134,61]]}
+*@rigel {"w":[[64,61],[64,64]]}
+*@rigel {"w":[[147,76],[147,61]]}
+*@rigel {"w":[[147,80],[147,96]]}
+*@rigel {"w":[[76,61],[70,61]]}
+*@rigel {"w":[[80,61],[86,61]]}
+*@rigel {"w":[[86,86],[86,80]]}
+*@rigel {"w":[[86,90],[86,96]]}
+*@rigel {"w":[[76,51],[70,51]]}
+*@rigel {"w":[[80,51],[86,51]]}
+*@rigel {"w":[[86,68],[86,61]]}
+*@rigel {"w":[[86,72],[86,80]]}
+*@rigel {"w":[[92,61],[86,61]]}
+*@rigel {"w":[[96,61],[102,61]]}
+*@rigel {"w":[[102,86],[102,80]]}
+*@rigel {"w":[[102,90],[102,96]]}
+*@rigel {"w":[[92,51],[86,51]]}
+*@rigel {"w":[[96,51],[102,51]]}
+*@rigel {"w":[[102,68],[102,61]]}
+*@rigel {"w":[[102,72],[102,80]]}
+*@rigel {"w":[[108,61],[102,61]]}
+*@rigel {"w":[[112,61],[118,61]]}
+*@rigel {"w":[[118,86],[118,80]]}
+*@rigel {"w":[[118,90],[118,96]]}
+*@rigel {"w":[[108,51],[102,51]]}
+*@rigel {"w":[[112,51],[118,51]]}
+*@rigel {"w":[[118,68],[118,61]]}
+*@rigel {"w":[[118,72],[118,80]]}
+*@rigel {"w":[[124,61],[118,61]]}
+*@rigel {"w":[[128,61],[134,61]]}
+*@rigel {"w":[[134,86],[134,80]]}
+*@rigel {"w":[[134,90],[134,96]]}
+*@rigel {"w":[[124,51],[118,51]]}
+*@rigel {"w":[[128,51],[134,51]]}
+*@rigel {"w":[[134,68],[134,61]]}
+*@rigel {"w":[[134,72],[134,80]]}
+*@rigel {"w":[[68,61],[70,61]]}
+*@rigel {"j":[70,61]}
+*@rigel {"j":[86,51]}
+*@rigel {"j":[86,61]}
+*@rigel {"j":[102,51]}
+*@rigel {"j":[102,61]}
+*@rigel {"j":[118,51]}
+*@rigel {"j":[118,61]}
+*@rigel {"j":[134,61]}
+*@rigel {"at":[70,61],"l":"in"}
+*@rigel {"at":[147,61],"l":"out"}
+R1 out 0 50
+C1 in n001 1.08821848957u ic=-1.03466744458
+C2 n004 0 6.65525226797u ic=-23.9626922971m
+C3 n001 n002 982.45646419n ic=-19.4954098511m
+C4 n005 0 5.57443527132u ic=-628.769610947u
+C5 n002 n003 1.34920463369u ic=89.3799789504u
+C6 n006 0 3.41783080857u ic=5.55172209603u
+C7 n003 out 2.94070001175u ic=25.3508043056u
+C8 n007 0 711.578335563n ic=-7.11463444207u
+L1 in n001 14.2315667113m ic=-41.5079339269m
+L2 n001 n004 2.32704237303m ic=2.68835367798m
+L3 n001 n002 15.763603371m ic=43.8600100126u
+L4 n002 n005 2.77822833651m ic=-11.9437179133u
+L5 n002 n003 11.4786546415m ic=2.08766368232u
+L6 n003 n006 4.53125239317m ic=-977.198799504n
+L7 n003 out 5.26645151458m ic=-485.720078692n
+L8 out n007 21.7643697915m ic=301.683590104n
+B1 in 0 V=5*sin(6.283185307179586*(((time-200m*floor(time/200m))<100m ? 377.478331636m*(exp(52.9831736655*(time-200m*floor(time/200m)))-1) : 75.1181879955+75.4956663271*(1-exp(-52.9831736655*((time-200m*floor(time/200m))-100m))))+150.236375991*floor(time/200m)))
+*@rigel {"at":[62,103],"text_begin":1}
+.control
+  tran 5u 0.2 0 5u uic
+  quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[620,306],"p":"text","size":18,"text":"Butterworth band-stop filter"}
+*@rigel {"at":[620,342],"p":"text","text":"A sine sweeps from 20 Hz to 4 kHz in 100 ms and back, into a Butterworth\nladder of series and parallel LC circuits. The output falls away between about\n650 Hz and 2.5 kHz: from about 66 to 91 ms, and again from 109 to 134 ms.\nIn the transient plot display v(in) and v(out)."}
+.end

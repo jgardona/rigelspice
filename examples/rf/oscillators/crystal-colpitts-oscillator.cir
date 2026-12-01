@@ -102,5 +102,4 @@ Q2N2222A_1 n001 n002 Out Transistors_2N2222A AREA=1
 *@rigel {"at":[160,110],"p":"text","text":"L = (Q * Rs) / (2 * p *fs)\nCs = 1 / (2 * p * fs * Q * Rs )"}
 *@rigel {"at":[-10,-54],"p":"text","size":18,"text":"Crystal Colpitts oscillator"}
 *@rigel {"at":[-10,-18],"p":"text","text":"A 10 MHz crystal, modeled by the parameters Q, fs and Rs, in a Colpitts oscillator.\nRun the transient analysis and display v(out). The output step is much longer than\na period, so the plot shows the envelope of the starting oscillation."}
-*@rigel {"at":[-10,66],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Oscillators/XTAL_{_}colpitts.sch"}
 .end

@@ -468,5 +468,4 @@ QKT819A_1 n023 n031 n032 BJT_Extended_KT819A AREA=1
 *@rigel {"at":[1310,320],"p":"text","size":10,"text":"THD [%]"}
 *@rigel {"at":[140,-124],"p":"text","size":18,"text":"Audio amplifier harmonic distortion"}
 *@rigel {"at":[140,-88],"p":"text","text":"The audio power amplifier with a Fourier analysis of its output at 1 kHz.\nRun, display v(output), and read the harmonics and the total harmonic distortion\n(THD) in the output log."}
-*@rigel {"at":[140,-4],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Audio Amplifiers/audio_{_}amp_{_}thd.sch"}
 .end

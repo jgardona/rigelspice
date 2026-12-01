@@ -128,5 +128,4 @@ B_OP3 OUT 0 V=1E7*V(level,ramp_in)*u(15-1E7*V(level,ramp_in))*u(1E7*V(level,ramp
 *@rigel {"at":[80,-10],"p":"text","size":14,"text":"Saw-Tooth Generator"}
 *@rigel {"at":[80,-150],"p":"text","size":18,"text":"Sawtooth generator with op-amps"}
 *@rigel {"at":[80,-114],"p":"text","text":"Two clipping op-amps form an oscillator and a third compares its ramp with 0.6 V.\nRun the transient analysis and display v(tout), v(tout2) and v(out)."}
-*@rigel {"at":[80,-54],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/General Electronics/Waveform Generation/sawtooth-2.sch"}
 .end

@@ -88,5 +88,4 @@ D_1N4004_4 n003 Output Diodes_1N4004
 *@rigel {"area":[80,80,180,290],"p":"rect"}
 *@rigel {"at":[70,-60],"p":"text","size":18,"text":"Two-stage voltage multiplier"}
 *@rigel {"at":[70,-24],"p":"text","text":"A two-stage Villard rectifier raises the voltage to about four times the input.\nRun the transient analysis and display v(input) and v(output)."}
-*@rigel {"at":[70,36],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/RF/Power Detector/multiplier.sch"}
 .end

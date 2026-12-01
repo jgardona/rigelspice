@@ -89,5 +89,4 @@ D1 n003 0 1N4007
 *@rigel {"text_end":2}
 *@rigel {"at":[30,-50],"p":"text","size":18,"text":"Diode curve for several series resistances"}
 *@rigel {"at":[30,-14],"p":"text","text":"The diode curve is swept for ten values of the series resistor R1.\nDisplay i_{_}0p01 to i_{_}0p5: the number is R1 in ohm (p is the decimal point)."}
-*@rigel {"at":[30,46],"p":"text","size":10,"text":"Source: Qucs-S examples/ngspice/Devices/diode_{_}dblswp_{_}qucs.sch"}
 .end

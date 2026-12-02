@@ -15,7 +15,9 @@ use rigelspice_core::sim::ResultSet;
 
 use super::RigelApp;
 use crate::ui::canvas::probe::neutral;
-use crate::ui::canvas::{MarkerShape, ProbeClick, ProbeMarker, ProbeNote, ProbeTarget, Tool};
+use crate::ui::canvas::{
+    LabelStyle, MarkerShape, ProbeClick, ProbeMarker, ProbeNote, ProbeTarget, Tool,
+};
 use crate::ui::plot_pane::MathSignal;
 
 /// The shown results while probes bring back signals that the run left out: a copy of the run's
@@ -286,8 +288,8 @@ impl RigelApp {
             })
             .unwrap_or_default();
         let label = |signal: &str| match values.get(&signal.to_ascii_lowercase()) {
-            Some(value) => format!("{signal} = {value}"),
-            None => signal.to_owned(),
+            Some(value) => LabelStyle::ValueOnly(value.clone()),
+            None => LabelStyle::Named(signal.to_owned()),
         };
         let mut markers = Vec::new();
         let net_segments = |signal: &str| {
@@ -347,7 +349,7 @@ impl RigelApp {
                 probe: None,
                 shape: MarkerShape::Pending(first.at),
                 color: neutral(dark_mode),
-                label: first.signal.clone(),
+                label: LabelStyle::Named(first.signal.clone()),
                 highlighted: false,
                 net: Vec::new(),
             });

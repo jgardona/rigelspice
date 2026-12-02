@@ -332,7 +332,7 @@ fn a_marker_has_the_color_of_its_trace_and_is_neutral_when_the_trace_is_hidden()
     let plot = &f.app().plot;
     let drawn = |dark| plot.trace_color("v(n001)", dark);
     assert!(drawn(true) == Some(marker.color) || drawn(false) == Some(marker.color));
-    assert_eq!(marker.label, "v(n001)");
+    assert_eq!(marker.label.text(), "v(n001)");
     // Hide the trace: the marker stays and turns neutral.
     f.app_mut().plot.selected.hide("v(n001)");
     f.frames(2);
@@ -475,10 +475,8 @@ fn an_operating_point_table_lists_the_probes_first_differences_included() {
     // 10 V - 4 V: the first signal of the result is the scale of its plot, and the table
     // calculates the difference from it all the same.
     assert!(shown.iter().any(|t| t == "6 V"), "{shown:?}");
-    assert!(
-        shown.iter().any(|t| t == "v(vin) - v(n001) = 6 V"),
-        "{shown:?}"
-    );
+    // The difference marker tells only the value, in bold.
+    assert!(bold_texts(&f).iter().any(|t| t == "6 V"), "{shown:?}");
 }
 
 #[test]
@@ -494,17 +492,19 @@ fn the_first_signal_of_an_operating_point_can_be_probed_and_markers_tell_the_val
     assert!(shown.iter().any(|t| t == "v(vin)"), "{shown:?}");
     assert!(shown.iter().any(|t| t == "10 V"), "{shown:?}");
     // And the marker on the drawing says the value, as there is no trace to read it from.
-    assert!(shown.iter().any(|t| t == "v(vin) = 10 V"), "{shown:?}");
+    assert!(bold_texts(&f).iter().any(|t| t == "10 V"), "{shown:?}");
 }
 
 // --- Markers follow the zoom -----------------------------------------------------------------------
 
-/// The height of the first text drawn with exactly this content.
+/// The height of the first bold text drawn with exactly this content.
 fn text_height(f: &Fixture, wanted: &str) -> Option<f32> {
     fn walk(shape: &eframe::egui::Shape, wanted: &str, out: &mut Option<f32>) {
         match shape {
             eframe::egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, wanted, out)),
-            eframe::egui::Shape::Text(t) if t.galley.text() == wanted && out.is_none() => {
+            eframe::egui::Shape::Text(t)
+                if t.galley.text() == wanted && is_bold(t) && out.is_none() =>
+            {
                 *out = Some(t.galley.size().y);
             }
             _ => {}
@@ -517,16 +517,40 @@ fn text_height(f: &Fixture, wanted: &str) -> Option<f32> {
     out
 }
 
+fn is_bold(t: &eframe::egui::epaint::TextShape) -> bool {
+    t.galley
+        .job
+        .sections
+        .first()
+        .is_some_and(|s| s.format.font_id.family == rigelspice::ui::theme::bold_family())
+}
+
+/// The texts drawn in bold: the value tags of the markers of an operating point.
+fn bold_texts(f: &Fixture) -> Vec<String> {
+    fn walk(shape: &eframe::egui::Shape, out: &mut Vec<String>) {
+        match shape {
+            eframe::egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, out)),
+            eframe::egui::Shape::Text(t) if is_bold(t) => out.push(t.galley.text().to_owned()),
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    for clipped in &f.harness.output().shapes {
+        walk(&clipped.shape, &mut out);
+    }
+    out
+}
+
 #[test]
 fn marker_labels_grow_and_shrink_with_the_zoom() {
-    // An operating point: the marker's text, `v(vin) = 10 V`, is drawn nowhere else.
+    // An operating point: the marker's text, `10 V`, is drawn nowhere else.
     let mut f = fixture();
     draw_labeled(&mut f);
     simulate(&mut f, operating_point());
     f.key(Key::P, Modifiers::NONE);
     click(&mut f, at(-2, 0));
     f.frames(2);
-    let label = "v(vin) = 10 V";
+    let label = "10 V";
     let small = text_height(&f, label).expect("the label is drawn");
     let canvas = f.app().canvas.canvas_rect.expect("canvas");
     let view = &mut f.app_mut().canvas.view;
@@ -607,4 +631,59 @@ fn a_right_click_removes_a_probe_while_a_difference_waits() {
         f.app().probes().pending().is_some(),
         "the first click still waits"
     );
+}
+
+// --- Spec 016: operating-point value labels ------------------------------------------------------
+
+fn probed_operating_point(dark: bool) -> Fixture {
+    let mut f = fixture();
+    f.harness.ctx.set_visuals(if dark {
+        eframe::egui::Visuals::dark()
+    } else {
+        eframe::egui::Visuals::light()
+    });
+    draw_labeled(&mut f);
+    simulate(&mut f, operating_point());
+    f.key(Key::P, Modifiers::NONE);
+    click(&mut f, at(-2, 0));
+    f.frames(2);
+    f
+}
+
+#[test]
+fn an_operating_point_marker_says_only_its_value_in_bold() {
+    for dark in [false, true] {
+        let f = probed_operating_point(dark);
+        assert_eq!(bold_texts(&f), ["10 V"], "dark = {dark}");
+        let all = texts(&f);
+        assert!(
+            !all.iter().any(|t| t.contains("v(vin) =")),
+            "no name and no equals sign: {all:?}"
+        );
+        assert_eq!(f.app().canvas.probe_markers[0].label.text(), "10 V");
+    }
+}
+
+#[test]
+fn a_transient_marker_keeps_its_name_and_is_bold_too() {
+    let mut f = probing();
+    click(&mut f, at(2, 0));
+    f.frames(2);
+    assert_eq!(
+        f.app().canvas.probe_markers[0].label,
+        rigelspice::ui::canvas::LabelStyle::Named("v(n001)".into())
+    );
+    assert!(bold_texts(&f).iter().any(|t| t == "v(n001)"));
+}
+
+#[test]
+fn a_differential_marker_is_bold_in_a_transient_run() {
+    let mut f = probing();
+    f.app_mut().canvas.tool.0 = Tool::Probe(ProbeMode::Differential);
+    f.frames(2);
+    click(&mut f, at(-2, 0));
+    click(&mut f, at(2, 0));
+    f.frames(2);
+    let bold = bold_texts(&f);
+    assert!(bold.iter().any(|t| t == "v(vin) - v(n001)"), "{bold:?}");
 }

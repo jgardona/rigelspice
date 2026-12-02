@@ -61,8 +61,10 @@ exported like any other.
 ## Probing an operating point
 
 An operating point (`.op`) is a table of values, not waveforms. Probed signals are listed at the
-top of the table, differences included, and each marker on the drawing says its value, such as
-`v(mid) = 5 V`.
+top of the table, differences included, and each marker on the drawing says only its value, such
+as **5 V**, in bold type so that it stands out from the names and values of the parts. The marker's
+color and the **Probed** group of the signal list tell which signal the value belongs to.
+Markers of other analyses keep the signal's name, in bold type as well.
 
 ## Removing a probe
 

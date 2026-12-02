@@ -84,6 +84,24 @@ pub enum MarkerShape {
     Pending(GridPoint),
 }
 
+/// The text beside a marker (spec 016).
+#[derive(Clone, Debug, PartialEq)]
+pub enum LabelStyle {
+    /// The name of the signal, in regular type.
+    Named(String),
+    /// Only the value of an operating point, with its unit, in bold type.
+    ValueOnly(String),
+}
+
+impl LabelStyle {
+    /// The text that is drawn.
+    pub fn text(&self) -> &str {
+        match self {
+            Self::Named(s) | Self::ValueOnly(s) => s,
+        }
+    }
+}
+
 /// A probe as the canvas draws it.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ProbeMarker {
@@ -93,8 +111,8 @@ pub struct ProbeMarker {
     pub shape: MarkerShape,
     /// The color of its trace, or a neutral one when the trace is not displayed.
     pub color: Color32,
-    /// The signal it names.
-    pub label: String,
+    /// What its tag says.
+    pub label: LabelStyle,
     /// Whether its trace is selected, so that its net or element stands out.
     pub highlighted: bool,
     /// The wire segments of its net, drawn thick while it is highlighted.
@@ -175,8 +193,10 @@ pub(super) fn draw(
         painter.circle_stroke(p, disc_radius, Stroke::new(1.5 * k, outline));
     };
     // A label on a pill of the canvas color, so that it reads over the circuit's own text.
-    let tag = |anchor: Pos2, align: Align2, s: &str| {
-        let galley = painter.layout_no_wrap(s.to_owned(), font.clone(), text);
+    // Every tag is bold, so that it stands out from the circuit's own text.
+    let tag = |anchor: Pos2, align: Align2, label: &LabelStyle| {
+        let font = egui::FontId::new(font.size, crate::ui::theme::bold_family());
+        let galley = painter.layout_no_wrap(label.text().to_owned(), font, text);
         let area = align.anchor_size(anchor, galley.size());
         painter.rect_filled(
             area.expand(2.0 * k),

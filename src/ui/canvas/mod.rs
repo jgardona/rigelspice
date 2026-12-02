@@ -11,7 +11,9 @@ use eframe::egui::{Pos2, Rect, Vec2, pos2, vec2};
 use rigelspice_core::geometry::GridPoint;
 
 pub use interaction::{CanvasOutput, CanvasState, PlaceKind, Tool};
-pub use probe::{MarkerShape, ProbeClick, ProbeMarker, ProbeMode, ProbeNote, ProbeTarget};
+pub use probe::{
+    LabelStyle, MarkerShape, ProbeClick, ProbeMarker, ProbeMode, ProbeNote, ProbeTarget,
+};
 
 /// Grid-to-screen transform: `screen = origin + offset + grid · zoom`.
 #[derive(Clone, Copy, Debug, PartialEq)]

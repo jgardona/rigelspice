@@ -20,6 +20,19 @@ pub const NOTO_SANS: &str = "NotoSans-Regular";
 /// beside the file.
 const NOTO_SANS_FILE: &[u8] = include_bytes!("../../assets/fonts/noto-sans/NotoSans-Regular.ttf");
 
+/// The name under which the bold face of Noto Sans is registered, and of the font family that it
+/// leads.
+pub const NOTO_SANS_BOLD: &str = "NotoSans-Bold";
+
+/// The bold face of Noto Sans, compiled in beside the regular one (spec 016).
+const NOTO_SANS_BOLD_FILE: &[u8] = include_bytes!("../../assets/fonts/noto-sans/NotoSans-Bold.ttf");
+
+/// The font family of bold text: the bold face first, then the fonts of proportional text for the
+/// characters that it lacks.
+pub fn bold_family() -> FontFamily {
+    FontFamily::Name(NOTO_SANS_BOLD.into())
+}
+
 /// The default fixed-width font, which has the arrows that the proportional fonts lack.
 const FIXED_WIDTH: &str = "Hack";
 
@@ -35,6 +48,13 @@ pub fn font_definitions() -> FontDefinitions {
     let proportional = fonts.families.entry(FontFamily::Proportional).or_default();
     proportional.insert(0, NOTO_SANS.to_owned());
     proportional.push(FIXED_WIDTH.to_owned());
+    let mut bold = vec![NOTO_SANS_BOLD.to_owned()];
+    bold.extend(proportional.iter().cloned());
+    fonts.font_data.insert(
+        NOTO_SANS_BOLD.to_owned(),
+        Arc::new(FontData::from_static(NOTO_SANS_BOLD_FILE)),
+    );
+    fonts.families.insert(bold_family(), bold);
     fonts
 }
 
@@ -308,5 +328,19 @@ mod tests {
         assert_eq!(scale.heading(), 32.0 * 4.0 / 3.0);
         let nothing = TextScale::new(f32::NAN, f32::NAN, f32::NAN);
         assert_eq!(nothing, TextScale::default());
+    }
+}
+
+#[cfg(test)]
+mod bold_tests {
+    use super::*;
+
+    #[test]
+    fn the_bold_family_leads_with_the_bold_face_and_keeps_the_fallbacks() {
+        let fonts = font_definitions();
+        let family = fonts.families.get(&bold_family()).expect("bold family");
+        assert_eq!(family.first().map(String::as_str), Some(NOTO_SANS_BOLD));
+        assert!(family.iter().any(|f| f == NOTO_SANS));
+        assert!(fonts.font_data.contains_key(NOTO_SANS_BOLD));
     }
 }

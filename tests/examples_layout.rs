@@ -14,7 +14,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use common::fixture;
-use eframe::egui::{self, Key, Modifiers, Vec2, vec2};
+use eframe::egui::{Key, Modifiers, Vec2, vec2};
 use rigelspice::ui::canvas::symbols::{symbol_center, symbol_half_extent, text_block_size};
 use rigelspice::ui::painting::FontMetrics;
 use rigelspice_core::document::io::load;

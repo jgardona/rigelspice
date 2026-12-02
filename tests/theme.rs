@@ -745,6 +745,7 @@ fn dialogs() -> Vec<(&'static str, Open, &'static [&'static str])> {
             },
             &["Copy address"],
         ),
+        ("Close", |f| dialog(f, Dialog::About), &[]),
         (
             "Run anyway",
             |f| dialog(f, Dialog::Warnings(Vec::new())),

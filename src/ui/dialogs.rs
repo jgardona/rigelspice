@@ -8,6 +8,7 @@ use rigelspice_core::netlist::ImportReport;
 use rigelspice_core::sim::ngspice::locate;
 use rigelspice_core::sim::{CompatMode, RunOutput, Stream};
 
+use crate::identity;
 use crate::platform::file_dialogs::FileDialogs;
 use crate::ui::modal::{self, DialogSize};
 
@@ -75,6 +76,8 @@ pub enum Dialog {
         /// Why the browser did not open it.
         reason: String,
     },
+    /// Who wrote RigelSpice and what it uses.
+    About,
 }
 
 impl Dialog {
@@ -91,6 +94,7 @@ impl Dialog {
             Dialog::Log => "log",
             Dialog::Settings(_) => "settings",
             Dialog::ManualAddress { .. } => "manual_address",
+            Dialog::About => "about",
         };
         egui::Id::unique(("app_dialog", kind))
     }
@@ -227,6 +231,20 @@ pub fn show(
                 }
             },
         ),
+        Dialog::About => modal::show(
+            ctx,
+            id,
+            "About RigelSpice",
+            SIZE,
+            &mut outcome,
+            |ui, _| about(ui),
+            |ui, outcome| {
+                let escape = ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+                if confirmed(ui, "Close") || escape {
+                    *outcome = DialogOutcome::Close;
+                }
+            },
+        ),
         Dialog::Warnings(warnings) => modal::show(
             ctx,
             id,
@@ -319,6 +337,53 @@ pub fn show(
         ),
     }
     outcome
+}
+
+/// The application icon, twice as large as it is shown, so that it is sharp on dense screens.
+const ICON_FILE: &[u8] = include_bytes!("../../assets/identity/icons/rigelspice-128.png");
+/// The side in points of the icon in the About dialog.
+const ICON_SIDE: f32 = 64.0;
+
+/// The texture of the application icon, made when it is first shown.
+fn icon(ctx: &egui::Context) -> egui::TextureHandle {
+    let id = egui::Id::unique("app_icon");
+    if let Some(texture) = ctx.data(|d| d.get_temp::<egui::TextureHandle>(id)) {
+        return texture;
+    }
+    let decoded = image::load_from_memory(ICON_FILE)
+        .expect("the built-in icon is a valid PNG image")
+        .into_rgba8();
+    let size = [decoded.width() as usize, decoded.height() as usize];
+    let pixels = egui::ColorImage::from_rgba_unmultiplied(size, decoded.as_raw());
+    let texture = ctx.load_texture("app_icon", pixels, egui::TextureOptions::LINEAR);
+    ctx.data_mut(|d| d.insert_temp(id, texture.clone()));
+    texture
+}
+
+/// What RigelSpice is, who wrote it and the components it uses (spec 017).
+fn about(ui: &mut egui::Ui) {
+    let texture = icon(ui.ctx());
+    ui.horizontal(|ui| {
+        ui.add(
+            egui::Image::new(&texture)
+                .fit_to_exact_size(egui::Vec2::splat(ICON_SIDE))
+                .alt_text("RigelSpice icon"),
+        );
+        ui.vertical(|ui| {
+            ui.label(format!("RigelSpice {}", identity::VERSION));
+            ui.label(identity::DESCRIPTION);
+            ui.label(format!("Author: {}", identity::AUTHOR));
+            ui.label(format!("License: {}", identity::LICENSE));
+        });
+    });
+    ui.separator();
+    ui.label(RichText::new("Components").strong());
+    for credit in identity::CREDITS {
+        ui.add_space(ui.spacing().item_spacing.y);
+        ui.label(format!("{} — {}", credit.name, credit.license));
+        // Indented rather than dimmed, so that it is as easy to read as the name.
+        ui.indent(credit.name, |ui| ui.label(credit.role));
+    }
 }
 
 /// The netlist as a read-only code editor that fills the body.

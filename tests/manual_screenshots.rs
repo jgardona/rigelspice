@@ -870,7 +870,7 @@ fn menu_scenes() {
     capture_as_is(
         &mut f,
         "help-menu",
-        &["User Manual", "F1", "RigelSpice "],
+        &["User Manual", "F1", "About RigelSpice", "RigelSpice "],
         Region::Part(Rect::from_min_size(pos2(0.0, 0.0), vec2(520.0, 180.0))),
     );
 
@@ -883,6 +883,23 @@ fn menu_scenes() {
         &mut f,
         "manual-address",
         &["Cannot open the user manual", "Copy address"],
+        region,
+    );
+
+    let mut f = app();
+    f.app_mut()
+        .execute(&egui::Context::default(), Command::About);
+    settle(&mut f);
+    let region = app_dialog(&f);
+    capture(
+        &mut f,
+        "about-dialog",
+        &[
+            "About RigelSpice",
+            "Julio C. B. Gardona",
+            "Components",
+            "Close",
+        ],
         region,
     );
 

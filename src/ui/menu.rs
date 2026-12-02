@@ -55,6 +55,8 @@ pub enum Command {
     Settings,
     /// Help → User Manual.
     UserManual,
+    /// Help → About RigelSpice.
+    About,
 }
 
 /// State that enables or disables menu items.
@@ -310,6 +312,7 @@ pub fn menu_bar(ui: &mut Ui, state: MenuState) -> Vec<Command> {
         });
         ui.menu_button("Help", |ui| {
             item(ui, true, "User Manual", "F1", Command::UserManual, &mut out);
+            item(ui, true, "About RigelSpice", "", Command::About, &mut out);
             ui.separator();
             // The installed version, to compare with the one the manual describes.
             ui.add_enabled(

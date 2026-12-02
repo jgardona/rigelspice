@@ -31,7 +31,7 @@ sizes.
 |------|----------|
 | `icon.svg` | source of the icon, used at 48 pixels and above |
 | `icon-small.svg` | source for 16 and 32 pixels: Rigel, the belt and the waveform |
-| `icons/` | the rendered icon images; the 256 pixel one is built into the application |
+| `icons/` | the rendered icon images; the 128 pixel one is built into the application, for the About dialog |
 | `thumbnail.svg` | source of the repository thumbnail: the name, a short description and the constellation |
 | `thumbnail.png` | the rendered thumbnail, 1280 × 640 pixels and under 1 MB; shown on the repository front page |
 

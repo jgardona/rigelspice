@@ -315,11 +315,11 @@ impl RigelApp {
                 ui.ctx().request_repaint();
             }
         }
-        // The canvas reads its keys before a dialog takes them: the settings dialog closes on
-        // Escape, which must not also drop the tool in use.
+        // The canvas reads its keys before a dialog takes them: the settings and About dialogs
+        // close on Escape, which must not also drop the tool in use.
         self.canvas.keyboard_taken = self.plot.signal_list_open
             || self.painting_dialog.is_some()
-            || matches!(self.dialog, Some(Dialog::Settings(_)));
+            || matches!(self.dialog, Some(Dialog::Settings(_) | Dialog::About));
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
         self.watch_probes();
         self.plot.emphasized = self.probe_focus();
@@ -518,6 +518,7 @@ impl RigelApp {
                 }));
             }
             Command::UserManual => self.open_manual(),
+            Command::About => self.dialog = Some(Dialog::About),
         }
     }
 

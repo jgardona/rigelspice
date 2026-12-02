@@ -55,7 +55,7 @@ The theme changes only how things look, not your circuit. Colors that you chose 
 Choose **Help → User Manual**, or press `F1`, to open this manual in your web browser. The status
 bar shows the address. The same menu shows the version of RigelSpice you are running.
 
-![The open Help menu with the entry User Manual and the installed version](images/help-menu.png)
+![The open Help menu with the entries User Manual and About RigelSpice and the installed version](images/help-menu.png)
 
 The online manual describes the newest version. If its version, shown at the top of the
 [table of contents](README.md), is newer than yours, some things may differ. The manual that
@@ -65,6 +65,12 @@ If no web browser can be opened, a dialog shows the address. **Copy address** pu
 clipboard so that you can open it yourself.
 
 ![The dialog that appears when the browser cannot be opened, showing the address of the manual and a Copy address button](images/manual-address.png)
+
+Choose **Help → About RigelSpice** to see the icon of RigelSpice, the version, the author, the license of RigelSpice and
+the components it uses, each with its license. Scroll to read the whole list. **Close** or `Escape`
+closes the dialog and leaves your work as it was.
+
+![The About RigelSpice dialog with the application icon beside the version, the author, the license and the first entries of the list of components](images/about-dialog.png)
 
 ## Text size
 

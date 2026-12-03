@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="600" viewBox="0 0 780 600" font-family="sans-serif" text-anchor="middle">
+<title>DC voltage source compared with the current and the proposed ammeter and voltmeter, drawn to the same scale</title>
+<rect width="780" height="600" fill="#eeeee8"/>
+<g stroke="#781e1e" stroke-width="3" fill="none">
+<path d="M80 50L80 94.0"/>
+<circle cx="80" cy="130" r="36.0"/>
+<path d="M80 166.0L80 210"/>
+<circle cx="80" cy="50" r="5"/>
+<circle cx="80" cy="210" r="5"/>
+<path d="M70 112L90 112"/>
+<path d="M80 102L80 122"/>
+<path d="M70 148L90 148"/>
+<path d="M400 50L400 82.0"/>
+<circle cx="400" cy="130" r="48.0"/>
+<path d="M400 178.0L400 210"/>
+<circle cx="400" cy="50" r="5"/>
+<circle cx="400" cy="210" r="5"/>
+<text x="400" y="130" font-size="60.0" fill="#781e1e" stroke="none" dominant-baseline="central">A</text>
+<text x="428.0" y="62.0" font-size="36" fill="#781e1e" stroke="none" dominant-baseline="central">+</text>
+<rect x="184.0" y="108" width="160" height="44" rx="2"/>
+<path d="M700 50L700 94.0"/>
+<circle cx="700" cy="130" r="36.0"/>
+<path d="M700 166.0L700 210"/>
+<circle cx="700" cy="50" r="5"/>
+<circle cx="700" cy="210" r="5"/>
+<text x="700" y="130" font-size="46.0" fill="#781e1e" stroke="none" dominant-baseline="central">A</text>
+<text x="724.0" y="70.0" font-size="36" fill="#781e1e" stroke="none" dominant-baseline="central">+</text>
+<rect x="496.0" y="108" width="160" height="44" rx="2"/>
+<path d="M20 94H760" stroke="#1450a0" stroke-width="1" stroke-dasharray="4 5"/>
+<path d="M20 166H760" stroke="#1450a0" stroke-width="1" stroke-dasharray="4 5"/>
+</g>
+<text x="80" y="248" font-size="18" fill="#141414" stroke="none" dominant-baseline="central">Source</text>
+<text x="80" y="274" font-size="15" fill="#141414" stroke="none" dominant-baseline="central">circle Ø 1.8</text>
+<text x="330" y="248" font-size="18" fill="#141414" stroke="none" dominant-baseline="central">Ammeter today</text>
+<text x="330" y="274" font-size="15" fill="#141414" stroke="none" dominant-baseline="central">circle Ø 2.4</text>
+<text x="640" y="248" font-size="18" fill="#141414" stroke="none" dominant-baseline="central">Ammeter proposed</text>
+<text x="640" y="274" font-size="15" fill="#141414" stroke="none" dominant-baseline="central">circle Ø 1.8</text>
+<g transform="translate(0 300)">
+<g stroke="#781e1e" stroke-width="3" fill="none">
+<path d="M80 50L80 94.0"/>
+<circle cx="80" cy="130" r="36.0"/>
+<path d="M80 166.0L80 210"/>
+<circle cx="80" cy="50" r="5"/>
+<circle cx="80" cy="210" r="5"/>
+<path d="M70 112L90 112"/>
+<path d="M80 102L80 122"/>
+<path d="M70 148L90 148"/>
+<path d="M400 50L400 82.0"/>
+<circle cx="400" cy="130" r="48.0"/>
+<path d="M400 178.0L400 210"/>
+<circle cx="400" cy="50" r="5"/>
+<circle cx="400" cy="210" r="5"/>
+<text x="400" y="130" font-size="60.0" fill="#781e1e" stroke="none" dominant-baseline="central">V</text>
+<text x="428.0" y="62.0" font-size="36" fill="#781e1e" stroke="none" dominant-baseline="central">+</text>
+<rect x="184.0" y="108" width="160" height="44" rx="2"/>
+<path d="M700 50L700 94.0"/>
+<circle cx="700" cy="130" r="36.0"/>
+<path d="M700 166.0L700 210"/>
+<circle cx="700" cy="50" r="5"/>
+<circle cx="700" cy="210" r="5"/>
+<text x="700" y="130" font-size="46.0" fill="#781e1e" stroke="none" dominant-baseline="central">V</text>
+<text x="724.0" y="70.0" font-size="36" fill="#781e1e" stroke="none" dominant-baseline="central">+</text>
+<rect x="496.0" y="108" width="160" height="44" rx="2"/>
+<path d="M20 94H760" stroke="#1450a0" stroke-width="1" stroke-dasharray="4 5"/>
+<path d="M20 166H760" stroke="#1450a0" stroke-width="1" stroke-dasharray="4 5"/>
+</g>
+<text x="80" y="248" font-size="18" fill="#141414" stroke="none" dominant-baseline="central">Source</text>
+<text x="80" y="274" font-size="15" fill="#141414" stroke="none" dominant-baseline="central">circle Ø 1.8</text>
+<text x="330" y="248" font-size="18" fill="#141414" stroke="none" dominant-baseline="central">Voltmeter today</text>
+<text x="330" y="274" font-size="15" fill="#141414" stroke="none" dominant-baseline="central">circle Ø 2.4</text>
+<text x="640" y="248" font-size="18" fill="#141414" stroke="none" dominant-baseline="central">Voltmeter proposed</text>
+<text x="640" y="274" font-size="15" fill="#141414" stroke="none" dominant-baseline="central">circle Ø 1.8</text>
+</g>
+</svg>

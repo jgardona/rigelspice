@@ -51,6 +51,10 @@ After a transient, AC or sweep run the signals `v(vm1)`, `i(am1)`, … are in th
 - Pointing at a meter's signal in the list, or at its name in the plot legend, makes its wires
   glow. A click on the legend still hides the trace.
 
+The plot is fitted again only when a click brings a trace that was not displayed. Selecting a meter
+whose trace is already there, or hiding a trace with a second click, keeps your zoom. Only when
+hiding changes the unit of the left axis is the vertical range fitted again.
+
 Dragging a meter moves it and changes nothing else. Checked signals stay checked when you run
 again.
 

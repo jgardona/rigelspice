@@ -14,13 +14,13 @@
 
 use std::f32::consts::PI;
 
-use super::Pen;
+use super::{CIRCLE_RADIUS, Pen};
 
 /// The vertical leads and circle shared by the sources.
 fn body(pen: &Pen<'_>) {
-    pen.line((0.0, -2.0), (0.0, -0.9));
-    pen.circle((0.0, 0.0), 0.9);
-    pen.line((0.0, 0.9), (0.0, 2.0));
+    pen.line((0.0, -2.0), (0.0, -CIRCLE_RADIUS));
+    pen.circle((0.0, 0.0), CIRCLE_RADIUS);
+    pen.line((0.0, CIRCLE_RADIUS), (0.0, 2.0));
 }
 
 /// Plus toward the positive terminal and minus toward the negative one.

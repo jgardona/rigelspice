@@ -39,6 +39,10 @@ const BLOCK_LINE: f32 = 1.15;
 /// The smallest font of the text block editor, in points, so that what is typed stays readable.
 const EDITOR_SMALLEST: f32 = 6.0;
 
+/// The radius of the circle of a source or a meter, in grid units. Both share it, so that they
+/// stay in proportion.
+const CIRCLE_RADIUS: f32 = 0.9;
+
 /// Colors used on the canvas.
 #[derive(Clone, Copy, Debug)]
 pub struct Palette {
@@ -235,7 +239,9 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
         ComponentParams::CurrentSwitch(..) => centered(2.0, 1.0),
         ComponentParams::Ground => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
         // The body; the value box, which stays horizontal, is added by `meter::extent`.
-        ComponentParams::Voltmeter | ComponentParams::Ammeter => (vec2(2.0, 1.2), Vec2::ZERO),
+        ComponentParams::Voltmeter | ComponentParams::Ammeter => {
+            centered(2.0, meter::BODY_HALF_HEIGHT)
+        }
         ComponentParams::Diode(_)
         | ComponentParams::ZenerDiode(_)
         | ComponentParams::SchottkyDiode(_) => centered(2.0, 0.9),

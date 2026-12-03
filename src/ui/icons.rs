@@ -206,6 +206,16 @@ mod tests {
     use eframe::egui::pos2;
 
     #[test]
+    fn meter_buttons_have_the_scale_of_the_source_buttons() {
+        let rect = Rect::from_min_size(pos2(10.0, 20.0), vec2(40.0, 40.0));
+        let scale = |kind| fit(rect, &ComponentParams::defaults(kind)).1;
+        let source = scale(ComponentKind::DcVoltageSource);
+        for kind in [ComponentKind::Voltmeter, ComponentKind::Ammeter] {
+            assert!((scale(kind) - source).abs() < 1e-4, "{kind:?}");
+        }
+    }
+
+    #[test]
     fn every_symbol_fits_its_button() {
         let rect = Rect::from_min_size(pos2(10.0, 20.0), vec2(40.0, 40.0));
         for kind in ComponentKind::ALL {

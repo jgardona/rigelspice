@@ -326,3 +326,75 @@ fn another_circuit_forgets_the_selected_meter_and_the_checks() {
     assert_eq!(f.app().active_meter(), None);
     assert!(!shown(&f, "v(vm1)"));
 }
+
+/// The X and Y ranges on screen.
+fn ranges(f: &Fixture) -> ([f64; 2], [f64; 2]) {
+    let bounds = f.app().plot.panes()[0].transform.bounds();
+    let (min, max) = (bounds.min(), bounds.max());
+    ([min[0], max[0]], [min[1], max[1]])
+}
+
+#[test]
+fn selecting_a_displayed_meter_again_keeps_the_zoom() {
+    // Regression: every click on a meter fitted the plot again.
+    let mut f = fixture();
+    drawing(&mut f, ".tran 1 10");
+    simulate(&mut f, results(AnalysisKind::Transient, 11));
+    f.frames(3);
+    click(&mut f, VM);
+    f.frames(3);
+    let fitted = ranges(&f).0;
+    f.app_mut().plot.zoom_x(2.0, 4.0);
+    f.frames(3);
+    let zoomed = ranges(&f);
+    assert_ne!(zoomed.0, fitted);
+
+    // Elsewhere deselects; the meter then selects its displayed trace again.
+    click(&mut f, GridPoint::new(12, 2));
+    f.frames(30);
+    assert_eq!(f.app().active_meter(), None);
+    click(&mut f, VM);
+    f.frames(3);
+    assert!(f.app().active_meter().is_some());
+    assert_eq!(ranges(&f), zoomed);
+}
+
+#[test]
+fn hiding_a_meter_keeps_the_zoom_unless_the_left_unit_changes() {
+    let mut f = fixture();
+    drawing(&mut f, ".tran 1 10");
+    simulate(&mut f, results(AnalysisKind::Transient, 11));
+    f.app_mut().plot.selected.hide("v(extra)");
+    click(&mut f, AM);
+    click(&mut f, VM);
+    f.frames(3);
+    f.app_mut().plot.zoom_x(2.0, 4.0);
+    f.frames(3);
+
+    // Hiding the current leaves the voltage on the left: nothing moves.
+    click(&mut f, AM);
+    f.frames(30);
+    let zoomed = ranges(&f);
+    click(&mut f, AM);
+    f.frames(3);
+    assert!(!shown(&f, "i(am1)"));
+    assert_eq!(ranges(&f), zoomed);
+
+    // Show it again, zoom, and hide the only voltage: amperes take the left axis.
+    f.frames(30);
+    click(&mut f, AM);
+    f.frames(30);
+    f.app_mut().plot.zoom_x(2.0, 4.0);
+    f.frames(3);
+    click(&mut f, VM);
+    f.frames(30);
+    click(&mut f, VM);
+    f.frames(3);
+    assert!(!shown(&f, "v(vm1)"));
+    let (x, y) = ranges(&f);
+    assert!(
+        (x[0] - 2.0).abs() < 1e-6 && (x[1] - 4.0).abs() < 1e-6,
+        "{x:?}"
+    );
+    assert!(y[0] < 0.005 && 0.005 < y[1], "{y:?}");
+}

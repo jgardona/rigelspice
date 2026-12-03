@@ -164,10 +164,14 @@ pub(super) fn draw_plot(
     for (k, spec) in specs.iter().enumerate() {
         let lowest = k + 1 == specs.len();
         let last = previous.iter().find(|p| p.unit == spec.unit);
+        // A combined plot whose left axis changed its unit, as when the last voltage is
+        // hidden, cannot keep its Y range: the values would be off the screen.
+        let new_unit = view.layout == Layout::Combined && !previous.is_empty() && last.is_none();
         let frame = PaneFrame {
             reset,
-            refit_y,
-            zoom,
+            refit_y: refit_y || new_unit,
+            // Fitting resets both axes, so the X range is asked for again.
+            zoom: zoom.or(drawn_range.filter(|_| new_unit && !reset)),
             y: y_request
                 .filter(|(unit, _)| *unit == spec.unit)
                 .map(|(_, y)| y),

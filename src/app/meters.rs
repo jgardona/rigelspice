@@ -227,9 +227,12 @@ impl RigelApp {
             self.plot.selected.hide(&signal);
         } else {
             self.meters.active = Some(id);
-            self.plot.selected.show(signal);
+            // Only a trace that comes into view is worth losing the zoom for.
+            if !self.plot.selected.contains(&signal) {
+                self.plot.selected.show(signal);
+                self.plot.refit();
+            }
         }
-        self.plot.refit();
     }
 
     /// The color in which a meter stands out, when it does.

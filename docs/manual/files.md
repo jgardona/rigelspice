@@ -32,7 +32,8 @@ A part chosen from the [model library](model-library.md) is stored in the file w
 so the file needs no library to open or to run.
 
 Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later, a circuit with
-paintings needs version 0.3 or later, and a circuit with library parts needs version 0.4 or later.
+paintings needs version 0.3 or later, a circuit with library parts needs version 0.4 or later, and
+a circuit with meters needs version 0.5 or later.
 Earlier versions refuse such a file instead of opening it incompletely.
 
 ## Importing a netlist

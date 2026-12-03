@@ -20,11 +20,11 @@ use rigelspice_core::schematic::{
     ComponentId, ComponentKind, LabelId, NodeName, Schematic, TextBlockId, TextOrigin, WireId,
 };
 
-use super::probe::{self, ProbeClick, ProbeMarker, ProbeMode, ProbeNote, ProbeTarget};
+use super::meter::{self, MeterOverlay};
 use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
 use super::text::{self as canvas_text, ZoomMotion};
 use super::text_block::TextEditState;
-use super::{View, gv, painting_tools, round_half_up};
+use super::{View, gv, painting_tools};
 use crate::ui::modal;
 use crate::ui::painting::{self, FontMetrics, PaintingCache};
 
@@ -66,8 +66,6 @@ pub enum Tool {
     },
     /// Place node labels.
     Label,
-    /// Probe signals of the shown result (spec 015); stays active until Esc.
-    Probe(ProbeMode),
     /// Place paintings of one kind; stays active until Esc.
     Paint(Draft),
 }
@@ -149,13 +147,8 @@ pub struct CanvasState {
     pub painting_cache: PaintingCache,
     /// Whether the zoom is moving, which decides how text is drawn.
     zoom_motion: ZoomMotion,
-    /// Whether a differential probe waits for its second click; the application sets it, and
-    /// `Esc` then cancels that click and keeps the tool.
-    pub probe_pending: bool,
-    /// The probes to draw over the circuit; the application sets them before every frame.
-    pub probe_markers: Vec<ProbeMarker>,
-    /// Why the last click of the Probe tool added nothing, while it is worth telling.
-    pub probe_note: Option<ProbeNote>,
+    /// What the meters show; the application sets it before every frame.
+    pub meters: MeterOverlay,
 }
 
 /// Wrapper giving [`Tool`] a default.
@@ -177,10 +170,9 @@ pub struct CanvasOutput {
     pub open_painting: Option<PaintingId>,
     /// Describe a new painting at this point in a dialog.
     pub new_painting: Option<(PaintingTool, PaintPoint)>,
-    /// A click of the Probe tool, for the application to resolve against the results.
-    pub probe_click: Option<ProbeClick>,
-    /// Forget the first click of a differential probe: `Esc`, or the mode changed.
-    pub probe_cancel: bool,
+    /// A click of the Select tool or `Esc`: the meter clicked, or `None` for anything else.
+    /// Drags, `Shift`+clicks, and clicks of other tools are not reported.
+    pub meter_click: Option<Option<ComponentId>>,
 }
 
 impl CanvasState {
@@ -363,56 +355,6 @@ pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
     None
 }
 
-/// What a click of the Probe tool at the fractional grid position `g` points at: a marker, a
-/// pin or the corner of a wire for a net, or the body of an element.
-fn resolve_probe(
-    s: &Schematic,
-    g: Vec2,
-    markers: &[ProbeMarker],
-    differential: bool,
-    pending: bool,
-) -> ProbeClick {
-    let snapped = GridPoint::new(round_half_up(g.x), round_half_up(g.y));
-    // A marker removes its probe, except while a difference is being made: there a click on a
-    // net that already has a marker is the click of the difference.
-    let marker = probe::marker_at(markers, g).filter(|_| !differential && !pending);
-    let target = if let Some(probe) = marker {
-        ProbeTarget::Marker(probe)
-    } else if (g - gv(snapped)).length() < 0.45 && terminal_at(s, snapped) {
-        ProbeTarget::Net(snapped)
-    } else {
-        match hit_test(s, g) {
-            Some(Item::Component(component)) => ProbeTarget::Element {
-                component,
-                at: snapped,
-            },
-            Some(Item::Junction(p)) => ProbeTarget::Net(p),
-            Some(Item::Label(id)) => s
-                .labels
-                .iter()
-                .find(|l| l.id == id)
-                .map_or(ProbeTarget::Nothing, |l| ProbeTarget::Net(l.anchor)),
-            Some(Item::Wire(id)) => s
-                .wires
-                .iter()
-                .find(|w| w.id == id)
-                .and_then(|w| {
-                    // The corner nearest to the click: the net is known by its corners.
-                    w.points()
-                        .iter()
-                        .copied()
-                        .min_by(|a, b| (gv(*a) - g).length().total_cmp(&(gv(*b) - g).length()))
-                })
-                .map_or(ProbeTarget::Nothing, ProbeTarget::Net),
-            _ => ProbeTarget::Nothing,
-        }
-    };
-    ProbeClick {
-        target,
-        differential,
-    }
-}
-
 /// Finds what a click at grid position `g` selects: a circuit item, or else the topmost
 /// painting.
 fn item_at(s: &Schematic, g: Vec2, metrics: &dyn TextMetrics) -> Option<Item> {
@@ -581,25 +523,16 @@ pub fn show(
     }
 
     if keyboard_free {
-        let (esc, w, l, p) = ui.input(|i| {
+        let (esc, w, l) = ui.input(|i| {
             (
                 i.key_pressed(Key::Escape),
                 i.key_pressed(Key::W) && i.modifiers.is_none(),
                 i.key_pressed(Key::L) && i.modifiers.is_none(),
-                i.key_pressed(Key::P) && i.modifiers.is_none(),
             )
         });
         if esc {
-            if matches!(state.tool.0, Tool::Probe(_)) && state.probe_pending {
-                // The first click of a difference is forgotten; the tool stays.
-                out.probe_cancel = true;
-            } else {
-                state.cancel_tool(doc);
-            }
-        }
-        if p {
+            out.meter_click = Some(None);
             state.cancel_tool(doc);
-            state.tool = ToolState(Tool::Probe(ProbeMode::default()));
         }
         if w {
             state.cancel_tool(doc);
@@ -621,6 +554,25 @@ pub fn show(
         state.drag = None;
     }
 
+    // The second click of a double click, which opens the label of a meter, does not count.
+    if state.tool.0 == Tool::Select
+        && response.clicked_by(PointerButton::Primary)
+        && !response.double_clicked()
+        && !shift
+        && !space
+        && let Some(p) = pointer
+    {
+        let hit = item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics);
+        let meter = match hit {
+            Some(Item::Component(id)) => doc
+                .schematic
+                .component(id)
+                .filter(|c| c.kind().is_meter())
+                .map(|c| c.id),
+            _ => None,
+        };
+        out.meter_click = Some(meter);
+    }
     let grid_of = |p: Pos2, view: &View| view.screen_to_grid_snapped(rect, p);
     let tool = state.tool.0.clone();
     match tool {
@@ -654,32 +606,6 @@ pub fn show(
                     text: String::new(),
                     error: None,
                 });
-            }
-        }
-        Tool::Probe(mode) => {
-            // A right-click on a marker, or on the line of a difference, removes its probe in
-            // either mode, even while a difference waits for its second click.
-            if response.clicked_by(PointerButton::Secondary)
-                && let Some(p) = pointer
-                && let Some(probe) =
-                    probe::marker_at(&state.probe_markers, state.view.to_grid(rect, p))
-            {
-                out.probe_click = Some(ProbeClick {
-                    target: ProbeTarget::Marker(probe),
-                    differential: false,
-                });
-            }
-            if response.clicked_by(PointerButton::Primary)
-                && let Some(p) = pointer
-            {
-                let g = state.view.to_grid(rect, p);
-                out.probe_click = Some(resolve_probe(
-                    &doc.schematic,
-                    g,
-                    &state.probe_markers,
-                    mode == ProbeMode::Differential || shift,
-                    state.probe_pending,
-                ));
             }
         }
         Tool::Paint(mut draft) => {
@@ -803,6 +729,7 @@ pub fn show(
             {
                 match item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics) {
                     Some(Item::Component(id)) => {
+                        // Ground has nothing to set.
                         let is_ground = doc
                             .schematic
                             .component(id)
@@ -864,6 +791,7 @@ pub fn show(
             sel.text_blocks.contains(&t.id),
         );
     }
+    meter::draw_glows(&painter, view, rect, &state.meters);
     for w in &s.wires {
         symbols::draw_wire(&painter, view, rect, w, palette, sel.wires.contains(&w.id));
     }
@@ -879,15 +807,20 @@ pub fn show(
         symbols::draw_junction(&painter, view, rect, j, color);
     }
     for c in &s.components {
+        let own = state
+            .meters
+            .color_of(c.id)
+            .map(|symbol| Palette { symbol, ..*palette });
         symbols::draw_component(
             &painter,
             view,
             rect,
             c,
-            palette,
+            own.as_ref().unwrap_or(palette),
             sel.components.contains(&c.id),
         );
     }
+    meter::draw_values(&painter, view, rect, s, &state.meters, palette.text);
     for l in &s.labels {
         symbols::draw_label(&painter, view, rect, l, palette, sel.labels.contains(&l.id));
     }
@@ -994,35 +927,8 @@ pub fn show(
             Some("Wire — click to add corners, double-click or Esc to finish".to_owned())
         }
         Tool::Label => Some("Label — click where the node label goes, Esc to stop".to_owned()),
-        Tool::Probe(mode) => Some(probe::hint(*mode, state.probe_pending).to_owned()),
         Tool::Paint(draft) => Some(painting_tools::hint(draft)),
     };
-    probe::draw(
-        &painter,
-        &state.view,
-        rect,
-        &state.probe_markers,
-        palette.background,
-        palette.text,
-        probe::font(ui),
-    );
-    if !matches!(state.tool.0, Tool::Probe(_)) {
-        state.probe_note = None;
-    }
-    if let Some(note) = &state.probe_note {
-        let age = note.since.elapsed();
-        if age >= probe::NOTE_TIME {
-            state.probe_note = None;
-        } else {
-            probe::draw_note(ui, &painter, rect, &note.text, palette.text);
-            ui.ctx().request_repaint_after(probe::NOTE_TIME - age);
-        }
-    }
-    if let Tool::Probe(mode) = &mut state.tool.0
-        && probe::mode_switch(ui, mode, rect)
-    {
-        out.probe_cancel = true;
-    }
     if let Some(hint) = hint {
         // On a pill of the canvas color: a circuit that was moved under it must not hide it.
         let galley =

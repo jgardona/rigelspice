@@ -1,9 +1,12 @@
 //! Drawing of schematic symbols, wires, labels, junctions and text-block frames (FR-011).
 
 mod controlled;
+mod meter;
 mod passive;
 mod semiconductor;
 mod source;
+
+pub use meter::value_box;
 
 use eframe::egui::{
     Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2,
@@ -231,6 +234,8 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
         ComponentParams::VoltageSwitch(..) => (vec2(2.0, 2.4), vec2(0.0, 1.0)),
         ComponentParams::CurrentSwitch(..) => centered(2.0, 1.0),
         ComponentParams::Ground => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
+        // The body; the value box, which stays horizontal, is added by `meter::extent`.
+        ComponentParams::Voltmeter | ComponentParams::Ammeter => (vec2(2.0, 1.2), Vec2::ZERO),
         ComponentParams::Diode(_)
         | ComponentParams::ZenerDiode(_)
         | ComponentParams::SchottkyDiode(_) => centered(2.0, 0.9),
@@ -248,12 +253,18 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
 
 /// Half extent of a component symbol in grid units, used for hit testing and text placement.
 pub fn symbol_half_extent(params: &ComponentParams, o: Orientation) -> Vec2 {
+    if params.kind().is_meter() {
+        return meter::extent(o).size() / 2.0;
+    }
     let r = orient(o, bounds(params).0);
     vec2(r.x.abs(), r.y.abs())
 }
 
 /// Center offset of a symbol's hit box from its origin (in grid units).
 pub fn symbol_center(params: &ComponentParams, o: Orientation) -> Vec2 {
+    if params.kind().is_meter() {
+        return meter::extent(o).center().to_vec2();
+    }
     orient(o, bounds(params).1)
 }
 
@@ -296,6 +307,15 @@ pub fn draw_component(
         );
     }
     if c.kind() == ComponentKind::Ground {
+        return;
+    }
+    if c.kind().is_meter() {
+        let color = if selected {
+            palette.selected
+        } else {
+            palette.text
+        };
+        meter::name(painter, view, canvas, c, color);
         return;
     }
     let half = symbol_half_extent(&c.params, c.orientation);
@@ -362,6 +382,8 @@ pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
         }
         ComponentParams::BehavioralVoltageSource(_) => source::behavioral_voltage(pen),
         ComponentParams::BehavioralCurrentSource(_) => source::behavioral_current(pen),
+        ComponentParams::Voltmeter => meter::draw(pen, "V"),
+        ComponentParams::Ammeter => meter::draw(pen, "A"),
     }
 }
 

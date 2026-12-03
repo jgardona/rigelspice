@@ -71,11 +71,15 @@ pub enum ComponentKind {
     BehavioralVoltageSource,
     /// Behavioral current source (`B`).
     BehavioralCurrentSource,
+    /// Voltmeter (`VM`): reads the voltage between its pins.
+    Voltmeter,
+    /// Ammeter (`AM`): reads the current from its first pin to its second.
+    Ammeter,
 }
 
 impl ComponentKind {
     /// Every kind, in component bar order.
-    pub const ALL: [ComponentKind; 29] = [
+    pub const ALL: [ComponentKind; 31] = [
         ComponentKind::Resistor,
         ComponentKind::Capacitor,
         ComponentKind::Inductor,
@@ -105,9 +109,32 @@ impl ComponentKind {
         ComponentKind::OpAmp,
         ComponentKind::BehavioralVoltageSource,
         ComponentKind::BehavioralCurrentSource,
+        ComponentKind::Voltmeter,
+        ComponentKind::Ammeter,
     ];
 
-    /// Returns the ngspice element letter, or `None` for ground.
+    /// The text that starts the designators of this kind: the element letter, or `VM` and `AM`
+    /// for the meters; `None` for ground.
+    pub fn prefix(self) -> Option<&'static str> {
+        const LETTERS: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        match self {
+            ComponentKind::Voltmeter => Some("VM"),
+            ComponentKind::Ammeter => Some("AM"),
+            _ => {
+                let letter = self.letter()?;
+                let at = LETTERS.find(letter)?;
+                LETTERS.get(at..=at)
+            }
+        }
+    }
+
+    /// Whether this is a voltmeter or an ammeter.
+    pub fn is_meter(self) -> bool {
+        matches!(self, ComponentKind::Voltmeter | ComponentKind::Ammeter)
+    }
+
+    /// Returns the ngspice element letter, or `None` for ground and the meters, which no other
+    /// element can refer to.
     pub fn letter(self) -> Option<char> {
         match self {
             ComponentKind::Resistor => Some('R'),
@@ -131,7 +158,7 @@ impl ComponentKind {
             }
             ComponentKind::VoltageSwitch => Some('S'),
             ComponentKind::CurrentSwitch => Some('W'),
-            ComponentKind::Ground => None,
+            ComponentKind::Ground | ComponentKind::Voltmeter | ComponentKind::Ammeter => None,
             ComponentKind::Diode
             | ComponentKind::ZenerDiode
             | ComponentKind::SchottkyDiode
@@ -194,6 +221,8 @@ impl ComponentKind {
             ComponentKind::OpAmp => "Op-Amp",
             ComponentKind::BehavioralVoltageSource => "Behavioral Voltage Source",
             ComponentKind::BehavioralCurrentSource => "Behavioral Current Source",
+            ComponentKind::Voltmeter => "Voltmeter",
+            ComponentKind::Ammeter => "Ammeter",
         }
     }
 }
@@ -402,6 +431,10 @@ pub enum ComponentParams {
     BehavioralVoltageSource(BehavioralParams),
     /// Behavioral current source parameters.
     BehavioralCurrentSource(BehavioralParams),
+    /// A voltmeter has no parameters.
+    Voltmeter,
+    /// An ammeter has no parameters.
+    Ammeter,
 }
 
 impl ComponentParams {
@@ -447,6 +480,8 @@ impl ComponentParams {
             ComponentKind::BehavioralCurrentSource => {
                 Self::BehavioralCurrentSource(BehavioralParams::default())
             }
+            ComponentKind::Voltmeter => Self::Voltmeter,
+            ComponentKind::Ammeter => Self::Ammeter,
         }
     }
 
@@ -482,6 +517,8 @@ impl ComponentParams {
             Self::OpAmp(_) => ComponentKind::OpAmp,
             Self::BehavioralVoltageSource(_) => ComponentKind::BehavioralVoltageSource,
             Self::BehavioralCurrentSource(_) => ComponentKind::BehavioralCurrentSource,
+            Self::Voltmeter => ComponentKind::Voltmeter,
+            Self::Ammeter => ComponentKind::Ammeter,
         }
     }
 
@@ -495,6 +532,7 @@ impl ComponentParams {
             Terminal::new("cp", -2, 2),
             Terminal::new("cn", 2, 2),
         ];
+        const METER: [Terminal; 2] = [Terminal::new("p", -2, 0), Terminal::new("n", 2, 0)];
         const GROUND: [Terminal; 1] = [Terminal::new("g", 0, 0)];
         const DIODE: [Terminal; 2] = [Terminal::new("a", -2, 0), Terminal::new("k", 2, 0)];
         const BJT: [Terminal; 3] = [
@@ -545,6 +583,7 @@ impl ComponentParams {
             Self::VoltageSwitch(..) => &SWITCH,
             Self::CurrentSwitch(..) => &TWO_H,
             Self::Ground => &GROUND,
+            Self::Voltmeter | Self::Ammeter => &METER,
             Self::Diode(_) | Self::ZenerDiode(_) | Self::SchottkyDiode(_) | Self::Led(_) => &DIODE,
             Self::Npn(_) | Self::Pnp(_) => &BJT,
             Self::Nmos(p) | Self::Pmos(p) => &MOSFET[..if p.bulk_exposed { 4 } else { 3 }],
@@ -572,7 +611,7 @@ impl ComponentParams {
             }
             Self::VoltageSwitch(..) => VoltageSwitchParams::META,
             Self::CurrentSwitch(..) => CurrentSwitchParams::META,
-            Self::Ground => &[],
+            Self::Ground | Self::Voltmeter | Self::Ammeter => &[],
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.meta(),
             Self::ZenerDiode(m) => m.meta(),
             Self::Npn(m) | Self::Pnp(m) => m.meta(),
@@ -606,7 +645,7 @@ impl ComponentParams {
             Self::BehavioralVoltageSource(p) | Self::BehavioralCurrentSource(p) => p.values(),
             Self::VoltageSwitch(p, _) => p.values(),
             Self::CurrentSwitch(p, _) => p.values(),
-            Self::Ground => Vec::new(),
+            Self::Ground | Self::Voltmeter | Self::Ammeter => Vec::new(),
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.values(),
             Self::ZenerDiode(m) => m.values(),
             Self::Npn(m) | Self::Pnp(m) => m.values(),
@@ -640,7 +679,7 @@ impl ComponentParams {
             Self::BehavioralVoltageSource(p) | Self::BehavioralCurrentSource(p) => p.values_mut(),
             Self::VoltageSwitch(p, _) => p.values_mut(),
             Self::CurrentSwitch(p, _) => p.values_mut(),
-            Self::Ground => Vec::new(),
+            Self::Ground | Self::Voltmeter | Self::Ammeter => Vec::new(),
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.values_mut(),
             Self::ZenerDiode(m) => m.values_mut(),
             Self::Npn(m) | Self::Pnp(m) => m.values_mut(),
@@ -881,7 +920,7 @@ impl ComponentParams {
             Self::BehavioralCurrentSource(p) => shorten(&format!("I={}", p.expr)),
             Self::VoltageSwitch(p, s) => format!("Vt={} {}", p.vt, s.keyword()),
             Self::CurrentSwitch(p, s) => format!("{} It={} {}", p.control, p.it, s.keyword()),
-            Self::Ground => String::new(),
+            Self::Ground | Self::Voltmeter | Self::Ammeter => String::new(),
             Self::Diode(_) => self.model_label("D"),
             Self::ZenerDiode(_) => self.model_label("Zener"),
             Self::SchottkyDiode(_) => self.model_label("Schottky"),

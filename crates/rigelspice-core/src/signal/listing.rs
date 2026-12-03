@@ -7,8 +7,6 @@ use crate::sim::Quantity;
 /// The group under which a list shows a signal. The order of the variants is that of the groups.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SignalGroup {
-    /// Signals that probes name, in the order the probes were made (spec 015).
-    Probed,
     /// Node voltages.
     Voltages,
     /// Branch currents.
@@ -20,18 +18,11 @@ pub enum SignalGroup {
 }
 
 impl SignalGroup {
-    const ALL: [Self; 5] = [
-        Self::Probed,
-        Self::Voltages,
-        Self::Currents,
-        Self::Other,
-        Self::Math,
-    ];
+    const ALL: [Self; 4] = [Self::Voltages, Self::Currents, Self::Other, Self::Math];
 
     /// The heading of the group.
     pub fn label(self) -> &'static str {
         match self {
-            Self::Probed => "Probed",
             Self::Voltages => "Voltages",
             Self::Currents => "Currents",
             Self::Other => "Other",
@@ -104,7 +95,7 @@ pub fn natural_cmp(a: &str, b: &str) -> Ordering {
 }
 
 /// The entries that match `filter`, in their groups; groups without any are left out. Result
-/// signals are ordered by [`natural_cmp`], math and probed signals stay in the order given.
+/// signals are ordered by [`natural_cmp`], math signals stay in the order given.
 pub fn arrange<'a>(
     entries: &'a [SignalEntry],
     filter: &str,
@@ -116,7 +107,7 @@ pub fn arrange<'a>(
                 .iter()
                 .filter(|e| e.group == group && matches(&e.name, filter))
                 .collect();
-            if !matches!(group, SignalGroup::Math | SignalGroup::Probed) {
+            if group != SignalGroup::Math {
                 found.sort_by(|a, b| natural_cmp(&a.name, &b.name));
             }
             (!found.is_empty()).then_some((group, found))
@@ -206,27 +197,6 @@ mod tests {
         assert_eq!(SignalGroup::Currents.label(), "Currents");
         assert_eq!(SignalGroup::Other.label(), "Other");
         assert_eq!(SignalGroup::Math.label(), "Math");
-        assert_eq!(SignalGroup::Probed.label(), "Probed");
-    }
-
-    #[test]
-    fn probed_signals_come_first_and_keep_the_order_they_were_given() {
-        let entries = [
-            entry("v(b)", SignalGroup::Voltages),
-            entry("v(n9)", SignalGroup::Probed),
-            entry("v(n10)", SignalGroup::Probed),
-            entry("v(n2)", SignalGroup::Probed),
-        ];
-        let groups = arrange(&entries, "");
-        assert_eq!(groups[0].0, SignalGroup::Probed);
-        let names: Vec<&str> = groups[0].1.iter().map(|e| e.name.as_str()).collect();
-        assert_eq!(names, ["v(n9)", "v(n10)", "v(n2)"]);
-        assert_eq!(groups[1].0, SignalGroup::Voltages);
-        assert!(
-            arrange(&entries[..1], "")
-                .iter()
-                .all(|(g, _)| *g != SignalGroup::Probed)
-        );
     }
 
     #[test]

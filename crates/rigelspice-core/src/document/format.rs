@@ -16,16 +16,19 @@ use crate::netlist::import::{
 use crate::netlist::layout;
 use crate::netlist::names::normalize_sense_names;
 use crate::netlist::reader::{ANNOTATION_PREFIX, read};
-use crate::netlist::writer::generate_lenient;
+use crate::netlist::writer::{generate_lenient, meter_element_names};
 use crate::painting::{Painting, Shape, UNITS_PER_GRID, geometry as painting_geometry};
 use crate::schematic::edit::{add_junction, add_label, add_painting, add_text_block, add_wire};
 use crate::schematic::{
-    Component, ComponentId, ComponentKind, ComponentParams, NodeName, Schematic, TextOrigin,
+    Component, ComponentId, ComponentKind, ComponentParams, Designator, NodeName, Schematic,
+    TextOrigin,
 };
 
-/// Highest file format version this build reads. It is written only for files that use library
-/// parts.
-pub const FORMAT_VERSION: u64 = 4;
+/// Highest file format version this build reads. It is written only for files with meters.
+pub const FORMAT_VERSION: u64 = 5;
+
+/// The version written for a file that uses library parts and no meter.
+const VERSION_WITH_PARTS: u64 = 4;
 
 /// The version written for a file with paintings and no library part.
 const VERSION_WITH_PAINTINGS: u64 = 3;
@@ -110,6 +113,8 @@ fn placement_extras(c: &Component) -> Vec<(&'static str, Json)> {
         | ComponentParams::Ccvs(_)
         | ComponentParams::BehavioralVoltageSource(_)
         | ComponentParams::BehavioralCurrentSource(_) => Vec::new(),
+        ComponentParams::Voltmeter => vec![("k", json!("voltmeter"))],
+        ComponentParams::Ammeter => vec![("k", json!("ammeter"))],
         // Only a drawn op-amp is read back from its subcircuit call.
         ComponentParams::OpAmp(_) => vec![("k", json!("opamp"))],
         // A device with an external model is only a name in its element line, so the kind is
@@ -152,8 +157,10 @@ pub fn to_text(s: &Schematic) -> String {
     out.push(netlist.title.clone());
     // Earlier versions would silently drop paintings or lose the link to a library part, so
     // they must refuse a file that has either.
-    let version = if !netlist.parts.is_empty() {
+    let version = if !netlist.meters.is_empty() {
         FORMAT_VERSION
+    } else if !netlist.parts.is_empty() {
+        VERSION_WITH_PARTS
     } else if !s.paintings.is_empty() {
         VERSION_WITH_PAINTINGS
     } else {
@@ -182,6 +189,11 @@ pub fn to_text(s: &Schematic) -> String {
         });
         for (key, value) in placement_extras(c) {
             placement[key] = value;
+        }
+        if let Some(reading) = netlist.meters.iter().find(|m| m.component == c.id)
+            && reading.elements != meter_element_names(c.kind(), &reading.designator)
+        {
+            placement["el"] = json!(reading.elements);
         }
         let part_use = c.designator.as_ref().and_then(|d| {
             netlist
@@ -269,6 +281,40 @@ struct Placement {
     line_no: usize,
     /// The library part of the component, when it uses one.
     part: Option<PartPlacement>,
+    /// What a meter's placement holds.
+    meter: Option<MeterPlacement>,
+}
+
+/// A meter is built from its placement alone; its element lines are only recognized.
+struct MeterPlacement {
+    kind: ComponentKind,
+    designator: String,
+    /// The names of its element lines.
+    elements: Vec<String>,
+}
+
+fn parse_meter(obj: &Json) -> Option<MeterPlacement> {
+    let kind = match obj.get("k")?.as_str()? {
+        "voltmeter" => ComponentKind::Voltmeter,
+        "ammeter" => ComponentKind::Ammeter,
+        _ => return None,
+    };
+    let designator = obj.get("c")?.as_str()?.to_owned();
+    let elements = obj
+        .get("el")
+        .and_then(Json::as_array)
+        .map(|names| {
+            names
+                .iter()
+                .filter_map(|n| n.as_str().map(str::to_owned))
+                .collect()
+        })
+        .unwrap_or_else(|| meter_element_names(kind, &designator));
+    Some(MeterPlacement {
+        kind,
+        designator,
+        elements,
+    })
 }
 
 fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
@@ -283,6 +329,7 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
             bulk: obj.get("bulk").and_then(Json::as_bool),
         },
         line_no,
+        meter: parse_meter(obj),
         part: obj.get("part").and_then(Json::as_str).and_then(|part| {
             Some(PartPlacement {
                 designator: obj.get("c")?.as_str()?.to_owned(),
@@ -292,6 +339,66 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
             })
         }),
     })
+}
+
+/// Builds the meters from their placements and takes their element lines out of `body`, whose
+/// first line is the title. Returns their designators, in lower case.
+fn restore_meters(
+    schematic: &mut Schematic,
+    placements: &mut HashMap<String, Placement>,
+    body: &mut Vec<&str>,
+    warnings: &mut Vec<LoadWarning>,
+) -> HashSet<String> {
+    let mut keys: Vec<(usize, String)> = placements
+        .iter()
+        .filter(|(_, p)| p.meter.is_some())
+        .map(|(key, p)| (p.line_no, key.clone()))
+        .collect();
+    keys.sort();
+    let mut restored = HashSet::new();
+    for (_, key) in keys {
+        let Some(placement) = placements.remove(&key) else {
+            continue;
+        };
+        let Some(meter) = placement.meter else {
+            continue;
+        };
+        let line_of = |name: &str, body: &[&str]| {
+            body.iter().skip(1).position(|line| {
+                line.split_whitespace()
+                    .next()
+                    .is_some_and(|first| first.eq_ignore_ascii_case(name))
+            })
+        };
+        let complete =
+            !meter.elements.is_empty() && meter.elements.iter().all(|n| line_of(n, body).is_some());
+        let designator = Designator::meter(&meter.designator).ok();
+        let Some(designator) = designator.filter(|_| complete) else {
+            warnings.push(LoadWarning {
+                line_no: Some(placement.line_no),
+                message: format!(
+                    "placement of '{}' has no element line and was dropped",
+                    meter.designator
+                ),
+            });
+            continue;
+        };
+        for name in &meter.elements {
+            if let Some(i) = line_of(name, body) {
+                body.remove(i + 1);
+            }
+        }
+        restored.insert(key);
+        let id = ComponentId(schematic.allocate_id());
+        schematic.components.push(Component {
+            id,
+            designator: Some(designator),
+            position: placement.at,
+            orientation: placement.orientation,
+            params: ComponentParams::defaults(meter.kind),
+        });
+    }
+    restored
 }
 
 /// Parses file text. Text without a RigelSpice header is imported as a foreign netlist.
@@ -371,7 +478,9 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         } else if let Some(name) = v.get("c").and_then(Json::as_str) {
             match parse_placement(&v, line_no) {
                 Some(mut p) => {
-                    if let Some(kind) = p.hint.kind.take_if(|kind| !kind_fits(name, kind)) {
+                    let meter = p.meter.is_some();
+                    if let Some(kind) = p.hint.kind.take_if(|kind| !meter && !kind_fits(name, kind))
+                    {
                         warnings.push(LoadWarning {
                             line_no: Some(line_no),
                             message: format!(
@@ -453,6 +562,9 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         });
     }
 
+    let meter_designators =
+        restore_meters(&mut schematic, &mut placements, &mut body, &mut warnings);
+
     // Components with a library part come from their placement and part section alone.
     let mut with_part: Vec<(String, Placement)> = Vec::new();
     let keys: Vec<String> = placements
@@ -475,7 +587,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         }
     }
     let resolution = part_format::resolve(&part_reader.finish(), &asked, &mut body);
-    let mut part_designators = HashSet::new();
+    let mut part_designators = meter_designators;
     for ((restored, placement), (position, orientation, line_no)) in
         resolution.components.into_iter().zip(&asked).zip(at)
     {

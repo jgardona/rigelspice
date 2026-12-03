@@ -11,4 +11,4 @@ pub mod writer;
 
 pub use import::{ImportError, ImportReport, import};
 pub use parts::{PartSection, PartUse};
-pub use writer::{GenerateError, Netlist, generate, generate_lenient};
+pub use writer::{GenerateError, MeterReading, Netlist, generate, generate_lenient};

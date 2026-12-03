@@ -115,6 +115,8 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
         })
         .collect();
     view.plot_area = Some(Rect::from_min_size(ui.cursor().min, vec2(width, height)));
+    let emphasized = view.emphasized.clone();
+    let names: Vec<String> = lines.iter().map(|(name, ..)| name.clone()).collect();
     let state = &mut view.spectrum;
     let width = trace_width(ui.ctx().pixels_per_point());
     let cursors_y = state.y_cursors;
@@ -125,6 +127,7 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
                 pui.set_plot_bounds_y(top - SHOWN_DEPTH..=top + 10.0);
             }
             for (name, points, color) in lines {
+                let highlighted = super::shows_any(&name, &emphasized);
                 // A level that is not finite, as that of no amplitude at all, is a gap.
                 for part in points.split(|p| !p[1].is_finite()) {
                     if !part.is_empty() {
@@ -132,6 +135,7 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
                             Line::new(name.clone(), PlotPoints::new(part.to_vec()))
                                 .color(color)
                                 .width(width)
+                                .highlight(highlighted)
                                 .allow_hover(false)
                                 .allow_band(false),
                         );
@@ -148,6 +152,7 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
             pui.pointer_coordinate()
         })
     });
+    let pointed = super::legend_signal(response.hovered_plot_item, &names);
     let transform = response.transform;
     paint_cursor_labels(
         ui,
@@ -178,6 +183,9 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
         transform,
         grabbed,
     );
+    if pointed.is_some() {
+        view.legend_hover = pointed;
+    }
 }
 
 /// Places cursors with the keys 1, 2 and Shift+1, Shift+2, and moves a dragged cursor.

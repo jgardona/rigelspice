@@ -8,7 +8,8 @@ use crate::connectivity::Connectivity;
 use crate::geometry::GridPoint;
 use crate::schematic::component::OpAmpModel;
 use crate::schematic::{
-    Component, ComponentParams, Designator, Schematic, TextBlockId, TextOrigin,
+    Component, ComponentId, ComponentKind, ComponentParams, Designator, Schematic, TextBlockId,
+    TextOrigin,
 };
 use crate::units::Value;
 
@@ -27,6 +28,9 @@ pub enum GenerateError {
         /// Smallest grid point of the net.
         at: GridPoint,
     },
+    /// A voltmeter has the name of a node label, so that two signals would be `v(name)`.
+    #[error("the voltmeter {0} has the same name as a node label; rename one of them")]
+    MeterNamedAsNode(String),
     /// A required parameter is empty.
     #[error("{designator}: parameter '{param}' is empty")]
     InvalidValue {
@@ -46,6 +50,30 @@ pub struct ElementLine {
     pub line: String,
     /// How the line refers to a library part, for a component that uses one.
     pub part: Option<PartUse>,
+}
+
+/// How a meter of a netlist is read from the results.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct MeterReading {
+    /// The meter.
+    pub component: ComponentId,
+    /// Its designator.
+    pub designator: String,
+    /// The vector as ngspice names it, in lower case.
+    pub raw_vector: String,
+    /// The name under which the reading is shown, in lower case.
+    pub signal: String,
+    /// The names of the element lines of the meter.
+    pub elements: Vec<String>,
+}
+
+impl MeterReading {
+    /// Whether `vector` belongs to the inside of the meter and is no signal of the circuit: the
+    /// current of the source of a voltmeter.
+    pub fn is_internal(&self, vector: &str) -> bool {
+        // Only a voltmeter has more than one element; its first is the source.
+        self.elements.len() > 1 && vector.eq_ignore_ascii_case(&format!("i({})", self.elements[0]))
+    }
 }
 
 /// The lines contributed by one text block.
@@ -78,6 +106,8 @@ pub struct Netlist {
     pub generated_nodes: Vec<String>,
     /// The names of the labeled nets; ground is not among them.
     pub labeled_nodes: Vec<String>,
+    /// The meters and the vectors that hold their readings.
+    pub meters: Vec<MeterReading>,
     /// Non-fatal remarks (for example text dropped after `.end`).
     pub warnings: Vec<String>,
 }
@@ -141,6 +171,14 @@ pub fn generate(s: &Schematic) -> Result<Netlist, GenerateError> {
         });
     }
     for c in &s.components {
+        if c.kind() == ComponentKind::Voltmeter
+            && let Some(name) = &c.designator
+            && s.labels
+                .iter()
+                .any(|l| name.eq_ignore_case(l.name.as_str()))
+        {
+            return Err(GenerateError::MeterNamedAsNode(name.to_string()));
+        }
         let missing = c
             .params
             .meta()
@@ -211,6 +249,10 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
         names.reserve(&part_use.element);
     }
     let mut elements = Vec::new();
+    let mut meters = Vec::new();
+    // Names of nodes that exist, which the output node of a voltmeter must not join.
+    let mut node_names_taken = text_tokens(s);
+    node_names_taken.extend(conn.nets.iter().map(|net| net.name.to_ascii_lowercase()));
     let mut switch_models = Vec::new();
     let mut device_models = Vec::new();
     let mut subcircuits = Vec::new();
@@ -237,6 +279,17 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
                 line,
                 part: Some(part_use),
             });
+            continue;
+        }
+        if c.kind().is_meter() {
+            let (lines, reading) =
+                meter_lines(c, &designator, &nodes, &mut names, &mut node_names_taken);
+            elements.extend(lines.into_iter().map(|line| ElementLine {
+                designator: designator.clone(),
+                line,
+                part: None,
+            }));
+            meters.push(reading);
             continue;
         }
         let lines = component_lines(&designator, &nodes, &c.params, &defined, &mut names);
@@ -302,8 +355,63 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
         definitions,
         parts: sections,
         text_sections,
+        meters,
         warnings,
     }
+}
+
+/// The names of the element lines that a meter designated `designator` has by default.
+pub fn meter_element_names(kind: ComponentKind, designator: &str) -> Vec<String> {
+    match kind {
+        ComponentKind::Voltmeter => vec![format!("E{designator}"), format!("R{designator}")],
+        ComponentKind::Ammeter => vec![format!("V{designator}")],
+        _ => Vec::new(),
+    }
+}
+
+/// The lines of a meter and how it is read, as the probes of Qucs-S
+/// (`qucs/components/iprobe.cpp`, `vprobe.cpp`): an ammeter is a zero-volt source, and a
+/// voltmeter a source of gain 1 that follows the voltage across its pins, with 100 MΩ between
+/// them.
+fn meter_lines(
+    c: &Component,
+    designator: &str,
+    nodes: &[String],
+    names: &mut NameAllocator,
+    nodes_taken: &mut HashSet<String>,
+) -> (Vec<String>, MeterReading) {
+    let elements: Vec<String> = meter_element_names(c.kind(), designator)
+        .iter()
+        .map(|name| names.allocate(name))
+        .collect();
+    let n = nodes.join(" ");
+    let lower = designator.to_ascii_lowercase();
+    let (lines, raw_vector, signal) = if c.kind() == ComponentKind::Voltmeter {
+        let mut node = designator.to_owned();
+        let mut suffix = 1u32;
+        while !nodes_taken.insert(node.to_ascii_lowercase()) {
+            suffix += 1;
+            node = format!("{designator}_{suffix}");
+        }
+        let lines = vec![
+            format!("{} {node} 0 {n} 1", elements[0]),
+            format!("{} {n} 100meg", elements[1]),
+        ];
+        let raw = format!("v({})", node.to_ascii_lowercase());
+        (lines, raw, format!("v({lower})"))
+    } else {
+        let lines = vec![format!("{} {n} DC 0", elements[0])];
+        let raw = format!("i({})", elements[0].to_ascii_lowercase());
+        (lines, raw, format!("i({lower})"))
+    };
+    let reading = MeterReading {
+        component: c.id,
+        designator: designator.to_owned(),
+        raw_vector,
+        signal,
+        elements,
+    };
+    (lines, reading)
 }
 
 fn opt(key: &str, v: &Value) -> String {
@@ -546,6 +654,8 @@ pub fn component_lines(
         ComponentParams::BehavioralCurrentSource(p) => {
             ComponentLines::element(format!("{designator} {n} I={}", p.expr))
         }
+        // Written by `meter_lines`, which also names their readings.
+        ComponentParams::Voltmeter | ComponentParams::Ammeter => ComponentLines::default(),
     }
 }
 
@@ -657,6 +767,25 @@ mod tests {
         let mut v: Vec<String> = n.elements.iter().map(|e| e.line.clone()).collect();
         v.extend(n.definitions.iter().cloned());
         v
+    }
+
+    #[test]
+    fn meters_are_written_as_the_probes_of_qucs_s() {
+        // Source: qucs/components/vprobe.cpp and iprobe.cpp.
+        let voltmeter = single(ComponentKind::Voltmeter);
+        assert_eq!(body(&voltmeter), ["EVM1 VM1 0 a 0 1", "RVM1 a 0 100meg"]);
+        let reading = &generate(&voltmeter).unwrap().meters[0];
+        assert_eq!(
+            (reading.raw_vector.as_str(), reading.signal.as_str()),
+            ("v(vm1)", "v(vm1)")
+        );
+        let ammeter = single(ComponentKind::Ammeter);
+        assert_eq!(body(&ammeter), ["VAM1 a 0 DC 0"]);
+        let reading = &generate(&ammeter).unwrap().meters[0];
+        assert_eq!(
+            (reading.raw_vector.as_str(), reading.signal.as_str()),
+            ("i(vam1)", "i(am1)")
+        );
     }
 
     #[test]

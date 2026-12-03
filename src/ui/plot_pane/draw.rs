@@ -331,8 +331,9 @@ fn draw_pane(
         })
         .collect();
     let width = trace_width(ui.ctx().pixels_per_point());
-    // The trace of the probe under the pointer or selected on the drawing is drawn thicker.
+    // The traces of the selected meter and of the signal pointed at stand out, in front.
     let emphasized = view.emphasized.clone();
+    let names: Vec<String> = plotted.iter().map(|(name, ..)| name.clone()).collect();
     // The area the widget is about to take, axes included.
     let widget = Rect::from_min_size(ui.cursor().min, vec2(frame.width, frame.height));
     // A refit shows everything and then asks for the X range again, which the zoom holds.
@@ -350,14 +351,7 @@ fn draw_pane(
             }
             for (name, lines, marked, color) in plotted {
                 // One line per run, all under the same name and so one legend entry.
-                let width = if emphasized
-                    .as_deref()
-                    .is_some_and(|e| e.eq_ignore_ascii_case(&name))
-                {
-                    width * 2.5
-                } else {
-                    width
-                };
+                let highlighted = super::shows_any(&name, &emphasized);
                 for points in lines {
                     // No band: for dense data the library would otherwise fill one-point-wide
                     // buckets instead of stroking the line, which breaks steep edges into bright
@@ -366,6 +360,8 @@ fn draw_pane(
                         Line::new(name.clone(), PlotPoints::new(points))
                             .color(color)
                             .width(width)
+                            // As when the pointer is over its legend entry.
+                            .highlight(highlighted)
                             // The library would report the reduced drawing points; the pointer
                             // readout and the cursors give the values.
                             .allow_hover(false)
@@ -377,6 +373,7 @@ fn draw_pane(
                         Points::new(name, PlotPoints::new(marked))
                             .color(color)
                             .radius(MARKER_RADIUS)
+                            .highlight(highlighted)
                             .allow_hover(false),
                     );
                 }
@@ -392,6 +389,9 @@ fn draw_pane(
             (pui.pointer_coordinate(), pui.plot_bounds())
         })
     });
+    if let Some(signal) = super::legend_signal(response.hovered_plot_item, &names) {
+        view.legend_hover = Some(signal);
+    }
     let (pointer_coord, _) = response.inner;
     let transform = response.transform;
     paint_cursor_labels(ui, &transform, cursors_x, cursors_y);

@@ -10,7 +10,7 @@ use rigelspice_core::library::{ModelLibrary, PartStatus};
 use rigelspice_core::netlist::generate_lenient;
 use rigelspice_core::schematic::edit::set_component;
 use rigelspice_core::schematic::validate::{
-    FieldError, validate_designator, validate_model_name, validate_params,
+    FieldError, validate_designator, validate_meter_label, validate_model_name, validate_params,
 };
 use rigelspice_core::schematic::{
     ComponentId, ComponentKind, ComponentParams, Designator, FieldKind, LibraryPart, ModelName,
@@ -164,6 +164,16 @@ impl ParamDialog {
         self.draft().0
     }
 
+    /// The typed designator, or the label of a meter, when it can be used.
+    fn checked_designator(&self, s: &Schematic) -> Result<Designator, FieldError> {
+        if self.kind.is_meter() {
+            validate_meter_label(s, self.id, &self.designator)
+        } else {
+            let prefix = self.kind.letter().unwrap_or('?');
+            validate_designator(s, self.id, prefix, &self.designator)
+        }
+    }
+
     /// Validates every field; returns errors keyed by field key.
     pub fn errors(&self, s: &Schematic) -> HashMap<&'static str, FieldError> {
         let (params, model_error) = self.draft();
@@ -172,8 +182,7 @@ impl ParamDialog {
             .chain(model_error)
             .map(|e| (e.key(), e))
             .collect();
-        let prefix = self.kind.letter().unwrap_or('?');
-        if let Err(e) = validate_designator(s, self.id, prefix, &self.designator) {
+        if let Err(e) = self.checked_designator(s) {
             errors.insert("designator", e);
         }
         errors
@@ -215,9 +224,7 @@ impl ParamDialog {
         if !self.errors(&doc.schematic).is_empty() {
             return false;
         }
-        let prefix = self.kind.letter().unwrap_or('?');
-        let Ok(designator) = validate_designator(&doc.schematic, self.id, prefix, &self.designator)
-        else {
+        let Ok(designator) = self.checked_designator(&doc.schematic) else {
             return false;
         };
         let params = self.params();

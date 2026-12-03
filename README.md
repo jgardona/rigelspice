@@ -48,10 +48,9 @@ page [Example circuits](docs/manual/example-circuits.md) says how to read the re
 - **Simulation**: ngspice runs as a child process. Stop works at any time, and ngspice's messages
   appear in an output log. **Simulation → Settings…** chooses ngspice's compatibility mode, for
   models and netlists written for PSpice, LTspice, HSPICE and other simulators.
-- **Probe tool**: after a simulation, click a net or a pin to plot its voltage, a component to
-  plot its current, or two nets to plot the voltage between them. It needs no label and no new
-  simulation, and the probes are not saved with the circuit. See
-  [the manual](docs/manual/probe.md).
+- **Voltmeter and ammeter**: instruments that you place and wire like parts. After an operating
+  point they show their value; after other analyses, clicking one shows its waveform. See
+  [the manual](docs/manual/meters.md).
 - **Plot pane**: docks at the top (the default), bottom, left or right. It has:
   - a **Signals** list to choose what is drawn: a filter, groups for voltages, currents, other
     values and math signals, **Show listed**, **Hide all**, and **Only** to look at one signal

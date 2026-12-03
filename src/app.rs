@@ -12,13 +12,11 @@ use rigelspice_core::document::io::{load, save};
 use rigelspice_core::geometry::GridPoint;
 use rigelspice_core::netlist::names::dc_sweep_sources;
 use rigelspice_core::netlist::writer::text_tokens;
-use rigelspice_core::netlist::{generate, generate_lenient};
+use rigelspice_core::netlist::{MeterReading, generate, generate_lenient};
 use rigelspice_core::painting::draft::PaintingTool;
-use rigelspice_core::schematic::Schematic;
 use rigelspice_core::schematic::edit::{self, ClipboardContent};
-use rigelspice_core::signal::probe::ProbeSet;
 use rigelspice_core::signal::unlabeled::UnlabeledNodes;
-use rigelspice_core::sim::{RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
+use rigelspice_core::sim::{ResultSet, RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
 
 use crate::identity;
 use crate::platform::desktop_theme::{DesktopTheme, NoDesktopTheme};
@@ -37,11 +35,11 @@ use crate::ui::{component_bar, dock, theme};
 
 mod export;
 pub mod library;
-mod probing;
+mod meters;
 
 use export::ImageExport;
 use library::LibraryHandle;
-use probing::ProbeResults;
+use meters::Meters;
 
 /// State of the last simulation, shown in the status bar.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -103,14 +101,10 @@ pub struct RigelApp {
     run_netlist: String,
     /// The nodes of that netlist that the user did not name.
     run_unlabeled: UnlabeledNodes,
-    /// The probes of the open circuit; they live for the session and are not saved (spec 015).
-    probes: ProbeSet,
-    /// The results with the signals that probes bring back, while there are any.
-    probe_results: Option<ProbeResults>,
-    /// The names of the math signals that differential probes own.
-    probe_math: Vec<String>,
-    /// The drawing as the probes last saw it.
-    probe_seen: Schematic,
+    /// The meters of the open circuit.
+    meters: Meters,
+    /// The meters of the netlist of the running or last simulation.
+    run_meters: Vec<MeterReading>,
     /// The image export under way, and where the picture of the screen arrives.
     image_export: Option<ImageExport>,
     screenshot: Arc<Mutex<Option<Arc<ColorImage>>>>,
@@ -151,10 +145,8 @@ impl RigelApp {
             run: None,
             run_netlist: String::new(),
             run_unlabeled: UnlabeledNodes::default(),
-            probes: ProbeSet::default(),
-            probe_results: None,
-            probe_math: Vec::new(),
-            probe_seen: Schematic::default(),
+            meters: Meters::default(),
+            run_meters: Vec::new(),
             image_export: None,
             screenshot: Arc::default(),
             title: String::new(),
@@ -202,6 +194,11 @@ impl RigelApp {
             // What this frame has drawn so far may have the theme from before.
             ctx.request_repaint();
         }
+    }
+
+    /// The results the plot pane shows: those of the last successful run.
+    pub fn shown_results(&self) -> Option<&ResultSet> {
+        self.last_success.as_ref().and_then(|o| o.results.as_ref())
     }
 
     /// Whether a simulation is running.
@@ -301,10 +298,7 @@ impl RigelApp {
             .default_size(190.0)
             .show(ui, |ui| component_bar::show(ui, &mut self.canvas));
         {
-            let results = self.probe_results.as_ref().map_or_else(
-                || self.last_success.as_ref().and_then(|o| o.results.as_ref()),
-                |p| Some(&p.results),
-            );
+            let results = self.last_success.as_ref().and_then(|o| o.results.as_ref());
             let plot = &mut self.plot;
             dock::show_plot_panel(ui, &mut self.settings, |ui| {
                 plot_pane::show(ui, results, plot)
@@ -321,23 +315,22 @@ impl RigelApp {
             || self.painting_dialog.is_some()
             || matches!(self.dialog, Some(Dialog::Settings(_) | Dialog::About));
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
-        self.watch_probes();
-        self.plot.emphasized = self.probe_focus();
-        self.canvas.probe_markers = self.probe_markers(ui.visuals().dark_mode);
-        self.canvas.probe_pending = self.probes.pending().is_some();
+        if self.update_meters(ui.visuals().dark_mode) {
+            // The plot is already drawn for this frame.
+            ctx.request_repaint();
+        }
         let out = CentralPanel::no_frame()
             .show(ui, |ui| {
                 canvas::interaction::show(ui, &mut self.canvas, &mut self.doc, &palette)
             })
             .inner;
         self.export(&ctx);
-        if out.probe_cancel || (!self.probing() && self.probes.pending().is_some()) {
-            self.probes.cancel_pending();
-        }
-        if let Some(click) = out.probe_click {
-            self.handle_probe_click(click);
+        if let Some(clicked) = out.meter_click {
+            self.handle_meter_click(clicked);
+            ctx.request_repaint();
         }
         if let Some(id) = out.open_params {
+            self.select_meter(id);
             self.param_dialog = ParamDialog::open(&self.doc.schematic, id);
         }
         if let Some(id) = out.open_painting {
@@ -401,22 +394,19 @@ impl RigelApp {
                 self.run = None;
                 // Voltages of unlabeled nodes and currents inside subcircuits are not offered
                 // anywhere (spec 011).
-                let results = Arc::make_mut(&mut out).results.as_mut();
+                let mut results = Arc::make_mut(&mut out).results.as_mut();
+                if let Some(results) = results.as_deref_mut() {
+                    results.name_readings(&self.run_meters);
+                }
                 let hidden = results.map(|r| self.run_unlabeled.remove_from(r));
-                // What probes showed before this run, to show it again if the new results can.
-                let displayed: Vec<String> = self
-                    .probes
-                    .signals()
-                    .filter(|s| self.plot.selected.contains(s))
-                    .map(str::to_owned)
-                    .collect();
                 if let Some(results) = &out.results {
+                    self.plot.meter_signals = self.meter_signals();
                     self.plot.on_new_results(results);
                     self.plot.set_hidden(hidden.unwrap_or_default());
                     self.plot
                         .name_sweeps(results, &dc_sweep_sources(&self.run_netlist));
                     self.last_success = Some(Arc::clone(&out));
-                    self.probes_after_run(&displayed);
+                    self.meters_after_run();
                 }
                 if !self.shown_plot_once {
                     self.settings.plot_visible = true;
@@ -567,7 +557,7 @@ impl RigelApp {
         self.canvas.fit_request = true;
         self.param_dialog = None;
         self.painting_dialog = None;
-        self.clear_probes();
+        self.clear_meters();
     }
 
     /// Opens a file chosen with the file dialog. Errors leave the current document unchanged.
@@ -676,6 +666,7 @@ impl RigelApp {
         };
         self.run_netlist.clone_from(&request.netlist);
         self.run_unlabeled = UnlabeledNodes::of(&netlist);
+        self.run_meters.clone_from(&netlist.meters);
         match self.simulator.start(request) {
             Ok(handle) => {
                 self.run = Some(handle);

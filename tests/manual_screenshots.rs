@@ -39,19 +39,16 @@ use egui_kittest::kittest::Queryable;
 use examples::{Stage, upright};
 use rigelspice::app::{RigelApp, RunState};
 use rigelspice::settings::{Settings, ThemeChoice};
-use rigelspice::ui::canvas::{ProbeMode, Tool};
 use rigelspice::ui::component_bar::PanelGroup;
 use rigelspice::ui::menu::Command;
 use rigelspice::ui::painting::dialog::PaintingDialog;
 use rigelspice::ui::param_dialog::ParamDialog;
 use rigelspice::ui::plot_pane::{AcMode, Layout, MathDialog};
-use rigelspice_core::connectivity::Connectivity;
 use rigelspice_core::document::Document;
 use rigelspice_core::document::io::save;
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::library::ModelLibrary;
 use rigelspice_core::netlist::generate;
-use rigelspice_core::netlist::writer::text_tokens;
 use rigelspice_core::painting::{
     Alpha, Angle, ArcSpan, ArcStart, Area, Fill, FillPattern, HeadSize, HeadStyle, Ink, InkColor,
     LineStyle, LineWidth, PaintPoint, Picture, Shape, Stroke, TextSize,
@@ -1373,19 +1370,61 @@ fn model_library_scenes() {
     );
 }
 
-// ---------------------------------------------------------------- probe scenes (spec 015)
+// ---------------------------------------------------------------- meter scenes (spec 018)
 
-/// A pin of the first net of the circuit that has no label.
-fn unlabeled_pin(f: &Fixture) -> GridPoint {
-    let s = &f.app().doc.schematic;
-    let conn = Connectivity::build(s, &text_tokens(s));
-    let net = conn
-        .nets
-        .iter()
-        .find(|n| n.generated && !n.is_ground && !n.terminals.is_empty())
-        .expect("a net without a label");
-    let (id, pin) = net.terminals[0];
-    s.component(id).expect("component").terminal_points()[pin]
+/// A source feeding two resistors through an ammeter, with a voltmeter across the lower one.
+fn metered_divider(analysis: &str, source: ComponentKind) -> Schematic {
+    let mut s = Schematic::new("meters");
+    let place = |s: &mut Schematic, kind, x, y, o| {
+        place_component(s, kind, GridPoint::new(x, y), o);
+    };
+    let wire = |s: &mut Schematic, points: &[(i32, i32)]| {
+        let points: Vec<GridPoint> = points.iter().map(|&(x, y)| GridPoint::new(x, y)).collect();
+        add_wire(s, &points).expect("wire");
+    };
+    let across = Orientation::default();
+    place(&mut s, source, 0, 10, across);
+    place(&mut s, ComponentKind::Ammeter, 8, 2, across);
+    place(&mut s, ComponentKind::Resistor, 16, 8, examples::upright());
+    place(&mut s, ComponentKind::Resistor, 16, 14, examples::upright());
+    place(&mut s, ComponentKind::Voltmeter, 25, 13, across);
+    place(&mut s, ComponentKind::Ground, 16, 18, across);
+    wire(&mut s, &[(0, 8), (0, 2), (6, 2)]);
+    wire(&mut s, &[(10, 2), (16, 2), (16, 6)]);
+    wire(&mut s, &[(16, 10), (16, 12)]);
+    wire(&mut s, &[(16, 11), (23, 11), (23, 13)]);
+    wire(&mut s, &[(0, 12), (0, 17), (16, 17)]);
+    wire(&mut s, &[(16, 16), (16, 18)]);
+    wire(&mut s, &[(27, 13), (27, 17), (16, 17)]);
+    add_text_block(&mut s, GridPoint::new(2, 21), analysis, TextOrigin::User);
+    s
+}
+
+#[test]
+fn meter_scenes() {
+    let scene = |analysis: &str, source| {
+        let mut f = app_sized(
+            HEIGHT,
+            Settings {
+                plot_size: 260.0,
+                ..Settings::default()
+            },
+        );
+        show(&mut f, metered_divider(analysis, source));
+        simulate(&mut f);
+        f.app_mut().canvas.fit_request = true;
+        settle(&mut f);
+        f
+    };
+    let mut f = scene(".op", ComponentKind::DcVoltageSource);
+    capture(&mut f, "meter-values", &["AM1", "VM1"], Region::Window);
+
+    let mut f = scene(".tran 10u 3m", ComponentKind::AcVoltageSource);
+    let meter = first_of(&f, ComponentKind::Voltmeter);
+    let pos = f.grid_to_screen(meter);
+    f.click_at(pos);
+    assert!(f.app().active_meter().is_some());
+    capture(&mut f, "meter-selected", &["v(vm1)"], Region::Window);
 }
 
 /// The position of the first component of this kind.
@@ -1398,74 +1437,4 @@ fn first_of(f: &Fixture, kind: ComponentKind) -> GridPoint {
         .find(|c| c.kind() == kind)
         .expect("the component")
         .position
-}
-
-fn probe_click(f: &mut Fixture, at: GridPoint) {
-    let pos = f.grid_to_screen(at);
-    f.click_at(pos);
-}
-
-#[test]
-fn probe_scenes() {
-    // A shorter plot pane than the other scenes, so that the circuit is large enough to see.
-    let amplifier = || {
-        let mut f = app_sized(
-            HEIGHT,
-            Settings {
-                plot_size: 300.0,
-                ..Settings::default()
-            },
-        );
-        show(&mut f, examples::amplifier());
-        simulate(&mut f);
-        analysis(&mut f, AnalysisKind::Transient);
-        display(&mut f, &["v(in)", "v(out)"]);
-        f.app_mut().canvas.fit_request = true;
-        settle(&mut f);
-        f
-    };
-    // A voltage of a net without a label, and the current of a source.
-    let mut f = amplifier();
-    f.app_mut().canvas.tool.0 = Tool::Probe(ProbeMode::Single);
-    settle(&mut f);
-    let pin = unlabeled_pin(&f);
-    probe_click(&mut f, pin);
-    let source = first_of(&f, ComponentKind::AcVoltageSource);
-    probe_click(&mut f, source);
-    assert_eq!(
-        f.app().probes().probes().len(),
-        2,
-        "{}",
-        f.app().status_text()
-    );
-    capture(&mut f, "probe-single", &["Signals "], Region::Window);
-
-    // The first click of a difference.
-    let mut f = amplifier();
-    f.app_mut().canvas.tool.0 = Tool::Probe(ProbeMode::Single);
-    settle(&mut f);
-    f.app_mut().canvas.tool.0 = Tool::Probe(ProbeMode::Differential);
-    settle(&mut f);
-    let pin = unlabeled_pin(&f);
-    probe_click(&mut f, pin);
-    assert!(f.app().probes().pending().is_some());
-    capture(
-        &mut f,
-        "probe-difference",
-        &["click the second net", "Differential"],
-        Region::Window,
-    );
-
-    // A click on a part whose current the run did not save.
-    let mut f = amplifier();
-    f.app_mut().canvas.tool.0 = Tool::Probe(ProbeMode::Single);
-    settle(&mut f);
-    let resistor = first_of(&f, ComponentKind::Resistor);
-    probe_click(&mut f, resistor);
-    let canvas = f.app().canvas.canvas_rect.expect("canvas");
-    let region = Region::Part(Rect::from_min_max(
-        canvas.left_top(),
-        pos2(canvas.right(), canvas.top() + 150.0),
-    ));
-    capture_as_is(&mut f, "probe-message", &[".save @r"], region);
 }

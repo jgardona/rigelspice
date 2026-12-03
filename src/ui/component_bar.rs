@@ -5,8 +5,8 @@ use eframe::egui::{self, Role, Sense, StrokeKind, Ui, WidgetInfo, vec2};
 use rigelspice_core::painting::draft::{Draft, PaintingTool};
 use rigelspice_core::schematic::ComponentKind;
 
+use super::canvas::PlaceKind;
 use super::canvas::interaction::{CanvasState, Tool, ToolState};
-use super::canvas::{PlaceKind, ProbeMode};
 use super::icons;
 
 /// Side of a panel button, in points.
@@ -24,8 +24,6 @@ pub enum ToolKind {
     Wire,
     /// Place node labels.
     Label,
-    /// Probe signals of the shown result (spec 015).
-    Probe,
 }
 
 /// An entry of the panel.
@@ -46,7 +44,6 @@ impl PanelItem {
             PanelItem::Tool(ToolKind::Select) => "Select",
             PanelItem::Tool(ToolKind::Wire) => "Wire",
             PanelItem::Tool(ToolKind::Label) => "Node Label",
-            PanelItem::Tool(ToolKind::Probe) => "Probe",
             PanelItem::Place(kind) => kind.label(),
             PanelItem::Paint(tool) => tool.name(),
         }
@@ -58,7 +55,6 @@ impl PanelItem {
             PanelItem::Tool(ToolKind::Select) => Some("Esc"),
             PanelItem::Tool(ToolKind::Wire) => Some("W"),
             PanelItem::Tool(ToolKind::Label) => Some("L"),
-            PanelItem::Tool(ToolKind::Probe) => Some("P"),
             PanelItem::Place(_) | PanelItem::Paint(_) => None,
         }
     }
@@ -76,8 +72,7 @@ impl PanelItem {
         match (self, tool) {
             (PanelItem::Tool(ToolKind::Select), Tool::Select)
             | (PanelItem::Tool(ToolKind::Wire), Tool::Wire { .. })
-            | (PanelItem::Tool(ToolKind::Label), Tool::Label)
-            | (PanelItem::Tool(ToolKind::Probe), Tool::Probe(_)) => true,
+            | (PanelItem::Tool(ToolKind::Label), Tool::Label) => true,
             (PanelItem::Place(wanted), Tool::Place { kind, .. }) => wanted == *kind,
             (PanelItem::Paint(wanted), Tool::Paint(draft)) => wanted == draft.tool(),
             _ => false,
@@ -92,9 +87,6 @@ impl PanelItem {
                 canvas.tool = ToolState(Tool::Wire { points: Vec::new() });
             }
             PanelItem::Tool(ToolKind::Label) => canvas.tool = ToolState(Tool::Label),
-            PanelItem::Tool(ToolKind::Probe) => {
-                canvas.tool = ToolState(Tool::Probe(ProbeMode::default()));
-            }
             PanelItem::Place(kind) => {
                 if self.is_active(&canvas.tool.0) {
                     canvas.tool = ToolState(Tool::Select);
@@ -163,6 +155,9 @@ fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
         ComponentKind::Pnp => (Semiconductors, 5),
         ComponentKind::Nmos => (Semiconductors, 6),
         ComponentKind::Pmos => (Semiconductors, 7),
+        // Among the tools, which `PanelGroup::items` lists by hand.
+        ComponentKind::Voltmeter => (Tools, 0),
+        ComponentKind::Ammeter => (Tools, 1),
     }
 }
 
@@ -196,7 +191,8 @@ impl PanelGroup {
                 PanelItem::Tool(ToolKind::Select),
                 PanelItem::Tool(ToolKind::Wire),
                 PanelItem::Tool(ToolKind::Label),
-                PanelItem::Tool(ToolKind::Probe),
+                PanelItem::Place(PlaceKind::Component(ComponentKind::Voltmeter)),
+                PanelItem::Place(PlaceKind::Component(ComponentKind::Ammeter)),
                 PanelItem::Place(PlaceKind::TextBlock),
             ];
         }

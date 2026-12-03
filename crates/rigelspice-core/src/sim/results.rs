@@ -2,6 +2,8 @@
 
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
+use crate::netlist::MeterReading;
+
 /// A complex number (kept in-house to avoid a dependency).
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Complex64 {
@@ -232,6 +234,30 @@ impl PlotData {
 pub struct ResultSet {
     /// Plots.
     pub plots: Vec<PlotData>,
+}
+
+impl ResultSet {
+    /// Gives the vectors that hold the readings of `meters` the names under which they are
+    /// shown, in every plot and in its scale, and takes out the signals of the inside of a
+    /// meter. Names are compared ignoring ASCII case.
+    pub fn name_readings(&mut self, meters: &[MeterReading]) {
+        for plot in &mut self.plots {
+            let internal = |name: &str| meters.iter().any(|m| m.is_internal(name));
+            plot.vectors.retain(|v| !internal(&v.name));
+            // An operating point stores its first signal as the scale.
+            if plot.is_operating_point() && internal(&plot.scale.name) && !plot.vectors.is_empty() {
+                plot.scale = plot.vectors.remove(0);
+            }
+            for vector in std::iter::once(&mut plot.scale).chain(&mut plot.vectors) {
+                if let Some(meter) = meters
+                    .iter()
+                    .find(|m| m.raw_vector.eq_ignore_ascii_case(&vector.name))
+                {
+                    vector.name.clone_from(&meter.signal);
+                }
+            }
+        }
+    }
 }
 
 #[cfg(test)]

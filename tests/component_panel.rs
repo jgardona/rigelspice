@@ -51,8 +51,8 @@ fn every_kind_is_offered_exactly_once() {
     let paintings = PanelGroup::Paintings.items().len();
     assert_eq!(
         items.len(),
-        ComponentKind::ALL.len() + 5 + paintings,
-        "plus 5 tools and the paintings"
+        ComponentKind::ALL.len() + 4 + paintings,
+        "plus 4 tools and the paintings"
     );
 }
 
@@ -81,10 +81,17 @@ fn groups_are_in_order_and_items_wrap_four_per_row() {
         .collect();
     assert_eq!(
         names,
-        ["Select", "Wire", "Node Label", "Probe", "Text Block"]
+        [
+            "Select",
+            "Wire",
+            "Node Label",
+            "Voltmeter",
+            "Ammeter",
+            "Text Block"
+        ]
     );
     let tops: Vec<f32> = names.iter().map(|n| rect_of(&f, n).top()).collect();
-    // Four to a row: the fifth tool starts the next one.
+    // Four to a row: the fifth item starts the next one.
     assert!(tops[..4].iter().all(|&y| y == tops[0]), "one row: {tops:?}");
     assert!(tops[4] > tops[0], "wraps: {tops:?}");
     assert!(rect_of(&f, "Resistor").top() > tops[0]);
@@ -100,7 +107,7 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
         .filter(|g| *g != PanelGroup::Paintings)
         .flat_map(PanelGroup::items)
         .collect();
-    assert_eq!(items.len(), 34, "29 components and 5 tools (SC-001)");
+    assert_eq!(items.len(), 35, "31 components and 4 tools (SC-001)");
     for item in items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
@@ -232,4 +239,23 @@ fn the_last_item_is_reachable_in_the_smallest_window() {
     f.frames(30);
     let rect = rect_of(&f, last);
     assert!(rect.bottom() <= 400.0 && rect.top() >= 0.0, "{rect:?}");
+}
+
+#[test]
+fn the_meters_replace_the_probe_tool() {
+    let mut f = fixture();
+    assert!(f.harness.query_by_label("Probe").is_none());
+    f.key(Key::P, Modifiers::NONE);
+    assert_eq!(f.app().canvas.tool.0, Tool::Select, "P does nothing");
+    click_item(&mut f, "Voltmeter");
+    assert_eq!(selected(&f), ["Voltmeter"]);
+    let pos = f.grid_to_screen(GridPoint::new(14, 10));
+    f.click_at(pos);
+    assert!(
+        f.app()
+            .doc
+            .schematic
+            .component_by_designator("VM1")
+            .is_some()
+    );
 }

@@ -22,8 +22,8 @@ pub fn place_component(
     orientation: Orientation,
 ) -> ComponentId {
     let designator = kind
-        .letter()
-        .map(|letter| Designator::next_free(letter, s.taken_designators()));
+        .prefix()
+        .map(|prefix| Designator::next_free(prefix, s.taken_designators()));
     let id = ComponentId(s.allocate_id());
     s.components.push(Component {
         id,
@@ -429,8 +429,8 @@ pub fn paste(s: &mut Schematic, clip: &ClipboardContent, offset: GridPoint) -> S
         let mut c = c.clone();
         c.id = ComponentId(s.allocate_id());
         c.position = c.position + offset;
-        if let Some(letter) = c.kind().letter() {
-            c.designator = Some(Designator::next_free(letter, s.taken_designators()));
+        if let Some(prefix) = c.kind().prefix() {
+            c.designator = Some(Designator::next_free(prefix, s.taken_designators()));
         }
         // A kept sense source name stays only while it is free.
         if c.params.sense_name().is_some_and(|name| {

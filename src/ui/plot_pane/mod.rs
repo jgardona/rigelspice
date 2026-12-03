@@ -27,7 +27,6 @@ mod view;
 mod fixtures;
 
 use eframe::egui::{self, RichText, TextStyle, Ui};
-use rigelspice_core::signal::math::Expression;
 use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
 use rigelspice_core::units::format_engineering;
@@ -364,61 +363,42 @@ pub fn operating_point_rows(plot: &PlotData, hidden: &HiddenSignals) -> Vec<(Str
         .collect()
 }
 
-/// The rows of the table with the probed signals first, in the order of the probes, and then the
-/// others. A probed difference is a math signal, so it is calculated here (spec 015).
-pub(crate) fn probed_operating_point_rows(
-    plot: &PlotData,
-    view: &PlotView,
-) -> Vec<(String, String)> {
-    let probed = |name: &str| view.probed.iter().any(|p| p.eq_ignore_ascii_case(name));
-    // The first signal of an operating point is stored as the scale of its plot; a difference
-    // may use it, so it is among the vectors an expression sees.
-    let mut with_scale = plot.clone();
-    with_scale.vectors.push(plot.scale.clone());
-    let mut rows: Vec<(String, String)> = view
-        .probed
+/// The signal that the trace named `trace` shows: the name without the mark of the right axis
+/// or the quantity of an AC trace.
+fn signal_of_trace(trace: &str) -> &str {
+    let name = trace.strip_suffix(" (right)").unwrap_or(trace);
+    ac::AcQuantity::strip(name).unwrap_or(name)
+}
+
+/// Whether the trace named `trace` shows one of `signals`.
+fn shows_any(trace: &str, signals: &[String]) -> bool {
+    let signal = signal_of_trace(trace);
+    signals
         .iter()
-        .filter_map(|name| {
-            let first = |data: &VectorData, unit: &str| match data {
-                VectorData::Real(d) => d.first().map(|x| format_engineering(*x, unit)),
-                VectorData::Complex(d) => d.first().map(|c| format_engineering(c.abs(), unit)),
-            };
-            // The first signal of an operating point is stored as its scale.
-            let found = std::iter::once(&plot.scale)
-                .chain(&plot.vectors)
-                .find(|v| v.name.eq_ignore_ascii_case(name));
-            if let Some(v) = found {
-                return first(&v.data, v.quantity.unit()).map(|s| (v.name.clone(), s));
-            }
-            let signal = view
-                .math
-                .iter()
-                .find(|m| m.name.eq_ignore_ascii_case(name))?;
-            let (data, unit) = Expression::parse(&signal.expression)
-                .ok()?
-                .evaluate(&with_scale)
-                .ok()?;
-            first(&data, unit.symbol()).map(|s| (signal.name.clone(), s))
-        })
-        .collect();
-    rows.extend(
-        operating_point_rows(plot, &view.hidden)
-            .into_iter()
-            .filter(|(name, _)| !probed(name)),
-    );
-    rows
+        .any(|s| s.eq_ignore_ascii_case(signal) || s.eq_ignore_ascii_case(trace))
+}
+
+/// The signal of the legend entry under the pointer, among the traces `names`.
+fn legend_signal<'a>(
+    hovered: Option<egui_plot::ItemId>,
+    names: impl IntoIterator<Item = &'a String>,
+) -> Option<String> {
+    let hovered = hovered?;
+    names
+        .into_iter()
+        .find(|name| egui_plot::ItemId::new(*name) == hovered)
+        .map(|name| signal_of_trace(name).to_owned())
 }
 
 fn show_operating_point(ui: &mut Ui, plot: &PlotData, view: &PlotView) {
     ui.label(RichText::new(&plot.name).strong());
-    let rows = probed_operating_point_rows(plot, view);
+    let rows = operating_point_rows(plot, &view.hidden);
     if rows.is_empty() {
         ui.label("No signal to show: give the nodes labels and run again.");
         return;
     }
     egui::ScrollArea::vertical()
-        // A new scroll state when the probed rows change: they come first and must be seen.
-        .id_salt(("op_table", view.probed_changes))
+        .id_salt("op_table")
         .show(ui, |ui| {
             egui::Grid::new("op_grid")
                 .num_columns(2)

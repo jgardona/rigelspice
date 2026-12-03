@@ -18,6 +18,9 @@ pub enum NameError {
     /// The designator has no characters after its prefix, or contains invalid characters.
     #[error("designator '{0}' must be the element letter followed by letters, digits or '_'")]
     InvalidDesignator(String),
+    /// The label of a meter is not a name that its signal can carry.
+    #[error("label '{0}' must be a letter followed by letters, digits or '_', and not 'gnd'")]
+    InvalidLabel(String),
     /// The node name is empty.
     #[error("node name is empty")]
     EmptyNodeName,
@@ -34,7 +37,9 @@ pub enum NameError {
 
 /// A component designator such as `R1` or `Vin`.
 ///
-/// Invariant: the first character is the element letter of the component kind (`R`, `C`, `L`,
+/// A meter's designator is its label, which may be any name ([`Designator::meter`]).
+///
+/// Invariant for the other kinds: the first character is the element letter of the component kind (`R`, `C`, `L`,
 /// `V`, `S` or `W`, matched case-insensitively) and the rest is one or more of
 /// `[A-Za-z0-9_]`.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -65,6 +70,24 @@ impl Designator {
         Ok(Self(text.to_owned()))
     }
 
+    /// Validates `text` as the label of a voltmeter or an ammeter: a letter, followed by
+    /// letters, digits or `_`. The name `gnd` is that of ground.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`NameError::InvalidLabel`].
+    pub fn meter(text: &str) -> Result<Self, NameError> {
+        let text = text.trim();
+        let valid = text.starts_with(|c: char| c.is_ascii_alphabetic())
+            && text.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')
+            && !text.eq_ignore_ascii_case("gnd");
+        if valid {
+            Ok(Self(text.to_owned()))
+        } else {
+            Err(NameError::InvalidLabel(text.to_owned()))
+        }
+    }
+
     /// Returns the designator text.
     pub fn as_str(&self) -> &str {
         &self.0
@@ -89,7 +112,7 @@ impl Designator {
     }
 
     /// Returns the lowest-numbered designator `<prefix><n>` (n ≥ 1) not present in `existing`.
-    pub fn next_free<'a>(prefix: char, existing: impl IntoIterator<Item = &'a str>) -> Self {
+    pub fn next_free<'a>(prefix: &str, existing: impl IntoIterator<Item = &'a str>) -> Self {
         let taken: std::collections::HashSet<String> = existing
             .into_iter()
             .map(|s| s.to_ascii_uppercase())
@@ -193,13 +216,23 @@ mod tests {
     }
 
     #[test]
+    fn meter_prefixes_count_apart_from_their_letter() {
+        let next = |prefix, taken: &[&str]| {
+            Designator::next_free(prefix, taken.iter().copied()).to_string()
+        };
+        assert_eq!(next("VM", &["V1", "vm1"]), "VM2");
+        assert_eq!(next("AM", &[]), "AM1");
+        assert_eq!(next("V", &["VM1"]), "V1");
+    }
+
+    #[test]
     fn next_free_fills_gaps() {
-        assert_eq!(Designator::next_free('R', []).as_str(), "R1");
+        assert_eq!(Designator::next_free("R", []).as_str(), "R1");
         assert_eq!(
-            Designator::next_free('R', ["R1", "R2", "R4"]).as_str(),
+            Designator::next_free("R", ["R1", "R2", "R4"]).as_str(),
             "R3"
         );
-        assert_eq!(Designator::next_free('c', ["c1"]).as_str(), "C2");
+        assert_eq!(Designator::next_free("c", ["c1"]).as_str(), "C2");
     }
 
     #[test]

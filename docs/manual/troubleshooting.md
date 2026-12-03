@@ -50,7 +50,7 @@ analysis you expect. “Run a simulation to see results.” means that no run ha
 ## A voltage or current is missing
 
 The signal list, **Math…** and the table of an operating point offer only the voltages of
-[nodes you named](plot-pane.md#which-signals-are-listed). Click the node with the **Probe** tool
+[nodes you named](plot-pane.md#which-signals-are-listed). Wire a [voltmeter](meters.md) to the node
 to plot its voltage at once, or click it with the **Node Label** tool, give it a name and run the
 simulation again. If the table says “No signal to show”, no node
 has a label.
@@ -59,11 +59,11 @@ Voltages and currents inside a subcircuit are never listed, and **Math…** does
 Only a script reaches them: copy one after `run`, for example `let inside = v(x1.m)` or
 `let supply = i(v.x1.v1)`. The copy is listed and can be used in **Math…**.
 
-## A probe adds nothing
+## A meter shows no value
 
-The status bar says why: no simulation yet, the circuit changed since the simulation, a signal that
-is not in the results, or ground. The [probing page](probe.md#when-a-click-adds-nothing) lists
-every message and what to do. A resistor's current needs `.save @r1[i]` in a text block.
+A value appears only after an operating-point (`.op`) run, while that result is the one shown.
+It is blank when the circuit changed since the run, or when a pin of the meter joins nothing. A
+`.save` line in a text block that leaves out the meter's signal also leaves it without a reading.
 
 ## A picture is refused
 

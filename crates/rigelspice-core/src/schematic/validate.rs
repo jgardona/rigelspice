@@ -1,5 +1,6 @@
 //! Validation of parameter values and designators for the parameter popup (FR-014, FR-015).
 
+use crate::schematic::ComponentKind;
 use thiserror::Error;
 
 use crate::units::{Value, braces_balanced, parse_spice_number};
@@ -229,6 +230,40 @@ pub fn validate_designator(
 ) -> Result<Designator, FieldError> {
     let designator =
         Designator::new(text, prefix).map_err(|e| FieldError::BadDesignator(e.to_string()))?;
+    unused(s, id, designator)
+}
+
+/// Validates the label typed for the meter `id`: a name ([`Designator::meter`]) that no other
+/// component has and, for a voltmeter, no node label, since its signal is `v(label)`.
+///
+/// # Errors
+///
+/// Returns [`FieldError::BadDesignator`] or [`FieldError::DuplicateDesignator`].
+pub fn validate_meter_label(
+    s: &Schematic,
+    id: ComponentId,
+    text: &str,
+) -> Result<Designator, FieldError> {
+    let label = Designator::meter(text).map_err(|e| FieldError::BadDesignator(e.to_string()))?;
+    let voltmeter = s
+        .component(id)
+        .is_some_and(|c| c.kind() == ComponentKind::Voltmeter);
+    if voltmeter
+        && s.labels
+            .iter()
+            .any(|l| l.name.as_str().eq_ignore_ascii_case(label.as_str()))
+    {
+        return Err(FieldError::DuplicateDesignator(label.to_string()));
+    }
+    unused(s, id, label)
+}
+
+/// `designator`, when no component other than `id` and no sense source has it.
+fn unused(
+    s: &Schematic,
+    id: ComponentId,
+    designator: Designator,
+) -> Result<Designator, FieldError> {
     let same = |other: &Designator| other.eq_ignore_case(designator.as_str());
     let taken = s.components.iter().any(|c| {
         (c.id != id && c.designator.as_ref().is_some_and(same))

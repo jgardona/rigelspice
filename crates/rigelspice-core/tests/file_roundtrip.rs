@@ -7,6 +7,7 @@ use rigelspice_core::document::Document;
 use rigelspice_core::document::format::FormatError;
 use rigelspice_core::document::io::{DocumentIoError, load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
+use rigelspice_core::netlist::{GenerateError, generate};
 use rigelspice_core::painting::{
     Alpha, Angle, ArcSpan, ArcStart, Area, Fill, FillPattern, HeadSize, HeadStyle, Ink, InkColor,
     LineStyle, LineWidth, PaintPoint, Picture, Shape, Stroke, TextSize,
@@ -27,7 +28,8 @@ fn p(x: i32, y: i32) -> GridPoint {
 fn full_schematic() -> Schematic {
     let mut s = Schematic::new("every kind");
     let mut x = 0;
-    for kind in ComponentKind::ALL {
+    // The meters raise the file version, so they have their own tests.
+    for kind in ComponentKind::ALL.into_iter().filter(|k| !k.is_meter()) {
         let id = place_component(
             &mut s,
             kind,
@@ -287,10 +289,10 @@ fn saving_writes_version_2() {
 #[test]
 fn newer_version_is_rejected_naming_it() {
     let dir = TempDir::new("version");
-    let path = dir.path().join("v5.cir");
+    let path = dir.path().join("v6.cir");
     std::fs::write(
         &path,
-        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":5}\n.end\n",
+        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":6}\n.end\n",
     )
     .unwrap();
     let err = load(&path).unwrap_err();
@@ -298,11 +300,11 @@ fn newer_version_is_rejected_naming_it() {
         err,
         DocumentIoError::Format {
             path: path.clone(),
-            source: FormatError::UnsupportedVersion { found: 5 }
+            source: FormatError::UnsupportedVersion { found: 6 }
         }
     );
-    assert!(err.to_string().contains("version 5"));
-    assert!(err.to_string().contains("v5.cir"));
+    assert!(err.to_string().contains("version 6"));
+    assert!(err.to_string().contains("v6.cir"));
 }
 
 #[test]
@@ -887,4 +889,162 @@ fn a_picture_above_the_limit_is_skipped_with_a_warning() {
     assert_eq!(parsed.warnings.len(), 1, "{:?}", parsed.warnings);
     assert_eq!(parsed.warnings[0].line_no, Some(3));
     assert!(parsed.warnings[0].message.contains("10 MB"));
+}
+
+/// A resistor with a voltmeter and an ammeter, both turned.
+fn metered() -> Schematic {
+    let mut s = Schematic::new("meters");
+    let turned = Orientation {
+        rotation: Rotation::R90,
+        mirrored: true,
+    };
+    place_component(
+        &mut s,
+        ComponentKind::Resistor,
+        p(0, 0),
+        Orientation::default(),
+    );
+    place_component(&mut s, ComponentKind::Voltmeter, p(0, 10), turned);
+    place_component(
+        &mut s,
+        ComponentKind::Ammeter,
+        p(12, 10),
+        Orientation::default(),
+    );
+    add_wire(&mut s, &[p(9, 12), p(2, 12), p(2, 0)]).unwrap();
+    s
+}
+
+/// Saves, opens and saves again; both texts must be equal.
+fn reopened(s: Schematic, name: &str) -> (String, Document) {
+    let dir = TempDir::new(name);
+    let path = dir.path().join("m.cir");
+    let mut doc = Document::from_loaded(s, None);
+    save(&mut doc, &path).expect("save");
+    let first = std::fs::read_to_string(&path).unwrap();
+    let mut opened = load(&path).expect("load").document;
+    save(&mut opened, &path).expect("save again");
+    assert_eq!(std::fs::read_to_string(&path).unwrap(), first);
+    (first, opened)
+}
+
+fn kinds_and_places(s: &Schematic) -> Vec<(String, ComponentKind, GridPoint, Orientation)> {
+    let mut all: Vec<_> = s
+        .components
+        .iter()
+        .map(|c| {
+            let name = c
+                .designator
+                .as_ref()
+                .map_or_else(String::new, ToString::to_string);
+            (name, c.kind(), c.position, c.orientation)
+        })
+        .collect();
+    all.sort_by(|a, b| a.0.cmp(&b.0));
+    all
+}
+
+#[test]
+fn meters_are_saved_as_version_5_and_come_back() {
+    let s = metered();
+    let (text, doc) = reopened(s.clone(), "meters");
+    assert!(text.contains(r#""version":5"#), "{text}");
+    assert!(text.contains(r#""k":"voltmeter""#), "{text}");
+    assert!(text.contains(r#""k":"ammeter""#), "{text}");
+    assert_eq!(kinds_and_places(&doc.schematic), kinds_and_places(&s));
+    assert_eq!(doc.schematic.wires.len(), s.wires.len());
+    assert!(
+        doc.schematic.text_blocks.is_empty(),
+        "no line was kept as text"
+    );
+}
+
+#[test]
+fn a_clash_with_the_lines_of_a_meter_still_round_trips() {
+    let mut s = metered();
+    let v = place_component(
+        &mut s,
+        ComponentKind::DcVoltageSource,
+        p(30, 0),
+        Orientation::default(),
+    );
+    s.component_mut(v).unwrap().designator = Some(Designator::new("VAM1", 'V').unwrap());
+    add_label(&mut s, p(30, -2), NodeName::new("VM1").unwrap());
+    let (text, doc) = reopened(s.clone(), "clash");
+    assert!(text.contains("VAM1_2 "), "{text}");
+    assert!(text.contains("EVM1 VM1_2 0 "), "{text}");
+    assert_eq!(kinds_and_places(&doc.schematic), kinds_and_places(&s));
+}
+
+#[test]
+fn a_meter_without_its_lines_is_dropped_with_a_warning() {
+    let dir = TempDir::new("meter-lines");
+    let path = dir.path().join("m.cir");
+    save(&mut Document::from_loaded(metered(), None), &path).expect("save");
+    let text: String = std::fs::read_to_string(&path)
+        .unwrap()
+        .lines()
+        .filter(|l| !l.starts_with("VAM1 "))
+        .map(|l| format!("{l}\n"))
+        .collect();
+    std::fs::write(&path, text).unwrap();
+    let loaded = load(&path).expect("load");
+    assert!(
+        loaded
+            .document
+            .schematic
+            .component_by_designator("AM1")
+            .is_none()
+    );
+    assert!(loaded.warnings.iter().any(|w| w.message.contains("AM1")));
+}
+
+#[test]
+fn a_file_without_meters_keeps_its_version() {
+    let mut s = Schematic::new("plain");
+    place_component(
+        &mut s,
+        ComponentKind::Resistor,
+        p(0, 0),
+        Orientation::default(),
+    );
+    let (text, _) = reopened(s, "plain");
+    assert!(text.contains(r#""version":2"#), "{text}");
+}
+
+#[test]
+fn meters_are_named_and_pinned_as_described() {
+    let s = metered();
+    for (kind, name) in [
+        (ComponentKind::Voltmeter, "VM1"),
+        (ComponentKind::Ammeter, "AM1"),
+    ] {
+        let c = s.component_by_designator(name).expect("named");
+        assert_eq!(c.kind(), kind);
+        assert!(c.params.meta().is_empty());
+        let pins: Vec<_> = c
+            .params
+            .terminals()
+            .iter()
+            .map(|t| (t.name, t.offset))
+            .collect();
+        assert_eq!(pins, [("p", p(-2, 0)), ("n", p(2, 0))]);
+    }
+}
+
+#[test]
+fn a_labeled_meter_round_trips_and_may_not_take_a_node_name() {
+    let mut s = metered();
+    for (old, new) in [("VM1", "Output"), ("AM1", "Supply_current")] {
+        let id = s.component_by_designator(old).expect("named").id;
+        s.component_mut(id).unwrap().designator = Some(Designator::meter(new).unwrap());
+    }
+    let (text, doc) = reopened(s.clone(), "labels");
+    assert!(text.contains("EOutput Output 0 "), "{text}");
+    assert_eq!(kinds_and_places(&doc.schematic), kinds_and_places(&s));
+    add_label(&mut s, p(30, 0), NodeName::new("output").unwrap());
+    assert!(matches!(
+        generate(&s),
+        Err(GenerateError::MeterNamedAsNode(name)) if name == "Output"
+    ));
 }

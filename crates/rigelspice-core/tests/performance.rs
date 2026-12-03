@@ -104,7 +104,8 @@ fn editing_round_trip_is_fast_for_200_components() {
     move_items(&mut s, &sel, GridPoint::new(0, 1));
     let elapsed = start.elapsed();
     assert!(!conn.nets.is_empty());
-    // Ground has no line; each current-controlled source adds its sense source.
+    // Ground has no line; each current-controlled source adds its sense source, and each
+    // voltmeter its resistor.
     let count = |kinds: &[ComponentKind]| {
         s.components
             .iter()
@@ -113,7 +114,12 @@ fn editing_round_trip_is_fast_for_200_components() {
     };
     assert_eq!(
         netlist.elements.len(),
-        200 - count(&[ComponentKind::Ground]) + count(&[ComponentKind::Cccs, ComponentKind::Ccvs])
+        200 - count(&[ComponentKind::Ground])
+            + count(&[
+                ComponentKind::Cccs,
+                ComponentKind::Ccvs,
+                ComponentKind::Voltmeter,
+            ])
     );
     assert!(!netlist.definitions.is_empty());
     // SC-009: visible within 100 ms; the model work must leave room for drawing.

@@ -94,14 +94,13 @@ pub struct PlotView {
     /// The signals that were taken out of the shown results: voltages of unlabeled nodes and
     /// currents inside subcircuits (spec 011).
     pub(super) hidden: HiddenSignals,
-    /// The signals that probes name, in the order the probes were made (spec 015).
-    pub probed: Vec<String>,
-    /// How often the probed signals changed, so that a table of values starts at its top again
-    /// when its first rows change.
-    pub(super) probed_changes: u64,
-    /// The signal whose trace is drawn thicker, because its probe is under the pointer or
-    /// selected on the drawing (spec 015).
-    pub emphasized: Option<String>,
+    /// The signals whose traces stand out and are drawn in front: that of the selected meter
+    /// and the one pointed at (spec 018).
+    pub emphasized: Vec<String>,
+    /// The signal whose legend entry the pointer is over; the application reads it every frame.
+    pub legend_hover: Option<String>,
+    /// The signals of the meters, which are displayed only when the user asks (spec 018).
+    pub meter_signals: Vec<String>,
     /// The signal whose row of the signal list the pointer is over; the application reads it
     /// every frame, to show where that signal sits on the drawing (spec 015).
     pub list_hover: Option<String>,
@@ -161,9 +160,9 @@ impl Default for PlotView {
             math: Vec::new(),
             math_dialog: None,
             hidden: HiddenSignals::default(),
-            probed: Vec::new(),
-            probed_changes: 0,
-            emphasized: None,
+            emphasized: Vec::new(),
+            legend_hover: None,
+            meter_signals: Vec::new(),
             list_hover: None,
             sweep_sources: Vec::new(),
             layout: Layout::default(),
@@ -228,11 +227,15 @@ impl PlotView {
         if self.selected.is_empty()
             && let Some(plot) = results.plots.get(self.plot_index)
         {
-            let first = plot
-                .vectors
-                .iter()
+            let meters = &self.meter_signals;
+            let offered = || {
+                plot.vectors
+                    .iter()
+                    .filter(|v| !meters.iter().any(|m| m.eq_ignore_ascii_case(&v.name)))
+            };
+            let first = offered()
                 .find(|v| v.quantity == Quantity::Voltage)
-                .or(plot.vectors.first());
+                .or_else(|| offered().next());
             if let Some(v) = first {
                 self.selected.show(v.name.clone());
             }
@@ -263,22 +266,9 @@ impl PlotView {
         self.hidden = hidden;
     }
 
-    /// The signals that were taken out of the shown results, with their data.
-    pub fn hidden(&self) -> &HiddenSignals {
-        &self.hidden
-    }
-
-    /// Tells the signal list which signals probes name, in the order of the probes.
-    pub fn set_probed(&mut self, names: Vec<String>) {
-        if self.probed != names {
-            self.probed_changes += 1;
-        }
-        self.probed = names;
-    }
-
-    /// Sets which removed signals probes bring back, so that math accepts exactly these.
-    pub fn set_revealed<S: AsRef<str>>(&mut self, names: impl IntoIterator<Item = S>) {
-        self.hidden.set_revealed(names);
+    /// Fits the plot again from the next frame on, as after a change of the displayed signals.
+    pub(crate) fn refit(&mut self) {
+        self.reset = true;
     }
 
     /// The color of the trace of `signal` in the theme in use, when it is displayed.

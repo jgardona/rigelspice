@@ -9,9 +9,9 @@ the canvas.
 ![The component panel with the groups Tools, Passives, Sources, Semiconductors, Controlled and Paintings](images/component-panel.png)
 
 **Tools**: **Select** (`Esc`) selects, moves and opens items. **Wire** (`W`) and **Node Label**
-(`L`) are described in [editing](editing.md), **Text Block** in [text blocks](text-blocks.md), and
-**Probe** (`P`), which plots the voltage or current of the place you click after a simulation,
-in [probing a circuit](probe.md).
+(`L`) are described in [editing](editing.md) and **Text Block** in [text blocks](text-blocks.md).
+**Voltmeter** and **Ammeter** place measuring instruments, described in
+[voltmeter and ammeter](meters.md).
 
 ## Changing parameters
 

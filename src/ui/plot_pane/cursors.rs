@@ -1,6 +1,6 @@
 //! The X and Y cursors: placing, dragging and reading them (FR-038 to FR-040).
 
-use eframe::egui::{Key, Pos2, Response, Ui};
+use eframe::egui::{Button, Key, Pos2, Response, Ui};
 use egui_plot::{PlotPoint, PlotTransform};
 use rigelspice_core::measure::{
     AxisScale, Feature, Series, Unavailable, XOrder, deltas, find, interpolate,
@@ -12,6 +12,14 @@ use rigelspice_core::units::format_engineering;
 use super::axes::{AxisAssignment, YCursor};
 use super::traces::{Trace, axis_scale};
 use super::view::PlotView;
+
+/// The toggle button of a cursor, shown as selected while the cursor is `placed`. Returns whether
+/// it was clicked; the caller then adds or removes the cursor.
+pub(super) fn cursor_button(ui: &mut Ui, label: &str, placed: bool, hover: &str) -> bool {
+    ui.add(Button::new(label).selected(placed))
+        .on_hover_text(hover)
+        .clicked()
+}
 
 /// How an attached X cursor moves.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -264,6 +272,17 @@ impl PlotView {
     /// The positions of the X cursors in plot coordinates.
     pub(super) fn x_positions(&self) -> [Option<f64>; 2] {
         [0, 1].map(|i| self.x_cursors[i].as_ref().map(|c| c.x))
+    }
+
+    /// Removes one cursor, with its attachment, and ends a drag of it.
+    pub(super) fn remove_cursor(&mut self, which: CursorRef) {
+        match which {
+            CursorRef::X(i) => self.x_cursors[i] = None,
+            CursorRef::Y(i) => self.y_cursors[i] = None,
+        }
+        if self.dragging == Some(which) {
+            self.dragging = None;
+        }
     }
 
     /// Places an X cursor at a plot coordinate. A cursor that is attached stays attached, and

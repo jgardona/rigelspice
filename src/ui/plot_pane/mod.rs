@@ -42,6 +42,7 @@ pub use spectrum_view::SpectrumView;
 pub use traces::{OVERVIEW_THRESHOLD, PlotX, Trace, TraceCache, axis_scale, plot_x};
 pub use view::{Layout, Mode, Pane, PlotView};
 
+use cursors::{CursorRef, cursor_button};
 use draw::draw_plot;
 use measurements::Measurements;
 
@@ -128,33 +129,36 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             let cy = (b.min()[1] + b.max()[1]) / 2.0;
             let w = b.max()[0] - b.min()[0];
             let h = b.max()[1] - b.min()[1];
-            if ui
-                .button("X1")
-                .on_hover_text("Place X cursor 1 (key 1)")
-                .clicked()
-            {
-                view.place_x(0, cx - w / 6.0);
+            for (i, label, offset, hover) in [
+                (0, "X1", -1.0, "Add or remove X cursor 1 (key 1 places it)"),
+                (1, "X2", 1.0, "Add or remove X cursor 2 (key 2 places it)"),
+            ] {
+                let placed = view.x_cursors[i].is_some();
+                if cursor_button(ui, label, placed, hover) {
+                    if placed {
+                        view.remove_cursor(CursorRef::X(i));
+                    } else {
+                        view.place_x(i, cx + offset * w / 6.0);
+                    }
+                }
             }
-            if ui
-                .button("X2")
-                .on_hover_text("Place X cursor 2 (key 2)")
-                .clicked()
-            {
-                view.place_x(1, cx + w / 6.0);
-            }
-            if ui
-                .button("Y1")
-                .on_hover_text("Place Y cursor 1 (Shift+1)")
-                .clicked()
-            {
-                view.place_y(0, cy - h / 6.0);
-            }
-            if ui
-                .button("Y2")
-                .on_hover_text("Place Y cursor 2 (Shift+2)")
-                .clicked()
-            {
-                view.place_y(1, cy + h / 6.0);
+            for (i, label, offset, hover) in [
+                (
+                    0,
+                    "Y1",
+                    -1.0,
+                    "Add or remove Y cursor 1 (Shift+1 places it)",
+                ),
+                (1, "Y2", 1.0, "Add or remove Y cursor 2 (Shift+2 places it)"),
+            ] {
+                let placed = view.y_cursors[i].is_some();
+                if cursor_button(ui, label, placed, hover) {
+                    if placed {
+                        view.remove_cursor(CursorRef::Y(i));
+                    } else {
+                        view.place_y(i, cy + offset * h / 6.0);
+                    }
+                }
             }
         }
         ui.menu_button("View", |ui| {
@@ -185,7 +189,12 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
         return;
     }
     // The layout decides which plots there are, and may have changed since the traces were built.
+    let y_cursors = view.y_cursors;
     view.retain_y_cursors(traces);
+    // The header is drawn already: another frame brings its buttons up to date.
+    if view.y_cursors != y_cursors {
+        ui.ctx().request_repaint();
+    }
     let readout = view.readout(plot, traces);
     let blocks = view.measurements(plot, &cache);
     // The lines of the measurement section, to size it. A heading spans both of its columns, so

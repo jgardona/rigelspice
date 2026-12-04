@@ -4,9 +4,16 @@
 
 ## Cursors
 
-There are two vertical X cursors and two horizontal Y cursors. Place one with the **X1**, **X2**,
-**Y1** or **Y2** button, or point at the plot and press `1` or `2` (X cursors), `Shift+1` or
-`Shift+2` (Y cursors). Drag a cursor to move it. **Clear cursors** removes them all.
+There are two vertical X cursors and two horizontal Y cursors. The **X1**, **X2**, **Y1** and
+**Y2** buttons switch them on and off: press one to add its cursor, and press it again to remove
+that cursor only. A button is highlighted while its cursor exists.
+
+You can also point at the plot and press `1` or `2` (X cursors), `Shift+1` or `Shift+2`
+(Y cursors). The keys place or move a cursor and never remove it. Drag a cursor to move it.
+**Clear cursors** removes them all.
+
+A cursor that you remove and add again starts at its usual position; an X cursor also starts
+unattached.
 
 ![Two X cursors and one Y cursor on a plot, with the readout of their values and differences](images/cursors.png)
 

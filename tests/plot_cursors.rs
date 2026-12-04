@@ -5,10 +5,12 @@ mod common;
 use common::{
     Fixture, drawn_texts, fixture, fixture_with_tall_pane, simulate, toggle_signal, tran_results,
 };
-use eframe::egui::{self, Modifiers, Pos2, Rect, pos2, vec2};
-use egui_kittest::kittest::Queryable;
-use rigelspice::ui::plot_pane::Snap;
+use eframe::egui::accesskit::{Role, Toggled};
+use eframe::egui::{self, Key, Modifiers, Pos2, Rect, pos2, vec2};
+use egui_kittest::kittest::{NodeT, Queryable};
+use rigelspice::ui::plot_pane::{Layout, Snap};
 use rigelspice_core::measure::Feature;
+use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
 
 /// The application showing a voltage and a current.
@@ -290,4 +292,128 @@ fn data_without_one_x_direction_offers_no_snapping() {
     assert!(f.harness.query_by_label("Snap cursors").is_none());
     assert!(f.harness.query_by_label("Next X1").is_none());
     assert!(f.harness.query_by_label("Snap to samples X1").is_none());
+}
+
+const BUTTONS: [&str; 4] = ["X1", "X2", "Y1", "Y2"];
+
+/// Whether the cursor button `name` is shown as toggled.
+fn toggled(f: &Fixture, name: &str) -> bool {
+    f.harness
+        .get_by_role_and_label(Role::Button, name)
+        .accesskit_node()
+        .toggled()
+        == Some(Toggled::True)
+}
+
+fn toggled_all(f: &Fixture) -> [bool; 4] {
+    BUTTONS.map(|name| toggled(f, name))
+}
+
+fn press(f: &mut Fixture, name: &str) {
+    f.harness.get_by_role_and_label(Role::Button, name).click();
+    f.frames(3);
+}
+
+/// The positions of X1, X2, Y1 and Y2.
+fn positions(f: &Fixture) -> [Option<f64>; 4] {
+    let plot = &f.app().plot;
+    let x = |i: usize| plot.x_cursors[i].as_ref().map(|c| c.x);
+    let y = |i: usize| plot.y_cursors[i].map(|c| c.y);
+    [x(0), x(1), y(0), y(1)]
+}
+
+#[test]
+fn each_button_removes_only_its_cursor_and_adds_it_again() {
+    for (index, name) in BUTTONS.into_iter().enumerate() {
+        let mut f = voltage_and_current();
+        f.app_mut().plot.place_x(0, 1e-4);
+        f.app_mut().plot.place_x(1, 2e-4);
+        f.app_mut().plot.place_y(0, 0.25);
+        f.app_mut().plot.place_y(1, 0.75);
+        f.frames(3);
+        let mut expected = positions(&f);
+        assert!(expected.iter().all(Option::is_some));
+
+        press(&mut f, name);
+        expected[index] = None;
+        assert_eq!(positions(&f), expected, "{name} removed");
+
+        // The default position: a sixth of the visible range off its center.
+        let bounds = *f.app().plot.transform().expect("plot drawn").bounds();
+        let axis = index / 2;
+        let (lo, hi) = (bounds.min()[axis], bounds.max()[axis]);
+        let side = if index % 2 == 0 { -1.0 } else { 1.0 };
+        let default = (lo + hi) / 2.0 + side * (hi - lo) / 6.0;
+        press(&mut f, name);
+        let again = positions(&f)[index].expect("added again");
+        assert!(
+            (again - default).abs() <= 1e-9 * (hi - lo),
+            "{name}: {again}"
+        );
+    }
+}
+
+#[test]
+fn a_removed_cursor_loses_its_attachment_and_its_differences() {
+    let mut f = voltage_and_current();
+    press(&mut f, "X1");
+    press(&mut f, "X2");
+    f.app_mut().plot.attach(0, Some("v(in)"));
+    f.app_mut().plot.set_snap(0, Snap::Samples);
+    f.frames(3);
+    assert!(f.harness.query_by_label("ΔX").is_some());
+
+    press(&mut f, "X1");
+    assert!(f.app().plot.x_cursors[0].is_none());
+    assert!(f.app().plot.x_cursors[1].is_some());
+    assert!(f.harness.query_by_label("ΔX").is_none());
+
+    press(&mut f, "X1");
+    let cursor = f.app().plot.x_cursors[0].as_ref().expect("added again");
+    assert_eq!(cursor.attach, None);
+}
+
+#[test]
+fn the_buttons_follow_the_cursors_however_they_change() {
+    // Not `voltage_and_current`: its signal list leaves the focus, which keeps the cursor keys.
+    let mut f = fixture();
+    simulate(&mut f, tran_results());
+    assert_eq!(toggled_all(&f), [false; 4]);
+
+    let center = frame(&f).center();
+    f.harness.event(egui::Event::PointerMoved(center));
+    f.frames(2);
+    for (key, modifiers) in [
+        (Key::Num1, Modifiers::NONE),
+        (Key::Num2, Modifiers::NONE),
+        (Key::Num1, Modifiers::SHIFT),
+        (Key::Num2, Modifiers::SHIFT),
+    ] {
+        f.key(key, modifiers);
+        f.frames(2);
+    }
+    assert_eq!(toggled_all(&f), [true; 4]);
+
+    // A key moves its cursor and never removes it.
+    f.key(Key::Num1, Modifiers::NONE);
+    f.frames(2);
+    assert!(toggled(&f, "X1"));
+
+    press(&mut f, "Clear cursors");
+    assert_eq!(toggled_all(&f), [false; 4]);
+    assert_eq!(positions(&f), [None; 4]);
+}
+
+#[test]
+fn a_y_cursor_removed_with_its_plot_leaves_its_button_off() {
+    let mut f = voltage_and_current();
+    f.app_mut().plot.set_layout(Layout::Stacked);
+    f.frames(5);
+    f.app_mut().plot.place_y_on(0, 0.0, Unit::Ampere);
+    f.frames(3);
+    assert!(toggled(&f, "Y1"));
+    toggle_signal(&mut f, "i(v1)");
+    f.frames(3);
+    assert!(f.app().plot.y_cursors[0].is_none());
+    assert!(!toggled(&f, "Y1"));
 }

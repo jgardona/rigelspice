@@ -1405,3 +1405,61 @@ fn the_math_dialog_opens_without_a_listed_voltage() {
     assert!(f.harness.query_by_label("+ i(v1)").is_some());
     assert!(!shows(&f, "n001"));
 }
+
+fn toggled(f: &Fixture, name: &str) -> bool {
+    f.harness
+        .get_by_role_and_label(Role::Button, name)
+        .accesskit_node()
+        .toggled()
+        == Some(Toggled::True)
+}
+
+fn press(f: &mut Fixture, name: &str) {
+    f.harness.get_by_role_and_label(Role::Button, name).click();
+    f.frames(3);
+}
+
+/// Which of X1, X2, Y1 and Y2 the spectrum has.
+fn spectrum_cursors(f: &Fixture) -> [bool; 4] {
+    let state = &f.app().plot.spectrum;
+    let [x1, x2] = state.x_cursors.map(|c| c.is_some());
+    let [y1, y2] = state.y_cursors.map(|c| c.is_some());
+    [x1, x2, y1, y2]
+}
+
+#[test]
+fn spectrum_buttons_add_and_remove_only_their_cursor() {
+    let mut f = spectrum_of_two_tones();
+    let names = ["X1", "X2", "Y1", "Y2"];
+    for name in names {
+        press(&mut f, name);
+        assert!(toggled(&f, name), "{name}");
+    }
+    assert_eq!(spectrum_cursors(&f), [true; 4]);
+    for (index, name) in names.into_iter().enumerate() {
+        press(&mut f, name);
+        let mut expected = [true; 4];
+        expected[index] = false;
+        assert_eq!(spectrum_cursors(&f), expected, "{name}");
+        assert!(!toggled(&f, name), "{name}");
+        press(&mut f, name);
+        assert_eq!(spectrum_cursors(&f), [true; 4], "{name}");
+    }
+    assert!(f.app().plot.x_cursors.iter().all(Option::is_none));
+    assert!(f.app().plot.y_cursors.iter().all(Option::is_none));
+}
+
+#[test]
+fn each_view_shows_the_state_of_its_own_cursors() {
+    let mut f = fixture();
+    simulate(&mut f, two_tones(10_000));
+    press(&mut f, "X1");
+    press(&mut f, "Spectrum");
+    f.frames(2);
+    assert!(!toggled(&f, "X1"));
+    press(&mut f, "Y2");
+    press(&mut f, "Spectrum");
+    f.frames(2);
+    assert!(toggled(&f, "X1"));
+    assert!(!toggled(&f, "Y2"));
+}

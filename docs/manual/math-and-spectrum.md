@@ -46,7 +46,8 @@ amplitude spectrum, in decibels.
 - The range analyzed is that between the X cursors of the waveform view, or its visible range.
 - **Window** is **Hann** (default), which separates neighbouring frequencies better, or **None**.
 - **Log frequency** uses a logarithmic frequency axis.
-- The spectrum view has its own cursors.
+- The spectrum view has its own cursors, with
+  [buttons that add and remove each one](measurements.md#cursors) as in the waveform view.
 
 **Resolution** is the closest spacing of frequencies it can tell apart: one divided by the length
 of the range. For a finer resolution, simulate for longer.

@@ -13,7 +13,7 @@ use rigelspice_core::sim::PlotData;
 use rigelspice_core::spectrum::{Spectrum, SpectrumError, WindowFunction, spectrum};
 use rigelspice_core::units::format_engineering;
 
-use super::cursors::CursorRef;
+use super::cursors::{CursorRef, cursor_button};
 use super::spectrum_plot::draw;
 use super::traces::{Trace, TraceCache};
 use super::view::PlotView;
@@ -255,15 +255,30 @@ pub(super) fn header(ui: &mut Ui, view: &mut PlotView) {
         let (cx, w) = ((b.min()[0] + b.max()[0]) / 2.0, b.max()[0] - b.min()[0]);
         let (cy, h) = ((b.min()[1] + b.max()[1]) / 2.0, b.max()[1] - b.min()[1]);
         let log = state.log_frequency;
-        for (i, offset) in [(0, -1.0), (1, 1.0)] {
-            if ui.button(format!("X{}", i + 1)).clicked() {
+        for (i, label, offset, hover) in [
+            (0, "X1", -1.0, "Add or remove X cursor 1 (key 1 places it)"),
+            (1, "X2", 1.0, "Add or remove X cursor 2 (key 2 places it)"),
+        ] {
+            let placed = state.x_cursors[i].is_some();
+            if cursor_button(ui, label, placed, hover) {
                 let x = cx + offset * w / 6.0;
-                state.x_cursors[i] = Some(if log { 10f64.powf(x) } else { x });
+                state.x_cursors[i] = (!placed).then(|| if log { 10f64.powf(x) } else { x });
+                state.dragging = state.dragging.filter(|d| *d != CursorRef::X(i));
             }
         }
-        for (i, offset) in [(0, -1.0), (1, 1.0)] {
-            if ui.button(format!("Y{}", i + 1)).clicked() {
-                state.y_cursors[i] = Some(cy + offset * h / 6.0);
+        for (i, label, offset, hover) in [
+            (
+                0,
+                "Y1",
+                -1.0,
+                "Add or remove Y cursor 1 (Shift+1 places it)",
+            ),
+            (1, "Y2", 1.0, "Add or remove Y cursor 2 (Shift+2 places it)"),
+        ] {
+            let placed = state.y_cursors[i].is_some();
+            if cursor_button(ui, label, placed, hover) {
+                state.y_cursors[i] = (!placed).then(|| cy + offset * h / 6.0);
+                state.dragging = state.dragging.filter(|d| *d != CursorRef::Y(i));
             }
         }
     }

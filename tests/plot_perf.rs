@@ -118,6 +118,40 @@ fn panning_zooming_and_dragging_cursors_stay_under_100_ms() {
     assert!(moved > x, "the cursor was dragged");
 }
 
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn toggling_cursors_keeps_60_fps() {
+    let mut f = fixture();
+    simulate(&mut f, million());
+    f.app_mut().plot.selected = ["v(a)", "v(b)"].into_iter().collect();
+    f.frames(6);
+
+    // Each button adds and removes its cursor twice. The pointer events are sent one at a time:
+    // `click` would queue all three, and one step would then time three frames as one.
+    let mut times = Vec::new();
+    for round in 0..4 {
+        for name in ["X1", "X2", "Y1", "Y2"] {
+            let button = f.harness.get_by_role_and_label(Role::Button, name);
+            let at = button.rect().center();
+            for pressed in [None, Some(true), Some(false)] {
+                pointer(&mut f, at, pressed);
+                times.push(frame_time(&mut f));
+            }
+            times.extend(frame_times(&mut f, 2));
+        }
+        // Even rounds add the cursors and odd rounds remove them.
+        let view = &f.app().plot;
+        let placed =
+            view.x_cursors.iter().flatten().count() + view.y_cursors.iter().flatten().count();
+        assert_eq!(placed, if round % 2 == 0 { 4 } else { 0 });
+    }
+    assert!(f.app().plot.x_cursors.iter().all(Option::is_none));
+    assert_60_fps("toggling cursors", times);
+}
+
 /// `count` voltages of three samples.
 fn nodes(count: usize) -> ResultSet {
     let vector = |name: String, quantity, data| Vector {

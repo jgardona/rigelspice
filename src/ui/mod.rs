@@ -1,5 +1,6 @@
 //! User interface components.
 
+pub mod bottom_panel;
 pub mod canvas;
 pub mod component_bar;
 pub mod dialogs;

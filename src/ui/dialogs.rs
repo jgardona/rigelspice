@@ -5,8 +5,8 @@ use std::path::PathBuf;
 use eframe::egui::{self, Color32, ComboBox, Key, Modifiers, RichText, TextStyle};
 use rigelspice_core::check::CheckWarning;
 use rigelspice_core::netlist::ImportReport;
+use rigelspice_core::sim::CompatMode;
 use rigelspice_core::sim::ngspice::locate;
-use rigelspice_core::sim::{CompatMode, RunOutput, Stream};
 
 use crate::identity;
 use crate::platform::file_dialogs::FileDialogs;
@@ -65,8 +65,6 @@ pub enum Dialog {
     Unsaved(PendingAction),
     /// Read-only netlist view.
     Netlist(String),
-    /// Output log of the last run.
-    Log,
     /// Simulation settings.
     Settings(SettingsDialog),
     /// The online manual could not be opened, so its address is shown to be copied.
@@ -91,7 +89,6 @@ impl Dialog {
             Dialog::Warnings(_) => "warnings",
             Dialog::Unsaved(_) => "unsaved",
             Dialog::Netlist(_) => "netlist",
-            Dialog::Log => "log",
             Dialog::Settings(_) => "settings",
             Dialog::ManualAddress { .. } => "manual_address",
             Dialog::About => "about",
@@ -128,10 +125,10 @@ const SIZE: DialogSize = DialogSize::Short { width: 440.0 };
 const SETTINGS_SIZE: DialogSize = DialogSize::Short { width: 520.0 };
 /// Room kept between the open compatibility list and the edges of the window.
 const LIST_GAP: f32 = 8.0;
-const ERROR: Color32 = Color32::from_rgb(230, 70, 70);
+pub(crate) const ERROR: Color32 = Color32::from_rgb(230, 70, 70);
 
 /// The color of warnings: orange, darker on a light background so that it can be read.
-fn warning_color(dark_mode: bool) -> Color32 {
+pub(crate) fn warning_color(dark_mode: bool) -> Color32 {
     if dark_mode {
         Color32::from_rgb(230, 160, 60)
     } else {
@@ -178,11 +175,10 @@ fn bullets<'a, T: std::fmt::Display + 'a>(ui: &mut egui::Ui, lines: impl Iterato
     }
 }
 
-/// Shows `dialog`; `log` is the output of the last run.
+/// Shows `dialog`.
 pub fn show(
     ctx: &egui::Context,
     dialog: &mut Dialog,
-    log: Option<&RunOutput>,
     dialogs: &mut dyn FileDialogs,
 ) -> DialogOutcome {
     let mut outcome = DialogOutcome::Open;
@@ -301,19 +297,6 @@ pub fn show(
                 }
             },
         ),
-        Dialog::Log => modal::show(
-            ctx,
-            id,
-            "ngspice output",
-            DialogSize::Reading,
-            &mut outcome,
-            |ui, _| output_log(ui, log),
-            |ui, outcome| {
-                if clicked(ui, "Close") {
-                    *outcome = DialogOutcome::Close;
-                }
-            },
-        ),
         Dialog::Settings(state) => modal::show(
             ctx,
             id,
@@ -397,23 +380,6 @@ fn netlist(ui: &mut egui::Ui, text: &str) {
             .desired_width(ui.available_width())
             .desired_rows(rows as usize),
     );
-}
-
-/// The lines that ngspice printed, errors and warnings in color.
-fn output_log(ui: &mut egui::Ui, log: Option<&RunOutput>) {
-    let Some(out) = log else {
-        ui.label("No simulation has run yet.");
-        return;
-    };
-    for line in &out.log {
-        let mut text = RichText::new(&line.text).monospace();
-        if line.is_error() {
-            text = text.color(ERROR).strong();
-        } else if line.stream == Stream::Stderr {
-            text = text.color(warning_color(ui.visuals().dark_mode));
-        }
-        ui.add(egui::Label::new(text).extend());
-    }
 }
 
 /// The ngspice path with its buttons, the program that will be used, and the compatibility mode.

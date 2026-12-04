@@ -23,8 +23,8 @@ use rigelspice_core::schematic::edit::{add_label, add_text_block, place_componen
 use rigelspice_core::schematic::{ComponentKind, NodeName, TextOrigin};
 use rigelspice_core::sim::rawfile::read_raw;
 use rigelspice_core::sim::{
-    AnalysisKind, CompatMode, PlotData, Quantity, ResultSet, RunHandle, RunOutput, RunRequest,
-    RunStatus, SimError, Simulator, Vector, VectorData,
+    AnalysisKind, CompatMode, LogLine, LogUpdate, PlotData, Quantity, ResultSet, RunHandle,
+    RunOutput, RunRequest, RunStatus, SimError, Simulator, Stream, Vector, VectorData,
 };
 
 /// A simulator whose runs follow a script: each `start` takes the next script, and each `poll`
@@ -37,6 +37,8 @@ pub struct FakeSimulator {
     scripts: Arc<Mutex<VecDeque<Vec<RunStatus>>>>,
     /// Set when a run was cancelled.
     pub cancelled: Arc<AtomicBool>,
+    /// What the next calls of `read_output` return.
+    pub updates: Arc<Mutex<VecDeque<LogUpdate>>>,
 }
 
 impl FakeSimulator {
@@ -54,9 +56,19 @@ impl FakeSimulator {
 struct FakeRun {
     statuses: VecDeque<RunStatus>,
     cancelled: Arc<AtomicBool>,
+    updates: Arc<Mutex<VecDeque<LogUpdate>>>,
+    /// The lines given so far, which a stopped run keeps in its log.
+    given: Vec<LogLine>,
 }
 
 impl RunHandle for FakeRun {
+    fn read_output(&mut self) -> LogUpdate {
+        let update = self.updates.lock().unwrap().pop_front();
+        let update = update.unwrap_or_default();
+        self.given.extend(update.lines.iter().cloned());
+        update
+    }
+
     fn poll(&mut self) -> RunStatus {
         if self.statuses.len() > 1 {
             self.statuses.pop_front().unwrap()
@@ -68,7 +80,11 @@ impl RunHandle for FakeRun {
     fn cancel(&mut self) {
         self.cancelled.store(true, Ordering::SeqCst);
         if !self.statuses.front().is_some_and(RunStatus::is_terminal) {
-            self.statuses = VecDeque::from([RunStatus::Stopped(Arc::new(RunOutput::default()))]);
+            let output = RunOutput {
+                log: self.given.clone(),
+                ..RunOutput::default()
+            };
+            self.statuses = VecDeque::from([RunStatus::Stopped(Arc::new(output))]);
         }
     }
 }
@@ -85,6 +101,8 @@ impl Simulator for FakeSimulator {
         Ok(Box::new(FakeRun {
             statuses: statuses.into(),
             cancelled: Arc::clone(&self.cancelled),
+            updates: Arc::clone(&self.updates),
+            given: Vec::new(),
         }))
     }
 }
@@ -156,8 +174,30 @@ pub struct Fixture {
     pub browser: FakeBrowser,
 }
 
+/// The default settings with the bottom panel retracted, so that the canvas and the plot have
+/// the room that most tests were written for.
+pub fn settings() -> Settings {
+    Settings {
+        bottom_open: false,
+        ..Settings::default()
+    }
+}
+
+/// A line of simulator output.
+pub fn log_line(text: &str) -> LogLine {
+    LogLine {
+        stream: Stream::Stdout,
+        text: text.to_owned(),
+    }
+}
+
 /// Builds the application in a 1280 × 820 harness.
 pub fn fixture() -> Fixture {
+    fixture_with_settings(settings())
+}
+
+/// Builds the application with the bottom panel open.
+pub fn fixture_with_bottom_panel() -> Fixture {
     fixture_with_settings(Settings::default())
 }
 
@@ -171,13 +211,13 @@ pub fn fixture_with_settings(settings: Settings) -> Fixture {
 pub fn fixture_with_tall_pane() -> Fixture {
     fixture_with_settings(Settings {
         plot_size: 600.0,
-        ..Settings::default()
+        ..settings()
     })
 }
 
 /// Builds the application in a harness of the given size.
 pub fn fixture_with_size(width: f32, height: f32) -> Fixture {
-    build(vec2(width, height), Settings::default())
+    build(vec2(width, height), settings())
 }
 
 fn build(size: egui::Vec2, settings: Settings) -> Fixture {
@@ -572,4 +612,14 @@ impl Drop for TempDir {
     fn drop(&mut self) {
         let _ = std::fs::remove_dir_all(&self.0);
     }
+}
+
+/// Opens the menu of this name: the topmost widget so named, since a tab of the bottom panel
+/// can have the same name.
+pub fn open_menu(f: &Fixture, name: &str) {
+    f.harness
+        .query_all_by_label(name)
+        .min_by(|a, b| a.rect().top().total_cmp(&b.rect().top()))
+        .unwrap_or_else(|| panic!("no menu {name}"))
+        .click();
 }

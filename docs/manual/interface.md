@@ -8,6 +8,7 @@
 | Canvas | middle | your schematic |
 | Component panel | right | an icon for every [component](components.md), tool and [painting](paintings.md) |
 | Plot pane | above the canvas by default | the [results](plot-pane.md), after a simulation |
+| [Bottom panel](simulation.md#the-bottom-panel) | under the canvas | the **Simulation** tab with its buttons, status and log, and the **Compiler** tab |
 | Status bar | bottom | what the program is doing, and the grid point under the pointer |
 
 The window title shows the name of the file, with `*` while there are unsaved changes.

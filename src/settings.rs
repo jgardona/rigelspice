@@ -100,6 +100,10 @@ pub struct Settings {
     /// The netlist dialect ngspice is told to read (spec 013).
     #[serde(with = "compat_code")]
     pub compat_mode: CompatMode,
+    /// Whether the bottom panel is open; otherwise only its tabs show (feature 020).
+    pub bottom_open: bool,
+    /// Height of the open bottom panel, in points.
+    pub bottom_height: f32,
 }
 
 /// The stored form of a compatibility mode: its code, or an empty text when none is set.
@@ -134,6 +138,8 @@ impl Default for Settings {
             plot_visible: false,
             theme: ThemeChoice::default(),
             compat_mode: CompatMode::default(),
+            bottom_open: true,
+            bottom_height: 200.0,
         }
     }
 }
@@ -197,6 +203,18 @@ mod tests {
     }
 
     #[test]
+    fn settings_stored_without_a_bottom_panel_have_it_open() {
+        // As version 0.5.1 stored them.
+        let settings = loaded(
+            "(ngspice_path:None,dock_side:Left,plot_size:320.0,plot_visible:false,theme:Light,\
+             compat_mode:\"\")",
+        );
+        assert_eq!(settings.dock_side, DockSide::Left, "the rest is read");
+        assert!(settings.bottom_open);
+        assert_eq!(settings.bottom_height, 200.0);
+    }
+
+    #[test]
     fn each_choice_has_its_preference() {
         let preferences = ThemeChoice::ALL.map(ThemeChoice::preference);
         assert_eq!(
@@ -219,6 +237,8 @@ mod tests {
             plot_visible: true,
             theme: ThemeChoice::Light,
             compat_mode: CompatMode::Spectre,
+            bottom_open: false,
+            bottom_height: 260.0,
         };
         settings.save(&mut storage);
         // A "restart": a fresh load from the same storage.

@@ -65,6 +65,15 @@ impl LogLine {
     }
 }
 
+/// What a running simulation printed since it was last read.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct LogUpdate {
+    /// The new lines, in order per stream.
+    pub lines: Vec<LogLine>,
+    /// The latest progress text, which is not part of the log.
+    pub progress: Option<String>,
+}
+
 /// What a finished (or running) simulation produced.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct RunOutput {
@@ -157,6 +166,13 @@ pub trait RunHandle: Send {
 
     /// Requests cancellation. Idempotent; leads to `Stopped` unless already terminal.
     fn cancel(&mut self);
+
+    /// Returns, without blocking, the output that arrived since the previous call. Each line is
+    /// returned once. Once the run is terminal, [`RunOutput::log`] is the complete log and this
+    /// may return nothing.
+    fn read_output(&mut self) -> LogUpdate {
+        LogUpdate::default()
+    }
 }
 
 /// A circuit simulator.

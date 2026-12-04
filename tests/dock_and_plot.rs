@@ -58,7 +58,7 @@ fn first_success_shows_the_pane_at_the_top() {
 #[test]
 fn dock_right_is_persisted() {
     let mut f = fixture();
-    f.harness.get_by_label("Simulation").click();
+    common::open_menu(&f, "Simulation");
     f.frames(2);
     f.harness.get_by_label("Plot Pane").click();
     f.frames(2);

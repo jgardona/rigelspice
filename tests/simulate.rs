@@ -112,14 +112,15 @@ fn f5_success_shows_status() {
     f.frames(4);
     assert_eq!(f.app().run_state, RunState::Succeeded);
     assert_eq!(f.app().status_text(), "Simulation succeeded");
-    assert!(f.harness.query_by_label("Simulation succeeded").is_some());
+    let shown = f.harness.query_all_by_label("Simulation succeeded").count();
+    assert_eq!(shown, 2, "the status bar and the panel that the run opened");
     let req = f.sim.requests.lock().unwrap()[0].clone();
     assert!(req.netlist.contains("R1 in out 1k"));
     assert!(req.netlist.contains(".tran 10u 1m"));
 }
 
 #[test]
-fn failure_opens_the_output_log() {
+fn failure_opens_the_panel_with_the_log() {
     let mut f = fixture();
     complete_circuit(&mut f);
     f.sim.script(vec![RunStatus::Failed(
@@ -134,7 +135,8 @@ fn failure_opens_the_output_log() {
     )]);
     f.key(Key::F5, Modifiers::NONE);
     f.frames(3);
-    assert_eq!(f.app().dialog, Some(Dialog::Log));
+    assert_eq!(f.app().dialog, None);
+    assert!(f.app().settings.bottom_open);
     assert!(f.harness.query_by_label("Error: unknown subckt").is_some());
     assert!(matches!(f.app().run_state, RunState::Failed(_)));
 }
@@ -186,7 +188,7 @@ fn settings_path_is_sent_with_the_next_run() {
         .unwrap()
         .push_back(PathBuf::from("/opt/ngspice/bin/ngspice"));
     f.app_mut().dialog = None;
-    f.harness.get_by_label("Simulation").click();
+    common::open_menu(&f, "Simulation");
     f.frames(2);
     f.harness.get_by_label("Settings…").click();
     f.frames(2);

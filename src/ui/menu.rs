@@ -45,7 +45,7 @@ pub enum Command {
     Stop,
     /// Simulation → Show Netlist.
     ShowNetlist,
-    /// Simulation → Show Output Log.
+    /// Simulation → Show Output Log: opens the log in the bottom panel.
     ShowLog,
     /// Simulation → Plot Pane → Show/Hide.
     TogglePlot,

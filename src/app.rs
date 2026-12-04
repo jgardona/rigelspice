@@ -16,13 +16,16 @@ use rigelspice_core::netlist::{MeterReading, generate, generate_lenient};
 use rigelspice_core::painting::draft::PaintingTool;
 use rigelspice_core::schematic::edit::{self, ClipboardContent};
 use rigelspice_core::signal::unlabeled::UnlabeledNodes;
-use rigelspice_core::sim::{ResultSet, RunHandle, RunOutput, RunRequest, RunStatus, Simulator};
+use rigelspice_core::sim::{
+    LogLine, ResultSet, RunHandle, RunOutput, RunRequest, RunStatus, Simulator,
+};
 
 use crate::identity;
 use crate::platform::desktop_theme::{DesktopTheme, NoDesktopTheme};
 use crate::platform::file_dialogs::FileDialogs;
 use crate::platform::web_browser::{UnavailableBrowser, WebBrowser};
 use crate::settings::{Settings, ThemeChoice};
+use crate::ui::bottom_panel::{self, BottomPanel, BottomTab, Mark, RunReport};
 use crate::ui::canvas::symbols::Palette;
 use crate::ui::canvas::{self, CanvasState};
 use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDialog};
@@ -74,6 +77,12 @@ pub struct RigelApp {
     pub last_output: Option<Arc<RunOutput>>,
     /// State of the last run.
     pub run_state: RunState,
+    /// State of the bottom panel.
+    pub bottom: BottomPanel,
+    /// The lines received from the running simulation.
+    live_log: Vec<LogLine>,
+    /// How far the running simulation has come.
+    progress: Option<String>,
     /// Transient status message (for example a refused Run).
     pub status_message: Option<String>,
     /// The open dialog, if any.
@@ -129,6 +138,9 @@ impl RigelApp {
             last_success: None,
             last_output: None,
             run_state: RunState::Idle,
+            bottom: BottomPanel::default(),
+            live_log: Vec::new(),
+            progress: None,
             status_message: None,
             dialog: None,
             param_dialog: None,
@@ -220,6 +232,11 @@ impl RigelApp {
         if let Some(m) = &self.status_message {
             return m.clone();
         }
+        self.run_text()
+    }
+
+    /// What became of the current or last run.
+    fn run_text(&self) -> String {
         match &self.run_state {
             RunState::Idle => "Ready".to_owned(),
             RunState::Running => "Simulation running…".to_owned(),
@@ -297,6 +314,8 @@ impl RigelApp {
             .resizable(false)
             .default_size(190.0)
             .show(ui, |ui| component_bar::show(ui, &mut self.canvas));
+        // After the component bar, which keeps the whole height of the window.
+        commands.extend(self.show_bottom_panel(ui));
         {
             let results = self.last_success.as_ref().and_then(|o| o.results.as_ref());
             let plot = &mut self.plot;
@@ -345,6 +364,10 @@ impl RigelApp {
             };
         }
 
+        if !commands.is_empty() {
+            // What this frame has drawn may be out of date after them.
+            ctx.request_repaint();
+        }
         for command in commands {
             self.execute(&ctx, command);
         }
@@ -374,6 +397,44 @@ impl RigelApp {
         self.show_dialog(&ctx);
     }
 
+    fn show_bottom_panel(&mut self, ui: &mut Ui) -> Vec<Command> {
+        let mark = match self.run_state {
+            RunState::Idle => Mark::Idle,
+            RunState::Running => Mark::Running,
+            RunState::Succeeded => Mark::Succeeded,
+            RunState::Failed(_) => Mark::Failed,
+            RunState::Stopped => Mark::Stopped,
+        };
+        let status = match self.run_state {
+            RunState::Idle => "No simulation has run yet".to_owned(),
+            _ => self.run_text(),
+        };
+        let lines = if self.run.is_some() {
+            &self.live_log
+        } else {
+            self.last_output.as_ref().map_or(&[][..], |o| &o.log)
+        };
+        let report = RunReport {
+            mark,
+            status: &status,
+            progress: self.progress.as_deref(),
+            lines,
+        };
+        bottom_panel::show(ui, &mut self.settings, &mut self.bottom, report)
+    }
+
+    /// Opens the bottom panel on the Simulation tab.
+    fn open_simulation_tab(&mut self) {
+        self.settings.bottom_open = true;
+        self.bottom.tab = BottomTab::Simulation;
+    }
+
+    /// Records that a run could not be started: nothing of an earlier log stays under it.
+    fn start_failed(&mut self, reason: String) {
+        self.last_output = None;
+        self.run_state = RunState::Failed(reason);
+    }
+
     fn handle_close_request(&mut self, ctx: &egui::Context) {
         let requested = ctx.input(|i| i.viewport().close_requested());
         if requested && self.doc.is_dirty() && !self.exit_confirmed {
@@ -387,7 +448,12 @@ impl RigelApp {
             return;
         };
         match handle.poll() {
-            RunStatus::Running => ctx.request_repaint_after(Duration::from_millis(50)),
+            RunStatus::Running => {
+                let update = handle.read_output();
+                self.live_log.extend(update.lines);
+                self.progress = update.progress;
+                ctx.request_repaint_after(Duration::from_millis(50));
+            }
             RunStatus::Succeeded(mut out) => {
                 // Dropping the handle gives up its share of the output, which can then be
                 // changed without copying it.
@@ -419,15 +485,22 @@ impl RigelApp {
                 self.run = None;
                 self.last_output = Some(out);
                 self.run_state = RunState::Failed(err.to_string());
-                if self.dialog.is_none() {
-                    self.dialog = Some(Dialog::Log);
-                }
+                self.open_simulation_tab();
             }
             RunStatus::Stopped(out) => {
                 self.run = None;
                 self.last_output = Some(out);
                 self.run_state = RunState::Stopped;
             }
+        }
+        self.drop_live_output();
+    }
+
+    /// Forgets what was read from a run that is over; its output holds the complete log.
+    fn drop_live_output(&mut self) {
+        if self.run.is_none() {
+            self.live_log = Vec::new();
+            self.progress = None;
         }
     }
 
@@ -490,7 +563,7 @@ impl RigelApp {
                     generate_lenient(&self.doc.schematic).text(),
                 ));
             }
-            Command::ShowLog => self.dialog = Some(Dialog::Log),
+            Command::ShowLog => self.open_simulation_tab(),
             Command::TogglePlot => self.settings.plot_visible = !self.settings.plot_visible,
             Command::Dock(side) => {
                 self.settings.dock_side = side;
@@ -644,9 +717,11 @@ impl RigelApp {
     }
 
     fn start_run(&mut self) {
+        self.open_simulation_tab();
         let netlist = match generate(&self.doc.schematic) {
             Ok(n) => n,
             Err(e) => {
+                self.start_failed(e.to_string());
                 self.dialog = Some(Dialog::Error {
                     title: "Cannot generate the netlist".to_owned(),
                     message: e.to_string(),
@@ -670,10 +745,13 @@ impl RigelApp {
         match self.simulator.start(request) {
             Ok(handle) => {
                 self.run = Some(handle);
+                self.live_log = Vec::new();
+                self.progress = None;
+                self.last_output = None;
                 self.run_state = RunState::Running;
             }
             Err(e) => {
-                self.run_state = RunState::Failed(e.to_string());
+                self.start_failed(e.to_string());
                 self.dialog = Some(Dialog::Error {
                     title: "Cannot run ngspice".to_owned(),
                     message: e.to_string(),
@@ -686,8 +764,7 @@ impl RigelApp {
         let Some(dialog) = self.dialog.as_mut() else {
             return;
         };
-        let log = self.last_output.as_deref();
-        let outcome = dialogs::show(ctx, dialog, log, self.file_dialogs.as_mut());
+        let outcome = dialogs::show(ctx, dialog, self.file_dialogs.as_mut());
         match outcome {
             DialogOutcome::Open => {}
             DialogOutcome::Close => self.dialog = None,

@@ -7,7 +7,7 @@
 //! directory (see `startup.rs`). The integration follows the role of
 //! `../qucs_s/qucs/extsimkernels/ngspice.cpp` (batch run plus raw output) re-expressed in Rust.
 
-use std::io::{BufRead, BufReader, Read};
+use std::io::{ErrorKind, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -17,7 +17,9 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use super::rawfile::read_raw;
 use super::startup::{self, UserDirs};
-use super::{LogLine, RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator, Stream};
+use super::{
+    LogLine, LogUpdate, RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator, Stream,
+};
 
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
 const RAW_NAME: &str = "result.raw";
@@ -216,7 +218,7 @@ impl NgspiceSimulator {
             }
         };
 
-        let log: Arc<Mutex<Vec<LogLine>>> = Arc::new(Mutex::new(Vec::new()));
+        let log: Arc<Mutex<Output>> = Arc::default();
         let readers = [
             child
                 .stdout
@@ -230,6 +232,7 @@ impl NgspiceSimulator {
         let status = Arc::new(Mutex::new(RunStatus::Running));
         let cancel = Arc::new(AtomicBool::new(false));
         let pid = child.id();
+        let output = Arc::clone(&log);
         let supervisor = {
             let status = Arc::clone(&status);
             let cancel = Arc::clone(&cancel);
@@ -243,25 +246,112 @@ impl NgspiceSimulator {
             status,
             cancel,
             pid,
+            output,
+            read: 0,
             _supervisor: supervisor,
         })
     }
 }
 
+/// What the child has printed so far.
+#[derive(Default)]
+struct Output {
+    lines: Vec<LogLine>,
+    progress: Option<String>,
+}
+
+/// A piece of a stream.
+#[derive(Debug, PartialEq, Eq)]
+enum Segment {
+    /// A finished line.
+    Line(String),
+    /// Text ended by a lone carriage return, which the next such text overwrites on a terminal.
+    /// ngspice reports how far an analysis has come in this way.
+    Progress(String),
+}
+
+/// Splits a stream, read in pieces, into lines and progress texts.
+#[derive(Default)]
+struct Splitter {
+    text: Vec<u8>,
+    /// The last byte was a carriage return: the next one tells what it ended.
+    carriage: bool,
+}
+
+impl Splitter {
+    fn feed(&mut self, bytes: &[u8], out: &mut Vec<Segment>) {
+        for &byte in bytes {
+            if byte == b'\n' {
+                out.push(Segment::Line(self.take()));
+                self.carriage = false;
+                continue;
+            }
+            if self.carriage {
+                let text = self.take();
+                if !text.trim().is_empty() {
+                    out.push(Segment::Progress(text));
+                }
+                self.carriage = false;
+            }
+            if byte == b'\r' {
+                self.carriage = true;
+            } else {
+                self.text.push(byte);
+            }
+        }
+    }
+
+    /// The text before a carriage return that nothing has followed yet, so that progress shows
+    /// without waiting for the next update.
+    fn waiting_progress(&self) -> Option<String> {
+        let text = String::from_utf8_lossy(&self.text);
+        (self.carriage && !text.trim().is_empty()).then(|| text.into_owned())
+    }
+
+    /// The last line of a stream that ended without a newline. Progress is not a line.
+    fn finish(mut self) -> Option<String> {
+        (!self.carriage && !self.text.is_empty()).then(|| self.take())
+    }
+
+    fn take(&mut self) -> String {
+        let text = String::from_utf8_lossy(&self.text).into_owned();
+        self.text.clear();
+        text
+    }
+}
+
 fn spawn_reader(
-    source: impl Read + Send + 'static,
+    mut source: impl Read + Send + 'static,
     stream: Stream,
-    log: Arc<Mutex<Vec<LogLine>>>,
+    log: Arc<Mutex<Output>>,
 ) -> JoinHandle<()> {
     thread::spawn(move || {
-        let reader = BufReader::new(source);
-        for line in reader.split(b'\n') {
-            let Ok(bytes) = line else { break };
-            let text = String::from_utf8_lossy(&bytes)
-                .trim_end_matches('\r')
-                .to_owned();
+        let mut splitter = Splitter::default();
+        let mut buffer = [0; 8192];
+        let mut segments = Vec::new();
+        loop {
+            let read = match source.read(&mut buffer) {
+                Ok(0) => break,
+                Ok(read) => read,
+                Err(e) if e.kind() == ErrorKind::Interrupted => continue,
+                Err(_) => break,
+            };
+            splitter.feed(&buffer[..read], &mut segments);
+            let mut output = log.lock().unwrap_or_else(PoisonError::into_inner);
+            for segment in segments.drain(..) {
+                match segment {
+                    Segment::Line(text) => output.lines.push(LogLine { stream, text }),
+                    Segment::Progress(text) => output.progress = Some(text.trim().to_owned()),
+                }
+            }
+            if let Some(text) = splitter.waiting_progress() {
+                output.progress = Some(text.trim().to_owned());
+            }
+        }
+        if let Some(text) = splitter.finish() {
             log.lock()
                 .unwrap_or_else(PoisonError::into_inner)
+                .lines
                 .push(LogLine { stream, text });
         }
     })
@@ -271,7 +361,7 @@ fn spawn_reader(
 fn supervise(
     mut child: Child,
     readers: [Option<JoinHandle<()>>; 2],
-    log: Arc<Mutex<Vec<LogLine>>>,
+    log: Arc<Mutex<Output>>,
     status: Arc<Mutex<RunStatus>>,
     cancel: Arc<AtomicBool>,
     run_dir: PathBuf,
@@ -295,7 +385,7 @@ fn supervise(
     for reader in readers.into_iter().flatten() {
         let _ = reader.join();
     }
-    let lines = std::mem::take(&mut *log.lock().unwrap_or_else(PoisonError::into_inner));
+    let lines = std::mem::take(&mut log.lock().unwrap_or_else(PoisonError::into_inner).lines);
     let final_status = if stopped {
         RunStatus::Stopped(Arc::new(RunOutput {
             log: lines,
@@ -340,6 +430,9 @@ pub struct NgspiceRun {
     status: Arc<Mutex<RunStatus>>,
     cancel: Arc<AtomicBool>,
     pid: u32,
+    output: Arc<Mutex<Output>>,
+    /// The number of lines already given by `read_output`.
+    read: usize,
     _supervisor: JoinHandle<()>,
 }
 
@@ -361,6 +454,17 @@ impl RunHandle for NgspiceRun {
     fn cancel(&mut self) {
         self.cancel.store(true, Ordering::SeqCst);
     }
+
+    fn read_output(&mut self) -> LogUpdate {
+        let output = self.output.lock().unwrap_or_else(PoisonError::into_inner);
+        // Empty once the supervisor has moved the lines into the final output.
+        let lines = output.lines.get(self.read..).unwrap_or_default().to_vec();
+        self.read += lines.len();
+        LogUpdate {
+            lines,
+            progress: output.progress.clone(),
+        }
+    }
 }
 
 impl Drop for NgspiceRun {
@@ -374,6 +478,59 @@ impl Drop for NgspiceRun {
 mod tests {
     use super::*;
     use crate::sim::RawError;
+
+    fn split(pieces: &[&[u8]]) -> (Vec<Segment>, Option<String>) {
+        let mut splitter = Splitter::default();
+        let mut out = Vec::new();
+        for piece in pieces {
+            splitter.feed(piece, &mut out);
+        }
+        (out, splitter.finish())
+    }
+
+    fn text_line(text: &str) -> Segment {
+        Segment::Line(text.to_owned())
+    }
+
+    #[test]
+    fn newlines_end_lines_even_across_reads() {
+        let (out, rest) = split(&[b"a\nb\r", b"\n\nlast"]);
+        assert_eq!(out, [text_line("a"), text_line("b"), text_line("")]);
+        assert_eq!(rest.as_deref(), Some("last"));
+    }
+
+    #[test]
+    fn a_lone_carriage_return_ends_progress_not_a_line() {
+        let (out, rest) = split(&[b" value : 1\r value : 2\rError: x\n"]);
+        assert_eq!(
+            out,
+            [
+                Segment::Progress(" value : 1".into()),
+                Segment::Progress(" value : 2".into()),
+                text_line("Error: x"),
+            ]
+        );
+        assert_eq!(rest, None);
+        let Some(Segment::Line(text)) = out.last() else {
+            panic!("a line")
+        };
+        assert!(line(text).is_error());
+    }
+
+    #[test]
+    fn progress_shows_before_anything_follows_it() {
+        let mut splitter = Splitter::default();
+        let mut out = Vec::new();
+        splitter.feed(b" value : 3\r", &mut out);
+        assert!(out.is_empty());
+        assert_eq!(splitter.waiting_progress().as_deref(), Some(" value : 3"));
+        assert_eq!(splitter.finish(), None);
+    }
+
+    #[test]
+    fn invalid_utf8_is_replaced() {
+        assert_eq!(split(&[b"a\xffb\n"]).0, [text_line("a\u{fffd}b")]);
+    }
 
     #[test]
     fn plain_netlist_gets_a_control_section_before_end() {

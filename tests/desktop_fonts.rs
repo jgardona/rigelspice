@@ -213,7 +213,7 @@ fn the_application_is_drawn_at_the_injected_sizes() {
 
 #[test]
 fn dialogs_stay_inside_the_window_at_the_smallest_and_largest_sizes() {
-    let dialogs: [(Dialog, &[&str]); 5] = [
+    let dialogs: [(Dialog, &[&str]); 4] = [
         (
             Dialog::Unsaved(PendingAction::New),
             &["Save", "Discard", "Cancel"],
@@ -227,7 +227,6 @@ fn dialogs_stay_inside_the_window_at_the_smallest_and_largest_sizes() {
             &["OK"],
         ),
         (Dialog::Netlist(".end\n".repeat(80)), &["Copy", "Close"]),
-        (Dialog::Log, &["Close"]),
     ];
     for size in [8.0, 32.0] {
         for (width, height) in [(1280.0, 820.0), (640.0, 420.0)] {

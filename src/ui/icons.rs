@@ -200,6 +200,75 @@ fn painting(painter: &Painter, rect: Rect, tool: PaintingTool, stroke: Stroke) {
     }
 }
 
+/// The icons of the bottom panel (feature 020).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Glyph {
+    /// Simulate.
+    Gear,
+    /// Stop, and a stopped run.
+    Square,
+    /// A running simulation.
+    Busy,
+    /// A successful run.
+    Check,
+    /// A failed run.
+    Cross,
+    /// Retract.
+    ChevronDown,
+    /// Expand.
+    ChevronUp,
+}
+
+/// Draws `glyph` inside `rect`. They are drawn rather than written, so that they do not depend
+/// on the installed fonts.
+pub fn glyph(painter: &Painter, rect: Rect, glyph: Glyph, color: Color32) {
+    let stroke = Stroke::new(STROKE_WIDTH, color);
+    let side = rect.width().min(rect.height());
+    match glyph {
+        Glyph::Gear => {
+            painter.circle_stroke(rect.center(), 0.27 * side, Stroke::new(0.14 * side, color));
+            for tooth in 0..8u8 {
+                let angle = f32::from(tooth) * std::f32::consts::TAU / 8.0;
+                let out = vec2(angle.cos(), angle.sin()) * side;
+                let ends = [rect.center() + out * 0.3, rect.center() + out * 0.47];
+                painter.line_segment(ends, Stroke::new(0.15 * side, color));
+            }
+        }
+        Glyph::Square => {
+            let square = Rect::from_center_size(rect.center(), vec2(0.62, 0.62) * side);
+            painter.rect_filled(square, 1.0, color);
+        }
+        Glyph::Busy => {
+            for x in [-0.3, 0.0, 0.3] {
+                painter.circle_filled(rect.center() + vec2(x, 0.0) * side, 0.09 * side, color);
+            }
+        }
+        Glyph::Check => line(
+            painter,
+            rect,
+            &[(-0.35, 0.02), (-0.1, 0.27), (0.35, -0.25)],
+            Stroke::new(2.0 * STROKE_WIDTH, color),
+        ),
+        Glyph::Cross => {
+            let stroke = Stroke::new(2.0 * STROKE_WIDTH, color);
+            line(painter, rect, &[(-0.27, -0.27), (0.27, 0.27)], stroke);
+            line(painter, rect, &[(-0.27, 0.27), (0.27, -0.27)], stroke);
+        }
+        Glyph::ChevronDown => line(
+            painter,
+            rect,
+            &[(-0.25, -0.12), (0.0, 0.13), (0.25, -0.12)],
+            stroke,
+        ),
+        Glyph::ChevronUp => line(
+            painter,
+            rect,
+            &[(-0.25, 0.12), (0.0, -0.13), (0.25, 0.12)],
+            stroke,
+        ),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

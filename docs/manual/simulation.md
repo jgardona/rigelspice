@@ -4,9 +4,10 @@
 
 ## Running
 
-Press `F5` or choose **Simulation → Run**. RigelSpice writes the netlist to a temporary folder and
-runs ngspice on it. The status bar says whether the simulation is running, succeeded or failed.
-`Shift+F5` (**Simulation → Stop**) stops it at any time.
+Press **Simulate** in the [bottom panel](#the-bottom-panel), press `F5`, or choose
+**Simulation → Run**. RigelSpice writes the netlist to a temporary folder and runs ngspice on it.
+The panel and the status bar say whether the simulation is running, succeeded or failed. **Stop**,
+`Shift+F5` or **Simulation → Stop** stops it at any time.
 
 You can keep working while it runs; one simulation runs at a time.
 
@@ -38,12 +39,32 @@ Nodes you did not label get names such as `n001`. The
 [plot pane](plot-pane.md#which-signals-are-listed) does not show their voltages; the output log,
 which is ngspice's own text, may name them.
 
+## The bottom panel
+
+The panel under the schematic has two tabs. **Simulation** holds, from top to bottom:
+
+- **Simulate** and **Stop**. Only the one that can be used is enabled.
+- The status of the current or last run, with a mark, and the reason of a failure. While ngspice
+  reports how far an analysis has come, its latest report is shown here.
+- The [output log](#the-output-log).
+
+**Compiler** is not available yet.
+
+To give the schematic more room, click the arrow at the right of the tabs, or the tab you are
+looking at. Only the tabs remain; click one to bring the panel back. Drag the upper edge to change
+its height. RigelSpice remembers both the next time it starts. Starting a simulation opens the
+panel.
+
 ## The output log
 
-**Simulation → Show Output Log** shows what ngspice wrote during the last run. Errors are in red
-and warnings in orange. When a run fails, the log opens by itself.
+The log shows what ngspice writes, as it writes it, and follows the newest line unless you scroll
+up. Errors are in red and warnings in orange. It is replaced when the next run starts.
+**Simulation → Show Output Log** opens the panel on it.
 
-![The ngspice output log after a successful run](images/output-log.png)
+Dragging selects the text on screen. To copy everything, right-click the log and choose
+**Copy log**.
+
+![The bottom panel after a successful run, with the Simulate and Stop buttons, the status and the output of ngspice](images/output-log.png)
 
 If ngspice cannot be started at all, a dialog says why; see
 [troubleshooting](troubleshooting.md).

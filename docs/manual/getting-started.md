@@ -55,7 +55,7 @@ The settings are kept for the next time.
 ## Try an example
 
 The [examples](examples/) folder holds ready circuits. Choose **File → Open…**, pick one and press
-`F5`.
+`F5` or **Simulate**.
 
 | File | Circuit |
 |------|---------|

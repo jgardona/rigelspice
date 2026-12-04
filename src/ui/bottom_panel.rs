@@ -1,0 +1,281 @@
+//! The panel at the bottom of the window, with the Simulation and Compiler tabs (feature 020,
+//! contracts/bottom-panel.md). The layout follows the messages dock of Qucs-S
+//! (`../qucs_s/qucs/messagedock.cpp`); no code is taken from it.
+
+use eframe::egui::{
+    self, Align, Color32, Label, Layout, Panel, Response, RichText, ScrollArea, Sense, TextStyle,
+    Ui, WidgetInfo, accesskit::Role, vec2,
+};
+use rigelspice_core::sim::{LogLine, Stream};
+
+use super::dialogs::{ERROR, warning_color};
+use super::icons::{self, Glyph};
+use super::menu::Command;
+use crate::settings::Settings;
+
+/// The least height of the open panel, in points.
+pub const MIN_HEIGHT: f32 = 120.0;
+
+/// The largest share of the free height that the open panel takes.
+pub const MAX_SHARE: f32 = 0.6;
+
+/// The height that the open panel leaves above it, as far as its own least height allows, in
+/// points.
+pub const ROOM_ABOVE: f32 = 260.0;
+
+/// The height that it leaves to the schematic beside a plot pane above or below it, in points.
+const CANVAS_ROOM: f32 = 120.0;
+
+/// The side of an icon, in points.
+const ICON: f32 = 16.0;
+
+/// A tab of the panel.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum BottomTab {
+    /// Buttons, status and log of the simulation.
+    #[default]
+    Simulation,
+    /// Not available yet.
+    Compiler,
+}
+
+impl BottomTab {
+    const ALL: [Self; 2] = [Self::Simulation, Self::Compiler];
+
+    fn label(self) -> &'static str {
+        match self {
+            Self::Simulation => "Simulation",
+            Self::Compiler => "Compiler",
+        }
+    }
+}
+
+/// State of the panel that is not persisted.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct BottomPanel {
+    /// The selected tab.
+    pub tab: BottomTab,
+}
+
+/// The state of the current or last run, as the status line marks it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Mark {
+    /// No simulation yet.
+    Idle,
+    /// A simulation is running.
+    Running,
+    /// It succeeded.
+    Succeeded,
+    /// It failed.
+    Failed,
+    /// The user stopped it.
+    Stopped,
+}
+
+/// What the Simulation tab shows.
+#[derive(Clone, Copy, Debug)]
+pub struct RunReport<'a> {
+    /// The state of the run.
+    pub mark: Mark,
+    /// The text of the status line.
+    pub status: &'a str,
+    /// How far a running simulation has come.
+    pub progress: Option<&'a str>,
+    /// The log of the current or last run.
+    pub lines: &'a [LogLine],
+}
+
+/// Draws the panel and returns the commands of its buttons. Must be called after the panels it
+/// does not extend under, and before those above it.
+pub fn show(
+    ui: &mut Ui,
+    settings: &mut Settings,
+    state: &mut BottomPanel,
+    report: RunReport<'_>,
+) -> Vec<Command> {
+    let mut commands = Vec::new();
+    if !settings.bottom_open {
+        // Its own id, so that the open panel keeps its size.
+        Panel::bottom("bottom_panel_tabs")
+            .resizable(false)
+            .show(ui, |ui| tab_strip(ui, settings, state));
+        return commands;
+    }
+    let free = ui.available_height();
+    // A plot pane above or below the schematic takes height too: the panel gives way to it.
+    let above = if settings.plot_visible && settings.dock_side.is_horizontal() {
+        ROOM_ABOVE.max(settings.plot_size + CANVAS_ROOM)
+    } else {
+        ROOM_ABOVE
+    };
+    let most = (free * MAX_SHARE).min(free - above).max(MIN_HEIGHT);
+    let response = Panel::bottom("bottom_panel")
+        .resizable(true)
+        .default_size(settings.bottom_height.clamp(MIN_HEIGHT, most))
+        .size_range(MIN_HEIGHT..=most)
+        .show(ui, |ui| {
+            Panel::bottom("bottom_panel_open_tabs")
+                .resizable(false)
+                .show(ui, |ui| tab_strip(ui, settings, state));
+            match state.tab {
+                BottomTab::Simulation => simulation(ui, report, &mut commands),
+                BottomTab::Compiler => {
+                    ui.label("The compiler is not available yet.");
+                }
+            }
+            // The panel keeps its height whatever the tab holds.
+            ui.allocate_space(ui.available_size());
+        });
+    settings.bottom_height = response.response.rect.height();
+    commands
+}
+
+fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel) {
+    ui.horizontal(|ui| {
+        for tab in BottomTab::ALL {
+            let selected = state.tab == tab;
+            if ui.selectable_label(selected, tab.label()).clicked() {
+                // A click on the tab already shown retracts the panel.
+                settings.bottom_open = !(selected && settings.bottom_open);
+                state.tab = tab;
+            }
+        }
+        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+            let (glyph, label) = if settings.bottom_open {
+                (Glyph::ChevronDown, "Retract panel")
+            } else {
+                (Glyph::ChevronUp, "Expand panel")
+            };
+            if icon_button(ui, glyph, label, false).clicked() {
+                settings.bottom_open = !settings.bottom_open;
+            }
+        });
+    });
+}
+
+/// A button with an icon and, when `with_text`, its label beside it. The label is always its
+/// accessible name.
+fn icon_button(ui: &mut Ui, glyph: Glyph, label: &str, with_text: bool) -> Response {
+    let padding = ui.spacing().button_padding;
+    let font = TextStyle::Button.resolve(ui.style());
+    let galley = with_text.then(|| {
+        ui.painter()
+            .layout_no_wrap(label.to_owned(), font, Color32::PLACEHOLDER)
+    });
+    let gap = ui.spacing().icon_spacing;
+    let text = galley.as_ref().map_or(vec2(0.0, 0.0), |g| g.size());
+    let width = ICON + galley.as_ref().map_or(0.0, |_| gap + text.x);
+    let size = vec2(width, ICON.max(text.y)) + 2.0 * padding;
+    let (rect, response) = ui.allocate_exact_size(size, Sense::click());
+    let enabled = ui.is_enabled();
+    response.widget_info(|| WidgetInfo::labeled(Role::Button, enabled, label));
+    let visuals = *ui.style().interact(&response);
+    if response.hovered() || response.has_focus() {
+        ui.painter()
+            .rect_filled(rect, visuals.corner_radius, visuals.weak_bg_fill);
+    }
+    let color = visuals.text_color();
+    let icon = egui::Rect::from_min_size(
+        egui::pos2(rect.left() + padding.x, rect.center().y - ICON / 2.0),
+        vec2(ICON, ICON),
+    );
+    icons::glyph(ui.painter(), icon, glyph, color);
+    if let Some(galley) = galley {
+        let at = egui::pos2(icon.right() + gap, rect.center().y - text.y / 2.0);
+        ui.painter().galley(at, galley, color);
+    }
+    response
+}
+
+fn simulation(ui: &mut Ui, report: RunReport<'_>, commands: &mut Vec<Command>) {
+    let running = report.mark == Mark::Running;
+    ui.horizontal(|ui| {
+        for (glyph, label, command, enabled) in [
+            (Glyph::Gear, "Simulate", Command::Run, !running),
+            (Glyph::Square, "Stop", Command::Stop, running),
+        ] {
+            let clicked = ui
+                .add_enabled_ui(enabled, |ui| icon_button(ui, glyph, label, true).clicked())
+                .inner;
+            if clicked {
+                commands.push(command);
+            }
+        }
+    });
+    ui.separator();
+    status_line(ui, report);
+    ui.separator();
+    log(ui, report.lines);
+}
+
+fn status_line(ui: &mut Ui, report: RunReport<'_>) {
+    ui.horizontal(|ui| {
+        let dark = ui.visuals().dark_mode;
+        let mark = match report.mark {
+            Mark::Idle => None,
+            Mark::Running => Some((Glyph::Busy, ui.visuals().text_color())),
+            Mark::Succeeded => Some((Glyph::Check, success_color(dark))),
+            Mark::Failed => Some((Glyph::Cross, ERROR)),
+            Mark::Stopped => Some((Glyph::Square, warning_color(dark))),
+        };
+        if let Some((glyph, color)) = mark {
+            let (rect, _) = ui.allocate_exact_size(vec2(ICON, ICON), Sense::hover());
+            icons::glyph(ui.painter(), rect, glyph, color);
+        }
+        let status = ui.add(Label::new(report.status).truncate());
+        if report.mark == Mark::Failed {
+            status.on_hover_text(report.status);
+        }
+        if let Some(progress) = report.progress {
+            ui.add(Label::new(RichText::new(progress).monospace()).truncate());
+        }
+    });
+}
+
+fn success_color(dark_mode: bool) -> Color32 {
+    if dark_mode {
+        Color32::from_rgb(90, 200, 90)
+    } else {
+        Color32::from_rgb(20, 120, 40)
+    }
+}
+
+/// The lines that the simulator printed, errors and warnings in color. Only the rows on screen
+/// are laid out, so that a very long log stays fluid.
+fn log(ui: &mut Ui, lines: &[LogLine]) {
+    let row = ui.text_style_height(&TextStyle::Monospace);
+    ScrollArea::both()
+        .id_salt("simulation_log")
+        // So that the panel can be as low as its own minimum.
+        .min_scrolled_height(0.0)
+        .auto_shrink(false)
+        .stick_to_bottom(true)
+        .show_rows(ui, row, lines.len(), |ui, range| {
+            // Behind the rows, so that the menu also opens beside the text.
+            let area = ui.interact(
+                ui.clip_rect(),
+                ui.scope_id().with("simulation_log_area"),
+                Sense::click(),
+            );
+            area.context_menu(|ui| copy_log(ui, lines));
+            for line in &lines[range] {
+                let mut text = RichText::new(&line.text).monospace();
+                if line.is_error() {
+                    text = text.color(ERROR).strong();
+                } else if line.stream == Stream::Stderr {
+                    text = text.color(warning_color(ui.visuals().dark_mode));
+                }
+                ui.add(Label::new(text).extend())
+                    .context_menu(|ui| copy_log(ui, lines));
+            }
+        });
+}
+
+/// Selecting reaches only the rows on screen, so the whole log is copied from a menu.
+fn copy_log(ui: &mut Ui, lines: &[LogLine]) {
+    if ui.button("Copy log").clicked() {
+        let all: Vec<&str> = lines.iter().map(|l| l.text.as_str()).collect();
+        ui.ctx().copy_text(all.join("\n"));
+        ui.close();
+    }
+}

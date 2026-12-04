@@ -231,14 +231,20 @@ fn the_signal_list_opens_inside_the_smallest_window() {
     }
 }
 
+/// The lowest widget with this text: the status bar, which the bottom panel can repeat.
+fn lowest_text(f: &Fixture, text: &str) -> eframe::egui::Rect {
+    f.harness
+        .query_all_by_label(text)
+        .map(|node| node.rect())
+        .max_by(|a, b| a.top().total_cmp(&b.top()))
+        .expect("the status")
+}
+
 #[test]
 fn header_status_and_component_panel_fit_the_default_window() {
     let f = plotting(1280.0, 820.0, DockSide::Top);
     let mut rects = header_rects(&f);
-    rects.push((
-        "status",
-        f.harness.get_by_label("Simulation succeeded").rect(),
-    ));
+    rects.push(("status", lowest_text(&f, "Simulation succeeded")));
     for (name, rect) in &rects {
         assert_inside(window_rect(&f), *rect, name);
     }
@@ -279,7 +285,7 @@ fn every_menu_entry_is_inside_the_smallest_window() {
     ];
     for (menu, entries) in menus {
         let mut f = fixture_with_size(640.0, 420.0);
-        f.harness.get_by_label(menu).click();
+        common::open_menu(&f, menu);
         f.frames(4);
         for entry in entries {
             let rect = f.harness.get_by_label_contains(entry).rect();
@@ -415,7 +421,7 @@ fn the_stored_choice_applies_from_the_start() {
     ] {
         let f = fixture_with_settings(Settings {
             theme: choice,
-            ..Settings::default()
+            ..common::settings()
         });
         assert_eq!(theme_in_use(&f), theme);
     }
@@ -454,7 +460,7 @@ fn on_desktop(preference: Option<Theme>, choice: ThemeChoice) -> (Fixture, FakeD
     desktop.prefers(preference);
     let settings = Settings {
         theme: choice,
-        ..Settings::default()
+        ..common::settings()
     };
     let sim = FakeSimulator::default();
     let dialogs = FakeDialogs::default();
@@ -536,7 +542,7 @@ const THEMES: [(Theme, ThemeChoice); 2] = [
 fn themed(choice: ThemeChoice) -> Fixture {
     fixture_with_settings(Settings {
         theme: choice,
-        ..Settings::default()
+        ..common::settings()
     })
 }
 

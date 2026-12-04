@@ -3,8 +3,6 @@
 
 mod common;
 
-use std::sync::Arc;
-
 use common::{
     Fixture, assert_60_fps, assert_inside, choose_compat_mode, compat_list, dialog_rect,
     draw_labeled, drawn_texts, fixture, fixture_with_settings, fixture_with_size, frame_time,
@@ -23,7 +21,7 @@ use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::netlist::ImportReport;
 use rigelspice_core::schematic::edit::place_component;
 use rigelspice_core::schematic::{ComponentKind, NodeName};
-use rigelspice_core::sim::{CompatMode, LogLine, RunOutput, Stream};
+use rigelspice_core::sim::CompatMode;
 
 /// The default and the smallest window.
 fn windows() -> [Fixture; 2] {
@@ -292,18 +290,6 @@ fn the_dialogs_with_full_width_fields_keep_their_greatest_width() {
     assert!((math - (520.0 + 2.0 * PAD)).abs() <= 1.0, "{math}");
 }
 
-fn log_output(lines: usize) -> RunOutput {
-    RunOutput {
-        log: (0..lines)
-            .map(|i| LogLine {
-                stream: Stream::Stdout,
-                text: format!("line {i} {}", "-".repeat(200)),
-            })
-            .collect(),
-        ..RunOutput::default()
-    }
-}
-
 #[track_caller]
 fn check_reading(f: &Fixture, id: Id, title: &str, buttons: &[&str]) -> Rect {
     let window = window_rect(f);
@@ -328,17 +314,6 @@ fn the_netlist_view_uses_most_of_the_window_and_follows_it() {
         for mut f in windows() {
             let id = open(&mut f, Dialog::Netlist(netlist.clone()));
             check_reading(&f, id, "Netlist", &["Copy", "Close"]);
-        }
-    }
-}
-
-#[test]
-fn the_output_log_uses_most_of_the_window() {
-    for output in [None, Some(log_output(0)), Some(log_output(300))] {
-        for mut f in windows() {
-            f.app_mut().last_output = output.clone().map(Arc::new);
-            let id = open(&mut f, Dialog::Log);
-            check_reading(&f, id, "ngspice output", &["Close"]);
         }
     }
 }

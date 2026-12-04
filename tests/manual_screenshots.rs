@@ -104,7 +104,7 @@ fn app_sized(height: f32, settings: Settings) -> Fixture {
 }
 
 fn app() -> Fixture {
-    app_sized(HEIGHT, Settings::default())
+    app_sized(HEIGHT, common::settings())
 }
 
 /// The application with a tall plot pane.
@@ -113,7 +113,7 @@ fn plot_app() -> Fixture {
         HEIGHT,
         Settings {
             plot_size: PLOT,
-            ..Settings::default()
+            ..common::settings()
         },
     )
 }
@@ -125,9 +125,13 @@ fn show(f: &mut Fixture, schematic: Schematic) {
     settle(f);
 }
 
-/// Runs the simulation and waits for its results.
+/// Runs the simulation, waits for its results, and retracts the bottom panel that the run
+/// opened: its log names temporary files, which differ in every run.
 fn simulate(f: &mut Fixture) {
-    f.key(Key::F5, Modifiers::NONE);
+    // Retracted before any frame, so that the plot pane never shares the window with the panel.
+    f.app_mut().run_simulation();
+    f.app_mut().settings.bottom_open = false;
+    f.frames(1);
     let start = Instant::now();
     while f.app().is_running() {
         assert!(
@@ -422,7 +426,7 @@ fn editing_scenes() {
 #[test]
 fn component_scenes() {
     // Tall enough to show the whole panel without scrolling.
-    let mut f = app_sized(1000.0, Settings::default());
+    let mut f = app_sized(1000.0, common::settings());
     settle(&mut f);
     let mut panel = Rect::NOTHING;
     for group in PanelGroup::ALL {
@@ -625,7 +629,7 @@ fn annotated_filter() -> Schematic {
 #[test]
 fn painting_scenes() {
     // Tall enough to show the whole panel without scrolling.
-    let mut f = app_sized(800.0, Settings::default());
+    let mut f = app_sized(800.0, common::settings());
     show(&mut f, annotated_filter());
     capture(
         &mut f,
@@ -913,7 +917,7 @@ fn menu_scenes() {
     );
 
     // Taller than usual, so that the whole list opens below the dialog's controls.
-    let mut f = app_sized(1200.0, Settings::default());
+    let mut f = app_sized(1200.0, common::settings());
     open_settings(&mut f);
     open_compat_list(&mut f);
     let id = f.app().dialog.as_ref().expect("a dialog").area_id();
@@ -1009,20 +1013,44 @@ fn simulation_scenes() {
     let region = app_dialog(&f);
     capture(&mut f, "netlist-view", &["R1 in out 1k"], region);
 
-    let mut f = app();
+    let mut f = app_sized(
+        HEIGHT,
+        Settings {
+            bottom_height: 340.0,
+            ..Settings::default()
+        },
+    );
     show(&mut f, examples::rc_lowpass(Stage::Complete));
     simulate(&mut f);
-    f.app_mut()
-        .execute(&egui::Context::default(), Command::ShowLog);
+    // The run opened the plot pane; the picture is about the panel under the schematic.
+    f.app_mut().settings.plot_visible = false;
+    f.app_mut().settings.bottom_open = true;
+    f.app_mut().canvas.fit_request = true;
     settle(&mut f);
-    let region = app_dialog(&f);
-    capture(&mut f, "output-log", &["ngspice output", "Close"], region);
+    // The start of the log: its end names temporary files, which differ in every run.
+    let stop = f.harness.get_by_label("Stop").rect();
+    let over = stop.center() + vec2(0.0, 100.0);
+    f.harness.event(egui::Event::PointerMoved(over));
+    f.harness.event(egui::Event::MouseWheel {
+        unit: egui::MouseWheelUnit::Point,
+        delta: vec2(0.0, 100_000.0),
+        modifiers: Modifiers::NONE,
+        phase: egui::TouchPhase::Move,
+        source: egui::MouseWheelSource::Wheel,
+    });
+    f.frames(30);
+    capture(
+        &mut f,
+        "output-log",
+        &["Simulate", "Stop", "Simulation succeeded", "Compiler"],
+        Region::Window,
+    );
 
     let mut f = app_sized(
         HEIGHT,
         Settings {
             ngspice_path: Some(PathBuf::from("/opt/ngspice/bin/ngspice")),
-            ..Settings::default()
+            ..common::settings()
         },
     );
     show(&mut f, examples::rc_lowpass(Stage::Complete));
@@ -1174,7 +1202,7 @@ fn measurement_scenes() {
         HEIGHT,
         Settings {
             plot_size: 560.0,
-            ..Settings::default()
+            ..common::settings()
         },
     );
     show(&mut f, examples::rectifier());
@@ -1224,7 +1252,7 @@ fn example_circuit_scene() {
         HEIGHT,
         Settings {
             plot_size: 230.0,
-            ..Settings::default()
+            ..common::settings()
         },
     );
     f.app_mut().open_path(&repo_path(
@@ -1407,7 +1435,7 @@ fn meter_scenes() {
             HEIGHT,
             Settings {
                 plot_size: 260.0,
-                ..Settings::default()
+                ..common::settings()
             },
         );
         show(&mut f, metered_divider(analysis, source));

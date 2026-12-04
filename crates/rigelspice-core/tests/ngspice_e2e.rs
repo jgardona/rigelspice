@@ -1673,3 +1673,36 @@ fn every_mode_names_the_signals_alike() {
         assert_eq!(names(mode), expected, "{mode:?}");
     }
 }
+
+#[test]
+fn a_running_simulation_gives_its_output_as_it_arrives() {
+    let netlist = "long\nV1 a 0 SIN(0 1 1k)\nR1 a 0 1k\n.tran 1n 10\n.end\n";
+    let mut handle = NgspiceSimulator::new()
+        .start(request(netlist))
+        .expect("start");
+    let start = Instant::now();
+    let mut lines = Vec::new();
+    let mut progress = std::collections::BTreeSet::new();
+    while progress.len() < 3 {
+        assert_eq!(handle.poll(), RunStatus::Running);
+        let update = handle.read_output();
+        lines.extend(update.lines);
+        progress.extend(update.progress);
+        assert!(start.elapsed() < Duration::from_secs(30), "{progress:?}");
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    assert!(!lines.is_empty());
+    handle.cancel();
+    let status = wait(handle.as_mut(), Duration::from_secs(10));
+    let log = &status.output().expect("output").log;
+    assert!(log.len() >= lines.len());
+    // Each line was given once: what was read is part of the complete log, without repeats.
+    for line in &lines {
+        let count = |all: &[LogLine]| all.iter().filter(|l| *l == line).count();
+        assert!(count(&lines) <= count(log), "{line:?}");
+    }
+    assert!(
+        !log.iter().any(|l| l.text.contains("Reference value")),
+        "{log:?}"
+    );
+}

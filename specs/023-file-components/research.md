@@ -64,6 +64,9 @@ chosen nodes. There is no separate `Ref` terminal as in `spicefile.cpp`: node `0
 circuit's ground. Analyses and `.control` blocks are dropped and listed; Qucs-S's `Sim` option and
 preprocessors are not ported.
 
+The first line of the chosen file is its title, as in SPICE, and is not copied unless it is blank,
+a comment, a directive or a continuation. Included files have no title.
+
 ## R7. Generic devices
 
 **Decision** (from `spicegeneric.cpp`): 1 to 64 pins; element letter A–Z; line

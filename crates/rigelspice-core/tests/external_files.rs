@@ -155,3 +155,34 @@ fn a_netlist_file_becomes_a_block_over_chosen_nodes() {
     assert!(file.block(&[]).is_err());
     assert!(file.block(&["0".to_owned()]).is_err());
 }
+
+#[test]
+fn the_title_of_a_netlist_file_is_not_part_of_the_block() {
+    let file = read("titled.cir");
+    assert_eq!(file.nodes(), ["in", "out", "ref"]);
+    let block = file.block(&file.nodes()).unwrap();
+    assert!(!block.lines().iter().any(|l| l.contains("untitled")));
+
+    // A title of several words that starts with an element letter offers no terminals.
+    let file = from(&[("a.lib", "My divider of two\r\nR1 in out 1k\r\n")]).unwrap();
+    assert_eq!(file.nodes(), ["in", "out"]);
+}
+
+#[test]
+fn only_a_title_line_is_left_out() {
+    // After a blank or comment line, an element is content.
+    for first in ["\n", "* title\n"] {
+        let file = from(&[("a.lib", &format!("{first}R1 in out 1k\n"))]).unwrap();
+        assert_eq!(file.nodes(), ["in", "out"], "{first:?}");
+    }
+    // A directive on the first line is kept.
+    let file = from(&[("a.lib", ".subckt cell a b\nR1 a b 1k\n.ends\n")]).unwrap();
+    assert_eq!(file.parts().unwrap().len(), 1);
+    // An included file has no title.
+    let file = from(&[
+        ("a.lib", "* top\n.include b.cir\n"),
+        ("b.cir", "R1 in out 1k\n"),
+    ])
+    .unwrap();
+    assert_eq!(file.nodes(), ["in", "out"]);
+}

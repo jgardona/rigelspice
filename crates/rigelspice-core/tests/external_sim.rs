@@ -252,6 +252,23 @@ mod ngspice {
         assert_eq!(definition("two_parts.lib", "series").pins().len(), 2);
     }
 
+    #[test]
+    fn a_block_from_a_file_with_a_title_simulates() {
+        let mut s = Schematic::new("t");
+        source(&mut s, "in", "1");
+        let mut block = NetlistBlock::default();
+        let file = read("titled.cir");
+        block.set_definition(std::sync::Arc::new(file.block(&file.nodes()).unwrap()));
+        place(
+            &mut s,
+            0,
+            ComponentParams::SpiceNetlist(block),
+            &["in", "out", "0"],
+        );
+        text(&mut s, ".op");
+        close(&run(&s, CompatMode::NotSet), "out", 0.5);
+    }
+
     /// FR-008: the saved file is complete by itself.
     #[test]
     fn a_saved_circuit_runs_with_ngspice_alone() {

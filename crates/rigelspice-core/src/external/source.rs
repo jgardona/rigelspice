@@ -170,6 +170,17 @@ fn logical(text: &str) -> Vec<String> {
     out
 }
 
+/// `text` without its title: the first line of a netlist, which SPICE never reads as an element.
+/// A first line that is blank, a comment, a directive or a continuation is kept, so that a model
+/// file which starts with its content loses nothing.
+fn without_title(text: &str) -> &str {
+    let (first, rest) = text.split_once('\n').unwrap_or((text, ""));
+    match first.trim_start().chars().next() {
+        None | Some('*' | '$' | ';' | '.' | '+') => text,
+        Some(_) => rest,
+    }
+}
+
 fn unquoted(word: &str) -> &str {
     word.trim_matches(['"', '\''])
 }
@@ -198,7 +209,13 @@ impl Expansion<'_> {
         if self.bytes > MAX_BYTES {
             return Err(ModelFileError::TooLarge(path.to_path_buf()));
         }
-        let lines = logical(&decode(path, bytes)?);
+        let text = decode(path, bytes)?;
+        // Only the file the user chose has a title; an included file is all content.
+        let lines = logical(if self.stack.is_empty() {
+            without_title(&text)
+        } else {
+            &text
+        });
         self.stack.push(key);
         let folder = path.parent().unwrap_or(Path::new(""));
         let mut open: Option<String> = None;

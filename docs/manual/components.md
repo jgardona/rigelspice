@@ -2,11 +2,11 @@
 
 [← Table of contents](README.md)
 
-The panel on the right holds every component and tool, in five groups, followed by the group of
-[paintings](paintings.md). Hover over an icon to see its name; click it, or drag a component onto
+The panel on the right holds every component and tool, in five groups, followed by the
+[file components](file-components.md) and the group of [paintings](paintings.md). Hover over an icon to see its name; click it, or drag a component onto
 the canvas.
 
-![The component panel with the groups Tools, Passives, Sources, Semiconductors, Controlled and Paintings](images/component-panel.png)
+![The component panel with the groups Tools, Passives, Sources, Semiconductors, Controlled, File components and Paintings](images/component-panel.png)
 
 **Tools**: **Select** (`Esc`) selects, moves and opens items. **Wire** (`W`) and **Node Label**
 (`L`) are described in [editing](editing.md) and **Text Block** in [text blocks](text-blocks.md).
@@ -105,3 +105,9 @@ and its bandwidth is unlimited. Choose **External** to take a real op-amp from t
 
 Other parts, such as transformers, JFETs, transmission lines and `.subckt` models of your own, are
 written as netlist lines in a text block.
+
+## File components
+
+**SPICE Library Device**, **SPICE Netlist File**, **SPICE Generic Device** and
+**XSPICE Generic Device** take their behavior from a file or from what you type. See
+[file components](file-components.md).

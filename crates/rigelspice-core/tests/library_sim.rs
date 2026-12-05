@@ -352,10 +352,16 @@ fn around(kind: ComponentKind, part: &Arc<LibraryPart>, circuit: &str) -> Schema
     let ends: Vec<_> = component
         .terminal_points()
         .into_iter()
-        .zip(component.params.terminals().iter().map(|t| t.name))
+        .zip(
+            component
+                .params
+                .terminals()
+                .iter()
+                .map(|t| t.name.to_string()),
+        )
         .collect();
     for (at, name) in ends {
-        label(&mut s, at, name);
+        label(&mut s, at, &name);
     }
     add_text_block(&mut s, point(0, 10), circuit, TextOrigin::User);
     s

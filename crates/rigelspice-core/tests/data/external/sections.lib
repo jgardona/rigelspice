@@ -1,0 +1,10 @@
+.lib typ
+.subckt cell a b
+R1 a b 1k
+.ends
+.endl typ
+.lib max
+.subckt cell a b
+R1 a b 4k
+.ends
+.endl max

@@ -40,6 +40,7 @@ use examples::{Stage, upright};
 use rigelspice::app::{RigelApp, RunState};
 use rigelspice::settings::{Settings, ThemeChoice};
 use rigelspice::ui::component_bar::PanelGroup;
+use rigelspice::ui::file_component_dialog::FileComponentDialog;
 use rigelspice::ui::menu::Command;
 use rigelspice::ui::painting::dialog::PaintingDialog;
 use rigelspice::ui::param_dialog::ParamDialog;
@@ -442,7 +443,13 @@ fn component_scenes() {
     capture(
         &mut f,
         "component-panel",
-        &["Passives", "Sources", "Semiconductors", "Controlled"],
+        &[
+            "Passives",
+            "Sources",
+            "Semiconductors",
+            "Controlled",
+            "File components",
+        ],
         Region::Part(part),
     );
 
@@ -1465,4 +1472,86 @@ fn first_of(f: &Fixture, kind: ComponentKind) -> GridPoint {
         .find(|c| c.kind() == kind)
         .expect("the component")
         .position
+}
+
+/// Feature 023: the popup of a library device, the gallery and the symbols on the canvas.
+#[test]
+fn file_component_scenes() {
+    let model = repo_path("docs/manual/examples/regulator-models.lib");
+    let mut f = app_sized(900.0, common::settings());
+    let mut schematic = Schematic::new("file components");
+    let at = GridPoint::new(10, 10);
+    let id = place_component(
+        &mut schematic,
+        ComponentKind::SpiceLibrary,
+        at,
+        Orientation::default(),
+    );
+    show(&mut f, schematic);
+    let ctx = f.harness.ctx.clone();
+    let folder = model.parent().expect("a folder");
+    let open = |f: &mut Fixture| {
+        let popup = FileComponentDialog::open(&f.app().doc.schematic, id, Some(folder), &ctx);
+        f.app_mut().file_component_dialog = popup;
+        settle(f);
+    };
+    open(&mut f);
+    f.dialogs
+        .model
+        .lock()
+        .expect("lock")
+        .push_back(model.clone());
+    let wait = |f: &mut Fixture| {
+        let start = Instant::now();
+        while f
+            .app()
+            .file_component_dialog
+            .as_ref()
+            .is_some_and(|d| d.is_reading())
+        {
+            assert!(start.elapsed() < Duration::from_secs(30), "file not read");
+            std::thread::sleep(Duration::from_millis(5));
+            f.frames(1);
+        }
+        settle(f);
+    };
+    // The popup keeps the path relative to the circuit's folder, here that of the examples.
+    click(&mut f, "Browse…");
+    wait(&mut f);
+    click(&mut f, "demo_regulator");
+    let popup = egui::Id::unique("file_component_dialog");
+    let region = dialog(&f, popup);
+    capture(
+        &mut f,
+        "library-device",
+        &["regulator-models.lib", "demo_regulator", "in, gnd, out"],
+        region,
+    );
+
+    click(&mut f, "Gallery…");
+    let region = dialog(&f, egui::Id::unique("symbol_gallery"));
+    capture(&mut f, "symbol-gallery", &["Symbol gallery"], region);
+    click(&mut f, "Close");
+    click(&mut f, "OK");
+
+    let mut schematic = f.app().doc.schematic.clone();
+    for (x, kind) in [
+        (24, ComponentKind::SpiceGeneric),
+        (38, ComponentKind::XspiceGeneric),
+    ] {
+        place_component(
+            &mut schematic,
+            kind,
+            GridPoint::new(x, 10),
+            Orientation::default(),
+        );
+    }
+    show(&mut f, schematic);
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(
+        &mut f,
+        "file-symbols",
+        &["demo_regulator", "generic_model"],
+        Region::Part(canvas),
+    );
 }

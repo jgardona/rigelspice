@@ -1,0 +1,3 @@
+.subckt inner x y
+R1 x y 2k
+.ends

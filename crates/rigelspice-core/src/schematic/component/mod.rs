@@ -4,6 +4,7 @@
 //! `../qucs_s/qucs/components/{resistor,capacitor,inductor,volt_dc,volt_ac,switch,ground}.cpp`;
 //! names and syntax follow the ngspice manual.
 
+use std::borrow::Cow;
 use std::sync::Arc;
 
 use crate::geometry::GridPoint;
@@ -75,11 +76,19 @@ pub enum ComponentKind {
     Voltmeter,
     /// Ammeter (`AM`): reads the current from its first pin to its second.
     Ammeter,
+    /// SPICE library device (`X`): a part of a model file.
+    SpiceLibrary,
+    /// SPICE netlist file as one block (`X`).
+    SpiceNetlist,
+    /// SPICE generic device (`GD`): any element letter.
+    SpiceGeneric,
+    /// XSPICE generic device (`A`).
+    XspiceGeneric,
 }
 
 impl ComponentKind {
     /// Every kind, in component bar order.
-    pub const ALL: [ComponentKind; 31] = [
+    pub const ALL: [ComponentKind; 35] = [
         ComponentKind::Resistor,
         ComponentKind::Capacitor,
         ComponentKind::Inductor,
@@ -111,6 +120,10 @@ impl ComponentKind {
         ComponentKind::BehavioralCurrentSource,
         ComponentKind::Voltmeter,
         ComponentKind::Ammeter,
+        ComponentKind::SpiceLibrary,
+        ComponentKind::SpiceNetlist,
+        ComponentKind::SpiceGeneric,
+        ComponentKind::XspiceGeneric,
     ];
 
     /// The text that starts the designators of this kind: the element letter, or `VM` and `AM`
@@ -120,6 +133,8 @@ impl ComponentKind {
         match self {
             ComponentKind::Voltmeter => Some("VM"),
             ComponentKind::Ammeter => Some("AM"),
+            // Its element letter is chosen by the user and written before this name.
+            ComponentKind::SpiceGeneric => Some("GD"),
             _ => {
                 let letter = self.letter()?;
                 let at = LETTERS.find(letter)?;
@@ -131,6 +146,17 @@ impl ComponentKind {
     /// Whether this is a voltmeter or an ammeter.
     pub fn is_meter(self) -> bool {
         matches!(self, ComponentKind::Voltmeter | ComponentKind::Ammeter)
+    }
+
+    /// Whether the behavior comes from a model file or from typed entries.
+    pub fn is_file_component(self) -> bool {
+        matches!(
+            self,
+            ComponentKind::SpiceLibrary
+                | ComponentKind::SpiceNetlist
+                | ComponentKind::SpiceGeneric
+                | ComponentKind::XspiceGeneric
+        )
     }
 
     /// Returns the ngspice element letter, or `None` for ground and the meters, which no other
@@ -152,7 +178,11 @@ impl ComponentKind {
             ComponentKind::Vccs => Some('G'),
             ComponentKind::Cccs => Some('F'),
             ComponentKind::Ccvs => Some('H'),
-            ComponentKind::OpAmp => Some('X'),
+            ComponentKind::OpAmp | ComponentKind::SpiceLibrary | ComponentKind::SpiceNetlist => {
+                Some('X')
+            }
+            ComponentKind::SpiceGeneric => Some('G'),
+            ComponentKind::XspiceGeneric => Some('A'),
             ComponentKind::BehavioralVoltageSource | ComponentKind::BehavioralCurrentSource => {
                 Some('B')
             }
@@ -223,15 +253,19 @@ impl ComponentKind {
             ComponentKind::BehavioralCurrentSource => "Behavioral Current Source",
             ComponentKind::Voltmeter => "Voltmeter",
             ComponentKind::Ammeter => "Ammeter",
+            ComponentKind::SpiceLibrary => "SPICE Library Device",
+            ComponentKind::SpiceNetlist => "SPICE Netlist File",
+            ComponentKind::SpiceGeneric => "SPICE Generic Device",
+            ComponentKind::XspiceGeneric => "XSPICE Generic Device",
         }
     }
 }
 
 /// A component terminal: its name and symbol-local offset.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Terminal {
-    /// Terminal name (`p`, `n`, `cp`, `cn`, `g`).
-    pub name: &'static str,
+    /// Terminal name (`p`, `n`, `cp`, `cn`, `g`), or the pin name read from a file.
+    pub name: Cow<'static, str>,
     /// Offset from the symbol origin before orientation is applied.
     pub offset: GridPoint,
 }
@@ -239,7 +273,7 @@ pub struct Terminal {
 impl Terminal {
     const fn new(name: &'static str, x: i32, y: i32) -> Self {
         Self {
-            name,
+            name: Cow::Borrowed(name),
             offset: GridPoint::new(x, y),
         }
     }
@@ -348,6 +382,7 @@ macro_rules! param_struct {
 }
 
 mod controlled;
+mod file;
 mod library_part;
 mod passive;
 mod semiconductor;
@@ -355,6 +390,10 @@ mod source;
 
 pub use controlled::{
     CurrentGain, OpAmpModel, OpAmpParams, SensedParams, Transresistance, VccsParams, VcvsParams,
+};
+pub use file::{
+    BOX_HALF_WIDTH, FileParamError, GenericDevice, LibraryDevice, MAX_GENERIC_PINS, NetlistBlock,
+    XspiceDevice, XspiceError,
 };
 pub use library_part::{LibraryPart, PartError, PartFields, PartForm, PartNode, PartSymbol};
 pub use passive::{
@@ -435,6 +474,14 @@ pub enum ComponentParams {
     Voltmeter,
     /// An ammeter has no parameters.
     Ammeter,
+    /// SPICE library device.
+    SpiceLibrary(LibraryDevice),
+    /// SPICE netlist file.
+    SpiceNetlist(NetlistBlock),
+    /// SPICE generic device.
+    SpiceGeneric(GenericDevice),
+    /// XSPICE generic device.
+    XspiceGeneric(XspiceDevice),
 }
 
 impl ComponentParams {
@@ -482,6 +529,10 @@ impl ComponentParams {
             }
             ComponentKind::Voltmeter => Self::Voltmeter,
             ComponentKind::Ammeter => Self::Ammeter,
+            ComponentKind::SpiceLibrary => Self::SpiceLibrary(LibraryDevice::default()),
+            ComponentKind::SpiceNetlist => Self::SpiceNetlist(NetlistBlock::default()),
+            ComponentKind::SpiceGeneric => Self::SpiceGeneric(GenericDevice::default()),
+            ComponentKind::XspiceGeneric => Self::XspiceGeneric(XspiceDevice::default()),
         }
     }
 
@@ -519,47 +570,51 @@ impl ComponentParams {
             Self::BehavioralCurrentSource(_) => ComponentKind::BehavioralCurrentSource,
             Self::Voltmeter => ComponentKind::Voltmeter,
             Self::Ammeter => ComponentKind::Ammeter,
+            Self::SpiceLibrary(_) => ComponentKind::SpiceLibrary,
+            Self::SpiceNetlist(_) => ComponentKind::SpiceNetlist,
+            Self::SpiceGeneric(_) => ComponentKind::SpiceGeneric,
+            Self::XspiceGeneric(_) => ComponentKind::XspiceGeneric,
         }
     }
 
     /// Returns the terminals in netlist order with their symbol-local offsets.
-    pub fn terminals(&self) -> &'static [Terminal] {
-        const TWO_H: [Terminal; 2] = [Terminal::new("p", -2, 0), Terminal::new("n", 2, 0)];
-        const TWO_V: [Terminal; 2] = [Terminal::new("p", 0, -2), Terminal::new("n", 0, 2)];
-        const SWITCH: [Terminal; 4] = [
+    pub fn terminals(&self) -> &[Terminal] {
+        static TWO_H: [Terminal; 2] = [Terminal::new("p", -2, 0), Terminal::new("n", 2, 0)];
+        static TWO_V: [Terminal; 2] = [Terminal::new("p", 0, -2), Terminal::new("n", 0, 2)];
+        static SWITCH: [Terminal; 4] = [
             Terminal::new("p", -2, 0),
             Terminal::new("n", 2, 0),
             Terminal::new("cp", -2, 2),
             Terminal::new("cn", 2, 2),
         ];
-        const METER: [Terminal; 2] = [Terminal::new("p", -2, 0), Terminal::new("n", 2, 0)];
-        const GROUND: [Terminal; 1] = [Terminal::new("g", 0, 0)];
-        const DIODE: [Terminal; 2] = [Terminal::new("a", -2, 0), Terminal::new("k", 2, 0)];
-        const BJT: [Terminal; 3] = [
+        static METER: [Terminal; 2] = [Terminal::new("p", -2, 0), Terminal::new("n", 2, 0)];
+        static GROUND: [Terminal; 1] = [Terminal::new("g", 0, 0)];
+        static DIODE: [Terminal; 2] = [Terminal::new("a", -2, 0), Terminal::new("k", 2, 0)];
+        static BJT: [Terminal; 3] = [
             Terminal::new("c", 0, -2),
             Terminal::new("b", -2, 0),
             Terminal::new("e", 0, 2),
         ];
-        const CONTROLLED: [Terminal; 4] = [
+        static CONTROLLED: [Terminal; 4] = [
             Terminal::new("p", 2, -2),
             Terminal::new("n", 2, 2),
             Terminal::new("cp", -2, -2),
             Terminal::new("cn", -2, 2),
         ];
-        const OPAMP: [Terminal; 3] = [
+        static OPAMP: [Terminal; 3] = [
             Terminal::new("inp", -2, 1),
             Terminal::new("inn", -2, -1),
             Terminal::new("out", 2, 0),
         ];
         // The supplies come after the other terminals, whose order a part does not change.
-        const SUPPLIED_OPAMP: [Terminal; 5] = [
-            OPAMP[0],
-            OPAMP[1],
-            OPAMP[2],
+        static SUPPLIED_OPAMP: [Terminal; 5] = [
+            Terminal::new("inp", -2, 1),
+            Terminal::new("inn", -2, -1),
+            Terminal::new("out", 2, 0),
             Terminal::new("vp", 0, -2),
             Terminal::new("vn", 0, 2),
         ];
-        const MOSFET: [Terminal; 4] = [
+        static MOSFET: [Terminal; 4] = [
             Terminal::new("d", 0, -2),
             Terminal::new("g", -2, 0),
             Terminal::new("s", 0, 2),
@@ -584,6 +639,10 @@ impl ComponentParams {
             Self::CurrentSwitch(..) => &TWO_H,
             Self::Ground => &GROUND,
             Self::Voltmeter | Self::Ammeter => &METER,
+            Self::SpiceLibrary(d) => d.terminals(),
+            Self::SpiceNetlist(d) => d.terminals(),
+            Self::SpiceGeneric(d) => d.terminals(),
+            Self::XspiceGeneric(d) => d.terminals(),
             Self::Diode(_) | Self::ZenerDiode(_) | Self::SchottkyDiode(_) | Self::Led(_) => &DIODE,
             Self::Npn(_) | Self::Pnp(_) => &BJT,
             Self::Nmos(p) | Self::Pmos(p) => &MOSFET[..if p.bulk_exposed { 4 } else { 3 }],
@@ -612,6 +671,10 @@ impl ComponentParams {
             Self::VoltageSwitch(..) => VoltageSwitchParams::META,
             Self::CurrentSwitch(..) => CurrentSwitchParams::META,
             Self::Ground | Self::Voltmeter | Self::Ammeter => &[],
+            Self::SpiceLibrary(_)
+            | Self::SpiceNetlist(_)
+            | Self::SpiceGeneric(_)
+            | Self::XspiceGeneric(_) => &[],
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.meta(),
             Self::ZenerDiode(m) => m.meta(),
             Self::Npn(m) | Self::Pnp(m) => m.meta(),
@@ -646,6 +709,10 @@ impl ComponentParams {
             Self::VoltageSwitch(p, _) => p.values(),
             Self::CurrentSwitch(p, _) => p.values(),
             Self::Ground | Self::Voltmeter | Self::Ammeter => Vec::new(),
+            Self::SpiceLibrary(_)
+            | Self::SpiceNetlist(_)
+            | Self::SpiceGeneric(_)
+            | Self::XspiceGeneric(_) => Vec::new(),
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.values(),
             Self::ZenerDiode(m) => m.values(),
             Self::Npn(m) | Self::Pnp(m) => m.values(),
@@ -680,6 +747,10 @@ impl ComponentParams {
             Self::VoltageSwitch(p, _) => p.values_mut(),
             Self::CurrentSwitch(p, _) => p.values_mut(),
             Self::Ground | Self::Voltmeter | Self::Ammeter => Vec::new(),
+            Self::SpiceLibrary(_)
+            | Self::SpiceNetlist(_)
+            | Self::SpiceGeneric(_)
+            | Self::XspiceGeneric(_) => Vec::new(),
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.values_mut(),
             Self::ZenerDiode(m) => m.values_mut(),
             Self::Npn(m) | Self::Pnp(m) => m.values_mut(),
@@ -715,6 +786,15 @@ impl ComponentParams {
             Self::ZenerDiode(m) => m.external(),
             Self::Npn(m) | Self::Pnp(m) => m.external(),
             Self::Nmos(p) | Self::Pmos(p) => p.model.external(),
+            _ => None,
+        }
+    }
+
+    /// The definition a file component copies from its file.
+    pub fn external_definition(&self) -> Option<&Arc<crate::external::ExternalDefinition>> {
+        match self {
+            Self::SpiceLibrary(d) => d.definition(),
+            Self::SpiceNetlist(d) => d.definition(),
             _ => None,
         }
     }
@@ -921,6 +1001,15 @@ impl ComponentParams {
             Self::VoltageSwitch(p, s) => format!("Vt={} {}", p.vt, s.keyword()),
             Self::CurrentSwitch(p, s) => format!("{} It={} {}", p.control, p.it, s.keyword()),
             Self::Ground | Self::Voltmeter | Self::Ammeter => String::new(),
+            Self::SpiceLibrary(d) => d
+                .definition()
+                .map_or_else(|| "no part".to_owned(), |d| d.part().to_owned()),
+            Self::SpiceNetlist(d) => d
+                .definition()
+                .map_or_else(|| "no file".to_owned(), |d| d.part().to_owned()),
+            Self::SpiceGeneric(d) if d.model().is_empty() => d.letter().to_string(),
+            Self::SpiceGeneric(d) => shorten(d.model()),
+            Self::XspiceGeneric(d) => shorten(d.model()),
             Self::Diode(_) => self.model_label("D"),
             Self::ZenerDiode(_) => self.model_label("Zener"),
             Self::SchottkyDiode(_) => self.model_label("Schottky"),
@@ -1018,7 +1107,10 @@ mod tests {
                 | ComponentKind::Ccvs => 4,
                 ComponentKind::OpAmp => 3,
                 ComponentKind::Ground => 1,
-                ComponentKind::Npn
+                // Without a file there are no pins.
+                ComponentKind::SpiceLibrary | ComponentKind::SpiceNetlist => 0,
+                ComponentKind::SpiceGeneric
+                | ComponentKind::Npn
                 | ComponentKind::Pnp
                 | ComponentKind::Nmos
                 | ComponentKind::Pmos => 3,

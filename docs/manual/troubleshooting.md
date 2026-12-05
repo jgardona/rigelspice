@@ -20,6 +20,7 @@ Common causes:
 | a singular matrix, or no DC path to ground | give every node a path to ground, for example a large resistor across a capacitor in series |
 | an unknown model or subcircuit | define it with `.model`, or `.include` its file; save the circuit first so that relative paths work |
 | a time step that is too small | check switching parts for unrealistic values; give sources non-zero rise and fall times |
+| a device has no part yet | open the file component and [choose a file and part](file-components.md) |
 | an undefined parameter | define it with `.param`; write it in braces if an included file defines it |
 | an operating point it cannot find, with a [library part](model-library.md) | check the supplies and the wiring; try another part of the same kind |
 

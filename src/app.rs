@@ -29,6 +29,7 @@ use crate::ui::bottom_panel::{self, BottomPanel, BottomTab, Mark, RunReport};
 use crate::ui::canvas::symbols::Palette;
 use crate::ui::canvas::{self, CanvasState};
 use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDialog};
+use crate::ui::file_component_dialog::{self, FileComponentDialog};
 use crate::ui::menu::{self, Command, MenuState};
 use crate::ui::painting::dialog::{self as painting_dialog, PaintingDialog, PaintingOutcome};
 use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
@@ -89,6 +90,8 @@ pub struct RigelApp {
     pub dialog: Option<Dialog>,
     /// The open parameter popup, if any.
     pub param_dialog: Option<ParamDialog>,
+    /// The open popup of a file component.
+    pub file_component_dialog: Option<FileComponentDialog>,
     /// The open properties dialog of a painting, if any.
     pub painting_dialog: Option<PaintingDialog>,
     /// Internal clipboard.
@@ -144,6 +147,7 @@ impl RigelApp {
             status_message: None,
             dialog: None,
             param_dialog: None,
+            file_component_dialog: None,
             painting_dialog: None,
             clipboard: ClipboardContent::default(),
             exit_confirmed: false,
@@ -274,6 +278,7 @@ impl RigelApp {
 
         let modal_open = self.dialog.is_some()
             || self.param_dialog.is_some()
+            || self.file_component_dialog.is_some()
             || self.painting_dialog.is_some()
             || self.plot.math_dialog.is_some();
         // Known from the last frame; the plot pane sets it again while it shows the list.
@@ -350,7 +355,12 @@ impl RigelApp {
         }
         if let Some(id) = out.open_params {
             self.select_meter(id);
-            self.param_dialog = ParamDialog::open(&self.doc.schematic, id);
+            let folder = self.doc.path().and_then(Path::parent);
+            self.file_component_dialog =
+                FileComponentDialog::open(&self.doc.schematic, id, folder, &ctx);
+            if self.file_component_dialog.is_none() {
+                self.param_dialog = ParamDialog::open(&self.doc.schematic, id);
+            }
         }
         if let Some(id) = out.open_painting {
             self.painting_dialog = PaintingDialog::open(&self.doc.schematic, id);
@@ -376,6 +386,12 @@ impl RigelApp {
             match param_dialog::show(&ctx, dlg, &mut self.doc, self.library.get()) {
                 ParamOutcome::Open => {}
                 ParamOutcome::Applied | ParamOutcome::Cancelled => self.param_dialog = None,
+            }
+        }
+        if let Some(dlg) = self.file_component_dialog.as_mut() {
+            let files = self.file_dialogs.as_mut();
+            if file_component_dialog::show(&ctx, dlg, &mut self.doc, files) {
+                self.file_component_dialog = None;
             }
         }
         if let Some(dlg) = self.painting_dialog.as_mut() {
@@ -629,6 +645,7 @@ impl RigelApp {
         self.canvas.text_edit = None;
         self.canvas.fit_request = true;
         self.param_dialog = None;
+        self.file_component_dialog = None;
         self.painting_dialog = None;
         self.clear_meters();
     }

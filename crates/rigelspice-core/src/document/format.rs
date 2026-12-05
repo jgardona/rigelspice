@@ -7,6 +7,7 @@ use std::fmt;
 use serde_json::{Value as Json, json};
 use thiserror::Error;
 
+use super::external_format::{self, ExternalReader};
 use super::painting_format::{self, PaintingReader};
 use super::part_format::{self, PartPlacement, PartReader};
 use crate::geometry::{GridPoint, Orientation, Rotation};
@@ -24,8 +25,12 @@ use crate::schematic::{
     TextOrigin,
 };
 
-/// Highest file format version this build reads. It is written only for files with meters.
-pub const FORMAT_VERSION: u64 = 5;
+/// Highest file format version this build reads. It is written only for files with file
+/// components.
+pub const FORMAT_VERSION: u64 = 6;
+
+/// The version written for a file with meters and no file component.
+const VERSION_WITH_METERS: u64 = 5;
 
 /// The version written for a file that uses library parts and no meter.
 const VERSION_WITH_PARTS: u64 = 4;
@@ -113,6 +118,11 @@ fn placement_extras(c: &Component) -> Vec<(&'static str, Json)> {
         | ComponentParams::Ccvs(_)
         | ComponentParams::BehavioralVoltageSource(_)
         | ComponentParams::BehavioralCurrentSource(_) => Vec::new(),
+        // Written by `external_format`, which knows the wrapper's name.
+        ComponentParams::SpiceLibrary(_)
+        | ComponentParams::SpiceNetlist(_)
+        | ComponentParams::SpiceGeneric(_)
+        | ComponentParams::XspiceGeneric(_) => Vec::new(),
         ComponentParams::Voltmeter => vec![("k", json!("voltmeter"))],
         ComponentParams::Ammeter => vec![("k", json!("ammeter"))],
         // Only a drawn op-amp is read back from its subcircuit call.
@@ -157,8 +167,11 @@ pub fn to_text(s: &Schematic) -> String {
     out.push(netlist.title.clone());
     // Earlier versions would silently drop paintings or lose the link to a library part, so
     // they must refuse a file that has either.
-    let version = if !netlist.meters.is_empty() {
+    let file_components = s.components.iter().any(|c| c.kind().is_file_component());
+    let version = if file_components {
         FORMAT_VERSION
+    } else if !netlist.meters.is_empty() {
+        VERSION_WITH_METERS
     } else if !netlist.parts.is_empty() {
         VERSION_WITH_PARTS
     } else if !s.paintings.is_empty() {
@@ -187,7 +200,25 @@ pub fn to_text(s: &Schematic) -> String {
             "c": c.designator.as_ref().map(ToString::to_string),
             "at": point(c.position), "rot": rot, "mir": mir
         });
-        for (key, value) in placement_extras(c) {
+        let name = c.designator.as_ref().map_or("", |d| d.as_str());
+        let wrapper = c.params.external_definition().and_then(|definition| {
+            netlist.externals.iter().find(|section| {
+                section.definition.same_content(definition)
+                    && matches!(&c.params, ComponentParams::SpiceLibrary(d) if d.params() == section.params
+                        )
+                    || section.definition.same_content(definition)
+                        && !matches!(c.params, ComponentParams::SpiceLibrary(_))
+            })
+        });
+        for (key, value) in
+            placement_extras(c)
+                .into_iter()
+                .chain(external_format::placement_extras(
+                    &c.params,
+                    name,
+                    wrapper.map(|section| section.name.as_str()),
+                ))
+        {
             placement[key] = value;
         }
         if let Some(reading) = netlist.meters.iter().find(|m| m.component == c.id)
@@ -247,6 +278,12 @@ pub fn to_text(s: &Schematic) -> String {
         out.extend(section.lines.iter().cloned());
         out.push(annotation(&end));
     }
+    for section in &netlist.externals {
+        let (begin, end) = external_format::encode(section);
+        out.push(annotation(&begin));
+        out.extend(section.lines());
+        out.push(annotation(&end));
+    }
     for (k, section) in netlist.text_sections.iter().enumerate() {
         let mut begin = json!({ "text_begin": k + 1, "at": point(section.position) });
         if section.origin == TextOrigin::Imported {
@@ -283,6 +320,8 @@ struct Placement {
     part: Option<PartPlacement>,
     /// What a meter's placement holds.
     meter: Option<MeterPlacement>,
+    /// The placement line of a file component.
+    external: Option<(ComponentKind, Json)>,
 }
 
 /// A meter is built from its placement alone; its element lines are only recognized.
@@ -330,6 +369,11 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
         },
         line_no,
         meter: parse_meter(obj),
+        external: obj
+            .get("k")
+            .and_then(Json::as_str)
+            .and_then(external_format::kind_of)
+            .map(|kind| (kind, obj.clone())),
         part: obj.get("part").and_then(Json::as_str).and_then(|part| {
             Some(PartPlacement {
                 designator: obj.get("c")?.as_str()?.to_owned(),
@@ -401,6 +445,66 @@ fn restore_meters(
     restored
 }
 
+/// Builds the file components from their placements and takes their element lines out of
+/// `body`, whose first line is the title. Returns their designators, in lower case.
+fn restore_externals(
+    schematic: &mut Schematic,
+    placements: &mut HashMap<String, Placement>,
+    body: &mut Vec<&str>,
+    externals: &ExternalReader,
+    warnings: &mut Vec<LoadWarning>,
+) -> HashSet<String> {
+    let mut keys: Vec<(usize, String)> = placements
+        .iter()
+        .filter(|(_, p)| p.external.is_some())
+        .map(|(key, p)| (p.line_no, key.clone()))
+        .collect();
+    keys.sort();
+    let mut restored = HashSet::new();
+    for (_, key) in keys {
+        let Some(placement) = placements.remove(&key) else {
+            continue;
+        };
+        let Some((kind, v)) = placement.external else {
+            continue;
+        };
+        let name = v.get("c").and_then(Json::as_str).unwrap_or_default();
+        let element = v.get("el").and_then(Json::as_str).unwrap_or(name);
+        let element_line = body.iter().skip(1).position(|line| {
+            line.split_whitespace()
+                .next()
+                .is_some_and(|first| first.eq_ignore_ascii_case(element))
+        });
+        let Some((designator, params, problem)) = externals.component(kind, name, &v) else {
+            warnings.push(LoadWarning {
+                line_no: Some(placement.line_no),
+                message: format!("placement of '{name}' is not valid and was dropped"),
+            });
+            continue;
+        };
+        // A component that opens empty loses its element line, whose definition is gone.
+        if let Some(i) = element_line {
+            body.remove(i + 1);
+        }
+        if let Some(problem) = problem {
+            warnings.push(LoadWarning {
+                line_no: Some(placement.line_no),
+                message: format!("'{name}': {problem}"),
+            });
+        }
+        restored.insert(key);
+        let id = ComponentId(schematic.allocate_id());
+        schematic.components.push(Component {
+            id,
+            designator: Some(designator),
+            position: placement.at,
+            orientation: placement.orientation,
+            params,
+        });
+    }
+    restored
+}
+
 /// Parses file text. Text without a RigelSpice header is imported as a foreign netlist.
 ///
 /// # Errors
@@ -435,6 +539,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     let mut text_block: Option<(u64, GridPoint, TextOrigin, Vec<&str>)> = None;
     let mut paintings = PaintingReader::default();
     let mut part_reader = PartReader::default();
+    let mut externals = ExternalReader::default();
 
     for (i, line) in physical.iter().enumerate().skip(1) {
         let line_no = i + 1;
@@ -452,7 +557,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             continue;
         }
         let parsed = annotation_json.and_then(|j| serde_json::from_str::<Json>(j).ok());
-        if part_reader.accept(line, parsed.as_ref()) {
+        if part_reader.accept(line, parsed.as_ref()) || externals.accept(line, parsed.as_ref()) {
             continue;
         }
         let Some(json_text) = annotation_json else {
@@ -478,7 +583,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         } else if let Some(name) = v.get("c").and_then(Json::as_str) {
             match parse_placement(&v, line_no) {
                 Some(mut p) => {
-                    let meter = p.meter.is_some();
+                    let meter = p.meter.is_some() || p.external.is_some();
                     if let Some(kind) = p.hint.kind.take_if(|kind| !meter && !kind_fits(name, kind))
                     {
                         warnings.push(LoadWarning {
@@ -565,6 +670,14 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     let meter_designators =
         restore_meters(&mut schematic, &mut placements, &mut body, &mut warnings);
 
+    let external_designators = restore_externals(
+        &mut schematic,
+        &mut placements,
+        &mut body,
+        &externals,
+        &mut warnings,
+    );
+
     // Components with a library part come from their placement and part section alone.
     let mut with_part: Vec<(String, Placement)> = Vec::new();
     let keys: Vec<String> = placements
@@ -588,6 +701,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     }
     let resolution = part_format::resolve(&part_reader.finish(), &asked, &mut body);
     let mut part_designators = meter_designators;
+    part_designators.extend(external_designators);
     for ((restored, placement), (position, orientation, line_no)) in
         resolution.components.into_iter().zip(&asked).zip(at)
     {

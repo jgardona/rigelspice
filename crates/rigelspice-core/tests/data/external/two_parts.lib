@@ -1,0 +1,11 @@
+* Test models written for RigelSpice (GPL-3.0-or-later).
+.subckt divider in out gnd params: k=1
+R1 in out {1k*k}
+R2 out gnd 1k
+.ends divider
+
+.subckt series a b
+R1 a mid rsm
+R2 mid b rsm
+.ends series
+.model rsm R(r=500)

@@ -1,6 +1,6 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.5.3. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.5.5. The **Help** menu shows the version you have installed.
 
 RigelSpice is a desktop program for drawing electronic circuits and simulating them with
 [ngspice](https://ngspice.sourceforge.io/). You draw the circuit, set component values, write the
@@ -21,6 +21,7 @@ measure.
 - [Editing](editing.md): placing, wiring, selecting, moving and zooming
 - [Components](components.md): every component and its parameters
 - [Model library](model-library.md): real parts for diodes, transistors and op-amps
+- [File components](file-components.md): manufacturers' models, netlist files and generic devices
 - [Paintings](paintings.md): lines, shapes, text and images that annotate a circuit, with
   transparency
 - [Text blocks](text-blocks.md): simulation commands, parameters and models

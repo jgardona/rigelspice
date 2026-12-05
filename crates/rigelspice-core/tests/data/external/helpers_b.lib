@@ -1,0 +1,8 @@
+* Test models written for RigelSpice (GPL-3.0-or-later).
+.subckt res_b x y
+X0 x y part
+.ends
+.model rm R(r=3k)
+.subckt part x y
+R1 x y rm
+.ends

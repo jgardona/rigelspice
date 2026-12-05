@@ -1,5 +1,6 @@
 //! Drawing of schematic symbols, wires, labels, junctions and text-block frames (FR-011).
 
+pub mod boxed;
 mod controlled;
 mod meter;
 mod passive;
@@ -158,6 +159,29 @@ impl<'a> Pen<'a> {
         );
     }
 
+    /// A filled convex polygon.
+    fn fill(&self, points: &[(f32, f32)]) {
+        self.painter.add(Shape::convex_polygon(
+            points.iter().map(|&(x, y)| self.p(vec2(x, y))).collect(),
+            self.stroke.color,
+            Stroke::NONE,
+        ));
+    }
+
+    /// Upright text inside the box side that faces `side` (-1 left, 1 right) before
+    /// orientation.
+    fn pin_name(&self, at: (f32, f32), side: f32, size: f32, name: &str) {
+        text::draw(
+            self.painter,
+            self.p(vec2(at.0, at.1)),
+            boxed::alignment(orient(self.orientation, vec2(side, 0.0))),
+            name,
+            FontFamily::Proportional,
+            size * self.scale,
+            self.stroke.color,
+        );
+    }
+
     /// A line from `from` to `tip` with a filled arrowhead at `tip`.
     fn arrow(&self, from: (f32, f32), tip: (f32, f32)) {
         self.line(from, tip);
@@ -237,6 +261,10 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
         ComponentParams::OpAmp(OpAmpModel::Library(_)) => centered(2.0, 2.0),
         ComponentParams::VoltageSwitch(..) => (vec2(2.0, 2.4), vec2(0.0, 1.0)),
         ComponentParams::CurrentSwitch(..) => centered(2.0, 1.0),
+        ComponentParams::SpiceLibrary(_)
+        | ComponentParams::SpiceNetlist(_)
+        | ComponentParams::SpiceGeneric(_)
+        | ComponentParams::XspiceGeneric(_) => boxed::bounds(params),
         ComponentParams::Ground => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
         // The body; the value box, which stays horizontal, is added by `meter::extent`.
         ComponentParams::Voltmeter | ComponentParams::Ammeter => {
@@ -388,6 +416,10 @@ pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
         }
         ComponentParams::BehavioralVoltageSource(_) => source::behavioral_voltage(pen),
         ComponentParams::BehavioralCurrentSource(_) => source::behavioral_current(pen),
+        ComponentParams::SpiceLibrary(_)
+        | ComponentParams::SpiceNetlist(_)
+        | ComponentParams::SpiceGeneric(_)
+        | ComponentParams::XspiceGeneric(_) => boxed::draw(pen, params),
         ComponentParams::Voltmeter => meter::draw(pen, "V"),
         ComponentParams::Ammeter => meter::draw(pen, "A"),
     }

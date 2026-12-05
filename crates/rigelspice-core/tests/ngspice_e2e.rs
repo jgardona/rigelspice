@@ -438,6 +438,8 @@ fn every_kind_circuit() -> Schematic {
         // A resistor feeds the node of each component from the supply.
         match kind {
             Ground => continue,
+            // They need a file or a model of their own; `external_sim` runs them.
+            _ if kind.is_file_component() => continue,
             VoltageSwitch => {
                 b.add(kind, &[a, "0", "sup", "0"], &[]);
             }
@@ -482,7 +484,10 @@ fn every_kind_circuit() -> Schematic {
 fn saved_files_with_every_kind_run_in_plain_ngspice() {
     let dir = TempDir::new("everykind");
     let schematic = every_kind_circuit();
-    for kind in ComponentKind::ALL {
+    for kind in ComponentKind::ALL
+        .into_iter()
+        .filter(|k| !k.is_file_component())
+    {
         assert!(
             schematic.components.iter().any(|c| c.kind() == kind),
             "{kind:?}"

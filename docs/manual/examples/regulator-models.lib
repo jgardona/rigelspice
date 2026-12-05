@@ -1,0 +1,13 @@
+* Demonstration models written for the RigelSpice manual (GPL-3.0-or-later).
+* They are not the models of any real part.
+
+* A three-terminal 5 V regulator.
+.subckt demo_regulator in gnd out params: vout=5
+B1 out gnd v=min({vout}, max(0, v(in,gnd) - 2))
+.ends demo_regulator
+
+* A three-terminal divider.
+.subckt demo_divider in gnd out
+R1 in out 1k
+R2 out gnd 1k
+.ends demo_divider

@@ -156,10 +156,10 @@ fn labeled(s: &mut Schematic, x: i32, kind: ComponentKind, part: &Arc<LibraryPar
     let id = place_component(s, kind, p(x, 0), Orientation::default());
     set(s, id, part);
     let c = s.component(id).unwrap();
-    let ends: Vec<(GridPoint, &str)> = c
+    let ends: Vec<(GridPoint, String)> = c
         .terminal_points()
         .into_iter()
-        .zip(c.params.terminals().iter().map(|t| t.name))
+        .zip(c.params.terminals().iter().map(|t| t.name.to_string()))
         .collect();
     for (at, name) in ends {
         add_label(s, at, NodeName::new(&format!("{name}{x}")).unwrap());
@@ -233,8 +233,12 @@ fn every_symbol_round_trips() {
 
 #[test]
 fn a_library_op_amp_has_supply_terminals_that_follow_its_orientation() {
-    let names = |params: &ComponentParams| -> Vec<&str> {
-        params.terminals().iter().map(|t| t.name).collect()
+    let names = |params: &ComponentParams| -> Vec<String> {
+        params
+            .terminals()
+            .iter()
+            .map(|t| t.name.to_string())
+            .collect()
     };
     let turned = Orientation {
         rotation: Rotation::R90,

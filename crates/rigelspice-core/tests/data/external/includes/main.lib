@@ -1,0 +1,7 @@
+* Includes a file beside it and takes one section of another.
+.include "inner.lib"
+.lib corners.lib slow
+.subckt top a b
+X0 a b inner
+R1 a b rcorner
+.ends

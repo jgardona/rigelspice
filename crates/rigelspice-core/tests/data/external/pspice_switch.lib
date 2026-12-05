@@ -1,0 +1,5 @@
+* A switch in PSpice syntax.
+.subckt psw a b c
+S1 a b c 0 swm
+.model swm VSWITCH(Ron=1 Roff=1meg Von=3 Voff=2)
+.ends

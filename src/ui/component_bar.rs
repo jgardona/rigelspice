@@ -14,6 +14,8 @@ pub const BUTTON_SIZE: f32 = 40.0;
 
 /// Gap between panel buttons, in points.
 const GAP: f32 = 4.0;
+/// Space above and below a group heading.
+const GROUP_SPACING: f32 = 1.0;
 
 /// A tool that places nothing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -118,6 +120,8 @@ pub enum PanelGroup {
     Semiconductors,
     /// Controlled sources, switches and the op-amp.
     Controlled,
+    /// Components whose behavior comes from a file or typed entries.
+    Files,
     /// Drawings that annotate the circuit.
     Paintings,
 }
@@ -156,6 +160,10 @@ fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
         ComponentKind::Nmos => (Semiconductors, 6),
         ComponentKind::Pmos => (Semiconductors, 7),
         // Among the tools, which `PanelGroup::items` lists by hand.
+        ComponentKind::SpiceLibrary => (Files, 0),
+        ComponentKind::SpiceNetlist => (Files, 1),
+        ComponentKind::SpiceGeneric => (Files, 2),
+        ComponentKind::XspiceGeneric => (Files, 3),
         ComponentKind::Voltmeter => (Tools, 0),
         ComponentKind::Ammeter => (Tools, 1),
     }
@@ -163,12 +171,13 @@ fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
 
 impl PanelGroup {
     /// Every group, in display order.
-    pub const ALL: [PanelGroup; 6] = [
+    pub const ALL: [PanelGroup; 7] = [
         PanelGroup::Tools,
         PanelGroup::Passives,
         PanelGroup::Sources,
         PanelGroup::Semiconductors,
         PanelGroup::Controlled,
+        PanelGroup::Files,
         PanelGroup::Paintings,
     ];
 
@@ -180,6 +189,7 @@ impl PanelGroup {
             PanelGroup::Sources => "Sources",
             PanelGroup::Semiconductors => "Semiconductors",
             PanelGroup::Controlled => "Controlled",
+            PanelGroup::Files => "File components",
             PanelGroup::Paintings => "Paintings",
         }
     }
@@ -250,6 +260,8 @@ pub fn show(ui: &mut Ui, canvas: &mut CanvasState) {
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| {
+            // Close rows keep every component in view in a window 720 points high.
+            ui.spacing_mut().item_spacing.y = GROUP_SPACING;
             for group in PanelGroup::ALL {
                 let items = group.items();
                 if items.is_empty() {

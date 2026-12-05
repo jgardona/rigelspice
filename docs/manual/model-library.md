@@ -96,6 +96,9 @@ Some parts may fail to find an operating point in a difficult circuit.
 
 ## What is not included
 
+For a part that is not here, use the maker's model file with a
+[library device](file-components.md).
+
 Junction FETs, thyristors, tubes, integrated circuits such as the 555 timer, and parts whose
 terminals do not match a RigelSpice symbol. The complete list, with reasons, is in
 [EXCLUDED.md](../../crates/rigelspice-core/library/EXCLUDED.md). Where the models come from and

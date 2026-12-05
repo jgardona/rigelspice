@@ -107,7 +107,7 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
         .filter(|g| *g != PanelGroup::Paintings)
         .flat_map(PanelGroup::items)
         .collect();
-    assert_eq!(items.len(), 35, "31 components and 4 tools (SC-001)");
+    assert_eq!(items.len(), 39, "35 components and 4 tools");
     for item in items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
@@ -117,8 +117,8 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
 #[test]
 fn paintings_are_reached_by_scrolling_a_short_window_and_fit_a_taller_one() {
     let items = PanelGroup::Paintings.items();
-    let f = fixture();
-    let window = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1280.0, 795.0));
+    let f = fixture_with_size(1280.0, 900.0);
+    let window = Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1280.0, 875.0));
     for item in &items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());

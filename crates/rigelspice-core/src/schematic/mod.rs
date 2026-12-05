@@ -9,8 +9,10 @@ use crate::geometry::{GeometryError, GridPoint, Orientation, Segment};
 use crate::painting::{Painting, Shape};
 
 pub use component::{
-    ComponentKind, ComponentParams, FieldKind, LibraryPart, ModelName, ParamMeta, PartError,
-    PartFields, PartForm, PartNode, PartSymbol, PwlPoint, SwitchState, Terminal,
+    BOX_HALF_WIDTH, ComponentKind, ComponentParams, FieldKind, FileParamError, GenericDevice,
+    LibraryDevice, LibraryPart, MAX_GENERIC_PINS, ModelName, NetlistBlock, ParamMeta, PartError,
+    PartFields, PartForm, PartNode, PartSymbol, PwlPoint, SwitchState, Terminal, XspiceDevice,
+    XspiceError,
 };
 pub use designator::{Designator, NameError, NodeName};
 

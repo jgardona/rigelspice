@@ -46,7 +46,8 @@ Write `rload` or `{2*rload}` as the [value](components.md#values) of a component
 .include parts.lib
 ```
 
-Set a semiconductor to **External** and enter the model name. A relative path in `.include` or
+Set a semiconductor to **External** and enter the model name. A `.subckt` part gets a symbol with
+[file components](file-components.md). A relative path in `.include` or
 `.lib` is looked up from the folder of the saved circuit file, so save the circuit first.
 
 A model written for another simulator may need a

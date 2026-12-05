@@ -13,6 +13,8 @@ pub mod check;
 pub mod connectivity;
 pub mod document;
 pub mod export;
+pub mod external;
+pub mod gallery;
 pub mod geometry;
 pub mod history;
 pub mod library;

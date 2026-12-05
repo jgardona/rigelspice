@@ -240,7 +240,7 @@ pub fn check(s: &Schematic, conn: &Connectivity) -> Vec<CheckWarning> {
             if alone {
                 warnings.push(CheckWarning::UnconnectedTerminal {
                     designator: designator.to_string(),
-                    terminal: terminal.name.to_owned(),
+                    terminal: terminal.name.to_string(),
                 });
             }
         }
@@ -309,6 +309,20 @@ pub fn check(s: &Schematic, conn: &Connectivity) -> Vec<CheckWarning> {
                 warnings.push(CheckWarning::UndefinedModel {
                     designator: designator.to_string(),
                     model: model.to_string(),
+                });
+            }
+        }
+    }
+    if !includes_files(&all_text) {
+        let models = model_names(&all_text);
+        for c in &s.components {
+            if let (Some(designator), ComponentParams::XspiceGeneric(d)) =
+                (&c.designator, &c.params)
+                && !defines_model(&models, d.model())
+            {
+                warnings.push(CheckWarning::UndefinedModel {
+                    designator: designator.to_string(),
+                    model: d.model().to_owned(),
                 });
             }
         }

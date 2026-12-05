@@ -1,0 +1,6 @@
+.lib fast
+.model rcorner R(r=1k)
+.endl
+.lib slow
+.model rcorner R(r=2k)
+.endl

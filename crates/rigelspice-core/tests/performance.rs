@@ -22,12 +22,17 @@ use rigelspice_core::units::Value;
 /// vertically.
 fn big_schematic() -> Schematic {
     let mut s = Schematic::new("perf");
+    // File components need a file; `file_components_performance` measures them.
+    let kinds: Vec<ComponentKind> = ComponentKind::ALL
+        .into_iter()
+        .filter(|k| !k.is_file_component())
+        .collect();
     // Every kind in turn, so that models, sense sources, subcircuits and expressions are all
     // generated (feature 002, SC-008). Terminals of the horizontal kinds stay on the rows that
     // the wires below connect.
     for row in 0..10 {
         for col in 0..20 {
-            let kind = ComponentKind::ALL[(row * 20 + col) as usize % ComponentKind::ALL.len()];
+            let kind = kinds[(row * 20 + col) as usize % kinds.len()];
             let id = place_component(
                 &mut s,
                 kind,

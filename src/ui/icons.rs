@@ -3,7 +3,7 @@
 //! drawings.
 
 use eframe::egui::epaint::EllipseShape;
-use eframe::egui::{Color32, Painter, Pos2, Rect, Shape, Stroke, vec2};
+use eframe::egui::{Align2, Color32, FontId, Painter, Pos2, Rect, Shape, Stroke, vec2};
 use rigelspice_core::geometry::Orientation;
 use rigelspice_core::painting::draft::PaintingTool;
 use rigelspice_core::painting::geometry::flatten_arc;
@@ -42,10 +42,85 @@ fn fit(rect: Rect, params: &ComponentParams) -> (Pos2, f32) {
 }
 
 fn component(painter: &Painter, rect: Rect, kind: ComponentKind, stroke: Stroke) {
+    if kind.is_file_component() {
+        file_component(painter, rect, kind, stroke);
+        return;
+    }
     let params = ComponentParams::defaults(kind);
     let (origin, scale) = fit(rect, &params);
     let pen = Pen::new(painter, origin, scale, Orientation::default(), stroke);
     draw_shape(&pen, &params);
+}
+
+/// The icons of the file components: a chip over an open book, a written page with leads, and
+/// boxes marked with the element letter.
+fn file_component(painter: &Painter, rect: Rect, kind: ComponentKind, stroke: Stroke) {
+    let draw = |points: &[(f32, f32)]| line(painter, rect, points, stroke);
+    let framed = |x: f32, y: f32| {
+        outline(painter, rect, &[(-x, -y), (x, -y), (x, y), (-x, y)], stroke);
+    };
+    let letter = |text: &str| {
+        painter.text(
+            rect.center(),
+            Align2::CENTER_CENTER,
+            text,
+            FontId::proportional(rect.height() * 0.42),
+            stroke.color,
+        );
+    };
+    match kind {
+        ComponentKind::SpiceLibrary => {
+            // The chip.
+            outline(
+                painter,
+                rect,
+                &[(-0.2, -0.38), (0.2, -0.38), (0.2, -0.04), (-0.2, -0.04)],
+                stroke,
+            );
+            for y in [-0.3, -0.21, -0.12] {
+                draw(&[(-0.3, y), (-0.2, y)]);
+                draw(&[(0.2, y), (0.3, y)]);
+            }
+            // The open book.
+            draw(&[(0.0, 0.16), (-0.18, 0.08), (-0.36, 0.14), (-0.36, 0.36)]);
+            draw(&[(-0.36, 0.36), (-0.18, 0.3), (0.0, 0.38), (0.18, 0.3)]);
+            draw(&[(0.18, 0.3), (0.36, 0.36), (0.36, 0.14), (0.18, 0.08)]);
+            draw(&[(0.18, 0.08), (0.0, 0.16), (0.0, 0.38)]);
+        }
+        ComponentKind::SpiceNetlist => {
+            // A page with a folded corner, written lines and a lead on each side.
+            outline(
+                painter,
+                rect,
+                &[
+                    (-0.24, -0.36),
+                    (0.1, -0.36),
+                    (0.24, -0.22),
+                    (0.24, 0.36),
+                    (-0.24, 0.36),
+                ],
+                stroke,
+            );
+            draw(&[(0.1, -0.36), (0.1, -0.22), (0.24, -0.22)]);
+            for y in [-0.08, 0.06, 0.2] {
+                draw(&[(-0.14, y), (0.14, y)]);
+            }
+            draw(&[(-0.38, 0.06), (-0.24, 0.06)]);
+            draw(&[(0.24, 0.06), (0.38, 0.06)]);
+        }
+        _ => {
+            framed(0.24, 0.32);
+            for y in [-0.16, 0.16] {
+                draw(&[(-0.38, y), (-0.24, y)]);
+                draw(&[(0.24, y), (0.38, y)]);
+            }
+            letter(if kind == ComponentKind::SpiceGeneric {
+                "Z"
+            } else {
+                "A"
+            });
+        }
+    }
 }
 
 /// Maps offsets given as fractions of the button side, from its center.

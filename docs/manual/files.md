@@ -13,6 +13,8 @@
 If the circuit has unsaved changes, **New**, **Open…** and **Exit** ask whether to **Save**,
 **Discard** or **Cancel**. A name without an extension gets `.cir`.
 
+[File components](file-components.md) copy the definitions they use into the circuit file.
+
 ## What a saved file is
 
 A saved file is an ordinary ngspice netlist. The drawing is kept in comment lines that start with

@@ -14,8 +14,10 @@ use crate::schematic::{
 use crate::units::Value;
 
 use super::elements::{part_element_line, part_element_name};
+use super::external::{self, ExternalSection};
 use super::names::{DefinedNames, NameAllocator};
 use super::parts::{self, PartSection, PartUse};
+use crate::external::{EXTERNAL_BEGIN, EXTERNAL_END};
 
 /// Errors of strict netlist generation.
 #[derive(Clone, Debug, PartialEq, Eq, Error)]
@@ -39,6 +41,9 @@ pub enum GenerateError {
         /// Parameter key.
         param: String,
     },
+    /// A file component without a part or file.
+    #[error("{0} has no part yet; open it and choose a file")]
+    NoDefinition(String),
 }
 
 /// An element line together with its designator.
@@ -100,6 +105,8 @@ pub struct Netlist {
     pub definitions: Vec<String>,
     /// The definitions of the library parts in use, once each, in the order of their names.
     pub parts: Vec<PartSection>,
+    /// The wrappers of the file components, once each.
+    pub externals: Vec<ExternalSection>,
     /// Text block sections in reading order.
     pub text_sections: Vec<TextSection>,
     /// The names of the generated nets: those without a label.
@@ -125,6 +132,17 @@ impl Netlist {
         let parts = self.parts.iter().flat_map(|section| &section.lines);
         for definition in self.definitions.iter().chain(parts) {
             out.push_str(definition);
+            out.push('\n');
+        }
+        if !self.externals.is_empty() {
+            // The simulator adapter moves these lines into an included file.
+            out.push_str(EXTERNAL_BEGIN);
+            out.push('\n');
+            for line in self.externals.iter().flat_map(ExternalSection::lines) {
+                out.push_str(&line);
+                out.push('\n');
+            }
+            out.push_str(EXTERNAL_END);
             out.push('\n');
         }
         for section in &self.text_sections {
@@ -178,6 +196,17 @@ pub fn generate(s: &Schematic) -> Result<Netlist, GenerateError> {
                 .any(|l| name.eq_ignore_case(l.name.as_str()))
         {
             return Err(GenerateError::MeterNamedAsNode(name.to_string()));
+        }
+        if matches!(
+            c.kind(),
+            ComponentKind::SpiceLibrary | ComponentKind::SpiceNetlist
+        ) && c.params.external_definition().is_none()
+        {
+            return Err(GenerateError::NoDefinition(
+                c.designator
+                    .as_ref()
+                    .map_or_else(String::new, ToString::to_string),
+            ));
         }
         let missing = c
             .params
@@ -248,6 +277,17 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
     for part_use in part_uses.values() {
         names.reserve(&part_use.element);
     }
+    let mut taken: HashSet<String> = defined
+        .models
+        .iter()
+        .chain(&defined.subcircuits)
+        .cloned()
+        .chain(sections.iter().map(|s| s.name.to_ascii_lowercase()))
+        .collect();
+    let (externals, wrappers) = external::assign(&components, &mut taken);
+    for section in &externals {
+        names.reserve(&section.name);
+    }
     let mut elements = Vec::new();
     let mut meters = Vec::new();
     // Names of nodes that exist, which the output node of a voltmeter must not join.
@@ -279,6 +319,17 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
                 line,
                 part: Some(part_use),
             });
+            continue;
+        }
+        if c.kind().is_file_component() {
+            let wrapper = wrappers.get(&c.id).map(String::as_str);
+            if let Some(line) = external::element_line(&c.params, &designator, &nodes, wrapper) {
+                elements.push(ElementLine {
+                    designator,
+                    line,
+                    part: None,
+                });
+            }
             continue;
         }
         if c.kind().is_meter() {
@@ -354,6 +405,7 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
         elements,
         definitions,
         parts: sections,
+        externals,
         text_sections,
         meters,
         warnings,
@@ -655,7 +707,13 @@ pub fn component_lines(
             ComponentLines::element(format!("{designator} {n} I={}", p.expr))
         }
         // Written by `meter_lines`, which also names their readings.
-        ComponentParams::Voltmeter | ComponentParams::Ammeter => ComponentLines::default(),
+        ComponentParams::Voltmeter
+        | ComponentParams::Ammeter
+        // Written by `external`, which knows the wrappers.
+        | ComponentParams::SpiceLibrary(_)
+        | ComponentParams::SpiceNetlist(_)
+        | ComponentParams::SpiceGeneric(_)
+        | ComponentParams::XspiceGeneric(_) => ComponentLines::default(),
     }
 }
 
@@ -1115,7 +1173,7 @@ mod tests {
         let id = place_component(&mut s, kind, p(0, 0), Orientation::default());
         let c = s.component(id).unwrap().clone();
         for (terminal, point) in c.params.terminals().iter().zip(c.terminal_points()) {
-            add_label(&mut s, point, NodeName::new(terminal.name).unwrap());
+            add_label(&mut s, point, NodeName::new(&terminal.name).unwrap());
         }
         s
     }

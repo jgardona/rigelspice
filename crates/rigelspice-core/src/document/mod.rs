@@ -3,6 +3,7 @@
 //! This module holds state only. The file format lives in [`format`] (pure text ↔ schematic)
 //! and file access in [`io`] (atomic save and read).
 
+mod external_format;
 pub mod format;
 pub mod io;
 mod painting_format;

@@ -1,0 +1,4 @@
+* résistance 1 µF
+.subckt latin a b
+C1 a b 1u ; 1µF
+.ends

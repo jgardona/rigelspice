@@ -4,7 +4,7 @@ mod common;
 
 use std::path::PathBuf;
 
-use common::{Fixture, TempDir, fixture};
+use common::{Fixture, TempDir, fixture_with_size};
 use eframe::egui::accesskit::{Role, Toggled};
 use eframe::egui::{Key, Modifiers, Pos2, vec2};
 use egui_kittest::kittest::{NodeT, Queryable};
@@ -115,13 +115,18 @@ fn selected_counts(f: &Fixture) -> (usize, usize) {
     (selection.components.len(), selection.paintings.len())
 }
 
+/// A window high enough to show the paintings, which come last in the panel.
+fn tall_fixture() -> Fixture {
+    fixture_with_size(1280.0, 900.0)
+}
+
 // ---------------------------------------------------------------- US1
 
 #[test]
-fn the_paintings_group_follows_controlled() {
-    let f = fixture();
+fn the_paintings_group_comes_last() {
+    let f = tall_fixture();
     let titles: Vec<&str> = PanelGroup::ALL.into_iter().map(PanelGroup::title).collect();
-    assert_eq!(titles[titles.len() - 2..], ["Controlled", "Paintings"]);
+    assert_eq!(titles[titles.len() - 2..], ["File components", "Paintings"]);
     let names: Vec<&str> = PanelGroup::Paintings
         .items()
         .into_iter()
@@ -145,7 +150,7 @@ fn the_paintings_group_follows_controlled() {
 
 #[test]
 fn choosing_a_painting_tool_selects_it_and_choosing_again_cancels() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     for name in SHAPES {
         choose(&mut f, name);
         assert!(is_chosen(&f, name), "{name}");
@@ -158,7 +163,7 @@ fn choosing_a_painting_tool_selects_it_and_choosing_again_cancels() {
 
 #[test]
 fn two_clicks_place_each_shape_on_the_grid() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     for (i, name) in SHAPES.into_iter().enumerate() {
         let x = 4 + 10 * i as i32;
         place(&mut f, name, g(x, 4), g(x + 6, 10));
@@ -181,7 +186,7 @@ fn two_clicks_place_each_shape_on_the_grid() {
 
 #[test]
 fn one_click_or_two_on_one_point_place_nothing() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     choose(&mut f, "Rectangle");
     click_grid(&mut f, g(10, 10));
     assert!(shapes(&f).is_empty());
@@ -196,7 +201,7 @@ fn one_click_or_two_on_one_point_place_nothing() {
 
 #[test]
 fn the_tool_stays_and_leaving_it_drops_an_unfinished_shape() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     place(&mut f, "Line", g(10, 10), g(20, 10));
     click_grid(&mut f, g(10, 20));
     click_grid(&mut f, g(20, 20));
@@ -225,7 +230,7 @@ fn the_tool_stays_and_leaving_it_drops_an_unfinished_shape() {
 
 #[test]
 fn rotate_and_mirror_do_nothing_while_a_painting_tool_is_active() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add_resistor(&mut f, g(20, 20));
     click_grid(&mut f, g(20, 20));
     assert_eq!(selected_counts(&f), (1, 0));
@@ -238,7 +243,7 @@ fn rotate_and_mirror_do_nothing_while_a_painting_tool_is_active() {
 
 #[test]
 fn a_click_prefers_circuit_items_and_then_the_topmost_painting() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(
         &mut f,
         &[
@@ -269,7 +274,7 @@ fn a_click_prefers_circuit_items_and_then_the_topmost_painting() {
 
 #[test]
 fn paintings_join_shift_area_and_full_selections() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add_resistor(&mut f, g(20, 20));
     add(
         &mut f,
@@ -304,7 +309,7 @@ fn shift_click(f: &mut Fixture, pos: Pos2) {
 
 #[test]
 fn paintings_survive_saving_and_reopening() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     for (i, name) in SHAPES.into_iter().enumerate() {
         let y = 4 + 8 * i as i32;
         place(&mut f, name, g(10, y), g(20, y + 4));
@@ -324,7 +329,7 @@ fn paintings_survive_saving_and_reopening() {
 
 #[test]
 fn fit_view_includes_paintings() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add_resistor(&mut f, g(10, 10));
     // Far enough to be off screen, near enough to fit at the smallest zoom.
     add(&mut f, &[rectangle(g(180, 130), g(200, 150), false)]);
@@ -398,7 +403,7 @@ fn click_button(f: &mut Fixture, label: &str) {
 
 #[test]
 fn each_shape_has_its_dialog_with_the_listed_controls() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let ellipse = Shape::Ellipse {
         area: Area::new(u(34, 20), u(44, 28)),
         stroke: Stroke::default(),
@@ -452,7 +457,7 @@ fn each_shape_has_its_dialog_with_the_listed_controls() {
 
 #[test]
 fn numbers_and_alpha_are_limited_to_their_ranges() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[arrow(g(10, 16), g(20, 16))]);
     open_dialog(&mut f, g(15, 16));
     let percent = (Some(0.0), Some(100.0));
@@ -467,7 +472,7 @@ fn numbers_and_alpha_are_limited_to_their_ranges() {
 
 #[test]
 fn filling_controls_follow_enable_filling() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[rectangle(g(10, 20), g(20, 28), false)]);
     open_dialog(&mut f, g(10, 24));
     assert!(is_disabled(&f, Role::ComboBox, "Fill Style"));
@@ -479,7 +484,7 @@ fn filling_controls_follow_enable_filling() {
 
 #[test]
 fn default_color_can_be_switched_off_and_on() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[arrow(g(10, 16), g(20, 16))]);
     open_dialog(&mut f, g(15, 16));
     let color = |f: &mut Fixture| match dialog_shape(f) {
@@ -494,7 +499,7 @@ fn default_color_can_be_switched_off_and_on() {
 
 #[test]
 fn cancel_and_esc_change_nothing_and_ok_is_one_undo_step() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let shape = rectangle(g(10, 20), g(20, 28), false);
     add(&mut f, std::slice::from_ref(&shape));
     let saved = f.app().doc.schematic.clone();
@@ -558,7 +563,7 @@ fn cancel_and_esc_change_nothing_and_ok_is_one_undo_step() {
 
 #[test]
 fn shortcuts_wait_for_the_dialog_and_a_new_document_closes_it() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[rectangle(g(10, 20), g(20, 28), false)]);
     open_dialog(&mut f, g(10, 24));
     for key in [Key::Delete, Key::W, Key::R] {
@@ -576,7 +581,7 @@ fn shortcuts_wait_for_the_dialog_and_a_new_document_closes_it() {
 
 #[test]
 fn a_transparent_shape_can_still_be_selected_and_edited() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let invisible = Ink {
         alpha: Alpha::new(0).unwrap(),
         ..Ink::default()
@@ -633,7 +638,7 @@ fn line(from: GridPoint, to: GridPoint) -> Shape {
 
 #[test]
 fn dragging_an_end_moves_only_that_end_as_one_undo_step() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[arrow(g(10, 10), g(30, 10))]);
     forget_history(&mut f);
     select_at(&mut f, g(20, 10));
@@ -650,7 +655,7 @@ fn dragging_an_end_moves_only_that_end_as_one_undo_step() {
 
 #[test]
 fn dragging_a_corner_keeps_the_opposite_one_also_past_it() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[rectangle(g(10, 10), g(20, 18), false)]);
     select_at(&mut f, g(10, 14));
     drag_grid(&mut f, g(20, 18), g(30, 24));
@@ -664,7 +669,7 @@ fn dragging_a_corner_keeps_the_opposite_one_also_past_it() {
 
 #[test]
 fn a_drag_that_would_empty_a_shape_keeps_the_last_valid_one() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[line(g(10, 10), g(20, 10))]);
     forget_history(&mut f);
     select_at(&mut f, g(15, 10));
@@ -679,7 +684,7 @@ fn a_drag_that_would_empty_a_shape_keeps_the_last_valid_one() {
 
 #[test]
 fn a_handle_wins_over_a_component_under_it() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[line(g(10, 10), g(20, 10))]);
     select_at(&mut f, g(15, 10));
     add_resistor(&mut f, g(20, 10));
@@ -694,7 +699,7 @@ fn a_handle_wins_over_a_component_under_it() {
 
 #[test]
 fn outlines_are_not_selected_from_inside_and_filled_shapes_are() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(
         &mut f,
         &[
@@ -710,7 +715,7 @@ fn outlines_are_not_selected_from_inside_and_filled_shapes_are() {
 
 #[test]
 fn handles_are_where_the_shape_can_be_resized_even_when_transparent() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let invisible = Stroke {
         ink: Ink {
             alpha: Alpha::new(0).unwrap(),
@@ -731,7 +736,7 @@ fn handles_are_where_the_shape_can_be_resized_even_when_transparent() {
 
 #[test]
 fn a_mixed_selection_moves_together_and_wires_stay_attached() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add_resistor(&mut f, g(20, 20));
     f.app_mut().doc.apply(|s| {
         add_wire(s, &[g(22, 20), g(30, 20)]).expect("a wire");
@@ -755,7 +760,7 @@ fn a_mixed_selection_moves_together_and_wires_stay_attached() {
 
 #[test]
 fn rotate_and_mirror_act_on_paintings_and_mixed_selections() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add(&mut f, &[line(g(30, 10), g(40, 10))]);
     select_at(&mut f, g(35, 10));
     f.key(Key::R, Modifiers::NONE);
@@ -774,7 +779,7 @@ fn rotate_and_mirror_act_on_paintings_and_mixed_selections() {
 
 #[test]
 fn cut_copy_and_paste_keep_properties_and_order() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let first = rectangle(g(10, 10), g(20, 18), true);
     let second = arrow(g(12, 12), g(30, 24));
     add(&mut f, &[first.clone(), second.clone()]);
@@ -804,7 +809,7 @@ fn cut_copy_and_paste_keep_properties_and_order() {
 
 #[test]
 fn a_painting_dragged_over_terminals_connects_nothing() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     add_resistor(&mut f, g(20, 20));
     add(&mut f, &[line(g(10, 30), g(30, 30))]);
     let netlist =
@@ -835,7 +840,7 @@ fn type_text(f: &mut Fixture, text: &str) {
 
 #[test]
 fn one_click_with_text_opens_its_dialog_and_ok_places_it() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     choose(&mut f, "Text");
     click_grid(&mut f, g(20, 20));
     assert!(f.app().painting_dialog.is_some());
@@ -882,7 +887,7 @@ fn one_click_with_text_opens_its_dialog_and_ok_places_it() {
 
 #[test]
 fn typing_goes_to_the_text_field() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     choose(&mut f, "Text");
     click_grid(&mut f, g(20, 20));
     f.frames(2);
@@ -895,7 +900,7 @@ fn typing_goes_to_the_text_field() {
 
 #[test]
 fn a_text_is_edited_turned_and_selected_inside_its_box() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let text = Shape::Text {
         at: u(20, 30),
         text: "a long note".to_owned(),
@@ -923,7 +928,7 @@ fn a_text_is_edited_turned_and_selected_inside_its_box() {
 
 #[test]
 fn four_clicks_place_an_arc_and_esc_drops_one() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     // The box, the start to the right and the end above.
     let clicks = [g(20, 20), g(40, 32), g(46, 26), g(30, 14)];
     for stop in 1..clicks.len() {
@@ -971,7 +976,7 @@ fn four_clicks_place_an_arc_and_esc_drops_one() {
 
 #[test]
 fn text_and_arcs_survive_saving() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let list = [
         Shape::Text {
             at: u(10, 10),
@@ -1060,7 +1065,7 @@ fn type_number(f: &mut Fixture, label: &str, number: &str) {
 
 #[test]
 fn one_click_with_image_opens_its_dialog_and_each_format_loads() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let dir = TempDir::new("formats");
     let names = ["a.bmp", "a.gif", "a.jpg", "a.png", "a.svg"];
     for (i, name) in names.into_iter().enumerate() {
@@ -1093,7 +1098,7 @@ fn one_click_with_image_opens_its_dialog_and_each_format_loads() {
 
 #[test]
 fn what_cannot_be_used_is_refused_and_changes_nothing() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let dir = TempDir::new("refused");
     let text = dir.path().join("text.png");
     std::fs::write(&text, "not a picture").unwrap();
@@ -1121,7 +1126,7 @@ fn what_cannot_be_used_is_refused_and_changes_nothing() {
 
 #[test]
 fn the_ratio_is_kept_until_it_is_released_and_the_size_can_be_reset() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let dir = TempDir::new("ratio");
     choose(&mut f, "Image");
     click_grid(&mut f, g(20, 20));
@@ -1145,7 +1150,7 @@ fn the_ratio_is_kept_until_it_is_released_and_the_size_can_be_reset() {
 
 #[test]
 fn an_image_is_resized_turned_and_mirrored() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let dir = TempDir::new("edit");
     place_image(&mut f, &dir, g(20, 20), 120, 80);
     assert_eq!(image_area(&shapes(&f)[0]), Area::new(u(20, 20), u(32, 28)));
@@ -1173,7 +1178,7 @@ fn an_image_is_resized_turned_and_mirrored() {
 
 #[test]
 fn a_saved_circuit_keeps_its_pictures() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let pictures = TempDir::new("source");
     place_image(&mut f, &pictures, g(20, 20), 30, 30);
     let drawn = shapes(&f);
@@ -1190,7 +1195,7 @@ fn a_saved_circuit_keeps_its_pictures() {
 
 #[test]
 fn a_picture_that_cannot_be_decoded_can_still_be_handled() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     let broken = Shape::Image {
         area: Area::new(u(20, 20), u(30, 26)),
         picture: Picture::new(vec![1, 2, 3]).unwrap(),
@@ -1214,7 +1219,7 @@ fn a_picture_that_cannot_be_decoded_can_still_be_handled() {
 
 #[test]
 fn the_color_picker_and_the_lists_work_inside_the_dialog() {
-    let mut f = fixture();
+    let mut f = tall_fixture();
     // The picker of egui labels its copy button with a symbol that none of the application's
     // fonts has, so the application shows an empty box there. The test harness would stop at it.
     f.harness

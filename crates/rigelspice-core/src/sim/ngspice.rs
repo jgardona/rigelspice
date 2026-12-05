@@ -20,6 +20,7 @@ use super::startup::{self, UserDirs};
 use super::{
     LogLine, LogUpdate, RunHandle, RunOutput, RunRequest, RunStatus, SimError, Simulator, Stream,
 };
+use crate::external::{EXTERNAL_BEGIN, EXTERNAL_END};
 
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
 const RAW_NAME: &str = "result.raw";
@@ -163,6 +164,35 @@ pub fn classify(
     }
 }
 
+/// The file of a run that holds the external definitions.
+const INCLUDE_NAME: &str = "external.inc";
+
+/// Moves the external definitions of `netlist` out into the text of a file at `path`, and puts an
+/// `.include` of it in their place, so that the compatibility modes that translate included files
+/// apply to them (feature 023, research R3).
+fn split_external(netlist: &str, path: &Path) -> (String, Option<String>) {
+    let mut main = Vec::new();
+    let mut included = Vec::new();
+    let mut inside = false;
+    let mut found = false;
+    for line in netlist.lines() {
+        if !inside && line == EXTERNAL_BEGIN {
+            inside = true;
+            found = true;
+            main.push(format!(".include \"{}\"", path.display()));
+        } else if inside && line == EXTERNAL_END {
+            inside = false;
+        } else if inside {
+            included.push(line);
+        } else {
+            main.push(line.to_owned());
+        }
+    }
+    let mut main = main.join("\n");
+    main.push('\n');
+    (main, found.then(|| included.join("\n") + "\n"))
+}
+
 fn unique_run_dir() -> PathBuf {
     static COUNTER: AtomicU64 = AtomicU64::new(0);
     let n = COUNTER.fetch_add(1, Ordering::Relaxed);
@@ -190,9 +220,15 @@ impl NgspiceSimulator {
         std::fs::create_dir_all(&run_dir).map_err(|e| SimError::Io(e.to_string()))?;
         let raw_path = run_dir.join(RAW_NAME);
         let netlist_path = run_dir.join(NETLIST_NAME);
-        let netlist = prepare_netlist(&request.netlist, &raw_path);
+        let include_path = run_dir.join(INCLUDE_NAME);
+        let (netlist, included) = split_external(&request.netlist, &include_path);
+        let netlist = prepare_netlist(&netlist, &raw_path);
         let user_dirs = UserDirs::from_env(request.working_dir_hint.as_deref());
         let written = std::fs::write(&netlist_path, netlist)
+            .and_then(|()| match included {
+                Some(text) => std::fs::write(&include_path, text),
+                None => Ok(()),
+            })
             .and_then(|()| startup::write(&run_dir, request.compat_mode, &user_dirs));
         if let Err(e) = written {
             let _ = std::fs::remove_dir_all(&run_dir);

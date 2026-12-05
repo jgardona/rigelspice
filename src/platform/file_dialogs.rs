@@ -34,6 +34,8 @@ pub trait FileDialogs {
     fn pick_export(&mut self, suggested: &str, kind: ExportKind) -> Option<PathBuf>;
     /// Asks for a picture to embed in an image painting.
     fn pick_image(&mut self) -> Option<PathBuf>;
+    /// Asks for a model or netlist file of a file component.
+    fn pick_model_file(&mut self) -> Option<PathBuf>;
 }
 
 /// Native dialogs through `rfd`.
@@ -41,6 +43,16 @@ pub trait FileDialogs {
 pub struct RfdDialogs;
 
 impl FileDialogs for RfdDialogs {
+    fn pick_model_file(&mut self) -> Option<PathBuf> {
+        rfd::FileDialog::new()
+            .add_filter(
+                "SPICE models and netlists",
+                &["lib", "cir", "sub", "mod", "sp", "spice", "net", "txt"],
+            )
+            .add_filter("All files", &["*"])
+            .pick_file()
+    }
+
     fn pick_open(&mut self) -> Option<PathBuf> {
         rfd::FileDialog::new()
             .add_filter("ngspice netlist", &["cir", "net", "sp", "spice"])

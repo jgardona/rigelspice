@@ -2,12 +2,15 @@
 //! [`super::format`].
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use thiserror::Error;
 
 use super::Document;
 use super::format::{FormatError, LoadWarning, from_text, to_text};
+use crate::external::{relative_source, resolve_source};
 use crate::netlist::ImportReport;
+use crate::schematic::ComponentParams;
 
 /// Errors of document file access. Every variant names the file (FR-033).
 #[derive(Clone, Debug, PartialEq, Eq, Error)]
@@ -56,6 +59,30 @@ fn temp_path(path: &Path) -> PathBuf {
     path.with_file_name(name)
 }
 
+/// Keeps the model file paths of the file components pointing at the same files when the
+/// circuit moves to another folder.
+fn rebase_sources(doc: &mut Document, new_path: &Path) {
+    let Some(old) = doc.path().and_then(Path::parent).map(Path::to_path_buf) else {
+        return;
+    };
+    let new = new_path.parent();
+    if new == Some(old.as_path()) {
+        return;
+    }
+    for c in &mut doc.schematic.components {
+        let Some(definition) = c.params.external_definition() else {
+            continue;
+        };
+        let file = resolve_source(definition.source(), Some(&old));
+        let moved = Arc::new(definition.with_source(&relative_source(&file, new)));
+        match &mut c.params {
+            ComponentParams::SpiceLibrary(d) => d.set_definition(moved),
+            ComponentParams::SpiceNetlist(d) => d.set_definition(moved),
+            _ => {}
+        }
+    }
+}
+
 /// Saves `doc` to `path` atomically: the text is written to `<file>.tmp` in the same directory
 /// and renamed over the target. On success the document is marked saved; on failure the
 /// original file is untouched and the document stays dirty.
@@ -68,6 +95,7 @@ pub fn save(doc: &mut Document, path: &Path) -> Result<(), DocumentIoError> {
         path: path.to_path_buf(),
         message: e.to_string(),
     };
+    rebase_sources(doc, path);
     let text = to_text(&doc.schematic);
     let tmp = temp_path(path);
     std::fs::write(&tmp, text).map_err(io_err)?;

@@ -31,7 +31,7 @@ pub struct PartUse {
 
 /// `base`, or `base` with the first suffix `_2`, `_3`, … that is not in `taken`; the result is
 /// added to `taken`. Names are compared ignoring case.
-fn free_name(base: &str, taken: &mut HashSet<String>) -> String {
+pub(super) fn free_name(base: &str, taken: &mut HashSet<String>) -> String {
     let mut name = base.to_owned();
     let mut suffix = 1u32;
     while !taken.insert(name.to_ascii_lowercase()) {

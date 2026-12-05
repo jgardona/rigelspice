@@ -382,7 +382,7 @@ fn meter_lines(
 ) -> (Vec<String>, MeterReading) {
     let elements: Vec<String> = meter_element_names(c.kind(), designator)
         .iter()
-        .map(|name| names.allocate(name))
+        .map(|name| names.allocate_element(name))
         .collect();
     let n = nodes.join(" ");
     let lower = designator.to_ascii_lowercase();
@@ -1266,6 +1266,25 @@ mod tests {
         );
         assert!(!text.contains(".tran"));
         assert_eq!(n.warnings.len(), 1);
+    }
+
+    #[test]
+    fn a_script_that_names_an_ammeter_leaves_its_element_name() {
+        let mut s = labeled(ComponentKind::Ammeter);
+        let script = ".control\n  let x = i(vam1)\n.endc";
+        add_text_block(&mut s, p(0, 9), script, TextOrigin::User);
+        let n = generate(&s).unwrap();
+        assert_eq!(n.elements[0].designator, "AM1");
+        assert!(n.elements[0].line.starts_with("VAM1 "), "{n:?}");
+        assert_eq!(n.meters[0].raw_vector, "i(vam1)");
+    }
+
+    #[test]
+    fn an_ammeter_avoids_an_element_that_a_text_block_defines() {
+        let mut s = labeled(ComponentKind::Ammeter);
+        add_text_block(&mut s, p(0, 9), "vam1 x 0 DC 1", TextOrigin::User);
+        let n = generate(&s).unwrap();
+        assert!(n.elements[0].line.starts_with("VAM1_2 "), "{n:?}");
     }
 
     #[test]

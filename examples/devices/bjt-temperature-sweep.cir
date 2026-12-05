@@ -1,10 +1,10 @@
 Transistor temperature sweep
-*@rigel {"format":"rigelspice","version":4}
+*@rigel {"format":"rigelspice","version":5}
+*@rigel {"at":[24,8],"c":"AM1","k":"ammeter","mir":false,"rot":180}
 *@rigel {"at":[17,21],"c":"QX2N2222A_1","k":"npn","mir":false,"part":"BJT_Extended_2N2222A","rot":0}
 *@rigel {"at":[10,13],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[17,13],"c":"R2","mir":false,"rot":270}
 *@rigel {"at":[31,12],"c":"V1","mir":false,"rot":0}
-*@rigel {"at":[24,8],"c":"VPr1","mir":false,"rot":90}
 *@rigel {"at":[31,16],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"at":[17,25],"c":"#gnd2","mir":false,"rot":0}
 *@rigel {"w":[[17,15],[17,16]]}
@@ -33,8 +33,8 @@ Transistor temperature sweep
 R1 n003 n001 300K tc1=0.0 tc2=0.0
 R2 Vce n001 1K tc1=0.0 tc2=0.0
 V1 n002 0 DC 12
-VPr1 n002 n001 DC 0
 QX2N2222A_1 Vce n003 0 BJT_Extended_2N2222A AREA=1
+VAM1 n002 n001 DC 0
 *@rigel {"form":"device","instance":"AREA=1","library":"BJT_Extended","name":"2N2222A","nodes":["c","b","e"],"part_begin":"BJT_Extended_2N2222A","symbol":"npn"}
 .MODEL BJT_Extended_2N2222A npn (Is=14.34F Nf=1 Nr=1 Ikf=0.2847 Ikr=0 Vaf=74.03 Var=0 Ise=14.34F Ne=1.307 Isc=0 Nc=2 Bf=255.9 Br=6.092 Rbm=0 Irb=0 Rc=1 Re=0 Rb=10 Cje=22.01P Vje=0.75 Mje=0.377 Cjc=7.306P Vjc=0.75 Mjc=0.3416 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=411.1P Xtf=3 Vtf=0 Itf=0.6 Tr=46.91N Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
 *@rigel {"part_end":"BJT_Extended_2N2222A"}
@@ -48,5 +48,5 @@ QX2N2222A_1 Vce n003 0 BJT_Extended_2N2222A AREA=1
 *@rigel {"text_end":1}
 *@rigel {"at":[50,-100],"p":"text","text":"ra3xdh:\nI have added the property UseGlobTemp=yes/no \nThe default is yes. If set to yes it uses global temperature. \nOtherwise the device uses temperature defined in Temp. \nThe temperature sweep will be possible for device using default parameters."}
 *@rigel {"at":[50,-270],"p":"text","size":18,"text":"Transistor temperature sweep"}
-*@rigel {"at":[50,-234],"p":"text","text":"The transistor follows the global temperature.\nRun the sweep of the temperature from -40 to 85 degrees and display v(vce) and i(vpr1)."}
+*@rigel {"at":[50,-234],"p":"text","text":"The transistor follows the global temperature.\nRun the sweep of the temperature from -40 to 85 degrees and display v(vce) and i(am1)."}
 .end

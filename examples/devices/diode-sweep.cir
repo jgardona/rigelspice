@@ -1,8 +1,8 @@
 Diode current-voltage curve
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":5}
+*@rigel {"at":[17,14],"c":"AM1","k":"ammeter","mir":false,"rot":0}
 *@rigel {"at":[24,19],"c":"D1","k":"diode","mir":false,"rot":90}
 *@rigel {"at":[10,19],"c":"V1","mir":false,"rot":0}
-*@rigel {"at":[17,14],"c":"VPr1","mir":false,"rot":270}
 *@rigel {"at":[10,24],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"at":[24,24],"c":"#gnd2","mir":false,"rot":0}
 *@rigel {"w":[[10,17],[10,16]]}
@@ -19,8 +19,8 @@ Diode current-voltage curve
 *@rigel {"w":[[24,14],[24,16]]}
 *@rigel {"at":[24,14],"l":"Vd"}
 V1 n001 0 DC 1
-VPr1 n001 Vd DC 0
 D1 Vd 0 1N4007
+VAM1 n001 Vd DC 0
 *@rigel {"at":[6,30],"text_begin":1}
 .control
   dc v1 0 2 0.0100503
@@ -35,5 +35,5 @@ D1 Vd 0 1N4007
 *@rigel {"text_end":2}
 *@rigel {"at":[60,-70],"p":"text","text":"This is DC-sweep usage example. Run simulation\nand obtain IV-chart of diode.\n\nNOTE: This Example could be run only with Ngspice/Xyce"}
 *@rigel {"at":[60,-210],"p":"text","size":18,"text":"Diode current-voltage curve"}
-*@rigel {"at":[60,-174],"p":"text","text":"The DC sweep raises the voltage across a 1N4007 diode from 0 V to 2 V.\nDisplay i(vpr1), the diode current."}
+*@rigel {"at":[60,-174],"p":"text","text":"The DC sweep raises the voltage across a 1N4007 diode from 0 V to 2 V.\nDisplay i(am1), the diode current."}
 .end

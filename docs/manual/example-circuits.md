@@ -23,6 +23,9 @@ The simulation commands are in a [text block](text-blocks.md) below the circuit,
 `.control` and `.endc`. Change a value or a command and run again to see its effect. Each file is
 also a plain netlist that runs with `ngspice -b <file>`.
 
+Where an example measures a current, an [ammeter](meters.md) stands in that branch. Its signal,
+such as `i(am1)`, is not shown on its own: click the ammeter or tick the signal in **Signals**.
+
 ## Models of the transistors and diodes
 
 Where the [model library](model-library.md) has the same model as the original circuit, the

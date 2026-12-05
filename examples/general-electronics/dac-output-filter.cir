@@ -1,11 +1,13 @@
 DAC output filter
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":5}
 *@rigel {"at":[55,50],"c":"C1","mir":false,"rot":0}
 *@rigel {"at":[55,62],"c":"C2","mir":false,"rot":0}
 *@rigel {"at":[89,62],"c":"C3","mir":false,"rot":0}
 *@rigel {"at":[89,50],"c":"C4","mir":false,"rot":0}
 *@rigel {"at":[89,68],"c":"C5","mir":false,"rot":0}
 *@rigel {"at":[109,56],"c":"C6","mir":false,"rot":0}
+*@rigel {"at":[37,50],"c":"Neg","k":"ammeter","mir":false,"rot":0}
+*@rigel {"at":[37,62],"c":"Pos","k":"ammeter","mir":false,"rot":0}
 *@rigel {"at":[25,62],"c":"R16","mir":false,"rot":180}
 *@rigel {"at":[25,50],"c":"R17","mir":false,"rot":180}
 *@rigel {"at":[55,44],"c":"R18","mir":false,"rot":180}
@@ -19,8 +21,6 @@ DAC output filter
 *@rigel {"at":[4,61],"c":"V1","mir":false,"rot":0}
 *@rigel {"at":[19,50],"c":"V2","mir":false,"rot":270}
 *@rigel {"at":[19,62],"c":"V3","mir":false,"rot":90}
-*@rigel {"at":[37,50],"c":"VNeg","mir":false,"rot":270}
-*@rigel {"at":[37,62],"c":"VPos","mir":false,"rot":270}
 *@rigel {"at":[87,56],"c":"XOP1","k":"opamp","mir":false,"rot":0}
 *@rigel {"at":[46,56],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"at":[4,66],"c":"#gnd2","mir":false,"rot":0}
@@ -144,9 +144,9 @@ C6 amp n007 22U
 V1 n003 0 DC 0 AC 0 0 SIN(0 0 1K 0 0 0)
 V2 n003 n004 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
 V3 n009 n003 DC 0 AC 1 0 SIN(0 1 1K 0 0 0)
+XOP1 n008 n006 amp opamp_XOP1
 VNeg n005 n001 DC 0
 VPos n010 n011 DC 0
-XOP1 n008 n006 amp opamp_XOP1
 .subckt opamp_XOP1 inp inn out
 Rin inp inn r=1t
 E1 int 0 inp inn 1E6

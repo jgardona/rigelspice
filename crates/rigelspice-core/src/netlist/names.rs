@@ -137,12 +137,22 @@ impl DefinedNames {
 #[derive(Clone, Debug)]
 pub struct NameAllocator {
     taken: HashSet<String>,
+    /// Words that text blocks use without defining an element of that name.
+    mentioned: HashSet<String>,
 }
 
 impl NameAllocator {
     /// Starts with every text block token and designator of `s` taken.
     pub fn new(s: &Schematic) -> Self {
-        let mut taken = text_tokens(s);
+        // The first word of a line can define an element.
+        let mut taken: HashSet<String> = s
+            .text_blocks
+            .iter()
+            .flat_map(|t| t.text.lines())
+            .filter_map(|line| line.split_whitespace().next())
+            .map(str::to_ascii_lowercase)
+            .collect();
+        let mentioned = text_tokens(s);
         taken.extend(
             s.components
                 .iter()
@@ -157,7 +167,7 @@ impl NameAllocator {
                 .filter_map(|c| c.params.external_model())
                 .map(|name| name.as_str().to_ascii_lowercase()),
         );
-        Self { taken }
+        Self { taken, mentioned }
     }
 
     /// Takes a name that something else in the netlist uses.
@@ -167,9 +177,21 @@ impl NameAllocator {
 
     /// Returns `base`, or `base` with the first free suffix `_2`, `_3`, …, and takes it.
     pub fn allocate(&mut self, base: &str) -> String {
+        self.first_free(base, true)
+    }
+
+    /// As [`Self::allocate`], for the element of a part that scripts read by its name, as that
+    /// of a meter: a text block that only mentions the name does not take it.
+    pub fn allocate_element(&mut self, base: &str) -> String {
+        self.first_free(base, false)
+    }
+
+    fn first_free(&mut self, base: &str, avoid_mentions: bool) -> String {
         let mut name = base.to_owned();
         let mut suffix = 1u32;
-        while !self.taken.insert(name.to_ascii_lowercase()) {
+        while (avoid_mentions && self.mentioned.contains(&name.to_ascii_lowercase()))
+            || !self.taken.insert(name.to_ascii_lowercase())
+        {
             suffix += 1;
             name = format!("{base}_{suffix}");
         }

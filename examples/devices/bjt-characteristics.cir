@@ -1,9 +1,9 @@
 Transistor output characteristics
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":5}
 *@rigel {"at":[22,23],"c":"Ib","mir":false,"rot":180}
+*@rigel {"at":[41,12],"c":"Ic","k":"ammeter","mir":false,"rot":180}
 *@rigel {"at":[32,18],"c":"QT1","k":"npn","mir":false,"rot":0}
 *@rigel {"at":[50,17],"c":"Vce","mir":false,"rot":0}
-*@rigel {"at":[41,12],"c":"VIc","mir":false,"rot":90}
 *@rigel {"at":[32,22],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"at":[50,22],"c":"#gnd2","mir":false,"rot":0}
 *@rigel {"at":[22,28],"c":"#gnd3","mir":false,"rot":0}
@@ -26,8 +26,8 @@ Transistor output characteristics
 *@rigel {"w":[[50,12],[50,14]]}
 *@rigel {"w":[[44,12],[50,12]]}
 Vce n002 0 DC 1
-VIc n002 n001 DC 0
 Ib 0 n003 DC 1
+VIc n002 n001 DC 0
 QT1 n001 n003 0 QMOD_T1
 *@rigel {"at":[19,34],"text_begin":1}
 .control

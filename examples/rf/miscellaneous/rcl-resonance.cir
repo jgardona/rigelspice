@@ -1,10 +1,10 @@
 Series RCL resonance
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":5}
+*@rigel {"at":[9,8],"c":"AM1","k":"ammeter","mir":false,"rot":0}
 *@rigel {"at":[28,8],"c":"C1","mir":false,"rot":0}
 *@rigel {"at":[18,8],"c":"L1","mir":false,"rot":0}
 *@rigel {"at":[35,13],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[3,13],"c":"V1","mir":false,"rot":0}
-*@rigel {"at":[9,8],"c":"VPr1","mir":false,"rot":270}
 *@rigel {"at":[3,18],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"at":[35,18],"c":"#gnd2","mir":false,"rot":0}
 *@rigel {"w":[[16,8],[15,8]]}
@@ -31,7 +31,7 @@ R1 0 out 30 tc1=0.0 tc2=0.0
 C1 n002 out 40P
 L1 n001 n002 10U
 V1 in 0 DC 0 AC 0.6 0 SIN(0 0.6 7.5MEG 0 0 0)
-VPr1 in n001 DC 0
+VAM1 in n001 DC 0
 *@rigel {"at":[0,42],"text_begin":1}
 .control
   ac lin 101 1meg 16meg

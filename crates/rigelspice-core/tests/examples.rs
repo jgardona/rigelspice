@@ -18,10 +18,11 @@ use rigelspice_core::document::Document;
 use rigelspice_core::document::io::{load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation};
 use rigelspice_core::library::ModelLibrary;
+use rigelspice_core::netlist::generate;
 use rigelspice_core::netlist::reader::{Line, read};
 use rigelspice_core::painting::{Angle, Ink, PaintPoint, Shape, TextSize};
 use rigelspice_core::schematic::edit::{add_painting, add_text_block, add_wire, place_component};
-use rigelspice_core::schematic::{ComponentKind, Schematic, TextOrigin};
+use rigelspice_core::schematic::{ComponentKind, ComponentParams, Schematic, TextOrigin};
 use rigelspice_core::units::parse_spice_number;
 
 #[test]
@@ -30,6 +31,95 @@ fn every_example_keeps_the_file_rules() {
     let failures = check_examples(&root);
     assert!(failures.is_empty(), "\n{}", failures.join("\n"));
     assert!(!examples(&root).is_empty(), "there is no example");
+}
+
+/// The examples that measure a current, with the labels of their ammeters
+/// (specs/022-example-ammeters/contracts/examples.md).
+const AMMETERS: [(&str, &[&str]); 17] = [
+    ("b-sources/tunnel-diode-b-source.cir", &["AM1"]),
+    ("devices/bjt-characteristics.cir", &["Ic"]),
+    ("devices/bjt-dc-curves.cir", &["AM1"]),
+    ("devices/bjt-temper-sweep.cir", &["AM1"]),
+    ("devices/bjt-temperature-sweep.cir", &["AM1"]),
+    ("devices/diode-double-sweep.cir", &["AM1"]),
+    ("devices/diode-sweep.cir", &["AM1"]),
+    (
+        "general-electronics/2n3904-follower.cir",
+        &["AM1", "AM2", "AM3"],
+    ),
+    ("general-electronics/dac-output-filter.cir", &["Neg", "Pos"]),
+    ("ngspice-features/parameter-sweep.cir", &["AM1"]),
+    ("passive-circuits/wheatstone-bridge.cir", &["AM1"]),
+    (
+        "rf/amplifiers/distortion-simulations/distortion.cir",
+        &["AM1"],
+    ),
+    ("rf/amplifiers/q2n2222a/bjt-amplifier.cir", &["AM1"]),
+    ("rf/amplifiers/q2n2222a/bjt-fourier.cir", &["AM1"]),
+    ("rf/amplifiers/q2n2222a/bjt-load-sweep.cir", &["AM1"]),
+    ("rf/amplifiers/q2n2222a/bjt-noise.cir", &["AM1"]),
+    ("rf/miscellaneous/rcl-resonance.cir", &["AM1"]),
+];
+
+fn listed_example(file: &str) -> Schematic {
+    load(&repository_examples().join(file))
+        .unwrap_or_else(|e| panic!("{file}: {e}"))
+        .document
+        .schematic
+}
+
+#[test]
+fn examples_that_measure_a_current_use_ammeters() {
+    for (file, expected) in AMMETERS {
+        let s = listed_example(file);
+        let mut labels: Vec<&str> = s
+            .components
+            .iter()
+            .filter(|c| c.kind() == ComponentKind::Ammeter)
+            .filter_map(|c| c.designator.as_ref().map(|d| d.as_str()))
+            .collect();
+        labels.sort_unstable();
+        assert_eq!(labels, expected, "{file}: A1");
+        for c in &s.components {
+            let ComponentParams::DcVoltageSource(p) = &c.params else {
+                continue;
+            };
+            let name = c.designator.as_ref().map_or("", |d| d.as_str());
+            // The script of the distortion example sets the value of V3.
+            let set_by_script = file.ends_with("distortion.cir") && name == "V3";
+            let zero = p
+                .values()
+                .iter()
+                .all(|v| matches!(v.to_string().trim(), "" | "0"));
+            assert!(!zero || set_by_script, "{file}: A2: {name} is a 0 V source");
+        }
+    }
+}
+
+#[test]
+fn texts_name_the_signals_of_the_ammeters() {
+    for (file, _) in AMMETERS {
+        let s = listed_example(file);
+        let netlist = generate(&s).unwrap_or_else(|e| panic!("{file}: {e}"));
+        let signals: Vec<&str> = netlist.meters.iter().map(|m| m.signal.as_str()).collect();
+        for p in &s.paintings {
+            let Shape::Text { text, .. } = &p.shape else {
+                continue;
+            };
+            let text = text.to_ascii_lowercase();
+            for old in ["i(vpr", "i(vic)", "i(v2)", "current probe"] {
+                assert!(!text.contains(old), "{file}: A3: a text says `{old}`");
+            }
+            for (at, _) in text.match_indices("i(") {
+                // Only the current itself, not the end of a longer name.
+                if text[..at].ends_with(|c: char| c.is_ascii_alphanumeric()) {
+                    continue;
+                }
+                let named = &text[at..=at + text[at..].find(')').unwrap_or(1)];
+                assert!(signals.contains(&named), "{file}: A3: no signal {named}");
+            }
+        }
+    }
 }
 
 /// How the names of the entries begin that mark places in the source files of the library. All

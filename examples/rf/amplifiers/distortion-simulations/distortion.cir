@@ -1,5 +1,6 @@
 Distortion analysis of an amplifier
-*@rigel {"format":"rigelspice","version":4}
+*@rigel {"format":"rigelspice","version":5}
+*@rigel {"at":[65,8],"c":"AM1","k":"ammeter","mir":false,"rot":180}
 *@rigel {"at":[31,18],"c":"C1","mir":false,"rot":0}
 *@rigel {"at":[62,17],"c":"C2","mir":false,"rot":0}
 *@rigel {"at":[48,21],"c":"Q2N2222A_1","k":"npn","mir":false,"part":"Transistors_2N2222A","rot":0}
@@ -11,7 +12,6 @@ Distortion analysis of an amplifier
 *@rigel {"at":[78,18],"c":"V1","mir":false,"rot":0}
 *@rigel {"at":[10,21],"c":"V2","mir":false,"rot":0}
 *@rigel {"at":[10,27],"c":"V3","mir":false,"rot":0}
-*@rigel {"at":[65,8],"c":"VPr1","mir":false,"rot":90}
 *@rigel {"at":[10,30],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"at":[36,30],"c":"#gnd2","mir":false,"rot":0}
 *@rigel {"at":[48,30],"c":"#gnd3","mir":false,"rot":0}
@@ -75,8 +75,8 @@ C2 c out 0.1U
 V1 n002 0 DC 12
 V2 n003 n004 DC 0 AC 0.2 0 SIN(0 0 1k 0 0 0)
 V3 n004 0 DC 0
-VPr1 n002 n001 DC 0
 Q2N2222A_1 c b e Transistors_2N2222A AREA=1
+VAM1 n002 n001 DC 0
 *@rigel {"form":"device","instance":"AREA=1","library":"Transistors","name":"2N2222A","nodes":["c","b","e"],"part_begin":"Transistors_2N2222A","symbol":"npn"}
 .MODEL Transistors_2N2222A npn (Is=8.11E-14 Nf=1 Nr=1 Ikf=0.5 Ikr=0.225 Vaf=113 Var=24 Ise=1.06E-11 Ne=2 Isc=0 Nc=2 Bf=205 Br=4 Rbm=0 Irb=0 Rc=0.137 Re=0.343 Rb=1.37 Cje=2.95E-11 Vje=0.75 Mje=0.33 Cjc=1.52E-11 Vjc=0.75 Mjc=0.33 Xcjc=1 Cjs=0 Vjs=0.75 Mjs=0 Fc=0.5 Tf=3.97E-10 Xtf=0 Vtf=0 Itf=0 Tr=8.5E-08 Kf=0 Af=1 Ptf=0 Xtb=1.5 Xti=3 Eg=1.11 Tnom=26.85 )
 *@rigel {"part_end":"Transistors_2N2222A"}

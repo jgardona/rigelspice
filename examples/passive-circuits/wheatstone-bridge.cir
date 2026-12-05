@@ -1,11 +1,11 @@
 Wheatstone bridge
-*@rigel {"format":"rigelspice","version":3}
+*@rigel {"format":"rigelspice","version":5}
+*@rigel {"at":[72,42],"c":"AM1","k":"ammeter","mir":false,"rot":0}
 *@rigel {"at":[64,38],"c":"R1","mir":false,"rot":270}
 *@rigel {"at":[80,38],"c":"R2","mir":false,"rot":90}
 *@rigel {"at":[64,46],"c":"R3","mir":false,"rot":90}
 *@rigel {"at":[80,46],"c":"R4","mir":false,"rot":270}
 *@rigel {"at":[54,44],"c":"V1","mir":false,"rot":0}
-*@rigel {"at":[72,42],"c":"V2","mir":false,"rot":270}
 *@rigel {"at":[54,62],"c":"#gnd1","mir":false,"rot":0}
 *@rigel {"w":[[72,26],[72,34]]}
 *@rigel {"w":[[72,50],[72,62]]}
@@ -33,7 +33,7 @@ R2 n001 b 400
 R3 a 0 100
 R4 0 b 200
 V1 n001 0 DC 5
-V2 a b DC 0
+VAM1 a b DC 0
 *@rigel {"at":[52,69],"text_begin":1}
 .control
   op
@@ -41,5 +41,5 @@ V2 a b DC 0
 .endc
 *@rigel {"text_end":1}
 *@rigel {"at":[520,108],"p":"text","size":18,"text":"Wheatstone bridge"}
-*@rigel {"at":[520,144],"p":"text","text":"A Wheatstone bridge: both arms divide the 5 V in the ratio 1 to 2, so a and\nb are at the same voltage and no current flows through the meter V2.\nIn the operating point compare v(a) with v(b) and read i(v2)."}
+*@rigel {"at":[520,144],"p":"text","text":"A Wheatstone bridge: both arms divide the 5 V in the ratio 1 to 2, so a and\nb are at the same voltage and no current flows through the ammeter AM1.\nIn the operating point compare v(a) with v(b) and read i(am1)."}
 .end

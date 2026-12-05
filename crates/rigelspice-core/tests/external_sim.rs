@@ -43,7 +43,10 @@ fn nodes_follow_pin_order_and_equal_parts_share_one_wrapper() {
     assert!(text.contains("\nX1 a b 0 rsx_divider\n"), "{text}");
     assert!(text.contains("\nX2 c d 0 rsx_divider\n"), "{text}");
     assert!(text.contains("\nX3 e f 0 rsx_divider_2\n"), "{text}");
-    assert!(text.contains("X0 n1 n2 n3 divider k=3"), "{text}");
+    assert!(
+        text.contains("X0 rsx_p1 rsx_p2 rsx_p3 divider k=3"),
+        "{text}"
+    );
     assert_eq!(netlist.externals.len(), 2);
 }
 
@@ -148,6 +151,24 @@ mod ngspice {
         let results = run(&s, CompatMode::NotSet);
         close(&results, "oa", 0.5);
         close(&results, "ob", 0.25);
+    }
+
+    /// Regression: the pins of a wrapper took the name of the model `N1` of the file, and
+    /// ngspice stopped with "could not find a valid modelname".
+    /// Expected value: the gate is at 0 V, so the transistor is off and no current flows
+    /// through the 1 kOhm resistor: v(o) is the 1 V of the source (analytical).
+    #[test]
+    fn a_model_named_like_a_wrapper_pin_simulates() {
+        let mut s = Schematic::new("t");
+        source(&mut s, "in", "1");
+        let mut resistor = ComponentParams::defaults(ComponentKind::Resistor);
+        assert!(resistor.set("r", Value::new("1k")));
+        place(&mut s, 40, resistor, &["in", "o"]);
+        let device = ComponentParams::SpiceLibrary(library("pin_names.lib", "pulldown"));
+        place(&mut s, 0, device, &["0", "o", "0"]);
+        text(&mut s, ".op");
+        let results = run(&s, CompatMode::NotSet);
+        close(&results, "o", 1.0);
     }
 
     #[test]

@@ -20,8 +20,8 @@ RigelSpice versions refuse version 6.
 
 ```text
 *@rigel {"ext_begin":"rsx_LM7805"}
-.subckt rsx_LM7805 n1 n2 n3
-X0 n1 n2 n3 LM7805 k=2
+.subckt rsx_LM7805 rsx_p1 rsx_p2 rsx_p3
+X0 rsx_p1 rsx_p2 rsx_p3 LM7805 k=2
 .subckt LM7805 in gnd out
 …
 .ends

@@ -25,7 +25,7 @@ impl ExternalSection {
     /// The lines of the wrapper.
     pub fn lines(&self) -> Vec<String> {
         let pins: Vec<String> = (1..=self.definition.pins().len())
-            .map(|n| format!("n{n}"))
+            .map(|n| format!("rsx_p{n}"))
             .collect();
         let pins = pins.join(" ");
         let mut call = format!("X0 {pins} {}", self.definition.part());

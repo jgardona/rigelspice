@@ -1,0 +1,8 @@
+* A model named like a netlist wrapper pin (N1), used inside a nested sub-circuit with parameters.
+.model N1 NMOS level=1
+.subckt nch d g s b w=1 l=1
+M1 d g s b N1 w={w} l={l}
+.ends
+.subckt pulldown s0 d g
+XM1 d g s0 s0 nch w=10u l=0.5u
+.ends

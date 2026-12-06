@@ -48,7 +48,7 @@ on the same point draw nothing. Paintings are placed by clicking, not by draggin
 
 ![The text dialog with its preview, the note on the notation, the text, its color, size and rotation angle](images/painting-text-dialog.png)
 
-The text is turned about its upper left corner. `R` turns it by a quarter, and `M` leaves it
+The text is turned about its upper left corner. `Ctrl+R` turns it by a quarter, and `Ctrl+M` leaves it
 readable. **Text** is only a drawing; commands for ngspice go in a
 [text block](text-blocks.md).
 
@@ -109,7 +109,7 @@ An image painting puts a picture, such as a logo, a photograph or a block diagra
 | **Reset to original dimensions** | returns to the size of the picture itself |
 
 The picture is stored inside the circuit file, so the circuit still shows it after the picture file
-is moved or deleted. Transparent parts of a picture stay transparent. `R` turns and `M` mirrors the
+is moved or deleted. Transparent parts of a picture stay transparent. `Ctrl+R` turns and `Ctrl+M` mirrors the
 picture. A picture file may have at most 10 MB; an animated GIF shows its first frame. See
 [troubleshooting](troubleshooting.md#a-picture-is-refused) when a picture is not accepted.
 
@@ -138,8 +138,8 @@ back.
 | move | drag a selected painting, together with the other selected items |
 | move one end of a line or arrow | drag the handle at that end |
 | resize a rectangle, ellipse, arc or image | drag a corner handle; the opposite corner stays |
-| turn by a quarter | `R` or `Ctrl+R` |
-| mirror | `M` |
+| turn by a quarter | `Ctrl+R` |
+| mirror | `Ctrl+M` |
 | cut, copy, paste | `Ctrl+X`, `Ctrl+C`, `Ctrl+V` |
 
 A handle of a selected painting is taken even when a circuit item lies under it. Dragging a corner

@@ -8,6 +8,7 @@ use rigelspice_core::schematic::ComponentKind;
 use super::canvas::PlaceKind;
 use super::canvas::interaction::{CanvasState, Tool, ToolState};
 use super::icons;
+use super::part_keys;
 
 /// Side of a panel button, in points.
 pub const BUTTON_SIZE: f32 = 40.0;
@@ -56,14 +57,30 @@ impl PanelItem {
         match self {
             PanelItem::Tool(ToolKind::Select) => Some("Esc"),
             PanelItem::Tool(ToolKind::Wire) => Some("W"),
-            PanelItem::Tool(ToolKind::Label) => Some("L"),
+            PanelItem::Tool(ToolKind::Label) => Some("N"),
+            PanelItem::Place(PlaceKind::Component(kind)) => {
+                part_keys::key_of(kind).map(|(key, _)| key.name())
+            }
             PanelItem::Place(_) | PanelItem::Paint(_) => None,
+        }
+    }
+
+    /// How many times the key is pressed to attach this item: a family of kinds cycles.
+    fn presses(self) -> usize {
+        match self {
+            PanelItem::Place(PlaceKind::Component(kind)) => {
+                part_keys::key_of(kind).map_or(1, |(_, presses)| presses)
+            }
+            _ => 1,
         }
     }
 
     /// The tooltip: the name and the shortcut.
     pub fn tooltip(self) -> String {
         match self.shortcut() {
+            Some(key) if self.presses() > 1 => {
+                format!("{} ({key}, press {} times)", self.name(), self.presses())
+            }
             Some(key) => format!("{} ({key})", self.name()),
             None => self.name().to_owned(),
         }
@@ -134,6 +151,12 @@ fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
         ComponentKind::Capacitor => (Passives, 1),
         ComponentKind::Inductor => (Passives, 2),
         ComponentKind::Ground => (Passives, 3),
+        ComponentKind::Transformer => (Passives, 4),
+        ComponentKind::SymmetricTransformer => (Passives, 5),
+        ComponentKind::MutualInductors => (Passives, 6),
+        ComponentKind::MutualInductors3 => (Passives, 7),
+        ComponentKind::TransmissionLine => (Passives, 8),
+        ComponentKind::TransmissionLine4 => (Passives, 9),
         ComponentKind::DcVoltageSource => (Sources, 0),
         ComponentKind::AcVoltageSource => (Sources, 1),
         ComponentKind::PulseVoltageSource => (Sources, 2),
@@ -159,6 +182,8 @@ fn slot(kind: ComponentKind) -> (PanelGroup, u8) {
         ComponentKind::Pnp => (Semiconductors, 5),
         ComponentKind::Nmos => (Semiconductors, 6),
         ComponentKind::Pmos => (Semiconductors, 7),
+        ComponentKind::Njfet => (Semiconductors, 8),
+        ComponentKind::Pjfet => (Semiconductors, 9),
         // Among the tools, which `PanelGroup::items` lists by hand.
         ComponentKind::SpiceLibrary => (Files, 0),
         ComponentKind::SpiceNetlist => (Files, 1),

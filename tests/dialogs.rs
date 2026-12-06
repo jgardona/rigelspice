@@ -554,7 +554,7 @@ fn corners(f: &Fixture) -> [egui::Pos2; 4] {
 }
 
 fn place_label(f: &mut Fixture, at: egui::Pos2) {
-    f.key(Key::L, Modifiers::NONE);
+    f.key(Key::N, Modifiers::NONE);
     f.click_at(at);
     settle(f);
     assert!(f.app().canvas.label_prompt.is_some(), "prompt at {at:?}");

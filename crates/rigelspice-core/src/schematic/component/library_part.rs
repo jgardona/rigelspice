@@ -27,13 +27,17 @@ pub enum PartSymbol {
     Nmos,
     /// P-channel MOS transistor.
     Pmos,
+    /// N-channel JFET.
+    Njf,
+    /// P-channel JFET.
+    Pjf,
     /// Op-amp with supply terminals.
     OpAmp,
 }
 
 impl PartSymbol {
     /// Every symbol.
-    pub const ALL: [PartSymbol; 9] = [
+    pub const ALL: [PartSymbol; 11] = [
         PartSymbol::Diode,
         PartSymbol::Zener,
         PartSymbol::Schottky,
@@ -42,6 +46,8 @@ impl PartSymbol {
         PartSymbol::Pnp,
         PartSymbol::Nmos,
         PartSymbol::Pmos,
+        PartSymbol::Njf,
+        PartSymbol::Pjf,
         PartSymbol::OpAmp,
     ];
 
@@ -56,6 +62,8 @@ impl PartSymbol {
             PartSymbol::Pnp => "pnp",
             PartSymbol::Nmos => "nmos",
             PartSymbol::Pmos => "pmos",
+            PartSymbol::Njf => "njf",
+            PartSymbol::Pjf => "pjf",
             PartSymbol::OpAmp => "opamp",
         }
     }
@@ -72,7 +80,9 @@ impl PartSymbol {
                 &["a", "k"]
             }
             PartSymbol::Npn | PartSymbol::Pnp => &["c", "b", "e"],
-            PartSymbol::Nmos | PartSymbol::Pmos => &["d", "g", "s"],
+            PartSymbol::Nmos | PartSymbol::Pmos | PartSymbol::Njf | PartSymbol::Pjf => {
+                &["d", "g", "s"]
+            }
             PartSymbol::OpAmp => &["inp", "inn", "out", "vp", "vn"],
         }
     }

@@ -31,9 +31,9 @@ These are ignored while you type in a field or text block, and while the signal 
 |------|--------|
 | `Esc` | **Select** tool; finishes a wire |
 | `W` | **Wire** tool |
-| `L` | **Node Label** tool |
-| `R` or `Ctrl+R` | rotate |
-| `M` | mirror |
+| `N` | **Node Label** tool |
+| `Ctrl+R` | rotate |
+| `Ctrl+M` | mirror |
 | `F` | fit the view to the circuit |
 | `Del` | delete the selection |
 | `Ctrl+A` | select all |
@@ -42,6 +42,36 @@ These are ignored while you type in a field or text block, and while the signal 
 | `Ctrl+V` | paste |
 | `Ctrl+Z` | undo |
 | `Ctrl+Y` or `Ctrl+Shift+Z` | redo |
+
+## Placing parts with one key
+
+These keys attach a part to the pointer, as clicking its icon does: click to place it, as many
+times as you like, and press `Esc` to stop. Press the same key again to attach the next part of
+its family; after the last, the first returns. The keys are ignored while you type, while a dialog
+is open, and with `Ctrl`, `Alt` or `Shift` held.
+
+| Key | Part, and the parts that further presses attach |
+|-----|-------------------------------------------------|
+| `R` | resistor |
+| `C` | capacitor |
+| `L` | inductor |
+| `G` | ground |
+| `D` | diode, then Zener, Schottky, LED |
+| `Q` | NPN transistor, then PNP |
+| `M` | N-channel MOSFET, then P-channel |
+| `J` | N-channel JFET, then P-channel |
+| `T` | ideal transformer, then symmetric transformer, mutual inductors, three mutual inductors |
+| `B` | behavioral voltage source, then behavioral current source |
+| `E` | voltage-controlled voltage source, then voltage-controlled current source, current-controlled current source, current-controlled voltage source |
+| `S` | voltage-controlled switch, then current-controlled switch |
+| `O` | op-amp |
+| `P` | voltmeter, then ammeter |
+| `X` | SPICE library device, then SPICE netlist file, SPICE generic device, XSPICE generic device |
+| `V` | DC voltage source, then AC, pulse, PWL |
+| `I` | DC current source, then AC, pulse, PWL |
+
+`R`, `L` and `M` used to rotate, label and mirror in versions before 0.6: those actions now have
+`Ctrl+R`, `N` and `Ctrl+M`.
 
 ## Schematic, with the mouse
 

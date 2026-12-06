@@ -91,9 +91,9 @@ fn groups_are_in_order_and_items_wrap_four_per_row() {
         ]
     );
     let tops: Vec<f32> = names.iter().map(|n| rect_of(&f, n).top()).collect();
-    // Four to a row: the fifth item starts the next one.
-    assert!(tops[..4].iter().all(|&y| y == tops[0]), "one row: {tops:?}");
-    assert!(tops[4] > tops[0], "wraps: {tops:?}");
+    // Five to a row: the sixth item starts the next one.
+    assert!(tops[..5].iter().all(|&y| y == tops[0]), "one row: {tops:?}");
+    assert!(tops[5] > tops[0], "wraps: {tops:?}");
     assert!(rect_of(&f, "Resistor").top() > tops[0]);
 }
 
@@ -107,7 +107,7 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
         .filter(|g| *g != PanelGroup::Paintings)
         .flat_map(PanelGroup::items)
         .collect();
-    assert_eq!(items.len(), 39, "35 components and 4 tools");
+    assert_eq!(items.len(), 47, "43 components and 4 tools");
     for item in items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
@@ -175,7 +175,7 @@ fn exactly_one_item_is_selected_and_it_follows_the_tool() {
     assert_eq!(f.app().canvas.tool.0, Tool::Select);
     f.key(Key::W, Modifiers::NONE);
     assert_eq!(selected(&f), ["Wire"]);
-    f.key(Key::L, Modifiers::NONE);
+    f.key(Key::N, Modifiers::NONE);
     assert_eq!(selected(&f), ["Node Label"]);
     f.key(Key::Escape, Modifiers::NONE);
     assert_eq!(selected(&f), ["Select"]);
@@ -201,9 +201,9 @@ fn hovering_shows_the_name_and_shortcut() {
     let mut f = fixture();
     for (name, tooltip) in [
         ("Wire", "Wire (W)"),
-        ("Node Label", "Node Label (L)"),
+        ("Node Label", "Node Label (N)"),
         ("Select", "Select (Esc)"),
-        ("Resistor", "Resistor"),
+        ("Resistor", "Resistor (R)"),
     ] {
         let before = f.harness.query_all_by_label(tooltip).count();
         let center = rect_of(&f, name).center();
@@ -245,8 +245,20 @@ fn the_last_item_is_reachable_in_the_smallest_window() {
 fn the_meters_replace_the_probe_tool() {
     let mut f = fixture();
     assert!(f.harness.query_by_label("Probe").is_none());
+    // Feature 024: `P` attaches the meters (the voltmeter first), not a probe tool.
     f.key(Key::P, Modifiers::NONE);
-    assert_eq!(f.app().canvas.tool.0, Tool::Select, "P does nothing");
+    assert!(
+        matches!(
+            &f.app().canvas.tool.0,
+            Tool::Place {
+                kind: PlaceKind::Component(ComponentKind::Voltmeter),
+                ..
+            }
+        ),
+        "P attaches a voltmeter"
+    );
+    f.key(Key::Escape, Modifiers::NONE);
+    assert_eq!(f.app().canvas.tool.0, Tool::Select);
     click_item(&mut f, "Voltmeter");
     assert_eq!(selected(&f), ["Voltmeter"]);
     let pos = f.grid_to_screen(GridPoint::new(14, 10));

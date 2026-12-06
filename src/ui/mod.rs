@@ -12,6 +12,7 @@ pub mod modal;
 pub mod model_window;
 pub mod painting;
 pub mod param_dialog;
+pub mod part_keys;
 pub mod part_picker;
 pub mod plot_pane;
 pub mod symbol_gallery;

@@ -1,0 +1,28 @@
+Transmission line reflection
+*@rigel {"format":"rigelspice","version":7}
+*@rigel {"at":[16,20],"c":"R1","mir":false,"rot":0}
+*@rigel {"at":[36,22],"c":"R2","mir":false,"rot":90}
+*@rigel {"alpha":"0","at":[26,20],"c":"T1","k":"tline","mir":false,"rot":0,"temp":"26.85"}
+*@rigel {"at":[10,22],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[10,26],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[36,26],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"w":[[10,20],[14,20]]}
+*@rigel {"w":[[18,20],[24,20]]}
+*@rigel {"w":[[28,20],[36,20]]}
+*@rigel {"w":[[10,24],[10,26]]}
+*@rigel {"w":[[36,24],[36,26]]}
+*@rigel {"at":[21,20],"l":"in"}
+*@rigel {"at":[32,20],"l":"out"}
+R1 n001 in 50
+R2 out 0 100
+V1 n001 0 PULSE(0 2 1n 0.1n 0.1n 200n 400n)
+T1 in 0 out 0 Z0=50 TD={(3)/299792458}
+*@rigel {"at":[4,30],"text_begin":1}
+.control
+tran 0.05n 60n
+quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[80,80],"p":"text","size":18,"text":"Transmission line reflection"}
+*@rigel {"at":[80,380],"p":"text","text":"A 2 V pulse behind 50 ohms drives a lossless 50 ohm line of 3 m (delay 10 ns)\ninto a 100 ohm load. The input holds 1 V until the echo returns after 20 ns,\nthen settles at 1.33 V. In the transient plot display v(in) and v(out)."}
+.end

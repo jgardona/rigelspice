@@ -71,7 +71,7 @@ fn f1_opens_the_online_manual() {
 fn f1_works_while_a_text_is_typed() {
     let mut f = fixture();
     let at = f.grid_to_screen(GridPoint::new(10, 10));
-    f.key(Key::L, Modifiers::NONE);
+    f.key(Key::N, Modifiers::NONE);
     f.click_at(at);
     settle(&mut f);
     assert!(f.app().canvas.label_prompt.is_some());

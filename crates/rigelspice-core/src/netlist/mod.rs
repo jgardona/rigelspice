@@ -5,6 +5,7 @@ pub mod elements;
 mod external;
 pub mod import;
 pub mod layout;
+pub mod magnetic;
 pub mod names;
 mod parts;
 pub mod reader;

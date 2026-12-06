@@ -1,0 +1,31 @@
+JFET transfer curve
+*@rigel {"format":"rigelspice","version":7}
+*@rigel {"at":[30,24],"c":"J1","k":"njfet","mir":false,"rot":0}
+*@rigel {"at":[30,16],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[14,16],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[20,26],"c":"V2","mir":false,"rot":0}
+*@rigel {"at":[14,20],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[30,28],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[20,30],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[14,14],[30,14]]}
+*@rigel {"w":[[14,18],[14,20]]}
+*@rigel {"w":[[30,18],[30,22]]}
+*@rigel {"w":[[30,26],[30,28]]}
+*@rigel {"w":[[20,24],[28,24]]}
+*@rigel {"w":[[20,28],[20,30]]}
+*@rigel {"at":[30,20],"l":"drain"}
+*@rigel {"at":[24,24],"l":"gate"}
+R1 n001 drain 1k
+V1 n001 0 DC 10
+V2 gate 0 DC 0
+J1 drain gate 0 j_J1
+.model j_J1 NJF vto=-2 beta=1m lambda=0 rd=0 rs=0 is=10f cgs=0 cgd=0 pb=1 fc=0.5
+*@rigel {"at":[4,34],"text_begin":1}
+.control
+dc V2 -2.5 0 0.05
+quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[80,60],"p":"text","size":18,"text":"JFET transfer curve"}
+*@rigel {"at":[80,420],"p":"text","text":"An N-channel JFET with BETA 1 mA/V^2 and VTO -2 V behind a 1 kohm resistor.\nThe gate voltage V2 is swept from -2.5 V to 0 V.\nIn the DC plot display v(drain): 10 V at pinch-off, 6 V at zero gate voltage."}
+.end

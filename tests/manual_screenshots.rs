@@ -517,6 +517,25 @@ fn symbol_scenes() {
         &["D1", "Q1", "M1"],
     );
     symbols(
+        "jfets-and-lines",
+        &[Njfet, Pjfet, TransmissionLine, TransmissionLine4],
+        4,
+        9,
+        &["J1", "J2", "T1", "T2"],
+    );
+    symbols(
+        "magnetics",
+        &[
+            Transformer,
+            SymmetricTransformer,
+            MutualInductors,
+            MutualInductors3,
+        ],
+        4,
+        12,
+        &["X1", "X2", "K1", "K2"],
+    );
+    symbols(
         "controlled",
         &[Vcvs, Vccs, Cccs, Ccvs, VoltageSwitch, CurrentSwitch, OpAmp],
         4,

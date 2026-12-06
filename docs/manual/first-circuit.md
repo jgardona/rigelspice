@@ -18,7 +18,7 @@ Place, from left to right:
 
 1. an **AC Voltage Source** (`V1`)
 2. a **Resistor** (`R1`)
-3. a **Capacitor** (`C1`). Press `R` before you click, to stand it upright
+3. a **Capacitor** (`C1`). Press `Ctrl+R` before you click, to stand it upright
 4. a **Ground** under the source and another under the capacitor, each touching the lower end
 
 ![A voltage source, a resistor and an upright capacitor placed on the canvas, with grounds below the source and the capacitor](images/walkthrough-place.png)
@@ -32,7 +32,7 @@ Drag from the open circle at the end of one component to the end of another to d
 Connect the top of `V1` to the left of `R1`, and the right of `R1` to the top of `C1`.
 
 A **node** is a set of connected points. Give two of them names so that you can find them in the
-results: choose **Node Label** (key `L`), click the first wire, type `in` and press `Enter`. Do
+results: choose **Node Label** (key `N`), click the first wire, type `in` and press `Enter`. Do
 the same on the second wire with the name `out`.
 
 ![The filter wired up, with the node labels in and out](images/walkthrough-wired.png)

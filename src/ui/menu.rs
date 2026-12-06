@@ -108,7 +108,7 @@ const GLOBAL: [(KeyboardShortcut, Command); 10] = [
 ];
 
 /// Schematic shortcuts (ignored while a text field has keyboard focus), most specific first.
-const SCHEMATIC: [(KeyboardShortcut, Command); 12] = [
+const SCHEMATIC: [(KeyboardShortcut, Command); 11] = [
     (sc(CMD_SHIFT, Key::Z), Command::Redo),
     (sc(CMD, Key::Z), Command::Undo),
     (sc(CMD, Key::Y), Command::Redo),
@@ -117,8 +117,7 @@ const SCHEMATIC: [(KeyboardShortcut, Command); 12] = [
     (sc(CMD, Key::V), Command::Paste),
     (sc(CMD, Key::A), Command::SelectAll),
     (sc(NONE, Key::Delete), Command::Delete),
-    (sc(NONE, Key::R), Command::Rotate),
-    (sc(NONE, Key::M), Command::Mirror),
+    (sc(CMD, Key::M), Command::Mirror),
     (sc(CMD, Key::R), Command::Rotate),
     (sc(NONE, Key::F), Command::FitView),
 ];
@@ -266,8 +265,8 @@ pub fn menu_bar(ui: &mut Ui, state: MenuState) -> Vec<Command> {
                 Command::SelectAll,
                 &mut out,
             );
-            item(ui, true, "Rotate", "R", Command::Rotate, &mut out);
-            item(ui, true, "Mirror", "M", Command::Mirror, &mut out);
+            item(ui, true, "Rotate", "Ctrl+R", Command::Rotate, &mut out);
+            item(ui, true, "Mirror", "Ctrl+M", Command::Mirror, &mut out);
             ui.separator();
             item(ui, true, "Fit View", "F", Command::FitView, &mut out);
         });
@@ -331,7 +330,7 @@ mod tests {
     #[test]
     fn shortcuts_are_written_as_in_the_menus() {
         let texts = shortcut_texts();
-        for expected in ["Ctrl+Shift+S", "Ctrl+N", "Shift+F5", "F1", "Del", "R"] {
+        for expected in ["Ctrl+Shift+S", "Ctrl+N", "Shift+F5", "F1", "Del", "Ctrl+R"] {
             assert!(texts.iter().any(|t| t == expected), "{expected}: {texts:?}");
         }
     }

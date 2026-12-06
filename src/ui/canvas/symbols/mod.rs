@@ -2,6 +2,7 @@
 
 pub mod boxed;
 mod controlled;
+mod magnetic;
 mod meter;
 mod passive;
 mod semiconductor;
@@ -275,6 +276,13 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
         | ComponentParams::SchottkyDiode(_) => centered(2.0, 0.9),
         ComponentParams::Led(_) => (vec2(2.0, 1.15), vec2(0.0, -0.35)),
         ComponentParams::Npn(_) | ComponentParams::Pnp(_) => (vec2(1.0, 2.0), vec2(-1.0, 0.0)),
+        ComponentParams::Njfet(_) | ComponentParams::Pjfet(_) => (vec2(1.0, 2.0), vec2(-1.0, 0.0)),
+        ComponentParams::Transformer(_) | ComponentParams::MutualInductors(_) => centered(2.0, 2.0),
+        ComponentParams::SymmetricTransformer(_) | ComponentParams::MutualInductors3(_) => {
+            centered(2.0, 4.2)
+        }
+        ComponentParams::TransmissionLine(_) => centered(2.0, 0.9),
+        ComponentParams::TransmissionLine4(_) => centered(2.0, 1.7),
         ComponentParams::Nmos(p) | ComponentParams::Pmos(p) => {
             if p.bulk_exposed {
                 centered(2.0, 2.0)
@@ -396,6 +404,14 @@ pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
         ComponentParams::Led(_) => semiconductor::led(pen),
         ComponentParams::Npn(_) => semiconductor::bjt(pen, true),
         ComponentParams::Pnp(_) => semiconductor::bjt(pen, false),
+        ComponentParams::Njfet(_) => magnetic::jfet(pen, true),
+        ComponentParams::Pjfet(_) => magnetic::jfet(pen, false),
+        ComponentParams::Transformer(_) => magnetic::transformer(pen),
+        ComponentParams::SymmetricTransformer(_) => magnetic::symmetric_transformer(pen),
+        ComponentParams::MutualInductors(_) => magnetic::mutual(pen),
+        ComponentParams::MutualInductors3(_) => magnetic::mutual3(pen),
+        ComponentParams::TransmissionLine(_) => magnetic::line(pen),
+        ComponentParams::TransmissionLine4(_) => magnetic::line4(pen),
         ComponentParams::Nmos(p) => semiconductor::mosfet(pen, true, p.bulk_exposed),
         ComponentParams::Pmos(p) => semiconductor::mosfet(pen, false, p.bulk_exposed),
         ComponentParams::PulseVoltageSource(_) => source::pulse_voltage(pen),

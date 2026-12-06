@@ -42,6 +42,20 @@ pub enum CheckWarning {
         /// The model it names.
         model: String,
     },
+    /// A value of a transformer, mutual inductor or transmission line cannot work.
+    BadValue {
+        /// Component designator.
+        designator: String,
+        /// The parameter, as the popup names it.
+        parameter: String,
+        /// What the value must be.
+        rule: &'static str,
+    },
+    /// A transmission line has a loss value, which ngspice's line does not simulate.
+    LossIgnored {
+        /// Component designator.
+        designator: String,
+    },
     /// A current-controlled switch refers to a voltage source that does not exist.
     MissingSwitchControl {
         /// Switch designator.
@@ -74,6 +88,15 @@ impl fmt::Display for CheckWarning {
             CheckWarning::UndefinedModel { designator, model } => write!(
                 f,
                 "{designator} uses model '{model}', which is not defined; add a .model line or an .include."
+            ),
+            CheckWarning::BadValue {
+                designator,
+                parameter,
+                rule,
+            } => write!(f, "{parameter} of {designator} must be {rule}."),
+            CheckWarning::LossIgnored { designator } => write!(
+                f,
+                "{designator} has a loss value, but the simulator treats the line as lossless."
             ),
             CheckWarning::NoAnalysis => write!(
                 f,
@@ -219,6 +242,69 @@ fn defines_model(models: &HashSet<String>, name: &str) -> bool {
     })
 }
 
+/// The values of the new magnetic parts and lines that cannot work (feature 024, FR-009). A name
+/// or an expression is not judged: only a plain number is.
+fn value_warnings(designator: &str, params: &ComponentParams) -> Vec<CheckWarning> {
+    // (parameter key, rule): `true` is "greater than zero", `false` is "from 0 to 1".
+    let rules: &[(&str, bool)] = match params {
+        ComponentParams::Transformer(_) => &[("ratio", true)],
+        ComponentParams::SymmetricTransformer(_) => &[("ratio1", true), ("ratio2", true)],
+        ComponentParams::MutualInductors(_) => &[("l1", true), ("l2", true), ("k", false)],
+        ComponentParams::MutualInductors3(_) => &[
+            ("l1", true),
+            ("l2", true),
+            ("l3", true),
+            ("k12", false),
+            ("k13", false),
+            ("k23", false),
+        ],
+        ComponentParams::TransmissionLine(_) | ComponentParams::TransmissionLine4(_) => {
+            &[("z", true), ("length", true)]
+        }
+        _ => &[],
+    };
+    let mut out = Vec::new();
+    for &(key, positive) in rules {
+        let Some(value) = params.get(key) else {
+            continue;
+        };
+        let bad = match value.numeric() {
+            Some(x) if positive => x <= 0.0,
+            Some(x) => !(0.0..=1.0).contains(&x),
+            None => value.is_empty(),
+        };
+        if bad {
+            let label = params
+                .meta()
+                .into_iter()
+                .find(|m| m.key == key)
+                .map_or(key, |m| m.label);
+            out.push(CheckWarning::BadValue {
+                designator: designator.to_owned(),
+                parameter: label.to_owned(),
+                rule: if positive {
+                    "greater than zero"
+                } else {
+                    "from 0 to 1"
+                },
+            });
+        }
+    }
+    if matches!(
+        params,
+        ComponentParams::TransmissionLine(_) | ComponentParams::TransmissionLine4(_)
+    ) && params
+        .get("alpha")
+        .and_then(|v| v.numeric())
+        .is_some_and(|x| x != 0.0)
+    {
+        out.push(CheckWarning::LossIgnored {
+            designator: designator.to_owned(),
+        });
+    }
+    out
+}
+
 /// Runs every check.
 pub fn check(s: &Schematic, conn: &Connectivity) -> Vec<CheckWarning> {
     let mut warnings = Vec::new();
@@ -233,6 +319,7 @@ pub fn check(s: &Schematic, conn: &Connectivity) -> Vec<CheckWarning> {
         let Some(designator) = &c.designator else {
             continue;
         };
+        warnings.extend(value_warnings(&designator.to_string(), &c.params));
         for (i, terminal) in c.params.terminals().iter().enumerate() {
             let alone = conn
                 .terminal_net(c.id, i)

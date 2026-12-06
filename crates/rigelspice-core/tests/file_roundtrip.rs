@@ -31,7 +31,7 @@ fn full_schematic() -> Schematic {
     // The meters raise the file version, so they have their own tests.
     for kind in ComponentKind::ALL
         .into_iter()
-        .filter(|k| !k.is_meter() && !k.is_file_component())
+        .filter(|k| !k.is_meter() && !k.is_file_component() && !k.needs_format_7())
     {
         let id = place_component(
             &mut s,
@@ -292,10 +292,10 @@ fn saving_writes_version_2() {
 #[test]
 fn newer_version_is_rejected_naming_it() {
     let dir = TempDir::new("version");
-    let path = dir.path().join("v7.cir");
+    let path = dir.path().join("v99.cir");
     std::fs::write(
         &path,
-        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":7}\n.end\n",
+        "t\n*@rigel {\"format\":\"rigelspice\",\"version\":99}\n.end\n",
     )
     .unwrap();
     let err = load(&path).unwrap_err();
@@ -303,11 +303,11 @@ fn newer_version_is_rejected_naming_it() {
         err,
         DocumentIoError::Format {
             path: path.clone(),
-            source: FormatError::UnsupportedVersion { found: 7 }
+            source: FormatError::UnsupportedVersion { found: 99 }
         }
     );
-    assert!(err.to_string().contains("version 7"));
-    assert!(err.to_string().contains("v7.cir"));
+    assert!(err.to_string().contains("version 99"));
+    assert!(err.to_string().contains("v99.cir"));
 }
 
 #[test]

@@ -31,7 +31,9 @@ version 2 or (at your option) any later version, and are distributed here under 
 the license of RigelSpice, without any warranty.
 
 A source of the form `<path>.sch` is a schematic of the ngspice examples of Qucs-S. A source of
-the form `circuits/<name>.txt` is an example circuit of prometheuscs.
+the form `circuits/<name>.txt` is an example circuit of prometheuscs. A source of the form
+`rigelspice:<name>` is a circuit written for RigelSpice itself: its expected results are worked
+out by hand, and the checkpoints name the formula.
 
 ## Ported
 
@@ -40,15 +42,15 @@ the form `circuits/<name>.txt` is an example circuit of prometheuscs.
 - [Analog/Digital](analog-digital/): 1 example
 - [B Sources](b-sources/): 3 examples
 - [Basics](basics/): 10 examples
-- [Devices](devices/): 12 examples
+- [Devices](devices/): 13 examples
 - [General Electronics](general-electronics/): 14 examples
 - [Logic Families](logic-families/): 1 example
 - [Misc Devices](misc-devices/): 2 examples
 - [NGspice features](ngspice-features/): 3 examples
-- [Other Passive Circuits](passive-circuits/): 3 examples
+- [Other Passive Circuits](passive-circuits/): 5 examples
 - [Passive Filters](passive-filters/): 7 examples
 - [Power Electronics](power-electronics/): 2 examples
-- [RF](rf/): 19 examples
+- [RF](rf/): 20 examples
 
 | Category | File | Description | Analysis | Source | Differences |
 |----------|------|-------------|----------|--------|-------------|
@@ -88,6 +90,7 @@ the form `circuits/<name>.txt` is an example circuit of prometheuscs.
 | Devices | [zener-diode-current.cir](devices/diodes/zener-diode-current.cir) | A triangle wave shows both sides of the Zener diode characteristic | Transient | `circuits/zeneriv.txt` | None |
 | Devices | [common-emitter-amplifier.cir](devices/transistors/common-emitter-amplifier.cir) | One transistor amplifies an 80 Hz sine about ten times and inverts it | Transient | `circuits/ceamp.txt` | None |
 | Devices | [cmos-inverter.cir](devices/mosfets/cmos-inverter.cir) | Transfer curve of an inverter made of a P and an N channel transistor | DC sweep | `circuits/cmosinverter.txt` | A logic input is a DC source at its saved level; the logic input is swept to show the transfer curve |
+| Devices | [jfet-transfer-curve.cir](devices/jfet-transfer-curve.cir) | An N-channel JFET behind a resistor, with its gate voltage swept from -2.5 V to 0 V | DC sweep | `rigelspice:jfet-transfer-curve` | Written for RigelSpice; there is no original to compare with |
 | General Electronics | [2n3904-follower.cir](general-electronics/2n3904-follower.cir) | Emitter follower amplifier with a 2N3904 transistor | AC, transient, operating point | `General Electronics/2N3904_follower.sch` | None |
 | General Electronics | [active-bandpass.cir](general-electronics/active-filters/active-bandpass.cir) | Active band-pass filter with one op-amp | AC, operating point | `General Electronics/Active Filters/active_bp.sch` | The op-amp is the ideal op-amp (1 Tohm input, 1 mohm output); the output stays within the 15 V limit of the original |
 | General Electronics | [notch-filter.cir](general-electronics/active-filters/notch-filter.cir) | Notch filter with a two op-amp gyrator | AC, operating point | `General Electronics/Active Filters/notch.sch` | The op-amps are ideal op-amps (1 Tohm input, 1 mohm output); their outputs stay within the 15 V limit of the original |
@@ -111,6 +114,8 @@ the form `circuits/<name>.txt` is an example circuit of prometheuscs.
 | Other Passive Circuits | [3-way-light-switches.cir](passive-circuits/3-way-light-switches.cir) | Two selector switches turn one lamp off and on from two places | Transient | `circuits/3way.txt` | Each click of a switch is made by voltage-controlled switches and a pulse source, at 50 ms and 100 ms |
 | Other Passive Circuits | [wheatstone-bridge.cir](passive-circuits/wheatstone-bridge.cir) | A balanced resistor bridge: no current through the meter between its arms | Operating point | `circuits/wheatstone.txt` | A ground symbol marks the reference node, which the original does not draw; the diamond of the original is drawn as a rectangle |
 | Other Passive Circuits | [transformer.cir](passive-circuits/transformer.cir) | A 1 to 1 transformer passes a 60 Hz sine to a resistive load | Transient | `circuits/transformer.txt` | A transformer is its leakage and magnetizing inductors and an ideal transformer made of the controlled sources F and E |
+| Other Passive Circuits | [ideal-transformer.cir](passive-circuits/ideal-transformer.cir) | An ideal transformer with a turns ratio of 5 steps a 10 V sine down to 2 V | Transient | `rigelspice:ideal-transformer` | Written for RigelSpice; there is no original to compare with |
+| Other Passive Circuits | [coupled-inductors.cir](passive-circuits/coupled-inductors.cir) | Two coupled inductors: an open secondary shows 0.9 times the primary voltage | Transient | `rigelspice:coupled-inductors` | Written for RigelSpice; there is no original to compare with |
 | Passive Filters | [low-pass-filter-rc.cir](passive-filters/low-pass-filter-rc.cir) | RC low-pass filter driven by a frequency sweep from 20 Hz to 1 kHz | Transient | `circuits/filt-lopass.txt` | The frequency sweep from 20 Hz to 1000 Hz is a behavioral source |
 | Passive Filters | [high-pass-filter-rc.cir](passive-filters/high-pass-filter-rc.cir) | RC high-pass filter driven by a frequency sweep from 20 Hz to 1 kHz | Transient | `circuits/filt-hipass.txt` | The frequency sweep from 20 Hz to 1000 Hz is a behavioral source |
 | Passive Filters | [band-pass-filter.cir](passive-filters/band-pass-filter.cir) | A resistor into a parallel LC circuit passes the frequencies near 40 Hz | Transient | `circuits/bandpass.txt` | The frequency sweep from 10 Hz to 150 Hz is a behavioral source |
@@ -139,6 +144,7 @@ the form `circuits/<name>.txt` is an example circuit of prometheuscs.
 | RF | [crystal-colpitts-oscillator.cir](rf/oscillators/crystal-colpitts-oscillator.cir) | Crystal oscillator with a parametrized crystal model | Transient | `RF/Oscillators/XTAL_colpitts.sch` | None |
 | RF | [voltage-multiplier.cir](rf/power-detector/voltage-multiplier.cir) | Two-stage Villard voltage multiplier, a rectifier cascade | Transient | `RF/Power Detector/multiplier.sch` | None |
 | RF | [voltage-doubler.cir](rf/power-detector/voltage-doubler.cir) | Diode voltage doubler as a power detector: a rectifier at 500 MHz | Transient | `RF/Power Detector/VoltageDoubler.sch` | None |
+| RF | [transmission-line-reflection.cir](rf/miscellaneous/transmission-line-reflection.cir) | A pulse on a lossless 50 ohm line of 3 m into a 100 ohm load: the echo returns after 20 ns | Transient | `rigelspice:transmission-line-reflection` | Written for RigelSpice; there is no original to compare with |
 
 ## Not ported
 

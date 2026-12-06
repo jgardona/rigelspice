@@ -786,7 +786,7 @@ fn dialogs() -> Vec<(&'static str, Open, &'static [&'static str])> {
         (
             "OK",
             |f| {
-                f.key(Key::L, Modifiers::NONE);
+                f.key(Key::N, Modifiers::NONE);
                 let at = f.grid_to_screen(GridPoint::new(10, 10));
                 f.click_at(at);
             },

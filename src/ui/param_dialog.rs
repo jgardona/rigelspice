@@ -468,6 +468,23 @@ pub fn show(
                     ui.end_row();
                 }
 
+                // ngspice's transmission line is lossless: say so when a loss is entered.
+                if matches!(
+                    dialog.kind,
+                    ComponentKind::TransmissionLine | ComponentKind::TransmissionLine4
+                ) && let Some(at) = meta.iter().position(|m| m.key == "alpha")
+                    && dialog
+                        .values
+                        .get(at)
+                        .is_some_and(|v| Value::new(v.as_str()).numeric().is_some_and(|x| x != 0.0))
+                {
+                    ui.label("");
+                    ui.label(
+                        "The simulator treats the line as lossless; the loss is kept but not used.",
+                    );
+                    ui.end_row();
+                }
+
                 if matches!(
                     dialog.kind,
                     ComponentKind::VoltageSwitch | ComponentKind::CurrentSwitch

@@ -124,7 +124,12 @@ fn editing_round_trip_is_fast_for_200_components() {
                 ComponentKind::Cccs,
                 ComponentKind::Ccvs,
                 ComponentKind::Voltmeter,
+                // Feature 024: a symmetric transformer writes two lines, two mutual inductors
+                // three and three of them six.
+                ComponentKind::SymmetricTransformer,
             ])
+            + 2 * count(&[ComponentKind::MutualInductors])
+            + 5 * count(&[ComponentKind::MutualInductors3])
     );
     assert!(!netlist.definitions.is_empty());
     // SC-009: visible within 100 ms; the model work must leave room for drawing.

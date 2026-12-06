@@ -12,8 +12,10 @@ use crate::schematic::{ComponentParams, NodeName, Schematic, TextOrigin};
 pub use super::elements::{ConvertOptions, PlacementHint};
 use super::elements::{
     Model, ParsedElement, absorb_model, parse_element, parse_model, parse_opamp_subcircuit,
+    tokenize,
 };
 use super::layout;
+use super::magnetic;
 use super::names;
 use super::reader::{Line, read};
 
@@ -70,7 +72,7 @@ fn verbatim_reason(text: &str, models: &HashMap<String, Model>) -> &'static str 
 }
 
 /// The model types that components can refer to.
-const MODEL_TYPES: [&str; 7] = ["SW", "CSW", "D", "NPN", "PNP", "NMOS", "PMOS"];
+const MODEL_TYPES: [&str; 9] = ["SW", "CSW", "D", "NPN", "PNP", "NMOS", "PMOS", "NJF", "PJF"];
 
 /// Whether `text` mentions the name `name` as a word.
 fn mentions(text: &str, name: &str) -> bool {
@@ -207,6 +209,91 @@ fn absorb_op_amps(
     }
 }
 
+/// Joins the lines that one drawn part wrote: the two calls of a symmetric transformer, the
+/// inductors and `K` lines of mutual inductors, and removes the definition that transformers
+/// share once nothing else needs it. Only parts that the drawing data names are joined.
+fn merge_windings(
+    lines: &[Line],
+    options: &ConvertOptions,
+    parsed: &mut [Option<ParsedElement>],
+    absorbed: &mut HashSet<usize>,
+) {
+    let find = |parsed: &[Option<ParsedElement>], name: &str| {
+        parsed.iter().position(|p| {
+            p.as_ref()
+                .is_some_and(|p| p.designator.as_str().eq_ignore_ascii_case(name))
+        })
+    };
+    for (key, hint) in &options.hints {
+        match hint.kind.as_deref() {
+            Some("symtransformer") => {
+                let (Some(i), Some(j)) = (
+                    find(parsed, &format!("{key}_1")),
+                    find(parsed, &format!("{key}_2")),
+                ) else {
+                    continue;
+                };
+                if let Some(merged) =
+                    magnetic::merge_symmetric(parsed[i].as_ref(), parsed[j].as_ref())
+                {
+                    parsed[i] = Some(merged);
+                    parsed[j] = None;
+                    absorbed.insert(j);
+                }
+            }
+            Some(kind @ ("mutual2" | "mutual3")) => {
+                let count = if kind == "mutual2" { 2 } else { 3 };
+                let inductors: Vec<usize> = (1..=count)
+                    .filter_map(|n| find(parsed, &format!("l{key}_{n}")))
+                    .collect();
+                if inductors.len() != count {
+                    continue;
+                }
+                let couplings: Vec<(usize, String, String)> = lines
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(at, line)| {
+                        let Line::Element { text, .. } = line else {
+                            return None;
+                        };
+                        let tokens = tokenize(text);
+                        let tag = tokens.first()?.to_ascii_lowercase();
+                        let tag = tag.strip_prefix(&format!("k{key}_"))?.to_owned();
+                        (tokens.len() == 4).then(|| (at, tag, tokens[3].clone()))
+                    })
+                    .collect();
+                let elements: Vec<&ParsedElement> = inductors
+                    .iter()
+                    .filter_map(|&i| parsed[i].as_ref())
+                    .collect();
+                if let Some(merged) = magnetic::merge_mutual(&elements, &couplings) {
+                    for &i in &inductors[1..] {
+                        parsed[i] = None;
+                        absorbed.insert(i);
+                    }
+                    parsed[inductors[0]] = Some(merged);
+                    absorbed.extend(couplings.iter().map(|(at, ..)| *at));
+                }
+            }
+            _ => {}
+        }
+    }
+    if parsed.iter().flatten().any(|p| {
+        matches!(
+            p.params,
+            ComponentParams::Transformer(_) | ComponentParams::SymmetricTransformer(_)
+        )
+    }) {
+        for (at, line) in lines.iter().enumerate() {
+            if let Line::Block { raw, .. } = line
+                && magnetic::is_transformer_definition(raw)
+            {
+                absorbed.insert(at);
+            }
+        }
+    }
+}
+
 /// Splits logical lines into placeable elements and verbatim text.
 ///
 /// Annotation lines are ignored here. A `.model` line is consumed only when every element using
@@ -279,6 +366,7 @@ pub fn convert(
         &mut notes,
     );
     absorb_op_amps(lines, &mut parsed, &mut absorbed_lines, &mut notes);
+    merge_windings(lines, &options, &mut parsed, &mut absorbed_lines);
 
     // Which models can be consumed?
     let mut users: HashMap<String, Vec<usize>> = HashMap::new();

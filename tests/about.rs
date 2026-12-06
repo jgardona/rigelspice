@@ -100,7 +100,7 @@ fn escape_closes_it_and_leaves_the_work_unchanged() {
     simulate(&mut f, tran_results());
     f.app_mut()
         .execute(&egui::Context::default(), Command::SelectAll);
-    f.key(Key::L, Modifiers::NONE);
+    f.key(Key::N, Modifiers::NONE);
     settle(&mut f);
     let tool = f.app().canvas.tool.clone();
     let selection = f.app().canvas.selection.clone();

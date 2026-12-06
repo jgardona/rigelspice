@@ -264,8 +264,9 @@ impl Pins {
     }
 }
 
-/// Whether `source` has one of the two forms: a Qucs-S schematic `<path>.sch`, or a
-/// prometheuscs circuit `circuits/<name>.txt`.
+/// Whether `source` has one of the three forms: a Qucs-S schematic `<path>.sch`, a prometheuscs
+/// circuit `circuits/<name>.txt`, or a circuit written for RigelSpice, `rigelspice:<name>`
+/// (feature 024).
 fn has_a_source_form(source: &str) -> bool {
     let named = |name: &str| !name.is_empty() && !name.contains('/');
     source
@@ -275,6 +276,7 @@ fn has_a_source_form(source: &str) -> bool {
             .strip_prefix("circuits/")
             .and_then(|rest| rest.strip_suffix(".txt"))
             .is_some_and(named)
+        || source.strip_prefix("rigelspice:").is_some_and(named)
 }
 
 /// The prefixes a reason for not porting may begin with.

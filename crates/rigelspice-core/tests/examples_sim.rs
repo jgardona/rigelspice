@@ -426,15 +426,18 @@ fn check_listed(netlist: &Netlist, results: &ResultSet) -> (Vec<String>, usize) 
     };
     let generated = lower(&netlist.generated_nodes);
     let labeled = lower(&netlist.labeled_nodes);
-    // Whether a signal is one that must not be offered: the voltage of a generated node or of
-    // a node inside a subcircuit, or a current inside a subcircuit.
+    // Whether a signal is one that must not be offered: the voltage of a generated node, of a
+    // node inside a subcircuit or of an internal node of a device such as a transmission line
+    // (`t1#int1`), or a current inside a subcircuit.
     let unwanted = |v: &Vector| -> bool {
         let name = v.name.to_ascii_lowercase();
         let of = |prefix: &str| name.strip_prefix(prefix)?.strip_suffix(')');
         match v.quantity {
             Quantity::Voltage => of("v(").is_some_and(|n| {
                 !labeled.iter().any(|l| l == n)
-                    && (generated.iter().any(|g| g == n) || (n.starts_with('x') && n.contains('.')))
+                    && (generated.iter().any(|g| g == n)
+                        || (n.starts_with('x') && n.contains('.'))
+                        || (n.contains('#') && !n.ends_with("_impedance")))
             }),
             Quantity::Current => of("i(").is_some_and(|element| {
                 let parts: Vec<&str> = element.split('.').collect();

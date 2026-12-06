@@ -51,6 +51,16 @@ fn device_kind(letter: char, model: Option<&Model>, hint: Option<&str>) -> Optio
                 _ => None,
             },
         },
+        'J' => match model.map(|m| m.kind.as_str()) {
+            Some("NJF") => Some(Njfet),
+            Some("PJF") => Some(Pjfet),
+            Some(_) => None,
+            None => match hint {
+                Some("njfet") => Some(Njfet),
+                Some("pjfet") => Some(Pjfet),
+                _ => None,
+            },
+        },
         _ => None,
     }
 }
@@ -65,7 +75,7 @@ pub(super) fn parse_device(
 ) -> Option<Device> {
     let node_count = match letter {
         'D' => 2,
-        'Q' => 3,
+        'Q' | 'J' => 3,
         _ => 4,
     };
     let mut nodes = tokens

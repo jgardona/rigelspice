@@ -12,6 +12,7 @@ use crate::units::Value;
 
 mod controlled;
 mod device;
+mod lines;
 mod model;
 mod part;
 mod source;
@@ -85,6 +86,10 @@ pub struct PlacementHint {
     pub kind: Option<String>,
     /// The `bulk` annotation key: whether a MOSFET shows its bulk terminal.
     pub bulk: Option<bool>,
+    /// The `alpha` annotation key: the loss of a transmission line, kept but not simulated.
+    pub alpha: Option<String>,
+    /// The `temp` annotation key: the temperature of a transmission line, kept but not simulated.
+    pub temp: Option<String>,
 }
 
 impl ConvertOptions {
@@ -313,7 +318,7 @@ pub fn parse_element(
                 ..ParsedElement::new(designator, nodes, params)
             })
         }
-        'D' | 'Q' | 'M' => {
+        'D' | 'Q' | 'M' | 'J' => {
             let hint = options.hints.get(&name.to_ascii_lowercase());
             let device = parse_device(letter, &tokens, models, hint)?;
             Some(ParsedElement {
@@ -334,6 +339,18 @@ pub fn parse_element(
         }
         'B' => {
             let (nodes, params) = parse_behavioral(text, &tokens)?;
+            Some(ParsedElement::new(designator, nodes, params))
+        }
+        'T' => {
+            let hint = options.hints.get(&name.to_ascii_lowercase());
+            let (nodes, params) = lines::parse_line(&tokens, hint)?;
+            Some(ParsedElement::new(designator, nodes, params))
+        }
+        'X' if tokens
+            .get(5)
+            .is_some_and(|t| t.eq_ignore_ascii_case(super::magnetic::XFMR_NAME)) =>
+        {
+            let (nodes, params) = lines::parse_transformer(&tokens)?;
             Some(ParsedElement::new(designator, nodes, params))
         }
         'X' => {

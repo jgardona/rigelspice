@@ -42,3 +42,12 @@ including them on 2026-11-29 because Qucs-S, a GPL project, distributes them (pl
 - `library/Varactor.lib`
 - `library/Varactor_RF.lib`
 - `library/Z-Diodes.lib`
+
+## Ideal transformer subcircuit
+
+The subcircuit `rigel_xfmr` that RigelSpice writes into the netlist of a circuit with an ideal
+transformer (`crates/rigelspice-core/src/netlist/magnetic.rs`) is translated from the Qucs-S library
+file `library/spicelibrary/xfmr.cir` (Qucs-S, GPL-2.0-or-later). The symbols of the transformers,
+mutual inductors, JFETs and transmission lines (`src/ui/canvas/symbols/magnetic.rs`) follow the Qucs-S
+components `transformer`, `symtrafo`, `mutual`, `mutual2`, `jfet`, `tline` and `tline_4port`
+(copyright (C) 2003 Michael Margraf and the Qucs-S authors).

@@ -1,0 +1,36 @@
+Ideal transformer
+*@rigel {"format":"rigelspice","version":7}
+*@rigel {"at":[40,20],"c":"R1","mir":false,"rot":90}
+*@rigel {"at":[14,20],"c":"V1","mir":false,"rot":0}
+*@rigel {"at":[30,20],"c":"X1","k":"transformer","mir":false,"rot":0}
+*@rigel {"at":[14,24],"c":"#gnd1","mir":false,"rot":0}
+*@rigel {"at":[28,24],"c":"#gnd2","mir":false,"rot":0}
+*@rigel {"at":[32,24],"c":"#gnd3","mir":false,"rot":0}
+*@rigel {"w":[[14,18],[28,18]]}
+*@rigel {"w":[[14,22],[14,24]]}
+*@rigel {"w":[[28,22],[28,24]]}
+*@rigel {"w":[[32,18],[40,18]]}
+*@rigel {"w":[[32,22],[32,24]]}
+*@rigel {"w":[[40,22],[40,24],[32,24]]}
+*@rigel {"j":[32,24]}
+*@rigel {"at":[20,18],"l":"in"}
+*@rigel {"at":[36,18],"l":"sec"}
+R1 sec 0 100
+V1 in 0 DC 0 AC 1 0 SIN(0 10 1k 0 0 0)
+X1 in 0 sec 0 rigel_xfmr RATIO=5
+.subckt rigel_xfmr p1 p2 s1 s2 RATIO=1
+R1 0 net0 1e9
+GSRC3 s2 s1 net0 0 1
+GSRC4 net0 0 s1 s2 1
+GSRC1 0 net0 p1 p2 {1.0/RATIO}
+GSRC2 p1 p2 net0 0 {1.0/RATIO}
+.ends rigel_xfmr
+*@rigel {"at":[4,28],"text_begin":1}
+.control
+tran 10u 3m
+quit
+.endc
+*@rigel {"text_end":1}
+*@rigel {"at":[80,80],"p":"text","size":18,"text":"Ideal transformer"}
+*@rigel {"at":[80,360],"p":"text","text":"An ideal transformer with a turns ratio of 5 steps a 10 V, 1 kHz sine down\nto 2 V on a 100 ohm load.\nIn the transient plot display v(in) and v(sec)."}
+.end

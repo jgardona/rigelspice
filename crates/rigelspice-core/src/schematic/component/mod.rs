@@ -84,11 +84,27 @@ pub enum ComponentKind {
     SpiceGeneric,
     /// XSPICE generic device (`A`).
     XspiceGeneric,
+    /// Ideal transformer (`X`, the `rigel_xfmr` subcircuit).
+    Transformer,
+    /// Ideal symmetrical transformer with two secondary windings (`X`).
+    SymmetricTransformer,
+    /// Two mutually coupled inductors (`K`).
+    MutualInductors,
+    /// Three mutually coupled inductors (`K`).
+    MutualInductors3,
+    /// N-channel junction field-effect transistor (`J`).
+    Njfet,
+    /// P-channel junction field-effect transistor (`J`).
+    Pjfet,
+    /// Ideal transmission line with two terminals (`T`).
+    TransmissionLine,
+    /// Ideal transmission line with four terminals (`T`).
+    TransmissionLine4,
 }
 
 impl ComponentKind {
     /// Every kind, in component bar order.
-    pub const ALL: [ComponentKind; 35] = [
+    pub const ALL: [ComponentKind; 43] = [
         ComponentKind::Resistor,
         ComponentKind::Capacitor,
         ComponentKind::Inductor,
@@ -124,6 +140,14 @@ impl ComponentKind {
         ComponentKind::SpiceNetlist,
         ComponentKind::SpiceGeneric,
         ComponentKind::XspiceGeneric,
+        ComponentKind::Transformer,
+        ComponentKind::SymmetricTransformer,
+        ComponentKind::MutualInductors,
+        ComponentKind::MutualInductors3,
+        ComponentKind::Njfet,
+        ComponentKind::Pjfet,
+        ComponentKind::TransmissionLine,
+        ComponentKind::TransmissionLine4,
     ];
 
     /// The text that starts the designators of this kind: the element letter, or `VM` and `AM`
@@ -141,6 +165,22 @@ impl ComponentKind {
                 LETTERS.get(at..=at)
             }
         }
+    }
+
+    /// Whether this is one of the parts of feature 024, which only file format version 7 can
+    /// hold: a transformer, mutual inductors, a JFET or a transmission line.
+    pub fn needs_format_7(self) -> bool {
+        matches!(
+            self,
+            ComponentKind::Transformer
+                | ComponentKind::SymmetricTransformer
+                | ComponentKind::MutualInductors
+                | ComponentKind::MutualInductors3
+                | ComponentKind::Njfet
+                | ComponentKind::Pjfet
+                | ComponentKind::TransmissionLine
+                | ComponentKind::TransmissionLine4
+        )
     }
 
     /// Whether this is a voltmeter or an ammeter.
@@ -195,6 +235,10 @@ impl ComponentKind {
             | ComponentKind::Led => Some('D'),
             ComponentKind::Npn | ComponentKind::Pnp => Some('Q'),
             ComponentKind::Nmos | ComponentKind::Pmos => Some('M'),
+            ComponentKind::Transformer | ComponentKind::SymmetricTransformer => Some('X'),
+            ComponentKind::MutualInductors | ComponentKind::MutualInductors3 => Some('K'),
+            ComponentKind::Njfet | ComponentKind::Pjfet => Some('J'),
+            ComponentKind::TransmissionLine | ComponentKind::TransmissionLine4 => Some('T'),
         }
     }
 
@@ -209,6 +253,9 @@ impl ComponentKind {
             ComponentKind::Pnp => Some(PartSymbol::Pnp),
             ComponentKind::Nmos => Some(PartSymbol::Nmos),
             ComponentKind::Pmos => Some(PartSymbol::Pmos),
+            // The JFET symbols exist, but the library has no JFET parts yet (task T028 of feature
+            // 024), so the popup offers none.
+            ComponentKind::Njfet | ComponentKind::Pjfet => None,
             ComponentKind::OpAmp => Some(PartSymbol::OpAmp),
             _ => None,
         }
@@ -257,6 +304,14 @@ impl ComponentKind {
             ComponentKind::SpiceNetlist => "SPICE Netlist File",
             ComponentKind::SpiceGeneric => "SPICE Generic Device",
             ComponentKind::XspiceGeneric => "XSPICE Generic Device",
+            ComponentKind::Transformer => "Ideal Transformer",
+            ComponentKind::SymmetricTransformer => "Symmetric Transformer",
+            ComponentKind::MutualInductors => "Mutual Inductors",
+            ComponentKind::MutualInductors3 => "Three Mutual Inductors",
+            ComponentKind::Njfet => "N-Channel JFET",
+            ComponentKind::Pjfet => "P-Channel JFET",
+            ComponentKind::TransmissionLine => "Transmission Line",
+            ComponentKind::TransmissionLine4 => "4-Terminal Transmission Line",
         }
     }
 }
@@ -384,6 +439,8 @@ macro_rules! param_struct {
 mod controlled;
 mod file;
 mod library_part;
+mod line;
+mod magnetic;
 mod passive;
 mod semiconductor;
 mod source;
@@ -396,12 +453,14 @@ pub use file::{
     XspiceDevice, XspiceError,
 };
 pub use library_part::{LibraryPart, PartError, PartFields, PartForm, PartNode, PartSymbol};
+pub use line::LineParams;
+pub use magnetic::{Mutual3Params, MutualParams, SymTransformerParams, TransformerParams};
 pub use passive::{
     CapacitorParams, CurrentSwitchParams, InductorParams, ResistorParams, SwitchState,
     VoltageSwitchParams,
 };
 pub use semiconductor::{
-    BjtParams, DeviceModel, DiodeParams, ModelName, MosInstanceParams, MosModelParams,
+    BjtParams, DeviceModel, DiodeParams, JfetParams, ModelName, MosInstanceParams, MosModelParams,
     MosfetParams, ZenerParams,
 };
 pub use source::{
@@ -482,6 +541,22 @@ pub enum ComponentParams {
     SpiceGeneric(GenericDevice),
     /// XSPICE generic device.
     XspiceGeneric(XspiceDevice),
+    /// Ideal transformer.
+    Transformer(TransformerParams),
+    /// Ideal symmetrical transformer.
+    SymmetricTransformer(SymTransformerParams),
+    /// Two mutual inductors.
+    MutualInductors(MutualParams),
+    /// Three mutual inductors.
+    MutualInductors3(Mutual3Params),
+    /// N-channel JFET model.
+    Njfet(DeviceModel<JfetParams>),
+    /// P-channel JFET model.
+    Pjfet(DeviceModel<JfetParams>),
+    /// Ideal transmission line with two terminals.
+    TransmissionLine(LineParams),
+    /// Ideal transmission line with four terminals.
+    TransmissionLine4(LineParams),
 }
 
 impl ComponentParams {
@@ -533,6 +608,16 @@ impl ComponentParams {
             ComponentKind::SpiceNetlist => Self::SpiceNetlist(NetlistBlock::default()),
             ComponentKind::SpiceGeneric => Self::SpiceGeneric(GenericDevice::default()),
             ComponentKind::XspiceGeneric => Self::XspiceGeneric(XspiceDevice::default()),
+            ComponentKind::Transformer => Self::Transformer(TransformerParams::default()),
+            ComponentKind::SymmetricTransformer => {
+                Self::SymmetricTransformer(SymTransformerParams::default())
+            }
+            ComponentKind::MutualInductors => Self::MutualInductors(MutualParams::default()),
+            ComponentKind::MutualInductors3 => Self::MutualInductors3(Mutual3Params::default()),
+            ComponentKind::Njfet => Self::Njfet(DeviceModel::default()),
+            ComponentKind::Pjfet => Self::Pjfet(DeviceModel::default()),
+            ComponentKind::TransmissionLine => Self::TransmissionLine(LineParams::default()),
+            ComponentKind::TransmissionLine4 => Self::TransmissionLine4(LineParams::default()),
         }
     }
 
@@ -574,6 +659,14 @@ impl ComponentParams {
             Self::SpiceNetlist(_) => ComponentKind::SpiceNetlist,
             Self::SpiceGeneric(_) => ComponentKind::SpiceGeneric,
             Self::XspiceGeneric(_) => ComponentKind::XspiceGeneric,
+            Self::Transformer(_) => ComponentKind::Transformer,
+            Self::SymmetricTransformer(_) => ComponentKind::SymmetricTransformer,
+            Self::MutualInductors(_) => ComponentKind::MutualInductors,
+            Self::MutualInductors3(_) => ComponentKind::MutualInductors3,
+            Self::Njfet(_) => ComponentKind::Njfet,
+            Self::Pjfet(_) => ComponentKind::Pjfet,
+            Self::TransmissionLine(_) => ComponentKind::TransmissionLine,
+            Self::TransmissionLine4(_) => ComponentKind::TransmissionLine4,
         }
     }
 
@@ -620,7 +713,56 @@ impl ComponentParams {
             Terminal::new("s", 0, 2),
             Terminal::new("b", 2, 0),
         ];
+        // Grid points follow the order of the Qucs-S ports (`transformer.cpp`, `symtrafo.cpp`,
+        // `mutual.cpp`, `mutual2.cpp`, `jfet.cpp`, `tline.cpp`, `tline_4port.cpp`).
+        static TRANSFORMER: [Terminal; 4] = [
+            Terminal::new("p1", -2, -2),
+            Terminal::new("p2", -2, 2),
+            Terminal::new("s1", 2, -2),
+            Terminal::new("s2", 2, 2),
+        ];
+        static SYM_TRANSFORMER: [Terminal; 6] = [
+            Terminal::new("p1", 2, -2),
+            Terminal::new("p2", 2, 2),
+            Terminal::new("sa", -2, 1),
+            Terminal::new("sb", -2, 4),
+            Terminal::new("sc", -2, -4),
+            Terminal::new("sd", -2, -1),
+        ];
+        static MUTUAL: [Terminal; 4] = [
+            Terminal::new("a1", -2, -2),
+            Terminal::new("a2", -2, 2),
+            Terminal::new("b1", 2, -2),
+            Terminal::new("b2", 2, 2),
+        ];
+        static MUTUAL3: [Terminal; 6] = [
+            Terminal::new("a1", -2, -4),
+            Terminal::new("a2", -2, -1),
+            Terminal::new("b1", -2, 1),
+            Terminal::new("b2", -2, 4),
+            Terminal::new("c1", 2, -2),
+            Terminal::new("c2", 2, 2),
+        ];
+        static JFET: [Terminal; 3] = [
+            Terminal::new("d", 0, -2),
+            Terminal::new("g", -2, 0),
+            Terminal::new("s", 0, 2),
+        ];
+        static LINE: [Terminal; 2] = [Terminal::new("in", -2, 0), Terminal::new("out", 2, 0)];
+        static LINE4: [Terminal; 4] = [
+            Terminal::new("in", -2, -1),
+            Terminal::new("inr", -2, 1),
+            Terminal::new("out", 2, -1),
+            Terminal::new("outr", 2, 1),
+        ];
         match self {
+            Self::Transformer(_) => &TRANSFORMER,
+            Self::SymmetricTransformer(_) => &SYM_TRANSFORMER,
+            Self::MutualInductors(_) => &MUTUAL,
+            Self::MutualInductors3(_) => &MUTUAL3,
+            Self::Njfet(_) | Self::Pjfet(_) => &JFET,
+            Self::TransmissionLine(_) => &LINE,
+            Self::TransmissionLine4(_) => &LINE4,
             Self::Resistor(_) | Self::Capacitor(_) | Self::Inductor(_) => &TWO_H,
             Self::DcVoltageSource(_)
             | Self::AcVoltageSource(_)
@@ -678,6 +820,12 @@ impl ComponentParams {
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.meta(),
             Self::ZenerDiode(m) => m.meta(),
             Self::Npn(m) | Self::Pnp(m) => m.meta(),
+            Self::Njfet(m) | Self::Pjfet(m) => m.meta(),
+            Self::Transformer(_) => TransformerParams::META,
+            Self::SymmetricTransformer(_) => SymTransformerParams::META,
+            Self::MutualInductors(_) => MutualParams::META,
+            Self::MutualInductors3(_) => Mutual3Params::META,
+            Self::TransmissionLine(_) | Self::TransmissionLine4(_) => LineParams::META,
             Self::Nmos(p) | Self::Pmos(p) => {
                 // A library part fixes the geometry.
                 return match p.model {
@@ -716,6 +864,12 @@ impl ComponentParams {
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.values(),
             Self::ZenerDiode(m) => m.values(),
             Self::Npn(m) | Self::Pnp(m) => m.values(),
+            Self::Njfet(m) | Self::Pjfet(m) => m.values(),
+            Self::Transformer(p) => p.values(),
+            Self::SymmetricTransformer(p) => p.values(),
+            Self::MutualInductors(p) => p.values(),
+            Self::MutualInductors3(p) => p.values(),
+            Self::TransmissionLine(p) | Self::TransmissionLine4(p) => p.values(),
             Self::Nmos(p) | Self::Pmos(p) => {
                 if p.model.library_part().is_some() {
                     return Vec::new();
@@ -754,6 +908,12 @@ impl ComponentParams {
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.values_mut(),
             Self::ZenerDiode(m) => m.values_mut(),
             Self::Npn(m) | Self::Pnp(m) => m.values_mut(),
+            Self::Njfet(m) | Self::Pjfet(m) => m.values_mut(),
+            Self::Transformer(p) => p.values_mut(),
+            Self::SymmetricTransformer(p) => p.values_mut(),
+            Self::MutualInductors(p) => p.values_mut(),
+            Self::MutualInductors3(p) => p.values_mut(),
+            Self::TransmissionLine(p) | Self::TransmissionLine4(p) => p.values_mut(),
             Self::Nmos(p) | Self::Pmos(p) => {
                 if p.model.library_part().is_some() {
                     return Vec::new();
@@ -775,6 +935,8 @@ impl ComponentParams {
             Self::Pnp(_) => Some("PNP"),
             Self::Nmos(_) => Some("NMOS"),
             Self::Pmos(_) => Some("PMOS"),
+            Self::Njfet(_) => Some("NJF"),
+            Self::Pjfet(_) => Some("PJF"),
             _ => None,
         }
     }
@@ -785,6 +947,7 @@ impl ComponentParams {
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.external(),
             Self::ZenerDiode(m) => m.external(),
             Self::Npn(m) | Self::Pnp(m) => m.external(),
+            Self::Njfet(m) | Self::Pjfet(m) => m.external(),
             Self::Nmos(p) | Self::Pmos(p) => p.model.external(),
             _ => None,
         }
@@ -805,6 +968,7 @@ impl ComponentParams {
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.library_part(),
             Self::ZenerDiode(m) => m.library_part(),
             Self::Npn(m) | Self::Pnp(m) => m.library_part(),
+            Self::Njfet(m) | Self::Pjfet(m) => m.library_part(),
             Self::Nmos(p) | Self::Pmos(p) => p.model.library_part(),
             Self::OpAmp(OpAmpModel::Library(part)) => Some(part),
             _ => None,
@@ -833,6 +997,7 @@ impl ComponentParams {
             }
             Self::ZenerDiode(m) => *m = DeviceModel::Library(part),
             Self::Npn(m) | Self::Pnp(m) => *m = DeviceModel::Library(part),
+            Self::Njfet(m) | Self::Pjfet(m) => *m = DeviceModel::Library(part),
             Self::Nmos(p) | Self::Pmos(p) => {
                 p.model = DeviceModel::Library(part);
                 p.bulk_exposed = false;
@@ -854,6 +1019,9 @@ impl ComponentParams {
             | (Self::Led(m), Self::Led(d)) => m.choose(name, d),
             (Self::ZenerDiode(m), Self::ZenerDiode(d)) => m.choose(name, d),
             (Self::Npn(m), Self::Npn(d)) | (Self::Pnp(m), Self::Pnp(d)) => m.choose(name, d),
+            (Self::Njfet(m), Self::Njfet(d)) | (Self::Pjfet(m), Self::Pjfet(d)) => {
+                m.choose(name, d);
+            }
             (Self::Nmos(p), Self::Nmos(d)) | (Self::Pmos(p), Self::Pmos(d)) => {
                 p.model.choose(name, d.model);
             }
@@ -868,6 +1036,7 @@ impl ComponentParams {
             Self::Diode(m) | Self::SchottkyDiode(m) | Self::Led(m) => m.meta().len(),
             Self::ZenerDiode(m) => m.meta().len(),
             Self::Npn(m) | Self::Pnp(m) => m.meta().len(),
+            Self::Njfet(m) | Self::Pjfet(m) => m.meta().len(),
             Self::Nmos(p) | Self::Pmos(p) => p.model.meta().len(),
             _ => 0,
         }
@@ -1018,6 +1187,13 @@ impl ComponentParams {
             Self::Pnp(_) => self.model_label("PNP"),
             Self::Nmos(_) => self.model_label("NMOS"),
             Self::Pmos(_) => self.model_label("PMOS"),
+            Self::Njfet(_) => self.model_label("NJF"),
+            Self::Pjfet(_) => self.model_label("PJF"),
+            Self::Transformer(p) => format!("{}:1", p.ratio),
+            Self::SymmetricTransformer(p) => format!("{}:1 {}:1", p.ratio1, p.ratio2),
+            Self::MutualInductors(p) => format!("k={}", p.k),
+            Self::MutualInductors3(p) => format!("k={} {} {}", p.k12, p.k13, p.k23),
+            Self::TransmissionLine(p) | Self::TransmissionLine4(p) => format!("Z0={}", p.z),
         }
     }
 
@@ -1104,8 +1280,12 @@ mod tests {
                 | ComponentKind::Vcvs
                 | ComponentKind::Vccs
                 | ComponentKind::Cccs
-                | ComponentKind::Ccvs => 4,
-                ComponentKind::OpAmp => 3,
+                | ComponentKind::Ccvs
+                | ComponentKind::Transformer
+                | ComponentKind::MutualInductors
+                | ComponentKind::TransmissionLine4 => 4,
+                ComponentKind::SymmetricTransformer | ComponentKind::MutualInductors3 => 6,
+                ComponentKind::OpAmp | ComponentKind::Njfet | ComponentKind::Pjfet => 3,
                 ComponentKind::Ground => 1,
                 // Without a file there are no pins.
                 ComponentKind::SpiceLibrary | ComponentKind::SpiceNetlist => 0,

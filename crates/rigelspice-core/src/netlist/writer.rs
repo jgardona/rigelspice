@@ -15,6 +15,7 @@ use crate::units::Value;
 
 use super::elements::{part_element_line, part_element_name};
 use super::external::{self, ExternalSection};
+use super::magnetic;
 use super::names::{DefinedNames, NameAllocator};
 use super::parts::{self, PartSection, PartUse};
 use crate::external::{EXTERNAL_BEGIN, EXTERNAL_END};
@@ -296,6 +297,13 @@ fn build(s: &Schematic, conn: &Connectivity) -> Netlist {
     let mut switch_models = Vec::new();
     let mut device_models = Vec::new();
     let mut subcircuits = Vec::new();
+    // The ideal transformers share one definition, written once.
+    if components
+        .iter()
+        .any(|c| magnetic::uses_transformer(&c.params))
+    {
+        subcircuits.extend(magnetic::XFMR_DEFINITION.map(str::to_owned));
+    }
     for c in components {
         let designator = c
             .designator
@@ -676,7 +684,18 @@ pub fn component_lines(
         | ComponentParams::Npn(_)
         | ComponentParams::Pnp(_)
         | ComponentParams::Nmos(_)
-        | ComponentParams::Pmos(_) => device_lines(designator, nodes, params, names),
+        | ComponentParams::Pmos(_)
+        | ComponentParams::Njfet(_)
+        | ComponentParams::Pjfet(_) => device_lines(designator, nodes, params, names),
+        ComponentParams::Transformer(_)
+        | ComponentParams::SymmetricTransformer(_)
+        | ComponentParams::MutualInductors(_)
+        | ComponentParams::MutualInductors3(_)
+        | ComponentParams::TransmissionLine(_)
+        | ComponentParams::TransmissionLine4(_) => ComponentLines {
+            elements: magnetic::lines(designator, nodes, params).unwrap_or_default(),
+            ..ComponentLines::default()
+        },
         ComponentParams::Vcvs(p) => ComponentLines::element(format!("{designator} {n} {}", p.gain)),
         ComponentParams::Vccs(p) => ComponentLines::element(format!("{designator} {n} {}", p.gain)),
         ComponentParams::Cccs(p) => {

@@ -161,6 +161,23 @@ param_struct! {
 }
 
 param_struct! {
+    /// Built-in model of the junction field-effect transistors (the parameters of the Qucs-S
+    /// `jfet` that ngspice understands, `../qucs_s/qucs/components/jfet.cpp`).
+    JfetParams {
+        vto: "vto", "VTO", "-2", false, "threshold voltage in volts";
+        beta: "beta", "BETA", "100u", false, "transconductance coefficient in A/V^2";
+        lambda: "lambda", "LAMBDA", "0", false, "channel-length modulation in 1/V";
+        rd: "rd", "RD", "0", false, "drain resistance in ohms";
+        rs: "rs", "RS", "0", false, "source resistance in ohms";
+        saturation: "is", "IS", "10f", false, "gate junction saturation current in amperes";
+        cgs: "cgs", "CGS", "0", false, "zero-bias gate-source capacitance in farads";
+        cgd: "cgd", "CGD", "0", false, "zero-bias gate-drain capacitance in farads";
+        pb: "pb", "PB", "1", false, "gate junction potential in volts";
+        fc: "fc", "FC", "0.5", false, "forward-bias depletion capacitance coefficient";
+    }
+}
+
+param_struct! {
     /// Built-in model of the bipolar transistors.
     BjtParams {
         saturation: "is", "IS", "10f", false, "transport saturation current in amperes";

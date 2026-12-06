@@ -90,12 +90,12 @@ fn rotate_and_mirror_selection_from_menu_and_keys() {
     let pos = f.grid_to_screen(p(30, 10));
     f.click_at(pos);
     assert_eq!(f.app().canvas.selection.components.len(), 1);
-    f.key(Key::R, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
     let r3 = f.app().doc.schematic.component_by_designator("R3").unwrap();
     assert_eq!(r3.orientation.rotation, Rotation::R90);
     f.harness.get_by_label("Edit").click();
     f.frames(2);
-    f.harness.get_by_label("Mirror M").click();
+    f.harness.get_by_label("Mirror Ctrl+M").click();
     f.frames(2);
     let r3 = f.app().doc.schematic.component_by_designator("R3").unwrap();
     assert!(r3.orientation.mirrored);
@@ -194,8 +194,8 @@ fn edit_menu_entries_exist() {
         "Paste Ctrl+V",
         "Delete Del",
         "Select All Ctrl+A",
-        "Rotate R",
-        "Mirror M",
+        "Rotate Ctrl+R",
+        "Mirror Ctrl+M",
     ] {
         assert!(f.harness.query_by_label(label).is_some(), "{label}");
     }

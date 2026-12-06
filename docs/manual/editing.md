@@ -10,7 +10,9 @@ the tool you are using.
 - Click an icon in the component panel, then click the canvas. The tool stays active, so you can
   place several. Press `Esc`, or click the icon again, to stop.
 - Or drag an icon from the panel and drop it on the canvas.
-- Before you click, `R` rotates the part and `M` mirrors it.
+- Or press the key of the part, such as `R` for a resistor or `Q` for a transistor; press it again
+  for the next part of the family (see [shortcuts](shortcuts.md#placing-parts-with-one-key)).
+- Before you click, `Ctrl+R` rotates the part and `Ctrl+M` mirrors it.
 
 Each component gets the lowest free designator, such as `R1`, `R2`, `C1`.
 
@@ -33,7 +35,7 @@ or two wires on one terminal. Two wires that merely cross are **not** connected 
 
 ## Node labels
 
-Choose **Node Label** (key `L`), click a wire or terminal, type the name and press `Enter`. A
+Choose **Node Label** (key `N`), click a wire or terminal, type the name and press `Enter`. A
 name has no spaces, parentheses, `=` or commas. `0` and `gnd` are reserved: use a **Ground** for
 them. Two different names on one node are an error, reported when you run the simulation.
 
@@ -57,7 +59,7 @@ With the **Select** tool:
 
 ![An amplifier with a rectangle selection: the selected components are drawn in another color](images/editing-selection.png)
 
-`R` (or `Ctrl+R`) rotates the selected components and [paintings](paintings.md), and `M` mirrors
+`Ctrl+R` rotates the selected components and [paintings](paintings.md), and `Ctrl+M` mirrors
 them. `Del` deletes the
 selection. `Ctrl+X`, `Ctrl+C` and `Ctrl+V` cut, copy and paste inside RigelSpice; each paste lands
 a little further down and right. `Ctrl+Z` undoes and `Ctrl+Y` or `Ctrl+Shift+Z` redoes.

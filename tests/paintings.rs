@@ -206,7 +206,7 @@ fn the_tool_stays_and_leaving_it_drops_an_unfinished_shape() {
     click_grid(&mut f, g(10, 20));
     click_grid(&mut f, g(20, 20));
     assert_eq!(shapes(&f).len(), 2, "the tool stays active");
-    for leave in [Key::Escape, Key::W, Key::L] {
+    for leave in [Key::Escape, Key::W, Key::N] {
         choose(&mut f, "Ellipse");
         click_grid(&mut f, g(30, 30));
         f.key(leave, Modifiers::NONE);
@@ -236,8 +236,8 @@ fn rotate_and_mirror_do_nothing_while_a_painting_tool_is_active() {
     assert_eq!(selected_counts(&f), (1, 0));
     choose(&mut f, "Rectangle");
     let before = f.app().doc.schematic.clone();
-    f.key(Key::R, Modifiers::NONE);
-    f.key(Key::M, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
+    f.key(Key::M, Modifiers::COMMAND);
     assert_eq!(f.app().doc.schematic, before);
 }
 
@@ -763,16 +763,16 @@ fn rotate_and_mirror_act_on_paintings_and_mixed_selections() {
     let mut f = tall_fixture();
     add(&mut f, &[line(g(30, 10), g(40, 10))]);
     select_at(&mut f, g(35, 10));
-    f.key(Key::R, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
     assert_eq!(shapes(&f), [line(g(35, 5), g(35, 15))]);
     f.key(Key::R, Modifiers::COMMAND);
     assert_eq!(shapes(&f), [line(g(40, 10), g(30, 10))]);
-    f.key(Key::M, Modifiers::NONE);
+    f.key(Key::M, Modifiers::COMMAND);
     assert_eq!(shapes(&f), [line(g(30, 10), g(40, 10))]);
     add_resistor(&mut f, g(20, 20));
     f.key(Key::A, Modifiers::COMMAND);
     let before = f.app().doc.schematic.components[0].orientation;
-    f.key(Key::R, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
     assert_eq!(shapes(&f), [line(g(35, 5), g(35, 15))]);
     assert_ne!(f.app().doc.schematic.components[0].orientation, before);
 }
@@ -911,13 +911,13 @@ fn a_text_is_edited_turned_and_selected_inside_its_box() {
     add(&mut f, std::slice::from_ref(&text));
     select_at(&mut f, g(23, 31));
     assert_eq!(selected_counts(&f), (0, 1));
-    f.key(Key::R, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
     assert!(matches!(shapes(&f)[0], Shape::Text { angle, .. } if angle.get() == 270));
     // Turned clockwise, it runs downwards from its anchor, to the left of it.
     select_at(&mut f, g(40, 40));
     select_at(&mut f, g(19, 35));
     assert_eq!(selected_counts(&f), (0, 1));
-    f.key(Key::M, Modifiers::NONE);
+    f.key(Key::M, Modifiers::COMMAND);
     assert!(matches!(shapes(&f)[0], Shape::Text { angle, .. } if angle.get() == 270));
     open_dialog(&mut f, g(19, 35));
     assert!(has(&f, "Edit Text Properties"));
@@ -994,7 +994,7 @@ fn text_and_arcs_survive_saving() {
     ];
     add(&mut f, &list);
     f.key(Key::A, Modifiers::COMMAND);
-    f.key(Key::R, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
     let list = list.map(|shape| rigelspice_core::painting::geometry::rotated(&shape));
     assert_eq!(shapes(&f), list, "both turn");
     let dir = TempDir::new("text");
@@ -1157,13 +1157,13 @@ fn an_image_is_resized_turned_and_mirrored() {
     select_at(&mut f, g(26, 24));
     drag_grid(&mut f, g(32, 28), g(38, 29));
     assert_eq!(image_area(&shapes(&f)[0]), Area::new(u(20, 20), u(38, 32)));
-    f.key(Key::R, Modifiers::NONE);
+    f.key(Key::R, Modifiers::COMMAND);
     let turned = shapes(&f)[0].clone();
     let area = image_area(&turned);
     assert_eq!((area.width(), area.height()), (120, 180));
     assert!(matches!(turned, Shape::Image { orientation, .. }
         if orientation == Orientation::default().rotated()));
-    f.key(Key::M, Modifiers::NONE);
+    f.key(Key::M, Modifiers::COMMAND);
     assert!(matches!(shapes(&f)[0], Shape::Image { orientation, .. } if orientation.mirrored));
     // A reset keeps the picture on its side.
     f.frames(30);

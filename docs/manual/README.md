@@ -1,6 +1,10 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.5.5. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.6.0. The **Help** menu shows the version you have installed.
+
+**Changed in 0.6.0:** the keys `R`, `L` and `M` now place a resistor, an inductor and a MOS
+transistor. Rotating is `Ctrl+R`, mirroring `Ctrl+M` and the **Node Label** tool `N`. See
+[shortcuts](shortcuts.md).
 
 RigelSpice is a desktop program for drawing electronic circuits and simulating them with
 [ngspice](https://ngspice.sourceforge.io/). You draw the circuit, set component values, write the
@@ -19,7 +23,7 @@ measure.
 
 - [The window](interface.md): menus, theme, status bar, help and text sizes
 - [Editing](editing.md): placing, wiring, selecting, moving and zooming
-- [Components](components.md): every component and its parameters
+- [Components](components.md): every component and its parameters, including transformers, JFETs and transmission lines
 - [Model library](model-library.md): real parts for diodes, transistors and op-amps
 - [File components](file-components.md): manufacturers' models, netlist files and generic devices
 - [Paintings](paintings.md): lines, shapes, text and images that annotate a circuit, with

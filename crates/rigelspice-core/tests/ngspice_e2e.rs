@@ -471,13 +471,38 @@ fn every_kind_circuit() -> Schematic {
                 b.add(Resistor, &[a, c], &[]);
                 b.add(kind, &["sup", c, a], &[]);
             }
+            // Feature 024: each secondary or second winding sees a load, so that no node floats.
+            Transformer | MutualInductors | TransmissionLine4 => {
+                b.add(Resistor, &[c, "0"], &[]);
+                b.add(kind, &[a, "0", c, "0"], &[]);
+            }
+            SymmetricTransformer | MutualInductors3 => {
+                let d = format!("d{i}");
+                b.add(Resistor, &[c, "0"], &[]);
+                b.add(Resistor, &[d.as_str(), "0"], &[]);
+                b.add(kind, &[a, "0", c, "0", d.as_str(), "0"], &[]);
+            }
+            TransmissionLine => {
+                b.add(Resistor, &[c, "0"], &[]);
+                b.add(kind, &[a, c], &[]);
+            }
+            // The gate sits at the source, where a junction FET conducts.
+            Njfet => {
+                b.add(kind, &[a, "0", "0"], &[]);
+            }
+            Pjfet => {
+                b.add(kind, &[a, "sup", "sup"], &[]);
+            }
             _ => {
                 b.add(kind, &[a, "0"], &[]);
             }
         }
         b.add(Resistor, &["sup", a], &[]);
     }
-    b.analysis(".tran 10u 2m")
+    // Gear integration: with the ideal lines and coupled windings of feature 024 in one circuit,
+    // the default trapezoidal method fails on a few nodes for lack of damping (observed with
+    // ngspice-47); each part runs alone under the default method in `missing_parts_sim`.
+    b.analysis(".options method=gear\n.tran 10u 2m")
 }
 
 #[test]

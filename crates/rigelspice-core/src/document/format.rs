@@ -25,9 +25,16 @@ use crate::schematic::{
     TextOrigin,
 };
 
-/// Highest file format version this build reads. It is written only for files with file
-/// components.
-pub const FORMAT_VERSION: u64 = 6;
+/// Highest file format version this build reads. It is written only for files with the parts of
+/// feature 024.
+pub const FORMAT_VERSION: u64 = 7;
+
+/// The version written for a file with a transformer, mutual inductors, a JFET or a
+/// transmission line, which earlier versions would read as text.
+const VERSION_WITH_MAGNETICS: u64 = 7;
+
+/// The version written for a file with file components and none of the parts of feature 024.
+const VERSION_WITH_FILE_COMPONENTS: u64 = 6;
 
 /// The version written for a file with meters and no file component.
 const VERSION_WITH_METERS: u64 = 5;
@@ -135,9 +142,30 @@ fn placement_extras(c: &Component) -> Vec<(&'static str, Json)> {
         ComponentParams::Led(_) => vec![("k", json!("led"))],
         ComponentParams::Npn(_) => vec![("k", json!("npn"))],
         ComponentParams::Pnp(_) => vec![("k", json!("pnp"))],
+        ComponentParams::Njfet(_) => vec![("k", json!("njfet"))],
+        ComponentParams::Pjfet(_) => vec![("k", json!("pjfet"))],
+        ComponentParams::Transformer(_) => vec![("k", json!("transformer"))],
+        ComponentParams::SymmetricTransformer(_) => vec![("k", json!("symtransformer"))],
+        ComponentParams::MutualInductors(_) => vec![("k", json!("mutual2"))],
+        ComponentParams::MutualInductors3(_) => vec![("k", json!("mutual3"))],
+        ComponentParams::TransmissionLine(p) => line_extras("tline", p),
+        ComponentParams::TransmissionLine4(p) => line_extras("tline4", p),
         ComponentParams::Nmos(p) => mosfet_extras("nmos", p.bulk_exposed),
         ComponentParams::Pmos(p) => mosfet_extras("pmos", p.bulk_exposed),
     }
+}
+
+/// The kind of a transmission line and the values that have no netlist form: loss and
+/// temperature are never written to the netlist (ngspice's line is lossless).
+fn line_extras(
+    kind: &str,
+    p: &crate::schematic::component::LineParams,
+) -> Vec<(&'static str, Json)> {
+    vec![
+        ("k", json!(kind)),
+        ("alpha", json!(p.alpha.as_str())),
+        ("temp", json!(p.temp.as_str())),
+    ]
 }
 
 fn mosfet_extras(kind: &str, bulk_exposed: bool) -> Vec<(&'static str, Json)> {
@@ -154,7 +182,10 @@ fn kind_fits(designator: &str, kind: &str) -> bool {
         Some('D') => &["diode", "zener", "schottky", "led"],
         Some('Q') => &["npn", "pnp"],
         Some('M') => &["nmos", "pmos"],
-        Some('X') => &["opamp"],
+        Some('X') => &["opamp", "transformer", "symtransformer"],
+        Some('K') => &["mutual2", "mutual3"],
+        Some('J') => &["njfet", "pjfet"],
+        Some('T') => &["tline", "tline4"],
         _ => &[],
     };
     allowed.contains(&kind)
@@ -168,8 +199,11 @@ pub fn to_text(s: &Schematic) -> String {
     // Earlier versions would silently drop paintings or lose the link to a library part, so
     // they must refuse a file that has either.
     let file_components = s.components.iter().any(|c| c.kind().is_file_component());
-    let version = if file_components {
-        FORMAT_VERSION
+    let magnetics = s.components.iter().any(|c| c.kind().needs_format_7());
+    let version = if magnetics {
+        VERSION_WITH_MAGNETICS
+    } else if file_components {
+        VERSION_WITH_FILE_COMPONENTS
     } else if !netlist.meters.is_empty() {
         VERSION_WITH_METERS
     } else if !netlist.parts.is_empty() {
@@ -366,6 +400,8 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
         hint: PlacementHint {
             kind: obj.get("k").and_then(Json::as_str).map(str::to_owned),
             bulk: obj.get("bulk").and_then(Json::as_bool),
+            alpha: obj.get("alpha").and_then(Json::as_str).map(str::to_owned),
+            temp: obj.get("temp").and_then(Json::as_str).map(str::to_owned),
         },
         line_no,
         meter: parse_meter(obj),

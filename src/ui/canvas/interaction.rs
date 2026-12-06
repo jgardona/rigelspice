@@ -27,6 +27,7 @@ use super::text_block::TextEditState;
 use super::{View, gv, painting_tools};
 use crate::ui::modal;
 use crate::ui::painting::{self, FontMetrics, PaintingCache};
+use crate::ui::part_keys;
 
 /// What the place tool puts down.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -523,11 +524,16 @@ pub fn show(
     }
 
     if keyboard_free {
-        let (esc, w, l) = ui.input(|i| {
+        let (esc, w, l, part) = ui.input(|i| {
             (
                 i.key_pressed(Key::Escape),
                 i.key_pressed(Key::W) && i.modifiers.is_none(),
-                i.key_pressed(Key::L) && i.modifiers.is_none(),
+                i.key_pressed(Key::N) && i.modifiers.is_none(),
+                // A part key, with no modifier held (feature 024).
+                part_keys::FAMILIES
+                    .iter()
+                    .find(|(key, _)| i.key_pressed(*key) && i.modifiers.is_none())
+                    .map(|(key, _)| *key),
             )
         });
         if esc {
@@ -541,6 +547,20 @@ pub fn show(
         if l {
             state.cancel_tool(doc);
             state.tool = ToolState(Tool::Label);
+        }
+        if let Some(key) = part {
+            let attached = match &state.tool.0 {
+                Tool::Place {
+                    kind: PlaceKind::Component(kind),
+                    ..
+                } => Some(*kind),
+                _ => None,
+            };
+            if let Some(kind) = part_keys::next(key, attached) {
+                // Ends a wire or a painting in progress without losing it, then attaches.
+                state.cancel_tool(doc);
+                state.start_placing(PlaceKind::Component(kind));
+            }
         }
     }
 
@@ -919,10 +939,23 @@ pub fn show(
     }
     let hint = match &state.tool.0 {
         Tool::Select => None,
-        Tool::Place { kind, .. } => Some(format!(
-            "Placing {} — click to place, R rotate, M mirror, Esc to stop",
-            kind.label()
-        )),
+        Tool::Place { kind, .. } => {
+            let again = match kind {
+                PlaceKind::Component(k) => part_keys::key_of(*k)
+                    .filter(|(key, _)| {
+                        part_keys::FAMILIES
+                            .iter()
+                            .any(|(f, family)| f == key && family.len() > 1)
+                    })
+                    .map(|(key, _)| format!(", {} again for the next", key.name())),
+                PlaceKind::TextBlock => None,
+            };
+            Some(format!(
+                "Placing {} — click to place, Ctrl+R rotate, Ctrl+M mirror{}, Esc to stop",
+                kind.label(),
+                again.unwrap_or_default()
+            ))
+        }
         Tool::Wire { .. } => {
             Some("Wire — click to add corners, double-click or Esc to finish".to_owned())
         }

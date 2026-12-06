@@ -344,5 +344,14 @@
   {"example":"rf/power-detector/voltage-multiplier.cir","expected":25.147619235273204,"measure":"at","origin":"spice4qucs.tr1.plot:v(output)","plot":"transient analysis","signal":"v(output)","x":0.0052},
   {"example":"scope-figures/lissajous-signals.cir","expected":4.999999938314962,"floor":0.01,"measure":"at","origin":"prometheuscs:lissa: voltage of post 0 of element 6","plot":"transient analysis","signal":"v(x1)","x":0.0525},
   {"example":"scope-figures/lissajous-signals.cir","expected":2.453405641738965,"floor":0.01,"measure":"at","origin":"prometheuscs:lissa: voltage of post 0 of element 7","plot":"transient analysis","signal":"v(y1)","x":0.0521},
-  {"example":"scope-figures/lissajous-signals.cir","expected":5.0,"measure":"max","origin":"prometheuscs:lissa: voltage of post 0 of element 23","plot":"transient analysis","signal":"v(y3)"}
+  {"example":"scope-figures/lissajous-signals.cir","expected":5.0,"measure":"max","origin":"prometheuscs:lissa: voltage of post 0 of element 23","plot":"transient analysis","signal":"v(y3)"},
+  {"example":"passive-circuits/ideal-transformer.cir","expected":10.0,"measure":"max","origin":"analytical: the amplitude of the source","plot":"transient analysis","signal":"v(in)","tolerance":0.05},
+  {"example":"passive-circuits/ideal-transformer.cir","expected":2.0,"measure":"max","origin":"analytical: the primary voltage divided by the turns ratio 5","plot":"transient analysis","signal":"v(sec)","tolerance":0.05},
+  {"example":"passive-circuits/coupled-inductors.cir","expected":1.0,"measure":"max","origin":"analytical: the amplitude of the source","plot":"transient analysis","signal":"v(in)","tolerance":0.05},
+  {"example":"passive-circuits/coupled-inductors.cir","expected":0.9,"measure":"max","origin":"analytical: k * sqrt(L2 / L1) times the primary voltage of an open secondary","plot":"transient analysis","signal":"v(sec)","tolerance":0.05},
+  {"example":"devices/jfet-transfer-curve.cir","expected":9.0,"measure":"at","origin":"analytical: 10 V - 1 kohm * BETA * (VGS - VTO)^2 at VGS = -1 V","plot":"dc transfer characteristic","signal":"v(drain)","tolerance":0.05,"x":-1.0},
+  {"example":"devices/jfet-transfer-curve.cir","expected":6.1975,"measure":"at","origin":"analytical: 10 V - 1 kohm * BETA * (VGS - VTO)^2 at VGS = -0.05 V","plot":"dc transfer characteristic","signal":"v(drain)","tolerance":0.05,"x":-0.05},
+  {"example":"rf/miscellaneous/transmission-line-reflection.cir","expected":1.0,"measure":"at","origin":"analytical: half of the pulse before the echo returns","plot":"transient analysis","signal":"v(in)","tolerance":0.05,"x":1.5e-08},
+  {"example":"rf/miscellaneous/transmission-line-reflection.cir","expected":1.3333333333333333,"measure":"at","origin":"analytical: 2 V * 100 / (50 + 100) once the echo has returned","plot":"transient analysis","signal":"v(in)","tolerance":0.05,"x":5e-08},
+  {"example":"rf/miscellaneous/transmission-line-reflection.cir","expected":1.3333333333333333,"measure":"at","origin":"analytical: 2 V * 100 / (50 + 100) at the load","plot":"transient analysis","signal":"v(out)","tolerance":0.05,"x":5e-08}
 ]

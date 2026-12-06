@@ -130,7 +130,7 @@ fn measure(
         simulate(ngspice, dir, &format!("{tag}{step}"), &text, circuit.read)
     };
     let sign = match part.symbol() {
-        PartSymbol::Pnp | PartSymbol::Pmos => -1.0,
+        PartSymbol::Pnp | PartSymbol::Pmos | PartSymbol::Pjf => -1.0,
         _ => 1.0,
     };
     Ok(match part.symbol() {
@@ -191,6 +191,28 @@ fn measure(
                 )
             };
             let on = at("n", 20.0)? * sign;
+            let off = at("o", -20.0)? * sign;
+            (!(on < 2.5 && off > 4.5)).then(|| format!("{on} V when on, {off} V when off"))
+        }
+        PartSymbol::Njf | PartSymbol::Pjf => {
+            // A junction FET conducts with the gate at the source and is off with the gate far
+            // below it (n-channel) or above it (p-channel).
+            let at = |step: &str, gate: f64| {
+                run(
+                    step,
+                    Circuit {
+                        designator: "J1",
+                        sources: format!(
+                            "V1 s 0 {}\nR1 s d 1k\nV2 g 0 {}",
+                            5.0 * sign,
+                            gate * sign
+                        ),
+                        nodes: &[("d", "d"), ("g", "g"), ("s", "0")],
+                        read: "d",
+                    },
+                )
+            };
+            let on = at("n", 0.0)? * sign;
             let off = at("o", -20.0)? * sign;
             (!(on < 2.5 && off > 4.5)).then(|| format!("{on} V when on, {off} V when off"))
         }

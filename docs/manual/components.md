@@ -9,7 +9,7 @@ the canvas.
 ![The component panel with the groups Tools, Passives, Sources, Semiconductors, Controlled, File components and Paintings](images/component-panel.png)
 
 **Tools**: **Select** (`Esc`) selects, moves and opens items. **Wire** (`W`) and **Node Label**
-(`L`) are described in [editing](editing.md) and **Text Block** in [text blocks](text-blocks.md).
+(`N`) are described in [editing](editing.md) and **Text Block** in [text blocks](text-blocks.md).
 **Voltmeter** and **Ammeter** place measuring instruments, described in
 [voltmeter and ammeter](meters.md).
 
@@ -73,10 +73,19 @@ current flows through the source from its upper terminal to its lower one.
 | **LED** | D | as the diode; about 2.2 V forward at 10 mA |
 | **NPN Transistor**, **PNP Transistor** | Q | IS, BF, BR; optional VAF, CJE, CJC, TF |
 | **N-Channel MOSFET**, **P-Channel MOSFET** | M | width and length; VTO, KP, Lambda (level 1 model) |
+| **N-Channel JFET**, **P-Channel JFET** | J | VTO, BETA, LAMBDA, RD, RS, IS, CGS, CGD, PB, FC |
 
 **Model** chooses between **Built-in**, whose parameters you edit in the popup, and **External**.
 Under **External**, choose a real part from the [model library](model-library.md), or give the
 **Model name** of a `.model` line in a [text block](text-blocks.md) or in an included file.
+
+![The N-channel and P-channel JFETs, the transmission line and the 4-terminal transmission line on the canvas](images/jfets-and-lines.png)
+
+A JFET has a drain (upper), a gate (left) and a source (lower) terminal. The arrow of the gate
+points toward the channel for the N-channel part and away from it for the P-channel part. In
+ngspice the threshold voltage **VTO** of both polarities is negative: a P-channel JFET keeps the
+default of -2 V. The [model library](model-library.md) has no JFET parts yet, so under **External**
+you give the **Model name** of a `.model` line.
 
 A MOSFET connects its bulk to its source. Tick **Expose bulk terminal** to wire the bulk yourself.
 A MOSFET with a library part has no bulk terminal, and the part fixes its width and length.
@@ -103,8 +112,38 @@ The built-in **Op-Amp** is ideal and linear: it has no supply pins, its output d
 and its bandwidth is unlimited. Choose **External** to take a real op-amp from the
 [model library](model-library.md#op-amps); it has two supply terminals.
 
-Other parts, such as transformers, JFETs, transmission lines and `.subckt` models of your own, are
-written as netlist lines in a text block.
+## Transformers and mutual inductors
+
+![The ideal transformer, the symmetric transformer, two mutual inductors and three mutual inductors on the canvas](images/magnetics.png)
+
+| Component | Letter | Parameters |
+|-----------|--------|------------|
+| **Ideal Transformer** | X | **Turns ratio**: the secondary voltage is the primary voltage divided by it |
+| **Symmetric Transformer** | X | **Ratio 1** and **Ratio 2**, one for each of the two secondary windings, which share the primary |
+| **Mutual Inductors** | K | inductances **L1** and **L2**, coupling factor **k** |
+| **Three Mutual Inductors** | K | **L1**, **L2**, **L3** and the factors **k12**, **k13**, **k23** |
+
+The primary of a transformer is on one side and the secondary on the other; the dots mark windings
+that go the same way. The ideal transformer has no magnetizing inductance and no loss, and it also
+transfers direct voltage. It is simulated with a small subcircuit that RigelSpice writes into the
+netlist, once, when a transformer is used; the circuit file needs nothing else. A coupling factor
+is a number from 0 to 1 (or a parameter name); 0 means no coupling. The inductances and the
+turns ratio must be greater than zero, which is checked before a run.
+
+## Transmission lines
+
+| Component | Letter | Parameters |
+|-----------|--------|------------|
+| **Transmission Line** | T | **Z0** (ohms), **Length** (meters), **Loss**, **Temp** |
+| **4-Terminal Transmission Line** | T | the same; a signal and a return terminal at each end |
+
+The line has the delay of its length at the speed of light, 3.3 ns per meter. The two-terminal line
+has the ground as its reference at both ends. The default length is 1 m. ngspice's line is
+lossless: **Loss** and **Temp** are kept in the file but are not simulated, and the popup and the
+check before a run say so.
+
+Other parts, such as lossy lines and `.subckt` models of your own, are written as netlist lines in
+a text block.
 
 ## File components
 

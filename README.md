@@ -30,7 +30,9 @@ page [Example circuits](docs/manual/example-circuits.md) says how to read the re
 - **Components**, each with its ngspice parameters edited in a popup:
   - passives: resistor, capacitor, inductor and ground
   - voltage and current sources: DC, AC/sine, pulse, piecewise-linear and behavioral (`B`)
-  - semiconductors: diode, Zener, Schottky, LED, NPN, PNP, and N- and P-channel MOSFETs, with
+  - transformers: ideal and symmetric, and two or three mutual inductors; ideal transmission
+    lines with two or four terminals
+  - semiconductors: diode, Zener, Schottky, LED, NPN, PNP, N- and P-channel MOSFETs and JFETs, with
     editable built-in models, a part of the model library, or a model named from a text block or
     library file
   - controlled sources (`E`, `G`, `F`, `H`), voltage- and current-controlled switches, and an
@@ -107,7 +109,8 @@ cargo run --release
   block.
 - A resistance, capacitance or inductance named by a parameter that only an included file defines
   needs braces (`{rload}`).
-- Transformers, JFETs, transmission lines and other elements are written in text blocks.
+- Lossy and coupled transmission lines, magnetic cores and other elements are written in text
+  blocks. The transmission line of the panel is lossless.
 - Cursors, measurements, math signals and the plot layout last until the application closes.
 - The spectrum shows amplitude only. Its highest frequency can lie above half the simulator's
   sampling rate; small components there come from resampling, not from the circuit.

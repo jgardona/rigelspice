@@ -231,6 +231,14 @@ fn surroundings(symbol: PartSymbol) -> (&'static str, &'static str) {
             "V1 vdd 0 DC -5\nR1 vdd d 100\nV2 g 0 DC -5 PULSE(0 -10 10n 1n 1n 40n 100n)\nR2 s 0 0.01",
             "op\nprint v(d)\ntran 0.2n 100n\nlet mean_d = mean(v(d))\nprint mean_d",
         ),
+        PartSymbol::Njf => (
+            "V1 vdd 0 DC 5\nR1 vdd d 100\nV2 g 0 DC -4 PULSE(-4 0 10n 1n 1n 40n 100n)\nR2 s 0 0.01",
+            "op\nprint v(d)\ntran 0.2n 100n\nlet mean_d = mean(v(d))\nprint mean_d",
+        ),
+        PartSymbol::Pjf => (
+            "V1 vdd 0 DC -5\nR1 vdd d 100\nV2 g 0 DC 4 PULSE(4 0 10n 1n 1n 40n 100n)\nR2 s 0 0.01",
+            "op\nprint v(d)\ntran 0.2n 100n\nlet mean_d = mean(v(d))\nprint mean_d",
+        ),
         // An amplifier of gain 10.
         PartSymbol::OpAmp => (
             "V1 vp 0 15\nV2 vn 0 -15\nV3 inp 0 DC 0.1 PULSE(0 0.5 1u 10n 10n 5u 10u)\n\

@@ -114,7 +114,8 @@ On KDE Plasma, change your font settings and restart RigelSpice. See
   [text block](text-blocks.md). The [model library](model-library.md) cannot be extended.
 - A resistance, capacitance or inductance named by a parameter that only an included file defines
   needs braces (`{rload}`).
-- Transformers, JFETs, transmission lines and other elements are written in text blocks.
+- Lossy and coupled transmission lines, magnetic cores and other elements are written in text
+  blocks. The transmission line of the panel is lossless.
 - Cursors, measurements, math signals and the plot layout last until the application closes.
 - The spectrum shows amplitude only. Its highest frequency can lie above half the simulator's
   sampling rate; small components there come from resampling, not from the circuit.

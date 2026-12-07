@@ -26,6 +26,24 @@ pub(super) fn capacitor(pen: &Pen<'_>) {
     pen.line((0.25, 0.0), (2.0, 0.0));
 }
 
+/// A straight plate at pin 1, a curved plate at pin 2 whose middle is nearest the straight plate
+/// (as the `polar` symbol of Qucs-S, `capacitor.cpp`), and a `+` beside the straight plate. The
+/// mark stays inside the box of the plain capacitor.
+pub(super) fn polarized_capacitor(pen: &Pen<'_>) {
+    pen.line((-2.0, 0.0), (-0.25, 0.0));
+    pen.line((-0.25, -0.8), (-0.25, 0.8));
+    let curve: Vec<(f32, f32)> = (0..=12)
+        .map(|k| {
+            let y = -0.8 + 1.6 * k as f32 / 12.0;
+            (0.25 + 0.3 * (y / 0.8) * (y / 0.8), y)
+        })
+        .collect();
+    pen.polyline(&curve);
+    pen.line((0.25, 0.0), (2.0, 0.0));
+    pen.line((-0.95, -0.5), (-0.55, -0.5));
+    pen.line((-0.75, -0.7), (-0.75, -0.3));
+}
+
 pub(super) fn inductor(pen: &Pen<'_>) {
     pen.line((-2.0, 0.0), (-1.5, 0.0));
     for i in 0..3 {

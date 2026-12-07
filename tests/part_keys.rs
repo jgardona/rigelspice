@@ -111,6 +111,42 @@ fn pressing_the_key_again_cycles_and_wraps() {
 }
 
 #[test]
+fn the_second_c_attaches_the_polarized_capacitor_and_the_third_the_plain_one() {
+    let mut f = fixture();
+    let mut seen = Vec::new();
+    for _ in 0..3 {
+        press(&mut f, Key::C);
+        seen.push(attached(&f).unwrap());
+    }
+    assert_eq!(
+        seen,
+        [
+            ComponentKind::Capacitor,
+            ComponentKind::PolarizedCapacitor,
+            ComponentKind::Capacitor
+        ]
+    );
+    // A click places the variant on show and keeps it attached; Esc returns to Select.
+    press(&mut f, Key::C);
+    let at = f.grid_to_screen(p(10, 10));
+    f.click_at(at);
+    assert_eq!(count(&f, ComponentKind::PolarizedCapacitor), 1);
+    assert_eq!(attached(&f), Some(ComponentKind::PolarizedCapacitor));
+    press(&mut f, Key::Escape);
+    assert_eq!(f.app().canvas.tool.0, Tool::Select);
+}
+
+#[test]
+fn another_tool_then_c_starts_again_with_the_plain_capacitor() {
+    let mut f = fixture();
+    press(&mut f, Key::C);
+    press(&mut f, Key::C);
+    press(&mut f, Key::R);
+    press(&mut f, Key::C);
+    assert_eq!(attached(&f), Some(ComponentKind::Capacitor));
+}
+
+#[test]
 fn cycling_adds_nothing_to_the_history() {
     let mut f = fixture();
     for _ in 0..3 {

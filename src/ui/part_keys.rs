@@ -13,7 +13,7 @@ use ComponentKind::*;
 /// The keys, each with the kinds it cycles through.
 pub const FAMILIES: [(Key, &[ComponentKind]); 17] = [
     (Key::R, &[Resistor]),
-    (Key::C, &[Capacitor]),
+    (Key::C, &[Capacitor, PolarizedCapacitor]),
     (Key::L, &[Inductor]),
     (Key::G, &[Ground]),
     (Key::E, &[Vcvs, Vccs, Cccs, Ccvs]),

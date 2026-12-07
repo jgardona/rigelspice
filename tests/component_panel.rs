@@ -72,7 +72,7 @@ fn items_are_icons_with_accessible_names_under_group_headings() {
 }
 
 #[test]
-fn groups_are_in_order_and_items_wrap_four_per_row() {
+fn groups_are_in_order_and_items_wrap_six_per_row() {
     let f = fixture();
     let names: Vec<&str> = PanelGroup::Tools
         .items()
@@ -91,10 +91,21 @@ fn groups_are_in_order_and_items_wrap_four_per_row() {
         ]
     );
     let tops: Vec<f32> = names.iter().map(|n| rect_of(&f, n).top()).collect();
-    // Five to a row: the sixth item starts the next one.
-    assert!(tops[..5].iter().all(|&y| y == tops[0]), "one row: {tops:?}");
-    assert!(tops[5] > tops[0], "wraps: {tops:?}");
+    // Six to a row: the six tools share one row.
+    assert!(tops.iter().all(|&y| y == tops[0]), "one row: {tops:?}");
     assert!(rect_of(&f, "Resistor").top() > tops[0]);
+    // The eleven passives wrap after the sixth.
+    let passives: Vec<f32> = PanelGroup::Passives
+        .items()
+        .into_iter()
+        .map(|item| rect_of(&f, item.name()).top())
+        .collect();
+    assert_eq!(passives.len(), 11);
+    assert!(
+        passives[..6].iter().all(|&y| y == passives[0]),
+        "one row: {passives:?}"
+    );
+    assert!(passives[6] > passives[0], "wraps: {passives:?}");
 }
 
 #[test]
@@ -107,7 +118,7 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
         .filter(|g| *g != PanelGroup::Paintings)
         .flat_map(PanelGroup::items)
         .collect();
-    assert_eq!(items.len(), 47, "43 components and 4 tools");
+    assert_eq!(items.len(), 48, "44 components and 4 tools");
     for item in items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());

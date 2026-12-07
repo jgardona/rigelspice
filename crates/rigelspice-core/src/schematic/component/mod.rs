@@ -18,6 +18,9 @@ pub enum ComponentKind {
     Resistor,
     /// Capacitor (`C`).
     Capacitor,
+    /// Polarized capacitor (`C`): drawn with a curved plate and a `+` at pin 1, and written as
+    /// the same element line as a plain capacitor.
+    PolarizedCapacitor,
     /// Inductor (`L`).
     Inductor,
     /// Independent DC voltage source (`V`).
@@ -104,9 +107,10 @@ pub enum ComponentKind {
 
 impl ComponentKind {
     /// Every kind, in component bar order.
-    pub const ALL: [ComponentKind; 43] = [
+    pub const ALL: [ComponentKind; 44] = [
         ComponentKind::Resistor,
         ComponentKind::Capacitor,
+        ComponentKind::PolarizedCapacitor,
         ComponentKind::Inductor,
         ComponentKind::DcVoltageSource,
         ComponentKind::AcVoltageSource,
@@ -167,6 +171,12 @@ impl ComponentKind {
         }
     }
 
+    /// Whether a file with this kind needs format version 8: a polarized capacitor, which
+    /// earlier versions would show as a plain one.
+    pub fn needs_format_8(self) -> bool {
+        self == ComponentKind::PolarizedCapacitor
+    }
+
     /// Whether this is one of the parts of feature 024, which only file format version 7 can
     /// hold: a transformer, mutual inductors, a JFET or a transmission line.
     pub fn needs_format_7(self) -> bool {
@@ -204,7 +214,7 @@ impl ComponentKind {
     pub fn letter(self) -> Option<char> {
         match self {
             ComponentKind::Resistor => Some('R'),
-            ComponentKind::Capacitor => Some('C'),
+            ComponentKind::Capacitor | ComponentKind::PolarizedCapacitor => Some('C'),
             ComponentKind::Inductor => Some('L'),
             ComponentKind::DcVoltageSource
             | ComponentKind::AcVoltageSource
@@ -271,6 +281,7 @@ impl ComponentKind {
         match self {
             ComponentKind::Resistor => "Resistor",
             ComponentKind::Capacitor => "Capacitor",
+            ComponentKind::PolarizedCapacitor => "Polarized Capacitor",
             ComponentKind::Inductor => "Inductor",
             ComponentKind::DcVoltageSource => "DC Voltage Source",
             ComponentKind::AcVoltageSource => "AC Voltage Source",
@@ -475,6 +486,8 @@ pub enum ComponentParams {
     Resistor(ResistorParams),
     /// Capacitor parameters.
     Capacitor(CapacitorParams),
+    /// Polarized capacitor parameters, the same as a plain capacitor's.
+    PolarizedCapacitor(CapacitorParams),
     /// Inductor parameters.
     Inductor(InductorParams),
     /// DC source parameters.
@@ -565,6 +578,9 @@ impl ComponentParams {
         match kind {
             ComponentKind::Resistor => Self::Resistor(ResistorParams::default()),
             ComponentKind::Capacitor => Self::Capacitor(CapacitorParams::default()),
+            ComponentKind::PolarizedCapacitor => {
+                Self::PolarizedCapacitor(CapacitorParams::default())
+            }
             ComponentKind::Inductor => Self::Inductor(InductorParams::default()),
             ComponentKind::DcVoltageSource => Self::DcVoltageSource(DcSourceParams::default()),
             ComponentKind::AcVoltageSource => Self::AcVoltageSource(AcSourceParams::default()),
@@ -626,6 +642,7 @@ impl ComponentParams {
         match self {
             Self::Resistor(_) => ComponentKind::Resistor,
             Self::Capacitor(_) => ComponentKind::Capacitor,
+            Self::PolarizedCapacitor(_) => ComponentKind::PolarizedCapacitor,
             Self::Inductor(_) => ComponentKind::Inductor,
             Self::DcVoltageSource(_) => ComponentKind::DcVoltageSource,
             Self::AcVoltageSource(_) => ComponentKind::AcVoltageSource,
@@ -763,7 +780,10 @@ impl ComponentParams {
             Self::Njfet(_) | Self::Pjfet(_) => &JFET,
             Self::TransmissionLine(_) => &LINE,
             Self::TransmissionLine4(_) => &LINE4,
-            Self::Resistor(_) | Self::Capacitor(_) | Self::Inductor(_) => &TWO_H,
+            Self::Resistor(_)
+            | Self::Capacitor(_)
+            | Self::PolarizedCapacitor(_)
+            | Self::Inductor(_) => &TWO_H,
             Self::DcVoltageSource(_)
             | Self::AcVoltageSource(_)
             | Self::PulseVoltageSource(_)
@@ -795,7 +815,7 @@ impl ComponentParams {
     pub fn meta(&self) -> Vec<ParamMeta> {
         let meta: &[ParamMeta] = match self {
             Self::Resistor(_) => ResistorParams::META,
-            Self::Capacitor(_) => CapacitorParams::META,
+            Self::Capacitor(_) | Self::PolarizedCapacitor(_) => CapacitorParams::META,
             Self::Inductor(_) => InductorParams::META,
             Self::DcVoltageSource(_) | Self::DcCurrentSource(_) => DcSourceParams::META,
             Self::AcVoltageSource(_) | Self::AcCurrentSource(_) => AcSourceParams::META,
@@ -841,7 +861,7 @@ impl ComponentParams {
     pub fn values(&self) -> Vec<&Value> {
         match self {
             Self::Resistor(p) => p.values(),
-            Self::Capacitor(p) => p.values(),
+            Self::Capacitor(p) | Self::PolarizedCapacitor(p) => p.values(),
             Self::Inductor(p) => p.values(),
             Self::DcVoltageSource(p) | Self::DcCurrentSource(p) => p.values(),
             Self::AcVoltageSource(p) | Self::AcCurrentSource(p) => p.values(),
@@ -885,7 +905,7 @@ impl ComponentParams {
     pub fn values_mut(&mut self) -> Vec<&mut Value> {
         match self {
             Self::Resistor(p) => p.values_mut(),
-            Self::Capacitor(p) => p.values_mut(),
+            Self::Capacitor(p) | Self::PolarizedCapacitor(p) => p.values_mut(),
             Self::Inductor(p) => p.values_mut(),
             Self::DcVoltageSource(p) | Self::DcCurrentSource(p) => p.values_mut(),
             Self::AcVoltageSource(p) | Self::AcCurrentSource(p) => p.values_mut(),
@@ -1146,7 +1166,7 @@ impl ComponentParams {
     pub fn main_value(&self) -> String {
         match self {
             Self::Resistor(p) => p.r.to_string(),
-            Self::Capacitor(p) => p.c.to_string(),
+            Self::Capacitor(p) | Self::PolarizedCapacitor(p) => p.c.to_string(),
             Self::Inductor(p) => p.l.to_string(),
             Self::DcVoltageSource(p) | Self::DcCurrentSource(p) => format!("DC {}", p.dc),
             Self::AcVoltageSource(p) | Self::AcCurrentSource(p) => format!(

@@ -240,6 +240,7 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
     match params {
         ComponentParams::Resistor(_)
         | ComponentParams::Capacitor(_)
+        | ComponentParams::PolarizedCapacitor(_)
         | ComponentParams::Inductor(_) => centered(2.0, 0.9),
         ComponentParams::DcVoltageSource(_)
         | ComponentParams::AcVoltageSource(_)
@@ -392,6 +393,7 @@ pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
     match params {
         ComponentParams::Resistor(_) => passive::resistor(pen),
         ComponentParams::Capacitor(_) => passive::capacitor(pen),
+        ComponentParams::PolarizedCapacitor(_) => passive::polarized_capacitor(pen),
         ComponentParams::Inductor(_) => passive::inductor(pen),
         ComponentParams::DcVoltageSource(_) => source::dc_voltage(pen),
         ComponentParams::AcVoltageSource(_) => source::ac_voltage(pen),

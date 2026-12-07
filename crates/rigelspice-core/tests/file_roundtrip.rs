@@ -29,10 +29,9 @@ fn full_schematic() -> Schematic {
     let mut s = Schematic::new("every kind");
     let mut x = 0;
     // The meters raise the file version, so they have their own tests.
-    for kind in ComponentKind::ALL
-        .into_iter()
-        .filter(|k| !k.is_meter() && !k.is_file_component() && !k.needs_format_7())
-    {
+    for kind in ComponentKind::ALL.into_iter().filter(|k| {
+        !k.is_meter() && !k.is_file_component() && !k.needs_format_7() && !k.needs_format_8()
+    }) {
         let id = place_component(
             &mut s,
             kind,

@@ -6,7 +6,7 @@ Active when the schematic has the keyboard and no text field, text block or dial
 | Key | Action | Was |
 |-----|--------|-----|
 | `R` | attach a resistor | rotate |
-| `C` | attach a capacitor | |
+| `C` | attach a capacitor; again: polarized capacitor | |
 | `L` | attach an inductor | Node Label tool |
 | `G` | attach a ground | |
 | `D` | attach a diode; again: Zener, Schottky, LED | |

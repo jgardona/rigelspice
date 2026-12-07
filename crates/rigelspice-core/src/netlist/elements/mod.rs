@@ -247,10 +247,20 @@ pub fn parse_element(
                 }
                 'C' => {
                     let kv = key_values(rest, &["ic"])?;
-                    ComponentParams::Capacitor(CapacitorParams {
+                    let params = CapacitorParams {
                         c: value,
                         ic: Value::new(kv.get("ic").cloned().unwrap_or_default()),
-                    })
+                    };
+                    // Only the file's own hint makes a capacitor polarized.
+                    let polarized = options
+                        .hints
+                        .get(&name.to_ascii_lowercase())
+                        .is_some_and(|h| h.kind.as_deref() == Some("polcap"));
+                    if polarized {
+                        ComponentParams::PolarizedCapacitor(params)
+                    } else {
+                        ComponentParams::Capacitor(params)
+                    }
                 }
                 _ => {
                     let kv = key_values(rest, &["ic"])?;

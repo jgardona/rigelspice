@@ -317,7 +317,7 @@ impl RigelApp {
         });
         Panel::right("component_bar")
             .resizable(false)
-            .default_size(234.0)
+            .default_size(280.0)
             .show(ui, |ui| component_bar::show(ui, &mut self.canvas));
         // After the component bar, which keeps the whole height of the window.
         commands.extend(self.show_bottom_panel(ui));

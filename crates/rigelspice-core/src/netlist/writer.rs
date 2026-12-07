@@ -595,11 +595,13 @@ pub fn component_lines(
             opt("tc1", &p.tc1),
             opt("tc2", &p.tc2)
         )),
-        ComponentParams::Capacitor(p) => ComponentLines::element(format!(
-            "{designator} {n} {}{}",
-            passive_value("c", &p.c, defined),
-            opt("ic", &p.ic)
-        )),
+        ComponentParams::Capacitor(p) | ComponentParams::PolarizedCapacitor(p) => {
+            ComponentLines::element(format!(
+                "{designator} {n} {}{}",
+                passive_value("c", &p.c, defined),
+                opt("ic", &p.ic)
+            ))
+        }
         ComponentParams::Inductor(p) => ComponentLines::element(format!(
             "{designator} {n} {}{}",
             passive_value("l", &p.l, defined),

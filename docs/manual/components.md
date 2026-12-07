@@ -41,10 +41,19 @@ write it in braces: `{rload}`.
 |-----------|--------|------------|
 | **Resistor** | R | **Resistance**; optional temperature coefficients **TC1**, **TC2** |
 | **Capacitor** | C | **Capacitance**; optional initial voltage **IC** |
+| **Polarized Capacitor** | C | the same as the capacitor |
 | **Inductor** | L | **Inductance**; optional initial current **IC** |
 | **Ground** | — | none; it marks node `0` |
 
 Initial values are used by a transient analysis written with `uic`.
+
+The **Polarized Capacitor** is drawn as electrolytic and tantalum capacitors are in schematics: a
+straight plate, a curved plate, and a `+` beside the straight plate, which is the positive pin
+(pin 1). Only the drawing differs: ngspice has no polarity, so it writes the same element line as
+a plain capacitor and simulates exactly the same, even if you wire it backwards. To model the
+series resistance or the leakage of a real electrolytic, wire a resistor in series or in
+parallel. To change one kind into the other, delete the part and place the other. Pressing `C`
+twice attaches the polarized capacitor (see [Shortcuts](shortcuts.md)).
 
 ## Sources
 

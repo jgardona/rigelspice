@@ -36,7 +36,8 @@ so the file needs no library to open or to run.
 Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or later, a circuit with
 paintings needs version 0.3 or later, a circuit with library parts needs version 0.4 or later, and
 a circuit with meters needs version 0.5 or later, and a circuit with a transformer, mutual
-inductors, a JFET or a transmission line needs version 0.6 or later.
+inductors, a JFET or a transmission line needs version 0.6 or later, and a circuit with a polarized
+capacitor needs version 0.6.1 or later.
 Earlier versions refuse such a file instead of opening it incompletely.
 
 ## Importing a netlist

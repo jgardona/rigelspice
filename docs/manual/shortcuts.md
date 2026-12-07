@@ -53,7 +53,7 @@ is open, and with `Ctrl`, `Alt` or `Shift` held.
 | Key | Part, and the parts that further presses attach |
 |-----|-------------------------------------------------|
 | `R` | resistor |
-| `C` | capacitor |
+| `C` | capacitor, then polarized capacitor |
 | `L` | inductor |
 | `G` | ground |
 | `D` | diode, then Zener, Schottky, LED |

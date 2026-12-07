@@ -25,9 +25,13 @@ use crate::schematic::{
     TextOrigin,
 };
 
-/// Highest file format version this build reads. It is written only for files with the parts of
-/// feature 024.
-pub const FORMAT_VERSION: u64 = 7;
+/// Highest file format version this build reads. It is written only for files with a polarized
+/// capacitor (version 8) or the parts of feature 024 (version 7).
+pub const FORMAT_VERSION: u64 = 8;
+
+/// The version written for a file with a polarized capacitor, which earlier versions would read
+/// as a plain one.
+const VERSION_WITH_POLARIZED: u64 = 8;
 
 /// The version written for a file with a transformer, mutual inductors, a JFET or a
 /// transmission line, which earlier versions would read as text.
@@ -142,6 +146,7 @@ fn placement_extras(c: &Component) -> Vec<(&'static str, Json)> {
         ComponentParams::Led(_) => vec![("k", json!("led"))],
         ComponentParams::Npn(_) => vec![("k", json!("npn"))],
         ComponentParams::Pnp(_) => vec![("k", json!("pnp"))],
+        ComponentParams::PolarizedCapacitor(_) => vec![("k", json!("polcap"))],
         ComponentParams::Njfet(_) => vec![("k", json!("njfet"))],
         ComponentParams::Pjfet(_) => vec![("k", json!("pjfet"))],
         ComponentParams::Transformer(_) => vec![("k", json!("transformer"))],
@@ -179,6 +184,7 @@ fn mosfet_extras(kind: &str, bulk_exposed: bool) -> Vec<(&'static str, Json)> {
 /// Whether the `k` annotation value names a kind of the element letter of `designator`.
 fn kind_fits(designator: &str, kind: &str) -> bool {
     let allowed: &[&str] = match designator.chars().next().map(|c| c.to_ascii_uppercase()) {
+        Some('C') => &["polcap"],
         Some('D') => &["diode", "zener", "schottky", "led"],
         Some('Q') => &["npn", "pnp"],
         Some('M') => &["nmos", "pmos"],
@@ -200,7 +206,10 @@ pub fn to_text(s: &Schematic) -> String {
     // they must refuse a file that has either.
     let file_components = s.components.iter().any(|c| c.kind().is_file_component());
     let magnetics = s.components.iter().any(|c| c.kind().needs_format_7());
-    let version = if magnetics {
+    let polarized = s.components.iter().any(|c| c.kind().needs_format_8());
+    let version = if polarized {
+        VERSION_WITH_POLARIZED
+    } else if magnetics {
         VERSION_WITH_MAGNETICS
     } else if file_components {
         VERSION_WITH_FILE_COMPONENTS

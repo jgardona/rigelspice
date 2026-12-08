@@ -41,11 +41,14 @@ pub(super) fn axis_gestures(
     let response = ui.interact(left, id.with("left_axis"), Sense::drag());
     if let Some((factor, at)) = gesture(ui, &response) {
         let pivot = transform.value_from_position(at).y;
-        view.y_request = Some((spec.unit, zoomed_range(y_bounds, factor, pivot)));
+        view.y_request = Some((spec.key, zoomed_range(y_bounds, factor, pivot)));
         // The right signals are drawn in left coordinates: move them against the zoom, so that
         // they stay where they are on the screen.
         if spec.axes.map.is_some() {
-            view.right_view = view.right_view.zoomed(1.0 / factor, pivot);
+            let zoomed = view
+                .right_view_of(spec.key.slot)
+                .zoomed(1.0 / factor, pivot);
+            view.set_right_view(spec.key.slot, zoomed);
         }
         ui.ctx().request_repaint();
     }
@@ -54,9 +57,10 @@ pub(super) fn axis_gestures(
         let response = ui.interact(right, id.with("right_axis"), Sense::drag());
         if let Some((factor, at)) = gesture(ui, &response) {
             let pivot = transform.value_from_position(at).y;
-            view.right_view = view.right_view.zoomed(factor, pivot);
+            let zoomed = view.right_view_of(spec.key.slot).zoomed(factor, pivot);
+            view.set_right_view(spec.key.slot, zoomed);
             // Keep the left axis from following the moved signals.
-            view.y_request = Some((spec.unit, y_bounds));
+            view.y_request = Some((spec.key, y_bounds));
             ui.ctx().request_repaint();
         }
     }

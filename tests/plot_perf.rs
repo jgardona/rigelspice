@@ -394,3 +394,115 @@ fn a_linear_ac_plot_keeps_60_fps() {
     assert!(moved > 3.0, "the cursor was dragged");
     assert_60_fps("dragging a cursor", dragging);
 }
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn the_signal_list_keeps_60_fps_with_the_axis_controls_of_100_displayed_signals() {
+    // Spec 026, T021: every displayed signal has a plot selector and an axis toggle in a list of
+    // 1000. The plot behind the list draws the displayed signals; 100 of them is demanding but
+    // leaves the plot itself within a frame (1000 traces take it past one without any list).
+    let mut f = fixture();
+    simulate(&mut f, nodes(1_000));
+    f.app_mut().plot.selected = (1..=100).map(|i| format!("v(n{i})")).collect();
+    f.frames(6);
+    assert!(f.harness.query_by_label("Signals 100/1000").is_some());
+
+    // The first two frames of a popup lay out its widgets and hand them to the accessibility tree
+    // for the first time; the list without any control already takes 21 ms and 12 ms for them,
+    // and the controls add a few milliseconds to the second one. The frames after them, in which
+    // the user scrolls, filters and clicks, are what this test holds to a frame.
+    signals_button(&f).click();
+    f.frames(3);
+    assert!(f.app().plot.signal_list_open);
+    let settled = frame_times(&mut f, 24);
+    assert_60_fps("with the list open", settled);
+
+    let over = signal_row(&f, "v(n3)").rect().center();
+    let scrolling = scroll(&mut f, over);
+    assert_60_fps("scrolling", scrolling);
+}
+
+/// Two voltages and two currents of a million samples each.
+fn four_million() -> ResultSet {
+    let n = 1_000_000;
+    let t: Vec<f64> = (0..n).map(|i| f64::from(i) * 1e-8).collect();
+    let signal = |name: &str, quantity, phase: f64| Vector {
+        name: name.into(),
+        quantity,
+        data: VectorData::Real(
+            t.iter()
+                .map(|t| (TAU * 1e4 * t + phase).sin() + 0.1 * (TAU * 3.7e6 * t).sin())
+                .collect(),
+        ),
+    };
+    ResultSet {
+        plots: vec![PlotData {
+            name: "Transient Analysis".into(),
+            analysis: AnalysisKind::Transient,
+            vectors: vec![
+                signal("v(a)", Quantity::Voltage, 0.0),
+                signal("v(b)", Quantity::Voltage, 1.0),
+                signal("i(c)", Quantity::Current, 2.0),
+                signal("i(d)", Quantity::Current, 3.0),
+            ],
+            scale: Vector {
+                name: "time".into(),
+                quantity: Quantity::Time,
+                data: VectorData::Real(t),
+            },
+        }],
+    }
+}
+
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn stacked_plots_with_two_axes_keep_60_fps_while_a_cursor_is_dragged() {
+    // Spec 026, T029: three plots, the stacked ones with a right axis, and a Y cursor dragged.
+    use rigelspice::ui::plot_pane::{PlotKey, Side};
+    use rigelspice_core::signal::unit::Unit;
+
+    let mut f = fixture();
+    simulate(&mut f, four_million());
+    let view = &mut f.app_mut().plot;
+    view.selected = ["v(a)", "v(b)", "i(c)", "i(d)"].into_iter().collect();
+    f.frames(6);
+    let slot2 = f.app().plot.free_slot().expect("room");
+    assert!(f.app_mut().plot.send_to_plot("v(b)", slot2));
+    assert!(f.app_mut().plot.send_to_plot("v(a)", slot2));
+    f.frames(4);
+    assert!(f.app_mut().plot.set_side("v(b)", Side::Right));
+    let slot3 = f.app().plot.free_slot().expect("room");
+    assert!(f.app_mut().plot.send_to_plot("i(d)", slot3));
+    f.frames(8);
+    assert_eq!(f.app().plot.panes().len(), 3);
+    let key = PlotKey {
+        slot: slot2,
+        unit: Unit::Volt,
+    };
+    f.app_mut().plot.place_y_in(0, 0.0, key);
+    f.frames(4);
+    let pane = f.app().plot.panes()[1];
+    let area = *pane.transform.frame();
+    let y = f.app().plot.y_cursors[0].expect("placed").y;
+    let from = pos2(area.center().x, pane.transform.position_from_point_y(y));
+    let slowest = slowest_drag(&mut f, from, vec2(0.0, 4.0));
+    assert!(
+        slowest < common::FRAME * 6,
+        "the drag took {slowest:?}; the percentile is checked below"
+    );
+    let times = {
+        let mut t = Vec::new();
+        for i in 0..30 {
+            pointer(&mut f, from + vec2(0.0, 1.0 + i as f32 * 0.3), None);
+            t.push(frame_time(&mut f));
+        }
+        t
+    };
+    assert_60_fps("hovering stacked plots", times);
+}

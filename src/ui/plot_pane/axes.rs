@@ -1,9 +1,80 @@
 //! The Y axes: which unit goes where, the map onto the right axis, and the cursors that belong to
 //! an axis.
 
+use std::collections::BTreeMap;
+
 use rigelspice_core::signal::unit::Unit;
 
+use super::ac::AcQuantity;
 use super::traces::Trace;
+
+/// The vertical axis of a plot that a signal is drawn against (spec 026, FR-006).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum Side {
+    /// The axis at the left of the plot.
+    Left,
+    /// The axis at the right of the plot.
+    Right,
+}
+
+/// A plot of the pane that the user can send signals to. [`PlotSlot::MAIN`] is the main plot,
+/// whose signals are arranged by [`Layout`](super::view::Layout); the others are stacked plots
+/// below it (spec 026, FR-011a).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct PlotSlot(u8);
+
+impl PlotSlot {
+    /// The main plot.
+    pub const MAIN: Self = Self(1);
+
+    /// The stacked plot with this number, which is 2 or more; `None` for any other number.
+    pub fn stacked(number: u8) -> Option<Self> {
+        (number > Self::MAIN.0).then_some(Self(number))
+    }
+
+    /// The number shown to the user: 1 for the main plot, 2 and more for stacked plots.
+    pub fn number(self) -> u8 {
+        self.0
+    }
+
+    /// The name shown to the user.
+    pub fn label(self) -> String {
+        if self == Self::MAIN {
+            "Main".to_owned()
+        } else {
+            format!("Plot {}", self.0)
+        }
+    }
+}
+
+impl Default for PlotSlot {
+    fn default() -> Self {
+        Self::MAIN
+    }
+}
+
+/// Where the user has put a signal (spec 026, data-model). A signal that has no placement is in
+/// the main plot, on the axis that its unit gets.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Placement {
+    /// The plot of the signal.
+    pub slot: PlotSlot,
+    /// The axis the user chose in that plot; `None` leaves it to the unit.
+    pub side: Option<Side>,
+    /// The axis that the signal had in the main plot, to give it back when it returns there.
+    pub main_side: Option<Side>,
+}
+
+/// A plot as it is told apart from the others: by its slot and the unit of its left axis. The unit
+/// is part of it so that a plot whose left axis changes its unit is another plot (spec 003,
+/// FR-007b).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub struct PlotKey {
+    /// The slot of the plot.
+    pub slot: PlotSlot,
+    /// Unit of its left axis.
+    pub unit: Unit,
+}
 
 /// A horizontal cursor, placed in a plot on its left Y axis.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -14,13 +85,25 @@ pub struct YCursor {
     /// The cursor is removed when no plot has that unit any more, so that its position is never
     /// read in another one.
     pub pane: Unit,
+    /// The slot of the plot it belongs to (spec 026, FR-011a).
+    pub slot: PlotSlot,
 }
 
-/// Removes the cursors whose plot is gone: those placed on a left axis of a unit that is not
-/// among `panes` (spec 003, FR-007b).
-pub(super) fn retain_on_panes(cursors: &mut [Option<YCursor>; 2], panes: &[Unit]) {
+impl YCursor {
+    /// The plot that the cursor belongs to.
+    pub fn key(&self) -> PlotKey {
+        PlotKey {
+            slot: self.slot,
+            unit: self.pane,
+        }
+    }
+}
+
+/// Removes the cursors whose plot is gone: those placed in a plot that is not among `plots`
+/// (spec 003, FR-007b, FR-024).
+pub(super) fn retain_on_panes(cursors: &mut [Option<YCursor>; 2], plots: &[PlotKey]) {
     for cursor in cursors {
-        *cursor = cursor.filter(|c| panes.contains(&c.pane));
+        *cursor = cursor.filter(|c| plots.contains(&c.key()));
     }
 }
 
@@ -193,23 +276,140 @@ impl AxisAssignment {
 /// right axis. The result depends only on which units are present, never on the order of the
 /// traces (FR-007).
 pub fn secondary_axis(traces: &[Trace]) -> AxisAssignment {
-    let mut units: Vec<Unit> = traces.iter().map(|t| t.unit).collect();
-    units.sort();
-    units.dedup();
-    let mut units = units.into_iter();
-    let left = units.next().unwrap_or_default();
-    let (p, s): (Vec<&Trace>, Vec<&Trace>) = traces.iter().partition(|t| t.unit == left);
-    match (value_range(&p), value_range(&s)) {
-        (Some(pr), Some(sr)) => AxisAssignment {
-            left,
-            right: units.collect(),
-            map: Some(AxisMap::new(pr, sr)),
-        },
-        _ => AxisAssignment {
-            left,
-            ..AxisAssignment::default()
-        },
+    let all: Vec<&Trace> = traces.iter().collect();
+    assign_axes(&all, &vec![None; all.len()]).0
+}
+
+/// Assigns the traces of one plot to its axes, and tells the axis of each (spec 026, FR-006 to
+/// FR-008).
+///
+/// `chosen` holds the axis that the user chose for each trace. A trace with no choice goes where
+/// its unit goes by the rule of [`secondary_axis`]. The left axis takes the unit of the traces that
+/// were put there, or else the first unit of the traces that were not placed. When every trace was
+/// put on the right, they are shown on the left instead: an axis is never left empty.
+pub(super) fn assign_axes(
+    traces: &[&Trace],
+    chosen: &[Option<Side>],
+) -> (AxisAssignment, Vec<Side>) {
+    let min_unit = |wanted: &dyn Fn(Option<Side>) -> bool| {
+        traces
+            .iter()
+            .zip(chosen)
+            .filter(|(_, c)| wanted(**c))
+            .map(|(t, _)| t.unit)
+            .min()
+    };
+    let left = min_unit(&|c| c == Some(Side::Left))
+        .or_else(|| min_unit(&|c| c.is_none()))
+        .or_else(|| min_unit(&|_| true));
+    let Some(left) = left else {
+        return (AxisAssignment::default(), Vec::new());
+    };
+    // Only when nothing is on the left or unplaced, every choice is dropped.
+    let honoured = chosen.iter().any(|c| *c != Some(Side::Right));
+    let sides: Vec<Side> = traces
+        .iter()
+        .zip(chosen)
+        .map(|(t, c)| {
+            let wants_right = honoured && *c == Some(Side::Right);
+            if t.unit == left && !wants_right {
+                Side::Left
+            } else {
+                Side::Right
+            }
+        })
+        .collect();
+    let on = |side: Side| -> Vec<&Trace> {
+        traces
+            .iter()
+            .zip(&sides)
+            .filter(|(_, s)| **s == side)
+            .map(|(t, _)| *t)
+            .collect()
+    };
+    let (left_traces, right_traces) = (on(Side::Left), on(Side::Right));
+    let mut right: Vec<Unit> = right_traces.iter().map(|t| t.unit).collect();
+    right.sort();
+    right.dedup();
+    let map = match (value_range(&left_traces), value_range(&right_traces)) {
+        (Some(pr), Some(sr)) => Some(AxisMap::new(pr, sr)),
+        _ => None,
+    };
+    let right = if map.is_some() { right } else { Vec::new() };
+    (AxisAssignment { left, right, map }, sides)
+}
+
+/// Which sides of a plot a signal may take, given the units on the two sides of the plot without
+/// that signal (spec 026, FR-008). `own` holds the units of the signal: one, except for the AC views
+/// that show a magnitude and a phase.
+///
+/// A side is allowed when it holds no unit that the signal does not have. For a side that is not
+/// allowed the result names one unit that is on it.
+pub(super) fn side_options(
+    left: &[Unit],
+    right: &[Unit],
+    own: &[Unit],
+) -> [(Side, Result<(), Unit>); 2] {
+    let check = |on: &[Unit]| match on.iter().find(|u| !own.contains(u)) {
+        Some(other) => Err(*other),
+        None => Ok(()),
+    };
+    [(Side::Left, check(left)), (Side::Right, check(right))]
+}
+
+/// One plot of the pane with the traces that it draws: the main plot first, then the stacked
+/// plots in order of their slots (spec 026, FR-011a, FR-011b).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct PlotBuild {
+    /// The slot of the plot.
+    pub slot: PlotSlot,
+    /// Its traces, as indices into the traces of the cache.
+    pub members: Vec<usize>,
+    /// The axis of each member, in the same order.
+    pub sides: Vec<Side>,
+    /// Its axes and the map onto the right one.
+    pub axes: AxisAssignment,
+}
+
+/// The placement of a trace: that of its signal, which a trace may name with an AC suffix.
+pub(super) fn placement_of<'a>(
+    placements: &'a BTreeMap<String, Placement>,
+    trace: &str,
+) -> Option<&'a Placement> {
+    placements
+        .get(trace)
+        .or_else(|| AcQuantity::strip(trace).and_then(|signal| placements.get(signal)))
+}
+
+/// Sorts the traces into the plots of their slots and assigns each plot its axes. The main plot is
+/// always the first, even when it has no trace.
+pub(super) fn build_plots(
+    traces: &[Trace],
+    placements: &BTreeMap<String, Placement>,
+) -> Vec<PlotBuild> {
+    let mut slots: BTreeMap<PlotSlot, Vec<usize>> = BTreeMap::new();
+    slots.entry(PlotSlot::MAIN).or_default();
+    for (i, t) in traces.iter().enumerate() {
+        let slot = placement_of(placements, &t.name).map_or(PlotSlot::MAIN, |p| p.slot);
+        slots.entry(slot).or_default().push(i);
     }
+    slots
+        .into_iter()
+        .map(|(slot, members)| {
+            let refs: Vec<&Trace> = members.iter().map(|&i| &traces[i]).collect();
+            let chosen: Vec<Option<Side>> = refs
+                .iter()
+                .map(|t| placement_of(placements, &t.name).and_then(|p| p.side))
+                .collect();
+            let (axes, sides) = assign_axes(&refs, &chosen);
+            PlotBuild {
+                slot,
+                members,
+                sides,
+                axes,
+            }
+        })
+        .collect()
 }
 
 #[cfg(test)]

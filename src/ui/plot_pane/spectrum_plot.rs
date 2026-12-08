@@ -2,17 +2,17 @@
 
 use eframe::egui::{self, Color32, Id, Key, Pos2, Rect, Ui, Vec2b, vec2};
 use egui_plot::{
-    CoordinatesFormatter, Corner, HLine, Legend, Line, Plot, PlotPoint, PlotPoints, PlotTransform,
-    VLine,
+    CoordinatesFormatter, Corner, Legend, Line, Plot, PlotPoint, PlotPoints, PlotTransform,
 };
 use rigelspice_core::measure::decimate;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::units::format_engineering;
 
-use super::axes::YCursor;
+use super::axes::{PlotSlot, YCursor};
 use super::cursors::CursorRef;
 use super::draw::{pixel_columns, trace_width};
-use super::labels::paint_cursor_labels;
+use super::labels::{paint_cursor_labels, paint_cursor_lines};
+use super::log_grid::{log_label, log_marks};
 use super::palette;
 use super::spectrum_view::{SHOWN_DEPTH, Shown, SpectrumView, decibels, level_label};
 use super::view::PlotView;
@@ -82,13 +82,16 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
             }),
         );
     }
-    widget = widget.x_axis_formatter(move |mark, _| {
-        let f = if log {
-            10f64.powf(mark.value)
+    if log {
+        // The grid of the decades, as in Qucs-S (spec 026, FR-001).
+        widget = widget.x_grid_spacer(log_marks);
+    }
+    widget = widget.x_axis_formatter(move |mark, range| {
+        if log {
+            log_label(mark.value, range)
         } else {
-            mark.value
-        };
-        format_engineering(f, "Hz")
+            format_engineering(mark.value, "Hz")
+        }
     });
     // The whole spectrum from side to side, and from just above its top downward.
     let (mut left, mut right, mut top) = (f64::MAX, f64::MIN, f64::MIN);
@@ -142,18 +145,19 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
                     }
                 }
             }
-            let cursor_color = palette::cursor(dark_mode);
-            for x in cursors_x.into_iter().flatten() {
-                pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
-            }
-            for y in cursors_y.into_iter().flatten() {
-                pui.add(HLine::new("", y).color(cursor_color).allow_hover(false));
-            }
             pui.pointer_coordinate()
         })
     });
     let pointed = super::legend_signal(response.hovered_plot_item, &names);
     let transform = response.transform;
+    // Painted, not added to the plot: items would take part in its automatic bounds.
+    paint_cursor_lines(
+        ui,
+        &transform,
+        cursors_x,
+        cursors_y,
+        palette::cursor(dark_mode),
+    );
     paint_cursor_labels(
         ui,
         &transform,
@@ -162,6 +166,7 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
             c.map(|y| YCursor {
                 y,
                 pane: Unit::Decibel,
+                slot: PlotSlot::MAIN,
             })
         }),
     );

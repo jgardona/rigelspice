@@ -11,12 +11,14 @@ mod draw;
 mod export;
 mod gestures;
 mod labels;
+mod log_grid;
 mod markers;
 mod math;
 mod math_dialog;
 mod measure_panel;
 mod measurements;
 mod palette;
+mod placement;
 mod signal_list;
 mod spectrum_plot;
 mod spectrum_view;
@@ -32,7 +34,10 @@ use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
 use rigelspice_core::units::format_engineering;
 
 pub use ac::AcMode;
-pub use axes::{AxisAssignment, AxisMap, RightView, YCursor, secondary_axis};
+pub use axes::{
+    AxisAssignment, AxisMap, Placement, PlotBuild, PlotKey, PlotSlot, RightView, Side, YCursor,
+    secondary_axis,
+};
 pub use cursors::{Attach, Snap, XCursor};
 pub use export::{ExportRequest, Table, write_png};
 pub use math::MathSignal;
@@ -200,7 +205,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
     }
     // The layout decides which plots there are, and may have changed since the traces were built.
     let y_cursors = view.y_cursors;
-    view.retain_y_cursors(traces);
+    view.retain_y_cursors(traces, &cache.plots);
     // The header is drawn already: another frame brings its buttons up to date.
     if view.y_cursors != y_cursors {
         ui.ctx().request_repaint();

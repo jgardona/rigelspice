@@ -9,7 +9,7 @@ use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::PlotData;
 use rigelspice_core::units::format_engineering;
 
-use super::axes::{AxisAssignment, YCursor};
+use super::axes::{AxisAssignment, PlotKey, PlotSlot, YCursor};
 use super::traces::{Trace, axis_scale};
 use super::view::PlotView;
 
@@ -180,7 +180,16 @@ impl PlotView {
             .collect();
         let ys = self.y_cursors.map(|c| c.map(|c| c.y));
         let d = deltas(real_x[0], real_x[1], ys[0], ys[1]);
-        let axes = self.axes_of(traces);
+        // Each Y cursor is read on the axes of its own plot (spec 026, FR-009).
+        let plans = self.plot_plans(traces, &self.plots_for(traces));
+        let axes_of = |key: PlotKey| {
+            plans
+                .iter()
+                .find(|p| p.key == key)
+                .map_or_else(AxisAssignment::default, |p| {
+                    p.axes.clone().viewed(self.right_view_of(key.slot))
+                })
+        };
         let mut lines = Vec::new();
         for (i, (cursor, real)) in x_positions.iter().zip(&real_x).enumerate() {
             if cursor.is_none() {
@@ -235,6 +244,7 @@ impl PlotView {
         }
         for (i, cursor) in self.y_cursors.iter().enumerate() {
             if let Some(c) = cursor {
+                let axes = axes_of(c.key());
                 lines.push((format!("Y{}", i + 1), fmt(Some(c.y), c.pane.symbol())));
                 if let Some(map) = axes.map {
                     let value = map.to_secondary(c.y);
@@ -247,11 +257,11 @@ impl PlotView {
         }
         // Cursors in different plots have no difference: their values are in different units.
         if let [Some(a), Some(b)] = self.y_cursors
-            && a.pane == b.pane
+            && a.key() == b.key()
         {
             let axes = AxisAssignment {
                 left: a.pane,
-                ..axes.clone()
+                ..axes_of(a.key())
             };
             lines.push(("ΔY".to_owned(), fmt(d.delta_y, a.pane.symbol())));
             if let Some(map) = axes.map {
@@ -398,23 +408,39 @@ impl PlotView {
     /// Places a Y cursor at a left-axis coordinate of the top plot. It belongs to the unit of
     /// that axis, so nothing happens while no trace has been built and there is no axis.
     pub fn place_y(&mut self, index: usize, y: f64) {
-        let top = self
-            .trace_cache
-            .as_ref()
-            .and_then(|c| (!c.traces.is_empty()).then_some(c.axes.left));
-        if let Some(pane) = top {
-            self.place_y_on(index, y, pane);
+        let top = self.trace_cache.as_ref().and_then(|c| {
+            (!c.traces.is_empty())
+                .then(|| self.plot_plans(&c.traces, &c.plots).first().map(|p| p.key))
+                .flatten()
+        });
+        if let Some(key) = top {
+            self.place_y_in(index, y, key);
         }
     }
 
-    /// Places a Y cursor in the plot of the unit `pane`; nothing happens when there is none.
+    /// Places a Y cursor in the main plot of the unit `pane`; nothing happens when there is none.
     pub fn place_y_on(&mut self, index: usize, y: f64, pane: Unit) {
-        let exists = self
-            .trace_cache
-            .as_ref()
-            .is_some_and(|c| !c.traces.is_empty() && self.pane_units(&c.traces).contains(&pane));
+        self.place_y_in(
+            index,
+            y,
+            PlotKey {
+                slot: PlotSlot::MAIN,
+                unit: pane,
+            },
+        );
+    }
+
+    /// Places a Y cursor in the plot `key`; nothing happens when there is none.
+    pub fn place_y_in(&mut self, index: usize, y: f64, key: PlotKey) {
+        let exists = self.trace_cache.as_ref().is_some_and(|c| {
+            !c.traces.is_empty() && self.plot_keys(&c.traces, &c.plots).contains(&key)
+        });
         if exists {
-            self.y_cursors[index] = Some(YCursor { y, pane });
+            self.y_cursors[index] = Some(YCursor {
+                y,
+                pane: key.unit,
+                slot: key.slot,
+            });
         }
     }
 
@@ -434,7 +460,11 @@ impl PlotView {
         }
         for (i, c) in self.y_cursors.iter().enumerate() {
             if let Some(c) = c
-                && c.pane == pane.unit
+                && c.key()
+                    == (PlotKey {
+                        slot: pane.slot,
+                        unit: pane.unit,
+                    })
                 && (t.position_from_point_y(c.y) - pointer.y).abs() < 6.0
             {
                 return Some(CursorRef::Y(i));
@@ -451,7 +481,7 @@ impl PlotView {
         response: &Response,
         transform: PlotTransform,
         pointer_coord: Option<PlotPoint>,
-        pane: Unit,
+        pane: PlotKey,
     ) {
         // Cursor placement with keys 1/2 and Shift+1/2, unless the keys are being typed into
         // a field.
@@ -469,7 +499,7 @@ impl PlotView {
             for (pressed, index) in [(k1, 0), (k2, 1)] {
                 if pressed {
                     if shift {
-                        self.place_y_on(index, pc.y, pane);
+                        self.place_y_in(index, pc.y, pane);
                     } else {
                         self.place_x(index, pc.x);
                     }
@@ -483,10 +513,14 @@ impl PlotView {
                 .and_then(|p| self.near_cursor(p));
         }
         if let (Some(which), Some(p)) = (self.dragging, response.interact_pointer_pos()) {
+            // A cursor dragged past the plot rests at its edge (spec 026, FR-013).
             let v = transform.value_from_position(p);
+            let bounds = transform.bounds();
             match which {
-                CursorRef::X(i) => self.place_x(i, v.x),
-                CursorRef::Y(i) => self.place_y_on(i, v.y, pane),
+                CursorRef::X(i) => self.place_x(i, v.x.clamp(bounds.min()[0], bounds.max()[0])),
+                CursorRef::Y(i) => {
+                    self.place_y_in(i, v.y.clamp(bounds.min()[1], bounds.max()[1]), pane)
+                }
             }
         }
         if response.drag_stopped() {

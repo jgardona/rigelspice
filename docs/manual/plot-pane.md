@@ -67,6 +67,12 @@ Waveforms are drawn from the simulated samples: nothing is smoothed, so spikes a
 visible at every zoom level. When you zoom in far enough, the samples are marked; **View → Sample
 markers** switches this. Move the pointer over a plot to read the X and Y values under it.
 
+On a logarithmic frequency axis, as in AC results and log-frequency spectra, the grid follows
+the decades, as in Qucs-S: a strong line at every power of ten (1 Hz, 10 Hz, 100 Hz, and so on)
+and lighter lines at 2 to 9 times each power, which close up toward the next one. When you zoom
+out over many decades the light lines that would crowd together drop out first; when you zoom in
+to less than a decade, the labels move to the light lines.
+
 ## Voltages and currents together
 
 Signals with different units share one plot with a left and a right axis; the legend marks those
@@ -74,6 +80,30 @@ on the right. **View → Stacked plots** gives each unit a plot of its own, one 
 with a common X axis.
 
 ![Stacked plots of a rectifier: voltages above and the source current below](images/stacked-plots.png)
+
+### Choosing the axis and the plot of a signal
+
+Open **Signals**. Each displayed signal has two controls before its **Only** button:
+
+- a **plot** menu, which names the plot the signal is in: **Main**, **Plot 2**, and so on
+- an **L | R** switch for the axis of that plot: **L** for the left axis, **R** for the right one
+
+Choose **R** to put a signal on the right axis, for example a second voltage that is much larger
+or smaller than the first. Each axis then fits the signals on it, and a right axis appears only
+while a signal is on it. **L** puts the signal back.
+
+An axis shows one unit only. When the other axis holds signals of another unit, its button is
+dimmed, and its tip names the unit and tells you to stack the signal in another plot. To do that,
+open the plot menu of the signal and choose **New plot**: a plot is added below the others, with
+the same X axis, zoom and X cursors, and with its own left and right axes. Other signals can join
+it through their plot menus. Choose **Main** to send a signal back; a plot that has no signal to
+show goes away, and it returns when you show one of its signals again.
+
+![The amplifier with its input in the main plot, and its output and load in a stacked plot, the load on the right axis](images/stacked-axes.png)
+
+Your choices are kept while a signal is hidden and shown again and when you run the simulation
+again. Signals you have not placed stay where their units put them. In the **Stacked plots**
+layout the signals that you have not placed are split by unit, and their axes cannot be chosen.
 
 ## AC results
 

@@ -10,7 +10,9 @@ use eframe::egui::{
 use rigelspice_core::signal::listing::{SignalEntry, SignalGroup, arrange};
 use rigelspice_core::sim::PlotData;
 
+use super::axes::Side;
 use super::palette;
+use super::placement::{PlacementIndex, SignalPlacement};
 use super::view::PlotView;
 
 /// The width of the list, unless longer names or a narrower window ask for another.
@@ -88,11 +90,32 @@ fn only_width(ui: &Ui) -> f32 {
     text_width(ui, "Only") + 2.0 * ui.spacing().button_padding.x
 }
 
+/// The width of one side of the axis toggle.
+fn side_width(ui: &Ui) -> f32 {
+    text_width(ui, "R") + 2.0 * ui.spacing().button_padding.x
+}
+
+/// The width of the plot selector, wide enough for its longest name and the arrow.
+fn plot_box_width(ui: &Ui) -> f32 {
+    text_width(ui, "New plot") + ui.spacing().icon_width + 3.0 * ui.spacing().button_padding.x
+}
+
+/// What the plot selector and the axis toggle of a displayed signal take, with their spacing
+/// (spec 026, FR-011).
+fn controls_width(ui: &Ui) -> f32 {
+    plot_box_width(ui) + 2.0 * side_width(ui) + 3.0 * ui.spacing().item_spacing.x
+}
+
 /// What a row takes beside its name.
 fn row_overhead(ui: &Ui) -> f32 {
     let only = only_width(ui);
     let spacing = ui.spacing();
-    SWATCH + spacing.icon_width + spacing.icon_spacing + 3.0 * spacing.item_spacing.x + only
+    SWATCH
+        + spacing.icon_width
+        + spacing.icon_spacing
+        + 3.0 * spacing.item_spacing.x
+        + only
+        + controls_width(ui)
 }
 
 /// The contents of the popup that hangs on the button at `anchor`.
@@ -125,6 +148,8 @@ fn list(ui: &mut Ui, view: &mut PlotView, plot: &PlotData, anchor: Rect) {
         ui.label("No signal matches");
         return;
     }
+    // Indexed once for all rows (spec 026, Principle X).
+    let index = view.placement_index();
     ScrollArea::vertical()
         .id_salt("signal_rows")
         .max_height(height)
@@ -134,7 +159,9 @@ fn list(ui: &mut Ui, view: &mut PlotView, plot: &PlotData, anchor: Rect) {
             for (group, found) in &groups {
                 ui.strong(group.label());
                 for entry in found {
-                    ui.push_id(&entry.name, |ui| signal_row(ui, view, entry));
+                    ui.push_id(&entry.name, |ui| {
+                        signal_row(ui, view, entry, index.as_ref())
+                    });
                 }
             }
         });
@@ -181,7 +208,12 @@ fn actions(ui: &mut Ui, view: &mut PlotView, groups: &[(SignalGroup, Vec<&Signal
 }
 
 /// The color square, the check box and the **Only** button of one signal.
-fn signal_row(ui: &mut Ui, view: &mut PlotView, entry: &SignalEntry) {
+fn signal_row(
+    ui: &mut Ui,
+    view: &mut PlotView,
+    entry: &SignalEntry,
+    index: Option<&PlacementIndex>,
+) {
     ui.horizontal(|ui| {
         let (square, _) = ui.allocate_exact_size(vec2(SWATCH, SWATCH), Sense::hover());
         if let Some(slot) = view.selected.slot(&entry.name) {
@@ -193,8 +225,15 @@ fn signal_row(ui: &mut Ui, view: &mut PlotView, entry: &SignalEntry) {
         let label = label(entry);
         let text = RichText::new(label.as_ref());
         let text = if entry.available { text } else { text.weak() };
-        // The check box leaves room for the button after it.
-        let wide = (ui.available_width() - only - ui.spacing().item_spacing.x).max(0.0);
+        // Where the signal is, when it is displayed (spec 026).
+        let placement = index.filter(|index| on && index.shows(&entry.name));
+        let controls = if placement.is_some() {
+            controls_width(ui)
+        } else {
+            0.0
+        };
+        // The check box leaves room for the controls and the button after it.
+        let wide = (ui.available_width() - only - controls - ui.spacing().item_spacing.x).max(0.0);
         let room = wide - ui.spacing().icon_width - ui.spacing().icon_spacing;
         let cut = text_width(ui, &label) > room;
         let mut check = ui
@@ -210,7 +249,24 @@ fn signal_row(ui: &mut Ui, view: &mut PlotView, entry: &SignalEntry) {
         if check.hovered() {
             view.list_hover = Some(entry.name.clone());
         }
-        ui.add_space((ui.available_width() - only).max(0.0));
+        ui.add_space((ui.available_width() - only - controls).max(0.0));
+        if let Some(index) = placement {
+            // The controls of the rows that are not in view are left out: a long list would
+            // otherwise lay out thousands of widgets every frame (Principle X).
+            let probe = Rect::from_min_size(
+                ui.cursor().min,
+                vec2(controls, ui.spacing().interact_size.y),
+            );
+            let state = (!ui.is_sizing_pass() && ui.is_rect_visible(probe))
+                .then(|| view.signal_placement_in(index, &entry.name))
+                .flatten();
+            match state {
+                Some(state) => placement_controls(ui, view, &entry.name, &state),
+                None => {
+                    ui.allocate_space(probe.size());
+                }
+            }
+        }
         let alone = ui.button("Only");
         ui.ctx().accesskit_node_builder(alone.id, |node| {
             node.set_label(format!("Only {}", entry.name));
@@ -233,4 +289,67 @@ fn signal_row(ui: &mut Ui, view: &mut PlotView, entry: &SignalEntry) {
             view.reset = true;
         }
     });
+}
+
+/// The plot selector and the axis toggle of a displayed signal (spec 026, contracts/ui.md).
+fn placement_controls(ui: &mut Ui, view: &mut PlotView, name: &str, state: &SignalPlacement) {
+    let mut send = None;
+    // A submenu, not a combo box: the list is a menu, and a combo box in it closes the list.
+    let menu = ui.menu_button(state.slot.label(), |ui| {
+        for (slot, verdict) in &state.plots {
+            let item = ui.add_enabled(
+                verdict.is_ok(),
+                Button::selectable(*slot == state.slot, slot.label()),
+            );
+            let item = match verdict {
+                Err(unit) => item.on_disabled_hover_text(blocked_tip(*unit)),
+                Ok(()) => item,
+            };
+            if item.clicked() {
+                send = Some(*slot);
+                ui.close();
+            }
+        }
+        let new = ui.add_enabled(state.new_slot.is_some(), Button::new("New plot"));
+        if new.clicked() {
+            send = state.new_slot;
+            ui.close();
+        }
+    });
+    ui.ctx().accesskit_node_builder(menu.response.id, |node| {
+        node.set_label(format!("Plot of {name}"));
+    });
+    for (side, verdict) in &state.sides {
+        let (letter, word) = match side {
+            Side::Left => ("L", "Left"),
+            Side::Right => ("R", "Right"),
+        };
+        let usable = state.side_editable && verdict.is_ok();
+        let button = ui.add_enabled(usable, Button::selectable(*side == state.side, letter));
+        ui.ctx().accesskit_node_builder(button.id, |node| {
+            node.set_label(format!("{word} axis for {name}"));
+        });
+        let button = match verdict {
+            _ if !state.side_editable => {
+                button.on_disabled_hover_text("Axes apply to the combined view")
+            }
+            Err(unit) => button.on_disabled_hover_text(blocked_tip(*unit)),
+            Ok(()) => button.on_hover_text(format!("{word} axis")),
+        };
+        if button.clicked() {
+            view.set_side(name, *side);
+        }
+    }
+    if let Some(slot) = send {
+        view.send_to_plot(name, slot);
+    }
+}
+
+/// The tip of a choice that would put two units on an axis.
+fn blocked_tip(unit: rigelspice_core::signal::unit::Unit) -> String {
+    let unit = match unit.symbol() {
+        "" => "another unit",
+        symbol => symbol,
+    };
+    format!("{unit} is on this axis; stack the signal in another plot")
 }

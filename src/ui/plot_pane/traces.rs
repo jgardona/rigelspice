@@ -2,6 +2,7 @@
 //! cached, so that large results are not copied on every frame.
 
 use std::borrow::Cow;
+use std::collections::BTreeMap;
 use std::ops::Range;
 use std::sync::Arc;
 
@@ -12,7 +13,7 @@ use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
 use super::ac::{AcMode, PhaseUnit};
-use super::axes::{AxisAssignment, RightView, secondary_axis};
+use super::axes::{AxisAssignment, Placement, PlotBuild, build_plots};
 use super::cursors::settle_attachments;
 use super::math::MathSignal;
 use super::view::PlotView;
@@ -27,6 +28,7 @@ struct TraceKey {
     phase_unit: PhaseUnit,
     log_frequency: bool,
     math: Vec<MathSignal>,
+    placements: BTreeMap<String, Placement>,
 }
 
 /// Traces, their overviews and axis assignment, rebuilt only when the [`TraceKey`] changes, so
@@ -41,8 +43,10 @@ pub struct TraceCache {
     /// Per trace: a reduced overview (x, y) for traces of one run larger than
     /// [`OVERVIEW_THRESHOLD`], else empty.
     overviews: Vec<(Vec<f64>, Vec<f64>)>,
-    /// Units of the Y axes and the map onto the right one.
+    /// Units of the Y axes and the map onto the right one, in the main plot.
     pub axes: AxisAssignment,
+    /// The plots of the signals as the user placed them, the main plot first (spec 026).
+    pub plots: Vec<PlotBuild>,
 }
 
 /// What is drawn of one trace: one line per run of its X values.
@@ -232,6 +236,7 @@ impl PlotView {
             phase_unit: self.phase_unit,
             log_frequency: self.log_frequency,
             math: self.math.clone(),
+            placements: self.placements.clone(),
         };
         if let Some(cache) = &self.trace_cache
             && cache.key == key
@@ -262,12 +267,10 @@ impl PlotView {
                 }
             })
             .collect();
-        let axes = secondary_axis(&traces);
-        self.retain_y_cursors(&traces);
-        if axes.right != self.right_units {
-            self.right_units.clone_from(&axes.right);
-            self.right_view = RightView::default();
-        }
+        let plots = build_plots(&traces, &self.placements);
+        let axes = plots[0].axes.clone();
+        self.retain_y_cursors(&traces, &plots);
+        self.forget_changed_right_views(&plots);
         settle_attachments(&mut self.x_cursors, &traces);
         self.builds += 1;
         let cache = Arc::new(TraceCache {
@@ -276,6 +279,7 @@ impl PlotView {
             traces,
             overviews,
             axes,
+            plots,
         });
         self.trace_cache = Some(Arc::clone(&cache));
         self.points_cache = None;

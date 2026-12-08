@@ -1,5 +1,6 @@
 //! The state of the plot pane and the rules by which it changes.
 
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 use eframe::egui::{Color32, Rect};
@@ -11,7 +12,10 @@ use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
 
 use super::ac::{AcMode, AcQuantity, PhaseUnit};
-use super::axes::{AxisAssignment, RightView, YCursor, retain_on_panes, secondary_axis};
+use super::axes::{
+    AxisAssignment, Placement, PlotBuild, PlotKey, PlotSlot, RightView, Side, YCursor, build_plots,
+    retain_on_panes,
+};
 use super::cursors::{CursorRef, XCursor};
 use super::export::ExportRequest;
 use super::math::MathSignal;
@@ -45,8 +49,23 @@ pub enum Mode {
 pub struct Pane {
     /// Unit of its left axis.
     pub unit: Unit,
+    /// Its slot: [`PlotSlot::MAIN`] for the main plot and the plots of the units (spec 026).
+    pub slot: PlotSlot,
     /// The mapping between its plot coordinates and screen points.
     pub transform: PlotTransform,
+}
+
+/// One plot to draw: its key, traces and axes (spec 026).
+#[derive(Clone, Debug, Default)]
+pub(super) struct PlotPlan {
+    /// How the plot is told apart from the others.
+    pub key: PlotKey,
+    /// Its traces, as indices into the traces of the cache.
+    pub members: Vec<usize>,
+    /// The axis of each member.
+    pub sides: Vec<Side>,
+    /// Its axes.
+    pub axes: AxisAssignment,
 }
 
 /// Plot pane state kept across frames and runs.
@@ -115,12 +134,17 @@ pub struct PlotView {
     pub layout: Layout,
     /// Zoom of the right axis (spec 003, FR-025).
     pub right_view: RightView,
-    /// The units on the right axis, to forget its zoom when they change.
-    pub(super) right_units: Vec<Unit>,
+    /// Zoom of the right axis of each stacked plot (spec 026, FR-011b); the main plot's is
+    /// [`PlotView::right_view`].
+    pub(super) slot_right_views: BTreeMap<PlotSlot, RightView>,
+    /// The units on the right axis of each plot, to forget its zoom when they change.
+    pub(super) right_units: BTreeMap<PlotSlot, Vec<Unit>>,
+    /// Where the user put signals: the plot and the axis, by signal name (spec 026, FR-010).
+    pub(super) placements: BTreeMap<String, Placement>,
     /// The plots of the last frame, from top to bottom.
     pub(super) panes: Vec<Pane>,
     /// A Y range to show in the plot of a unit from the next frame on.
-    pub(super) y_request: Option<(Unit, (f64, f64))>,
+    pub(super) y_request: Option<(PlotKey, (f64, f64))>,
     /// Whether samples are marked when they are far enough apart (spec 003, FR-005).
     pub markers: bool,
     /// The signals whose measurements are shown (spec 003, FR-014).
@@ -174,7 +198,9 @@ impl Default for PlotView {
             sweep_sources: Vec::new(),
             layout: Layout::default(),
             right_view: RightView::default(),
-            right_units: Vec::new(),
+            slot_right_views: BTreeMap::new(),
+            right_units: BTreeMap::new(),
+            placements: BTreeMap::new(),
             panes: Vec::new(),
             y_request: None,
             markers: true,
@@ -219,6 +245,9 @@ impl PlotView {
             .collect();
         self.selected
             .retain(|s| names.iter().any(|n| n.eq_ignore_ascii_case(s)));
+        // The choices of signals that are gone go with them; the others are kept (spec 026, FR-010).
+        self.placements
+            .retain(|s, _| names.iter().any(|n| n.eq_ignore_ascii_case(s)));
         // Measurements of signals that are gone are dropped (FR-036), and a comparison that
         // loses either of its signals.
         // A trace is named after its signal, with or without the suffix of an AC quantity. A
@@ -263,7 +292,7 @@ impl PlotView {
         self.zoom_request = self.last_x_range;
         self.refit_y = true;
         self.y_request = None;
-        self.right_view = RightView::default();
+        self.reset_right_views();
     }
 
     /// Changes the unit of the phases. The Y axes fit the new values, as with a new AC view.
@@ -275,7 +304,7 @@ impl PlotView {
         self.zoom_request = self.last_x_range;
         self.refit_y = true;
         self.y_request = None;
-        self.right_view = RightView::default();
+        self.reset_right_views();
     }
 
     /// Chooses a logarithmic or a linear frequency axis for a spectrum plot. The X range on
@@ -378,38 +407,139 @@ impl PlotView {
         Some(map.to_secondary(coordinate))
     }
 
-    /// The axes of the combined plot as they are seen now. Stacked plots have no right axis;
-    /// their left unit is that of the top plot.
+    /// The axes of the main plot as they are seen now. In the stacked layout they are those of the
+    /// plot of the top unit, which has a left axis only.
     pub(super) fn axes_of(&self, traces: &[Trace]) -> AxisAssignment {
-        let axes = secondary_axis(traces);
+        let plans = self.plot_plans(traces, &self.plots_for(traces));
+        let main = plans.into_iter().next().unwrap_or_default();
         match self.layout {
-            Layout::Combined => axes.viewed(self.right_view),
-            Layout::Stacked => AxisAssignment {
-                left: axes.left,
-                ..AxisAssignment::default()
-            },
+            Layout::Combined => main.axes.viewed(self.right_view_of(PlotSlot::MAIN)),
+            Layout::Stacked => main.axes,
         }
     }
 
-    /// The units that have a plot of their own, from top to bottom.
-    pub(super) fn pane_units(&self, traces: &[Trace]) -> Vec<Unit> {
-        match self.layout {
-            Layout::Combined => vec![secondary_axis(traces).left],
-            Layout::Stacked => {
-                let mut units: Vec<Unit> = traces.iter().map(|t| t.unit).collect();
+    /// The plots of the traces: those of the cache when `traces` are its own, else built anew.
+    pub(super) fn plots_for(&self, traces: &[Trace]) -> Vec<PlotBuild> {
+        match &self.trace_cache {
+            Some(c) if std::ptr::eq(c.traces.as_ptr(), traces.as_ptr()) => c.plots.clone(),
+            _ => build_plots(traces, &self.placements),
+        }
+    }
+
+    /// The plots to draw from top to bottom, with the traces and axes of each (spec 026,
+    /// FR-011b, FR-011c, FR-011d).
+    ///
+    /// The main plot comes first: one plot in the combined layout, one per unit in the stacked
+    /// one; then the plots the user stacked, in order of their slots. A plot with no trace is left
+    /// out, except that there is always at least one plot.
+    pub(super) fn plot_plans(&self, traces: &[Trace], plots: &[PlotBuild]) -> Vec<PlotPlan> {
+        let mut plans = Vec::new();
+        for (k, build) in plots.iter().enumerate() {
+            if build.members.is_empty() {
+                continue;
+            }
+            if k == 0 && self.layout == Layout::Stacked {
+                let mut units: Vec<Unit> = build.members.iter().map(|&i| traces[i].unit).collect();
                 units.sort();
                 units.dedup();
-                units
+                for unit in units {
+                    let members: Vec<usize> = build
+                        .members
+                        .iter()
+                        .copied()
+                        .filter(|&i| traces[i].unit == unit)
+                        .collect();
+                    plans.push(PlotPlan {
+                        key: PlotKey {
+                            slot: PlotSlot::MAIN,
+                            unit,
+                        },
+                        sides: vec![Side::Left; members.len()],
+                        axes: AxisAssignment {
+                            left: unit,
+                            ..AxisAssignment::default()
+                        },
+                        members,
+                    });
+                }
+            } else {
+                plans.push(PlotPlan {
+                    key: PlotKey {
+                        slot: build.slot,
+                        unit: build.axes.left,
+                    },
+                    members: build.members.clone(),
+                    sides: build.sides.clone(),
+                    axes: build.axes.clone(),
+                });
             }
         }
+        if plans.is_empty() {
+            plans.push(PlotPlan {
+                key: PlotKey {
+                    slot: PlotSlot::MAIN,
+                    unit: plots.first().map(|p| p.axes.left).unwrap_or_default(),
+                },
+                ..PlotPlan::default()
+            });
+        }
+        plans
+    }
+
+    /// The plots that exist now, for the cursors that belong to them.
+    pub(super) fn plot_keys(&self, traces: &[Trace], plots: &[PlotBuild]) -> Vec<PlotKey> {
+        self.plot_plans(traces, plots)
+            .iter()
+            .map(|p| p.key)
+            .collect()
     }
 
     /// Removes the Y cursors whose plot is gone. Without traces there is no plot, so the cursors
     /// wait for the next one.
-    pub(super) fn retain_y_cursors(&mut self, traces: &[Trace]) {
+    pub(super) fn retain_y_cursors(&mut self, traces: &[Trace], plots: &[PlotBuild]) {
         if !traces.is_empty() {
-            let panes = self.pane_units(traces);
-            retain_on_panes(&mut self.y_cursors, &panes);
+            let keys = self.plot_keys(traces, plots);
+            retain_on_panes(&mut self.y_cursors, &keys);
+        }
+    }
+
+    /// The zoom of the right axis of the plot in `slot`.
+    pub(super) fn right_view_of(&self, slot: PlotSlot) -> RightView {
+        if slot == PlotSlot::MAIN {
+            self.right_view
+        } else {
+            self.slot_right_views
+                .get(&slot)
+                .copied()
+                .unwrap_or_default()
+        }
+    }
+
+    /// Sets the zoom of the right axis of the plot in `slot`.
+    pub(super) fn set_right_view(&mut self, slot: PlotSlot, view: RightView) {
+        if slot == PlotSlot::MAIN {
+            self.right_view = view;
+        } else {
+            self.slot_right_views.insert(slot, view);
+        }
+    }
+
+    /// Gives every right axis its whole range again.
+    pub(super) fn reset_right_views(&mut self) {
+        self.right_view = RightView::default();
+        self.slot_right_views.clear();
+    }
+
+    /// Forgets the zoom of each right axis whose units changed (spec 003, FR-025).
+    pub(super) fn forget_changed_right_views(&mut self, plots: &[PlotBuild]) {
+        for build in plots {
+            let known = self.right_units.get(&build.slot);
+            if known != Some(&build.axes.right) && !(known.is_none() && build.axes.right.is_empty())
+            {
+                self.right_units
+                    .insert(build.slot, build.axes.right.clone());
+                self.set_right_view(build.slot, RightView::default());
+            }
         }
     }
 
@@ -461,7 +591,13 @@ mod tests {
     fn a_view_change_keeps_the_x_range_and_asks_for_new_y_ranges() {
         let mut view = PlotView {
             last_x_range: Some((1.0, 3.0)),
-            y_request: Some((Unit::Decibel, (-10.0, 0.0))),
+            y_request: Some((
+                PlotKey {
+                    slot: PlotSlot::MAIN,
+                    unit: Unit::Decibel,
+                },
+                (-10.0, 0.0),
+            )),
             right_view: RightView::default().zoomed(2.0, 0.0),
             ..PlotView::default()
         };

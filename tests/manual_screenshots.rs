@@ -1180,6 +1180,25 @@ fn plot_pane_scenes() {
     let region = pane(&f);
     capture(&mut f, "stacked-plots", &["Signals 3/"], region);
 
+    // A signal sent to a plot of its own, with a right axis (spec 026).
+    let mut f = plotted(
+        examples::amplifier(),
+        AnalysisKind::Transient,
+        &["v(in)", "v(out)", "v(load)"],
+    );
+    let slot = f.app().plot.free_slot().expect("room for a plot");
+    assert!(f.app_mut().plot.send_to_plot("v(out)", slot));
+    assert!(f.app_mut().plot.send_to_plot("v(load)", slot));
+    settle(&mut f);
+    assert!(
+        f.app_mut()
+            .plot
+            .set_side("v(load)", rigelspice::ui::plot_pane::Side::Right)
+    );
+    settle(&mut f);
+    let region = pane(&f);
+    capture(&mut f, "stacked-axes", &["Signals 3/"], region);
+
     let mut f = filter(AnalysisKind::Ac);
     f.app_mut().plot.set_ac_mode(AcMode::DbPhase);
     settle(&mut f);

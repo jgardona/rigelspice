@@ -3,7 +3,7 @@
 
 use std::sync::Arc;
 
-use eframe::egui::{Align2, Galley, Pos2, TextStyle, Ui, pos2, vec2};
+use eframe::egui::{Align2, Color32, Galley, Pos2, Stroke, TextStyle, Ui, pos2, vec2};
 use egui_plot::{PlotPoint, PlotTransform};
 use rigelspice_core::measure::AxisScale;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity};
@@ -72,6 +72,37 @@ pub(super) fn pointer_readout(
         text.push_str(&format!("\ny right  {right}"));
     }
     text
+}
+
+/// Draws the cursor lines over the plot: a vertical line at each X position and a horizontal one at
+/// each Y position that lies inside it.
+///
+/// The lines are painted rather than added to the plot as items, because an item takes part in the
+/// automatic bounds of the plot: a vertical line would stretch the X range and a horizontal one the
+/// Y range, and a cursor placed at the edge of a signal would move the view away from it (spec
+/// 026, FR-012, research R1).
+pub(super) fn paint_cursor_lines(
+    ui: &Ui,
+    transform: &PlotTransform,
+    x_cursors: [Option<f64>; 2],
+    y_cursors: [Option<f64>; 2],
+    color: Color32,
+) {
+    let frame = *transform.frame();
+    let painter = ui.painter().with_clip_rect(frame);
+    let stroke = Stroke::new(1.0, color);
+    for x in x_cursors.into_iter().flatten() {
+        let at = transform.position_from_point_x(x);
+        if frame.x_range().contains(at) {
+            painter.vline(at, frame.y_range(), stroke);
+        }
+    }
+    for y in y_cursors.into_iter().flatten() {
+        let at = transform.position_from_point_y(y);
+        if frame.y_range().contains(at) {
+            painter.hline(frame.x_range(), at, stroke);
+        }
+    }
 }
 
 /// Names the cursor lines at the edges of the plot (spec 003, FR-008). The names are painted over

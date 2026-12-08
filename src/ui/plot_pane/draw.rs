@@ -2,21 +2,22 @@
 
 use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
 use egui_plot::{
-    AxisHints, CoordinatesFormatter, Corner, HLine, HPlacement, Legend, Line, Plot, PlotPoints,
-    PlotTransform, Points, VLine,
+    AxisHints, CoordinatesFormatter, Corner, HPlacement, Legend, Line, Plot, PlotPoints,
+    PlotTransform, Points,
 };
 use rigelspice_core::measure::AxisScale;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::PlotData;
 use rigelspice_core::units::format_engineering;
 
-use super::axes::{AxisAssignment, RightView};
+use super::axes::{AxisAssignment, PlotKey, PlotSlot, Side};
 use super::gestures::axis_gestures;
-use super::labels::{paint_cursor_labels, pointer_readout, x_label};
+use super::labels::{paint_cursor_labels, paint_cursor_lines, pointer_readout, x_label};
+use super::log_grid::{LIMIT, log_label, log_marks};
 use super::markers::{MARKER_RADIUS, markers};
 use super::palette;
 use super::traces::{Trace, TraceCache, TraceLines, axis_scale};
-use super::view::{Layout, Pane, PlotView};
+use super::view::{Pane, PlotView};
 use crate::ui::theme;
 
 /// Width of a trace in points: 1.5 points, but never under two physical pixels, below which the
@@ -66,38 +67,54 @@ fn y_axis_width(ui: &Ui) -> f32 {
 
 /// What one plot of the pane shows.
 pub(super) struct PaneSpec {
+    /// How the plot is told apart from the others: its slot and the unit of its left axis.
+    pub(super) key: PlotKey,
     /// Unit of its left axis.
     pub(super) unit: Unit,
-    /// Its axes: stacked plots have a left one only.
+    /// Its axes: a plot of the one-unit-per-plot layout has a left one only.
     pub(super) axes: AxisAssignment,
     /// The traces it draws, as indices into the cache.
     members: Vec<usize>,
+    /// The axis of each member.
+    sides: Vec<Side>,
 }
 
-/// The plots to draw, from top to bottom.
+/// The plots to draw, from top to bottom (spec 026, FR-011b).
 fn pane_specs(view: &PlotView, cache: &TraceCache) -> Vec<PaneSpec> {
-    let units = view.pane_units(&cache.traces);
-    if view.layout == Layout::Combined || units.is_empty() {
-        let axes = cache.axes.clone().viewed(view.right_view);
-        return vec![PaneSpec {
-            unit: axes.left,
-            axes,
-            members: (0..cache.traces.len()).collect(),
-        }];
-    }
-    units
+    view.plot_plans(&cache.traces, &cache.plots)
         .into_iter()
-        .map(|unit| PaneSpec {
-            unit,
-            axes: AxisAssignment {
-                left: unit,
-                ..AxisAssignment::default()
-            },
-            members: (0..cache.traces.len())
-                .filter(|&i| cache.traces[i].unit == unit)
-                .collect(),
+        .map(|plan| {
+            let slot = plan.key.slot;
+            // The right axis of a plot is seen through its own zoom.
+            let axes = plan.axes.viewed(view.right_view_of(slot));
+            PaneSpec {
+                key: plan.key,
+                unit: plan.key.unit,
+                axes,
+                members: plan.members,
+                sides: plan.sides,
+            }
         })
         .collect()
+}
+
+/// The hints of the left axis of a plot that also has a right axis. In stacked plots its labels
+/// are of bounded length and it is as wide as the others, so that the plot areas line up.
+fn left_hints<'a>(label: &'a str, stacked: bool, width: f32) -> AxisHints<'a> {
+    let hints = AxisHints::new_y().label(label);
+    if stacked {
+        hints.min_thickness(width).formatter(|mark, range| {
+            let span = range.end() - range.start();
+            let value = if mark.value.abs() <= span.abs() * 1e-9 {
+                0.0
+            } else {
+                mark.value
+            };
+            format_engineering(value, "")
+        })
+    } else {
+        hints
+    }
 }
 
 /// What this frame asks of one plot.
@@ -138,7 +155,7 @@ pub(super) fn draw_plot(
     let columns = pixel_columns(plot_width, ui.ctx().pixels_per_point());
     let reset = std::mem::take(&mut view.reset);
     if reset {
-        view.right_view = RightView::default();
+        view.reset_right_views();
     }
     let refit_y = std::mem::take(&mut view.refit_y);
     let zoom = view.zoom_request.take();
@@ -163,17 +180,19 @@ pub(super) fn draw_plot(
     let mut moved = previous.len() != specs.len();
     for (k, spec) in specs.iter().enumerate() {
         let lowest = k + 1 == specs.len();
-        let last = previous.iter().find(|p| p.unit == spec.unit);
-        // A combined plot whose left axis changed its unit, as when the last voltage is
-        // hidden, cannot keep its Y range: the values would be off the screen.
-        let new_unit = view.layout == Layout::Combined && !previous.is_empty() && last.is_none();
+        let last = previous
+            .iter()
+            .find(|p| p.slot == spec.key.slot && p.unit == spec.key.unit);
+        // A plot whose left axis changed its unit, as when the last voltage is hidden, or that
+        // has just appeared, cannot keep its Y range: the values would be off the screen.
+        let new_unit = !previous.is_empty() && last.is_none();
         let frame = PaneFrame {
             reset,
             refit_y: refit_y || new_unit,
             // Fitting resets both axes, so the X range is asked for again.
             zoom: zoom.or(drawn_range.filter(|_| new_unit && !reset)),
             y: y_request
-                .filter(|(unit, _)| *unit == spec.unit)
+                .filter(|(key, _)| *key == spec.key)
                 .map(|(_, y)| y),
             previous: last.map(|p| p.transform),
             columns,
@@ -191,6 +210,7 @@ pub(super) fn draw_plot(
         moved |= frame.previous.map(placement) != Some(placement(transform));
         panes.push(Pane {
             unit: spec.unit,
+            slot: spec.key.slot,
             transform,
         });
     }
@@ -235,8 +255,11 @@ fn draw_pane(
     let right_label = spec.axes.right_label();
     // Fixed ids: a plot keeps its view when the readout area appears and the plot moves within
     // the layout.
-    let id = if frame.stacked {
+    let id = if frame.stacked && spec.key.slot == PlotSlot::MAIN {
         Id::unique(("results_plot", y_unit))
+    } else if frame.stacked {
+        // A plot that the user stacked keeps its view when its unit changes: it is refitted.
+        Id::unique(("results_plot", spec.key.slot.number()))
     } else {
         Id::unique("results_plot")
     };
@@ -295,7 +318,7 @@ fn draw_pane(
     plot_widget = match secondary.zip(right_label) {
         None => plot_widget.y_axis_label(y_label),
         Some((map, label)) => plot_widget.custom_y_axes(vec![
-            AxisHints::new_y().label(y_label),
+            left_hints(y_label, frame.stacked, right_width),
             AxisHints::new_y()
                 .label(label)
                 .placement(HPlacement::Right)
@@ -306,20 +329,24 @@ fn draw_pane(
         ]),
     };
     if scale == AxisScale::Log10 {
+        // The grid of the decades, as in Qucs-S (spec 026, FR-001).
         plot_widget = plot_widget
-            .x_axis_formatter(|mark, _| format_engineering(10f64.powf(mark.value), "Hz"));
+            .x_grid_spacer(log_marks)
+            .x_axis_formatter(|mark, range| log_label(mark.value, range));
     }
     let cursors_x = view.x_positions();
     // Only the cursors of this plot.
-    let cursors_y = view.y_cursors.map(|c| c.filter(|c| c.pane == y_unit));
+    let cursors_y = view.y_cursors.map(|c| c.filter(|c| c.key() == spec.key));
     let dark_mode = ui.visuals().dark_mode;
     let plotted: Vec<(String, TraceLines, Vec<[f64; 2]>, Color32)> = lines
         .into_iter()
-        .map(|(i, mut lines)| {
+        .enumerate()
+        .map(|(position, (i, mut lines))| {
             let t = &traces[i];
             let color = palette::color(t.color, dark_mode);
             let mut name = t.name.clone();
-            let map = secondary.filter(|_| t.unit != y_unit);
+            // On the right axis by the side that the plot gave it (spec 026, FR-006).
+            let map = secondary.filter(|_| spec.sides[position] == Side::Right);
             if let Some(map) = map {
                 for p in lines.iter_mut().flatten() {
                     p[1] = map.to_primary(p[1]);
@@ -382,14 +409,6 @@ fn draw_pane(
                     );
                 }
             }
-            let cursor_color = palette::cursor(dark_mode);
-            // Without names: they are painted by paint_cursor_labels, outside the legend.
-            for x in cursors_x.into_iter().flatten() {
-                pui.add(VLine::new("", x).color(cursor_color).allow_hover(false));
-            }
-            for c in cursors_y.into_iter().flatten() {
-                pui.add(HLine::new("", c.y).color(cursor_color).allow_hover(false));
-            }
             (pui.pointer_coordinate(), pui.plot_bounds())
         })
     });
@@ -398,11 +417,34 @@ fn draw_pane(
     }
     let (pointer_coord, _) = response.inner;
     let transform = response.transform;
+    if scale == AxisScale::Log10 {
+        keep_log_range(view, &transform);
+    }
+    paint_cursor_lines(
+        ui,
+        &transform,
+        cursors_x,
+        cursors_y.map(|c| c.map(|c| c.y)),
+        palette::cursor(dark_mode),
+    );
     paint_cursor_labels(ui, &transform, cursors_x, cursors_y);
     if response.response.double_clicked() {
-        view.right_view = RightView::default();
+        view.reset_right_views();
     }
-    view.handle_cursor_input(ui, &response.response, transform, pointer_coord, y_unit);
+    view.handle_cursor_input(ui, &response.response, transform, pointer_coord, spec.key);
     axis_gestures(ui, view, spec, id, widget, transform);
     transform
+}
+
+/// Brings the X range of a logarithmic axis back within the powers of ten that exist. Zooming out
+/// further would show values that are 0 or infinite, and a grid and labels that mean nothing.
+fn keep_log_range(view: &mut PlotView, transform: &PlotTransform) {
+    let bounds = transform.bounds();
+    let (lo, hi) = (bounds.min()[0], bounds.max()[0]);
+    if lo < -LIMIT || hi > LIMIT {
+        let (lo, hi) = (lo.max(-LIMIT), hi.min(LIMIT));
+        if lo < hi {
+            view.zoom_x(lo, hi);
+        }
+    }
 }

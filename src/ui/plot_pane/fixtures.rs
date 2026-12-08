@@ -29,12 +29,13 @@ pub(super) fn tran() -> PlotData {
 }
 
 /// A transient plot with `vectors` in the given order. The names choose the data: `v(out)`
-/// spans 0..1 V, `i(v1)` 0..1 mA and `temp`, a quantity without unit, 20..40.
+/// spans 0..1 V, `v(in)` 0..10 V, `i(v1)` 0..1 mA and `temp`, a quantity without unit, 20..40.
 pub(super) fn plot_of(vectors: &[&str]) -> PlotData {
     let vector = |name: &str| {
         let (quantity, data) = match name {
             "v(out)" => (Quantity::Voltage, vec![0.0, 0.5, 1.0]),
             "i(v1)" => (Quantity::Current, vec![1e-3, 5e-4, 0.0]),
+            "v(in)" => (Quantity::Voltage, vec![0.0, 5.0, 10.0]),
             _ => (
                 Quantity::Other("temperature".into()),
                 vec![20.0, 30.0, 40.0],

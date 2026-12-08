@@ -15,6 +15,12 @@ You can also point at the plot and press `1` or `2` (X cursors), `Shift+1` or `S
 A cursor that you remove and add again starts at its usual position; an X cursor also starts
 unattached.
 
+Placing or dragging a cursor never changes what the plot shows: the X and Y ranges stay as they
+are, so you can put a cursor on the first or last sample of a signal or on a peak without the plot
+moving away. A cursor that you drag past the plot stops at its edge. Zoom, pan and **Reset view**
+are the only things that change the view. Each Y cursor belongs to the plot in which it was placed,
+and is read on the axes of that plot; it is removed when that plot goes away.
+
 ![Two X cursors and one Y cursor on a plot, with the readout of their values and differences](images/cursors.png)
 
 The readout lists:

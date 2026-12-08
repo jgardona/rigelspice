@@ -134,7 +134,9 @@ impl Kind {
             AnalysisKind::DcSweep | AnalysisKind::Other(_) => {
                 extremes || matches!(self, Kind::Mean | Kind::Rms)
             }
-            AnalysisKind::Ac => extremes || (frequency_response && unit == Unit::Decibel),
+            AnalysisKind::Ac | AnalysisKind::Spectrum => {
+                extremes || (frequency_response && unit == Unit::Decibel)
+            }
             AnalysisKind::Op => false,
         }
     }

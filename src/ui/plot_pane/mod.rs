@@ -92,8 +92,18 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
         if ui.button("Math…").clicked() {
             view.math_dialog = Some(MathDialog::default());
         }
-        if plot.analysis == AnalysisKind::Ac {
+        if plot.analysis.is_frequency_domain() {
             ac::selector(ui, view);
+        }
+        if plot.analysis == AnalysisKind::Spectrum {
+            let mut log = view.log_frequency;
+            if ui
+                .checkbox(&mut log, "Log X")
+                .on_hover_text("Logarithmic frequency axis; clear it for a linear one")
+                .changed()
+            {
+                view.set_log_frequency(log);
+            }
         }
         if plot.analysis == AnalysisKind::Transient {
             let mut spectrum = view.mode == Mode::Spectrum;
@@ -106,7 +116,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             }
         }
         // The AC view list is spaced like the buttons beside it, so no line sets it apart.
-        if plot.analysis != AnalysisKind::Ac {
+        if !plot.analysis.is_frequency_domain() {
             ui.separator();
         }
         if shows_spectrum(view, plot) {

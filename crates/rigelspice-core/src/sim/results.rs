@@ -97,11 +97,18 @@ pub enum AnalysisKind {
     DcSweep,
     /// Operating point (`.op`).
     Op,
+    /// Spectrum of the ngspice `fft` and `spec` commands.
+    Spectrum,
     /// Any other plot, with its ngspice plot name.
     Other(String),
 }
 
 impl AnalysisKind {
+    /// Whether the X axis is a frequency and the values are complex: an AC analysis or a spectrum.
+    pub fn is_frequency_domain(&self) -> bool {
+        matches!(self, AnalysisKind::Ac | AnalysisKind::Spectrum)
+    }
+
     /// Infers the analysis from an ngspice plot name.
     pub fn from_plot_name(name: &str) -> Self {
         let lower = name.to_ascii_lowercase();
@@ -113,6 +120,8 @@ impl AnalysisKind {
             AnalysisKind::DcSweep
         } else if lower.starts_with("operating point") {
             AnalysisKind::Op
+        } else if lower.starts_with("spectrum") {
+            AnalysisKind::Spectrum
         } else {
             AnalysisKind::Other(name.to_owned())
         }
@@ -263,6 +272,18 @@ impl ResultSet {
 #[cfg(test)]
 mod tests {
     use super::{AnalysisKind, Complex64, PlotData, Quantity, Vector, VectorData};
+
+    #[test]
+    fn the_plot_of_the_fft_command_is_a_spectrum() {
+        // ngspice names the plot of `fft` and `spec` "Spectrum".
+        assert_eq!(
+            AnalysisKind::from_plot_name("Spectrum"),
+            AnalysisKind::Spectrum
+        );
+        assert!(AnalysisKind::Spectrum.is_frequency_domain());
+        assert!(AnalysisKind::Ac.is_frequency_domain());
+        assert!(!AnalysisKind::Transient.is_frequency_domain());
+    }
 
     #[test]
     fn one_point_or_an_op_analysis_is_an_operating_point() {

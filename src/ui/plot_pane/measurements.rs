@@ -129,7 +129,7 @@ impl PlotView {
                 };
                 let block = match self.measure_cache.iter().find(|(k, _)| *k == key) {
                     Some((_, block)) => block.clone(),
-                    None => measure(plot, cache, &key, window),
+                    None => measure(plot, cache, &key, window, self.log_frequency),
                 };
                 (key, block)
             })
@@ -142,8 +142,8 @@ impl PlotView {
 
 /// The real X values of a trace: measurements do not work on the logarithm that a logarithmic
 /// axis holds.
-fn real_x<'a>(plot: &PlotData, trace: &'a Trace) -> Cow<'a, [f64]> {
-    let scale = axis_scale(plot);
+fn real_x<'a>(plot: &PlotData, log_frequency: bool, trace: &'a Trace) -> Cow<'a, [f64]> {
+    let scale = axis_scale(plot, log_frequency);
     match scale {
         AxisScale::Linear => Cow::Borrowed(&trace.xs),
         AxisScale::Log10 => Cow::Owned(trace.xs.iter().map(|&x| scale.to_real(x)).collect()),
@@ -169,6 +169,7 @@ fn measure(
     cache: &TraceCache,
     key: &MeasureKey,
     window: Result<(f64, f64), Unavailable>,
+    log_frequency: bool,
 ) -> Measurements {
     let range = if key.between_cursors {
         "between X1 and X2"
@@ -182,7 +183,7 @@ fn measure(
             let Some(t) = trace(&signal.signal) else {
                 return unavailable(heading, &signal.kinds, Unavailable::NoData);
             };
-            let xs = real_x(plot, t);
+            let xs = real_x(plot, log_frequency, t);
             match inside(t, &xs, window) {
                 Ok((series, window)) => block(
                     heading,
@@ -197,7 +198,10 @@ fn measure(
             let (Some(a), Some(b)) = (trace(a), trace(b)) else {
                 return unavailable(heading, &kinds, Unavailable::NoData);
             };
-            let (xs_a, xs_b) = (real_x(plot, a), real_x(plot, b));
+            let (xs_a, xs_b) = (
+                real_x(plot, log_frequency, a),
+                real_x(plot, log_frequency, b),
+            );
             let both =
                 inside(a, &xs_a, window).and_then(|first| Ok((first, inside(b, &xs_b, window)?)));
             match both {

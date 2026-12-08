@@ -11,7 +11,7 @@ use rigelspice_core::signal::selection::{ColorSlot, Selection};
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
-use super::ac::AcMode;
+use super::ac::{AcMode, PhaseUnit};
 use super::axes::{AxisAssignment, RightView, secondary_axis};
 use super::cursors::settle_attachments;
 use super::math::MathSignal;
@@ -24,6 +24,8 @@ struct TraceKey {
     plot_index: usize,
     selected: Selection,
     ac_mode: AcMode,
+    phase_unit: PhaseUnit,
+    log_frequency: bool,
     math: Vec<MathSignal>,
 }
 
@@ -107,9 +109,9 @@ impl PlotX {
 
 /// Computes the X values of a plot: the scale itself on a linear axis; log10 of the positive
 /// values on a log axis.
-pub fn plot_x(plot: &PlotData) -> PlotX {
+pub fn plot_x(plot: &PlotData, log_frequency: bool) -> PlotX {
     let raw = plot.scale.data.real_parts();
-    match axis_scale(plot) {
+    match axis_scale(plot, log_frequency) {
         AxisScale::Linear => PlotX::new(raw, None),
         scale @ AxisScale::Log10 => {
             let keep: Vec<bool> = raw.iter().map(|&x| scale.to_plot(x).is_some()).collect();
@@ -198,8 +200,13 @@ impl Trace {
 }
 
 /// Returns the X axis scale of a plot.
-pub fn axis_scale(plot: &PlotData) -> AxisScale {
-    if plot.analysis == AnalysisKind::Ac {
+///
+/// An AC analysis always has a logarithmic frequency axis; a spectrum has one unless
+/// `log_frequency` is cleared.
+pub fn axis_scale(plot: &PlotData, log_frequency: bool) -> AxisScale {
+    if plot.analysis == AnalysisKind::Ac
+        || (plot.analysis == AnalysisKind::Spectrum && log_frequency)
+    {
         AxisScale::Log10
     } else {
         AxisScale::Linear
@@ -222,6 +229,8 @@ impl PlotView {
             plot_index: self.plot_index,
             selected: self.selected.clone(),
             ac_mode: self.ac_mode,
+            phase_unit: self.phase_unit,
+            log_frequency: self.log_frequency,
             math: self.math.clone(),
         };
         if let Some(cache) = &self.trace_cache
@@ -229,11 +238,11 @@ impl PlotView {
         {
             return Arc::clone(cache);
         }
-        let x_key = (self.generation, self.plot_index);
+        let x_key = (self.generation, self.plot_index, self.log_frequency);
         let x = match &self.x_cache {
             Some((k, x)) if *k == x_key => Arc::clone(x),
             _ => {
-                let x = Arc::new(plot_x(plot));
+                let x = Arc::new(plot_x(plot, self.log_frequency));
                 self.x_cache = Some((x_key, Arc::clone(&x)));
                 x
             }
@@ -312,7 +321,7 @@ impl PlotView {
 
     /// Computes the traces of the selected vectors.
     pub fn traces(&self, plot: &PlotData) -> Vec<Trace> {
-        self.build_traces(plot, &plot_x(plot))
+        self.build_traces(plot, &plot_x(plot, self.log_frequency))
     }
 
     fn build_traces(&self, plot: &PlotData, x: &PlotX) -> Vec<Trace> {
@@ -372,10 +381,16 @@ impl PlotView {
                         .map(|(_, c)| *c)
                         .collect();
                     for &quantity in self.ac_mode.quantities() {
+                        let (source, phase) = (signal.unit, self.phase_unit);
+                        let Some(unit) = quantity.unit(source, phase) else {
+                            continue;
+                        };
                         out.push(trace(
                             quantity.trace_name(signal.name),
-                            quantity.unit(signal.unit),
-                            kept.iter().map(|&c| quantity.value(c)).collect(),
+                            unit,
+                            kept.iter()
+                                .map(|&c| quantity.value(source, phase, c))
+                                .collect(),
                         ));
                     }
                 }
@@ -510,6 +525,81 @@ mod tests {
         assert!(points[0][0].iter().any(|p| p[1] == 50.0), "spike kept");
         // Same range and width: served from the points cache.
         assert_eq!(view.decimated(&cache, 1000), points);
+    }
+
+    /// A frequency-domain plot with one complex signal of the given ngspice type.
+    fn frequency_plot(analysis: AnalysisKind, kind: &str, values: [f64; 2]) -> PlotData {
+        PlotData {
+            name: "p".into(),
+            analysis,
+            scale: Vector {
+                name: "frequency".into(),
+                quantity: Quantity::Frequency,
+                data: VectorData::Complex(vec![
+                    Complex64::new(10.0, 0.0),
+                    Complex64::new(100.0, 0.0),
+                ]),
+            },
+            vectors: vec![Vector {
+                name: "av".into(),
+                quantity: Quantity::from_type(kind),
+                data: VectorData::Complex(values.map(|v| Complex64::new(v, 0.0)).to_vec()),
+            }],
+        }
+    }
+
+    #[test]
+    fn a_decibel_signal_is_drawn_as_it_is_and_linear_undoes_it() {
+        // Regression: `let av = db(...)` (ngspice type "decibel") was converted to dB again.
+        let plot = frequency_plot(AnalysisKind::Ac, "decibel", [-13.88, -0.05]);
+        let mut view = PlotView {
+            selected: ["av"].into_iter().collect(),
+            ..PlotView::default()
+        };
+        let traces = view.traces(&plot);
+        assert_eq!(traces.len(), 1);
+        assert_eq!(traces[0].ys, vec![-13.88, -0.05]);
+        assert_eq!(traces[0].unit, Unit::Decibel);
+        view.ac_mode = AcMode::Linear;
+        let traces = view.traces(&plot);
+        assert!((traces[0].ys[0] - 10f64.powf(-13.88 / 20.0)).abs() < 1e-12);
+        // A level has no phase: nothing is drawn for it in the phase view.
+        view.ac_mode = AcMode::Phase;
+        assert!(view.traces(&plot).is_empty());
+    }
+
+    #[test]
+    fn a_phase_signal_follows_the_phase_unit() {
+        let plot = frequency_plot(
+            AnalysisKind::Ac,
+            "phase",
+            [-std::f64::consts::FRAC_PI_4, 0.0],
+        );
+        let mut view = PlotView {
+            selected: ["av"].into_iter().collect(),
+            ac_mode: AcMode::Phase,
+            ..PlotView::default()
+        };
+        assert!((view.traces(&plot)[0].ys[0] + 45.0).abs() < 1e-9, "degrees");
+        view.set_phase_unit(PhaseUnit::Radians);
+        let traces = view.traces(&plot);
+        assert!((traces[0].ys[0] + std::f64::consts::FRAC_PI_4).abs() < 1e-12);
+        assert_eq!(traces[0].unit, Unit::Radian);
+    }
+
+    #[test]
+    fn a_spectrum_plot_is_logarithmic_unless_it_is_cleared() {
+        let plot = frequency_plot(AnalysisKind::Spectrum, "notype", [1.0, 0.1]);
+        let mut view = PlotView {
+            selected: ["av"].into_iter().collect(),
+            ..PlotView::default()
+        };
+        assert!(view.log_frequency, "log by default");
+        assert_eq!(*view.traces(&plot)[0].xs, vec![1.0, 2.0]);
+        view.set_log_frequency(false);
+        assert_eq!(*view.traces(&plot)[0].xs, vec![10.0, 100.0]);
+        // The values go through the dB view like those of an AC analysis.
+        assert!((view.traces(&plot)[0].ys[1] + 20.0).abs() < 1e-9);
     }
 
     #[test]

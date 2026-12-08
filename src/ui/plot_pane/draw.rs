@@ -222,7 +222,7 @@ fn draw_pane(
     frame: &PaneFrame,
 ) -> PlotTransform {
     let traces = &cache.traces;
-    let scale = axis_scale(plot);
+    let scale = axis_scale(plot, view.log_frequency);
     let pointer = ui.ctx().pointer_hover_pos();
     // While the button is down, what counts is where it was pressed: a fast pointer is already
     // far from the cursor it grabbed when the drag is recognized.

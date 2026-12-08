@@ -168,7 +168,7 @@ impl PlotView {
     /// 1/ΔX, each trace's change and slope between them; then Y1, Y2 and ΔY on the left axis,
     /// each followed by its right-axis value when there is one; and ΔY/ΔX with all four.
     pub fn readout(&self, plot: &PlotData, traces: &[Trace]) -> Vec<(String, String)> {
-        let scale = axis_scale(plot);
+        let scale = axis_scale(plot, self.log_frequency);
         let x_unit = plot.scale.quantity.unit();
         let fmt = |v: Option<f64>, unit: &str| {
             v.map_or_else(|| "no data".to_owned(), |v| format_engineering(v, unit))

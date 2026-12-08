@@ -10,7 +10,7 @@ use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::signal::unlabeled::HiddenSignals;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet};
 
-use super::ac::{AcMode, AcQuantity};
+use super::ac::{AcMode, AcQuantity, PhaseUnit};
 use super::axes::{AxisAssignment, RightView, YCursor, retain_on_panes, secondary_axis};
 use super::cursors::{CursorRef, XCursor};
 use super::export::ExportRequest;
@@ -65,6 +65,11 @@ pub struct PlotView {
     pub(super) list_needs_focus: bool,
     /// AC display mode. [`PlotView::set_ac_mode`] changes it for a plot that is on screen.
     pub ac_mode: AcMode,
+    /// The unit of the phases that the AC and spectrum views show.
+    pub phase_unit: PhaseUnit,
+    /// Whether a spectrum plot (ngspice `fft`/`spec`) has a logarithmic frequency axis, as it
+    /// has at first. An AC analysis always has one.
+    pub log_frequency: bool,
     /// Set by a change of the AC view: the next drawing fits the Y axes to the new values.
     pub(super) refit_y: bool,
     /// X cursors.
@@ -132,7 +137,7 @@ pub struct PlotView {
     pub(super) last_x_range: Option<(f64, f64)>,
     pub(super) generation: u64,
     pub(super) builds: u64,
-    pub(super) x_cache: Option<((u64, usize), Arc<PlotX>)>,
+    pub(super) x_cache: Option<((u64, usize, bool), Arc<PlotX>)>,
     pub(super) trace_cache: Option<Arc<TraceCache>>,
     pub(super) points_cache: Option<Arc<PointsCache>>,
 }
@@ -146,6 +151,8 @@ impl Default for PlotView {
             filter: String::new(),
             list_needs_focus: false,
             ac_mode: AcMode::default(),
+            phase_unit: PhaseUnit::default(),
+            log_frequency: true,
             refit_y: false,
             x_cursors: [None, None],
             features: [Feature::default(); 2],
@@ -259,6 +266,32 @@ impl PlotView {
         self.right_view = RightView::default();
     }
 
+    /// Changes the unit of the phases. The Y axes fit the new values, as with a new AC view.
+    pub fn set_phase_unit(&mut self, unit: PhaseUnit) {
+        if self.phase_unit == unit {
+            return;
+        }
+        self.phase_unit = unit;
+        self.zoom_request = self.last_x_range;
+        self.refit_y = true;
+        self.y_request = None;
+        self.right_view = RightView::default();
+    }
+
+    /// Chooses a logarithmic or a linear frequency axis for a spectrum plot. The X range on
+    /// screen is dropped, as it is in the other axis' coordinates.
+    pub fn set_log_frequency(&mut self, log: bool) {
+        if self.log_frequency == log {
+            return;
+        }
+        self.log_frequency = log;
+        self.x_cursors = [None, None];
+        self.last_x_range = None;
+        self.zoom_request = None;
+        self.refit_y = true;
+        self.y_request = None;
+    }
+
     /// Tells which signals were taken out of the results, so that math can say why it refuses
     /// them and the operating-point table leaves them out. Call after
     /// [`PlotView::on_new_results`].
@@ -297,7 +330,7 @@ impl PlotView {
             [Some(a), Some(b)] => (a.x, b.x),
             _ => self.last_x_range.ok_or(Unavailable::NoData)?,
         };
-        let scale = axis_scale(plot);
+        let scale = axis_scale(plot, self.log_frequency);
         Ok((scale.to_real(a.min(b)), scale.to_real(a.max(b))))
     }
 

@@ -8,7 +8,7 @@ use rigelspice_core::export::write_csv;
 use rigelspice_core::measure::{AxisScale, Unavailable};
 use rigelspice_core::signal::math::Expression;
 use rigelspice_core::signal::unit::Unit;
-use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
+use rigelspice_core::sim::{PlotData, VectorData};
 
 use super::traces::axis_scale;
 use super::view::PlotView;
@@ -87,16 +87,25 @@ impl PlotView {
                 }
                 VectorData::Complex(values) => {
                     for &quantity in self.ac_mode.quantities() {
+                        let phase = self.phase_unit;
+                        if quantity.unit(unit, phase).is_none() {
+                            continue;
+                        }
                         columns.push((
-                            quantity.heading(&name, unit),
-                            values.iter().map(|&c| quantity.value(c)).collect(),
+                            quantity.heading(&name, unit, phase),
+                            values
+                                .iter()
+                                .map(|&c| quantity.value(unit, phase, c))
+                                .collect(),
                         ));
                     }
                 }
             }
         }
         // X as simulated: the frequency itself, never its logarithm.
-        let x_name = if plot.analysis == AnalysisKind::Ac || axis_scale(plot) == AxisScale::Log10 {
+        let x_name = if plot.analysis.is_frequency_domain()
+            || axis_scale(plot, self.log_frequency) == AxisScale::Log10
+        {
             heading("frequency", "Hz")
         } else {
             heading(&plot.scale.name, plot.scale.quantity.unit())

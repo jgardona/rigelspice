@@ -628,3 +628,60 @@ fn an_example_without_a_checkpoint_and_a_checkpoint_without_an_example_break_i5(
     assert!(failures[0].starts_with("devices/new.cir: I5:"));
     assert!(failures[1].starts_with(&format!("{}: I5:", all[0].example)));
 }
+
+// ---------------------------------------------------------------- decibel signals
+
+/// Regression for the double decibel: `let av = db(...)` reaches the results typed as decibels,
+/// with the value that ngspice computed, so that the plot can draw it as it is.
+#[test]
+fn the_gain_of_the_follower_example_is_typed_as_decibels() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../examples/general-electronics");
+    let (_, results) = simulate(&root.join("2n3904-follower.cir")).expect("the example runs");
+    let ac = results
+        .plots
+        .iter()
+        .find(|p| p.analysis == rigelspice_core::sim::AnalysisKind::Ac)
+        .expect("an AC plot");
+    let av = ac.vectors.iter().find(|v| v.name == "av").expect("av");
+    assert_eq!(
+        rigelspice_core::signal::unit::Unit::from(&av.quantity),
+        rigelspice_core::signal::unit::Unit::Decibel
+    );
+    let VectorData::Complex(values) = &av.data else {
+        panic!("AC vectors are complex");
+    };
+    // Analytical: C3 (10 uF) with R4 || R3 (3.33 k) is a high-pass at 4.8 Hz, so the gain of the
+    // follower is -13.9 dB at 1 Hz (Qucs-S shows the same) and about 0 dB far above it.
+    assert!((values[0].re + 13.9).abs() < 0.3, "{}", values[0].re);
+    assert!(values[values.len() / 2].re.abs() < 0.2);
+}
+
+/// The `fft` command makes a plot named Spectrum, which is a frequency-domain plot of its own.
+#[test]
+fn the_fft_command_makes_a_spectrum_plot() {
+    let dir = TempDir::new("fft");
+    let netlist = "fft\nV1 in 0 SIN(0 1 1k)\nR1 in 0 1k\n.control\n\
+                   tran 10u 10m\nlinearize v(in)\nfft v(in)\n.endc\n.end\n";
+    let mut handle = NgspiceSimulator::new()
+        .start(RunRequest {
+            netlist: netlist.to_owned(),
+            working_dir_hint: Some(dir.path().to_path_buf()),
+            ngspice_path: None,
+            compat_mode: Default::default(),
+        })
+        .expect("starts");
+    let start = Instant::now();
+    let results = loop {
+        match handle.poll() {
+            RunStatus::Succeeded(out) => break out.results.clone().expect("results"),
+            RunStatus::Running if start.elapsed() < LIMIT => sleep(Duration::from_millis(10)),
+            other => panic!("{other:?}"),
+        }
+    };
+    let spectrum = results
+        .plots
+        .iter()
+        .find(|p| p.analysis == rigelspice_core::sim::AnalysisKind::Spectrum)
+        .expect("a Spectrum plot");
+    assert!(matches!(spectrum.scale.data, VectorData::Complex(_)));
+}

@@ -21,6 +21,8 @@ pub enum Unit {
     Decibel,
     /// Degrees of angle.
     Degree,
+    /// Radians of angle.
+    Radian,
     /// Seconds.
     Second,
     /// Hertz.
@@ -43,6 +45,7 @@ impl Unit {
             Unit::Siemens => "S",
             Unit::Decibel => "dB",
             Unit::Degree => "°",
+            Unit::Radian => "rad",
             Unit::Second => "s",
             Unit::Hertz => "Hz",
             Unit::Percent => "%",
@@ -61,7 +64,12 @@ impl Unit {
             Unit::Ohm => Some((1, -1)),
             Unit::Siemens => Some((-1, 1)),
             Unit::None => Some((0, 0)),
-            Unit::Decibel | Unit::Degree | Unit::Second | Unit::Hertz | Unit::Percent => None,
+            Unit::Decibel
+            | Unit::Degree
+            | Unit::Radian
+            | Unit::Second
+            | Unit::Hertz
+            | Unit::Percent => None,
         }
     }
 
@@ -88,7 +96,13 @@ impl From<&Quantity> for Unit {
             Quantity::Frequency => Unit::Hertz,
             Quantity::Voltage => Unit::Volt,
             Quantity::Current => Unit::Ampere,
-            Quantity::Other(_) => Unit::None,
+            // ngspice types the vectors that `db()` and `ph()` make: they hold decibels and
+            // radians, and must not be taken for volts or ratios.
+            Quantity::Other(kind) => match kind.as_str() {
+                "decibel" => Unit::Decibel,
+                "phase" => Unit::Radian,
+                _ => Unit::None,
+            },
         }
     }
 }
@@ -151,5 +165,19 @@ mod tests {
         assert_eq!(Unit::from(&Quantity::Voltage), Volt);
         assert_eq!(Unit::from(&Quantity::Current), Ampere);
         assert_eq!(Unit::from(&Quantity::Other("temp".into())), None);
+    }
+}
+
+#[cfg(test)]
+mod typed_tests {
+    use super::Unit;
+    use crate::sim::Quantity;
+
+    #[test]
+    fn vectors_that_ngspice_types_as_decibel_or_phase_keep_their_unit() {
+        // Regression: `let av = db(...)` came out as Unit::None and was converted to dB again.
+        assert_eq!(Unit::from(&Quantity::from_type("decibel")), Unit::Decibel);
+        assert_eq!(Unit::from(&Quantity::from_type("phase")), Unit::Radian);
+        assert_eq!(Unit::from(&Quantity::from_type("notype")), Unit::None);
     }
 }

@@ -3,7 +3,7 @@
 
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
-use crate::sim::{AnalysisKind, Complex64, PlotData, Vector, VectorData};
+use crate::sim::{Complex64, PlotData, Vector, VectorData};
 use crate::units::parse_spice_number;
 
 use super::unit::Unit;
@@ -547,7 +547,7 @@ impl Expression {
     /// [`MathError::UnknownSignal`] when a signal is not among the results.
     pub fn evaluate(&self, plot: &PlotData) -> Result<(VectorData, Unit), MathError> {
         let unit = self.unit(plot)?;
-        let complex = is_complex(&self.root, plot)? || plot.analysis == AnalysisKind::Ac;
+        let complex = is_complex(&self.root, plot)? || plot.analysis.is_frequency_domain();
         let data = if complex {
             VectorData::Complex(samples(&self.root, plot)?)
         } else {
@@ -560,6 +560,7 @@ impl Expression {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::sim::AnalysisKind;
     use crate::sim::Quantity;
 
     fn real(name: &str, quantity: Quantity, data: &[f64]) -> Vector {

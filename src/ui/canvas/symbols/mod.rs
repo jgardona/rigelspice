@@ -10,6 +10,8 @@ mod source;
 
 pub use meter::value_box;
 
+use std::collections::HashSet;
+
 use eframe::egui::{
     Align2, Color32, FontFamily, FontId, Painter, Pos2, Rect, Shape, Stroke, StrokeKind, Vec2, vec2,
 };
@@ -319,7 +321,7 @@ fn text_above(params: &ComponentParams, o: Orientation) -> bool {
     half.x > half.y + 0.25
 }
 
-/// Draws a component with its designator and main value.
+/// Draws a component with its designator and main value. Pins in `connected` get no marker.
 pub fn draw_component(
     painter: &Painter,
     view: View,
@@ -327,6 +329,7 @@ pub fn draw_component(
     c: &Component,
     palette: &Palette,
     selected: bool,
+    connected: &HashSet<GridPoint>,
 ) {
     let color = if selected {
         palette.selected
@@ -341,8 +344,12 @@ pub fn draw_component(
         Stroke::new((view.zoom * 0.12).clamp(1.0, 3.0), color),
     );
     draw_shape(&pen, &c.params);
-    // Terminal markers.
-    for t in c.terminal_points() {
+    // Terminal markers, only on pins that nothing is attached to.
+    for t in c
+        .terminal_points()
+        .into_iter()
+        .filter(|t| !connected.contains(t))
+    {
         painter.circle_stroke(
             view.point_to_screen(canvas, t),
             (view.zoom * 0.15).max(1.5),

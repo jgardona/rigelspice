@@ -1,8 +1,9 @@
 //! Drawing the plot: traces, axes and cursor lines.
 
 use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
+use eframe::egui::emath;
 use egui_plot::{
-    AxisHints, CoordinatesFormatter, Corner, HPlacement, Legend, Line, Plot, PlotPoints,
+    AxisHints, CoordinatesFormatter, Corner, GridMark, HPlacement, Legend, Line, Plot, PlotPoints,
     PlotTransform, Points,
 };
 use rigelspice_core::measure::AxisScale;
@@ -113,8 +114,25 @@ fn left_hints<'a>(label: &'a str, stacked: bool, width: f32) -> AxisHints<'a> {
             format_engineering(value, "")
         })
     } else {
-        hints
+        hints.formatter(plain_tick)
     }
+}
+
+/// The label of a tick on an axis of unbounded label length: the library's plain decimals for
+/// ordinary magnitudes, engineering or scientific notation for very large or very small ones,
+/// which would otherwise be written as a long run of digits (`60000000000000000000`).
+fn plain_tick(mark: GridMark, _range: &std::ops::RangeInclusive<f64>) -> String {
+    let step = mark.step_size.abs();
+    if mark.value.abs() <= step * 1e-9 {
+        // Rounding residue around zero.
+        return "0".to_owned();
+    }
+    if mark.value.abs() >= 1e6 || step < 1e-6 {
+        return format_engineering(mark.value, "");
+    }
+    // As the library does: if the step to the next tick is `0.01`, two decimals.
+    let decimals = (-step.log10().round()).max(0.0) as usize;
+    emath::format_with_decimals_in_range(mark.value, decimals..=decimals)
 }
 
 /// What this frame asks of one plot.
@@ -316,7 +334,10 @@ fn draw_pane(
     }
     let right_width = y_axis_width(ui);
     plot_widget = match secondary.zip(right_label) {
-        None => plot_widget.y_axis_label(y_label),
+        None if frame.stacked => plot_widget.y_axis_label(y_label),
+        None => plot_widget
+            .y_axis_label(y_label)
+            .y_axis_formatter(plain_tick),
         Some((map, label)) => plot_widget.custom_y_axes(vec![
             left_hints(y_label, frame.stacked, right_width),
             AxisHints::new_y()
@@ -333,6 +354,8 @@ fn draw_pane(
         plot_widget = plot_widget
             .x_grid_spacer(log_marks)
             .x_axis_formatter(|mark, range| log_label(mark.value, range));
+    } else {
+        plot_widget = plot_widget.x_axis_formatter(plain_tick);
     }
     let cursors_x = view.x_positions();
     // Only the cursors of this plot.
@@ -446,5 +469,29 @@ fn keep_log_range(view: &mut PlotView, transform: &PlotTransform) {
         if lo < hi {
             view.zoom_x(lo, hi);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn tick(value: f64, step_size: f64) -> String {
+        plain_tick(GridMark { value, step_size }, &(0.0..=1.0))
+    }
+
+    #[test]
+    fn ordinary_ticks_keep_plain_decimals() {
+        assert_eq!(tick(0.25, 0.01), "0.25");
+        assert_eq!(tick(1.8, 0.1), "1.8");
+        assert_eq!(tick(200.0, 100.0), "200");
+    }
+
+    #[test]
+    fn huge_and_tiny_ticks_are_not_long_runs_of_digits() {
+        assert_eq!(tick(6e19, 1e19), "6e19");
+        assert_eq!(tick(2e6, 1e6), "2 M");
+        assert_eq!(tick(3e-9, 1e-9), "3 n");
+        assert_eq!(tick(1e-25, 1e19), "0");
     }
 }

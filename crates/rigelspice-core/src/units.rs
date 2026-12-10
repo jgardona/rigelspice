@@ -146,12 +146,18 @@ pub fn parse_spice_number(text: &str) -> Option<f64> {
 
 /// Formats `value` in engineering notation with up to four significant digits and an SI prefix,
 /// followed by `unit` (which may be empty). For example `0.0022, "s"` gives `"2.2 ms"`.
+///
+/// Values beyond the prefixes (1000 T and up, or below 1 a) are written in scientific notation,
+/// for example `2.763e19 A`, rather than as a long run of digits before `T`.
 pub fn format_engineering(value: f64, unit: &str) -> String {
     if !value.is_finite() {
         return format!("{value} {unit}").trim_end().to_owned();
     }
     if value == 0.0 {
         return format!("0 {unit}").trim_end().to_owned();
+    }
+    if !(1e-18..999.95e12).contains(&value.abs()) {
+        return format_scientific(value, unit);
     }
     const PREFIXES: [(i32, &str); 11] = [
         (12, "T"),
@@ -191,6 +197,23 @@ pub fn format_engineering(value: f64, unit: &str) -> String {
         }
     }
     format!("{number} {prefix}{unit}").trim_end().to_owned()
+}
+
+/// Formats `value` as a mantissa of up to four significant digits and a power of ten, followed by
+/// `unit` (which may be empty). For example `2.76312e19, "A"` gives `"2.763e19 A"`.
+pub fn format_scientific(value: f64, unit: &str) -> String {
+    let text = format!("{value:.3e}");
+    let (mantissa, exponent) = text.split_once('e').unwrap_or((&text, "0"));
+    let mut mantissa = mantissa.to_owned();
+    if mantissa.contains('.') {
+        while mantissa.ends_with('0') {
+            mantissa.pop();
+        }
+        if mantissa.ends_with('.') {
+            mantissa.pop();
+        }
+    }
+    format!("{mantissa}e{exponent} {unit}").trim_end().to_owned()
 }
 
 fn round_significant(value: f64, digits: i32) -> f64 {
@@ -288,5 +311,16 @@ mod tests {
         assert_eq!(format_engineering(999.97, "V"), "1 kV");
         assert_eq!(format_engineering(123.456, ""), "123.5");
         assert_eq!(format_engineering(4.4e-3, "s"), "4.4 ms");
+    }
+
+    #[test]
+    fn engineering_falls_back_to_scientific_beyond_the_prefixes() {
+        assert_eq!(format_engineering(2.763e19, "A"), "2.763e19 A");
+        assert_eq!(format_engineering(-6e19, "A"), "-6e19 A");
+        assert_eq!(format_engineering(999.9e12, "A"), "999.9 TA");
+        assert_eq!(format_engineering(999.97e12, "A"), "1e15 A");
+        assert_eq!(format_engineering(1e-18, "A"), "1 aA");
+        assert_eq!(format_engineering(1.5e-21, "A"), "1.5e-21 A");
+        assert_eq!(format_engineering(6e19, ""), "6e19");
     }
 }

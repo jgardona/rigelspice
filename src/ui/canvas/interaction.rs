@@ -826,6 +826,7 @@ pub fn show(
         };
         symbols::draw_junction(&painter, view, rect, j, color);
     }
+    let connected = connected_points(s);
     for c in &s.components {
         let own = state
             .meters
@@ -838,6 +839,7 @@ pub fn show(
             c,
             own.as_ref().unwrap_or(palette),
             sel.components.contains(&c.id),
+            &connected,
         );
     }
     meter::draw_values(&painter, view, rect, s, &state.meters, palette.text);
@@ -891,7 +893,7 @@ pub fn show(
                 text: Color32::TRANSPARENT,
                 ..*palette
             };
-            symbols::draw_component(&painter, view, rect, &ghost, &faded, false);
+            symbols::draw_component(&painter, view, rect, &ghost, &faded, false, &HashSet::new());
         }
         (Tool::Wire { points }, hover) if !points.is_empty() => {
             let mut preview = points.clone();
@@ -1033,6 +1035,41 @@ fn implicit_junctions(s: &Schematic) -> Vec<GridPoint> {
     out
 }
 
+/// The component pins that something is attached to: a wire ending on or passing through the
+/// pin, a net label anchored on it, or another component's pin at the same point.
+fn connected_points(s: &Schematic) -> HashSet<GridPoint> {
+    let mut touched: HashSet<GridPoint> = s.labels.iter().map(|l| l.anchor).collect();
+    let mut rows: HashMap<i32, Vec<Segment>> = HashMap::new();
+    let mut columns: HashMap<i32, Vec<Segment>> = HashMap::new();
+    for w in &s.wires {
+        touched.extend(w.points().iter().copied());
+        for segment in w.segments() {
+            if segment.is_horizontal() {
+                rows.entry(segment.a().y).or_default().push(segment);
+            } else {
+                columns.entry(segment.a().x).or_default().push(segment);
+            }
+        }
+    }
+    let mut pins: HashMap<GridPoint, usize> = HashMap::new();
+    for p in s.components.iter().flat_map(|c| c.terminal_points()) {
+        *pins.entry(p).or_default() += 1;
+    }
+    pins.into_iter()
+        .filter(|&(p, count)| {
+            count > 1
+                || touched.contains(&p)
+                || rows
+                    .get(&p.y)
+                    .into_iter()
+                    .chain(columns.get(&p.x))
+                    .flatten()
+                    .any(|segment| segment.contains(p))
+        })
+        .map(|(p, _)| p)
+        .collect()
+}
+
 fn draw_grid(painter: &egui::Painter, view: &View, rect: Rect, palette: &Palette) {
     let step = if view.zoom >= 8.0 {
         1
@@ -1133,6 +1170,29 @@ mod tests {
 
     fn p(x: i32, y: i32) -> GridPoint {
         GridPoint::new(x, y)
+    }
+
+    #[test]
+    fn connected_pins_are_those_with_something_attached() {
+        let mut s = Schematic::default();
+        let r = place_component(
+            &mut s,
+            ComponentKind::Resistor,
+            p(0, 0),
+            Orientation::default(),
+        );
+        let pins = s.components[0].terminal_points();
+        assert_eq!(r, s.components[0].id);
+        assert!(connected_points(&s).is_empty());
+        // a wire ending on one pin, another wire passing through the other
+        add_wire(&mut s, &[pins[0], p(pins[0].x - 4, pins[0].y)]).unwrap();
+        add_wire(
+            &mut s,
+            &[p(pins[1].x, pins[1].y - 3), p(pins[1].x, pins[1].y + 3)],
+        )
+        .unwrap();
+        let c = connected_points(&s);
+        assert!(c.contains(&pins[0]) && c.contains(&pins[1]));
     }
 
     #[test]

@@ -27,7 +27,8 @@ The **Signals** button says how many signals are shown out of those available. I
 - **Only** shows that signal alone.
 
 Signals are grouped as **Voltages**, **Currents**, **Other** and **Math**. Up to ten shown signals
-always have different colors, and a signal keeps its color while it is shown. Press `Esc` or click
+always have different colors, and a signal keeps its color while it is shown. None of these colors
+is close to those of the [cursors](measurements.md#how-the-cursors-look). Press `Esc` or click
 outside to close the list.
 
 ### Which signals are listed
@@ -65,7 +66,10 @@ This holds for every analysis. The table of an operating point leaves out the sa
 
 Waveforms are drawn from the simulated samples: nothing is smoothed, so spikes and noise stay
 visible at every zoom level. When you zoom in far enough, the samples are marked; **View → Sample
-markers** switches this. Move the pointer over a plot to read the X and Y values under it.
+markers** switches this. Move the pointer over a plot to read the values under it: a box beside the pointer gives X, Y on
+each axis, and the value of every signal of that plot at that X, each name in its signal's color.
+The box moves to the other side of the pointer near the edges of the plot. The spectrum has the
+same box, with frequencies and levels.
 
 On a logarithmic frequency axis, as in AC results and log-frequency spectra, the grid follows
 the decades, as in Qucs-S: a strong line at every power of ten (1 Hz, 10 Hz, 100 Hz, and so on)

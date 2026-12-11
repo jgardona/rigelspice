@@ -1,6 +1,10 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.6.0. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.6.3. The **Help** menu shows the version you have installed.
+
+**Changed in 0.6.3:** the cursors have new colors and tabs that name them on the plot, and some
+signal colors changed so that none looks like a cursor. See
+[cursors and measurements](measurements.md#how-the-cursors-look).
 
 **Changed in 0.6.0:** the keys `R`, `L` and `M` now place a resistor, an inductor and a MOS
 transistor. Rotating is `Ctrl+R`, mirroring `Ctrl+M` and the **Node Label** tool `N`. See

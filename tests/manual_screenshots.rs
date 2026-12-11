@@ -1238,9 +1238,22 @@ fn measurement_scenes() {
     f.app_mut().plot.place_x(0, 3.25e-3);
     f.app_mut().plot.place_x(1, 3.75e-3);
     f.app_mut().plot.place_y(0, 0.5);
+    f.app_mut().plot.place_y(1, 0.2);
     settle(&mut f);
     let region = pane(&f);
-    capture(&mut f, "cursors", &["Cursors", "X1", "X2", "Y1"], region);
+    capture(
+        &mut f,
+        "cursors",
+        &["Cursors", "X1", "X2", "Y1 ", "Y2 ", "ΔY "],
+        region,
+    );
+
+    // X2 after the view: its tab in the top right corner brings it back (spec 027, US3).
+    f.app_mut().plot.y_cursors = [None, None];
+    f.app_mut().plot.zoom_x(2.5e-3, 3.5e-3);
+    settle(&mut f);
+    assert!(f.harness.query_by_label("Bring X2 into view").is_some());
+    capture(&mut f, "cursor-off-view", &["X1", "X2\u{203a}"], region);
 
     // A taller pane, so that every line of the measurements is in sight.
     let mut f = app_sized(

@@ -10,8 +10,10 @@ use common::{
 use eframe::egui::accesskit::{Role, Toggled};
 use eframe::egui::{self, Key, Modifiers, MouseWheelUnit, Pos2, Rect, TouchPhase, pos2, vec2};
 use egui_kittest::kittest::{NodeT, Queryable};
+use rigelspice::settings::ThemeChoice;
 use rigelspice::ui::canvas::Tool;
 use rigelspice::ui::dialogs::Dialog;
+use rigelspice::ui::menu::Command;
 use rigelspice::ui::plot_pane::{AcMode, Layout, Mode, PlotView, RightView};
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{
@@ -124,13 +126,25 @@ fn x_cursors_cross_every_plot_and_y_cursors_stay_in_theirs() {
     let mut f = stacked();
     f.harness.get_by_label("X1").click();
     f.frames(3);
+    // The line crosses both plots, and only the top one names it (spec 027, research R7).
+    let x1_color = egui::Color32::from_rgb(0xf2, 0xb8, 0x24);
+    let ctx = f.harness.ctx.clone();
+    f.app_mut().execute(&ctx, Command::Theme(ThemeChoice::Dark));
+    f.frames(3);
     for pane in 0..2 {
         let area = frame(&f, pane);
+        let named = drawn_texts(&f)
+            .iter()
+            .filter(|(t, p)| t == "X1" && area.contains(*p))
+            .count();
+        assert_eq!(named, usize::from(pane == 0), "X1 named in plot {pane}");
         assert!(
-            drawn_texts(&f)
+            long_vertical_lines(&f, area.height() - 1.0)
                 .iter()
-                .any(|(t, p)| t == "X1" && area.contains(*p)),
-            "X1 in plot {pane}"
+                .any(|([a, b], color)| *color == x1_color
+                    && area.expand(1.0).contains(*a)
+                    && area.expand(1.0).contains(*b)),
+            "X1 line in plot {pane}"
         );
     }
     // Shift+1 over the lower plot places Y1 there.
@@ -143,7 +157,7 @@ fn x_cursors_cross_every_plot_and_y_cursors_stay_in_theirs() {
     let (upper, lower) = (frame(&f, 0), frame(&f, 1));
     let labels: Vec<Pos2> = drawn_texts(&f)
         .into_iter()
-        .filter(|(t, p)| t == "Y1" && (upper.contains(*p) || lower.contains(*p)))
+        .filter(|(t, p)| t.starts_with("Y1") && (upper.contains(*p) || lower.contains(*p)))
         .map(|(_, p)| p)
         .collect();
     assert!(
@@ -1462,4 +1476,97 @@ fn each_view_shows_the_state_of_its_own_cursors() {
     f.frames(2);
     assert!(toggled(&f, "X1"));
     assert!(!toggled(&f, "Y2"));
+}
+
+/// The long vertical lines drawn in the last frame: their ends and their color.
+fn long_vertical_lines(f: &Fixture, min_length: f32) -> Vec<([Pos2; 2], egui::Color32)> {
+    fn walk(shape: &egui::Shape, min_length: f32, out: &mut Vec<([Pos2; 2], egui::Color32)>) {
+        match shape {
+            egui::Shape::Vec(shapes) => shapes.iter().for_each(|s| walk(s, min_length, out)),
+            egui::Shape::LineSegment {
+                points: [a, b],
+                stroke,
+            } if a.x == b.x && (a.y - b.y).abs() >= min_length => {
+                out.push(([*a, *b], stroke.color));
+            }
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    for clipped in &f.harness.output().shapes {
+        walk(&clipped.shape, min_length, &mut out);
+    }
+    out
+}
+
+/// The colors of the long vertical lines drawn in the last frame.
+fn long_vertical_line_colors(f: &Fixture, min_length: f32) -> Vec<egui::Color32> {
+    long_vertical_lines(f, min_length)
+        .into_iter()
+        .map(|(_, color)| color)
+        .collect()
+}
+
+/// Spec 027, US1 scenario 6: the spectrum's cursors have the colors of the oscilloscope's.
+#[test]
+fn spectrum_cursors_have_the_colors_of_the_oscilloscope() {
+    let mut f = spectrum_of_two_tones();
+    let ctx = f.harness.ctx.clone();
+    f.app_mut().execute(&ctx, Command::Theme(ThemeChoice::Dark));
+    f.app_mut().plot.spectrum.x_cursors = [Some(1000.0), Some(5000.0)];
+    f.frames(4);
+    let colors = long_vertical_line_colors(&f, 100.0);
+    for expected in [
+        egui::Color32::from_rgb(0xf2, 0xb8, 0x24),
+        egui::Color32::from_rgb(0xcd, 0xd4, 0xd9),
+    ] {
+        assert!(colors.contains(&expected), "{expected:?} in {colors:?}");
+    }
+}
+
+/// Spec 027, US3 on the spectrum: the tab of a cursor out of view brings it back, centered.
+#[test]
+fn a_spectrum_cursor_out_of_view_is_brought_back_by_its_tab() {
+    let mut f = spectrum_of_two_tones();
+    f.app_mut().plot.spectrum.x_cursors = [Some(50_000.0), None];
+    f.frames(3);
+    f.app_mut().plot.spectrum.zoom_x(100_000.0, 300_000.0);
+    f.frames(4);
+    f.harness.get_by_label("Bring X1 into view").click();
+    f.frames(4);
+    let bounds = *f.app().plot.spectrum.transform().expect("drawn").bounds();
+    let (lo, hi) = (bounds.min()[0], bounds.max()[0]);
+    assert!(((lo + hi) / 2.0 - 50_000.0).abs() < 1000.0, "{lo}..{hi}");
+    assert!((hi - lo - 200_000.0).abs() < 1000.0, "{lo}..{hi}");
+}
+
+/// Spec 027: the spectrum's values under the pointer are in a box beside it, with each
+/// spectrum's level there.
+#[test]
+fn the_spectrum_reads_the_pointer_in_a_box_beside_it() {
+    let mut f = spectrum_of_two_tones();
+    let area = *f.app().plot.spectrum.transform().expect("drawn").frame();
+    let at = area.center() - vec2(100.0, 60.0);
+    f.harness.event(egui::Event::PointerMoved(at));
+    f.frames(3);
+    let (text, pos) = drawn_texts(&f)
+        .into_iter()
+        .find(|(t, _)| t.starts_with("x "))
+        .expect("a pointer box");
+    let lines: Vec<&str> = text.lines().collect();
+    assert!(
+        lines[0].ends_with("Hz") && lines[1].ends_with("dB"),
+        "{text}"
+    );
+    assert!(
+        lines[2..]
+            .iter()
+            .any(|l| l.starts_with("v(out)") && l.ends_with("dB")),
+        "{text}"
+    );
+    let offset = pos - at;
+    assert!(
+        (10.0..30.0).contains(&offset.x) && (10.0..30.0).contains(&offset.y),
+        "{offset:?}"
+    );
 }

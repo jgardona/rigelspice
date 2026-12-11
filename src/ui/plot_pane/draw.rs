@@ -1,19 +1,19 @@
 //! Drawing the plot: traces, axes and cursor lines.
 
-use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
 use eframe::egui::emath;
+use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
 use egui_plot::{
-    AxisHints, CoordinatesFormatter, Corner, GridMark, HPlacement, Legend, Line, Plot, PlotPoints,
-    PlotTransform, Points,
+    AxisHints, GridMark, HPlacement, Legend, Line, Plot, PlotPoints, PlotTransform, Points,
 };
-use rigelspice_core::measure::AxisScale;
+use rigelspice_core::measure::{AxisScale, XOrder, interpolate};
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::PlotData;
 use rigelspice_core::units::format_engineering;
 
 use super::axes::{AxisAssignment, PlotKey, PlotSlot, Side};
+use super::cursor_marks::{CursorMarks, YMark, paint_cursor_marks};
 use super::gestures::axis_gestures;
-use super::labels::{paint_cursor_labels, paint_cursor_lines, pointer_readout, x_label};
+use super::labels::{ReadoutRow, paint_pointer_box, pointer_readout, x_label};
 use super::log_grid::{LIMIT, log_label, log_marks};
 use super::markers::{MARKER_RADIUS, markers};
 use super::palette;
@@ -153,6 +153,8 @@ struct PaneFrame {
     stacked: bool,
     /// The lowest plot, which carries the X axis.
     lowest: bool,
+    /// The first plot of a stack, or the only plot: it names the X cursors.
+    topmost: bool,
     height: f32,
     width: f32,
 }
@@ -216,6 +218,7 @@ pub(super) fn draw_plot(
             columns,
             stacked,
             lowest,
+            topmost: k == 0,
             height: if lowest { each + axis } else { each },
             width,
         };
@@ -322,15 +325,6 @@ fn draw_pane(
     if view.capturing {
         // No pointer readout or rulers in a picture.
         plot_widget = plot_widget.show_x(false).show_y(false);
-    } else {
-        let (axes, x_unit) = (spec.axes.clone(), plot.scale.quantity.unit());
-        plot_widget = plot_widget.coordinates_formatter(
-            Corner::LeftBottom,
-            CoordinatesFormatter::new(move |point, bounds| {
-                let visible = bounds.min()[1]..=bounds.max()[1];
-                pointer_readout(point, visible, x_unit, scale, &axes)
-            }),
-        );
     }
     let right_width = y_axis_width(ui);
     plot_widget = match secondary.zip(right_label) {
@@ -443,14 +437,56 @@ fn draw_pane(
     if scale == AxisScale::Log10 {
         keep_log_range(view, &transform);
     }
-    paint_cursor_lines(
-        ui,
-        &transform,
-        cursors_x,
-        cursors_y.map(|c| c.map(|c| c.y)),
-        palette::cursor(dark_mode),
-    );
-    paint_cursor_labels(ui, &transform, cursors_x, cursors_y);
+    let marks = CursorMarks {
+        x: cursors_x,
+        // Read as the readout reads them: in the unit of the plot's left axis.
+        y: [0, 1].map(|i| {
+            cursors_y[i].map(|c| YMark {
+                level: c.y,
+                label: format!("Y{} {}", i + 1, format_engineering(c.y, c.pane.symbol())),
+            })
+        }),
+        delta_y: match cursors_y {
+            [Some(a), Some(b)] => Some(format!(
+                "ΔY {}",
+                format_engineering(b.y - a.y, a.pane.symbol())
+            )),
+            _ => None,
+        },
+        x_tabs: frame.topmost,
+        colors: palette::cursor_colors(dark_mode),
+    };
+    if let Some((lo, hi)) = paint_cursor_marks(ui, &transform, &marks, id) {
+        view.zoom_x(lo, hi);
+    }
+    if !view.capturing
+        && let (Some(point), Some(pointer)) = (pointer_coord, response.response.hover_pos())
+    {
+        let bounds = transform.bounds();
+        let visible = bounds.min()[1]..=bounds.max()[1];
+        let mut rows = pointer_readout(
+            &point,
+            visible,
+            plot.scale.quantity.unit(),
+            scale,
+            &spec.axes,
+        );
+        // Each signal of this plot at the pointer's X, as the cursor readout reads it.
+        for &i in &spec.members {
+            let t = &traces[i];
+            if t.order == XOrder::Unordered {
+                continue;
+            }
+            if let Some(value) = interpolate(&t.xs, &t.ys, point.x).filter(|v| v.is_finite()) {
+                rows.push(ReadoutRow {
+                    name: t.name.clone(),
+                    value: format_engineering(value, t.unit.symbol()),
+                    color: Some(palette::color(t.color, dark_mode)),
+                });
+            }
+        }
+        paint_pointer_box(ui, *transform.frame(), pointer, &rows);
+    }
     if response.response.double_clicked() {
         view.reset_right_views();
     }

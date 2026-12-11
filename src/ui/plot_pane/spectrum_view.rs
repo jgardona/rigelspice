@@ -40,7 +40,24 @@ pub struct SpectrumView {
     pub(super) reset: bool,
     pub(super) dragging: Option<CursorRef>,
     pub(super) last_transform: Option<PlotTransform>,
+    /// X window to apply on the next draw; taken when applied.
+    pub(super) zoom_request: Option<(f64, f64)>,
     cache: Vec<(SpectrumKey, Arc<Computed>)>,
+}
+
+impl SpectrumView {
+    /// Shows the X range from `lo` to `hi`, in plot coordinates (powers of ten on a logarithmic
+    /// axis), from the next frame on. A range that is empty or not finite is ignored.
+    pub fn zoom_x(&mut self, lo: f64, hi: f64) {
+        if lo.is_finite() && hi.is_finite() && lo < hi {
+            self.zoom_request = Some((lo, hi));
+        }
+    }
+
+    /// How the spectrum was drawn in the last frame, if it was.
+    pub fn transform(&self) -> Option<PlotTransform> {
+        self.last_transform
+    }
 }
 
 /// What the spectrum of a signal depends on.

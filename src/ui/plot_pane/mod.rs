@@ -6,6 +6,7 @@
 mod ac;
 mod axes;
 mod cursor_controls;
+mod cursor_marks;
 mod cursors;
 mod draw;
 mod export;

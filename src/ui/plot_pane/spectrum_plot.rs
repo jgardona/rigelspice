@@ -1,17 +1,14 @@
 //! Drawing the spectra and moving their cursors.
 
 use eframe::egui::{self, Color32, Id, Key, Pos2, Rect, Ui, Vec2b, vec2};
-use egui_plot::{
-    CoordinatesFormatter, Corner, Legend, Line, Plot, PlotPoint, PlotPoints, PlotTransform,
-};
-use rigelspice_core::measure::decimate;
-use rigelspice_core::signal::unit::Unit;
+use egui_plot::{Legend, Line, Plot, PlotPoint, PlotPoints, PlotTransform};
+use rigelspice_core::measure::{decimate, interpolate};
 use rigelspice_core::units::format_engineering;
 
-use super::axes::{PlotSlot, YCursor};
+use super::cursor_marks::{CursorMarks, YMark, paint_cursor_marks};
 use super::cursors::CursorRef;
 use super::draw::{pixel_columns, trace_width};
-use super::labels::{paint_cursor_labels, paint_cursor_lines};
+use super::labels::{ReadoutRow, paint_pointer_box};
 use super::log_grid::{log_label, log_marks};
 use super::palette;
 use super::spectrum_view::{SHOWN_DEPTH, Shown, SpectrumView, decibels, level_label};
@@ -69,18 +66,6 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
     if capturing {
         // No pointer readout or rulers in a picture.
         widget = widget.show_x(false).show_y(false);
-    } else {
-        widget = widget.coordinates_formatter(
-            Corner::LeftBottom,
-            CoordinatesFormatter::new(move |point, _| {
-                let f = if log { 10f64.powf(point.x) } else { point.x };
-                format!(
-                    "x  {}\ny  {}",
-                    format_engineering(f, "Hz"),
-                    decibels(point.y)
-                )
-            }),
-        );
     }
     if log {
         // The grid of the decades, as in Qucs-S (spec 026, FR-001).
@@ -123,8 +108,12 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
     let state = &mut view.spectrum;
     let width = trace_width(ui.ctx().pixels_per_point());
     let cursors_y = state.y_cursors;
+    let zoom = state.zoom_request.take();
     let response = theme::with_stock_widgets(ui, |ui| {
         widget.show(ui, move |pui| {
+            if let Some((lo, hi)) = zoom {
+                pui.set_plot_bounds_x(lo..=hi);
+            }
             if reset && left < right && top.is_finite() {
                 pui.set_plot_bounds_x(left..=right);
                 pui.set_plot_bounds_y(top - SHOWN_DEPTH..=top + 10.0);
@@ -151,25 +140,57 @@ pub(super) fn draw(ui: &mut Ui, view: &mut PlotView, shown: &[Shown], width: f32
     let pointed = super::legend_signal(response.hovered_plot_item, &names);
     let transform = response.transform;
     // Painted, not added to the plot: items would take part in its automatic bounds.
-    paint_cursor_lines(
-        ui,
-        &transform,
-        cursors_x,
-        cursors_y,
-        palette::cursor(dark_mode),
-    );
-    paint_cursor_labels(
-        ui,
-        &transform,
-        cursors_x,
-        cursors_y.map(|c| {
-            c.map(|y| YCursor {
-                y,
-                pane: Unit::Decibel,
-                slot: PlotSlot::MAIN,
+    let marks = CursorMarks {
+        x: cursors_x,
+        // In decibels, as the readout reads them.
+        y: [0, 1].map(|i| {
+            cursors_y[i].map(|y| YMark {
+                level: y,
+                label: format!("Y{} {}", i + 1, decibels(y)),
             })
         }),
-    );
+        delta_y: match cursors_y {
+            [Some(a), Some(b)] => Some(format!("ΔY {}", decibels(b - a))),
+            _ => None,
+        },
+        x_tabs: true,
+        colors: palette::cursor_colors(dark_mode),
+    };
+    if let Some(window) =
+        paint_cursor_marks(ui, &transform, &marks, Id::unique("spectrum_cursor_marks"))
+    {
+        state.zoom_request = Some(window);
+    }
+    // The values under the pointer, in a box beside it (spec 027).
+    if !capturing
+        && let (Some(point), Some(pointer)) = (response.inner, response.response.hover_pos())
+    {
+        let f = if log { 10f64.powf(point.x) } else { point.x };
+        let mut rows = vec![
+            ReadoutRow {
+                name: "x".into(),
+                value: format_engineering(f, "Hz"),
+                color: None,
+            },
+            ReadoutRow {
+                name: "y".into(),
+                value: decibels(point.y),
+                color: None,
+            },
+        ];
+        for s in shown {
+            let Ok(computed) = &s.computed else { continue };
+            let (xs, ys) = computed.points(log);
+            if let Some(level) = interpolate(xs, ys, point.x).filter(|v| v.is_finite()) {
+                rows.push(ReadoutRow {
+                    name: s.name.clone(),
+                    value: decibels(level),
+                    color: Some(palette::color(s.color, dark_mode)),
+                });
+            }
+        }
+        paint_pointer_box(ui, *transform.frame(), pointer, &rows);
+    }
     let moved = previous.is_none_or(|p| {
         p.bounds().min() != transform.bounds().min()
             || p.bounds().max() != transform.bounds().max()

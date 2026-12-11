@@ -1,15 +1,14 @@
-//! The texts drawn on and beside the plot: the X axis label, the pointer readout and the names of
-//! the cursors.
+//! The texts drawn on and beside the plot: the X axis label and the pointer readout. The cursor
+//! marks are in `cursor_marks`.
 
-use std::sync::Arc;
-
-use eframe::egui::{Align2, Color32, Galley, Pos2, Stroke, TextStyle, Ui, pos2, vec2};
-use egui_plot::{PlotPoint, PlotTransform};
+use eframe::egui::text::{LayoutJob, TextFormat};
+use eframe::egui::{Color32, Pos2, Rect, StrokeKind, TextStyle, Ui, Vec2, pos2};
+use egui_plot::PlotPoint;
 use rigelspice_core::measure::AxisScale;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity};
 use rigelspice_core::units::format_engineering;
 
-use super::axes::{AxisAssignment, YCursor};
+use super::axes::AxisAssignment;
 
 /// The label of the X axis. A DC sweep is named after `source`, what its `.dc` line sweeps,
 /// rather than after ngspice's internal name such as `v-sweep`.
@@ -50,113 +49,108 @@ fn sweep_label(plot: &PlotData, source: Option<&str>) -> Option<String> {
     Some(format!("{subject} sweep ({unit})"))
 }
 
+/// One row of the pointer box: a name, such as `x` or a signal, and its value.
+#[derive(Clone, Debug, PartialEq)]
+pub(super) struct ReadoutRow {
+    /// What the value is of.
+    pub name: String,
+    /// The value with its unit.
+    pub value: String,
+    /// The color of the name: a signal's trace color, or none for the axes.
+    pub color: Option<Color32>,
+}
+
+impl ReadoutRow {
+    fn axis(name: &str, value: String) -> Self {
+        Self {
+            name: name.to_owned(),
+            value,
+            color: None,
+        }
+    }
+}
+
 /// The values under the pointer at a plot coordinate: X, and the value on each vertical axis
-/// (spec 003, FR-011).
+/// (spec 003, FR-011). The signals' values at that X follow them in the box (spec 027).
 pub(super) fn pointer_readout(
     point: &PlotPoint,
     visible_y: std::ops::RangeInclusive<f64>,
     x_unit: &str,
     scale: AxisScale,
     axes: &AxisAssignment,
-) -> String {
-    let mut text = format!(
-        "x  {}\ny  {}",
-        format_engineering(scale.to_real(point.x), x_unit),
-        format_engineering(point.y, axes.left.symbol()),
-    );
+) -> Vec<ReadoutRow> {
+    let mut rows = vec![
+        ReadoutRow::axis("x", format_engineering(scale.to_real(point.x), x_unit)),
+        ReadoutRow::axis("y", format_engineering(point.y, axes.left.symbol())),
+    ];
     if let Some(map) = axes.map {
         let right = format_engineering(
             map.tick_value(point.y, &visible_y),
             axes.right_unit().symbol(),
         );
-        text.push_str(&format!("\ny right  {right}"));
+        rows.push(ReadoutRow::axis("y right", right));
     }
-    text
+    rows
 }
 
-/// Draws the cursor lines over the plot: a vertical line at each X position and a horizontal one at
-/// each Y position that lies inside it.
-///
-/// The lines are painted rather than added to the plot as items, because an item takes part in the
-/// automatic bounds of the plot: a vertical line would stretch the X range and a horizontal one the
-/// Y range, and a cursor placed at the edge of a signal would move the view away from it (spec
-/// 026, FR-012, research R1).
-pub(super) fn paint_cursor_lines(
-    ui: &Ui,
-    transform: &PlotTransform,
-    x_cursors: [Option<f64>; 2],
-    y_cursors: [Option<f64>; 2],
-    color: Color32,
-) {
-    let frame = *transform.frame();
-    let painter = ui.painter().with_clip_rect(frame);
-    let stroke = Stroke::new(1.0, color);
-    for x in x_cursors.into_iter().flatten() {
-        let at = transform.position_from_point_x(x);
-        if frame.x_range().contains(at) {
-            painter.vline(at, frame.y_range(), stroke);
-        }
-    }
-    for y in y_cursors.into_iter().flatten() {
-        let at = transform.position_from_point_y(y);
-        if frame.y_range().contains(at) {
-            painter.hline(frame.x_range(), at, stroke);
-        }
-    }
-}
+/// How far the pointer box keeps from the pointer.
+const BOX_OFFSET: f32 = 12.0;
+/// The room between the text of the pointer box and its border.
+const BOX_PADDING: f32 = 5.0;
 
-/// Names the cursor lines at the edges of the plot (spec 003, FR-008). The names are painted over
-/// the plot rather than added to it, so that they neither enter the legend nor change its
-/// automatic bounds.
-pub(super) fn paint_cursor_labels(
-    ui: &Ui,
-    transform: &PlotTransform,
-    x_cursors: [Option<f64>; 2],
-    y_cursors: [Option<YCursor>; 2],
-) {
-    let frame = *transform.frame();
-    let painter = ui.painter().with_clip_rect(frame);
-    let font = TextStyle::Monospace.resolve(ui.style());
-    let color = ui.visuals().strong_text_color();
-    let background = ui.visuals().extreme_bg_color.gamma_multiply(0.8);
-    let layout = |text: String| painter.layout_no_wrap(text, font.clone(), color);
-    let label = |galley: Arc<Galley>, position: Pos2, anchor: Align2| {
-        let mut rect = anchor.anchor_size(position, galley.size());
-        // A cursor at the very edge of the plot keeps its whole name visible.
-        let inward = vec2(
-            (frame.left() - rect.left()).max(0.0) - (rect.right() - frame.right()).max(0.0),
-            (frame.top() - rect.top()).max(0.0) - (rect.bottom() - frame.bottom()).max(0.0),
-        );
-        rect = rect.translate(inward);
-        painter.rect_filled(rect.expand(2.0), 2.0, background);
-        painter.galley(rect.min, galley, color);
+/// Where a pointer box of `size` goes for a pointer at `pointer`: below and to the right of it,
+/// on the other side where the plot would cut it, and never outside the plot.
+pub(super) fn pointer_box_rect(frame: Rect, pointer: Pos2, size: Vec2) -> Rect {
+    let x = if pointer.x + BOX_OFFSET + size.x <= frame.right() {
+        pointer.x + BOX_OFFSET
+    } else {
+        pointer.x - BOX_OFFSET - size.x
     };
-    // The second name of each pair is set off by the size of a name, so that close cursors stay
-    // readable.
-    for (i, x) in x_cursors.iter().enumerate() {
-        if let Some(x) = x {
-            let at = transform.position_from_point_x(*x);
-            if frame.x_range().contains(at) {
-                let name = layout(format!("X{}", i + 1));
-                let down = (name.size().y + 2.0) * i as f32;
-                label(name, pos2(at, frame.top() + 3.0 + down), Align2::CENTER_TOP);
-            }
-        }
+    let y = if pointer.y + BOX_OFFSET + size.y <= frame.bottom() {
+        pointer.y + BOX_OFFSET
+    } else {
+        pointer.y - BOX_OFFSET - size.y
+    };
+    let x = x.clamp(frame.left(), (frame.right() - size.x).max(frame.left()));
+    let y = y.clamp(frame.top(), (frame.bottom() - size.y).max(frame.top()));
+    Rect::from_min_size(pos2(x, y), size)
+}
+
+/// Paints the values under the pointer in a box beside it, over the plot (spec 027): the names in
+/// one column, a signal's in its trace color, and the values aligned in the next.
+pub(super) fn paint_pointer_box(ui: &Ui, frame: Rect, pointer: Pos2, rows: &[ReadoutRow]) {
+    if rows.is_empty() || !frame.contains(pointer) {
+        return;
     }
-    for (i, cursor) in y_cursors.iter().enumerate() {
-        if let Some(c) = cursor {
-            let at = transform.position_from_point_y(c.y);
-            if frame.y_range().contains(at) {
-                let name = layout(format!("Y{}", i + 1));
-                let across = (name.size().x + 6.0) * i as f32;
-                label(
-                    name,
-                    pos2(frame.left() + 4.0 + across, at),
-                    Align2::LEFT_CENTER,
-                );
-            }
-        }
+    let font = TextStyle::Monospace.resolve(ui.style());
+    let visuals = ui.visuals();
+    let (dim, strong) = (visuals.weak_text_color(), visuals.strong_text_color());
+    let width = rows
+        .iter()
+        .map(|r| r.name.chars().count())
+        .max()
+        .unwrap_or(0);
+    let mut job = LayoutJob::default();
+    for (i, row) in rows.iter().enumerate() {
+        let format = |color| TextFormat::simple(font.clone(), color);
+        let pad = width - row.name.chars().count();
+        let name = format!("{}{}  ", row.name, " ".repeat(pad));
+        job.append(&name, 0.0, format(row.color.unwrap_or(dim)));
+        let end = if i + 1 < rows.len() { "\n" } else { "" };
+        job.append(&format!("{}{end}", row.value), 0.0, format(strong));
     }
+    let painter = ui.painter().with_clip_rect(frame);
+    let galley = painter.layout_job(job);
+    let size = galley.size() + Vec2::splat(2.0 * BOX_PADDING);
+    let rect = pointer_box_rect(frame, pointer, size);
+    painter.rect(
+        rect,
+        3.0,
+        visuals.extreme_bg_color,
+        visuals.widgets.noninteractive.bg_stroke,
+        StrokeKind::Inside,
+    );
+    painter.galley(rect.min + Vec2::splat(BOX_PADDING), galley, strong);
 }
 
 #[cfg(test)]
@@ -206,5 +200,28 @@ mod tests {
         // A sweep of a kind that is not known keeps ngspice's name.
         let odd = swept("odd-sweep", Quantity::Other("odd".into()));
         assert_eq!(x_label(&odd, None), "odd-sweep ()");
+    }
+
+    fn plot_frame() -> Rect {
+        Rect::from_min_max(pos2(0.0, 0.0), pos2(400.0, 300.0))
+    }
+
+    #[test]
+    fn the_pointer_box_sits_below_right_of_the_pointer() {
+        let rect = pointer_box_rect(plot_frame(), pos2(100.0, 100.0), Vec2::new(80.0, 40.0));
+        assert_eq!(rect.min, pos2(112.0, 112.0));
+    }
+
+    #[test]
+    fn the_pointer_box_flips_at_the_right_and_bottom_edges() {
+        let rect = pointer_box_rect(plot_frame(), pos2(380.0, 290.0), Vec2::new(80.0, 40.0));
+        assert_eq!(rect.max, pos2(368.0, 278.0));
+    }
+
+    #[test]
+    fn the_pointer_box_stays_inside_a_small_plot() {
+        let frame = Rect::from_min_max(pos2(0.0, 0.0), pos2(100.0, 50.0));
+        let rect = pointer_box_rect(frame, pos2(50.0, 25.0), Vec2::new(80.0, 40.0));
+        assert!(frame.contains_rect(rect), "{rect:?}");
     }
 }

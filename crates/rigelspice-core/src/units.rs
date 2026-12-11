@@ -213,7 +213,9 @@ pub fn format_scientific(value: f64, unit: &str) -> String {
             mantissa.pop();
         }
     }
-    format!("{mantissa}e{exponent} {unit}").trim_end().to_owned()
+    format!("{mantissa}e{exponent} {unit}")
+        .trim_end()
+        .to_owned()
 }
 
 fn round_significant(value: f64, digits: i32) -> f64 {

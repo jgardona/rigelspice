@@ -1,5 +1,9 @@
 # Contract: Trace Colors
 
+> **Superseded in part (spec 027)**: dark slots 2 and 6 and light slot 2 now have the colors in
+> `specs/027-rspice-cursor-style/contracts/trace-colors.md`, so that no trace reads as a cursor.
+
+
 ## Palettes
 
 Chosen by the theme in use. Measurements are in [research.md](../research.md) R6.

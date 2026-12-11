@@ -21,7 +21,28 @@ moving away. A cursor that you drag past the plot stops at its edge. Zoom, pan a
 are the only things that change the view. Each Y cursor belongs to the plot in which it was placed,
 and is read on the axes of that plot; it is removed when that plot goes away.
 
-![Two X cursors and one Y cursor on a plot, with the readout of their values and differences](images/cursors.png)
+### How the cursors look
+
+Each pair of cursors has two colors, so you can tell the two apart at a glance: **X1** and **Y1**
+are amber (gold in the light theme), **X2** and **Y2** light grey (slate in the light theme). No
+signal is drawn in a color close to these, so a cursor never looks like a waveform. Cursor lines
+are one screen pixel wide, so they stay sharp at any display scaling.
+
+- An X cursor is named by a small tab of its color on the top edge of the plot, over its line.
+  When X1 and X2 are so close that their tabs would overlap, the tab of X2 drops one row. With
+  stacked plots, only the top plot carries the tabs; the lines cross every plot.
+- A Y cursor shows its name and its level in its own color at the left edge, for example
+  `Y1 500 mV`, read in the same unit as in the readout.
+- When both Y cursors are on the same plot, a dimension mark at the right edge spans them and
+  gives **ΔY**, their difference.
+
+![Two X cursors with their tabs on the top edge, two Y cursors with their levels at the left edge and the ΔY mark at the right edge, beside the readout of their values and differences](images/cursors.png)
+
+When you zoom so that an X cursor is outside the view, a tab with an arrow shows where it went:
+`‹X1` in the top left corner if it is before the view, `X2›` in the top right corner if it is
+after it. Click the tab to center the view on that cursor; the zoom stays the same.
+
+![A zoomed plot whose X2 cursor is after the view, shown by the tab X2› in the top right corner](images/cursor-off-view.png)
 
 The readout lists:
 

@@ -506,3 +506,40 @@ fn stacked_plots_with_two_axes_keep_60_fps_while_a_cursor_is_dragged() {
     };
     assert_60_fps("hovering stacked plots", times);
 }
+
+/// Spec 027, constitution Principle X: with all four cursors placed and one of them outside the
+/// view, so that every kind of cursor mark is painted, dragging a cursor and zooming keep 60
+/// frames per second. The content is that of `a_linear_ac_plot_keeps_60_fps`, which meets the
+/// frame time; the million-sample plot still has the 100 ms limit recorded in the constitution.
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test plot_perf"
+)]
+fn cursor_marks_keep_60_fps() {
+    let mut f = showing_low_passes(4, 100_000);
+    f.app_mut().plot.set_ac_mode(AcMode::LinearPhase);
+    f.frames(6);
+    let bounds = *f.app().plot.transform().expect("plot drawn").bounds();
+    let (low, high) = (bounds.min()[1], bounds.max()[1]);
+    let view = &mut f.app_mut().plot;
+    view.place_x(0, 3.0);
+    view.place_x(1, 6.5);
+    view.place_y(0, low + 0.3 * (high - low));
+    view.place_y(1, low + 0.7 * (high - low));
+    // X2 lies after the view: its tab is drawn in the top right corner.
+    view.zoom_x(1.0, 5.0);
+    f.frames(6);
+    assert!(f.harness.query_by_label("Bring X2 into view").is_some());
+    let area = *f.app().plot.transform().expect("plot drawn").frame();
+
+    let transform = f.app().plot.transform().expect("plot drawn");
+    let from = pos2(transform.position_from_point_x(3.0), area.center().y);
+    let dragging = drag_times(&mut f, from, vec2(6.0, 0.0));
+    let moved = f.app().plot.x_cursors[0].as_ref().expect("placed").x;
+    assert!(moved > 3.0, "the cursor was dragged");
+    assert_60_fps("dragging a cursor with all marks", dragging);
+
+    let zooming = scroll(&mut f, area.center() + vec2(-40.0, 30.0));
+    assert_60_fps("zooming with all marks", zooming);
+}

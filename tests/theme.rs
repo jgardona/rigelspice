@@ -309,15 +309,15 @@ fn the_names_of_close_cursors_do_not_overlap() {
     let at = |name: &str| {
         drawn_texts(&f)
             .into_iter()
-            .find(|(text, pos)| text == name && frame.contains(*pos))
+            .find(|(text, pos)| {
+                (text == name || text.starts_with(&format!("{name} "))) && frame.contains(*pos)
+            })
             .unwrap_or_else(|| panic!("{name} is not drawn on the plot"))
             .1
     };
-    let height = f
-        .harness
-        .ctx
-        .fonts_mut(|fonts| fonts.row_height(&FontId::new(15.0, FontFamily::Monospace)));
-    assert!(at("X2").y - at("X1").y >= height);
+    // The tab of X2 goes one tab, 13 points, below that of X1 (spec 027, research R5); a Y
+    // label carries its level after its name.
+    assert!(at("X2").y - at("X1").y >= 13.0);
     assert!(at("Y2").x - at("Y1").x >= 20.0);
 }
 

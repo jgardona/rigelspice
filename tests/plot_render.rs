@@ -395,3 +395,65 @@ fn cursor_lines_stand_out_in_both_themes() {
         }
     }
 }
+
+/// The light of a pixel, 0 to 255, weighted as the eye sees it.
+fn light([r, g, b, _]: [u8; 4]) -> f32 {
+    0.2126 * f32::from(r) + 0.7152 * f32::from(g) + 0.0722 * f32::from(b)
+}
+
+/// Spec 027, FR-004 and US1 scenario 4: a cursor line is one device pixel at any scale, so
+/// that it is crisp rather than spread over two dimmer columns.
+#[test]
+fn a_cursor_line_is_one_device_pixel_wide() {
+    let n = 1001;
+    let xs: Vec<f64> = (0..n).map(|i| f64::from(i) * 1e-6).collect();
+    // A ramp: at the cursor it is in the middle of the plot, far from the row looked at.
+    let ys: Vec<f64> = xs.iter().map(|x| x / 1e-3 * 2.0 - 1.0).collect();
+    for pixels_per_point in [1.0, 1.5, 2.0] {
+        let results = ResultSet {
+            plots: vec![PlotData {
+                name: "Transient Analysis".into(),
+                analysis: AnalysisKind::Transient,
+                scale: Vector {
+                    name: "time".into(),
+                    quantity: Quantity::Time,
+                    data: VectorData::Real(xs.clone()),
+                },
+                vectors: vec![Vector {
+                    name: "v(ramp)".into(),
+                    quantity: Quantity::Voltage,
+                    data: VectorData::Real(ys.clone()),
+                }],
+            }],
+        };
+        let mut view = PlotView::default();
+        view.on_new_results(&results);
+        // Off any round value, so that no grid line lies beside it.
+        view.place_x(0, 0.437_3e-3);
+        let mut harness = Harness::builder()
+            .with_size(vec2(1200.0, 420.0))
+            .with_pixels_per_point(pixels_per_point)
+            .wgpu()
+            .build_ui_state(
+                |ui: &mut egui::Ui, (results, view): &mut (ResultSet, PlotView)| {
+                    ui.ctx().set_theme(Theme::Dark);
+                    plot_pane::show(ui, Some(results), view);
+                },
+                (results, view),
+            );
+        harness.run_steps(4);
+        let image = harness.render().expect("offscreen rendering");
+        let transform = harness.state().1.transform().expect("plot drawn");
+        let frame = *transform.frame();
+        let at = transform.position_from_point_x(0.437_3e-3) * pixels_per_point;
+        // A quarter down from the top, below the tab and away from the ramp.
+        let row = ((frame.top() + frame.height() * 0.25) * pixels_per_point) as u32;
+        let columns: Vec<(u32, f32)> = (at as u32 - 6..=at as u32 + 6)
+            .map(|x| (x, light(image.get_pixel(x, row).0)))
+            .collect();
+        let lit: Vec<&(u32, f32)> = columns.iter().filter(|(_, l)| *l > 110.0).collect();
+        assert_eq!(lit.len(), 1, "{pixels_per_point}: {columns:?}");
+        // The whole line in that one column: amber at full strength is about 186.
+        assert!(lit[0].1 > 160.0, "{pixels_per_point}: {columns:?}");
+    }
+}

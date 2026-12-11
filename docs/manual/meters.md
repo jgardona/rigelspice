@@ -3,7 +3,8 @@
 [← Table of contents](README.md)
 
 The **Voltmeter** and the **Ammeter** are instruments that you place on the drawing and wire like
-any part. They are saved with the circuit.
+any part. They are saved with the circuit. To look at a net or a part without placing anything,
+[probe](probes.md) it with a click.
 
 ![A voltage divider after an operating point: an ammeter in series shows its current and a voltmeter across a resistor shows its voltage, both in bold](images/meter-values.png)
 

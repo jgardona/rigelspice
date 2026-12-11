@@ -3,7 +3,8 @@
 use eframe::egui::emath;
 use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
 use egui_plot::{
-    AxisHints, GridMark, HPlacement, Legend, Line, Plot, PlotPoints, PlotTransform, Points,
+    AxisHints, GridMark, HPlacement, Legend, Line, Plot, PlotPoint, PlotPoints, PlotTransform,
+    Points,
 };
 use rigelspice_core::measure::{AxisScale, XOrder, interpolate};
 use rigelspice_core::signal::unit::Unit;
@@ -388,6 +389,9 @@ fn draw_pane(
     let (fit, zoom, y) = (frame.reset || frame.refit_y, frame.zoom, frame.y);
     let response = theme::with_stock_widgets(ui, |ui| {
         plot_widget.show(ui, move |pui| {
+            // The trace nearest to the pointer, for the drawing to show where it is.
+            let mut nearest = super::hover::Nearest::default();
+            let pointed = pui.pointer_coordinate().zip(pointer);
             if fit {
                 pui.set_auto_bounds(true);
             }
@@ -398,6 +402,14 @@ fn draw_pane(
                 pui.set_plot_bounds_y(lo..=hi);
             }
             for (name, lines, marked, color) in plotted {
+                if let Some((at, pointer)) = pointed
+                    && let Some(y) = super::hover::y_at(&lines, at.x)
+                {
+                    let on_screen = pui
+                        .transform()
+                        .position_from_point(&PlotPoint::new(at.x, y));
+                    nearest.offer(&name, (on_screen.y - pointer.y).abs());
+                }
                 // One line per run, all under the same name and so one legend entry.
                 let highlighted = super::shows_any(&name, &emphasized);
                 for points in lines {
@@ -426,13 +438,19 @@ fn draw_pane(
                     );
                 }
             }
-            (pui.pointer_coordinate(), pui.plot_bounds())
+            (pui.pointer_coordinate(), pui.plot_bounds(), nearest.name())
         })
     });
     if let Some(signal) = super::legend_signal(response.hovered_plot_item, &names) {
         view.legend_hover = Some(signal);
     }
-    let (pointer_coord, _) = response.inner;
+    let (pointer_coord, _, on_trace) = response.inner;
+    // A trace under the pointer is pointed at as its legend entry is.
+    if view.legend_hover.is_none()
+        && let Some(name) = on_trace
+    {
+        view.legend_hover = Some(super::signal_of_trace(&name).to_owned());
+    }
     let transform = response.transform;
     if scale == AxisScale::Log10 {
         keep_log_range(view, &transform);

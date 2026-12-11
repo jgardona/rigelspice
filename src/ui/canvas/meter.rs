@@ -21,6 +21,15 @@ pub struct Glow {
     pub wires: Vec<(GridPoint, GridPoint)>,
 }
 
+/// The wires of a net that a probe makes stand out (spec 028).
+#[derive(Clone, Debug, PartialEq)]
+pub struct NetGlow {
+    /// The color of its trace, or a neutral one when the trace is not displayed.
+    pub color: Color32,
+    /// The wire segments of the net.
+    pub wires: Vec<(GridPoint, GridPoint)>,
+}
+
 /// What the meters show, set by the application before every frame.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct MeterOverlay {
@@ -28,6 +37,8 @@ pub struct MeterOverlay {
     pub values: Vec<(ComponentId, String)>,
     /// The meters that stand out.
     pub glows: Vec<Glow>,
+    /// The nets that a probe makes stand out.
+    pub net_glows: Vec<NetGlow>,
 }
 
 impl MeterOverlay {
@@ -55,9 +66,11 @@ const REFERENCE_ZOOM: f32 = 12.0;
 /// Draws the glow under the wires.
 pub(super) fn draw_glows(painter: &Painter, view: View, canvas: Rect, overlay: &MeterOverlay) {
     let k = (view.zoom / REFERENCE_ZOOM).clamp(0.6, 4.0);
-    for glow in &overlay.glows {
-        let stroke = Stroke::new(5.0 * k, glow.color.gamma_multiply(0.45));
-        for &(a, b) in &glow.wires {
+    let meters = overlay.glows.iter().map(|g| (g.color, &g.wires));
+    let nets = overlay.net_glows.iter().map(|g| (g.color, &g.wires));
+    for (color, wires) in meters.chain(nets) {
+        let stroke = Stroke::new(5.0 * k, color.gamma_multiply(0.45));
+        for &(a, b) in wires {
             let line = [
                 view.point_to_screen(canvas, a),
                 view.point_to_screen(canvas, b),

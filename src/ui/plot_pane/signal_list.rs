@@ -197,10 +197,12 @@ fn actions(ui: &mut Ui, view: &mut PlotView, groups: &[(SignalGroup, Vec<&Signal
             // In the order of the list, which is the order in which they take their colors.
             let listed = groups.iter().flat_map(|(_, found)| found);
             view.selected.show_all(listed.map(|e| e.name.clone()));
+            view.hand_edits += 1;
             view.reset = true;
         }
         let hide = ui.add_enabled(!view.selected.is_empty(), Button::new("Hide all"));
         if hide.clicked() {
+            view.hand_edits += 1;
             view.selected.clear();
             view.reset = true;
         }
@@ -277,6 +279,7 @@ fn signal_row(
             }
         }
         if check.changed() {
+            view.hand_edits += 1;
             if on {
                 view.selected.show(entry.name.clone());
             } else {
@@ -285,6 +288,7 @@ fn signal_row(
             view.reset = true;
         }
         if alone.clicked() {
+            view.hand_edits += 1;
             view.selected.only(entry.name.clone());
             view.reset = true;
         }

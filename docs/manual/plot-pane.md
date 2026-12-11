@@ -15,6 +15,11 @@ its inner edge to resize it. RigelSpice remembers these choices.
 If the run had several analyses, the first list of the header chooses which result to show. An
 operating point (`.op`) is shown as a table of values.
 
+### Finding a signal on the drawing
+
+Pointing at a signal, in the list, the legend or the plot, shows where it is on the drawing, and a
+click on a wire or a part of the drawing shows its signal here: see [Probing](probes.md).
+
 ## Choosing signals
 
 The **Signals** button says how many signals are shown out of those available. It opens a list:

@@ -1513,6 +1513,67 @@ fn meter_scenes() {
     capture(&mut f, "meter-selected", &["v(vm1)"], Region::Window);
 }
 
+// ---------------------------------------------------------------- probe scenes (spec 028)
+
+/// A source feeding two resistors, with the net between the resistors labeled `out` and the
+/// net after the source labeled `in`, and no meters.
+fn labeled_divider(analysis: &str, source: ComponentKind) -> Schematic {
+    let mut s = Schematic::new("probes");
+    let place = |s: &mut Schematic, kind, x, y, o| {
+        place_component(s, kind, GridPoint::new(x, y), o);
+    };
+    let wire = |s: &mut Schematic, points: &[(i32, i32)]| {
+        let points: Vec<GridPoint> = points.iter().map(|&(x, y)| GridPoint::new(x, y)).collect();
+        add_wire(s, &points).expect("wire");
+    };
+    let across = Orientation::default();
+    place(&mut s, source, 0, 10, across);
+    place(&mut s, ComponentKind::Resistor, 16, 8, examples::upright());
+    place(&mut s, ComponentKind::Resistor, 16, 14, examples::upright());
+    place(&mut s, ComponentKind::Ground, 16, 18, across);
+    wire(&mut s, &[(0, 8), (0, 2), (16, 2), (16, 6)]);
+    wire(&mut s, &[(16, 10), (16, 12)]);
+    wire(&mut s, &[(0, 12), (0, 17), (16, 17)]);
+    wire(&mut s, &[(16, 16), (16, 18)]);
+    add_label(
+        &mut s,
+        GridPoint::new(8, 2),
+        NodeName::new("in").expect("a name"),
+    );
+    add_label(
+        &mut s,
+        GridPoint::new(16, 11),
+        NodeName::new("out").expect("a name"),
+    );
+    add_text_block(&mut s, GridPoint::new(2, 21), analysis, TextOrigin::User);
+    s
+}
+
+#[test]
+fn probe_scenes() {
+    let scene = |analysis: &str, source| {
+        let mut f = app_sized(
+            HEIGHT,
+            Settings {
+                plot_size: 260.0,
+                ..common::settings()
+            },
+        );
+        show(&mut f, labeled_divider(analysis, source));
+        simulate(&mut f);
+        f.app_mut().canvas.fit_request = true;
+        settle(&mut f);
+        f
+    };
+    let mut f = scene(".tran 10u 3m", ComponentKind::AcVoltageSource);
+    f.app_mut().plot.selected.clear();
+    f.frames(2);
+    let pos = f.grid_to_screen(GridPoint::new(12, 2));
+    f.click_at(pos);
+    assert!(f.app().plot.selected.contains("v(in)"));
+    capture(&mut f, "probe-net", &["v(in)"], Region::Window);
+}
+
 /// The position of the first component of this kind.
 fn first_of(f: &Fixture, kind: ComponentKind) -> GridPoint {
     f.app()

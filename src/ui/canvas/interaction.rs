@@ -174,6 +174,18 @@ pub struct CanvasOutput {
     /// A click of the Select tool or `Esc`: the meter clicked, or `None` for anything else.
     /// Drags, `Shift`+clicks, and clicks of other tools are not reported.
     pub meter_click: Option<Option<ComponentId>>,
+    /// The same click or `Esc` for the probe (spec 028): the wire or the part clicked, or `None`
+    /// for anything else, which includes a meter.
+    pub probe_click: Option<Option<ProbeHit>>,
+}
+
+/// What a click of the Select tool can probe.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ProbeHit {
+    /// The net of this wire.
+    Wire(WireId),
+    /// The current of this part, which is not a meter.
+    Part(ComponentId),
 }
 
 impl CanvasState {
@@ -538,6 +550,7 @@ pub fn show(
         });
         if esc {
             out.meter_click = Some(None);
+            out.probe_click = Some(None);
             state.cancel_tool(doc);
         }
         if w {
@@ -592,6 +605,11 @@ pub fn show(
             _ => None,
         };
         out.meter_click = Some(meter);
+        out.probe_click = Some(match hit {
+            Some(Item::Wire(id)) => Some(ProbeHit::Wire(id)),
+            Some(Item::Component(id)) if meter.is_none() => Some(ProbeHit::Part(id)),
+            _ => None,
+        });
     }
     let grid_of = |p: Pos2, view: &View| view.screen_to_grid_snapped(rect, p);
     let tool = state.tool.0.clone();

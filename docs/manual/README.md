@@ -40,6 +40,7 @@ measure.
 - [Simulation](simulation.md): running, checks, netlist, the bottom panel and the output log
 - [The plot pane](plot-pane.md): choosing signals, zooming and arranging plots
 - [Voltmeter and ammeter](meters.md): measure a voltage or a current on the drawing
+- [Probing a net or a part](probes.md): click a wire or a part to see its signal, and an operating point on the drawing
 - [Cursors and measurements](measurements.md)
 - [Math signals and spectrum](math-and-spectrum.md)
 - [Export](export.md): data and images

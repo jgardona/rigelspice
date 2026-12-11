@@ -10,6 +10,8 @@ use crate::netlist::Netlist;
 use crate::netlist::reader::{Line, read};
 use crate::sim::{Quantity, ResultSet, Vector};
 
+pub use super::stash::Stash;
+
 use super::math::normalized;
 
 /// What one netlist says about its unlabeled nodes and subcircuits. The default value hides
@@ -133,7 +135,14 @@ impl UnlabeledNodes {
     /// names. The scale of a plot always stays. An operating point shows its scale as a signal,
     /// so when that is not offered its name is returned too, for the table to leave it out.
     pub fn remove_from(&self, results: &mut ResultSet) -> HiddenSignals {
+        self.split_from(results).0
+    }
+
+    /// Does what [`Self::remove_from`] does, and also returns what it took out, so that a signal
+    /// can be brought back for as long as it is wanted (spec 028).
+    pub fn split_from(&self, results: &mut ResultSet) -> (HiddenSignals, Stash) {
         let mut hidden = HiddenSignals::default();
+        let mut plots = Vec::new();
         for plot in &mut results.plots {
             if plot.is_operating_point()
                 && let Some(reason) = self.reason(&plot.scale)
@@ -144,12 +153,13 @@ impl UnlabeledNodes {
                 .into_iter()
                 .partition(|vector| self.contains(vector));
             plot.vectors = kept;
-            for vector in gone {
-                let reason = self.reason(&vector).unwrap_or(Reason::Inside);
+            for vector in &gone {
+                let reason = self.reason(vector).unwrap_or(Reason::Inside);
                 hidden.reasons.insert(normalized(&vector.name), reason);
             }
+            plots.push(gone);
         }
-        hidden
+        (hidden, Stash::new(plots))
     }
 }
 
@@ -410,5 +420,38 @@ mod tests {
             plots: vec![plot(AnalysisKind::DcSweep)],
         };
         assert!(!rules.remove_from(&mut sweep).contains("v(x1.k)"));
+    }
+
+    #[test]
+    fn split_from_keeps_what_it_takes_out_apart_and_removes_the_same_as_remove_from() {
+        let rules = nodes("", &["n001"], &["out"]);
+        let plot = || PlotData {
+            name: "p".into(),
+            analysis: AnalysisKind::Transient,
+            scale: vector("time", Quantity::Time),
+            vectors: vec![
+                voltage("v(out)"),
+                voltage("v(n001)"),
+                vector("i(v1)", Quantity::Current),
+            ],
+        };
+        let mut a = ResultSet {
+            plots: vec![plot()],
+        };
+        let mut b = a.clone();
+        let (hidden, stash) = rules.split_from(&mut a);
+        assert_eq!(rules.remove_from(&mut b), hidden);
+        assert_eq!(a, b, "the results left are the same");
+        assert!(
+            stash.find(0, "V(N001)").is_some(),
+            "found whatever the case"
+        );
+        assert!(
+            stash.find(0, "v(out)").is_none(),
+            "what stayed is not in it"
+        );
+        assert!(stash.find(1, "v(n001)").is_none(), "no such plot");
+        assert!(!stash.is_empty());
+        assert!(Stash::default().is_empty());
     }
 }

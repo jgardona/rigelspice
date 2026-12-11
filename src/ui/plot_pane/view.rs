@@ -125,6 +125,9 @@ pub struct PlotView {
     pub legend_hover: Option<String>,
     /// The signals of the meters, which are displayed only when the user asks (spec 018).
     pub meter_signals: Vec<String>,
+    /// How many times the user changed the displayed signals in the signal list. A probe reads
+    /// it to tell a trace it added from one the user chose (spec 028).
+    pub hand_edits: u64,
     /// The signal whose row of the signal list the pointer is over; the application reads it
     /// every frame, to show where that signal sits on the drawing (spec 015).
     pub list_hover: Option<String>,
@@ -194,6 +197,7 @@ impl Default for PlotView {
             emphasized: Vec::new(),
             legend_hover: None,
             meter_signals: Vec::new(),
+            hand_edits: 0,
             list_hover: None,
             sweep_sources: Vec::new(),
             layout: Layout::default(),

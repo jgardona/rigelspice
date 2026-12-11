@@ -34,6 +34,23 @@ pub(super) struct Meters {
     open: HashSet<ComponentId>,
 }
 
+impl Meters {
+    /// The names of the signals of the meters.
+    pub(super) fn signal_names(&self) -> impl Iterator<Item = &str> {
+        self.signals.iter().map(|(_, s)| s.as_str())
+    }
+
+    /// Whether the drawing still gives the netlist of the results.
+    pub(super) fn is_current(&self) -> bool {
+        self.current
+    }
+
+    /// Makes the next synchronization find everything about the drawing again.
+    pub(super) fn forget_drawing(&mut self) {
+        self.seen = None;
+    }
+}
+
 /// The name of the signal of a meter, as `v(vm1)` or `i(am1)`; `None` for another component.
 fn signal_of(c: &Component) -> Option<String> {
     let letter = match c.kind() {
@@ -77,12 +94,14 @@ impl RigelApp {
 
     /// Notes which netlist gave the results that are now shown.
     pub(super) fn meters_after_run(&mut self) {
+        self.release_probe();
         self.meters.result_netlist.clone_from(&self.run_netlist);
         self.meters.seen = None;
     }
 
     /// Forgets everything about the meters, as when another circuit is opened.
     pub(super) fn clear_meters(&mut self) {
+        self.release_probe();
         for (_, signal) in std::mem::take(&mut self.meters).signals {
             self.plot.selected.hide(&signal);
         }
@@ -90,7 +109,7 @@ impl RigelApp {
 
     /// Brings what is known about the meters up to date with the drawing and the signal list.
     /// Cheap while the drawing does not change.
-    fn sync_meters(&mut self) {
+    pub(super) fn sync_meters(&mut self) {
         let schematic = &self.doc.schematic;
         if self.meters.seen.as_ref() != Some(schematic) {
             let signals: Vec<(ComponentId, String)> = schematic
@@ -108,35 +127,34 @@ impl RigelApp {
             }
             self.meters.wires.clear();
             self.meters.open.clear();
-            if !signals.is_empty() {
-                let conn = Connectivity::build(schematic, &text_tokens(schematic));
-                for (id, _) in &signals {
-                    let Some(meter) = schematic.component(*id) else {
+            let conn = Connectivity::build(schematic, &text_tokens(schematic));
+            for (id, _) in &signals {
+                let Some(meter) = schematic.component(*id) else {
+                    continue;
+                };
+                let mut points = HashSet::new();
+                for pin in meter.terminal_points() {
+                    let Some(net) = conn.net_of_point(pin).map(|i| &conn.nets[i]) else {
+                        self.meters.open.insert(*id);
                         continue;
                     };
-                    let mut points = HashSet::new();
-                    for pin in meter.terminal_points() {
-                        let Some(net) = conn.net_of_point(pin).map(|i| &conn.nets[i]) else {
-                            self.meters.open.insert(*id);
-                            continue;
-                        };
-                        if net.generated && !net.is_ground && net.terminals.len() < 2 {
-                            self.meters.open.insert(*id);
-                        }
-                        points.extend(net.points.iter().copied());
+                    if net.generated && !net.is_ground && net.terminals.len() < 2 {
+                        self.meters.open.insert(*id);
                     }
-                    let wires = schematic
-                        .wires
-                        .iter()
-                        .flat_map(|w| w.segments())
-                        .filter(|s| points.contains(&s.a()) && points.contains(&s.b()))
-                        .map(|s| (s.a(), s.b()))
-                        .collect();
-                    self.meters.wires.insert(*id, wires);
+                    points.extend(net.points.iter().copied());
                 }
+                let wires = schematic
+                    .wires
+                    .iter()
+                    .flat_map(|w| w.segments())
+                    .filter(|s| points.contains(&s.a()) && points.contains(&s.b()))
+                    .map(|s| (s.a(), s.b()))
+                    .collect();
+                self.meters.wires.insert(*id, wires);
             }
-            self.meters.current = !signals.is_empty()
-                && generate(schematic).is_ok_and(|n| n.text() == self.meters.result_netlist);
+            self.probes.refresh(schematic, &conn);
+            self.meters.current =
+                generate(schematic).is_ok_and(|n| n.text() == self.meters.result_netlist);
             self.meters.signals = signals;
             self.meters.seen = Some(schematic.clone());
         }
@@ -187,6 +205,10 @@ impl RigelApp {
                     overlay.values.push((*id, value));
                 }
             }
+        }
+        self.update_hover(dark_mode, &pointed, &mut overlay);
+        if let Some(signal) = self.update_probe(dark_mode, &mut overlay) {
+            emphasized.push(signal);
         }
         self.canvas.meters = overlay;
         let changed = self.plot.emphasized != emphasized;

@@ -40,10 +40,12 @@ use crate::ui::{component_bar, dock, theme};
 mod export;
 pub mod library;
 mod meters;
+mod probes;
 
 use export::ImageExport;
 use library::LibraryHandle;
 use meters::Meters;
+use probes::Probes;
 
 /// State of the last simulation, shown in the status bar.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -115,6 +117,8 @@ pub struct RigelApp {
     run_unlabeled: UnlabeledNodes,
     /// The meters of the open circuit.
     meters: Meters,
+    /// The probe of a net or a part (spec 028).
+    probes: Probes,
     /// The meters of the netlist of the running or last simulation.
     run_meters: Vec<MeterReading>,
     /// The image export under way, and where the picture of the screen arrives.
@@ -162,6 +166,7 @@ impl RigelApp {
             run_netlist: String::new(),
             run_unlabeled: UnlabeledNodes::default(),
             meters: Meters::default(),
+            probes: Probes::default(),
             run_meters: Vec::new(),
             image_export: None,
             screenshot: Arc::default(),
@@ -353,6 +358,10 @@ impl RigelApp {
             self.handle_meter_click(clicked);
             ctx.request_repaint();
         }
+        if let Some(hit) = out.probe_click {
+            self.handle_probe_click(hit);
+            ctx.request_repaint();
+        }
         if let Some(id) = out.open_params {
             self.select_meter(id);
             let folder = self.doc.path().and_then(Path::parent);
@@ -480,7 +489,8 @@ impl RigelApp {
                 if let Some(results) = results.as_deref_mut() {
                     results.name_readings(&self.run_meters);
                 }
-                let hidden = results.map(|r| self.run_unlabeled.remove_from(r));
+                let (hidden, stash) = results.map(|r| self.run_unlabeled.split_from(r)).unzip();
+                self.probes.set_stash(stash.unwrap_or_default());
                 if let Some(results) = &out.results {
                     self.plot.meter_signals = self.meter_signals();
                     self.plot.on_new_results(results);

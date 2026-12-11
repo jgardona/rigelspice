@@ -11,6 +11,7 @@ mod cursors;
 mod draw;
 mod export;
 mod gestures;
+mod hover;
 mod labels;
 mod log_grid;
 mod markers;

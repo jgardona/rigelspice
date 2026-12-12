@@ -325,6 +325,17 @@ impl PlotView {
         self.y_request = None;
     }
 
+    /// How many times new results have come; a cache of something built from them is stale when
+    /// this changes.
+    pub fn generation(&self) -> u64 {
+        self.generation
+    }
+
+    /// The signals that are taken out of the results and not offered.
+    pub fn hidden(&self) -> &HiddenSignals {
+        &self.hidden
+    }
+
     /// Tells which signals were taken out of the results, so that math can say why it refuses
     /// them and the operating-point table leaves them out. Call after
     /// [`PlotView::on_new_results`].

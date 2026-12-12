@@ -8,7 +8,7 @@
 
 **Input**: User description: "Bring the cross-probe idea of RSpice to RigelSpice: click a wire or a part on the schematic and see its signal in the plot, without placing a meter. When an operating point is run, show its values on the drawing and stop the plot pane from keeping a large empty area for a table." Design notes are in [plan.md](plan.md).
 
-> **Operating point**: Removed on 2026-12-11 at the maintainer's request: the operating-point work (values on the drawing, the plot pane that fits a table, the new table with sections, filter, order, a click on a row, nets with no label, the change since the previous run and the parameters of devices). It did not do what was wanted, which is the table of RSpice with its comparison against a baseline run chosen by the reader. A copy of that work is kept in `git stash` ("backup antes de remover a feature de operating point").
+> **Operating point**: Removed on 2026-12-11 at the maintainer's request: the operating-point work (values on the drawing, the plot pane that fits a table, the new table with sections, filter, order, a click on a row, nets with no label, the change since the previous run and the parameters of devices). It did not do what was wanted, which is the table of RSpice with its comparison against a baseline run chosen by the reader. The copy that was kept in `git stash` was discarded on 2026-12-11; spec 029 replaces this work.
 
 **RSpice is used only for implementation ideas** (maintainer decision of 2026-12-11; its license forbids derivative works). Nothing of its code, comments or text is copied.
 

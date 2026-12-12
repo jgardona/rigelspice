@@ -107,7 +107,8 @@ fn x_cursors_show_delta_readouts() {
 
 #[test]
 fn operating_point_is_a_table() {
-    let mut f = fixture();
+    // The table is the Operating Point tab of the bottom panel (spec 029).
+    let mut f = common::fixture_with_bottom_panel();
     let op = ResultSet {
         plots: vec![PlotData {
             name: "Operating Point".into(),
@@ -129,10 +130,10 @@ fn operating_point_is_a_table() {
     assert!(f.harness.query_by_label("X1").is_some());
     simulate(&mut f, op);
     assert!(
-        f.harness.query_by_label("2 V").is_some(),
+        f.harness.query_by_label("v(in) 2.000 V").is_some(),
         "first vector (scale) is listed"
     );
-    assert!(f.harness.query_by_label("-2 mA").is_some());
+    assert!(f.harness.query_by_label("i(v1) -2.000 mA").is_some());
     assert!(
         f.harness.query_by_label("X1").is_none(),
         "no cursor buttons on a table"

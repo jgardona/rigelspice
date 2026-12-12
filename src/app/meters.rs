@@ -77,6 +77,16 @@ fn value_of(results: &ResultSet, plot: usize, signal: &str, unit: &str) -> Optio
 }
 
 impl RigelApp {
+    /// The netlist that gave the shown results.
+    pub(super) fn meters_result_netlist(&self) -> String {
+        self.meters.result_netlist.clone()
+    }
+
+    /// Whether the drawing still gives the netlist of the shown results.
+    pub(super) fn meters_are_current(&self) -> bool {
+        self.meters.is_current()
+    }
+
     /// The selected meter.
     pub fn active_meter(&self) -> Option<ComponentId> {
         self.meters.active
@@ -174,10 +184,15 @@ impl RigelApp {
     /// glowing wires of the meters. Returns whether the traces that stand out changed.
     pub(super) fn update_meters(&mut self, dark_mode: bool) -> bool {
         self.sync_meters();
-        let pointed: Vec<String> = [self.plot.list_hover.take(), self.plot.legend_hover.take()]
-            .into_iter()
-            .flatten()
-            .collect();
+        // The picked row of the operating-point table stands out as a signal that is pointed at.
+        let pointed: Vec<String> = [
+            self.plot.list_hover.take(),
+            self.plot.legend_hover.take(),
+            self.op_pin.clone(),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
         let mut emphasized = pointed.clone();
         let mut overlay = MeterOverlay::default();
         for (id, signal) in &self.meters.signals {

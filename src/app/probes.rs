@@ -364,6 +364,14 @@ impl RigelApp {
         }
     }
 
+    /// Whether the signal has a place on the drawing: a meter's, a net's or a part's.
+    pub(super) fn signal_has_place(&self, signal: &str) -> bool {
+        self.meters
+            .signal_names()
+            .any(|m| m.eq_ignore_ascii_case(signal))
+            || self.target_of_signal(signal).is_some()
+    }
+
     /// What a signal is on the drawing: a net for `v(name)`, a part for
     /// `i(designator)`.
     fn target_of_signal(&self, signal: &str) -> Option<Active> {

@@ -1574,6 +1574,37 @@ fn probe_scenes() {
     capture(&mut f, "probe-net", &["v(in)"], Region::Window);
 }
 
+// ---------------------------------------------------------------- operating point (spec 029)
+
+#[test]
+fn operating_point_scenes() {
+    let mut f = app_sized(
+        820.0,
+        Settings {
+            bottom_height: 300.0,
+            ..common::settings()
+        },
+    );
+    show(
+        &mut f,
+        labeled_divider(".op", ComponentKind::DcVoltageSource),
+    );
+    simulate(&mut f);
+    // The run retracted the panel; the picture is about its Operating Point tab.
+    f.app_mut().settings.bottom_open = true;
+    f.app_mut().bottom.tab = rigelspice::ui::bottom_panel::BottomTab::OperatingPoint;
+    f.app_mut().canvas.fit_request = true;
+    settle(&mut f);
+    f.harness.get_by_label_contains("v(out)").click();
+    settle(&mut f);
+    capture(
+        &mut f,
+        "operating-point-tab",
+        &["Node voltages", "Branch currents", "v(out) ="],
+        Region::Window,
+    );
+}
+
 /// The position of the first component of this kind.
 fn first_of(f: &Fixture, kind: ComponentKind) -> GridPoint {
     f.app()

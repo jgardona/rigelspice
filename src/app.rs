@@ -25,12 +25,14 @@ use crate::platform::desktop_theme::{DesktopTheme, NoDesktopTheme};
 use crate::platform::file_dialogs::FileDialogs;
 use crate::platform::web_browser::{UnavailableBrowser, WebBrowser};
 use crate::settings::{Settings, ThemeChoice};
-use crate::ui::bottom_panel::{self, BottomPanel, BottomTab, Mark, RunReport};
+use crate::ui::bottom_panel::{self, BottomPanel, BottomTab, Mark, OpPanel, RunReport};
 use crate::ui::canvas::symbols::Palette;
 use crate::ui::canvas::{self, CanvasState};
 use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDialog};
 use crate::ui::file_component_dialog::{self, FileComponentDialog};
 use crate::ui::menu::{self, Command, MenuState};
+use crate::ui::op_table::OpTableState;
+use crate::ui::op_table::model::{OpRow, rows_of};
 use crate::ui::painting::dialog::{self as painting_dialog, PaintingDialog, PaintingOutcome};
 use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
 use crate::ui::plot_pane::{self, PlotView};
@@ -82,6 +84,14 @@ pub struct RigelApp {
     pub run_state: RunState,
     /// State of the bottom panel.
     pub bottom: BottomPanel,
+    /// The designer's choices about the operating-point table (spec 029).
+    pub op_table: OpTableState,
+    /// The rows of the operating point of the last run, and what they were built from.
+    op_rows: Option<(u64, Vec<OpRow>)>,
+    /// The signal of the table's picked row that stands out on the drawing.
+    op_pin: Option<String>,
+    /// The picked row that the status bar last said something about.
+    op_announced: Option<String>,
     /// The lines received from the running simulation.
     live_log: Vec<LogLine>,
     /// How far the running simulation has come.
@@ -146,6 +156,10 @@ impl RigelApp {
             last_output: None,
             run_state: RunState::Idle,
             bottom: BottomPanel::default(),
+            op_table: OpTableState::default(),
+            op_rows: None,
+            op_pin: None,
+            op_announced: None,
             live_log: Vec::new(),
             progress: None,
             status_message: None,
@@ -329,7 +343,13 @@ impl RigelApp {
         {
             let results = self.last_success.as_ref().and_then(|o| o.results.as_ref());
             let plot = &mut self.plot;
-            dock::show_plot_panel(ui, &mut self.settings, |ui| {
+            // While an operating point is chosen, the pane is only its selector (spec 029).
+            let fit = results.is_some_and(|r| {
+                r.plots
+                    .get(plot.plot_index)
+                    .is_some_and(|p| p.is_operating_point())
+            });
+            dock::show_plot_panel(ui, &mut self.settings, fit, |ui| {
                 plot_pane::show(ui, results, plot)
             });
             if let Some(message) = plot.message.take() {
@@ -344,6 +364,7 @@ impl RigelApp {
             || self.painting_dialog.is_some()
             || matches!(self.dialog, Some(Dialog::Settings(_) | Dialog::About));
         let palette = Palette::for_dark_mode(ui.visuals().dark_mode);
+        self.sync_op_pin();
         if self.update_meters(ui.visuals().dark_mode) {
             // The plot is already drawn for this frame.
             ctx.request_repaint();
@@ -423,6 +444,7 @@ impl RigelApp {
     }
 
     fn show_bottom_panel(&mut self, ui: &mut Ui) -> Vec<Command> {
+        self.refresh_op_rows();
         let mark = match self.run_state {
             RunState::Idle => Mark::Idle,
             RunState::Running => Mark::Running,
@@ -445,7 +467,70 @@ impl RigelApp {
             progress: self.progress.as_deref(),
             lines,
         };
-        bottom_panel::show(ui, &mut self.settings, &mut self.bottom, report)
+        let rows = self.op_rows.as_ref().map(|(_, rows)| rows.as_slice());
+        let op = OpPanel {
+            rows,
+            netlist: &self.meters_result_netlist(),
+            state: &mut self.op_table,
+        };
+        bottom_panel::show(ui, &mut self.settings, &mut self.bottom, report, op)
+    }
+
+    /// Builds the rows of the operating point of the shown results, again only when the results
+    /// are new, and lets go of a picked row whose signal is gone.
+    fn refresh_op_rows(&mut self) {
+        let generation = self.plot.generation();
+        if self.op_rows.as_ref().map(|(g, _)| *g) != Some(generation) || self.last_success.is_none()
+        {
+            self.op_rows = self
+                .shown_results()
+                .and_then(|r| r.plots.iter().find(|p| p.is_operating_point()))
+                .map(|plot| (generation, rows_of(plot, self.plot.hidden())));
+        }
+        if let Some((_, rows)) = &self.op_rows {
+            self.op_table.resolve(rows);
+        } else {
+            self.op_table.selected = None;
+        }
+    }
+
+    /// Makes the picked row of the table stand out on the drawing while the table is shown, and
+    /// says on the status bar why nothing does when it cannot.
+    pub(super) fn sync_op_pin(&mut self) {
+        self.sync_meters();
+        let shown = self.settings.bottom_open
+            && self.bottom.tab == BottomTab::OperatingPoint
+            && self.op_rows.is_some();
+        let selected = self.op_table.selected.clone();
+        let current = self.meters_are_current();
+        if selected != self.op_announced {
+            self.op_announced.clone_from(&selected);
+            if let Some(signal) = selected.as_ref().filter(|_| shown) {
+                if !current {
+                    self.status_message = Some("The drawing changed since this run".to_owned());
+                } else if !self.signal_has_place(signal) {
+                    self.status_message =
+                        Some(format!("Nothing to show on the drawing for {signal}"));
+                }
+            }
+        }
+        self.op_pin = selected.filter(|s| shown && current && self.signal_has_place(s));
+    }
+
+    /// After a run: selects the Operating Point tab when the run has an operating point and the
+    /// panel is open; with the panel retracted, says that there is one. Without one, a selected
+    /// Operating Point tab gives way to Simulation.
+    fn show_operating_point_tab(&mut self) {
+        let has = self
+            .shown_results()
+            .is_some_and(|r| r.plots.iter().any(|p| p.is_operating_point()));
+        if has && self.settings.bottom_open {
+            self.bottom.tab = BottomTab::OperatingPoint;
+        } else if has {
+            self.status_message = Some("Operating point ready".to_owned());
+        } else if self.bottom.tab == BottomTab::OperatingPoint {
+            self.bottom.tab = BottomTab::Simulation;
+        }
     }
 
     /// Opens the bottom panel on the Simulation tab.
@@ -500,6 +585,7 @@ impl RigelApp {
                     self.last_success = Some(Arc::clone(&out));
                     self.meters_after_run();
                 }
+                self.show_operating_point_tab();
                 if !self.shown_plot_once {
                     self.settings.plot_visible = true;
                     self.shown_plot_once = true;
@@ -657,6 +743,7 @@ impl RigelApp {
         self.param_dialog = None;
         self.file_component_dialog = None;
         self.painting_dialog = None;
+        self.op_table.forget_circuit();
         self.clear_meters();
     }
 

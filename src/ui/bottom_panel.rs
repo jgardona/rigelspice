@@ -11,6 +11,7 @@ use rigelspice_core::sim::{LogLine, Stream};
 use super::dialogs::{ERROR, warning_color};
 use super::icons::{self, Glyph};
 use super::menu::Command;
+use super::op_table::{self, OpTableInput, OpTableState, model::OpRow};
 use crate::settings::Settings;
 
 /// The least height of the open panel, in points.
@@ -35,16 +36,19 @@ pub enum BottomTab {
     /// Buttons, status and log of the simulation.
     #[default]
     Simulation,
+    /// The table of the operating point (spec 029).
+    OperatingPoint,
     /// Not available yet.
     Compiler,
 }
 
 impl BottomTab {
-    const ALL: [Self; 2] = [Self::Simulation, Self::Compiler];
+    const ALL: [Self; 3] = [Self::Simulation, Self::OperatingPoint, Self::Compiler];
 
     fn label(self) -> &'static str {
         match self {
             Self::Simulation => "Simulation",
+            Self::OperatingPoint => "Operating Point",
             Self::Compiler => "Compiler",
         }
     }
@@ -85,6 +89,20 @@ pub struct RunReport<'a> {
     pub lines: &'a [LogLine],
 }
 
+/// What the Operating Point tab shows and keeps.
+pub struct OpPanel<'a> {
+    /// The rows of the operating point of the run, or `None` when the run has none; the tab is
+    /// then disabled.
+    pub rows: Option<&'a [OpRow]>,
+    /// The netlist that gave the rows.
+    pub netlist: &'a str,
+    /// The designer's choices about the table.
+    pub state: &'a mut OpTableState,
+}
+
+/// The tooltip of the Operating Point tab when there is nothing to show.
+const NO_OP_HINT: &str = "Run a simulation with .op";
+
 /// Draws the panel and returns the commands of its buttons. Must be called after the panels it
 /// does not extend under, and before those above it.
 pub fn show(
@@ -92,13 +110,15 @@ pub fn show(
     settings: &mut Settings,
     state: &mut BottomPanel,
     report: RunReport<'_>,
+    op: OpPanel<'_>,
 ) -> Vec<Command> {
+    let has_op = op.rows.is_some();
     let mut commands = Vec::new();
     if !settings.bottom_open {
         // Its own id, so that the open panel keeps its size.
         Panel::bottom("bottom_panel_tabs")
             .resizable(false)
-            .show(ui, |ui| tab_strip(ui, settings, state));
+            .show(ui, |ui| tab_strip(ui, settings, state, has_op));
         return commands;
     }
     let free = ui.available_height();
@@ -116,9 +136,25 @@ pub fn show(
         .show(ui, |ui| {
             Panel::bottom("bottom_panel_open_tabs")
                 .resizable(false)
-                .show(ui, |ui| tab_strip(ui, settings, state));
+                .show(ui, |ui| tab_strip(ui, settings, state, has_op));
+            // Whatever a tab draws stays above the strip, however small the panel is.
+            let room = ui.available_rect_before_wrap();
+            ui.set_clip_rect(ui.clip_rect().intersect(room));
             match state.tab {
                 BottomTab::Simulation => simulation(ui, report, &mut commands),
+                BottomTab::OperatingPoint => match op.rows {
+                    Some(rows) => op_table::show(
+                        ui,
+                        OpTableInput {
+                            rows,
+                            netlist: op.netlist,
+                        },
+                        op.state,
+                    ),
+                    None => {
+                        ui.label(NO_OP_HINT);
+                    }
+                },
                 BottomTab::Compiler => {
                     ui.label("The compiler is not available yet.");
                 }
@@ -130,11 +166,20 @@ pub fn show(
     commands
 }
 
-fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel) {
+fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel, has_op: bool) {
     ui.horizontal(|ui| {
         for tab in BottomTab::ALL {
             let selected = state.tab == tab;
-            if ui.selectable_label(selected, tab.label()).clicked() {
+            let enabled = tab != BottomTab::OperatingPoint || has_op;
+            let response = ui
+                .add_enabled_ui(enabled, |ui| ui.selectable_label(selected, tab.label()))
+                .inner;
+            let response = if enabled {
+                response
+            } else {
+                response.on_disabled_hover_text(NO_OP_HINT)
+            };
+            if response.clicked() {
                 // A click on the tab already shown retracts the panel.
                 settings.bottom_open = !(selected && settings.bottom_open);
                 state.tab = tab;

@@ -34,7 +34,7 @@ description: "Task list for the node and part probe"
 
 ## Phase 2: User Story 3 - Operating point at a glance (REMOVED)
 
-> Removed on 2026-12-11 at the maintainer's request: the operating-point work (values on the drawing, the plot pane that fits a table, the new table with sections, filter, order, a click on a row, nets with no label, the change since the previous run and the parameters of devices). It did not do what was wanted, which is the table of RSpice with its comparison against a baseline run chosen by the reader. A copy of that work is kept in `git stash` ("backup antes de remover a feature de operating point"). Its tasks are kept for the record and marked `[-]`.
+> Removed on 2026-12-11 at the maintainer's request: the operating-point work (values on the drawing, the plot pane that fits a table, the new table with sections, filter, order, a click on a row, nets with no label, the change since the previous run and the parameters of devices). It did not do what was wanted, which is the table of RSpice with its comparison against a baseline run chosen by the reader. The copy that was kept in `git stash` was discarded on 2026-12-11; spec 029 replaces this work. Its tasks are kept for the record and marked `[-]`.
 
 - [-] T003 [US3] `src/ui/dock.rs`: `show_plot_panel(ui, settings, fit, content)`; a fitting panel is not resizable, has its own id and state, is at most `plot_size`, and never writes `plot_size`.
 - [-] T004 [US3] `src/ui/canvas/badge.rs`: `Badge`, `Kind`, `Place`, `visible`, `draw`, with unit tests of placement and overlap.

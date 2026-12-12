@@ -41,12 +41,15 @@ which is ngspice's own text, may name them.
 
 ## The bottom panel
 
-The panel under the schematic has two tabs. **Simulation** holds, from top to bottom:
+The panel under the schematic has three tabs. **Simulation** holds, from top to bottom:
 
 - **Simulate** and **Stop**. Only the one that can be used is enabled.
 - The status of the current or last run, with a mark, and the reason of a failure. While ngspice
   reports how far an analysis has come, its latest report is shown here.
 - The [output log](#the-output-log).
+
+**Operating Point** holds the table of an `.op` run, see [the operating-point table](#the-operating-point-table).
+It is greyed until a run has an operating point; point at it to read why.
 
 **Compiler** is not available yet.
 
@@ -54,6 +57,40 @@ To give the schematic more room, click the arrow at the right of the tabs, or th
 looking at. Only the tabs remain; click one to bring the panel back. Drag the upper edge to change
 its height. RigelSpice remembers both the next time it starts. Starting a simulation opens the
 panel.
+
+## The operating-point table
+
+After a run with `.op` the panel opens on its **Operating Point** tab (a retracted panel stays
+retracted, and the status bar says that the operating point is ready). The table has one row per
+signal, in sections: **Node voltages**, **Branch currents** and **Other**. Click a section's title
+to collapse or open it. Each row shows the signal, its value with the unit, and its kind; the
+values line up on the decimal point. Only the signals the [signal list](plot-pane.md#which-signals-are-listed)
+offers are rows.
+
+![The Operating Point tab with a row picked: its net glows on the drawing and its exact value is under the table](images/operating-point-tab.png)
+
+- **Click a row** to read its exact value, to twelve digits, under the table (**Copy** puts it on
+  the clipboard), and to see its place on the drawing: the wires of a net, or the part of a
+  current, stand out. Click another row to move it, click empty space in the table or press `Esc`
+  to let go. Leaving the tab hides the glow; coming back shows it again. If the signal has no place
+  on the drawing, or the drawing changed since the run, the status bar says so.
+- **Filter** shows only the rows whose name has a word that starts with what you type, ignoring
+  case: `out` finds `v(out)` and not `v(about)`.
+- A click on **Name**, **Value** or **Kind** orders the rows, ascending, then descending, then back
+  to the order of the circuit. A value that is missing comes last.
+- **Digits** sets how many significant digits the table shows, from 3 to 9.
+- **Set as reference** keeps the table to compare with. After you change the circuit and run
+  again, **Reference** and **Difference** columns show the old value and the change, absolute and
+  in percent. Rows that changed are marked, rows that are new say **new**, and rows that the run no
+  longer has say **missing**. If the circuit's netlist is not the one of the reference, the
+  header says “circuit differs”; rows are still compared by name. **Replace reference** takes the
+  table you see now; **Clear reference** removes the columns.
+
+The filter, the order, the collapsed sections and the digits stay for the next run; the
+reference stays until you open another file. None of them is saved with the circuit.
+
+While an operating point is the result chosen in the [plot pane](plot-pane.md#showing-and-docking),
+the pane shrinks to its selector, so that the schematic has the room.
 
 ## The output log
 

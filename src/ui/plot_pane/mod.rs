@@ -30,10 +30,8 @@ mod view;
 #[cfg(test)]
 mod fixtures;
 
-use eframe::egui::{self, RichText, TextStyle, Ui};
-use rigelspice_core::signal::unlabeled::HiddenSignals;
-use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet, VectorData};
-use rigelspice_core::units::format_engineering;
+use eframe::egui::{self, TextStyle, Ui};
+use rigelspice_core::sim::{AnalysisKind, PlotData, ResultSet};
 
 pub use ac::AcMode;
 pub use axes::{
@@ -75,7 +73,9 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
 
     // Header.
     ui.horizontal_wrapped(|ui| {
-        if results.plots.len() > 1 {
+        // An operating point keeps its selector even when it is the only result, so that the
+        // retracted pane still says what was run.
+        if results.plots.len() > 1 || is_operating_point(&results.plots[view.plot_index]) {
             egui::ComboBox::from_id_salt("plot_select")
                 .selected_text(&results.plots[view.plot_index].name)
                 .show_ui(ui, |ui| {
@@ -195,7 +195,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
 
     let plot = &results.plots[view.plot_index];
     if is_operating_point(plot) {
-        show_operating_point(ui, plot, view);
+        // Its table is the Operating Point tab of the bottom panel (spec 029).
         return;
     }
     math_dialog::show(ui, view, plot);
@@ -368,27 +368,6 @@ pub fn is_operating_point(plot: &PlotData) -> bool {
     plot.is_operating_point()
 }
 
-/// Every offered vector of an operating-point plot, including the first one, which ngspice stores
-/// as the plot's scale and which can therefore still be among the `hidden` ones.
-pub fn operating_point_rows(plot: &PlotData, hidden: &HiddenSignals) -> Vec<(String, String)> {
-    std::iter::once(&plot.scale)
-        .chain(&plot.vectors)
-        .filter(|v| !hidden.contains(&v.name))
-        .map(|v| {
-            let value = match &v.data {
-                VectorData::Real(d) => d.first().map(|x| format_engineering(*x, v.quantity.unit())),
-                VectorData::Complex(d) => d
-                    .first()
-                    .map(|c| format_engineering(c.abs(), v.quantity.unit())),
-            };
-            (
-                v.name.clone(),
-                value.unwrap_or_else(|| "no data".to_owned()),
-            )
-        })
-        .collect()
-}
-
 /// The signal that the trace named `trace` shows: the name without the mark of the right axis
 /// or the quantity of an AC trace.
 fn signal_of_trace(trace: &str) -> &str {
@@ -416,59 +395,9 @@ fn legend_signal<'a>(
         .map(|name| signal_of_trace(name).to_owned())
 }
 
-fn show_operating_point(ui: &mut Ui, plot: &PlotData, view: &PlotView) {
-    ui.label(RichText::new(&plot.name).strong());
-    let rows = operating_point_rows(plot, &view.hidden);
-    if rows.is_empty() {
-        ui.label("No signal to show: give the nodes labels and run again.");
-        return;
-    }
-    egui::ScrollArea::vertical()
-        .id_salt("op_table")
-        .show(ui, |ui| {
-            egui::Grid::new("op_grid")
-                .num_columns(2)
-                .striped(true)
-                .show(ui, |ui| {
-                    for (name, value) in rows {
-                        ui.monospace(name);
-                        ui.monospace(value);
-                        ui.end_row();
-                    }
-                });
-        });
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use rigelspice_core::sim::{Quantity, Vector};
-
-    #[test]
-    fn operating_point_rows_include_the_first_vector() {
-        let op = PlotData {
-            name: "Operating Point".into(),
-            analysis: AnalysisKind::Op,
-            scale: Vector {
-                name: "v(in)".into(),
-                quantity: Quantity::Voltage,
-                data: VectorData::Real(vec![1.0]),
-            },
-            vectors: vec![Vector {
-                name: "i(v1)".into(),
-                quantity: Quantity::Current,
-                data: VectorData::Real(vec![-0.001]),
-            }],
-        };
-        assert!(is_operating_point(&op));
-        assert_eq!(
-            operating_point_rows(&op, &HiddenSignals::default()),
-            vec![
-                ("v(in)".to_owned(), "1 V".to_owned()),
-                ("i(v1)".to_owned(), "-1 mA".to_owned()),
-            ]
-        );
-    }
 
     #[test]
     fn readout_column_fits_its_longest_line() {

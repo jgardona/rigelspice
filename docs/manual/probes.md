@@ -32,6 +32,12 @@ A net that has no [node label](editing.md#node-labels) can be probed as well, al
 is not in the signal list. It is shown only while the probe lasts, and then it goes again: the
 list, the operating-point table and the [math signals](math-and-spectrum.md) are as they were.
 
+## From the operating-point table
+
+A click on a row of the [operating-point table](simulation.md#the-operating-point-table) makes the
+net or the part of its signal stand out on the drawing, as the probe does, without adding a trace:
+an operating point has none.
+
 ## From the plot to the drawing
 
 The way back works without a click. Point at a signal in the [signal list](plot-pane.md#choosing-signals),

@@ -1,9 +1,7 @@
 //! The voltmeter and the ammeter: a circle with a letter between two straight leads, a `+` at
 //! the first pin and a box for the value under the circle (spec 018).
 
-use eframe::egui::{
-    Align2, Color32, CornerRadius, FontFamily, Painter, Rect, StrokeKind, Vec2, vec2,
-};
+use eframe::egui::{Align2, Color32, FontFamily, Painter, Rect, Vec2, vec2};
 use rigelspice_core::geometry::Orientation;
 use rigelspice_core::schematic::Component;
 
@@ -22,20 +20,27 @@ const BOX_HALF: Vec2 = Vec2::new(2.0, 0.55);
 /// The gap between the circle and the value box.
 const GAP: f32 = 0.2;
 
-/// The value box, relative to the symbol origin: on the side of the circle that is below it in
-/// the default orientation.
-pub fn value_box(o: Orientation) -> Rect {
+/// The area where the value is written, relative to the symbol origin: on the side of the circle
+/// that is below it in the default orientation. It is not drawn.
+pub fn value_area(o: Orientation) -> Rect {
     let down = orient(o, vec2(0.0, 1.0));
     let reach = down.x.abs() * BOX_HALF.x + down.y.abs() * BOX_HALF.y;
     let center = down * (RADIUS + GAP + reach);
     Rect::from_center_size(center.to_pos2(), 2.0 * BOX_HALF)
 }
 
-/// The box around the whole symbol, relative to its origin.
-pub(super) fn extent(o: Orientation) -> Rect {
+/// The box around the symbol without its value area, relative to its origin: what the component
+/// panel centers in a button.
+pub(super) fn body_extent(o: Orientation) -> Rect {
     let a = orient(o, vec2(-2.0, -BODY_HALF_HEIGHT)).to_pos2();
     let b = orient(o, vec2(2.0, BODY_HALF_HEIGHT)).to_pos2();
-    Rect::from_two_pos(a, b).union(value_box(o))
+    Rect::from_two_pos(a, b)
+}
+
+/// The box around the whole symbol and its value area, relative to its origin: what the canvas
+/// uses to select the meter.
+pub(super) fn extent(o: Orientation) -> Rect {
+    body_extent(o).union(value_area(o))
 }
 
 /// Draws the symbol with `letter` in its circle.
@@ -45,17 +50,6 @@ pub(super) fn draw(pen: &Pen<'_>, letter: &str) {
     pen.line((RADIUS, 0.0), (2.0, 0.0));
     pen.text((0.0, 0.0), 1.15, letter);
     pen.text((PLUS.x, PLUS.y), 0.9, "+");
-    let area = value_box(pen.orientation);
-    let screen = Rect::from_min_max(
-        pen.origin + area.min.to_vec2() * pen.scale,
-        pen.origin + area.max.to_vec2() * pen.scale,
-    );
-    pen.painter.rect_stroke(
-        screen,
-        CornerRadius::same(2),
-        pen.stroke,
-        StrokeKind::Middle,
-    );
 }
 
 /// Writes the name of the meter above the symbol.
@@ -100,12 +94,45 @@ mod tests {
     }
 
     #[test]
-    fn the_value_box_keeps_its_size_and_gap() {
+    fn the_value_area_keeps_its_size_and_gap() {
         for o in orientations() {
-            let area = value_box(o);
+            let area = value_area(o);
             assert!((area.size() - vec2(4.0, 1.1)).length() < 1e-4, "{o:?}");
             let gap = area.distance_to_pos(pos2(0.0, 0.0));
             assert!((gap - (RADIUS + 0.2)).abs() < 1e-4, "{o:?}: {gap}");
+        }
+    }
+
+    #[test]
+    fn a_meter_draws_no_rectangle() {
+        use eframe::egui::{Context, RawInput, Shape, Stroke};
+        let ctx = Context::default();
+        let mut output = ctx.run_ui(RawInput::default(), |ui| {
+            let ctx = ui.ctx();
+            let painter = ctx.layer_painter(eframe::egui::LayerId::background());
+            for o in orientations() {
+                let pen = Pen::new(
+                    &painter,
+                    pos2(100.0, 100.0),
+                    10.0,
+                    o,
+                    Stroke::new(1.0, Color32::RED),
+                );
+                draw(&pen, "V");
+            }
+        });
+        output.textures_delta.clear();
+        let shapes: Vec<_> = output.shapes.iter().map(|s| &s.shape).collect();
+        assert!(!shapes.is_empty());
+        assert!(shapes.iter().all(|s| !matches!(s, Shape::Rect(_))));
+    }
+
+    #[test]
+    fn the_body_extent_leaves_out_the_value_area() {
+        for o in orientations() {
+            let body = body_extent(o);
+            assert!(!body.intersects(value_area(o)), "{o:?}");
+            assert!(extent(o).contains_rect(body), "{o:?}");
         }
     }
 
@@ -117,9 +144,9 @@ mod tests {
             for p in [plus, at(o, -2.0, 0.0), at(o, 2.0, 0.0)] {
                 assert!(area.contains(p), "{o:?}: {p:?}");
             }
-            assert!(area.contains_rect(value_box(o)), "{o:?}");
+            assert!(area.contains_rect(value_area(o)), "{o:?}");
             assert!(plus.distance(Pos2::ZERO) > RADIUS, "{o:?}");
-            assert!(!value_box(o).contains(plus), "{o:?}");
+            assert!(!value_area(o).contains(plus), "{o:?}");
         }
     }
 }

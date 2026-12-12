@@ -11,7 +11,7 @@ use rigelspice_core::painting::{Area, FULL_TURN, PaintPoint};
 use rigelspice_core::schematic::{ComponentKind, ComponentParams};
 
 use super::canvas::PlaceKind;
-use super::canvas::symbols::{Pen, draw_shape, symbol_center, symbol_half_extent};
+use super::canvas::symbols::{Pen, draw_shape, icon_center, icon_half_extent};
 use super::component_bar::{PanelItem, ToolKind};
 
 /// Free space between a symbol and the button edge, in points.
@@ -36,9 +36,9 @@ pub fn draw(painter: &Painter, rect: Rect, item: PanelItem, color: Color32) {
 /// The screen origin and the points per grid unit that center a symbol in `rect`.
 fn fit(rect: Rect, params: &ComponentParams) -> (Pos2, f32) {
     let o = Orientation::default();
-    let half = symbol_half_extent(params, o);
+    let half = icon_half_extent(params, o);
     let scale = (rect.width().min(rect.height()) - 2.0 * MARGIN) / (2.0 * half.max_elem());
-    (rect.center() - symbol_center(params, o) * scale, scale)
+    (rect.center() - icon_center(params, o) * scale, scale)
 }
 
 fn component(painter: &Painter, rect: Rect, kind: ComponentKind, stroke: Stroke) {
@@ -360,14 +360,41 @@ mod tests {
     }
 
     #[test]
+    fn meter_icons_are_centered_and_draw_no_rectangle() {
+        use eframe::egui::{Context, RawInput};
+        let rect = Rect::from_min_size(pos2(10.0, 20.0), vec2(40.0, 40.0));
+        for kind in [ComponentKind::Voltmeter, ComponentKind::Ammeter] {
+            let params = ComponentParams::defaults(kind);
+            let (origin, scale) = fit(rect, &params);
+            let o = Orientation::default();
+            let center = origin + icon_center(&params, o) * scale;
+            assert!((center - rect.center()).length() < 0.01, "{kind:?}");
+            let ctx = Context::default();
+            let mut output = ctx.run_ui(RawInput::default(), |ui| {
+                let ctx = ui.ctx();
+                let painter = ctx.layer_painter(eframe::egui::LayerId::background());
+                component(&painter, rect, kind, Stroke::new(1.0, Color32::RED));
+            });
+            output.textures_delta.clear();
+            assert!(
+                output
+                    .shapes
+                    .iter()
+                    .all(|s| !matches!(s.shape, Shape::Rect(_))),
+                "{kind:?}"
+            );
+        }
+    }
+
+    #[test]
     fn every_symbol_fits_its_button() {
         let rect = Rect::from_min_size(pos2(10.0, 20.0), vec2(40.0, 40.0));
         for kind in ComponentKind::ALL {
             let params = ComponentParams::defaults(kind);
             let (origin, scale) = fit(rect, &params);
             let o = Orientation::default();
-            let half = symbol_half_extent(&params, o) * scale;
-            let center = origin + symbol_center(&params, o) * scale;
+            let half = icon_half_extent(&params, o) * scale;
+            let center = origin + icon_center(&params, o) * scale;
             let bounds = Rect::from_center_size(center, 2.0 * half);
             assert!(rect.expand(0.01).contains_rect(bounds), "{kind:?}");
             assert!((center - rect.center()).length() < 0.01, "{kind:?}");

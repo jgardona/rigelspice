@@ -8,7 +8,7 @@ use eframe::egui::{Align2, Color32, FontId, Painter, Pos2, Rect, Shape, Stroke};
 use rigelspice_core::geometry::GridPoint;
 use rigelspice_core::schematic::{ComponentId, Schematic};
 
-use super::symbols::value_box;
+use super::symbols::value_area;
 use super::{View, gv};
 use crate::ui::theme::bold_family;
 
@@ -197,7 +197,7 @@ pub(super) fn draw_values(
         let Some(c) = s.component(*id) else {
             continue;
         };
-        let area = value_box(c.orientation).translate(gv(c.position));
+        let area = value_area(c.orientation).translate(gv(c.position));
         let screen = Rect::from_min_max(
             view.to_screen(canvas, area.min.to_vec2()),
             view.to_screen(canvas, area.max.to_vec2()),

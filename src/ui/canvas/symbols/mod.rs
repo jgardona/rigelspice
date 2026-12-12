@@ -8,7 +8,7 @@ mod passive;
 mod semiconductor;
 mod source;
 
-pub use meter::value_box;
+pub use meter::value_area;
 
 use std::collections::HashSet;
 
@@ -311,6 +311,24 @@ pub fn symbol_center(params: &ComponentParams, o: Orientation) -> Vec2 {
         return meter::extent(o).center().to_vec2();
     }
     orient(o, bounds(params).1)
+}
+
+/// Half extent of what the component panel centers in a button: the symbol without the area where
+/// a meter writes its value. It equals [`symbol_half_extent`] for every other part.
+pub fn icon_half_extent(params: &ComponentParams, o: Orientation) -> Vec2 {
+    if params.kind().is_meter() {
+        return meter::body_extent(o).size() / 2.0;
+    }
+    symbol_half_extent(params, o)
+}
+
+/// Center offset of the part of a symbol that the component panel centers in a button. It equals
+/// [`symbol_center`] for every part but the meters.
+pub fn icon_center(params: &ComponentParams, o: Orientation) -> Vec2 {
+    if params.kind().is_meter() {
+        return meter::body_extent(o).center().to_vec2();
+    }
+    symbol_center(params, o)
 }
 
 /// Whether the designator and value go above a symbol, which suits leads along the x axis;

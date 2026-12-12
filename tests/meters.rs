@@ -98,7 +98,7 @@ fn values(f: &Fixture) -> Vec<&str> {
 }
 
 #[test]
-fn an_operating_point_fills_the_value_boxes() {
+fn an_operating_point_fills_the_values() {
     let mut f = fixture();
     drawing(&mut f, ".op");
     assert!(values(&f).is_empty(), "no run yet");
@@ -133,7 +133,7 @@ fn a_meter_with_an_unconnected_pin_has_no_value() {
 }
 
 #[test]
-fn other_analyses_leave_the_boxes_empty_and_the_meter_signals_unchecked() {
+fn other_analyses_leave_the_values_empty_and_the_meter_signals_unchecked() {
     let mut f = fixture();
     drawing(&mut f, ".tran 1 3");
     simulate(&mut f, results(AnalysisKind::Transient, 3));
@@ -258,7 +258,7 @@ fn pointing_at_a_row_or_a_legend_entry_makes_the_wires_glow() {
 }
 
 #[test]
-fn a_failed_run_empties_the_value_boxes() {
+fn a_failed_run_empties_the_values() {
     let mut f = fixture();
     drawing(&mut f, ".op");
     simulate(&mut f, results(AnalysisKind::Op, 1));

@@ -33,7 +33,7 @@ and its trace appears again with the next run.
 
 ## Reading an operating point
 
-After an `.op` run each meter shows its value in the box under it. The boxes are empty for other
+After an `.op` run each meter shows its value under it. Nothing is written there for other
 analyses, and as soon as a change makes the circuit differ from the one that was simulated.
 
 ## Reading waveforms

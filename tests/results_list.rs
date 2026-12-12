@@ -117,20 +117,17 @@ fn the_list_has_each_result_and_a_click_shows_it() {
     assert_eq!(marked(&f), ["Transient Analysis"]);
     click_entry(&mut f, "Operating Point");
     assert_eq!(f.app().plot.plot_index, 1);
-    // The operating point is shown in its own tab: back to the Results tab.
-    open_results_tab(&mut f);
     click_entry(&mut f, "Transient Analysis");
     assert_eq!(f.app().plot.plot_index, 0);
 }
 
 #[test]
-fn a_click_on_the_operating_point_shows_its_tab_and_on_a_plot_shows_the_pane() {
+fn a_click_on_the_operating_point_keeps_the_tab_and_on_a_plot_shows_the_pane() {
     let mut f = fixture(300.0);
     run(&mut f, tran_and_op());
     open_results_tab(&mut f);
     click_entry(&mut f, "Operating Point");
-    assert_eq!(f.app().bottom.tab, BottomTab::OperatingPoint);
-    open_results_tab(&mut f);
+    assert_eq!(f.app().bottom.tab, BottomTab::Results);
     f.app_mut().settings.plot_visible = false;
     click_entry(&mut f, "Transient Analysis");
     assert!(f.app().settings.plot_visible, "a hidden pane comes back");
@@ -261,8 +258,30 @@ fn the_list_of_ten_results_is_in_view_in_the_lowest_panel() {
 }
 
 #[test]
-fn a_run_with_an_operating_point_still_opens_its_tab() {
+fn a_run_with_an_operating_point_opens_the_results_tab_with_its_table() {
     let mut f = fixture(300.0);
     run(&mut f, tran_and_op());
-    assert_eq!(f.app().bottom.tab, BottomTab::OperatingPoint);
+    assert_eq!(f.app().bottom.tab, BottomTab::Results);
+    // The list and the table are both on screen.
+    assert!(f.harness.query_all_by_label("Transient Analysis").count() > 0);
+    assert!(f.harness.query_all_by_label_contains("v(").count() > 0);
+    // Choosing the plot keeps the table.
+    click_entry(&mut f, "Transient Analysis");
+    assert!(f.harness.query_all_by_label_contains("v(").count() > 0);
+}
+
+#[test]
+fn the_table_is_at_the_right_of_the_list_and_both_stay_in_a_narrow_panel() {
+    let mut f = fixture(300.0);
+    run(&mut f, tran_and_op());
+    let list = f.harness.get_by_label("Transient Analysis").rect();
+    let row = f
+        .harness
+        .query_all_by_label_contains("v(")
+        .next()
+        .expect("a table row")
+        .rect();
+    assert!(list.right() <= row.left(), "{list:?} then {row:?}");
+    // The arrow that retracts the panel is still in view.
+    assert!(f.harness.query_by_label("Retract panel").is_some());
 }

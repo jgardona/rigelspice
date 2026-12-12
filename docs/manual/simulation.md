@@ -48,10 +48,7 @@ The panel under the schematic has four tabs. **Simulation** holds, from top to b
   reports how far an analysis has come, its latest report is shown here.
 - The [output log](#the-output-log).
 
-**Results** holds the [list of the results of the last run](#choosing-the-result-to-show), to choose the one to show.
-
-**Operating Point** holds the table of an `.op` run, see [the operating-point table](#the-operating-point-table).
-It is greyed until a run has an operating point; point at it to read why.
+**Results** holds the [list of the results of the last run](#choosing-the-result-to-show), to choose the one to show, and, at its right, the [operating-point table](#the-operating-point-table) of an `.op` run.
 
 **Compiler** is not available yet.
 
@@ -71,7 +68,7 @@ produced them. The row shown is filled; click another to show it.
 
 - A plot (transient, AC, DC sweep and so on) is shown in the [plot pane](plot-pane.md), which
   opens if you had hidden it, with its view reset.
-- The operating point is shown in the **Operating Point** tab.
+- The operating point is the table at the right of the list, which is always in view; choosing it hides the plot pane, which has nothing to plot for it.
 
 The list scrolls when it is long. A run with one result
 lists it too, so that you can see what was run. Running again keeps your choice when that result
@@ -79,19 +76,19 @@ is still there; otherwise the first result is shown.
 
 ## The operating-point table
 
-After a run with `.op` the panel opens on its **Operating Point** tab (a retracted panel stays
+After a run with `.op` the panel opens on its **Results** tab, with the table at the right of the list (a retracted panel stays
 retracted, and the status bar says that the operating point is ready). The table has one row per
 signal, in sections: **Node voltages**, **Branch currents** and **Other**. Click a section's title
 to collapse or open it. Each row shows the signal, its value with the unit, and its kind; the
 values line up on the decimal point. Only the signals the [signal list](plot-pane.md#which-signals-are-listed)
 offers are rows.
 
-![The Operating Point tab with a row picked: its net glows on the drawing and its exact value is under the table](images/operating-point-tab.png)
+![The Results tab with a row of the operating-point table picked: its net glows on the drawing and its exact value is under the table](images/operating-point-tab.png)
 
 - **Click a row** to read its exact value, to twelve digits, under the table (**Copy** puts it on
   the clipboard), and to see its place on the drawing: the wires of a net, or the part of a
   current, stand out. Click another row to move it, click empty space in the table or press `Esc`
-  to let go. Leaving the tab hides the glow; coming back shows it again. If the signal has no place
+  to let go. Leaving the Results tab hides the glow; coming back shows it again. Drag the divider between the list and the table to give more room to one of them. A run without `.op` says so at the right of the list. If the signal has no place
   on the drawing, or the drawing changed since the run, the status bar says so.
 - **Filter** shows only the rows whose name has a word that starts with what you type, ignoring
   case: `out` finds `v(out)` and not `v(about)`.

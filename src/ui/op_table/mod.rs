@@ -129,6 +129,21 @@ impl Columns {
 /// Draws the table. A click on a row sets `state.selected`; everything else the designer does
 /// is in `state` too.
 pub fn show(ui: &mut Ui, input: OpTableInput<'_>, state: &mut OpTableState) {
+    // A little room above and to the left of the toolbar and the rows.
+    egui::Frame::new()
+        .inner_margin(egui::Margin {
+            left: PADDING as i8,
+            top: PADDING as i8,
+            ..egui::Margin::ZERO
+        })
+        .show(ui, |ui| show_padded(ui, input, state));
+}
+
+/// The room left above and to the left of the table, in points.
+const PADDING: f32 = 5.0;
+
+/// The toolbar, the list and the readout, inside the padding.
+fn show_padded(ui: &mut Ui, input: OpTableInput<'_>, state: &mut OpTableState) {
     let filter_id = Id::unique(FILTER_ID);
     let filter_focused = ui.memory(|m| m.has_focus(filter_id));
     header(ui, input, state, filter_id);

@@ -338,7 +338,7 @@ impl RigelApp {
         });
         Panel::right("component_bar")
             .resizable(false)
-            .default_size(280.0)
+            .default_size(285.0)
             .show(ui, |ui| component_bar::show(ui, &mut self.canvas));
         // After the component bar, which keeps the whole height of the window.
         commands.extend(self.show_bottom_panel(ui));
@@ -514,11 +514,8 @@ impl RigelApp {
         };
         let is_op = plot.is_operating_point();
         self.plot.select_plot(index);
-        if is_op {
-            if self.settings.bottom_open {
-                self.bottom.tab = BottomTab::OperatingPoint;
-            }
-        } else {
+        // The table of an operating point is beside the list, so it needs no tab change.
+        if !is_op {
             self.settings.plot_visible = true;
         }
     }
@@ -546,7 +543,7 @@ impl RigelApp {
     pub(super) fn sync_op_pin(&mut self) {
         self.sync_meters();
         let shown = self.settings.bottom_open
-            && self.bottom.tab == BottomTab::OperatingPoint
+            && self.bottom.tab == BottomTab::Results
             && self.op_rows.is_some();
         let selected = self.op_table.selected.clone();
         let current = self.meters_are_current();
@@ -564,19 +561,17 @@ impl RigelApp {
         self.op_pin = selected.filter(|s| shown && current && self.signal_has_place(s));
     }
 
-    /// After a run: selects the Operating Point tab when the run has an operating point and the
-    /// panel is open; with the panel retracted, says that there is one. Without one, a selected
-    /// Operating Point tab gives way to Simulation.
+    /// After a run: selects the Results tab, which holds the operating-point table, when the run
+    /// has an operating point and the panel is open; with the panel retracted, says that there is
+    /// one.
     fn show_operating_point_tab(&mut self) {
         let has = self
             .shown_results()
             .is_some_and(|r| r.plots.iter().any(|p| p.is_operating_point()));
         if has && self.settings.bottom_open {
-            self.bottom.tab = BottomTab::OperatingPoint;
+            self.bottom.tab = BottomTab::Results;
         } else if has {
             self.status_message = Some("Operating point ready".to_owned());
-        } else if self.bottom.tab == BottomTab::OperatingPoint {
-            self.bottom.tab = BottomTab::Simulation;
         }
     }
 

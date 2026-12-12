@@ -111,6 +111,10 @@ fn tab_enabled(f: &Fixture, label: &str) -> bool {
     !tab(f, label).accesskit_node().is_disabled()
 }
 
+fn has_tab(f: &Fixture, label: &str) -> bool {
+    f.harness.query_all_by_label(label).count() > 0
+}
+
 fn click_tab(f: &mut Fixture, label: &str) {
     tab(f, label).click();
     f.frames(3);
@@ -148,13 +152,21 @@ fn status(f: &Fixture) -> String {
 // ---- User Story 1: the tab ----
 
 #[test]
-fn an_operating_point_opens_its_tab_beside_the_others() {
+fn an_operating_point_shows_in_the_results_tab_and_there_are_three_tabs() {
     let f = ready();
-    assert_eq!(f.app().bottom.tab, BottomTab::OperatingPoint);
-    assert!(tab_enabled(&f, "Operating Point"));
+    assert_eq!(f.app().bottom.tab, BottomTab::Results);
+    for label in ["Simulation", "Results", "Compiler"] {
+        assert!(tab_enabled(&f, label), "{label} is enabled");
+    }
     let x = |label: &str| tab(&f, label).rect().left();
-    assert!(x("Simulation") < x("Operating Point"));
-    assert!(x("Operating Point") < x("Compiler"));
+    assert!(x("Simulation") < x("Results"));
+    assert!(x("Results") < x("Compiler"));
+    // The strip has no Operating Point tab: the only label of that name is the list entry.
+    assert_eq!(
+        f.harness.query_all_by_label("Operating Point").count(),
+        1,
+        "the list entry, and no tab"
+    );
     assert!(has(&f, "v(vin) 250.0 mV"), "the first vector is a row");
     assert!(has(&f, "i(r1) -250.0 µA"));
     assert!(
@@ -166,17 +178,23 @@ fn an_operating_point_opens_its_tab_beside_the_others() {
 #[test]
 fn the_table_has_no_title_of_its_own() {
     let f = ready();
-    // Only the tab has that name: no title line repeats it above the rows.
+    // Only the list entry has that name: no title line repeats it above the rows.
     let named = f.harness.query_all_by_label("Operating Point").count();
-    assert_eq!(named, 1, "the tab, and no title line");
+    assert_eq!(named, 1, "the list entry, and no title line");
+    assert!(!has_tab(&f, "Operating point"));
 }
 
 #[test]
-fn without_an_operating_point_the_tab_is_disabled_and_gives_way() {
+fn without_an_operating_point_the_side_says_so_and_shows_no_rows() {
     let mut f = ready();
     run(&mut f, transient(&[("v(vin)", Quantity::Voltage)]));
-    assert!(!tab_enabled(&f, "Operating Point"));
-    assert_eq!(f.app().bottom.tab, BottomTab::Simulation);
+    f.app_mut().bottom.tab = BottomTab::Results;
+    f.frames(3);
+    assert!(has(
+        &f,
+        "This run has no operating point. Add .op to see one."
+    ));
+    assert!(!has(&f, "v(vin) 250.0 mV"), "no value of the earlier run");
 }
 
 #[test]
@@ -318,7 +336,7 @@ fn leaving_the_tab_hides_the_glow_and_coming_back_shows_it() {
     click_tab(&mut f, "Simulation");
     assert_eq!(net_glows(&f), 0);
     assert!(f.app().op_table.selected.is_some(), "the selection stays");
-    click_tab(&mut f, "Operating Point");
+    click_tab(&mut f, "Results");
     assert_eq!(net_glows(&f), 1);
 }
 

@@ -1,5 +1,6 @@
-//! The panel at the bottom of the window, with the Simulation, Results, Operating Point and Compiler tabs (feature 020,
-//! contracts/bottom-panel.md). The layout follows the messages dock of Qucs-S
+//! The panel at the bottom of the window, with the Simulation, Results and Compiler tabs (feature 020,
+//! contracts/bottom-panel.md); the Results tab holds the list of results and, beside it, the operating-point table
+//! (spec 031). The layout follows the messages dock of Qucs-S
 //! (`../qucs_s/qucs/messagedock.cpp`); no code is taken from it.
 
 use eframe::egui::{
@@ -36,27 +37,20 @@ pub enum BottomTab {
     /// Buttons, status and log of the simulation.
     #[default]
     Simulation,
-    /// The list of the results of the last run, to choose the one to show (spec 030).
+    /// The list of the results of the last run, to choose the one to show (spec 030), with the
+    /// table of the operating point beside it (specs 029 and 031).
     Results,
-    /// The table of the operating point (spec 029).
-    OperatingPoint,
     /// Not available yet.
     Compiler,
 }
 
 impl BottomTab {
-    const ALL: [Self; 4] = [
-        Self::Simulation,
-        Self::Results,
-        Self::OperatingPoint,
-        Self::Compiler,
-    ];
+    const ALL: [Self; 3] = [Self::Simulation, Self::Results, Self::Compiler];
 
     fn label(self) -> &'static str {
         match self {
             Self::Simulation => "Simulation",
             Self::Results => "Results",
-            Self::OperatingPoint => "Operating Point",
             Self::Compiler => "Compiler",
         }
     }
@@ -117,10 +111,10 @@ pub struct RunReport<'a> {
     pub results: ResultsList<'a>,
 }
 
-/// What the Operating Point tab shows and keeps.
+/// What the operating-point side of the Results tab shows and keeps.
 pub struct OpPanel<'a> {
-    /// The rows of the operating point of the run, or `None` when the run has none; the tab is
-    /// then disabled.
+    /// The rows of the operating point of the run, or `None` when the run has none; the side
+    /// then says so.
     pub rows: Option<&'a [OpRow]>,
     /// The netlist that gave the rows.
     pub netlist: &'a str,
@@ -128,8 +122,14 @@ pub struct OpPanel<'a> {
     pub state: &'a mut OpTableState,
 }
 
-/// The tooltip of the Operating Point tab when there is nothing to show.
-const NO_OP_HINT: &str = "Run a simulation with .op";
+/// What the operating-point side of the Results tab says when the run has none.
+const NO_OP_HINT: &str = "This run has no operating point. Add .op to see one.";
+
+/// The least width of the results list beside the table, in points.
+const LIST_MIN_WIDTH: f32 = NAME_COLUMN + 120.0;
+
+/// The least width of the operating-point table beside the list, in points.
+const TABLE_MIN_WIDTH: f32 = 240.0;
 
 /// Draws the panel and returns the commands of its buttons. Must be called after the panels it
 /// does not extend under, and before those above it.
@@ -140,13 +140,12 @@ pub fn show(
     report: RunReport<'_>,
     op: OpPanel<'_>,
 ) -> Vec<Command> {
-    let has_op = op.rows.is_some();
     let mut commands = Vec::new();
     if !settings.bottom_open {
         // Its own id, so that the open panel keeps its size.
         Panel::bottom("bottom_panel_tabs")
             .resizable(false)
-            .show(ui, |ui| tab_strip(ui, settings, state, has_op));
+            .show(ui, |ui| tab_strip(ui, settings, state));
         return commands;
     }
     let free = ui.available_height();
@@ -164,26 +163,13 @@ pub fn show(
         .show(ui, |ui| {
             Panel::bottom("bottom_panel_open_tabs")
                 .resizable(false)
-                .show(ui, |ui| tab_strip(ui, settings, state, has_op));
+                .show(ui, |ui| tab_strip(ui, settings, state));
             // Whatever a tab draws stays above the strip, however small the panel is.
             let room = ui.available_rect_before_wrap();
             ui.set_clip_rect(ui.clip_rect().intersect(room));
             match state.tab {
                 BottomTab::Simulation => simulation(ui, report, &mut commands),
-                BottomTab::Results => results_tab(ui, report.results, &mut commands),
-                BottomTab::OperatingPoint => match op.rows {
-                    Some(rows) => op_table::show(
-                        ui,
-                        OpTableInput {
-                            rows,
-                            netlist: op.netlist,
-                        },
-                        op.state,
-                    ),
-                    None => {
-                        ui.label(NO_OP_HINT);
-                    }
-                },
+                BottomTab::Results => results_with_op(ui, report.results, op, &mut commands),
                 BottomTab::Compiler => {
                     ui.label("The compiler is not available yet.");
                 }
@@ -195,7 +181,7 @@ pub fn show(
     commands
 }
 
-fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel, has_op: bool) {
+fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel) {
     // The arrow first, so that it stays in view when the tabs do not fit: it is the way to
     // retract the panel.
     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -210,16 +196,7 @@ fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel, has_
         ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
             for tab in BottomTab::ALL {
                 let selected = state.tab == tab;
-                let enabled = tab != BottomTab::OperatingPoint || has_op;
-                let response = ui
-                    .add_enabled_ui(enabled, |ui| ui.selectable_label(selected, tab.label()))
-                    .inner;
-                let response = if enabled {
-                    response
-                } else {
-                    response.on_disabled_hover_text(NO_OP_HINT)
-                };
-                if response.clicked() {
+                if ui.selectable_label(selected, tab.label()).clicked() {
                     // A click on the tab already shown retracts the panel.
                     settings.bottom_open = !(selected && settings.bottom_open);
                     state.tab = tab;
@@ -289,6 +266,41 @@ const NO_RESULTS_HINT: &str = "Run a simulation to see its results here.";
 
 /// The room of the name column of the Results tab, in points, at least.
 const NAME_COLUMN: f32 = 220.0;
+
+/// The Results tab: the list of results at the left and, at the right, the table of the
+/// operating point of the run, with a divider between them that can be dragged. Each side
+/// scrolls on its own. Without results there is only the hint of the list.
+fn results_with_op(
+    ui: &mut Ui,
+    list: ResultsList<'_>,
+    op: OpPanel<'_>,
+    commands: &mut Vec<Command>,
+) {
+    if list.entries.is_empty() {
+        results_tab(ui, list, commands);
+        return;
+    }
+    let width = ui.available_width();
+    let most = (width - TABLE_MIN_WIDTH).max(LIST_MIN_WIDTH);
+    Panel::left("results_list_side")
+        .resizable(true)
+        .default_size((width * 0.35).clamp(LIST_MIN_WIDTH, most))
+        .size_range(LIST_MIN_WIDTH..=most)
+        .show(ui, |ui| results_tab(ui, list, commands));
+    match op.rows {
+        Some(rows) => op_table::show(
+            ui,
+            OpTableInput {
+                rows,
+                netlist: op.netlist,
+            },
+            op.state,
+        ),
+        None => {
+            ui.label(NO_OP_HINT);
+        }
+    }
+}
 
 /// The results of the last run as a table like that of the operating point: column heads, then
 /// one row per result, the one shown filled. A click on another row asks to show it.

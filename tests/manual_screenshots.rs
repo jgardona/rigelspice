@@ -1590,9 +1590,9 @@ fn operating_point_scenes() {
         labeled_divider(".op", ComponentKind::DcVoltageSource),
     );
     simulate(&mut f);
-    // The run retracted the panel; the picture is about its Operating Point tab.
+    // The run retracted the panel; the picture is about the operating point beside the results list.
     f.app_mut().settings.bottom_open = true;
-    f.app_mut().bottom.tab = rigelspice::ui::bottom_panel::BottomTab::OperatingPoint;
+    f.app_mut().bottom.tab = rigelspice::ui::bottom_panel::BottomTab::Results;
     f.app_mut().canvas.fit_request = true;
     settle(&mut f);
     f.harness.get_by_label_contains("v(out)").click();

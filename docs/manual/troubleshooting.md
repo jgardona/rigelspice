@@ -53,7 +53,7 @@ analysis you expect marked. “Run a simulation to see results.” means that no
 The signal list, **Math…** and the table of an operating point offer only the voltages of
 [nodes you named](plot-pane.md#which-signals-are-listed). Wire a [voltmeter](meters.md) to the node
 to plot its voltage at once, or click it with the **Node Label** tool, give it a name and run the
-simulation again. If the [Operating Point tab](simulation.md#the-operating-point-table) says
+simulation again. If the [operating-point table](simulation.md#the-operating-point-table) says
 “No signal to show”, no node has a label.
 
 Voltages and currents inside a subcircuit are never listed, and **Math…** does not accept them.

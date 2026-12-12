@@ -279,8 +279,23 @@ fn button(ui: &mut Ui, canvas: &mut CanvasState, item: PanelItem) {
     response.on_hover_text(item.tooltip());
 }
 
+/// The room left above and to the left of the panel's content, in points.
+const PADDING: f32 = 5.0;
+
 /// Shows the panel.
 pub fn show(ui: &mut Ui, canvas: &mut CanvasState) {
+    // A little room above and to the left of the heading and the buttons.
+    egui::Frame::new()
+        .inner_margin(egui::Margin {
+            left: PADDING as i8,
+            top: PADDING as i8,
+            ..egui::Margin::ZERO
+        })
+        .show(ui, |ui| show_contents(ui, canvas));
+}
+
+/// The heading and the groups of the panel.
+fn show_contents(ui: &mut Ui, canvas: &mut CanvasState) {
     ui.heading("Components");
     ui.separator();
     egui::ScrollArea::vertical()

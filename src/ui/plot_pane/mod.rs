@@ -178,7 +178,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
 
     let plot = &results.plots[view.plot_index];
     if is_operating_point(plot) {
-        // Its table is the Operating Point tab of the bottom panel (spec 029).
+        // Its table is the right side of the Results tab of the bottom panel (spec 029).
         return;
     }
     math_dialog::show(ui, view, plot);

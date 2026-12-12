@@ -816,6 +816,7 @@ pub fn show(
     let view = state.view;
     let s = &doc.schematic;
     let sel = &state.selection;
+    meter::draw_glows(&painter, view, rect, &state.meters, palette.background);
     for t in &s.text_blocks {
         if state.text_edit.as_ref().is_some_and(|e| e.id == t.id) {
             continue;
@@ -829,7 +830,6 @@ pub fn show(
             sel.text_blocks.contains(&t.id),
         );
     }
-    meter::draw_glows(&painter, view, rect, &state.meters);
     for w in &s.wires {
         symbols::draw_wire(&painter, view, rect, w, palette, sel.wires.contains(&w.id));
     }

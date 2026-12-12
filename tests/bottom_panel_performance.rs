@@ -85,3 +85,54 @@ fn a_long_log_scrolls_grows_and_resizes_within_a_frame() {
     }
     assert_60_fps("bottom panel", times);
 }
+
+/// A hundred results in the list of the Results tab, scrolled and switched (spec 030).
+#[test]
+#[cfg_attr(
+    debug_assertions,
+    ignore = "timing thresholds apply to optimized builds; run with cargo test --release --test bottom_panel_performance"
+)]
+fn a_long_results_list_scrolls_and_switches_within_a_frame() {
+    use rigelspice_core::sim::{PlotData, Quantity};
+    let mut f = fixture_with_bottom_panel();
+    let mut results = common::transient(&[("v(vin)", Quantity::Voltage)]);
+    let first = results.plots[0].clone();
+    results.plots = (0..100)
+        .map(|i| PlotData {
+            name: format!("Transient {i}"),
+            ..first.clone()
+        })
+        .collect();
+    common::simulate(&mut f, results);
+    f.app_mut().bottom.tab = BottomTab::Results;
+    f.frames(3);
+
+    let mut times = Vec::new();
+    // Scrolling the list, which sits above the log.
+    let canvas = f.app().canvas.canvas_rect.expect("canvas drawn");
+    let over = f
+        .harness
+        .get_by_label("Transient 0")
+        .rect()
+        .center()
+        .max(egui::pos2(0.0, canvas.bottom() + 20.0));
+    f.harness.event(egui::Event::PointerMoved(over));
+    for delta in [-200.0, 200.0] {
+        for _ in 0..20 {
+            f.harness.event(egui::Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Point,
+                delta: vec2(0.0, delta),
+                modifiers: Modifiers::NONE,
+                phase: egui::TouchPhase::Move,
+                source: egui::MouseWheelSource::Wheel,
+            });
+            times.push(frame_time(&mut f));
+        }
+    }
+    // Choosing results, which resets the plot view each time.
+    for i in 0..30 {
+        f.app_mut().plot.select_plot(i % 100);
+        times.push(frame_time(&mut f));
+    }
+    assert_60_fps("results list", times);
+}

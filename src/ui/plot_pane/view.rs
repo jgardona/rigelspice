@@ -285,6 +285,17 @@ impl PlotView {
         self.last_x_range = None;
     }
 
+    /// Shows the plot of the results at `index`, as the results list of the bottom panel asks.
+    /// Choosing the plot already shown changes nothing; another one starts with a fresh view.
+    pub fn select_plot(&mut self, index: usize) {
+        if self.plot_index == index {
+            return;
+        }
+        self.plot_index = index;
+        self.reset = true;
+        self.last_x_range = None;
+    }
+
     /// Changes what is shown of AC data. From the next frame on, the Y axes fit the new values,
     /// while the X range on screen stays. Nothing happens when `mode` is already on show.
     pub fn set_ac_mode(&mut self, mode: AcMode) {
@@ -568,6 +579,21 @@ impl PlotView {
 mod tests {
     use super::super::fixtures::*;
     use super::*;
+
+    #[test]
+    fn choosing_another_plot_resets_the_view_and_the_same_one_does_not() {
+        let mut view = PlotView {
+            last_x_range: Some((0.0, 1.0)),
+            ..PlotView::default()
+        };
+        view.select_plot(0);
+        assert!(!view.reset);
+        assert_eq!(view.last_x_range, Some((0.0, 1.0)));
+        view.select_plot(2);
+        assert_eq!(view.plot_index, 2);
+        assert!(view.reset);
+        assert_eq!(view.last_x_range, None);
+    }
 
     #[test]
     fn selection_kept_across_runs_and_defaults_to_first_voltage() {

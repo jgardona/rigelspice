@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-11
 
-**Status**: Implemented 2026-12-11 (version 0.6.5); tasks in [tasks.md](tasks.md). Revised the same day after the maintainer's second message.
+**Status**: Implemented 2026-12-11 (version 0.6.5); tasks in [tasks.md](tasks.md). Revised the same day after the maintainer's second message. **Superseded in part by spec 030 (2026-12-12)**: the results selector moved to the bottom panel, so while an operating point is chosen the top pane is not drawn instead of being retracted to the selector row (US2, FR-003).
 
 **Input**: "We need to enhance operation point simulation. The top panel has lots of space that is not used. Look at the RSpice sources for ideas. The table shows few information for a panel of this size." Then: "1. Only get this table and put it in the bottom panel as a tab. 2. You can enhance the table with other information that the tables in RSpice show. 3. Clicking a row shows its exact value and highlights its net. 4. Retract the top panel, showing only the simulations selector."
 

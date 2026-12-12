@@ -41,12 +41,14 @@ which is ngspice's own text, may name them.
 
 ## The bottom panel
 
-The panel under the schematic has three tabs. **Simulation** holds, from top to bottom:
+The panel under the schematic has four tabs. **Simulation** holds, from top to bottom:
 
 - **Simulate** and **Stop**. Only the one that can be used is enabled.
 - The status of the current or last run, with a mark, and the reason of a failure. While ngspice
   reports how far an analysis has come, its latest report is shown here.
 - The [output log](#the-output-log).
+
+**Results** holds the [list of the results of the last run](#choosing-the-result-to-show), to choose the one to show.
 
 **Operating Point** holds the table of an `.op` run, see [the operating-point table](#the-operating-point-table).
 It is greyed until a run has an operating point; point at it to read why.
@@ -57,6 +59,23 @@ To give the schematic more room, click the arrow at the right of the tabs, or th
 looking at. Only the tabs remain; click one to bring the panel back. Drag the upper edge to change
 its height. RigelSpice remembers both the next time it starts. Starting a simulation opens the
 panel.
+
+## Choosing the result to show
+
+A run can produce several results, for example a transient analysis and an operating point when
+the drawing has both `.tran` and `.op`. The **Results** tab lists them as a table like that of the operating point, with the **Name** of
+each result and its **Kind** (transient, ac, operating point and so on), in the order the run
+produced them. The row shown is filled; click another to show it.
+
+![The Results tab: a row for each result of the run, the operating point filled as the one shown](images/results-tab.png)
+
+- A plot (transient, AC, DC sweep and so on) is shown in the [plot pane](plot-pane.md), which
+  opens if you had hidden it, with its view reset.
+- The operating point is shown in the **Operating Point** tab.
+
+The list scrolls when it is long. A run with one result
+lists it too, so that you can see what was run. Running again keeps your choice when that result
+is still there; otherwise the first result is shown.
 
 ## The operating-point table
 
@@ -89,8 +108,10 @@ offers are rows.
 The filter, the order, the collapsed sections and the digits stay for the next run; the
 reference stays until you open another file. None of them is saved with the circuit.
 
-While an operating point is the result chosen in the [plot pane](plot-pane.md#showing-and-docking),
-the pane shrinks to its selector, so that the schematic has the room.
+While an operating point is the result chosen in the
+[list of results](#choosing-the-result-to-show), the [plot pane](plot-pane.md#showing-and-docking)
+is not shown, so that the schematic has the room. Choose a plot and the pane comes back at the
+size you gave it.
 
 ## The output log
 

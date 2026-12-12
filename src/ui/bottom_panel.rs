@@ -1,10 +1,10 @@
-//! The panel at the bottom of the window, with the Simulation and Compiler tabs (feature 020,
+//! The panel at the bottom of the window, with the Simulation, Results, Operating Point and Compiler tabs (feature 020,
 //! contracts/bottom-panel.md). The layout follows the messages dock of Qucs-S
 //! (`../qucs_s/qucs/messagedock.cpp`); no code is taken from it.
 
 use eframe::egui::{
-    self, Align, Color32, Label, Layout, Panel, Response, RichText, ScrollArea, Sense, TextStyle,
-    Ui, WidgetInfo, accesskit::Role, vec2,
+    self, Align, Align2, Color32, Label, Layout, Panel, Rect, Response, RichText, ScrollArea,
+    Sense, TextStyle, Ui, WidgetInfo, accesskit::Role, vec2,
 };
 use rigelspice_core::sim::{LogLine, Stream};
 
@@ -36,6 +36,8 @@ pub enum BottomTab {
     /// Buttons, status and log of the simulation.
     #[default]
     Simulation,
+    /// The list of the results of the last run, to choose the one to show (spec 030).
+    Results,
     /// The table of the operating point (spec 029).
     OperatingPoint,
     /// Not available yet.
@@ -43,11 +45,17 @@ pub enum BottomTab {
 }
 
 impl BottomTab {
-    const ALL: [Self; 3] = [Self::Simulation, Self::OperatingPoint, Self::Compiler];
+    const ALL: [Self; 4] = [
+        Self::Simulation,
+        Self::Results,
+        Self::OperatingPoint,
+        Self::Compiler,
+    ];
 
     fn label(self) -> &'static str {
         match self {
             Self::Simulation => "Simulation",
+            Self::Results => "Results",
             Self::OperatingPoint => "Operating Point",
             Self::Compiler => "Compiler",
         }
@@ -76,6 +84,24 @@ pub enum Mark {
     Stopped,
 }
 
+/// One result of a run, as a row of the Results tab.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct ResultEntry {
+    /// The name of the result.
+    pub name: String,
+    /// What kind of analysis gave it, in words: "transient", "operating point" and so on.
+    pub kind: &'static str,
+}
+
+/// The results of the last run, which the Results tab lists so that one can be chosen.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct ResultsList<'a> {
+    /// The results, in the order the run produced them; empty without results.
+    pub entries: &'a [ResultEntry],
+    /// The position in `entries` of the result shown; ignored when `entries` is empty.
+    pub shown: usize,
+}
+
 /// What the Simulation tab shows.
 #[derive(Clone, Copy, Debug)]
 pub struct RunReport<'a> {
@@ -87,6 +113,8 @@ pub struct RunReport<'a> {
     pub progress: Option<&'a str>,
     /// The log of the current or last run.
     pub lines: &'a [LogLine],
+    /// The results of the last run.
+    pub results: ResultsList<'a>,
 }
 
 /// What the Operating Point tab shows and keeps.
@@ -142,6 +170,7 @@ pub fn show(
             ui.set_clip_rect(ui.clip_rect().intersect(room));
             match state.tab {
                 BottomTab::Simulation => simulation(ui, report, &mut commands),
+                BottomTab::Results => results_tab(ui, report.results, &mut commands),
                 BottomTab::OperatingPoint => match op.rows {
                     Some(rows) => op_table::show(
                         ui,
@@ -167,32 +196,34 @@ pub fn show(
 }
 
 fn tab_strip(ui: &mut Ui, settings: &mut Settings, state: &mut BottomPanel, has_op: bool) {
-    ui.horizontal(|ui| {
-        for tab in BottomTab::ALL {
-            let selected = state.tab == tab;
-            let enabled = tab != BottomTab::OperatingPoint || has_op;
-            let response = ui
-                .add_enabled_ui(enabled, |ui| ui.selectable_label(selected, tab.label()))
-                .inner;
-            let response = if enabled {
-                response
-            } else {
-                response.on_disabled_hover_text(NO_OP_HINT)
-            };
-            if response.clicked() {
-                // A click on the tab already shown retracts the panel.
-                settings.bottom_open = !(selected && settings.bottom_open);
-                state.tab = tab;
-            }
+    // The arrow first, so that it stays in view when the tabs do not fit: it is the way to
+    // retract the panel.
+    ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
+        let (glyph, label) = if settings.bottom_open {
+            (Glyph::ChevronDown, "Retract panel")
+        } else {
+            (Glyph::ChevronUp, "Expand panel")
+        };
+        if icon_button(ui, glyph, label, false).clicked() {
+            settings.bottom_open = !settings.bottom_open;
         }
-        ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let (glyph, label) = if settings.bottom_open {
-                (Glyph::ChevronDown, "Retract panel")
-            } else {
-                (Glyph::ChevronUp, "Expand panel")
-            };
-            if icon_button(ui, glyph, label, false).clicked() {
-                settings.bottom_open = !settings.bottom_open;
+        ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
+            for tab in BottomTab::ALL {
+                let selected = state.tab == tab;
+                let enabled = tab != BottomTab::OperatingPoint || has_op;
+                let response = ui
+                    .add_enabled_ui(enabled, |ui| ui.selectable_label(selected, tab.label()))
+                    .inner;
+                let response = if enabled {
+                    response
+                } else {
+                    response.on_disabled_hover_text(NO_OP_HINT)
+                };
+                if response.clicked() {
+                    // A click on the tab already shown retracts the panel.
+                    settings.bottom_open = !(selected && settings.bottom_open);
+                    state.tab = tab;
+                }
             }
         });
     });
@@ -251,6 +282,83 @@ fn simulation(ui: &mut Ui, report: RunReport<'_>, commands: &mut Vec<Command>) {
     status_line(ui, report);
     ui.separator();
     log(ui, report.lines);
+}
+
+/// The hint of the Results tab when there is nothing to list.
+const NO_RESULTS_HINT: &str = "Run a simulation to see its results here.";
+
+/// The room of the name column of the Results tab, in points, at least.
+const NAME_COLUMN: f32 = 220.0;
+
+/// The results of the last run as a table like that of the operating point: column heads, then
+/// one row per result, the one shown filled. A click on another row asks to show it.
+fn results_tab(ui: &mut Ui, list: ResultsList<'_>, commands: &mut Vec<Command>) {
+    if list.entries.is_empty() {
+        ui.label(NO_RESULTS_HINT);
+        return;
+    }
+    let font = TextStyle::Body.resolve(ui.style());
+    let row_h = ui.text_style_height(&TextStyle::Body) + 6.0;
+    let kind_left = NAME_COLUMN + 8.0;
+    // The heads, in the weak color of the table of the operating point.
+    let (head, _) = ui.allocate_exact_size(vec2(ui.available_width(), row_h), Sense::hover());
+    for (label, left) in [("Name", 8.0), ("Kind", kind_left)] {
+        ui.painter().text(
+            egui::pos2(head.left() + left, head.center().y),
+            Align2::LEFT_CENTER,
+            label,
+            font.clone(),
+            ui.visuals().text_color(),
+        );
+    }
+    ScrollArea::vertical()
+        .id_salt("simulation_results")
+        .auto_shrink(false)
+        .show_rows(ui, row_h, list.entries.len(), |ui, range| {
+            for index in range {
+                let entry = &list.entries[index];
+                let shown = index == list.shown;
+                let (rect, response) =
+                    ui.allocate_exact_size(vec2(ui.available_width(), row_h), Sense::click());
+                response.widget_info(|| {
+                    WidgetInfo::selected(Role::Button, true, shown, entry.name.as_str())
+                });
+                let visuals = ui.visuals();
+                let (name_color, kind_color) = if shown {
+                    ui.painter()
+                        .rect_filled(rect, 2.0, visuals.selection.bg_fill);
+                    (
+                        visuals.selection.stroke.color,
+                        visuals.selection.stroke.color,
+                    )
+                } else {
+                    if response.hovered() {
+                        ui.painter()
+                            .rect_filled(rect, 2.0, visuals.widgets.hovered.weak_bg_fill);
+                    }
+                    (visuals.text_color(), visuals.weak_text_color())
+                };
+                let clip =
+                    Rect::from_min_size(rect.min + vec2(8.0, 0.0), vec2(NAME_COLUMN - 8.0, row_h));
+                ui.painter().with_clip_rect(clip).text(
+                    egui::pos2(rect.left() + 8.0, rect.center().y),
+                    Align2::LEFT_CENTER,
+                    &entry.name,
+                    font.clone(),
+                    name_color,
+                );
+                ui.painter().text(
+                    egui::pos2(rect.left() + kind_left, rect.center().y),
+                    Align2::LEFT_CENTER,
+                    entry.kind,
+                    font.clone(),
+                    kind_color,
+                );
+                if response.on_hover_text(&entry.name).clicked() && !shown {
+                    commands.push(Command::ShowResult(index));
+                }
+            }
+        });
 }
 
 fn status_line(ui: &mut Ui, report: RunReport<'_>) {

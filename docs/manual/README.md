@@ -1,6 +1,6 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.6.3. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.6.6. The **Help** menu shows the version you have installed.
 
 **Changed in 0.6.3:** the cursors have new colors and tabs that name them on the plot, and some
 signal colors changed so that none looks like a cursor. See

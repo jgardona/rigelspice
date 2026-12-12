@@ -73,23 +73,6 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
 
     // Header.
     ui.horizontal_wrapped(|ui| {
-        // An operating point keeps its selector even when it is the only result, so that the
-        // retracted pane still says what was run.
-        if results.plots.len() > 1 || is_operating_point(&results.plots[view.plot_index]) {
-            egui::ComboBox::from_id_salt("plot_select")
-                .selected_text(&results.plots[view.plot_index].name)
-                .show_ui(ui, |ui| {
-                    for (i, p) in results.plots.iter().enumerate() {
-                        if ui
-                            .selectable_value(&mut view.plot_index, i, &p.name)
-                            .changed()
-                        {
-                            view.reset = true;
-                            view.last_x_range = None;
-                        }
-                    }
-                });
-        }
         let plot = &results.plots[view.plot_index];
         if is_operating_point(plot) {
             // A single point per signal: no signal selection, view or cursors (FR-036).

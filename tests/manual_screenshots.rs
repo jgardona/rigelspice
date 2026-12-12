@@ -162,7 +162,7 @@ fn analysis(f: &mut Fixture, kind: AnalysisKind) {
         .iter()
         .position(|p| p.analysis == kind)
         .expect("the analysis ran");
-    f.app_mut().plot.plot_index = index;
+    f.app_mut().plot.select_plot(index);
     settle(f);
     click(f, "Reset view");
 }
@@ -1601,6 +1601,35 @@ fn operating_point_scenes() {
         &mut f,
         "operating-point-tab",
         &["Node voltages", "Branch currents", "v(out) ="],
+        Region::Window,
+    );
+}
+
+// ---------------------------------------------------------------- results list (spec 030)
+
+#[test]
+fn results_list_scene() {
+    let mut f = app_sized(
+        820.0,
+        Settings {
+            bottom_height: 300.0,
+            ..common::settings()
+        },
+    );
+    show(
+        &mut f,
+        labeled_divider(".tran 10u 1m\n.op", ComponentKind::DcVoltageSource),
+    );
+    simulate(&mut f);
+    // The run retracted the panel; the picture is about the list in its Results tab.
+    f.app_mut().settings.bottom_open = true;
+    f.app_mut().bottom.tab = rigelspice::ui::bottom_panel::BottomTab::Results;
+    f.app_mut().canvas.fit_request = true;
+    settle(&mut f);
+    capture(
+        &mut f,
+        "results-tab",
+        &["Results", "Transient Analysis"],
         Region::Window,
     );
 }

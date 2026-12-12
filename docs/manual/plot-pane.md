@@ -12,10 +12,12 @@ The plot pane works like an oscilloscope screen.
 docks it with **Dock Top** (the default), **Dock Bottom**, **Dock Left** or **Dock Right**. Drag
 its inner edge to resize it. RigelSpice remembers these choices.
 
-If the run had several analyses, the first list of the header chooses which result to show. An
-operating point (`.op`) has no plot: its values are in the **Operating Point** tab of the
+If the run had several analyses, the
+[list in the Results tab](simulation.md#choosing-the-result-to-show) of the bottom
+panel chooses which one to show; the pane has only what belongs to the plot. An operating point
+(`.op`) has no plot: its values are in the **Operating Point** tab of the
 [bottom panel](simulation.md#the-operating-point-table), and while it is the result chosen the
-pane shrinks to that list. Choose a plot again and the pane returns to the size you gave it.
+pane is not shown. Choose a plot again and the pane returns to the size you gave it.
 
 ### Finding a signal on the drawing
 

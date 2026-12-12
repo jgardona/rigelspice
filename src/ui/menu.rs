@@ -43,6 +43,8 @@ pub enum Command {
     Run,
     /// Simulation → Stop.
     Stop,
+    /// A click on an entry of the results list of the Simulation tab: shows that result.
+    ShowResult(usize),
     /// Simulation → Show Netlist.
     ShowNetlist,
     /// Simulation → Show Output Log: opens the log in the bottom panel.

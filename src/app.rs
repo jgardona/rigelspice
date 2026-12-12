@@ -25,7 +25,9 @@ use crate::platform::desktop_theme::{DesktopTheme, NoDesktopTheme};
 use crate::platform::file_dialogs::FileDialogs;
 use crate::platform::web_browser::{UnavailableBrowser, WebBrowser};
 use crate::settings::{Settings, ThemeChoice};
-use crate::ui::bottom_panel::{self, BottomPanel, BottomTab, Mark, OpPanel, RunReport};
+use crate::ui::bottom_panel::{
+    self, BottomPanel, BottomTab, Mark, OpPanel, ResultEntry, ResultsList, RunReport,
+};
 use crate::ui::canvas::symbols::Palette;
 use crate::ui::canvas::{self, CanvasState};
 use crate::ui::dialogs::{self, Dialog, DialogOutcome, PendingAction, SettingsDialog};
@@ -343,13 +345,13 @@ impl RigelApp {
         {
             let results = self.last_success.as_ref().and_then(|o| o.results.as_ref());
             let plot = &mut self.plot;
-            // While an operating point is chosen, the pane is only its selector (spec 029).
-            let fit = results.is_some_and(|r| {
+            // An operating point has no plot: while it is chosen the pane is not drawn (spec 030).
+            let hide = results.is_some_and(|r| {
                 r.plots
                     .get(plot.plot_index)
                     .is_some_and(|p| p.is_operating_point())
             });
-            dock::show_plot_panel(ui, &mut self.settings, fit, |ui| {
+            dock::show_plot_panel(ui, &mut self.settings, hide, |ui| {
                 plot_pane::show(ui, results, plot)
             });
             if let Some(message) = plot.message.take() {
@@ -461,11 +463,16 @@ impl RigelApp {
         } else {
             self.last_output.as_ref().map_or(&[][..], |o| &o.log)
         };
+        let entries = self.result_entries();
         let report = RunReport {
             mark,
             status: &status,
             progress: self.progress.as_deref(),
             lines,
+            results: ResultsList {
+                entries: &entries,
+                shown: self.plot.plot_index,
+            },
         };
         let rows = self.op_rows.as_ref().map(|(_, rows)| rows.as_slice());
         let op = OpPanel {
@@ -474,6 +481,46 @@ impl RigelApp {
             state: &mut self.op_table,
         };
         bottom_panel::show(ui, &mut self.settings, &mut self.bottom, report, op)
+    }
+
+    /// The rows of the Results tab: the plots of the shown results, with their kind.
+    fn result_entries(&self) -> Vec<ResultEntry> {
+        use rigelspice_core::sim::AnalysisKind;
+        self.shown_results()
+            .map(|r| {
+                r.plots
+                    .iter()
+                    .map(|p| ResultEntry {
+                        name: p.name.clone(),
+                        kind: match p.analysis {
+                            AnalysisKind::Transient => "transient",
+                            AnalysisKind::Ac => "ac",
+                            AnalysisKind::DcSweep => "dc sweep",
+                            AnalysisKind::Op => "operating point",
+                            AnalysisKind::Spectrum => "spectrum",
+                            AnalysisKind::Other(_) => "other",
+                        },
+                    })
+                    .collect()
+            })
+            .unwrap_or_default()
+    }
+
+    /// Shows the result at `index` of the shown results: an operating point in its tab, a plot in
+    /// the plot pane, which a plot brings back when it was hidden.
+    fn show_result(&mut self, index: usize) {
+        let Some(plot) = self.shown_results().and_then(|r| r.plots.get(index)) else {
+            return;
+        };
+        let is_op = plot.is_operating_point();
+        self.plot.select_plot(index);
+        if is_op {
+            if self.settings.bottom_open {
+                self.bottom.tab = BottomTab::OperatingPoint;
+            }
+        } else {
+            self.settings.plot_visible = true;
+        }
     }
 
     /// Builds the rows of the operating point of the shown results, again only when the results
@@ -675,6 +722,7 @@ impl RigelApp {
                     generate_lenient(&self.doc.schematic).text(),
                 ));
             }
+            Command::ShowResult(index) => self.show_result(index),
             Command::ShowLog => self.open_simulation_tab(),
             Command::TogglePlot => self.settings.plot_visible = !self.settings.plot_visible,
             Command::Dock(side) => {

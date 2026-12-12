@@ -45,8 +45,8 @@ in it, the circuit still uses the definition it was saved with;
 
 ## The plot is empty
 
-Open **Signals** and tick what you want to see. Check that the first list of the header shows the
-analysis you expect. “Run a simulation to see results.” means that no run has succeeded yet.
+Open **Signals** and tick what you want to see. Check that the **Results** tab of the bottom panel has the
+analysis you expect marked. “Run a simulation to see results.” means that no run has succeeded yet.
 
 ## A voltage or current is missing
 

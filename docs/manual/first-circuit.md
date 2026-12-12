@@ -65,8 +65,8 @@ Click elsewhere to finish.
 
 ## 5. Run it
 
-Press `F5`, or choose **Simulation → Run**. The plot pane opens with the results. In the plot
-header, choose **Transient Analysis** in the first list. Then open **Signals** and make sure that
+Press `F5`, or choose **Simulation → Run**. The plot pane opens with the results. In the
+**Results** tab of the bottom panel, click **Transient Analysis**. Then open **Signals** and make sure that
 `v(in)` and `v(out)` are ticked.
 
 ![The transient results: the output sine is smaller than the input sine and lags behind it](images/walkthrough-plot.png)
@@ -76,7 +76,7 @@ at work.
 
 ## 6. Measure the cutoff frequency
 
-1. In the first list of the plot header, choose **AC Analysis**.
+1. In the **Results** tab of the bottom panel, click **AC Analysis**.
 2. Open **Signals**, press **Hide all** and tick `v(out)`.
 3. Open **Measure** and tick **Measure v(out) dB**.
 4. Open **Measure** again, then **Choose measurements**, and tick **Upper cutoff**.

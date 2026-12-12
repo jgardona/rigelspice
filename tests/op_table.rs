@@ -99,7 +99,7 @@ fn has(f: &Fixture, text: &str) -> bool {
     f.harness.query_by_label(text).is_some()
 }
 
-/// The tab of the strip: the lowest widget with that label (the plot selector has the same name).
+/// The tab of the strip: the lowest widget with that label .
 fn tab<'a>(f: &'a Fixture, label: &'a str) -> egui_kittest::Node<'a> {
     f.harness
         .query_all_by_label(label)
@@ -120,7 +120,7 @@ fn canvas_top(f: &Fixture) -> f32 {
     f.app().canvas.canvas_rect.expect("canvas drawn").top()
 }
 
-/// How many results selectors the plot pane shows.
+/// How many drop-down lists the window shows: the plot pane has no results selector.
 fn selectors(f: &Fixture) -> usize {
     f.harness
         .query_all_by_role(eframe::egui::accesskit::Role::ComboBox)
@@ -198,44 +198,47 @@ fn a_retracted_panel_stays_retracted_and_the_status_says_so() {
     assert_eq!(status(&f), "Operating point ready");
 }
 
-// ---- User Story 2: the retracted pane ----
+// ---- User Story 2: no pane while an operating point is shown (spec 030 replaces the
+// selector-only pane of spec 029) ----
 
 #[test]
-fn the_pane_is_only_its_selector_while_an_operating_point_is_shown() {
+fn the_pane_is_gone_while_an_operating_point_is_shown() {
     let mut f = fixture_with_bottom_panel();
     drawing(&mut f);
     run(&mut f, tran_and_op());
-    f.app_mut().plot.plot_index = 0;
+    f.app_mut().settings.plot_visible = true;
+    f.app_mut().plot.select_plot(0);
     f.frames(3);
     let tall = canvas_top(&f);
     let size = f.app().settings.plot_size;
-    f.app_mut().plot.plot_index = 1;
+    f.app_mut().plot.select_plot(1);
     f.frames(3);
     let short = canvas_top(&f);
     assert!(short + 100.0 < tall, "{short} against {tall}");
-    f.app_mut().plot.plot_index = 0;
+    f.app_mut().plot.select_plot(0);
     f.frames(3);
     assert!((canvas_top(&f) - tall).abs() < 2.0, "the size comes back");
     assert_eq!(f.app().settings.plot_size, size, "and was never changed");
 }
 
 #[test]
-fn an_operating_point_alone_keeps_its_selector_and_nothing_under_it() {
+fn an_operating_point_alone_leaves_no_pane_and_no_selector() {
     let f = ready();
     assert!(canvas_top(&f) < 130.0, "{}", canvas_top(&f));
-    assert_eq!(selectors(&f), 1, "the selector stays");
+    assert_eq!(selectors(&f), 0, "the selector is in the Simulation tab");
 }
 
 #[test]
-fn on_a_side_dock_the_pane_is_only_as_wide_as_its_selector() {
+fn on_a_side_dock_the_pane_is_gone_too() {
     let mut f = fixture_with_bottom_panel();
     drawing(&mut f);
     f.app_mut().settings.dock_side = DockSide::Left;
+    f.app_mut().settings.plot_visible = true;
     run(&mut f, tran_and_op());
-    f.app_mut().plot.plot_index = 0;
+    f.app_mut().plot.select_plot(0);
     f.frames(3);
     let wide = f.app().canvas.canvas_rect.unwrap().left();
-    f.app_mut().plot.plot_index = 1;
+    f.app_mut().plot.select_plot(1);
     f.frames(3);
     let narrow = f.app().canvas.canvas_rect.unwrap().left();
     assert!(narrow + 100.0 < wide, "{narrow} against {wide}");

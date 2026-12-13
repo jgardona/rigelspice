@@ -21,6 +21,7 @@ mod measure_panel;
 mod measurements;
 mod palette;
 mod placement;
+mod plot_names;
 mod signal_list;
 mod spectrum_plot;
 mod spectrum_view;
@@ -123,7 +124,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
             view.x_cursors = [None, None];
             view.y_cursors = [None; 2];
         }
-        if let Some(t) = view.last_transform {
+        if let Some(t) = view.selected_transform() {
             let b = t.bounds();
             let cx = (b.min()[0] + b.max()[0]) / 2.0;
             let cy = (b.min()[1] + b.max()[1]) / 2.0;
@@ -151,7 +152,9 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
                 ),
                 (1, "Y2", 1.0, "Add or remove Y cursor 2 (Shift+2 places it)"),
             ] {
-                let placed = view.y_cursors[i].is_some();
+                // The button shows the selected plot: on when the cursor is in it. A cursor that
+                // is in another plot moves to the selected one when the button is pressed.
+                let placed = view.y_cursors[i].is_some_and(|c| Some(c.key()) == view.selected_plot);
                 if cursor_button(ui, label, placed, hover) {
                     if placed {
                         view.remove_cursor(CursorRef::Y(i));
@@ -191,6 +194,7 @@ pub fn show(ui: &mut Ui, results: Option<&ResultSet>, view: &mut PlotView) {
     // The layout decides which plots there are, and may have changed since the traces were built.
     let y_cursors = view.y_cursors;
     view.retain_y_cursors(traces, &cache.plots);
+    view.reconcile_selected_plot(traces, &cache);
     // The header is drawn already: another frame brings its buttons up to date.
     if view.y_cursors != y_cursors {
         ui.ctx().request_repaint();

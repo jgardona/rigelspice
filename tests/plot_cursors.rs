@@ -10,7 +10,7 @@ use eframe::egui::{self, Color32, Key, Modifiers, Pos2, Rect, pos2, vec2};
 use egui_kittest::kittest::{NodeT, Queryable};
 use rigelspice::settings::ThemeChoice;
 use rigelspice::ui::menu::Command;
-use rigelspice::ui::plot_pane::{Layout, Snap};
+use rigelspice::ui::plot_pane::{Layout, PlotKey, PlotSlot, Snap};
 use rigelspice_core::measure::Feature;
 use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, Quantity, ResultSet, Vector, VectorData};
@@ -443,12 +443,46 @@ fn a_y_cursor_removed_with_its_plot_leaves_its_button_off() {
     f.app_mut().plot.set_layout(Layout::Stacked);
     f.frames(5);
     f.app_mut().plot.place_y_on(0, 0.0, Unit::Ampere);
+    f.app_mut().plot.select_plot_of(PlotKey {
+        slot: PlotSlot::MAIN,
+        unit: Unit::Ampere,
+    });
     f.frames(3);
     assert!(toggled(&f, "Y1"));
     toggle_signal(&mut f, "i(v1)");
     f.frames(3);
     assert!(f.app().plot.y_cursors[0].is_none());
     assert!(!toggled(&f, "Y1"));
+}
+
+/// The Y buttons show the cursors of the selected plot: off when it has none, on for each one it
+/// has; a button pressed there puts the cursor in that plot.
+#[test]
+fn the_y_buttons_follow_the_selected_plot() {
+    let mut f = voltage_and_current();
+    f.app_mut().plot.set_layout(Layout::Stacked);
+    f.frames(5);
+    let volts = PlotKey {
+        slot: PlotSlot::MAIN,
+        unit: Unit::Volt,
+    };
+    let amps = PlotKey {
+        slot: PlotSlot::MAIN,
+        unit: Unit::Ampere,
+    };
+    f.app_mut().plot.place_y_in(0, 0.0, amps);
+    f.frames(3);
+    // The top plot is selected and has no Y cursor.
+    assert!(!toggled(&f, "Y1") && !toggled(&f, "Y2"));
+    f.app_mut().plot.select_plot_of(amps);
+    f.frames(3);
+    assert!(toggled(&f, "Y1") && !toggled(&f, "Y2"));
+    // Back to the top plot, a press puts the cursor there, out of the other plot.
+    f.app_mut().plot.select_plot_of(volts);
+    f.frames(3);
+    press(&mut f, "Y1");
+    assert_eq!(f.app().plot.y_cursors[0].map(|c| c.key()), Some(volts));
+    assert!(toggled(&f, "Y1"));
 }
 
 // ---- Spec 027: the look of the cursors.
@@ -725,23 +759,25 @@ fn a_y_cursor_shows_its_level_in_its_color() {
         .position_from_point_y(top);
     let (_, rect, _) = plot_text(&f, "Y1");
     assert!(rect.top() >= line, "{rect:?} below {line}");
-    let boxes = f
+    // A dark veil sits behind the label, so that it reads over traces and other labels.
+    let (_, label, _) = plot_text(&f, "Y1");
+    let veil = f
         .harness
         .ctx
         .global_style()
         .visuals
         .extreme_bg_color
-        .gamma_multiply(0.8);
+        .gamma_multiply(0.7);
     assert!(
-        !filled_rects(&f)
+        filled_rects(&f)
             .iter()
-            .any(|(r, fill)| *fill == boxes && frame(&f).contains(r.center())),
-        "no translucent name box"
+            .any(|(r, fill)| *fill == veil && r.contains_rect(label)),
+        "a translucent box behind the label"
     );
 }
 
 /// Spec 027, US2 scenario 6: with both Y cursors on one plot, the ΔY mark gives their signed
-/// difference as the readout does.
+/// difference as the readout does, and the change on the right axis when there is one.
 #[test]
 fn two_y_cursors_are_dimensioned_by_delta_y() {
     let mut f = dark();
@@ -759,7 +795,10 @@ fn two_y_cursors_are_dimensioned_by_delta_y() {
         rigelspice_core::units::format_engineering(b.y - a.y, a.pane.symbol())
     );
     let (text, rect, _) = plot_text(&f, "ΔY");
-    assert_eq!(text, expected);
+    // The plot has a right axis too: its change comes on a second line.
+    let (left, right) = text.split_once('\n').expect("two lines");
+    assert_eq!(left, expected);
+    assert!(right.starts_with("ΔY right "), "{right:?}");
     assert!(
         frame(&f).right() - rect.right() < 30.0,
         "{rect:?} at the right edge"

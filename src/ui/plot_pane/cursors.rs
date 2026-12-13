@@ -405,12 +405,13 @@ impl PlotView {
         }
     }
 
-    /// Places a Y cursor at a left-axis coordinate of the top plot. It belongs to the unit of
-    /// that axis, so nothing happens while no trace has been built and there is no axis.
+    /// Places a Y cursor at a left-axis coordinate of the selected plot, the top one when none
+    /// is. It belongs to the unit of that axis, so nothing happens while no trace has been built
+    /// and there is no axis.
     pub fn place_y(&mut self, index: usize, y: f64) {
         let top = self.trace_cache.as_ref().and_then(|c| {
             (!c.traces.is_empty())
-                .then(|| self.plot_plans(&c.traces, &c.plots).first().map(|p| p.key))
+                .then(|| self.selected_key(&self.plot_keys(&c.traces, &c.plots)))
                 .flatten()
         });
         if let Some(key) = top {

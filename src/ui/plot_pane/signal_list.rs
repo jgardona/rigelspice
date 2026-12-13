@@ -96,18 +96,23 @@ fn side_width(ui: &Ui) -> f32 {
 }
 
 /// The width of the plot selector, wide enough for its longest name and the arrow.
-fn plot_box_width(ui: &Ui) -> f32 {
-    text_width(ui, "New plot") + ui.spacing().icon_width + 3.0 * ui.spacing().button_padding.x
+fn plot_box_width(ui: &Ui, view: &PlotView) -> f32 {
+    let longest = view
+        .slot_names()
+        .iter()
+        .map(|name| text_width(ui, name))
+        .fold(text_width(ui, "New plot"), f32::max);
+    longest + ui.spacing().icon_width + 3.0 * ui.spacing().button_padding.x
 }
 
 /// What the plot selector and the axis toggle of a displayed signal take, with their spacing
 /// (spec 026, FR-011).
-fn controls_width(ui: &Ui) -> f32 {
-    plot_box_width(ui) + 2.0 * side_width(ui) + 3.0 * ui.spacing().item_spacing.x
+fn controls_width(ui: &Ui, view: &PlotView) -> f32 {
+    plot_box_width(ui, view) + 2.0 * side_width(ui) + 3.0 * ui.spacing().item_spacing.x
 }
 
 /// What a row takes beside its name.
-fn row_overhead(ui: &Ui) -> f32 {
+fn row_overhead(ui: &Ui, view: &PlotView) -> f32 {
     let only = only_width(ui);
     let spacing = ui.spacing();
     SWATCH
@@ -115,7 +120,7 @@ fn row_overhead(ui: &Ui) -> f32 {
         + spacing.icon_spacing
         + 3.0 * spacing.item_spacing.x
         + only
-        + controls_width(ui)
+        + controls_width(ui, view)
 }
 
 /// The contents of the popup that hangs on the button at `anchor`.
@@ -131,7 +136,7 @@ fn list(ui: &mut Ui, view: &mut PlotView, plot: &PlotData, anchor: Rect) {
         .fold(0.0, f32::max);
     let scroll_bar = ui.spacing().scroll.allocated_width();
     let widest = window.width() - frame.x - 2.0 * MARGIN;
-    let width = (longest + row_overhead(ui) + scroll_bar)
+    let width = (longest + row_overhead(ui, view) + scroll_bar)
         .max(MIN_WIDTH)
         .min(widest);
     ui.set_width(width);
@@ -230,7 +235,7 @@ fn signal_row(
         // Where the signal is, when it is displayed (spec 026).
         let placement = index.filter(|index| on && index.shows(&entry.name));
         let controls = if placement.is_some() {
-            controls_width(ui)
+            controls_width(ui, view)
         } else {
             0.0
         };
@@ -299,11 +304,11 @@ fn signal_row(
 fn placement_controls(ui: &mut Ui, view: &mut PlotView, name: &str, state: &SignalPlacement) {
     let mut send = None;
     // A submenu, not a combo box: the list is a menu, and a combo box in it closes the list.
-    let menu = ui.menu_button(state.slot.label(), |ui| {
+    let menu = ui.menu_button(view.slot_name(state.slot), |ui| {
         for (slot, verdict) in &state.plots {
             let item = ui.add_enabled(
                 verdict.is_ok(),
-                Button::selectable(*slot == state.slot, slot.label()),
+                Button::selectable(*slot == state.slot, view.slot_name(*slot)),
             );
             let item = match verdict {
                 Err(unit) => item.on_disabled_hover_text(blocked_tip(*unit)),

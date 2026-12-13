@@ -64,6 +64,11 @@ pub(super) struct CursorMarks {
     pub colors: CursorColors,
 }
 
+/// How opaque the veil behind a cursor label is.
+const BACKDROP_ALPHA: f32 = 0.7;
+/// Room in points that the veil takes around a label.
+const LABEL_PAD: f32 = 2.0;
+
 /// The side of the view that a cursor outside it lies beyond.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Edge {
@@ -284,6 +289,8 @@ pub(super) fn paint_cursor_marks(
         }
     }
 
+    // A dark veil behind the labels, so that they read over traces and over each other.
+    let backdrop = ui.visuals().extreme_bg_color.gamma_multiply(BACKDROP_ALPHA);
     // The names and levels of the Y cursors, in their colors (FR-006).
     let labels = [0, 1].map(|i| {
         marks.y[i]
@@ -297,6 +304,7 @@ pub(super) fn paint_cursor_marks(
     });
     for (i, rect) in y_label_rects(frame, sizes).into_iter().enumerate() {
         if let (Some(rect), Some(galley)) = (rect, &labels[i]) {
+            painter.rect_filled(rect.expand(LABEL_PAD), 2.0, backdrop);
             painter.galley(rect.min, galley.clone(), marks.colors.of(i));
         }
     }
@@ -320,13 +328,13 @@ pub(super) fn paint_cursor_marks(
         for y in [top, bottom] {
             painter.hline(x - DELTA_TICK..=x + DELTA_TICK, y, stroke);
         }
-        painter.text(
+        let galley = painter.layout_no_wrap(text.clone(), font, color);
+        let rect = Align2::RIGHT_CENTER.anchor_size(
             pos2(x - DELTA_TEXT_GAP, (top + bottom) / 2.0),
-            Align2::RIGHT_CENTER,
-            text,
-            font,
-            color,
+            galley.size(),
         );
+        painter.rect_filled(rect.expand(LABEL_PAD), 2.0, backdrop);
+        painter.galley(rect.min, galley, color);
     }
     window
 }

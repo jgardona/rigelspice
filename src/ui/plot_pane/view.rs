@@ -1,6 +1,6 @@
 //! The state of the plot pane and the rules by which it changes.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
 use eframe::egui::{Color32, Rect};
@@ -21,6 +21,7 @@ use super::export::ExportRequest;
 use super::math::MathSignal;
 use super::math_dialog::MathDialog;
 use super::measurements::{MeasureKey, MeasuredSignal, Measurements};
+use super::plot_names::Renaming;
 use super::spectrum_view::SpectrumView;
 use super::traces::{PlotX, PointsCache, Trace, TraceCache, axis_scale};
 
@@ -101,6 +102,12 @@ pub struct PlotView {
     pub(super) snap_controls_open: bool,
     /// Y cursors.
     pub y_cursors: [Option<YCursor>; 2],
+    /// The plot that the Y cursor buttons act on; the top one until the user chooses another.
+    pub(super) selected_plot: Option<PlotKey>,
+    /// The names that the user gave to plots.
+    pub(super) plot_names: HashMap<PlotKey, String>,
+    /// The plot whose name is being edited.
+    pub(super) renaming: Option<Renaming>,
     /// What the user asked to export, to be taken by the application.
     pub export_request: Option<ExportRequest>,
     /// Set while a picture of the plot is being taken: what follows the pointer is left out.
@@ -186,6 +193,9 @@ impl Default for PlotView {
             message: None,
             snap_controls_open: false,
             y_cursors: [None; 2],
+            selected_plot: None,
+            plot_names: HashMap::new(),
+            renaming: None,
             export_request: None,
             capturing: false,
             plot_area: None,

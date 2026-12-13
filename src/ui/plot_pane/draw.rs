@@ -3,8 +3,8 @@
 use eframe::egui::emath;
 use eframe::egui::{Color32, Id, Rect, TextStyle, Ui, Vec2b, pos2, vec2};
 use egui_plot::{
-    AxisHints, GridMark, HPlacement, Legend, Line, Plot, PlotPoint, PlotPoints, PlotTransform,
-    Points,
+    AxisHints, Corner, GridMark, HPlacement, Legend, Line, Plot, PlotPoint, PlotPoints,
+    PlotTransform, Points,
 };
 use rigelspice_core::measure::{AxisScale, XOrder, interpolate};
 use rigelspice_core::signal::unit::Unit;
@@ -287,7 +287,11 @@ fn draw_pane(
     };
     let mut plot_widget = Plot::new("results_plot")
         .id(id)
-        .legend(Legend::default())
+        .legend(Legend::default().position(if frame.stacked {
+            Corner::LeftTop
+        } else {
+            Corner::RightTop
+        }))
         .height(frame.height)
         .width(frame.width)
         .allow_drag(allow_drag)
@@ -465,10 +469,18 @@ fn draw_pane(
             })
         }),
         delta_y: match cursors_y {
-            [Some(a), Some(b)] => Some(format!(
-                "ΔY {}",
-                format_engineering(b.y - a.y, a.pane.symbol())
-            )),
+            [Some(a), Some(b)] => {
+                let mut text = format!("ΔY {}", format_engineering(b.y - a.y, a.pane.symbol()));
+                // The change on the right axis, when the plot has one.
+                if let Some(map) = secondary {
+                    let delta = map.to_secondary(b.y) - map.to_secondary(a.y);
+                    text.push_str(&format!(
+                        "\nΔY right {}",
+                        format_engineering(delta, spec.axes.right_unit().symbol())
+                    ));
+                }
+                Some(text)
+            }
             _ => None,
         },
         x_tabs: frame.topmost,
@@ -507,6 +519,12 @@ fn draw_pane(
     }
     if response.response.double_clicked() {
         view.reset_right_views();
+    }
+    if frame.stacked {
+        if response.response.clicked() {
+            view.selected_plot = Some(spec.key);
+        }
+        super::plot_names::show(ui, view, spec.key, &transform);
     }
     view.handle_cursor_input(ui, &response.response, transform, pointer_coord, spec.key);
     axis_gestures(ui, view, spec, id, widget, transform);

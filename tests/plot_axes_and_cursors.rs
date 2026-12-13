@@ -373,3 +373,53 @@ fn zooming_far_out_thins_the_grid_and_its_labels() {
         );
     }
 }
+
+/// The rect of the control of `signal` that has the accessibility `label`, in the open list.
+fn control_rect(f: &Fixture, label: &str) -> eframe::egui::Rect {
+    signals_button(f)
+        .get_by_role_and_label(Role::Button, label)
+        .rect()
+}
+
+#[test]
+fn the_controls_of_the_rows_line_up_in_columns() {
+    let mut f = with_signals(&[
+        ("v(a)", Quantity::Voltage),
+        ("v(bb)", Quantity::Voltage),
+        ("i(c)", Quantity::Current),
+    ]);
+    // A plot with a longer name than "Main", so that the rows differ in what they show.
+    open_signals(&mut f);
+    signals_button(&f)
+        .get_by_role_and_label(Role::Button, "New plot")
+        .click();
+    f.frames(4);
+    assert!(
+        f.app_mut()
+            .plot
+            .send_to_plot("i(c)", PlotSlot::stacked(2).unwrap())
+    );
+    f.frames(4);
+    let rows: Vec<_> = ["v(a)", "v(bb)", "i(c)"]
+        .iter()
+        .map(|n| {
+            [
+                control_rect(&f, &format!("Plot of {n}")),
+                control_rect(&f, &format!("Left axis for {n}")),
+                control_rect(&f, &format!("Right axis for {n}")),
+                control_rect(&f, &format!("Only {n}")),
+            ]
+        })
+        .collect();
+    for column in 0..4 {
+        let first = rows[0][column];
+        for row in &rows[1..] {
+            assert!(
+                (row[column].min.x - first.min.x).abs() < 0.5
+                    && (row[column].width() - first.width()).abs() < 0.5,
+                "column {column}: {first:?} against {:?}",
+                row[column]
+            );
+        }
+    }
+}

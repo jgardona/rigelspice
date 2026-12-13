@@ -4,8 +4,9 @@
 use std::borrow::Cow;
 
 use eframe::egui::{
-    self, Button, Color32, EventFilter, Frame, Key, Modifiers, Popup, PopupCloseBehavior, Rect,
-    RichText, ScrollArea, Sense, TextEdit, TextStyle, TextWrapMode, Ui, vec2,
+    self, Align, Button, Color32, EventFilter, Frame, Key, Layout, Modifiers, Popup,
+    PopupCloseBehavior, Rect, RichText, ScrollArea, Sense, TextEdit, TextStyle, TextWrapMode, Ui,
+    vec2,
 };
 use rigelspice_core::signal::listing::{SignalEntry, SignalGroup, arrange};
 use rigelspice_core::sim::PlotData;
@@ -90,9 +91,10 @@ fn only_width(ui: &Ui) -> f32 {
     text_width(ui, "Only") + 2.0 * ui.spacing().button_padding.x
 }
 
-/// The width of one side of the axis toggle.
+/// The width of one side of the axis toggle: that of the wider letter, so that both sides, in
+/// every row, take the same room.
 fn side_width(ui: &Ui) -> f32 {
-    text_width(ui, "R") + 2.0 * ui.spacing().button_padding.x
+    text_width(ui, "L").max(text_width(ui, "R")) + 2.0 * ui.spacing().button_padding.x
 }
 
 /// The width of the plot selector, wide enough for its longest name and the arrow.
@@ -102,13 +104,18 @@ fn plot_box_width(ui: &Ui, view: &PlotView) -> f32 {
         .iter()
         .map(|name| text_width(ui, name))
         .fold(0.0, f32::max);
-    longest + ui.spacing().icon_width + 3.0 * ui.spacing().button_padding.x
+    // The button is its name, a gap and the arrow of a submenu, with the padding of a button
+    // (measured against egui's submenu button; the test of the columns pins it down).
+    longest
+        + ui.spacing().icon_width
+        + ui.spacing().item_spacing.x
+        + 4.0 * ui.spacing().button_padding.x
 }
 
 /// What the plot selector and the axis toggle of a displayed signal take, with their spacing
 /// (spec 026, FR-011).
 fn controls_width(ui: &Ui, view: &PlotView) -> f32 {
-    plot_box_width(ui, view) + 2.0 * side_width(ui) + 3.0 * ui.spacing().item_spacing.x
+    plot_box_width(ui, view) + 2.0 * side_width(ui) + 4.0 * ui.spacing().item_spacing.x
 }
 
 /// What a row takes beside its name.
@@ -282,7 +289,7 @@ fn signal_row(
                 }
             }
         }
-        let alone = ui.button("Only");
+        let alone = ui.add(Button::new("Only").min_size(vec2(only, ui.spacing().interact_size.y)));
         ui.ctx().accesskit_node_builder(alone.id, |node| {
             node.set_label(format!("Only {}", entry.name));
         });
@@ -311,23 +318,30 @@ fn signal_row(
 /// The plot selector and the axis toggle of a displayed signal (spec 026, contracts/ui.md).
 fn placement_controls(ui: &mut Ui, view: &mut PlotView, name: &str, state: &SignalPlacement) {
     let mut send = None;
+    let height = ui.spacing().interact_size.y;
+    // Each control has a cell of the width that the row reserved for it, so that the controls
+    // of all rows make columns.
+    let cell = Layout::left_to_right(Align::Center).with_main_justify(true);
     // A submenu, not a combo box: the list is a menu, and a combo box in it closes the list.
-    let menu = ui.menu_button(view.slot_name(state.slot), |ui| {
-        for (slot, verdict) in &state.plots {
-            let item = ui.add_enabled(
-                verdict.is_ok(),
-                Button::selectable(*slot == state.slot, view.slot_name(*slot)),
-            );
-            let item = match verdict {
-                Err(unit) => item.on_disabled_hover_text(blocked_tip(*unit)),
-                Ok(()) => item,
-            };
-            if item.clicked() {
-                send = Some(*slot);
-                ui.close();
+    let menu = ui.allocate_ui_with_layout(vec2(plot_box_width(ui, view), height), cell, |ui| {
+        ui.menu_button(view.slot_name(state.slot), |ui| {
+            for (slot, verdict) in &state.plots {
+                let item = ui.add_enabled(
+                    verdict.is_ok(),
+                    Button::selectable(*slot == state.slot, view.slot_name(*slot)),
+                );
+                let item = match verdict {
+                    Err(unit) => item.on_disabled_hover_text(blocked_tip(*unit)),
+                    Ok(()) => item,
+                };
+                if item.clicked() {
+                    send = Some(*slot);
+                    ui.close();
+                }
             }
-        }
+        })
     });
+    let menu = menu.inner;
     ui.ctx().accesskit_node_builder(menu.response.id, |node| {
         node.set_label(format!("Plot of {name}"));
     });
@@ -337,7 +351,10 @@ fn placement_controls(ui: &mut Ui, view: &mut PlotView, name: &str, state: &Sign
             Side::Right => ("R", "Right"),
         };
         let usable = state.side_editable && verdict.is_ok();
-        let button = ui.add_enabled(usable, Button::selectable(*side == state.side, letter));
+        let button = ui.add_enabled(
+            usable,
+            Button::selectable(*side == state.side, letter).min_size(vec2(side_width(ui), height)),
+        );
         ui.ctx().accesskit_node_builder(button.id, |node| {
             node.set_label(format!("{word} axis for {name}"));
         });

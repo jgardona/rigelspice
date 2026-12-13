@@ -13,7 +13,7 @@ use rigelspice_core::signal::unit::Unit;
 use rigelspice_core::sim::{AnalysisKind, PlotData, VectorData};
 
 use super::ac::{AcMode, PhaseUnit};
-use super::axes::{AxisAssignment, Placement, PlotBuild, build_plots};
+use super::axes::{AxisAssignment, Placement, PlotBuild, PlotSlot, build_plots};
 use super::cursors::settle_attachments;
 use super::math::MathSignal;
 use super::view::PlotView;
@@ -29,6 +29,7 @@ struct TraceKey {
     log_frequency: bool,
     math: Vec<MathSignal>,
     placements: BTreeMap<String, Placement>,
+    pending_slot: Option<PlotSlot>,
 }
 
 /// Traces, their overviews and axis assignment, rebuilt only when the [`TraceKey`] changes, so
@@ -237,6 +238,7 @@ impl PlotView {
             log_frequency: self.log_frequency,
             math: self.math.clone(),
             placements: self.placements.clone(),
+            pending_slot: self.pending_slot,
         };
         if let Some(cache) = &self.trace_cache
             && cache.key == key
@@ -267,7 +269,7 @@ impl PlotView {
                 }
             })
             .collect();
-        let plots = build_plots(&traces, &self.placements);
+        let plots = build_plots(&traces, &self.placements, self.pending_slot);
         let axes = plots[0].axes.clone();
         self.retain_y_cursors(&traces, &plots);
         self.forget_changed_right_views(&plots);

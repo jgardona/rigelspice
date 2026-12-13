@@ -101,7 +101,7 @@ fn plot_box_width(ui: &Ui, view: &PlotView) -> f32 {
         .slot_names()
         .iter()
         .map(|name| text_width(ui, name))
-        .fold(text_width(ui, "New plot"), f32::max);
+        .fold(0.0, f32::max);
     longest + ui.spacing().icon_width + 3.0 * ui.spacing().button_padding.x
 }
 
@@ -211,6 +211,14 @@ fn actions(ui: &mut Ui, view: &mut PlotView, groups: &[(SignalGroup, Vec<&Signal
             view.selected.clear();
             view.reset = true;
         }
+        let blocker = view.add_plot_blocker();
+        let mut new = ui.add_enabled(blocker.is_none(), Button::new("New plot"));
+        if let Some(why) = blocker {
+            new = new.on_disabled_hover_text(why);
+        }
+        if new.clicked() {
+            view.add_empty_plot();
+        }
     });
 }
 
@@ -318,11 +326,6 @@ fn placement_controls(ui: &mut Ui, view: &mut PlotView, name: &str, state: &Sign
                 send = Some(*slot);
                 ui.close();
             }
-        }
-        let new = ui.add_enabled(state.new_slot.is_some(), Button::new("New plot"));
-        if new.clicked() {
-            send = state.new_slot;
-            ui.close();
         }
     });
     ui.ctx().accesskit_node_builder(menu.response.id, |node| {

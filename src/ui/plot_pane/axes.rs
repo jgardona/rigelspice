@@ -386,9 +386,13 @@ pub(super) fn placement_of<'a>(
 pub(super) fn build_plots(
     traces: &[Trace],
     placements: &BTreeMap<String, Placement>,
+    pending: Option<PlotSlot>,
 ) -> Vec<PlotBuild> {
     let mut slots: BTreeMap<PlotSlot, Vec<usize>> = BTreeMap::new();
     slots.entry(PlotSlot::MAIN).or_default();
+    if let Some(slot) = pending {
+        slots.entry(slot).or_default();
+    }
     for (i, t) in traces.iter().enumerate() {
         let slot = placement_of(placements, &t.name).map_or(PlotSlot::MAIN, |p| p.slot);
         slots.entry(slot).or_default().push(i);

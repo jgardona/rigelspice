@@ -107,9 +107,11 @@ while a signal is on it. **L** puts the signal back.
 
 An axis shows one unit only. When the other axis holds signals of another unit, its button is
 dimmed, and its tip names the unit and tells you to stack the signal in another plot. To do that,
-open the plot menu of the signal and choose **New plot**: a plot is added below the others, with
-the same X axis, zoom and X cursors, and with its own left and right axes. Other signals can join
-it through their plot menus. Choose **Main** to send a signal back; a plot that has no signal to
+click **New plot**, next to **Show listed** and **Hide all** at the top of the list: an empty plot
+is added below the others, with the same X axis, zoom and X cursors, and with its own left and
+right axes. Then open the plot menu of the signal and choose the new plot; other signals can join
+it the same way. Only one empty plot can wait at a time, so the button is dimmed until a signal
+is in it. Choose **Main** to send a signal back; a plot that has no signal to
 show goes away, and it returns when you show one of its signals again.
 
 ![The amplifier with its input in the main plot, and its output and load in a stacked plot, the load on the right axis](images/stacked-axes.png)

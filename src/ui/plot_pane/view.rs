@@ -151,6 +151,9 @@ pub struct PlotView {
     pub(super) right_units: BTreeMap<PlotSlot, Vec<Unit>>,
     /// Where the user put signals: the plot and the axis, by signal name (spec 026, FR-010).
     pub(super) placements: BTreeMap<String, Placement>,
+    /// The stacked slot of an empty plot made by **New plot**, waiting for a signal (spec 033);
+    /// at most one.
+    pub(super) pending_slot: Option<PlotSlot>,
     /// The plots of the last frame, from top to bottom.
     pub(super) panes: Vec<Pane>,
     /// A Y range to show in the plot of a unit from the next frame on.
@@ -215,6 +218,7 @@ impl Default for PlotView {
             slot_right_views: BTreeMap::new(),
             right_units: BTreeMap::new(),
             placements: BTreeMap::new(),
+            pending_slot: None,
             panes: Vec::new(),
             y_request: None,
             markers: true,
@@ -458,7 +462,7 @@ impl PlotView {
     pub(super) fn plots_for(&self, traces: &[Trace]) -> Vec<PlotBuild> {
         match &self.trace_cache {
             Some(c) if std::ptr::eq(c.traces.as_ptr(), traces.as_ptr()) => c.plots.clone(),
-            _ => build_plots(traces, &self.placements),
+            _ => build_plots(traces, &self.placements, self.pending_slot),
         }
     }
 
@@ -467,11 +471,12 @@ impl PlotView {
     ///
     /// The main plot comes first: one plot in the combined layout, one per unit in the stacked
     /// one; then the plots the user stacked, in order of their slots. A plot with no trace is left
-    /// out, except that there is always at least one plot.
+    /// out, except the empty plot that the user asked for (spec 033) and that there is always at
+    /// least one plot.
     pub(super) fn plot_plans(&self, traces: &[Trace], plots: &[PlotBuild]) -> Vec<PlotPlan> {
         let mut plans = Vec::new();
         for (k, build) in plots.iter().enumerate() {
-            if build.members.is_empty() {
+            if build.members.is_empty() && self.pending_slot != Some(build.slot) {
                 continue;
             }
             if k == 0 && self.layout == Layout::Stacked {

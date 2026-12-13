@@ -239,12 +239,17 @@ fn a_signal_can_be_stacked_in_a_plot_of_its_own_and_brought_back() {
     let mut f = with_signals(&[("v(a)", Quantity::Voltage), ("i(c)", Quantity::Current)]);
     assert_eq!(f.app().plot.panes().len(), 1);
     open_signals(&mut f);
-    // Through the plot selector of the row.
+    // The button of the action row adds an empty plot; the plot selector of the row fills it.
+    signals_button(&f)
+        .get_by_role_and_label(Role::Button, "New plot")
+        .click();
+    f.frames(4);
+    assert_eq!(f.app().plot.panes().len(), 2, "the empty plot is drawn");
     signals_button(&f)
         .get_by_role_and_label(Role::Button, "Plot of i(c)")
         .click();
     f.frames(3);
-    f.harness.get_by_label("New plot").click();
+    f.harness.get_by_label("Plot 2").click();
     f.frames(4);
     let slot = PlotSlot::stacked(2).expect("a stacked plot");
     assert_eq!(f.app().plot.placement("i(c)").slot, slot);
@@ -258,6 +263,27 @@ fn a_signal_can_be_stacked_in_a_plot_of_its_own_and_brought_back() {
     assert!(f.app_mut().plot.send_to_plot("i(c)", PlotSlot::MAIN));
     f.frames(4);
     assert_eq!(f.app().plot.panes().len(), 1, "the plot has gone");
+}
+
+#[test]
+fn the_plot_menu_of_a_signal_has_no_new_plot_entry() {
+    let mut f = with_signals(&[("v(a)", Quantity::Voltage), ("i(c)", Quantity::Current)]);
+    open_signals(&mut f);
+    signals_button(&f)
+        .get_by_role_and_label(Role::Button, "New plot")
+        .click();
+    f.frames(4);
+    signals_button(&f)
+        .get_by_role_and_label(Role::Button, "Plot of i(c)")
+        .click();
+    f.frames(3);
+    assert_eq!(
+        f.harness.query_all_by_label("New plot").count(),
+        1,
+        "only the button of the action row"
+    );
+    f.harness.get_by_label("Main");
+    f.harness.get_by_label("Plot 2");
 }
 
 #[test]

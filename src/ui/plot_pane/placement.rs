@@ -35,8 +35,6 @@ pub(super) struct SignalPlacement {
     pub sides: [(Side, Result<(), Unit>); 2],
     /// The plots that the signal may go to, with the unit in the way for those it may not.
     pub plots: Vec<(PlotSlot, Result<(), Unit>)>,
-    /// The number that a new plot would get, when there is room for one.
-    pub new_slot: Option<PlotSlot>,
 }
 
 impl PlotView {
@@ -45,12 +43,43 @@ impl PlotView {
         self.placements.get(signal).copied().unwrap_or_default()
     }
 
-    /// The lowest number of a stacked plot that no signal is placed in, or `None` when there are
-    /// as many plots as the pane keeps.
+    /// The lowest number of a stacked plot that no signal is placed in and that is not the
+    /// empty plot waiting for one, or `None` when there are as many plots as the pane keeps.
     pub fn free_slot(&self) -> Option<PlotSlot> {
-        (2..=MAX_SLOTS)
-            .filter_map(PlotSlot::stacked)
-            .find(|slot| self.placements.values().all(|p| p.slot != *slot))
+        (2..=MAX_SLOTS).filter_map(PlotSlot::stacked).find(|slot| {
+            self.pending_slot != Some(*slot) && self.placements.values().all(|p| p.slot != *slot)
+        })
+    }
+
+    /// Whether **New plot** can act: no empty plot is waiting and there is room for one.
+    pub fn can_add_plot(&self) -> bool {
+        self.pending_slot.is_none() && self.free_slot().is_some()
+    }
+
+    /// The reason **New plot** is unavailable, if it is.
+    pub(super) fn add_plot_blocker(&self) -> Option<&'static str> {
+        if self.pending_slot.is_some() {
+            Some("An empty plot is waiting for a signal")
+        } else if self.free_slot().is_none() {
+            Some("No room for more plots")
+        } else {
+            None
+        }
+    }
+
+    /// Adds an empty plot below the others, for signals to be sent to. Nothing happens, and
+    /// `false` is returned, when an empty plot is already waiting or there is no room.
+    pub fn add_empty_plot(&mut self) -> bool {
+        if self.pending_slot.is_some() {
+            return false;
+        }
+        let Some(slot) = self.free_slot() else {
+            return false;
+        };
+        self.pending_slot = Some(slot);
+        self.zoom_request = self.last_x_range;
+        self.refit_y = true;
+        true
     }
 
     fn store(&mut self, signal: &str, placement: Placement) {
@@ -125,7 +154,7 @@ impl PlotView {
             .cache
             .plots
             .iter()
-            .filter(|p| !p.members.is_empty())
+            .filter(|p| !p.members.is_empty() || self.pending_slot == Some(p.slot))
             .map(|p| p.slot)
             .collect();
         slots.push(PlotSlot::MAIN);
@@ -152,7 +181,6 @@ impl PlotView {
             side_editable: !(slot == PlotSlot::MAIN && self.layout == Layout::Stacked),
             sides,
             plots,
-            new_slot: self.free_slot(),
         })
     }
 
@@ -196,6 +224,9 @@ impl PlotView {
             self.first_free_side(signal, slot)
         };
         self.store(signal, placement);
+        if self.pending_slot == Some(slot) {
+            self.pending_slot = None;
+        }
         true
     }
 
@@ -317,6 +348,57 @@ mod tests {
         let cache = view.cached_traces(&plot);
         assert_eq!(cache.plots.len(), 1, "the plot has gone");
         assert_eq!(view.placement("i(v1)"), Placement::default());
+    }
+
+    #[test]
+    fn an_empty_plot_waits_for_a_signal_and_is_taken_by_it() {
+        let plot = plot_of(&["v(out)", "i(v1)"]);
+        let mut view = view_of(&plot);
+        view.cached_traces(&plot);
+        assert!(view.can_add_plot());
+        assert!(view.add_empty_plot());
+        let slot = view.pending_slot.expect("pending");
+        let cache = view.cached_traces(&plot);
+        assert_eq!(cache.plots.len(), 2, "the main plot and the empty one");
+        assert!(cache.plots[1].members.is_empty());
+        let plans = view.plot_plans(&cache.traces, &cache.plots);
+        assert_eq!(plans.len(), 2, "the empty plot is drawn");
+        assert!(!view.add_empty_plot(), "one empty plot at a time");
+        assert!(!view.can_add_plot());
+        let state = view.signal_placement("i(v1)").expect("shown");
+        assert_eq!(state.plots.last(), Some(&(slot, Ok(()))));
+        assert!(view.send_to_plot("i(v1)", slot));
+        assert_eq!(view.pending_slot, None);
+        assert!(view.can_add_plot());
+        let cache = view.cached_traces(&plot);
+        assert_eq!(cache.plots[1].members.len(), 1);
+        assert!(view.send_to_plot("i(v1)", PlotSlot::MAIN));
+        assert_eq!(
+            view.cached_traces(&plot).plots.len(),
+            1,
+            "the plot has gone"
+        );
+    }
+
+    #[test]
+    fn no_empty_plot_is_added_when_every_slot_is_used() {
+        let plot = plot_of(&["v(out)"]);
+        let mut view = view_of(&plot);
+        view.cached_traces(&plot);
+        let mut count = 0;
+        while view.add_empty_plot() {
+            let slot = view.pending_slot.take().expect("pending");
+            view.placements.insert(
+                format!("s{count}"),
+                Placement {
+                    slot,
+                    ..Placement::default()
+                },
+            );
+            count += 1;
+        }
+        assert_eq!(count, 7, "slots 2 to 8");
+        assert_eq!(view.add_plot_blocker(), Some("No room for more plots"));
     }
 
     #[test]

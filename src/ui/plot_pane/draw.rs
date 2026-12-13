@@ -156,6 +156,9 @@ struct PaneFrame {
     lowest: bool,
     /// The first plot of a stack, or the only plot: it names the X cursors.
     topmost: bool,
+    /// Some plot of the stack has a right axis: every plot keeps room for one, so that the plot
+    /// areas line up and the shared X cursors meet.
+    right_gutter: bool,
     height: f32,
     width: f32,
 }
@@ -192,6 +195,10 @@ pub(super) fn draw_plot(
     let previous = view.panes.clone();
     let count = specs.len() as f32;
     let stacked = specs.len() > 1;
+    let right_gutter = stacked
+        && specs
+            .iter()
+            .any(|s| s.axes.map.is_some() && s.axes.right_label().is_some());
     // The plots share the height; the lowest one is taller by its X axis.
     let axis = if stacked { x_axis_height(ui) } else { 0.0 };
     let spacing = ui.spacing().item_spacing.y * (count - 1.0);
@@ -220,6 +227,7 @@ pub(super) fn draw_plot(
             stacked,
             lowest,
             topmost: k == 0,
+            right_gutter,
             height: if lowest { each + axis } else { each },
             width,
         };
@@ -333,6 +341,14 @@ fn draw_pane(
     }
     let right_width = y_axis_width(ui);
     plot_widget = match secondary.zip(right_label) {
+        // No right axis here, but another plot has one: an empty axis as wide as that one.
+        None if frame.stacked && frame.right_gutter => plot_widget.custom_y_axes(vec![
+            left_hints(y_label, true, right_width),
+            AxisHints::new_y()
+                .placement(HPlacement::Right)
+                .min_thickness(right_width)
+                .formatter(|_, _| String::new()),
+        ]),
         None if frame.stacked => plot_widget.y_axis_label(y_label),
         None => plot_widget
             .y_axis_label(y_label)

@@ -319,6 +319,52 @@ fn stacked_plot_areas_line_up_whatever_their_axis_labels() {
     }
 }
 
+#[test]
+fn a_right_axis_in_one_plot_does_not_misalign_the_stacked_plots() {
+    // Regression: a plot with a right axis lost its width to it and the plot below did not, so
+    // the shared X cursors did not meet.
+    let t: Vec<f64> = (0..=100).map(|i| f64::from(i) * 1e-4).collect();
+    let signal = |name: &str, quantity: Quantity| Vector {
+        name: name.into(),
+        quantity,
+        data: VectorData::Real(t.iter().map(|t| (6e3 * t).sin()).collect()),
+    };
+    let results = ResultSet {
+        plots: vec![PlotData {
+            name: "Transient Analysis".into(),
+            analysis: AnalysisKind::Transient,
+            scale: Vector {
+                name: "time".into(),
+                quantity: Quantity::Time,
+                data: VectorData::Real(t.clone()),
+            },
+            vectors: vec![
+                signal("v(a)", Quantity::Voltage),
+                signal("i(v1)", Quantity::Current),
+                signal("v(n)", Quantity::Voltage),
+            ],
+        }],
+    };
+    let mut f = fixture();
+    simulate(&mut f, results);
+    toggle_signal(&mut f, "i(v1)");
+    toggle_signal(&mut f, "v(n)");
+    // Amperes on the right axis of the main plot, and the noise in a plot of its own.
+    let slot = f.app().plot.free_slot().expect("room");
+    assert!(f.app_mut().plot.send_to_plot("v(n)", slot));
+    f.frames(8);
+    assert!(
+        f.app().plot.right_axis_value(0.0).is_some(),
+        "the main plot has a right axis"
+    );
+    assert_eq!(f.app().plot.panes().len(), 2);
+    let (upper, lower) = (frame(&f, 0), frame(&f, 1));
+    assert!(
+        (upper.left() - lower.left()).abs() < 1.0 && (upper.right() - lower.right()).abs() < 1.0,
+        "{upper:?} and {lower:?}"
+    );
+}
+
 /// Ten samples of `v(a)`, `v(b)` and `i(v1)`; with `with_b` false, `v(b)` is missing.
 fn circuit(scale: f64, with_b: bool) -> ResultSet {
     let t: Vec<f64> = (0..10).map(|i| f64::from(i) * 1e-3).collect();

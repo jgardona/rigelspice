@@ -9,6 +9,7 @@ use super::Terminal;
 use crate::external::{ExternalDefinition, PortList};
 use crate::gallery::GallerySymbol;
 use crate::geometry::GridPoint;
+use crate::symbol::{Symbol, UNITS_PER_GRID};
 
 /// The most pins of a generic device.
 pub const MAX_GENERIC_PINS: u8 = 64;
@@ -27,7 +28,7 @@ pub enum FileParamError {
     #[error("the symbol '{symbol}' has {terminals} terminals and the part {pins} pins")]
     WrongSymbol {
         /// The symbol.
-        symbol: &'static str,
+        symbol: String,
         /// Its terminals.
         terminals: usize,
         /// The pins of the part.
@@ -45,6 +46,9 @@ pub enum FileParamError {
     /// The element letter is not a letter.
     #[error("the element letter is one letter from A to Z")]
     BadLetter,
+    /// A symbol that breaks its own rules.
+    #[error("the symbol cannot be used: {0}")]
+    BadSymbol(#[from] crate::symbol::SymbolError),
     /// Text that would break the netlist line.
     #[error("the text must be a single line without ';'")]
     BadText,
@@ -85,12 +89,55 @@ fn valid_param(name: &str, value: &str) -> bool {
         && (braced || !value.contains(char::is_whitespace))
 }
 
-/// A SPICE library device: a part of a model file, drawn as a box or a gallery symbol.
+/// How a library device is drawn.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub enum SymbolChoice {
+    /// The generated box.
+    #[default]
+    Box,
+    /// A symbol of the gallery.
+    Gallery(&'static GallerySymbol),
+    /// The device's own copy of a symbol from a symbol file.
+    File(Arc<Symbol>),
+}
+
+// The coordinates of the gallery symbols are constants, none of which is NaN.
+impl Eq for SymbolChoice {}
+
+impl SymbolChoice {
+    /// The number of pins the symbol has; the box fits any part.
+    fn terminals(&self) -> Option<usize> {
+        match self {
+            SymbolChoice::Box => None,
+            SymbolChoice::Gallery(s) => Some(s.terminals.len()),
+            SymbolChoice::File(s) => Some(s.pins.len()),
+        }
+    }
+}
+
+/// The part pin of each symbol pin when a symbol is first applied to a part with `pins`: by name
+/// when the symbol's pin names, ignoring case, are distinct and are exactly the part's, and by
+/// position otherwise.
+pub fn default_assignment(symbol: &Symbol, pins: &[String]) -> Vec<usize> {
+    let by_name: Option<Vec<usize>> = symbol
+        .pins
+        .iter()
+        .map(|p| pins.iter().position(|n| n.eq_ignore_ascii_case(&p.name)))
+        .collect();
+    match by_name {
+        Some(found) if found.len() == pins.len() && (0..pins.len()).all(|i| found.contains(&i)) => {
+            found
+        }
+        _ => (0..symbol.pins.len().min(pins.len())).collect(),
+    }
+}
+
+/// A SPICE library device: a part of a model file, drawn as a box or a symbol.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct LibraryDevice {
     definition: Option<Arc<ExternalDefinition>>,
     params: Vec<(String, String)>,
-    symbol: Option<&'static str>,
+    symbol: SymbolChoice,
     /// For each symbol terminal, the index of its pin.
     assignment: Vec<usize>,
     /// The terminals in pin order.
@@ -108,12 +155,28 @@ impl LibraryDevice {
         &self.params
     }
 
-    /// The gallery symbol, or `None` for the box.
+    /// The gallery symbol, when the device is drawn with one.
     pub fn symbol(&self) -> Option<&'static GallerySymbol> {
-        self.symbol.and_then(crate::gallery::find)
+        match self.symbol {
+            SymbolChoice::Gallery(symbol) => Some(symbol),
+            _ => None,
+        }
     }
 
-    /// For each terminal of the gallery symbol, the index of its pin; empty for the box.
+    /// The symbol from a file, when the device is drawn with one.
+    pub fn file_symbol(&self) -> Option<&Arc<Symbol>> {
+        match &self.symbol {
+            SymbolChoice::File(symbol) => Some(symbol),
+            _ => None,
+        }
+    }
+
+    /// How the device is drawn.
+    pub fn choice(&self) -> &SymbolChoice {
+        &self.symbol
+    }
+
+    /// For each terminal of the symbol, the index of its pin; empty for the box.
     pub fn assignment(&self) -> &[usize] {
         &self.assignment
     }
@@ -125,11 +188,18 @@ impl LibraryDevice {
     fn arrange(&mut self) {
         let pins = self.definition.as_ref().map_or(&[][..], |d| d.pins());
         self.layout = box_layout(pins);
-        if let Some(symbol) = self.symbol() {
-            for (&pin, &(x, y)) in self.assignment.iter().zip(symbol.terminals) {
-                if let Some(terminal) = self.layout.get_mut(pin) {
-                    terminal.offset = GridPoint::new(x, y);
-                }
+        let offsets: Vec<(i32, i32)> = match &self.symbol {
+            SymbolChoice::Box => return,
+            SymbolChoice::Gallery(symbol) => symbol.terminals.to_vec(),
+            SymbolChoice::File(symbol) => symbol
+                .pins
+                .iter()
+                .map(|p| (p.at.x / UNITS_PER_GRID, p.at.y / UNITS_PER_GRID))
+                .collect(),
+        };
+        for (&pin, (x, y)) in self.assignment.iter().zip(offsets) {
+            if let Some(terminal) = self.layout.get_mut(pin) {
+                terminal.offset = GridPoint::new(x, y);
             }
         }
     }
@@ -137,10 +207,11 @@ impl LibraryDevice {
     /// Takes a part. A symbol stays while the number of pins does; otherwise the box returns.
     pub fn set_definition(&mut self, definition: Arc<ExternalDefinition>) {
         if self
-            .symbol()
-            .is_some_and(|s| s.terminals.len() != definition.pins().len())
+            .symbol
+            .terminals()
+            .is_some_and(|n| n != definition.pins().len())
         {
-            self.symbol = None;
+            self.symbol = SymbolChoice::Box;
             self.assignment.clear();
         }
         self.definition = Some(definition);
@@ -162,7 +233,7 @@ impl LibraryDevice {
 
     /// Draws the part as the box.
     pub fn use_box(&mut self) {
-        self.symbol = None;
+        self.symbol = SymbolChoice::Box;
         self.assignment.clear();
         self.arrange();
     }
@@ -178,12 +249,39 @@ impl LibraryDevice {
         symbol: &'static GallerySymbol,
         assignment: Vec<usize>,
     ) -> Result<(), FileParamError> {
+        self.apply(symbol.id, SymbolChoice::Gallery(symbol), assignment)
+    }
+
+    /// Draws the part with a copy of a symbol from a file. `assignment` gives the part pin of
+    /// each symbol pin.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`FileParamError`] as [`set_symbol`](Self::set_symbol) does, and for a symbol
+    /// that is not valid.
+    pub fn set_file_symbol(
+        &mut self,
+        symbol: Arc<Symbol>,
+        assignment: Vec<usize>,
+    ) -> Result<(), FileParamError> {
+        symbol.validate()?;
+        let name = symbol.name.clone();
+        self.apply(&name, SymbolChoice::File(symbol), assignment)
+    }
+
+    fn apply(
+        &mut self,
+        name: &str,
+        choice: SymbolChoice,
+        assignment: Vec<usize>,
+    ) -> Result<(), FileParamError> {
         let definition = self.definition.as_ref().ok_or(FileParamError::NoPart)?;
         let pins = definition.pins();
-        if symbol.terminals.len() != pins.len() || assignment.len() != pins.len() {
+        let terminals = choice.terminals().unwrap_or(pins.len());
+        if terminals != pins.len() || assignment.len() != pins.len() {
             return Err(FileParamError::WrongSymbol {
-                symbol: symbol.id,
-                terminals: symbol.terminals.len(),
+                symbol: name.to_owned(),
+                terminals,
                 pins: pins.len(),
             });
         }
@@ -194,7 +292,7 @@ impl LibraryDevice {
         {
             return Err(FileParamError::BadAssignment(pin.clone()));
         }
-        self.symbol = Some(symbol.id);
+        self.symbol = choice;
         self.assignment = assignment;
         self.arrange();
         Ok(())

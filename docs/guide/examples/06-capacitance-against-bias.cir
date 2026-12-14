@@ -14,7 +14,7 @@ Vsense a k DC 0
 D1 0 k dm
 *@rigel {"at":[4,22],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * The junction capacitance of a diode from 0 V to 20 V reverse voltage, at 1 MHz.
 .model dm D(cjo=10p vj=0.7 m=0.5 is=1e-14)
 .control

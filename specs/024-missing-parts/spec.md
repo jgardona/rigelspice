@@ -8,7 +8,7 @@
 
 **Input**: User description: "I had created this branch feature/add-missing-parts for the item 5: Add missing parts. So, we can add the transformers, the jfets and transmission lines. We can follow the qucs-s source code."
 
-**Added 2026-12-06**: "I would like to add in this spec, to develop also some keyboards shortcuts for resistors, transistors, mosfets, grounds like qspice do. This makes the workflow easier to perform." Decision of the maintainer on key conflicts: QSPICE-style keys, so the existing `R`, `L` and `M` shortcuts move (see User Story 4).
+**Added 2026-12-06**: "I would like to add in this spec, to develop also some keyboards shortcuts for resistors, transistors, mosfets, grounds like other simulators do. This makes the workflow easier to perform." Decision of the maintainer on key conflicts: keys in the style of other simulators, so the existing `R`, `L` and `M` shortcuts move (see User Story 4).
 
 ## Context
 
@@ -115,7 +115,7 @@ expected delay. Then mismatch the load and check that a reflection returns.
 ### User Story 4 - Place Common Parts with One Key (Priority: P2)
 
 A designer draws a circuit without leaving the keyboard. Pressing a letter attaches the matching
-part to the pointer, a click places it, and `Esc` returns to Select, as QSPICE does: `R` for a
+part to the pointer, a click places it, and `Esc` returns to Select, as other simulators do: `R` for a
 resistor, `C` for a capacitor, `L` for an inductor, `G` for a ground, `D` for a diode, `Q` for a
 bipolar transistor and `M` for a MOS transistor. Pressing the same letter again while the part is
 attached cycles through its variants (for the diode kinds, NPN and PNP, N-channel and P-channel), so no menu or panel click is needed.
@@ -277,7 +277,7 @@ resistors placed; then do the same for each other key and for the cycling.
   any.
 - Support for lossy lines and for coupled or physical line models, and for the other Qucs-S
   families that remain, is left to later features.
-- QSPICE's keys are taken from a published article that lists `C`, `R`, `G`, `W` and `N`; the
+- The keys are taken from a published article that lists `C`, `R`, `G`, `W` and `N`; the
   others (`L`, `D`, `Q`, `M`, `J`, `T`, `V`, `I`) are this project's choice in the same style and
   can be changed during planning without altering the scope.
 - Moving `R`, `L` and `M` is a deliberate break with earlier versions, chosen by the maintainer;

@@ -1,11 +1,12 @@
-//! The file components (feature 023): a generated box with named pins (research R8), or a
-//! symbol of the gallery.
+//! The file components (feature 023): a generated box with named pins (research R8), a symbol
+//! of the gallery, or a symbol from a symbol file (feature 034).
 
 use eframe::egui::{Align2, Vec2, vec2};
 use rigelspice_core::gallery::{Draw, GallerySymbol};
 use rigelspice_core::schematic::{BOX_HALF_WIDTH, ComponentParams};
+use rigelspice_core::symbol::{Symbol, geometry};
 
-use super::Pen;
+use super::{Pen, custom};
 
 /// The most characters of a pin name shown inside the box.
 const NAME_LENGTH: usize = 6;
@@ -32,6 +33,14 @@ fn gallery_of(params: &ComponentParams) -> Option<&'static GallerySymbol> {
     }
 }
 
+/// The symbol from a file a component is drawn with.
+fn file_of(params: &ComponentParams) -> Option<&Symbol> {
+    match params {
+        ComponentParams::SpiceLibrary(d) => d.file_symbol().map(AsRef::as_ref),
+        _ => None,
+    }
+}
+
 /// The half height of the box: one unit beyond its outermost pins.
 fn half_height(params: &ComponentParams) -> f32 {
     let rows = params.terminals().len().div_ceil(2).max(1);
@@ -40,6 +49,11 @@ fn half_height(params: &ComponentParams) -> f32 {
 
 /// Half extent and center of the symbol before orientation.
 pub(super) fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
+    if let Some(symbol) = file_of(params) {
+        let (low, high) = geometry::bounds(symbol).unwrap_or_default();
+        let (low, high) = (vec2(low.0, low.1), vec2(high.0, high.1));
+        return ((high - low) / 2.0, (high + low) / 2.0);
+    }
     let Some(symbol) = gallery_of(params) else {
         let half_width = if params.terminals().is_empty() {
             BOX_HALF_WIDTH
@@ -91,6 +105,10 @@ fn shortened(name: &str) -> String {
 pub(super) fn draw(pen: &Pen<'_>, params: &ComponentParams) {
     if let Some(symbol) = gallery_of(params) {
         gallery(pen, symbol);
+        return;
+    }
+    if let Some(symbol) = file_of(params) {
+        custom::draw(pen, symbol);
         return;
     }
     let (w, h) = (BOX_HALF_WIDTH as f32, half_height(params));

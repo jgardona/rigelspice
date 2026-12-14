@@ -11,8 +11,8 @@ use crate::painting::{Painting, Shape};
 pub use component::{
     BOX_HALF_WIDTH, ComponentKind, ComponentParams, FieldKind, FileParamError, GenericDevice,
     LibraryDevice, LibraryPart, MAX_GENERIC_PINS, ModelName, NetlistBlock, ParamMeta, PartError,
-    PartFields, PartForm, PartNode, PartSymbol, PwlPoint, SwitchState, Terminal, XspiceDevice,
-    XspiceError,
+    PartFields, PartForm, PartNode, PartSymbol, PwlPoint, SwitchState, SymbolChoice, Terminal,
+    XspiceDevice, XspiceError, default_assignment,
 };
 pub use designator::{Designator, NameError, NodeName};
 

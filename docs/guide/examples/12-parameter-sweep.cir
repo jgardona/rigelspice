@@ -14,7 +14,7 @@ C1 out 0 100n
 V1 in 0 DC 0 AC 1 PULSE(0 1 0 1n 1n 1 2)
 *@rigel {"at":[4,22],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * The steps of a sweep end up as signals of one result, here for R1 of a low-pass filter.
 .control
   * AC: every step has the same frequencies, so its result can be copied.

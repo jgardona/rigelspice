@@ -24,7 +24,7 @@ Vref ref 0 DC 1
 Berror err 0 V=v(ref)-v(fb)
 *@rigel {"at":[4,34],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * A plant 1/(s+1) with unit feedback. V2 injects the test signal into the loop.
 A1 err out plant
 .model plant s_xfer(num_coeff=[1] den_coeff=[1 1] int_ic=[0] denormalized_freq=1.0)

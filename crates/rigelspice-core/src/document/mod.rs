@@ -8,6 +8,7 @@ pub mod format;
 pub mod io;
 mod painting_format;
 mod part_format;
+mod symbol_format;
 
 use std::path::{Path, PathBuf};
 

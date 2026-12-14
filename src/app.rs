@@ -19,6 +19,7 @@ use rigelspice_core::signal::unlabeled::UnlabeledNodes;
 use rigelspice_core::sim::{
     LogLine, ResultSet, RunHandle, RunOutput, RunRequest, RunStatus, Simulator,
 };
+use rigelspice_core::symbol::UNITS_PER_GRID;
 
 use crate::identity;
 use crate::platform::desktop_theme::{DesktopTheme, NoDesktopTheme};
@@ -38,18 +39,22 @@ use crate::ui::op_table::model::{OpRow, rows_of};
 use crate::ui::painting::dialog::{self as painting_dialog, PaintingDialog, PaintingOutcome};
 use crate::ui::param_dialog::{self, ParamDialog, ParamOutcome};
 use crate::ui::plot_pane::{self, PlotView};
+use crate::ui::symbol_editor::{self, tools as symbol_tools};
 use crate::ui::theme::TextScale;
+use crate::ui::view_tabs::{self, ViewTab};
 use crate::ui::{component_bar, dock, theme};
 
 mod export;
 pub mod library;
 mod meters;
 mod probes;
+pub mod symbols;
 
 use export::ImageExport;
 use library::LibraryHandle;
 use meters::Meters;
 use probes::Probes;
+use symbols::SymbolEditor;
 
 /// State of the last simulation, shown in the status bar.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -75,6 +80,10 @@ pub struct RigelApp {
     pub settings: Settings,
     /// Canvas state (view, tool, selection).
     pub canvas: CanvasState,
+    /// The view that the central area shows.
+    pub view_tab: ViewTab,
+    /// The Symbol Editor.
+    pub symbols: SymbolEditor,
     /// Plot pane state.
     pub plot: PlotView,
     /// Output of the last successful run, which holds its results. Kept behind the shared
@@ -153,6 +162,8 @@ impl RigelApp {
             doc: Document::new(),
             settings,
             canvas: CanvasState::default(),
+            view_tab: ViewTab::default(),
+            symbols: SymbolEditor::default(),
             plot: PlotView::default(),
             last_success: None,
             last_output: None,
@@ -243,13 +254,13 @@ impl RigelApp {
         self.run.is_some()
     }
 
-    /// Window title: `RigelSpice — <name>[*]` (FR-006).
+    /// Window title: `RigelSpice — <name>[*]` (FR-006), of the document that is shown.
     pub fn window_title(&self) -> String {
-        format!(
-            "RigelSpice — {}{}",
-            self.doc.display_name(),
-            if self.doc.is_dirty() { "*" } else { "" }
-        )
+        let (name, dirty) = match self.view_tab {
+            ViewTab::Schematics => (self.doc.display_name(), self.doc.is_dirty()),
+            ViewTab::SymbolEditor => (self.symbols.doc.display_name(), self.symbols.doc.is_dirty()),
+        };
+        format!("RigelSpice — {name}{}", if dirty { "*" } else { "" })
     }
 
     /// Status bar text.
@@ -301,23 +312,41 @@ impl RigelApp {
             || self.param_dialog.is_some()
             || self.file_component_dialog.is_some()
             || self.painting_dialog.is_some()
-            || self.plot.math_dialog.is_some();
+            || self.plot.math_dialog.is_some()
+            || self.symbols.state.dialog.is_some();
         // Known from the last frame; the plot pane sets it again while it shows the list.
         let list_open = std::mem::take(&mut self.plot.signal_list_open);
         let mut commands = Vec::new();
+        let editing = self.view_tab == ViewTab::SymbolEditor;
         if !modal_open {
             let text_focus = list_open
                 || ctx.egui_wants_keyboard_input()
-                || self.canvas.text_edit.is_some()
-                || self.canvas.label_prompt.is_some();
+                || !editing
+                    && (self.canvas.text_edit.is_some() || self.canvas.label_prompt.is_some());
             commands.extend(menu::shortcuts(&ctx, text_focus));
         }
 
+        let (can_undo, can_redo, has_selection, can_paste) = if editing {
+            let symbols = &self.symbols;
+            (
+                symbols.doc.can_undo(),
+                symbols.doc.can_redo(),
+                !symbols.state.selection.is_empty(),
+                !symbols.state.clipboard.is_empty(),
+            )
+        } else {
+            (
+                self.doc.can_undo(),
+                self.doc.can_redo(),
+                !self.canvas.selection.is_empty(),
+                !self.clipboard.is_empty(),
+            )
+        };
         let menu_state = MenuState {
-            can_undo: self.doc.can_undo(),
-            can_redo: self.doc.can_redo(),
-            has_selection: !self.canvas.selection.is_empty(),
-            can_paste: !self.clipboard.is_empty(),
+            can_undo,
+            can_redo,
+            has_selection,
+            can_paste,
             running: self.is_running(),
             plot_visible: self.settings.plot_visible,
             theme: self.settings.theme,
@@ -326,20 +355,34 @@ impl RigelApp {
             commands.extend(menu::menu_bar(ui, menu_state));
         });
         let status = self.status_text();
-        let hover = self.canvas.hover;
+        let hover = if editing {
+            let grid = |v: i32| f64::from(v) / f64::from(UNITS_PER_GRID);
+            let hover = self.symbols.state.hover;
+            hover.map(|h| format!("x {} y {}", grid(h.x), grid(h.y)))
+        } else {
+            self.canvas.hover.map(|h| format!("x {} y {}", h.x, h.y))
+        };
         Panel::bottom("status_bar").show(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(status);
-                if let Some(h) = hover {
+                if let Some(position) = hover {
                     ui.separator();
-                    ui.label(format!("x {} y {}", h.x, h.y));
+                    ui.label(position);
                 }
             });
         });
         Panel::right("component_bar")
             .resizable(false)
-            .exact_size(component_bar::panel_width(ui.style()))
-            .show(ui, |ui| component_bar::show(ui, &mut self.canvas));
+            .exact_size(match self.view_tab {
+                ViewTab::Schematics => component_bar::panel_width(ui.style()),
+                ViewTab::SymbolEditor => symbol_tools::panel_width(ui.style()),
+            })
+            .show(ui, |ui| match self.view_tab {
+                ViewTab::Schematics => component_bar::show(ui, &mut self.canvas),
+                ViewTab::SymbolEditor => {
+                    symbol_tools::show(ui, &mut self.symbols.state, &self.symbols.doc);
+                }
+            });
         // After the component bar, which keeps the whole height of the window.
         commands.extend(self.show_bottom_panel(ui));
         {
@@ -371,9 +414,31 @@ impl RigelApp {
             // The plot is already drawn for this frame.
             ctx.request_repaint();
         }
+        // A dialog or an open list has the keyboard.
+        let taken = self.canvas.keyboard_taken || modal_open;
+        // The canvases paint over this color, which stays behind the tabs.
+        let behind = egui::Frame::new().fill(view_tabs::bar_color(ui.visuals()));
         let out = CentralPanel::no_frame()
+            .frame(behind)
             .show(ui, |ui| {
-                canvas::interaction::show(ui, &mut self.canvas, &mut self.doc, &palette)
+                if view_tabs::show(ui, &mut self.view_tab) {
+                    // The panels of this frame are those of the other view.
+                    ui.ctx().request_repaint();
+                }
+                match self.view_tab {
+                    ViewTab::Schematics => {
+                        canvas::interaction::show(ui, &mut self.canvas, &mut self.doc, &palette)
+                    }
+                    ViewTab::SymbolEditor => {
+                        let SymbolEditor { doc, state } = &mut self.symbols;
+                        if let Some(message) =
+                            symbol_editor::canvas::show(ui, state, doc, &palette, taken)
+                        {
+                            self.status_message = Some(message);
+                        }
+                        canvas::CanvasOutput::default()
+                    }
+                }
             })
             .inner;
         self.export(&ctx);
@@ -441,6 +506,10 @@ impl RigelApp {
                     };
                 }
             }
+        }
+        {
+            let SymbolEditor { doc, state } = &mut self.symbols;
+            symbol_editor::dialogs::show(&ctx, state, doc);
         }
         self.show_dialog(&ctx);
     }
@@ -589,9 +658,10 @@ impl RigelApp {
 
     fn handle_close_request(&mut self, ctx: &egui::Context) {
         let requested = ctx.input(|i| i.viewport().close_requested());
-        if requested && self.doc.is_dirty() && !self.exit_confirmed {
+        let unsaved = self.doc.is_dirty() || self.symbols.doc.is_dirty();
+        if requested && unsaved && !self.exit_confirmed {
             ctx.send_viewport_cmd(ViewportCommand::CancelClose);
-            self.dialog = Some(Dialog::Unsaved(PendingAction::Exit));
+            self.ask_exit(ctx);
         }
     }
 
@@ -661,10 +731,15 @@ impl RigelApp {
     /// Executes a menu or shortcut command.
     pub fn execute(&mut self, ctx: &egui::Context, command: Command) {
         self.status_message = None;
+        if self.execute_on_symbol(ctx, command) {
+            return;
+        }
         match command {
             Command::New => self.guard_unsaved(ctx, PendingAction::New),
             Command::Open => self.guard_unsaved(ctx, PendingAction::Open),
-            Command::Exit => self.guard_unsaved(ctx, PendingAction::Exit),
+            Command::Exit => self.ask_exit(ctx),
+            Command::ShowSchematics => self.view_tab = ViewTab::Schematics,
+            Command::ShowSymbolEditor => self.view_tab = ViewTab::SymbolEditor,
             Command::Save => {
                 self.save();
             }
@@ -759,6 +834,16 @@ impl RigelApp {
         self.doc.apply(|s| edit::delete_items(s, &sel));
     }
 
+    /// Leaves the application, asking first about each unsaved document.
+    fn ask_exit(&mut self, ctx: &egui::Context) {
+        if self.doc.is_dirty() {
+            self.view_tab = ViewTab::Schematics;
+            self.dialog = Some(Dialog::Unsaved(PendingAction::Exit));
+        } else {
+            self.perform(ctx, PendingAction::Exit);
+        }
+    }
+
     fn guard_unsaved(&mut self, ctx: &egui::Context, action: PendingAction) {
         if self.doc.is_dirty() {
             self.dialog = Some(Dialog::Unsaved(action));
@@ -771,10 +856,17 @@ impl RigelApp {
         match action {
             PendingAction::New => self.replace_document(Document::new()),
             PendingAction::Open => self.open_file(),
-            PendingAction::Exit => {
+            // The circuit is dealt with; the symbol may still be unsaved.
+            PendingAction::Exit if self.symbols.doc.is_dirty() => {
+                self.view_tab = ViewTab::SymbolEditor;
+                self.dialog = Some(Dialog::Unsaved(PendingAction::ExitSymbol));
+            }
+            PendingAction::Exit | PendingAction::ExitSymbol => {
                 self.exit_confirmed = true;
                 ctx.send_viewport_cmd(ViewportCommand::Close);
             }
+            PendingAction::NewSymbol => self.new_symbol(),
+            PendingAction::OpenSymbol => self.open_symbol(),
         }
     }
 
@@ -931,7 +1023,12 @@ impl RigelApp {
             }
             DialogOutcome::Save(action) => {
                 self.dialog = None;
-                if self.save() {
+                let saved = if action.is_symbol() {
+                    self.save_symbol()
+                } else {
+                    self.save()
+                };
+                if saved {
                     self.perform(ctx, action);
                 }
             }

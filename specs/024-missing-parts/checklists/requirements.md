@@ -31,7 +31,7 @@
 
 ## Notes
 
-- Story 4 resolves the key conflicts (R, L, M) in favor of QSPICE-style keys by maintainer decision.
+- Story 4 resolves the key conflicts (R, L, M) in favor of the keys of other simulators by maintainer decision.
 - The spec names Qucs-S part files and `ngspice -b` because the project's earlier specs treat
   them as the reference and the file contract; no code structure is prescribed.
 - Plan done.

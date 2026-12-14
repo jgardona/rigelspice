@@ -21,7 +21,7 @@
 
 ## R4: One unit per axis, stacked plots with two axes
 
-- **User decision (2026-12-08)**: an axis must not mix units; to show another unit the user stacks the signal. Stacked plots must accept left and right axes, as QSPICE does, and a signal must be able to go there and come back.
+- **User decision (2026-12-08)**: an axis must not mix units; to show another unit the user stacks the signal. Stacked plots must accept left and right axes, as other simulators do, and a signal must be able to go there and come back.
 - **Finding**: `PaneSpec` and `Pane` carry a unit and stacked plots have a left axis only (`AxisAssignment { left: unit, ..default }`); the plot ids, the right-axis zoom (`view.right_view`) and `YCursor.pane` are keyed by unit. Stacked plots hold all signals of one unit.
 - **Decision**: key plots by `PlotId`, give each plot a full `AxisAssignment`, and build plots from per-signal placements. Plots with no members are not built. `right_view` becomes per plot.
 - **Alternatives**: keep one plot per unit and only add sides (rejected: the user wants to stack a signal and return it, and to put two voltages in separate plots); allow mixed units with an unlabeled axis (rejected by the user).

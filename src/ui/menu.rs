@@ -55,6 +55,10 @@ pub enum Command {
     Dock(DockSide),
     /// Simulation → Settings….
     Settings,
+    /// Shows the **Schematics** tab.
+    ShowSchematics,
+    /// Shows the **Symbol Editor** tab.
+    ShowSymbolEditor,
     /// Help → User Manual.
     UserManual,
     /// Help → About RigelSpice.
@@ -96,7 +100,9 @@ const SHIFT: Modifiers = Modifiers::SHIFT;
 const NONE: Modifiers = Modifiers::NONE;
 
 /// Global shortcuts (work even while typing in a text field), most specific first.
-const GLOBAL: [(KeyboardShortcut, Command); 10] = [
+const GLOBAL: [(KeyboardShortcut, Command); 12] = [
+    (sc(CMD, Key::Num1), Command::ShowSchematics),
+    (sc(CMD, Key::Num2), Command::ShowSymbolEditor),
     (sc(CMD_SHIFT, Key::S), Command::SaveAs),
     (sc(CMD, Key::S), Command::Save),
     (sc(CMD, Key::N), Command::New),
@@ -332,7 +338,16 @@ mod tests {
     #[test]
     fn shortcuts_are_written_as_in_the_menus() {
         let texts = shortcut_texts();
-        for expected in ["Ctrl+Shift+S", "Ctrl+N", "Shift+F5", "F1", "Del", "Ctrl+R"] {
+        for expected in [
+            "Ctrl+1",
+            "Ctrl+2",
+            "Ctrl+Shift+S",
+            "Ctrl+N",
+            "Shift+F5",
+            "F1",
+            "Del",
+            "Ctrl+R",
+        ] {
             assert!(texts.iter().any(|t| t == expected), "{expected}: {texts:?}");
         }
     }

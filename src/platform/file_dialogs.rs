@@ -36,6 +36,10 @@ pub trait FileDialogs {
     fn pick_image(&mut self) -> Option<PathBuf>;
     /// Asks for a model or netlist file of a file component.
     fn pick_model_file(&mut self) -> Option<PathBuf>;
+    /// Asks for a symbol file to open (`*.rsym` only).
+    fn pick_symbol(&mut self) -> Option<PathBuf>;
+    /// Asks where to save a symbol, suggesting `suggested` as the file name.
+    fn pick_symbol_save(&mut self, suggested: &str) -> Option<PathBuf>;
 }
 
 /// Native dialogs through `rfd`.
@@ -43,6 +47,19 @@ pub trait FileDialogs {
 pub struct RfdDialogs;
 
 impl FileDialogs for RfdDialogs {
+    fn pick_symbol(&mut self) -> Option<PathBuf> {
+        rfd::FileDialog::new()
+            .add_filter("RigelSpice symbol", &["rsym"])
+            .pick_file()
+    }
+
+    fn pick_symbol_save(&mut self, suggested: &str) -> Option<PathBuf> {
+        rfd::FileDialog::new()
+            .add_filter("RigelSpice symbol", &["rsym"])
+            .set_file_name(suggested)
+            .save_file()
+    }
+
     fn pick_model_file(&mut self) -> Option<PathBuf> {
         rfd::FileDialog::new()
             .add_filter(

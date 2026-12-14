@@ -35,7 +35,7 @@ Vsense1 s sp DC 0
 Vsense2 p pp DC 0
 *@rigel {"at":[4,22],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * Series model: R1 and C1. Parallel model: R2 and C2.
 .control
   ac lin 100 1k 100k

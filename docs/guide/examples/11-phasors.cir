@@ -36,7 +36,7 @@ Vc z c DC 0
 Vl z l DC 0
 *@rigel {"at":[4,32],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * An AC source takes a magnitude and a phase in degrees. At one frequency an inductor and a
 * capacitor stand for the reactances +jX and -jX.
 .param x=2 f0=1

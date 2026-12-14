@@ -24,6 +24,8 @@ pub enum Choice {
     Cancelled,
     /// The box, or a symbol.
     Chosen(Option<&'static GallerySymbol>),
+    /// **From file…** was pressed; the window stays open until a symbol file is taken.
+    FromFile,
 }
 
 fn preview(ui: &mut Ui, symbol: Option<&'static GallerySymbol>, selected: bool) -> bool {
@@ -65,8 +67,8 @@ fn preview(ui: &mut Ui, symbol: Option<&'static GallerySymbol>, selected: bool) 
 }
 
 /// Shows the gallery for a part of `pins` pins. `cursor` is the highlighted entry, 0 for the
-/// box.
-pub fn show(ctx: &egui::Context, pins: usize, cursor: &mut usize) -> Choice {
+/// box. `problem` says why the last symbol file cannot be used.
+pub fn show(ctx: &egui::Context, pins: usize, cursor: &mut usize, problem: Option<&str>) -> Choice {
     let entries: Vec<Option<&'static GallerySymbol>> = std::iter::once(None)
         .chain(gallery::fitting(pins).map(Some))
         .collect();
@@ -101,10 +103,19 @@ pub fn show(ctx: &egui::Context, pins: usize, cursor: &mut usize) -> Choice {
                 }
             });
             ui.label(entries[*cursor].map_or("Box", |s| s.title));
+            if let Some(problem) = problem {
+                ui.scope(|ui| {
+                    ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Wrap);
+                    ui.colored_label(ui.visuals().error_fg_color, problem);
+                });
+            }
         },
         |ui, choice| {
             if ui.add(modal::button("Close")).clicked() {
                 *choice = Choice::Cancelled;
+            }
+            if ui.add(modal::button("From file…")).clicked() {
+                *choice = Choice::FromFile;
             }
         },
     );

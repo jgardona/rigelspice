@@ -25,4 +25,5 @@ pub mod schematic;
 pub mod signal;
 pub mod sim;
 pub mod spectrum;
+pub mod symbol;
 pub mod units;

@@ -8,6 +8,8 @@ use std::sync::Arc;
 
 use serde_json::{Value as Json, json};
 
+use super::symbol_format::SymbolReader;
+
 use crate::external::{EXTERNAL_BEGIN, ExternalDefinition};
 use crate::netlist::ExternalSection;
 use crate::schematic::{
@@ -89,6 +91,8 @@ pub(super) struct ExternalReader {
     open: Option<(String, Vec<String>)>,
     /// The closed sections by name.
     sections: HashMap<String, Vec<String>>,
+    /// The embedded symbols.
+    symbols: SymbolReader,
 }
 
 impl ExternalReader {
@@ -118,6 +122,9 @@ impl ExternalReader {
         let Some(v) = annotation else {
             return false;
         };
+        if self.symbols.accept(v) {
+            return true;
+        }
         let Some(name) = v.get("ext_begin").and_then(Json::as_str) else {
             return v.get("ext_end").is_some();
         };
@@ -188,6 +195,9 @@ impl ExternalReader {
                     if set.is_none() && device.definition().is_some() {
                         problem.get_or_insert(format!("the symbol '{symbol}' does not fit"));
                     }
+                }
+                if let Err(e) = self.symbols.apply(v, &mut device) {
+                    problem.get_or_insert(e);
                 }
                 ComponentParams::SpiceLibrary(device)
             }

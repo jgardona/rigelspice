@@ -12,7 +12,7 @@ R1 delayed 0 50
 V1 sig 0 PULSE(0 1 1u 10n 10n 1u 4u)
 *@rigel {"at":[4,22],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * ngspice has no delay() function in behavioral sources. A transmission line that ends in its
 * own impedance delays a signal by TD.
 T1 sig 0 delayed 0 Z0=50 TD=250n

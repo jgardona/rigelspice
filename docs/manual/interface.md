@@ -5,8 +5,9 @@
 | Area | Where | What it holds |
 |------|-------|---------------|
 | Menu bar | top | **File**, **Edit**, **Simulation**, **Theme** and **Help** |
-| Canvas | middle | your schematic |
-| Component panel | right | an icon for every [component](components.md), tool and [painting](paintings.md) |
+| View tabs | above the canvas | **Schematics** and the [Symbol Editor](symbol-editor.md) |
+| Canvas | middle | your schematic, or the symbol that you edit |
+| Component panel | right | an icon for every [component](components.md), tool and [painting](paintings.md); in the Symbol Editor, the symbol tools |
 | Plot pane | above the canvas by default | the [results](plot-pane.md), after a simulation |
 | [Bottom panel](simulation.md#the-bottom-panel) | under the canvas | the **Simulation** tab with its buttons, status and log, the **Results** tab with the list of results and the operating-point table, and the **Compiler** tab |
 | Status bar | bottom | what the program is doing, and the grid point under the pointer |

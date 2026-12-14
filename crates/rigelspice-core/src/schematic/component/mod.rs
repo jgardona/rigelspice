@@ -461,7 +461,7 @@ pub use controlled::{
 };
 pub use file::{
     BOX_HALF_WIDTH, FileParamError, GenericDevice, LibraryDevice, MAX_GENERIC_PINS, NetlistBlock,
-    XspiceDevice, XspiceError,
+    SymbolChoice, XspiceDevice, XspiceError, default_assignment,
 };
 pub use library_part::{LibraryPart, PartError, PartFields, PartForm, PartNode, PartSymbol};
 pub use line::LineParams;

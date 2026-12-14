@@ -1,6 +1,9 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.6.6. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.6.10. The **Help** menu shows the version you have installed.
+
+**New in 0.6.10:** the [Symbol Editor](symbol-editor.md), in a tab beside the schematic, and
+symbols from `.rsym` files for [library devices](file-components.md#a-symbol-from-a-file).
 
 **Changed in 0.6.3:** the cursors have new colors and tabs that name them on the plot, and some
 signal colors changed so that none looks like a cursor. See
@@ -34,6 +37,7 @@ measure.
   transparency
 - [Text blocks](text-blocks.md): simulation commands, parameters and models
 - [Files](files.md): saving, opening and importing netlists
+- [Symbol Editor](symbol-editor.md): draw symbols for parts
 
 ## Simulating and reading results
 

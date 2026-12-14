@@ -53,7 +53,7 @@ A designer wants to compare signals that today share an axis or are split by uni
 
 ### User Story 3 - Stack a signal in its own plot, and bring it back (Priority: P1)
 
-A designer sends a signal to a stacked plot under the main one, as in QSPICE, to see it with its own axes: a plot has a left and a right axis, and each axis follows User Story 2. The signal list lets the user choose the plot of each signal: the main plot, an existing stacked plot, or a new one. Sending the signal back to the main plot returns it where it was, and a plot with no signals goes away.
+A designer sends a signal to a stacked plot under the main one, as in other simulators, to see it with its own axes: a plot has a left and a right axis, and each axis follows User Story 2. The signal list lets the user choose the plot of each signal: the main plot, an existing stacked plot, or a new one. Sending the signal back to the main plot returns it where it was, and a plot with no signals goes away.
 
 **Why this priority**: it is the way to show signals of different units, or very different sizes, together once an axis takes one unit.
 
@@ -153,7 +153,7 @@ A designer places and drags a cursor to the edge of a line, such as the first or
 - The mockup files show the proposed layout for items 2 and 3 as requested; the choice of the final layout is made in review.
 - For items 2 and 3, the proposal is a compact `[ L | R ]` toggle and a plot selector at the end of each checked signal row; it keeps the list layout, needs no dialog and shows the current choice at a glance. A context menu is the alternative.
 - Signals that are not assigned keep the existing by-unit placement, so no stored project or result needs a change.
-- Each plot has two vertical axes (left and right), as in 003 and QSPICE; more axes in one plot are out of scope, since the user stacks a signal instead.
+- Each plot has two vertical axes (left and right), as in 003; more axes in one plot are out of scope, since the user stacks a signal instead.
 - Rule on units: user choices never create an axis with two units. The automatic placement of 003, where several non-primary units share the right axis, is kept for signals the user has not placed; removing it is a separate decision.
 - Item 3 is read as "cursor actions never alter the view"; the exact cause of the present behaviour is for the plan to find.
 - The grid change applies to logarithmic axes only, in the main plot and the spectrum plot; export (image) uses the same grid as the screen.

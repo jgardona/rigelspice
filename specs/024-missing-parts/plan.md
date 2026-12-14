@@ -9,7 +9,7 @@
 Eight new components (ideal and symmetrical transformer, two and three mutual inductors, n- and
 p-channel JFET, two- and four-terminal transmission line) with symbols, popups, netlist lines,
 import, file format version 7 and examples, plus one-key placement of the common parts
-(`R C L G D Q M J T V I`) with cycling, in the style of QSPICE.
+(`R C L G D Q M J T V I`) with cycling, in the style of other simulators.
 
 The transformer has no ngspice element, so its Qucs-S helper subcircuit is written into the netlist
 once, which keeps files runnable by `ngspice -b` (research R1). Mutual inductors are one component

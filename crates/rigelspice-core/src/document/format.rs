@@ -10,6 +10,7 @@ use thiserror::Error;
 use super::external_format::{self, ExternalReader};
 use super::painting_format::{self, PaintingReader};
 use super::part_format::{self, PartPlacement, PartReader};
+use super::symbol_format;
 use crate::geometry::{GridPoint, Orientation, Rotation};
 use crate::netlist::import::{
     ConvertOptions, Converted, ImportError, ImportReport, PlacementHint, convert, import,
@@ -25,9 +26,13 @@ use crate::schematic::{
     TextOrigin,
 };
 
-/// Highest file format version this build reads. It is written only for files with a polarized
-/// capacitor (version 8) or the parts of feature 024 (version 7).
-pub const FORMAT_VERSION: u64 = 8;
+/// Highest file format version this build reads. It is written only for files with a symbol
+/// from a symbol file.
+pub const FORMAT_VERSION: u64 = 9;
+
+/// The version written for a file with a symbol from a symbol file, which earlier versions would
+/// draw as a box.
+const VERSION_WITH_FILE_SYMBOLS: u64 = 9;
 
 /// The version written for a file with a polarized capacitor, which earlier versions would read
 /// as a plain one.
@@ -207,7 +212,12 @@ pub fn to_text(s: &Schematic) -> String {
     let file_components = s.components.iter().any(|c| c.kind().is_file_component());
     let magnetics = s.components.iter().any(|c| c.kind().needs_format_7());
     let polarized = s.components.iter().any(|c| c.kind().needs_format_8());
-    let version = if polarized {
+    let file_symbols = s.components.iter().any(
+        |c| matches!(&c.params, ComponentParams::SpiceLibrary(d) if d.file_symbol().is_some()),
+    );
+    let version = if file_symbols {
+        VERSION_WITH_FILE_SYMBOLS
+    } else if polarized {
         VERSION_WITH_POLARIZED
     } else if magnetics {
         VERSION_WITH_MAGNETICS
@@ -237,6 +247,8 @@ pub fn to_text(s: &Schematic) -> String {
             .as_ref()
             .map(|d| d.as_str().to_ascii_lowercase())
     });
+    let symbols = symbol_format::Written::of(&placed);
+    out.extend(symbols.definitions().map(|v| annotation(&v)));
     for c in placed {
         let (rot, mir) = orientation(c.orientation);
         let mut placement = json!({
@@ -253,14 +265,14 @@ pub fn to_text(s: &Schematic) -> String {
                         && !matches!(c.params, ComponentParams::SpiceLibrary(_))
             })
         });
-        for (key, value) in
-            placement_extras(c)
-                .into_iter()
-                .chain(external_format::placement_extras(
-                    &c.params,
-                    name,
-                    wrapper.map(|section| section.name.as_str()),
-                ))
+        for (key, value) in placement_extras(c)
+            .into_iter()
+            .chain(external_format::placement_extras(
+                &c.params,
+                name,
+                wrapper.map(|section| section.name.as_str()),
+            ))
+            .chain(symbols.placement_extras(c))
         {
             placement[key] = value;
         }

@@ -122,11 +122,21 @@ pub struct FakeDialogs {
     pub image: Arc<Mutex<VecDeque<PathBuf>>>,
     /// Paths returned by `pick_model_file`.
     pub model: Arc<Mutex<VecDeque<PathBuf>>>,
+    /// Paths returned by `pick_symbol`.
+    pub symbol: Arc<Mutex<VecDeque<PathBuf>>>,
+    /// Paths returned by `pick_symbol_save`.
+    pub symbol_save: Arc<Mutex<VecDeque<PathBuf>>>,
     /// Number of save dialogs shown.
     pub save_asked: Arc<AtomicU64>,
 }
 
 impl FileDialogs for FakeDialogs {
+    fn pick_symbol(&mut self) -> Option<PathBuf> {
+        self.symbol.lock().unwrap().pop_front()
+    }
+    fn pick_symbol_save(&mut self, _suggested: &str) -> Option<PathBuf> {
+        self.symbol_save.lock().unwrap().pop_front()
+    }
     fn pick_open(&mut self) -> Option<PathBuf> {
         self.open.lock().unwrap().pop_front()
     }

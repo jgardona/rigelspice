@@ -22,6 +22,8 @@ These also work while you are typing, except while a dialog is open.
 | `Ctrl+L` | show the netlist |
 | `F6` | show or hide the plot pane |
 | `F1` | open this manual |
+| `Ctrl+1` | show the **Schematics** tab |
+| `Ctrl+2` | show the **Symbol Editor** tab |
 
 ## Schematic
 
@@ -42,6 +44,18 @@ These are ignored while you type in a field or text block, and while the signal 
 | `Ctrl+V` | paste |
 | `Ctrl+Z` | undo |
 | `Ctrl+Y` or `Ctrl+Shift+Z` | redo |
+
+## Symbol Editor
+
+In the [Symbol Editor](symbol-editor.md) the schematic shortcuts for undo, clipboard, rotate,
+mirror, delete, select all and fit view act on the symbol, and the keys that place parts and draw
+wires do nothing.
+
+| Keys | Action |
+|------|--------|
+| `Esc` | **Select** tool; again, clears the selection |
+| `R` or `Ctrl+R` | rotate |
+| arrow keys | move the selection by one step |
 
 ## Placing parts with one key
 

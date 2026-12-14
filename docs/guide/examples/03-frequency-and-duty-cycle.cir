@@ -18,7 +18,7 @@ V1 sq 0 DC 0 PULSE(0 1 0 {tedge} {tedge} {duty/fsw-tedge} {1/fsw})
 V2 sig 0 DC 0.5 AC 0 0 SIN(0.5 0.3 {fsig} 0 0 0)
 *@rigel {"at":[4,22],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * The frequency and the duty cycle of the sources come from parameters.
 .param fsw=100k duty=0.25 tedge=10n fsig=10k
 .control

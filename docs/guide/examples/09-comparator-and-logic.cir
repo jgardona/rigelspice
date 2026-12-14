@@ -41,7 +41,7 @@ Bstep late 0 V=u(time - 50u)
 Btime etime 0 V=time
 *@rigel {"at":[4,36],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * A behavioral source compares a sine with a triangle.
 * The simulation time as a voltage, and a step at 50 us.
 .control

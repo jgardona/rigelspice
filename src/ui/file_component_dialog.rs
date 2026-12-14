@@ -19,9 +19,12 @@ use rigelspice_core::schematic::edit::set_component;
 use rigelspice_core::schematic::validate::validate_designator;
 use rigelspice_core::schematic::{
     ComponentId, ComponentKind, ComponentParams, GenericDevice, LibraryDevice, NetlistBlock,
-    Schematic, XspiceDevice,
+    Schematic, SymbolChoice, XspiceDevice, default_assignment,
 };
+use rigelspice_core::symbol::format as symbol_file;
+use rigelspice_core::symbol::geometry as symbol_geometry;
 
+use super::canvas::symbols::{Pen, boxed, custom};
 use super::modal::{self, DialogSize};
 use super::model_window::{self, ModelText};
 use super::symbol_gallery::{self, Choice};
@@ -31,9 +34,9 @@ const ERROR: Color32 = Color32::from_rgb(220, 60, 60);
 /// The width of the content in points.
 const WIDTH: f32 = 400.0;
 /// The width of the label column.
-const LABEL_WIDTH: f32 = 110.0;
+const LABEL_WIDTH: f32 = 128.0;
 /// The width of the field column, where every field begins and ends.
-const FIELD_WIDTH: f32 = 280.0;
+const FIELD_WIDTH: f32 = 262.0;
 /// How many rows the part and node lists show at once.
 const ROWS_SHOWN: usize = 8;
 /// The most left-out lines listed.
@@ -97,10 +100,12 @@ pub struct FileComponentDialog {
     pub params: Vec<(String, String)>,
     /// The chosen nodes of a netlist file, in pin order.
     pub nodes: Vec<String>,
-    symbol: Option<&'static GallerySymbol>,
+    symbol: SymbolChoice,
     /// The pin of each terminal of the symbol.
     pub assignment: Vec<Option<usize>>,
     gallery: Option<usize>,
+    /// Why the last symbol file cannot be used.
+    symbol_problem: Option<String>,
     viewing: Option<ModelText>,
     /// Pin count of a generic device.
     pub pins: String,
@@ -112,6 +117,15 @@ pub struct FileComponentDialog {
     pub extra: String,
     /// Port list of an XSPICE device.
     pub ports: String,
+}
+
+/// The number of pins a symbol has; the box fits any part.
+fn terminals(choice: &SymbolChoice) -> Option<usize> {
+    match choice {
+        SymbolChoice::Box => None,
+        SymbolChoice::Gallery(s) => Some(s.terminals.len()),
+        SymbolChoice::File(s) => Some(s.pins.len()),
+    }
 }
 
 fn read(path: &Path, source: &str, section: Option<&str>) -> Result<Box<Loaded>, ModelFileError> {
@@ -171,9 +185,10 @@ impl FileComponentDialog {
             problem: None,
             params: Vec::new(),
             nodes: Vec::new(),
-            symbol: None,
+            symbol: SymbolChoice::Box,
             assignment: Vec::new(),
             gallery: None,
+            symbol_problem: None,
             viewing: None,
             pins: String::new(),
             letter: String::new(),
@@ -186,10 +201,8 @@ impl FileComponentDialog {
                 if let Some(definition) = d.definition() {
                     dialog.params = param_rows(definition, d.params());
                 }
-                if let Some(symbol) = d.symbol() {
-                    dialog.symbol = Some(symbol);
-                    dialog.assignment = d.assignment().iter().map(|&p| Some(p)).collect();
-                }
+                dialog.symbol = d.choice().clone();
+                dialog.assignment = d.assignment().iter().map(|&p| Some(p)).collect();
             }
             ComponentParams::SpiceNetlist(d) => {
                 dialog.nodes = d.definition().map_or_else(Vec::new, |d| d.pins().to_vec());
@@ -295,8 +308,8 @@ impl FileComponentDialog {
         match loaded.file.definition(name) {
             Ok(definition) => {
                 let pins = definition.pins().len();
-                if self.symbol.is_some_and(|s| s.terminals.len() != pins) {
-                    self.symbol = None;
+                if terminals(&self.symbol).is_some_and(|n| n != pins) {
+                    self.symbol = SymbolChoice::Box;
                     self.assignment.clear();
                 }
                 self.params = param_rows(&definition, &self.params);
@@ -332,14 +345,42 @@ impl FileComponentDialog {
         }
     }
 
-    /// Draws the part with `symbol`, whose terminals are not yet assigned in another order.
+    /// Draws the part with the box or a gallery symbol, whose terminals are not yet assigned in
+    /// another order.
     fn choose_symbol(&mut self, symbol: Option<&'static GallerySymbol>) {
-        if symbol == self.symbol {
+        let choice = symbol.map_or(SymbolChoice::Box, SymbolChoice::Gallery);
+        if choice == self.symbol {
             return;
         }
-        self.symbol = symbol;
+        self.symbol = choice;
         self.assignment =
             symbol.map_or_else(Vec::new, |s| (0..s.terminals.len()).map(Some).collect());
+    }
+
+    /// Draws the part with the symbol of the file at `path`, its pins assigned by name or in
+    /// order.
+    ///
+    /// # Errors
+    ///
+    /// Returns why the file cannot be used; nothing is then changed.
+    fn take_symbol_file(&mut self, path: &Path) -> Result<(), String> {
+        let symbol = symbol_file::load(path).map_err(|e| e.to_string())?;
+        let definition = self.definition.as_ref().ok_or("choose a part first")?;
+        let pins = definition.pins();
+        if symbol.pins.len() != pins.len() {
+            return Err(format!(
+                "{} has {} pins and the part has {}.",
+                symbol.name,
+                symbol.pins.len(),
+                pins.len()
+            ));
+        }
+        self.assignment = default_assignment(&symbol, pins)
+            .into_iter()
+            .map(Some)
+            .collect();
+        self.symbol = SymbolChoice::File(Arc::new(symbol));
+        Ok(())
     }
 
     /// The parameters that the popup describes, or why **OK** cannot be pressed.
@@ -361,16 +402,21 @@ impl FileComponentDialog {
                     .filter(|(_, v)| !v.is_empty())
                     .collect();
                 device.set_params(params).map_err(|e| e.to_string())?;
-                if let Some(symbol) = self.symbol {
+                if self.symbol != SymbolChoice::Box {
                     let assignment = self
                         .assignment
                         .iter()
                         .enumerate()
                         .map(|(i, pin)| pin.ok_or_else(|| format!("terminal {} has no pin", i + 1)))
                         .collect::<Result<Vec<_>, _>>()?;
-                    device
-                        .set_symbol(symbol, assignment)
-                        .map_err(|e| e.to_string())?;
+                    match &self.symbol {
+                        SymbolChoice::Box => Ok(()),
+                        SymbolChoice::Gallery(symbol) => device.set_symbol(symbol, assignment),
+                        SymbolChoice::File(symbol) => {
+                            device.set_file_symbol(Arc::clone(symbol), assignment)
+                        }
+                    }
+                    .map_err(|e| e.to_string())?;
                 }
                 Ok(ComponentParams::SpiceLibrary(device))
             }
@@ -656,19 +702,35 @@ fn definition_rows(ui: &mut Ui, dialog: &mut FileComponentDialog) -> bool {
         // Laid out as the model file row: a read-only field and its button.
         ui.horizontal(|ui| {
             let width = FIELD_WIDTH - modal::BUTTON_SIZE.x - ui.spacing().item_spacing.x;
-            let mut shown = dialog.symbol.map_or("Box", |s| s.title);
+            let mut shown = match &dialog.symbol {
+                SymbolChoice::Box => "Box",
+                SymbolChoice::Gallery(symbol) => symbol.title,
+                SymbolChoice::File(symbol) => symbol.name.as_str(),
+            };
             ui.add(line_edit(&mut shown, "", width)).labelled_by(label);
             if ui.add(modal::button("Gallery…")).clicked() {
                 dialog.gallery = Some(0);
+                dialog.symbol_problem = None;
             }
         });
     });
-    let Some(symbol) = dialog.symbol else {
-        return show;
-    };
-    let pins = definition.pins();
+    assignment_rows(ui, dialog, definition.pins());
+    show
+}
+
+/// The pin of each terminal of a symbol, and the drawing that shows which terminal is which.
+fn assignment_rows(ui: &mut Ui, dialog: &mut FileComponentDialog, pins: &[String]) {
+    if dialog.symbol == SymbolChoice::Box {
+        return;
+    }
     for (i, pin) in dialog.assignment.iter_mut().enumerate() {
-        row(ui, &format!("Terminal {}", i + 1), |ui, label| {
+        let label = match &dialog.symbol {
+            SymbolChoice::File(s) if s.pins.get(i).is_some_and(|p| !p.name.is_empty()) => {
+                format!("Terminal {} ({})", i + 1, s.pin_label(i))
+            }
+            _ => format!("Terminal {}", i + 1),
+        };
+        row(ui, &label, |ui, label| {
             let shown = pin
                 .and_then(|p| pins.get(p))
                 .map_or("choose…", String::as_str);
@@ -684,29 +746,68 @@ fn definition_rows(ui: &mut Ui, dialog: &mut FileComponentDialog) -> bool {
                 .labelled_by(label);
         });
     }
-    // The drawing shows which terminal is which.
+    symbol_drawing(ui, &dialog.symbol);
+}
+
+fn symbol_drawing(ui: &mut Ui, choice: &SymbolChoice) {
     let size = egui::vec2(WIDTH.min(ui.available_width()), 130.0);
     let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
     let color = ui.visuals().text_color();
-    let scale = 16.0;
-    let pen = super::canvas::symbols::Pen::new(
-        ui.painter(),
-        rect.center(),
+    // Half extent and center in grid units, and the terminals.
+    let (half, center, terminals): (egui::Vec2, egui::Vec2, Vec<egui::Vec2>) = match choice {
+        SymbolChoice::Box => return,
+        SymbolChoice::Gallery(s) => (
+            egui::Vec2::ZERO,
+            egui::Vec2::ZERO,
+            s.terminals
+                .iter()
+                .map(|&(x, y)| egui::vec2(x as f32, y as f32))
+                .collect(),
+        ),
+        SymbolChoice::File(s) => {
+            let (low, high) = symbol_geometry::bounds(s).unwrap_or_default();
+            let (low, high) = (egui::vec2(low.0, low.1), egui::vec2(high.0, high.1));
+            (
+                (high - low) / 2.0,
+                (high + low) / 2.0,
+                s.pins
+                    .iter()
+                    .map(|p| {
+                        let (x, y) = symbol_geometry::to_grid(p.at);
+                        egui::vec2(x, y)
+                    })
+                    .collect(),
+            )
+        }
+    };
+    // A large symbol is drawn smaller, so that all of it is shown.
+    let room = rect.size() / 2.0 - egui::Vec2::splat(10.0);
+    let scale = (room.x / half.x.max(0.1))
+        .min(room.y / half.y.max(0.1))
+        .min(16.0);
+    let origin = rect.center() - center * scale;
+    let painter = ui.painter_at(rect);
+    let pen = Pen::new(
+        &painter,
+        origin,
         scale,
         Default::default(),
         egui::Stroke::new(1.4, color),
     );
-    super::canvas::symbols::boxed::gallery(&pen, symbol);
-    for (i, &(x, y)) in symbol.terminals.iter().enumerate() {
-        ui.painter().text(
-            rect.center() + egui::vec2(x as f32, y as f32) * scale,
+    match choice {
+        SymbolChoice::Box => {}
+        SymbolChoice::Gallery(s) => boxed::gallery(&pen, s),
+        SymbolChoice::File(s) => custom::draw(&pen, s),
+    }
+    for (i, &at) in terminals.iter().enumerate() {
+        painter.text(
+            origin + at * scale,
             egui::Align2::CENTER_CENTER,
             format!("({})", i + 1),
             egui::FontId::proportional(12.0),
             ui.visuals().strong_text_color(),
         );
     }
-    show
 }
 
 /// Shows the popup as a modal window. Returns `true` when it is to be closed.
@@ -782,8 +883,18 @@ pub fn show(
     );
     if let Some(cursor) = &mut dialog.gallery {
         let pins = dialog.definition.as_ref().map_or(0, |d| d.pins().len());
-        match symbol_gallery::show(ctx, pins, cursor) {
+        let problem = dialog.symbol_problem.as_deref();
+        match symbol_gallery::show(ctx, pins, cursor, problem) {
             Choice::Open => {}
+            Choice::FromFile => {
+                if let Some(path) = files.pick_symbol() {
+                    match dialog.take_symbol_file(&path) {
+                        Ok(()) => dialog.gallery = None,
+                        Err(problem) => dialog.symbol_problem = Some(problem),
+                    }
+                }
+                ctx.request_repaint();
+            }
             Choice::Cancelled => dialog.gallery = None,
             Choice::Chosen(symbol) => {
                 dialog.gallery = None;

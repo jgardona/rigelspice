@@ -16,7 +16,7 @@ R2 mid 0 1k
 V1 x 0 DC 1
 *@rigel {"at":[4,30],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * A divider with two resistors of 1 percent tolerance, drawn 200 times.
 .control
   * A fixed seed repeats the same draws; change it to get others.

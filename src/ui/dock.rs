@@ -4,6 +4,13 @@ use eframe::egui::{self, Panel, Ui};
 
 use crate::settings::{DockSide, Settings};
 
+/// The height that a pane above or below the central area always leaves to it, for the view tabs
+/// and a strip of canvas (feature 034).
+const CENTRAL_ROOM: f32 = 38.0;
+
+/// The least size of the pane, in points.
+const MIN_SIZE: f32 = 120.0;
+
 /// Shows `content` in a resizable panel on the side chosen in `settings`, and records the
 /// panel size back into `settings`. Must be called before the central panel.
 ///
@@ -21,6 +28,11 @@ pub fn show_plot_panel(
     }
     // The id includes the side so that each side keeps its own size state.
     let id = egui::Id::unique(("plot_pane", format!("{:?}", settings.dock_side)));
+    let most = if settings.dock_side.is_horizontal() {
+        (ui.available_height() - CENTRAL_ROOM).max(MIN_SIZE)
+    } else {
+        f32::INFINITY
+    };
     let panel = match settings.dock_side {
         DockSide::Top => Panel::top(id),
         DockSide::Bottom => Panel::bottom(id),
@@ -28,8 +40,8 @@ pub fn show_plot_panel(
         DockSide::Right => Panel::right(id),
     }
     .resizable(true)
-    .default_size(settings.plot_size)
-    .min_size(120.0);
+    .default_size(settings.plot_size.min(most))
+    .size_range(MIN_SIZE..=most);
     let response = panel.show(ui, content);
     let rect = response.response.rect;
     settings.plot_size = if settings.dock_side.is_horizontal() {

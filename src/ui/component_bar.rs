@@ -289,7 +289,12 @@ const PADDING: f32 = 5.0;
 /// The panel must be given this width exactly, not as a default: a width that egui stored in an
 /// earlier session would win over a default and leave room that no button can use.
 pub fn panel_width(style: &egui::Style) -> f32 {
-    let row = f32::from(COLUMNS) * BUTTON_SIZE + f32::from(COLUMNS - 1) * GAP;
+    width_of_columns(style, COLUMNS)
+}
+
+/// The width of a right panel laid out as this one, with `columns` buttons to a row.
+pub(crate) fn width_of_columns(style: &egui::Style, columns: u8) -> f32 {
+    let row = f32::from(columns) * BUTTON_SIZE + f32::from(columns - 1) * GAP;
     let margins = egui::Frame::side_top_panel(style).total_margin().sum().x;
     let separator = style.visuals.widgets.noninteractive.bg_stroke.width;
     PADDING + row + margins + separator

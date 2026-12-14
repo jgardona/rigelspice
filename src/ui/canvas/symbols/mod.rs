@@ -2,6 +2,7 @@
 
 pub mod boxed;
 mod controlled;
+pub mod custom;
 mod magnetic;
 mod meter;
 mod passive;
@@ -20,6 +21,7 @@ use rigelspice_core::schematic::component::OpAmpModel;
 use rigelspice_core::schematic::{
     Component, ComponentKind, ComponentParams, NodeLabel, TextBlock, TextOrigin, Wire,
 };
+use rigelspice_core::symbol::Align;
 
 use super::{View, gv, text};
 
@@ -218,6 +220,33 @@ impl<'a> Pen<'a> {
             self.painter,
             self.p(vec2(at.0, at.1)),
             Align2::CENTER_CENTER,
+            text,
+            FontFamily::Proportional,
+            size * self.scale,
+            self.stroke.color,
+        );
+    }
+
+    /// Upright text on the side of `at` that `align` names before orientation; `size` is in
+    /// grid units.
+    fn aligned_text(&self, at: (f32, f32), align: Align, size: f32, text: &str) {
+        // The direction in which the text extends from its anchor.
+        let extends = match align {
+            Align::Center => Vec2::ZERO,
+            Align::Left => vec2(1.0, 0.0),
+            Align::Right => vec2(-1.0, 0.0),
+            Align::Top => vec2(0.0, 1.0),
+            Align::Bottom => vec2(0.0, -1.0),
+        };
+        let anchor = if extends == Vec2::ZERO {
+            Align2::CENTER_CENTER
+        } else {
+            boxed::alignment(-orient(self.orientation, extends))
+        };
+        text::draw(
+            self.painter,
+            self.p(vec2(at.0, at.1)),
+            anchor,
             text,
             FontFamily::Proportional,
             size * self.scale,

@@ -21,6 +21,19 @@ pub enum PendingAction {
     Open,
     /// Leave the application.
     Exit,
+    /// Start a new symbol.
+    NewSymbol,
+    /// Open a symbol file.
+    OpenSymbol,
+    /// Leave the application, asking about the symbol.
+    ExitSymbol,
+}
+
+impl PendingAction {
+    /// Whether the unsaved changes are those of the symbol, not of the circuit.
+    pub fn is_symbol(self) -> bool {
+        matches!(self, Self::NewSymbol | Self::OpenSymbol | Self::ExitSymbol)
+    }
 }
 
 /// State of the Simulation → Settings… dialog.
@@ -266,7 +279,12 @@ pub fn show(
                 SIZE,
                 &mut outcome,
                 |ui, _| {
-                    ui.label("The circuit has unsaved changes. Save them first?");
+                    let what = if action.is_symbol() {
+                        "symbol"
+                    } else {
+                        "circuit"
+                    };
+                    ui.label(format!("The {what} has unsaved changes. Save them first?"));
                 },
                 |ui, outcome| {
                     if confirmed(ui, "Save") {

@@ -25,8 +25,9 @@ pub const MAX_SHARE: f32 = 0.6;
 /// points.
 pub const ROOM_ABOVE: f32 = 260.0;
 
-/// The height that it leaves to the schematic beside a plot pane above or below it, in points.
-const CANVAS_ROOM: f32 = 120.0;
+/// The height that it leaves to the schematic and the view tabs above it beside a plot pane above
+/// or below them, in points.
+const CANVAS_ROOM: f32 = 150.0;
 
 /// The side of an icon, in points.
 const ICON: f32 = 16.0;

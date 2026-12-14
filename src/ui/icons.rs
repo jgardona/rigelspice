@@ -9,10 +9,15 @@ use rigelspice_core::painting::draft::PaintingTool;
 use rigelspice_core::painting::geometry::flatten_arc;
 use rigelspice_core::painting::{Area, FULL_TURN, PaintPoint};
 use rigelspice_core::schematic::{ComponentKind, ComponentParams};
+use rigelspice_core::symbol::{
+    self,
+    geometry::{self, Primitive},
+};
 
 use super::canvas::PlaceKind;
 use super::canvas::symbols::{Pen, draw_shape, icon_center, icon_half_extent};
 use super::component_bar::{PanelItem, ToolKind};
+use super::symbol_editor::tools::SymbolTool;
 
 /// Free space between a symbol and the button edge, in points.
 const MARGIN: f32 = 4.0;
@@ -30,6 +35,59 @@ pub fn draw(painter: &Painter, rect: Rect, item: PanelItem, color: Color32) {
         PanelItem::Tool(ToolKind::Wire) => wire(painter, rect, stroke),
         PanelItem::Tool(ToolKind::Label) => label(painter, rect, stroke),
         PanelItem::Paint(tool) => painting(painter, rect, tool, stroke),
+    }
+}
+
+/// Draws the icon of a Symbol Editor tool inside `rect`. Tools that the component panel also
+/// has share its icons.
+pub fn symbol_tool(painter: &Painter, rect: Rect, tool: SymbolTool, color: Color32) {
+    let stroke = Stroke::new(STROKE_WIDTH, color);
+    let paint = |item| draw(painter, rect, PanelItem::Paint(item), color);
+    let triangle = [(-0.3, 0.26), (0.3, 0.26), (0.0, -0.3)];
+    match tool {
+        SymbolTool::Select => draw(painter, rect, PanelItem::Tool(ToolKind::Select), color),
+        SymbolTool::Line => paint(PaintingTool::Line),
+        SymbolTool::Rectangle => paint(PaintingTool::Rectangle),
+        SymbolTool::FilledRectangle => paint(PaintingTool::FilledRectangle),
+        SymbolTool::Ellipse => paint(PaintingTool::Ellipse),
+        SymbolTool::FilledEllipse => paint(PaintingTool::FilledEllipse),
+        SymbolTool::Arc => paint(PaintingTool::Arc),
+        SymbolTool::Text => paint(PaintingTool::Text),
+        // A lead that ends at a connection dot.
+        SymbolTool::Pin => {
+            line(painter, rect, &[(-0.3, 0.0), (0.2, 0.0)], stroke);
+            painter.circle_filled(
+                rect.center() + vec2(0.26, 0.0) * rect.width(),
+                0.08 * rect.width(),
+                color,
+            );
+        }
+        SymbolTool::Triangle => outline(painter, rect, &triangle, stroke),
+        SymbolTool::FilledTriangle => {
+            let points = triangle
+                .iter()
+                .map(|&(x, y)| rect.center() + vec2(x, y) * rect.width())
+                .collect();
+            painter.add(Shape::convex_polygon(points, color, stroke));
+        }
+        SymbolTool::Coil => wound(painter, rect, true, stroke),
+        SymbolTool::Zigzag => wound(painter, rect, false, stroke),
+    }
+}
+
+/// A coil or a zigzag as the editor draws it, across `rect`.
+fn wound(painter: &Painter, rect: Rect, coil: bool, stroke: Stroke) {
+    let (a, b) = (symbol::Point::new(-35, -14), symbol::Point::new(35, 14));
+    let item = if coil {
+        symbol::Item::Coil { a, b }
+    } else {
+        symbol::Item::Zigzag { a, b }
+    };
+    for primitive in geometry::primitives(&item) {
+        if let Primitive::Line(points) = primitive {
+            // A hundred symbol units, one grid unit, span the button.
+            line(painter, rect, &points, stroke);
+        }
     }
 }
 

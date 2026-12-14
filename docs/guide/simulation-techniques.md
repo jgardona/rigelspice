@@ -28,7 +28,7 @@ Checked with ngspice 47 and RigelSpice 0.4.1.
 11. [Phasors](#11-phasors)
 12. [Parameter sweeps](#12-parameter-sweeps)
 13. [Monte Carlo](#13-monte-carlo)
-14. [What differs from QSPICE](#14-what-differs-from-qspice)
+14. [Commands of other simulators](#14-commands-of-other-simulators)
 
 ## Using the examples
 
@@ -72,8 +72,8 @@ The first analysis of the 1 MHz sine has 59 points; the second, limited to 2 ns,
 
 ![The same sine with the step limited to 2 ns: a smooth curve](images/step-fine.png)
 
-The syntax is `tran step stop [start [maximum step]]`. The QSPICE option `maxstep` had no effect
-in ngspice 47. A smaller step gives more accurate waveforms and takes longer.
+The syntax is `tran step stop [start [maximum step]]`. The option `maxstep`, known from other
+simulators, had no effect in ngspice 47. A smaller step gives more accurate waveforms and takes longer.
 
 ## 2. Sources for several analyses
 
@@ -292,7 +292,7 @@ The first output peaks at 1.045 after 4.39 s, as expected for a damping of 0.7.
 
 ![Circuit: the error source Berror, the plant A1, and V2 in the feedback path from out to fb](images/circuit-08-closed-loop.png)
 
-ngspice has no equivalent of the QSPICE `.bode` analysis. Put an AC voltage source into the
+ngspice has no `.bode` analysis. Put an AC voltage source into the
 feedback path: its DC voltage and its sine amplitude are zero, so the operating point and the
 transient do not change.
 
@@ -361,7 +361,7 @@ R1 delayed 0 50
 
 The measured delay is 250 ns. The example limits the time step to 5 ns.
 
-**Sharp edges.** The original guide uses QSPICE devices with the `TTOL` parameter to add time steps
+**Sharp edges.** The original guide uses devices with a `TTOL` parameter to add time steps
 around switching instants. These have no equivalent here. An edge can only be as precise as the
 time steps around it, so limit the maximum step ([section 1](#1-maximum-time-step)).
 
@@ -469,9 +469,9 @@ With this seed the voltage lies between 0.4955 V and 0.5045 V, inside the limits
 0.505 V, with a mean of 0.5000 V. Random draws show typical spread; they do not guarantee that the
 worst case was drawn.
 
-## 14. What differs from QSPICE
+## 14. Commands of other simulators
 
-| QSPICE | RigelSpice and ngspice |
+| Elsewhere | RigelSpice and ngspice |
 |--------|------------------------|
 | `.step` | `foreach` or `while` with `alter` ([12](#12-parameter-sweeps)) |
 | `mc()`, `random()` | `sunif()`, `sgauss()` in a loop ([13](#13-monte-carlo)) |
@@ -484,5 +484,5 @@ worst case was drawn.
 | `.func` in the waveform viewer | calculate in a script with `let`; **Math…** offers `+ - * /` and `abs()` |
 | bus and array notation | this guide has no equivalent; write one line for each element |
 
-The original guide also covers the QSPICE schematic, waveform and symbol editors, and its audio
-files. For RigelSpice's own editor and plot pane, read the [user manual](../manual/README.md).
+The original guide also covers the schematic, waveform and symbol editors of its simulator, and its
+audio files. For RigelSpice's own editor and plot pane, read the [user manual](../manual/README.md).

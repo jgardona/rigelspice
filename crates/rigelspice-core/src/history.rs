@@ -5,16 +5,25 @@ use crate::schematic::Schematic;
 /// Maximum number of undo steps kept.
 pub const HISTORY_CAP: usize = 200;
 
-/// Undo and redo stacks of schematic snapshots.
-#[derive(Clone, Debug, Default)]
-pub struct History {
-    undo: Vec<Schematic>,
-    redo: Vec<Schematic>,
+/// Undo and redo stacks of snapshots: of a schematic, or of a symbol (feature 034).
+#[derive(Clone, Debug)]
+pub struct History<T = Schematic> {
+    undo: Vec<T>,
+    redo: Vec<T>,
 }
 
-impl History {
+impl<T> Default for History<T> {
+    fn default() -> Self {
+        Self {
+            undo: Vec::new(),
+            redo: Vec::new(),
+        }
+    }
+}
+
+impl<T> History<T> {
     /// Records `before`, the state preceding a committed edit. Clears the redo stack.
-    pub fn commit(&mut self, before: Schematic) {
+    pub fn commit(&mut self, before: T) {
         self.undo.push(before);
         if self.undo.len() > HISTORY_CAP {
             self.undo.remove(0);
@@ -24,7 +33,7 @@ impl History {
 
     /// Steps back: given the current state, returns the previous one, or `None` when there is
     /// nothing to undo.
-    pub fn undo(&mut self, current: Schematic) -> Option<Schematic> {
+    pub fn undo(&mut self, current: T) -> Option<T> {
         let previous = self.undo.pop()?;
         self.redo.push(current);
         Some(previous)
@@ -32,7 +41,7 @@ impl History {
 
     /// Steps forward: given the current state, returns the next one, or `None` when there is
     /// nothing to redo.
-    pub fn redo(&mut self, current: Schematic) -> Option<Schematic> {
+    pub fn redo(&mut self, current: T) -> Option<T> {
         let next = self.redo.pop()?;
         self.undo.push(current);
         Some(next)
@@ -83,6 +92,19 @@ mod tests {
         let fwd = h.redo(fwd).unwrap();
         assert_eq!(fwd.title, "c");
         assert!(!h.can_redo());
+    }
+
+    #[test]
+    fn symbols_have_a_history_too() {
+        use crate::symbol::Symbol;
+        let mut h: History<Symbol> = History::default();
+        for i in 0..(HISTORY_CAP + 1) {
+            h.commit(Symbol::new(i.to_string()));
+        }
+        assert_eq!(h.undo_len(), HISTORY_CAP);
+        let back = h.undo(Symbol::new("now")).unwrap();
+        assert_eq!(back.name, HISTORY_CAP.to_string());
+        assert_eq!(h.redo(back).unwrap().name, "now");
     }
 
     #[test]

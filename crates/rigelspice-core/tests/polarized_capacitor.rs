@@ -145,10 +145,10 @@ fn a_file_without_one_keeps_its_older_version() {
 
 #[test]
 fn a_newer_file_than_this_build_reads_is_refused() {
-    let text = "t\n*@rigel {\"format\":\"rigelspice\",\"version\":9}\n.end\n";
+    let text = "t\n*@rigel {\"format\":\"rigelspice\",\"version\":10}\n.end\n";
     assert!(matches!(
         from_text(text),
-        Err(FormatError::UnsupportedVersion { found: 9 })
+        Err(FormatError::UnsupportedVersion { found: 10 })
     ));
 }
 

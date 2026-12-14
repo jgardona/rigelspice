@@ -37,8 +37,15 @@ Files saved by RigelSpice 0.1 still open. Files saved now need version 0.2 or la
 paintings needs version 0.3 or later, a circuit with library parts needs version 0.4 or later, and
 a circuit with meters needs version 0.5 or later, and a circuit with a transformer, mutual
 inductors, a JFET or a transmission line needs version 0.6 or later, and a circuit with a polarized
-capacitor needs version 0.6.1 or later.
+capacitor needs version 0.6.1 or later. A circuit with a part drawn by a
+[symbol from a file](file-components.md#a-symbol-from-a-file) holds a copy of the symbol and needs
+version 0.6.10 or later.
 Earlier versions refuse such a file instead of opening it incompletely.
+
+## Symbol files
+
+In the [Symbol Editor](symbol-editor.md) the same menu entries work with symbol files, which have
+the extension `.rsym`.
 
 ## Importing a netlist
 

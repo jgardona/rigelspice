@@ -52,7 +52,22 @@ gates, ported from Qucs-S. After choosing one, say which pin belongs to each **T
 numbers on the small drawing show which terminal is which. Each pin must be used exactly once. The
 symbol changes the drawing only, never the netlist.
 
-![The symbol gallery for a part with three pins](images/symbol-gallery.png)
+![The symbol gallery for a part with three pins, with the buttons Close and From file](images/symbol-gallery.png)
+
+### A symbol from a file
+
+**From file…**, beside **Close**, takes a `.rsym` file drawn in the
+[Symbol Editor](symbol-editor.md). The file must have as many pins as the part; otherwise the
+gallery says both numbers and stays open. Pins are assigned by name when every pin of the symbol
+has the name of a part pin, and otherwise in order. Change the assignment if it is not right, then
+press **OK**.
+
+![The library device popup with a symbol from a file, its preview and the assignment of the part pins to its terminals](images/symbol-from-file.png)
+
+![The library device drawn on the canvas with the symbol from the file](images/symbol-applied.png)
+
+The circuit keeps its own copy of the symbol, so it looks the same without the file. After you
+change the file, choose it again to take the new drawing.
 
 ## Netlist files
 
@@ -91,4 +106,5 @@ runs as before, also in a circuit you got from someone else.
   circuit, so with `ngspice -b` alone such a model may need one of the **netlist** modes set in
   your `.spiceinit`.
 - A model file and what it includes may be 16 MiB together, ten includes deep.
-- Circuits with file components need RigelSpice 0.5.5 or later.
+- Circuits with file components need RigelSpice 0.5.5 or later, and circuits with a symbol from a
+  file need 0.6.10 or later.

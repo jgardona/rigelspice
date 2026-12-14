@@ -1727,3 +1727,153 @@ fn file_component_scenes() {
         Region::Part(canvas),
     );
 }
+
+/// A regulator drawn with named pins, saved where the dialogs can find it.
+fn regulator_symbol(dir: &TempDir) -> PathBuf {
+    use rigelspice_core::symbol::{Align, Item, Pin, Point, Symbol, format};
+    let mut symbol = Symbol::new("regulator");
+    let p = Point::new;
+    symbol.items = vec![
+        Item::Rect {
+            a: p(-400, -200),
+            b: p(400, 200),
+            filled: false,
+        },
+        Item::Line {
+            a: p(-500, 0),
+            b: p(-400, 0),
+        },
+        Item::Line {
+            a: p(400, 0),
+            b: p(500, 0),
+        },
+        Item::Line {
+            a: p(0, 200),
+            b: p(0, 300),
+        },
+        Item::Ellipse {
+            a: p(-370, -170),
+            b: p(-310, -110),
+            filled: true,
+        },
+        Item::Text {
+            at: p(0, -100),
+            text: "REG".into(),
+            size: 150,
+            align: Align::Center,
+        },
+    ];
+    for (name, at, side) in [
+        ("in", p(-500, 0), Align::Left),
+        ("gnd", p(0, 300), Align::Bottom),
+        ("out", p(500, 0), Align::Right),
+    ] {
+        // The names stand inside the box, past the lead.
+        let label = match side {
+            Align::Left => p(120, 0),
+            Align::Right => p(-120, 0),
+            _ => p(0, -120),
+        };
+        symbol.pins.push(Pin {
+            name: name.into(),
+            at,
+            label,
+            align: side,
+            show: true,
+        });
+    }
+    let path = dir.path().join("regulator.rsym");
+    format::save(&symbol, &path).expect("saved");
+    path
+}
+
+/// Feature 034: the Symbol Editor and its pin dialog.
+#[test]
+fn symbol_editor_scenes() {
+    let dir = TempDir::new("symbol");
+    let mut f = app();
+    f.key(Key::Num2, Modifiers::COMMAND);
+    f.dialogs
+        .symbol
+        .lock()
+        .expect("lock")
+        .push_back(regulator_symbol(&dir));
+    f.key(Key::O, Modifiers::COMMAND);
+    settle(&mut f);
+    capture(
+        &mut f,
+        "symbol-editor",
+        &["Symbol Editor", "Symbol tools", "REG", "gnd"],
+        Region::Window,
+    );
+
+    let symbols = &f.app().symbols;
+    let rect = symbols.state.canvas_rect.expect("canvas");
+    let out = symbols.state.view.to_screen(rect, vec2(5.0, 0.0));
+    f.double_click_at(out);
+    settle(&mut f);
+    let region = dialog(&f, egui::Id::unique("symbol_dialog"));
+    capture(
+        &mut f,
+        "symbol-pin-dialog",
+        &["Pin", "Number", "Show name", "Name side"],
+        region,
+    );
+}
+
+/// Feature 034: a library device drawn with a symbol from a file.
+#[test]
+fn symbol_from_file_scene() {
+    let dir = TempDir::new("symbol");
+    let model = repo_path("docs/manual/examples/regulator-models.lib");
+    let mut f = app_sized(900.0, common::settings());
+    let mut schematic = Schematic::new("symbol from a file");
+    let id = place_component(
+        &mut schematic,
+        ComponentKind::SpiceLibrary,
+        GridPoint::new(10, 10),
+        Orientation::default(),
+    );
+    show(&mut f, schematic);
+    let ctx = f.harness.ctx.clone();
+    let folder = model.parent().expect("a folder");
+    f.app_mut().file_component_dialog =
+        FileComponentDialog::open(&f.app().doc.schematic, id, Some(folder), &ctx);
+    settle(&mut f);
+    f.dialogs
+        .model
+        .lock()
+        .expect("lock")
+        .push_back(model.clone());
+    click(&mut f, "Browse…");
+    let start = Instant::now();
+    while f
+        .app()
+        .file_component_dialog
+        .as_ref()
+        .is_some_and(|d| d.is_reading())
+    {
+        assert!(start.elapsed() < Duration::from_secs(30), "file not read");
+        std::thread::sleep(Duration::from_millis(5));
+        f.frames(1);
+    }
+    settle(&mut f);
+    click(&mut f, "demo_regulator");
+    click(&mut f, "Gallery…");
+    f.dialogs
+        .symbol
+        .lock()
+        .expect("lock")
+        .push_back(regulator_symbol(&dir));
+    click(&mut f, "From file…");
+    let region = dialog(&f, egui::Id::unique("file_component_dialog"));
+    capture(
+        &mut f,
+        "symbol-from-file",
+        &["regulator", "Terminal 1 (in)"],
+        region,
+    );
+    click(&mut f, "OK");
+    let canvas = f.app().canvas.canvas_rect.expect("canvas");
+    capture(&mut f, "symbol-applied", &["gnd"], Region::Part(canvas));
+}

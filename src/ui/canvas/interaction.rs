@@ -1088,7 +1088,7 @@ fn connected_points(s: &Schematic) -> HashSet<GridPoint> {
         .collect()
 }
 
-fn draw_grid(painter: &egui::Painter, view: &View, rect: Rect, palette: &Palette) {
+pub(crate) fn draw_grid(painter: &egui::Painter, view: &View, rect: Rect, palette: &Palette) {
     let step = if view.zoom >= 8.0 {
         1
     } else if view.zoom >= 4.0 {

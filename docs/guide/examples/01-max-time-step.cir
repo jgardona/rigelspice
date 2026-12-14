@@ -10,7 +10,7 @@ R1 sig 0 1k
 V1 sig 0 DC 0 AC 0 0 SIN(0 1 1meg 0 0 0)
 *@rigel {"at":[4,22],"text_begin":1}
 * SPDX-License-Identifier: GPL-3.0-only
-* Written for the RigelSpice guide, adapted from a topic of the Qspice guide by KSKelvin.
+* Written for the RigelSpice guide, adapted from a topic of a guide by KSKelvin (see README.md).
 * A 1 MHz sine simulated with a coarse and with a limited time step.
 .control
   * tran <step> <stop>: ngspice chooses the internal steps itself.

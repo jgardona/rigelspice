@@ -2,10 +2,12 @@
 
 mod common;
 
-use common::{Fixture, fixture, fixture_with_size};
+use common::{FakeDialogs, FakeSimulator, Fixture, fixture, fixture_with_size};
 use eframe::egui::accesskit::Toggled;
-use eframe::egui::{self, Key, Modifiers, Rect, vec2};
+use eframe::egui::{self, Key, Modifiers, PanelState, Rect, vec2};
+use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
+use rigelspice::app::RigelApp;
 use rigelspice::ui::canvas::{PlaceKind, Tool};
 use rigelspice::ui::component_bar::{PanelGroup, PanelItem};
 use rigelspice_core::geometry::GridPoint;
@@ -106,6 +108,55 @@ fn groups_are_in_order_and_items_wrap_six_per_row() {
         "one row: {passives:?}"
     );
     assert!(passives[6] > passives[0], "wraps: {passives:?}");
+}
+
+/// The room left between the last button of a full row and the panel's right edge.
+fn full_row_gap(window_width: f32, sixth: Rect) -> f32 {
+    // The test harness puts the application inside a margin of its own.
+    const HARNESS_MARGIN: f32 = 8.0;
+    window_width - HARNESS_MARGIN - sixth.right()
+}
+
+#[test]
+fn a_full_row_fills_the_panel_width() {
+    let f = fixture_with_size(1280.0, 820.0);
+    let sixth = PanelGroup::Passives.items()[5].name();
+    // Only the panel frame's own margin is left on the right.
+    let gap = full_row_gap(1280.0, rect_of(&f, sixth));
+    assert!((0.0..=8.0).contains(&gap), "{gap} points left unused");
+}
+
+#[test]
+fn a_stored_panel_width_does_not_narrow_the_panel() {
+    // Older versions had a 190-point panel, and egui keeps that width between sessions.
+    let app = RigelApp::new(
+        Box::new(FakeSimulator::default()),
+        Box::new(FakeDialogs::default()),
+        common::settings(),
+    );
+    let mut seeded = false;
+    let mut harness = Harness::builder()
+        .with_size(vec2(1280.0, 820.0))
+        .with_accessibility_check(false)
+        .build_ui_state(
+            move |ui: &mut egui::Ui, app: &mut RigelApp| {
+                if !seeded {
+                    let id = ui.scope_id().with("component_bar");
+                    let outer_rect =
+                        Rect::from_min_size(egui::pos2(1090.0, 0.0), vec2(190.0, 800.0));
+                    ui.data_mut(|d| d.insert_persisted(id, PanelState { outer_rect }));
+                    seeded = true;
+                }
+                app.show(ui);
+            },
+            app,
+        );
+    harness.run_steps(2);
+    let passives = PanelGroup::Passives.items();
+    let first = harness.get_by_label(passives[0].name()).rect();
+    let sixth = harness.get_by_label(passives[5].name()).rect();
+    assert_eq!(first.top(), sixth.top(), "six to a row");
+    assert!(full_row_gap(1280.0, sixth) <= 8.0, "{sixth:?}");
 }
 
 #[test]

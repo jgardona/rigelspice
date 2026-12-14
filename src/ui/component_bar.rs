@@ -15,6 +15,8 @@ pub const BUTTON_SIZE: f32 = 40.0;
 
 /// Gap between panel buttons, in points.
 const GAP: f32 = 4.0;
+/// Buttons in a full row of the panel.
+const COLUMNS: u8 = 6;
 /// Space above and below a group heading.
 const GROUP_SPACING: f32 = 1.0;
 
@@ -281,6 +283,17 @@ fn button(ui: &mut Ui, canvas: &mut CanvasState, item: PanelItem) {
 
 /// The room left above and to the left of the panel's content, in points.
 const PADDING: f32 = 5.0;
+
+/// The width of the panel, frame and separator included: a full row of buttons fits exactly.
+///
+/// The panel must be given this width exactly, not as a default: a width that egui stored in an
+/// earlier session would win over a default and leave room that no button can use.
+pub fn panel_width(style: &egui::Style) -> f32 {
+    let row = f32::from(COLUMNS) * BUTTON_SIZE + f32::from(COLUMNS - 1) * GAP;
+    let margins = egui::Frame::side_top_panel(style).total_margin().sum().x;
+    let separator = style.visuals.widgets.noninteractive.bg_stroke.width;
+    PADDING + row + margins + separator
+}
 
 /// Shows the panel.
 pub fn show(ui: &mut Ui, canvas: &mut CanvasState) {

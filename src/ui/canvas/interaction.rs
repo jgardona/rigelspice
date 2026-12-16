@@ -186,6 +186,8 @@ pub enum ProbeHit {
     Wire(WireId),
     /// The current of this part, which is not a meter.
     Part(ComponentId),
+    /// The net of the wire that this node label is positioned on (spec 035).
+    Label(LabelId),
 }
 
 impl CanvasState {
@@ -607,6 +609,7 @@ pub fn show(
         out.meter_click = Some(meter);
         out.probe_click = Some(match hit {
             Some(Item::Wire(id)) => Some(ProbeHit::Wire(id)),
+            Some(Item::Label(id)) => Some(ProbeHit::Label(id)),
             Some(Item::Component(id)) if meter.is_none() => Some(ProbeHit::Part(id)),
             _ => None,
         });
@@ -862,7 +865,15 @@ pub fn show(
     }
     meter::draw_values(&painter, view, rect, s, &state.meters, palette.text);
     for l in &s.labels {
-        symbols::draw_label(&painter, view, rect, l, palette, sel.labels.contains(&l.id));
+        symbols::draw_label(
+            &painter,
+            view,
+            rect,
+            l,
+            palette,
+            sel.labels.contains(&l.id),
+            state.meters.label_color(l.anchor),
+        );
     }
     // Paintings lie above the circuit, and the one being placed above them.
     let placing = match (&state.tool.0, state.hover, pointer) {

@@ -30,6 +30,8 @@ pub struct NetGlow {
     pub color: Color32,
     /// The wire segments of the net.
     pub wires: Vec<(GridPoint, GridPoint)>,
+    /// The anchors of the node labels that lie on the net (spec 035).
+    pub anchors: Vec<GridPoint>,
 }
 
 /// What the meters show, set by the application before every frame.
@@ -44,6 +46,14 @@ pub struct MeterOverlay {
 }
 
 impl MeterOverlay {
+    /// The glow color of the net that a node label anchored at `anchor` lies on, if it glows.
+    pub fn label_color(&self, anchor: GridPoint) -> Option<Color32> {
+        self.net_glows
+            .iter()
+            .find(|g| g.anchors.contains(&anchor))
+            .map(|g| g.color)
+    }
+
     /// The color of a meter that stands out.
     pub(super) fn color_of(&self, meter: ComponentId) -> Option<Color32> {
         self.glows
@@ -223,6 +233,22 @@ mod tests {
 
     fn p(x: i32, y: i32) -> GridPoint {
         GridPoint::new(x, y)
+    }
+
+    #[test]
+    fn a_label_takes_the_color_of_the_net_that_glows_and_no_other() {
+        let red = Color32::RED;
+        let overlay = MeterOverlay {
+            net_glows: vec![NetGlow {
+                color: red,
+                wires: Vec::new(),
+                anchors: vec![p(1, 1)],
+            }],
+            ..MeterOverlay::default()
+        };
+        assert_eq!(overlay.label_color(p(1, 1)), Some(red));
+        assert_eq!(overlay.label_color(p(2, 2)), None);
+        assert_eq!(MeterOverlay::default().label_color(p(1, 1)), None);
     }
 
     #[test]

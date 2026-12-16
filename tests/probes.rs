@@ -462,3 +462,79 @@ fn pointing_at_the_trace_itself_makes_its_net_glow() {
     f.frames(3);
     assert_eq!(net_glows(&f), 0);
 }
+
+// --- Node labels (spec 035) ------------------------------------------------------------------
+
+/// Inside the node label `Vin`, which sits over the left pin of the resistor.
+const LABEL: GridPoint = GridPoint::new(-1, -1);
+const LABEL_ANCHOR: GridPoint = GridPoint::new(-2, 0);
+
+fn label_glowing(f: &Fixture) -> Option<eframe::egui::Color32> {
+    f.app().canvas.meters.label_color(LABEL_ANCHOR)
+}
+
+#[test]
+fn a_click_on_a_label_probes_the_net_as_a_click_on_its_wire_does() {
+    let mut f = fixture();
+    drawing(&mut f);
+    run(&mut f, &all());
+    click(&mut f, WIRE);
+    let by_wire = f.app().canvas.meters.net_glows.clone();
+    click(&mut f, EMPTY);
+    assert_eq!(net_glows(&f), 0);
+    click(&mut f, LABEL);
+    assert!(shown(&f, "v(vin)"));
+    assert_eq!(f.app().canvas.meters.net_glows, by_wire);
+}
+
+#[test]
+fn a_label_is_released_like_a_wire() {
+    let mut f = fixture();
+    drawing(&mut f);
+    run(&mut f, &all());
+    click(&mut f, LABEL);
+    click(&mut f, LABEL);
+    assert!(!shown(&f, "v(vin)"));
+    assert_eq!(net_glows(&f), 0);
+    click(&mut f, LABEL);
+    click(&mut f, EMPTY);
+    assert!(!shown(&f, "v(vin)"));
+    click(&mut f, LABEL);
+    f.key(Key::Escape, Modifiers::NONE);
+    assert!(!shown(&f, "v(vin)"));
+    assert_eq!(net_glows(&f), 0);
+}
+
+#[test]
+fn a_click_on_a_label_before_a_run_says_to_run_like_a_wire_does() {
+    let mut f = fixture();
+    drawing(&mut f);
+    click(&mut f, WIRE);
+    let by_wire = f.app().status_text();
+    click(&mut f, EMPTY);
+    click(&mut f, LABEL);
+    assert_eq!(f.app().status_text(), by_wire);
+    assert_eq!(net_glows(&f), 0);
+}
+
+#[test]
+fn the_label_of_a_probed_net_takes_the_glow_color_and_only_it() {
+    let mut f = fixture();
+    drawing(&mut f);
+    run(&mut f, &all());
+    assert_eq!(label_glowing(&f), None);
+    click(&mut f, WIRE);
+    let glow = f.app().canvas.meters.net_glows[0].clone();
+    assert_eq!(glow.anchors, [LABEL_ANCHOR]);
+    assert_eq!(label_glowing(&f), Some(glow.color));
+    click(&mut f, EMPTY);
+    assert_eq!(label_glowing(&f), None);
+    // The net with no label has no anchor to highlight.
+    simulate(&mut f, transient(&with_unlabeled()));
+    f.app_mut().plot.selected.clear();
+    f.frames(2);
+    click(&mut f, NO_LABEL);
+    assert_eq!(net_glows(&f), 1);
+    assert!(f.app().canvas.meters.net_glows[0].anchors.is_empty());
+    assert_eq!(label_glowing(&f), None);
+}

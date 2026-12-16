@@ -1572,6 +1572,12 @@ fn probe_scenes() {
     f.click_at(pos);
     assert!(f.app().plot.selected.contains("v(in)"));
     capture(&mut f, "probe-net", &["v(in)"], Region::Window);
+    // A click on the node label does the same, and the label takes the glow color (spec 035).
+    f.key(eframe::egui::Key::Escape, eframe::egui::Modifiers::NONE);
+    let pos = f.grid_to_screen(GridPoint::new(9, 1));
+    f.click_at(pos);
+    assert!(f.app().plot.selected.contains("v(in)"));
+    capture(&mut f, "probe-label", &["v(in)"], Region::Window);
 }
 
 // ---------------------------------------------------------------- operating point (spec 029)

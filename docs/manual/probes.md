@@ -7,12 +7,16 @@ After a simulation you can look at any net or part of the drawing with a click, 
 
 ![A transient of a divider after a click on the wire of the net in: its trace is in the plot above, and the wires of the net glow in the color of the trace](images/probe-net.png)
 
+![The same transient after a click on the node label in: the label is drawn in the color of the trace, with a fill of that color, and the net glows](images/probe-label.png)
+
 ## Probing
 
 Run the simulation, then click with the Select tool:
 
 - **a wire** to see the voltage of its net. The trace appears in the [plot pane](plot-pane.md), and
   the wires of the net glow in its color;
+- **a node label** to probe the net it sits on, exactly as a click on its wire does. The label
+  itself takes the color of the glow, with a translucent fill of the same color;
 - **a part** to see its current, when ngspice gives it, as it does for voltage sources and
   inductors. The part takes the color of the trace.
 

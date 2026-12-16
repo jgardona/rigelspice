@@ -50,6 +50,9 @@ pub(super) struct Probes {
     hover: Option<Active>,
     /// The wire segments of the net of that signal.
     hover_wires: Vec<(GridPoint, GridPoint)>,
+    /// The anchors of the node labels on the active net, and on the net pointed at.
+    anchors: Vec<GridPoint>,
+    hover_anchors: Vec<GridPoint>,
     /// What was taken out of the results of the last run: the voltages of nets with no label.
     stash: Stash,
     /// The signal of the stash that the probe brought back into the results, and its plot.
@@ -124,6 +127,26 @@ fn wires_within(
         .collect()
 }
 
+/// The net that `point` lies on, as a probe target with its signal.
+fn net_target_at(schematic: &Schematic, point: GridPoint) -> Option<(Target, String)> {
+    let conn = Connectivity::build(schematic, &text_tokens(schematic));
+    let net = &conn.nets[conn.net_of_point(point)?];
+    Some((Target::Net(net.name.clone()), net_signal(&net.name)))
+}
+
+/// The anchors of the node labels of `schematic` that lie within `points` (spec 035).
+fn anchors_within(
+    schematic: &Schematic,
+    points: &std::collections::HashSet<GridPoint>,
+) -> Vec<GridPoint> {
+    schematic
+        .labels
+        .iter()
+        .map(|l| l.anchor)
+        .filter(|a| points.contains(a))
+        .collect()
+}
+
 impl Probes {
     /// Keeps what the last run's results had taken out of them.
     pub(super) fn set_stash(&mut self, stash: Stash) {
@@ -133,7 +156,7 @@ impl Probes {
 
     /// Finds the wires of the active net and of the net pointed at again, after the drawing changed.
     pub(super) fn refresh(&mut self, schematic: &Schematic, conn: &Connectivity) {
-        let wires_of_net = |target: Option<&Active>| match target {
+        let of_net = |target: Option<&Active>| match target {
             Some(Active {
                 target: Target::Net(name),
                 ..
@@ -143,13 +166,16 @@ impl Probes {
                 .find(|n| n.name.eq_ignore_ascii_case(name))
                 .map(|net| {
                     let points = net.points.iter().copied().collect();
-                    wires_within(schematic, &points)
+                    (
+                        wires_within(schematic, &points),
+                        anchors_within(schematic, &points),
+                    )
                 })
                 .unwrap_or_default(),
-            _ => Vec::new(),
+            _ => Default::default(),
         };
-        self.wires = wires_of_net(self.active.as_ref());
-        self.hover_wires = wires_of_net(self.hover.as_ref());
+        (self.wires, self.anchors) = of_net(self.active.as_ref());
+        (self.hover_wires, self.hover_anchors) = of_net(self.hover.as_ref());
     }
 }
 
@@ -194,9 +220,12 @@ impl RigelApp {
                     .find(|w| w.id == id)?
                     .points()
                     .first()?;
-                let conn = Connectivity::build(schematic, &text_tokens(schematic));
-                let net = &conn.nets[conn.net_of_point(point)?];
-                Some((Target::Net(net.name.clone()), net_signal(&net.name)))
+                net_target_at(schematic, point)
+            }
+            // A label probes the net its anchor lies on, as the wire under it would.
+            ProbeHit::Label(id) => {
+                let anchor = schematic.labels.iter().find(|l| l.id == id)?.anchor;
+                net_target_at(schematic, anchor)
             }
             ProbeHit::Part(id) => {
                 let designator = schematic.component(id)?.designator.as_ref()?;
@@ -302,6 +331,7 @@ impl RigelApp {
     pub(super) fn release_probe(&mut self) {
         self.probes.active = None;
         self.probes.wires.clear();
+        self.probes.anchors.clear();
         if let Some((signal, edits)) = self.probes.owned.take()
             && self.plot.hand_edits == edits
             && self.plot.selected.contains(&signal)
@@ -355,6 +385,7 @@ impl RigelApp {
             Target::Net(_) => overlay.net_glows.push(NetGlow {
                 color,
                 wires: self.probes.hover_wires.clone(),
+                anchors: self.probes.hover_anchors.clone(),
             }),
             Target::Part(id) => overlay.glows.push(Glow {
                 meter: id,
@@ -414,6 +445,7 @@ impl RigelApp {
             self.probes.active = None;
             self.probes.owned = None;
             self.probes.wires.clear();
+            self.probes.anchors.clear();
             self.send_back();
             return None;
         }
@@ -429,6 +461,7 @@ impl RigelApp {
             Target::Net(_) => overlay.net_glows.push(NetGlow {
                 color,
                 wires: self.probes.wires.clone(),
+                anchors: self.probes.anchors.clone(),
             }),
             Target::Part(id) => overlay.glows.push(Glow {
                 meter: id,

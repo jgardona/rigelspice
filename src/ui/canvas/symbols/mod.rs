@@ -554,14 +554,17 @@ pub fn draw_label(
     l: &NodeLabel,
     palette: &Palette,
     selected: bool,
+    glow: Option<Color32>,
 ) {
-    let color = if selected {
-        palette.selected
-    } else {
-        palette.label
+    let color = match glow {
+        Some(glow) => glow,
+        None if selected => palette.selected,
+        None => palette.label,
     };
     let at = view.point_to_screen(canvas, l.anchor);
     painter.circle_filled(at, (view.zoom * 0.18).max(2.0), color);
+    // Reserved now so that the fill lies under the text it is measured from.
+    let fill = painter.add(Shape::Noop);
     let rect = text::draw(
         painter,
         at + vec2(view.zoom * 0.3, -view.zoom * 0.3),
@@ -571,12 +574,17 @@ pub fn draw_label(
         view.zoom * LABEL_TEXT,
         color,
     );
-    painter.rect_stroke(
-        rect.expand((view.zoom * 0.2).min(2.0)),
-        2.0,
-        Stroke::new(1.0, color),
-        StrokeKind::Outside,
-    );
+    let frame = rect.expand((view.zoom * 0.2).min(2.0));
+    if glow.is_some() {
+        painter.set(fill, Shape::rect_filled(frame, 2.0, label_fill(color)));
+    }
+    painter.rect_stroke(frame, 2.0, Stroke::new(1.0, color), StrokeKind::Outside);
+}
+
+/// The translucent fill of a node label on a net that glows: its glow color, mostly see-through,
+/// so that the text stays readable.
+fn label_fill(glow: Color32) -> Color32 {
+    glow.gamma_multiply(0.25)
 }
 
 /// Size of a text block in grid units (approximate, used for drawing and hit testing).
@@ -647,6 +655,15 @@ pub fn draw_text_block(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_fill_of_a_glowing_label_is_its_color_made_translucent() {
+        let glow = super::Color32::from_rgb(200, 80, 40);
+        let fill = super::label_fill(glow);
+        assert!(fill.a() < glow.a(), "see-through");
+        assert!(fill.a() > 0, "but visible");
+        assert_ne!(fill, glow);
+    }
+
     use super::*;
 
     #[test]

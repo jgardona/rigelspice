@@ -1,0 +1,464 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/EL2.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+****************************
+*This library of macromodels is being supplied to users as an  aid
+*to   circuit  designs.    While  it  reflects  reasonably   close
+*similarity  to the actual device in terms of performance,  it  is
+*not  suggested  as a replacement for  breadboarding.   Simulation
+*should be used as a forerunner or a supplement to traditional lab
+*testing.
+*
+*Users  should very carefully note the following factors regarding
+*these models:
+*
+*Model performance in general will reflect typical baseline  specs
+*for a given device, and certain aspects of performance may not be
+*modeled  fully  to  keep  the model as simple  as  possible  thus
+*minimizing  computer running time.  For example,  PSRR  and  CMRR
+*effects,  parametric variation with temperature,  operation under
+*output short circuit conditions,  and input noise sources are not
+*included in the models.
+*
+**********
+*While  reasonable  care has been taken in their  preparation,  we
+*cannot  be  responsible for correct application on  any  and  all
+*computer  systems.  Model  users are hereby notified  that  these
+*models  are  supplied  "as  is",   with  no  direct  or   implied
+*responsibility on the part of Elantec,  Inc.  for their operation
+*within  a  customer circuit or  system.   Further,  Elantec  Inc.
+*reserves the right to change these models without prior notice.
+*
+*In all cases, the current data sheet information for a given real
+*device  is  your final design guideline,  and is the only  actual
+*performance guarantee.   For further technical information, refer
+*to individual device data sheets.
+*
+*The  Elantec  Engineering staff is in the  process  of  improving
+*these  models,   and  we  welcome  your  comments  and  feedback.
+*Inquiries should be made to:
+*
+*                  Applications Engineering Manager
+*                  Elantec, Inc.
+*                  1996 Tarob Ct.
+*                  Milpitas, CA 95035
+*
+*Voice Telephone:  (800) 333-6314, ext. 311
+*
+*FAX: (408) 945-9305
+*
+*TELEX: 910-997-0649
+****************************
+*SRC=EL2008E;EL2008E;Opamps;Elantec;
+*SYM=ADBUF2
+*EL2008 MACROMODEL
+* CONNECTIONS:        +INPUT
+*                       | +VSUPPLY
+*                       |    | -VSUPPLY
+*                       |    |    |  OUTPUT
+*                       |    |    |    |
+* ----
+
+.SUBCKT EL2008E         4    5    1    2
+E1 10 0 4 0 1.0
+R1 10 0 1K
+RH 10 11 1K
+CH 11 0 2.65PF
+RC 11 12 10K
+CC 12 0 0.159PF
+E2 13 0 12 0 1.0
+Q1  1 13 14 QP
+Q2  5 13 15 QN
+Q3  5 14 16 QN 15
+Q4  1 15 19 QP 15
+R2 16 2 0.4
+R3 19 2 0.4
+C1 14 0 0.6PF
+C2 15 0 0.6PF
+I1 5 14 1.2MA
+I2 15 1 1.2MA
+IIN 4 0 5UA
+.MODEL QN NPN(IS=5E-15 BF=1500)
+.MODEL QP PNP(IS=5E-15 BF=1500)
+.ENDS
+.SUBCKT EL2009E         4    5    1    2
+E1 10 0 4 0 1.0
+R1 10 0 1K
+RH 10 11 1K
+CH 11 0 1PF
+RC 11 12 6.3K
+CC 12 0 0.159PF
+E2 13 0 12 0 1.0
+Q1  1 13 14 QP
+Q2  5 13 15 QN
+Q3  5 14 16 QN 10
+Q4  1 15 19 QP 10
+R2 16 2 0.2
+R3 19 2 0.2
+C1 14 0 1.7PF
+C2 15 0 1.7PF
+I1 5 14 5MA
+I2 15 1 5MA
+IIN 4 0 5UA
+.MODEL QN NPN(IS=5E-15 BF=500)
+.MODEL QP PNP(IS=5E-15 BF=500)
+.ENDS
+.SUBCKT EL2045E         3    2    7    4    6
+IE 7 37 0.9MA
+R6 36 37 400
+R7 38 37 400
+RC1 4 30 850
+RC2 4 39 850
+Q1 30 3 36 QP
+Q2 39 2 38 QPA
+EDIFF 33 0 39 30 1.0
+RDIFF 33 0 1MEG
+GA 0 34 33 0 1M
+RH 34 0 2MEG
+CH 34 0 1.5PF
+RC 34 40 1K
+CC 40 0 1PF
+EP 41 0 40 0 1
+RPA 41 42 200
+CPA 42 0 2PF
+RPB 42 43 200
+CPB 43 0 2PF
+IOS1 7 50 1.0MA
+IOS2 51 4 1.0MA
+Q3  4 43 50 QP
+Q4  7 43 51 QN
+Q5  7 50 52 QN
+Q6  4 51 53 QP
+ROS1 52 6 25
+ROS2 6 53 25
+IPS 7 4 2.7MA
+.MODEL QN  NPN(IS=800E-18 BF=200 TF=0.2NS)
+.MODEL QPA PNP(IS=864E-18 BF=100 TF=0.2NS)
+.MODEL QP  PNP(IS=800E-18 BF=125 TF=0.2NS)
+.ENDS
+.SUBCKT EL2210E    3      2   8   4     1
+Q1  20  3 24 QP
+Q2  21  2 25 QP
+Q3  10 10 26 QP
+Q4  12 10 11 QP
+Q5  14 10 13 QP
+Q6  19 19 20 QN
+Q7  14 19 21 QN
+Q8   8 14 15 QN
+Q9   8 16 17 QN 10
+R1   24 12 350
+R2   12 25 350
+R3    8 26 250
+R4    8 11 150
+R5    8 13 240
+R6   20  4 150
+R7   21  4 150
+R8   15 17 700
+R9    1  4 1250
+R10  15 16 40
+R11  17  1 15
+R12  10 19 10K
+R13  14 22 20
+C1   22  4 0.45PF
+C2   22 19 1PF
+D1   1 14 DCAP
+.MODEL QN NPN(BF=150 TF=0.05NS)
+.MODEL QP PNP(BF=90 TF=0.05NS)
+.MODEL DCAP D(RS=200 CJO=1E-12 VJ=0.8 TT=100E-9)
+.ENDS
+.SUBCKT EL2211E    3      2   8   4     1
+Q1  20  3 24 QP
+Q2  21  2 25 QP
+Q3  10 10 26 QP
+Q4  12 10 11 QP
+Q5  14 10 13 QP
+Q6  19 19 20 QN
+Q7  14 19 21 QN
+Q8   8 14 15 QN
+Q9   8 16 17 QN 10
+R1   24 12 175
+R2   12 25 175
+R3    8 26 250
+R4    8 11 150
+R5    8 13 240
+R6   20  4 150
+R7   21  4 150
+R8   15 17 700
+R9    1  4 1250
+R10  15 16 40
+R11  17  1 15
+R12  10 19 10K
+R13  14 22 20
+C1   22  4 0.42PF
+C2   22 19 1PF
+D1   1 14 DCAP
+.MODEL QN NPN(BF=150 TF=0.05NS)
+.MODEL QP PNP(BF=90 TF=0.05NS)
+.MODEL DCAP D(RS=200 CJO=1E-12 VJ=0.8 TT=100E-9)
+.ENDS
+.SUBCKT EL2245E         3    2    7    4    6
+IE 7 37 1MA
+R6 36 37 400
+R7 38 37 400
+RC1 4 30 850
+RC2 4 39 850
+Q1 30 3 36 QP
+Q2 39 2 38 QPA
+EDIFF 33 0 39 30 1.0
+RDIFF 33 0 1MEG
+GA 0 34 33 0 1M
+RH 34 0 2MEG
+CH 34 0 1.3PF
+RC 34 40 1K
+CC 40 0 1PF
+EP 41 0 40 0 1
+RPA 41 42 200
+CPA 42 0 1PF
+RPB 42 43 200
+CPB 43 0 1PF
+IOS1 7 50 1.0MA
+IOS2 51 4 1.0MA
+Q3  4 43 50 QP
+Q4  7 43 51 QN
+Q5  7 50 52 QN
+Q6  4 51 53 QP
+ROS1 52 6 25
+ROS2 6 53 25
+IPS 7 4 2.7MA
+.MODEL QN  NPN(IS=800E-18 BF=200 TF=0.2NS)
+.MODEL QPA PNP(IS=864E-18 BF=100 TF=0.2NS)
+.MODEL QP  PNP(IS=800E-18 BF=125 TF=0.2NS)
+.ENDS
+.SUBCKT EL2260E         3    2    7    4    6
+E1  10 0 3 0 1.0
+VIS 10 9 0V
+H2   9 12 VXX 1.0
+R1   2 11 130
+L1  11  12 25NH
+IINP 3  0 0.5UA
+IINM 2  0 5UA
+R12  3  0 2MEG
+H1 13  0 VIS 600
+R2 13 14 1K
+D1 14  0  DCLAMP
+D2  0 14  DCLAMP
+E2 30 0 14 0 0.00166666666
+L3 30 17 0.43UH
+C5 17 0 0.27PF
+R5 17 0 500
+G1 0 18 17 0 1.0
+ROL 18 0 2MEG
+CDP 18 0 2.285PF
+Q1 4 18 19 QP
+Q2 7 18 20 QN
+Q3 7 19 21 QN
+Q4 4 20 22 QP
+R7 21 6  4
+R8 22 6  4
+IOS1 7 19 2MA
+IOS2 20 4 2MA
+IPS 7 4 2MA
+IVOS 0 23 2MA
+VXX 23  0 0V
+E4  24 0 3 0 1.0
+E5  25 0 7 0 1.0
+E6  26 0 4 0 1.0
+R9  24 23 562
+R10 25 23 1K
+R11 26 23 1K
+.MODEL QN NPN(IS=5E-15 BF=100 TF=0.1NS)
+.MODEL QP PNP(IS=5E-15 BF=100 TF=0.1NS)
+.MODEL DCLAMP D(IS=1E-30 IBV=0.266 BV=2.24 N=4)
+.ENDS
+.SUBCKT EL2444E         3    2    7    4    6
+IE 7 37 1MA
+R6 36 37 800
+R7 38 37 800
+RC1 4 30 850
+RC2 4 39 850
+Q1 30 3 36 QP
+Q2 39 2 38 QPA
+EDIFF 33 0 39 30 1.0
+RDIFF 33 0 1MEG
+GA 0 34 33 0 1M
+RH 34 0 2MEG
+CH 34 0 1.3PF
+RC 34 40 1K
+CC 40 0 1PF
+EP 41 0 40 0 1
+RPA 41 42 200
+CPA 42 0 1PF
+RPB 42 43 200
+CPB 43 0 1PF
+IOS1 7 50 1.0MA
+IOS2 51 4 1.0MA
+Q3  4 43 50 QP
+Q4  7 43 51 QN
+Q5  7 50 52 QN
+Q6  4 51 53 QP
+ROS1 52 6 25
+ROS2 6 53 25
+IPS 7 4 2.7MA
+.MODEL QN  NPN(IS=800E-18 BF=200 TF=0.2NS)
+.MODEL QPA PNP(IS=864E-18 BF=100 TF=0.2NS)
+.MODEL QP  PNP(IS=800E-18 BF=125 TF=0.2NS)
+.ENDS
+.SUBCKT EL2445E         3    2    7    4    6
+IE 7 37 1MA
+R6 36 37 400
+R7 38 37 400
+RC1 4 30 850
+RC2 4 39 850
+Q1 30 3 36 QP
+Q2 39 2 38 QPA
+EDIFF 33 0 39 30 1.0
+RDIFF 33 0 1MEG
+GA 0 34 33 0 1M
+RH 34 0 2MEG
+CH 34 0 1.3PF
+RC 34 40 1K
+CC 40 0 1PF
+EP 41 0 40 0 1
+RPA 41 42 200
+CPA 42 0 1PF
+RPB 42 43 200
+CPB 43 0 1PF
+IOS1 7 50 1.0MA
+IOS2 51 4 1.0MA
+Q3  4 43 50 QP
+Q4  7 43 51 QN
+Q5  7 50 52 QN
+Q6  4 51 53 QP
+ROS1 52 6 25
+ROS2 6 53 25
+IPS 7 4 2.7MA
+.MODEL QN  NPN(IS=800E-18 BF=200 TF=0.2NS)
+.MODEL QPA PNP(IS=864E-18 BF=100 TF=0.2NS)
+.MODEL QP  PNP(IS=800E-18 BF=125 TF=0.2NS)
+.ENDS
+.SUBCKT EL2460E         3    2    7    4    6
+E1  10 0 3 0 1.0
+VIS 10 9 0V
+H2   9 12 VXX 1.0
+R1   2 11 130
+L1  11  12 25NH
+IINP 3  0 0.5UA
+IINM 2  0 5UA
+R12  3  0 2MEG
+H1 13  0 VIS 600
+R2 13 14 1K
+D1 14  0  DCLAMP
+D2  0 14  DCLAMP
+E2 30 0 14 0 0.00166666666
+L3 30 17 0.43UH
+C5 17 0 0.27PF
+R5 17 0 500
+G1 0 18 17 0 1.0
+ROL 18 0 2MEG
+CDP 18 0 2.285PF
+Q1 4 18 19 QP
+Q2 7 18 20 QN
+Q3 7 19 21 QN
+Q4 4 20 22 QP
+R7 21 6  4
+R8 22 6  4
+IOS1 7 19 2MA
+IOS2 20 4 2MA
+IPS 7 4 2MA
+IVOS 0 23 5MA
+VXX 23  0 0V
+E4  24 0 3 0 1.0
+E5  25 0 7 0 1.0
+E6  26 0 4 0 1.0
+R9  24 23 3K
+R10 25 23 1K
+R11 26 23 1K
+.MODEL QN NPN(IS=5E-15 BF=100 TF=0.1NS)
+.MODEL QP PNP(IS=5E-15 BF=100 TF=0.1NS)
+.MODEL DCLAMP D(IS=1E-30 IBV=0.266 BV=2.24 N=4)
+.ENDS
+.SUBCKT EL4393E         3    2    7    4    6
+E1  10 0 3 0 1.0
+VIS 10 9 0V
+H2   9 12 VXX 1.0
+R1  2 11 50
+L1 11 12 29NH
+IINP 3 0 0.2UA
+IINM 2 0  10UA
+H1 13  0 VIS 600
+R2 13 14 1K
+D1 14  0  DCLAMP
+D2  0 14  DCLAMP
+E2 30 0 14 0 0.00166666666
+L5 30 17 1.2UH
+C5 17 0 1PF
+R5 17 0 500
+G1 0 18 17 0 1.0
+ROL 18 0 250K
+CDP 18 0 2.2PF
+Q1 4 18 19 QP
+Q2 7 18 20 QN
+Q3 7 19 21 QN
+Q4 4 20 22 QP
+R7 21 6 4
+R8 22 6 4
+IOS1 7 19 2.5MA
+IOS2 20 4 2.5MA
+IVOS 0 23 2MA
+VXX 23 0 0V
+E4  24 0 3 0 1.0
+E5  25 0 7 0 1.0
+E6  26 0 4 0 1.0
+R9  24 23 1K
+R10 25 23 1K
+R11 26 23 1K
+.MODEL QN NPN(IS=5E-15 BF=100 TF=0.2NS)
+.MODEL QP PNP(IS=5E-15 BF=100 TF=0.2NS)
+.MODEL DCLAMP D(IS=1E-30 IBV=0.266 BV=1.5 N=4)
+.ENDS
+.SUBCKT EL2160E         3    2    7    4    6
+E1  10 0 3 0 1.0
+VIS 10 9 0V
+H2   9 12 VXX 1.0
+R1   2 11 130
+L1  11  12 25NH
+IINP 3  0 0.5UA
+IINM 2  0 5UA
+R12  3  0 2MEG
+H1 13  0 VIS 600
+R2 13 14 1K
+D1 14  0  DCLAMP
+D2  0 14  DCLAMP
+E2 30 0 14 0 0.00166666666
+L3 30 17 0.43UH
+C5 17 0 0.27PF
+R5 17 0 500
+G1 0 18 17 0 1.0
+ROL 18 0 2MEG
+CDP 18 0 2.285PF
+Q1 4 18 19 QP
+Q2 7 18 20 QN
+Q3 7 19 21 QN
+Q4 4 20 22 QP
+R7 21 6  4
+R8 22 6  4
+IOS1 7 19 2MA
+IOS2 20 4 2MA
+IPS 7 4 3MA
+IVOS 0 23 2MA
+VXX 23  0 0V
+E4  24 0 3 0 1.0
+E5  25 0 7 0 1.0
+E6  26 0 4 0 1.0
+R9  24 23 562
+R10 25 23 1K
+R11 26 23 1K
+.MODEL QN NPN(IS=5E-15 BF=100 TF=0.1NS)
+.MODEL QP PNP(IS=5E-15 BF=100 TF=0.1NS)
+.MODEL DCLAMP D(IS=1E-30 IBV=0.266 BV=2.24 N=4)
+.ENDS

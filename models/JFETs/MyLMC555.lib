@@ -1,0 +1,16 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/MyLMC555.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Model from Jim Thompson,
+* http://www.analog-innovations.com/SED/MyLMC555.zip
+* Schematics Subcircuit *
+* Pin 1, 2, 3, 4, 5, 6, 7, 8
+* ----
+
+.model     jnx            njf                    ( beta    = 1.740e-5       lambda  = 0              vto     = -21 rd      = 10             rs      = 10 cgs     = 1e-14          cgd     = 1e-14          pb      = 0.7   )
+.model     jpx            pjf                    ( beta    = 3.449e-6       lambda  = 0              vto     = -18.6937 rd      = 10             rs      = 10 cgs     = 1e-14          cgd     = 1e-14          pb      = 0.7   )

@@ -1,0 +1,209 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5117_TRANS_LTSpice.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM25117
+*****************************************************************************
+* (C) Copyright 2015 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM25117
+* Date: 07JAN2015
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: AN-2103 LM5117
+* EVM Users Guide: SNVA466BMay 2011Revised April 2013
+* Datasheet: SNVS714E APRIL 2011REVISED MARCH 2013
+*
+* Model Version: Final 1.10
+* modified 08/17/2017 for LTspice by eetech00@yahoo.com
+* This model is made from a TI LM25117 model.
+****************************************************************************
+*
+* Updates:
+*
+* Final 1.10
+* Implemented the CM, VCCDIS and Hiccup current limit.
+*
+* Final 1.00
+* Release to Customer.
+*
+****************************************************************************
+* ----
+
+.subckt Housekeeping_UHK_S1 1 2 3 4
+S_UHK_S1         3 4 1 2 _UHK_S1
+RS_UHK_S1         1 2 1G
+.MODEL         _UHK_S1 VSWITCH Roff=1e6 Ron=13 Voff=0.0V Von=1.0V
+.ends Housekeeping_UHK_S1
+.subckt Driver_UDriver_S1 1 2 3 4
+S_UDriver_S1         3 4 1 2 _UDriver_S1
+RS_UDriver_S1         1 2 1G
+.MODEL         _UDriver_S1 VSWITCH Roff=100Meg Ron=1m Voff=0.0V Von=1.0V
+.ends Driver_UDriver_S1
+.subckt Gmiphase_UGmiphase_STrack 1 2 3 4
+S_UGmiphase_STrack         3 4 1 2 _UGmiphase_STrack
+RS_UGmiphase_STrack         1 2 1G
+.MODEL         _UGmiphase_STrack VSWITCH Roff=1Meg Ron=100m Voff=0.2 Von=0.8
+.ends Gmiphase_UGmiphase_STrack
+.subckt Gmiphase_UGmiphase_S2 1 2 3 4
+S_UGmiphase_S2         3 4 1 2 _UGmiphase_S2
+RS_UGmiphase_S2         1 2 1G
+.MODEL         _UGmiphase_S2 VSWITCH Roff=1G Ron=10m Voff=0.2 Von=0.8
+.ends Gmiphase_UGmiphase_S2
+.subckt Clock_Gen_UClk_S1 1 2 3 4
+S_UClk_S1         3 4 1 2 _UClk_S1
+RS_UClk_S1         1 2 1G
+.MODEL         _UClk_S1 VSWITCH Roff=1e6 Ron=1u Voff=0.2 Von=0.8
+.ends Clock_Gen_UClk_S1
+.subckt LM25117_TOPLEVEL_S1 1 2 3 4
+S_S1         3 4 1 2 _S1
+RS_S1         1 2 1G
+.MODEL         _S1 VSWITCH Roff=100e6 Ron=1.0u Voff=0.2 Von=0.5
+.ends LM25117_TOPLEVEL_S1
+.SUBCKT PSMN5R5-60YS G D S PARAMS: RDSON=8.3m Ciss=3.5n Crss=240p Coss=457p VSP=3 RG=0.7
+C_C1         S Da  {Coss} IC=0
+R_R1         Da D  10
+C_C2         Ga D  {Crss} IC=0
+R_R2         G Ga {RG}
+C_C3         Ga S  {Ciss} IC=0
+D_D1         S Db Dbreak
+R_R3         Db D 1m
+S_switchM         D S Ga S _switchM
+RS_switchM         Ga S 100Meg
+.MODEL         _switchM VSWITCH Roff=100e6 Ron={RDSON} Voff=1.1 Von={VSP}
+.model Dbreak D Is=1e-14 Cjo=.1pF Rs=.1
+.ends PSMN5R5-60YS
+.model D_D1 d is=1e-015 tt=1e-011 RS=0.05 n=0.1
+.SUBCKT COMPHYS_BASIC_GEN INP INM HYS OUT PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+EIN INP1 INM1 INP INM 1
+BHYS INP1 INP2 V=IF( V(1) > {VTHRESH},-V(HYS),0)
+BOUT OUT 0 V=IF( V(INP2)>V(INM1), {VDD} ,{VSS})
+R1 OUT 1 1
+C1 1 0 5n
+RINP1 INP1 0 1K
+.ENDS COMPHYS_BASIC_GEN
+.SUBCKT COMPHYS2_BASIC_GEN INP INM HYS OUT PARAMS: VDD=1 VSS=0 VTHRESH=0.5 T=10
+EIN INP1 INM1 INP INM 1
+BHYS INM2 INM1 V=IF( V(1) > {VTHRESH},-V(HYS)/2,V(HYS)/2)
+BOUT OUT 0 V=IF( V(INP1)>V(INM2), {VDD} ,{VSS})
+R1 OUT 1 1
+C1 1 0 {T*1e-9}
+RINP1 INP1 0 10K
+RINM2 INM2 0 10K
+.ENDS COMPHYS2_BASIC_GEN
+.subckt FOR_CL_S5 1 2 3 4
+S_S5         3 4 1 2 _S5
+RS_S5         1 2 1G
+.MODEL         _S5 VSWITCH Roff=1e6 Ron=1.0 Voff=0.25 Von=0.75
+.ends FOR_CL_S5
+.subckt FOR_CL_S6 1 2 3 4
+S_S6         3 4 1 2 _S6
+RS_S6         1 2 1G
+.MODEL         _S6 VSWITCH Roff=1e9 Ron=1m Voff=0.25 Von=0.75
+.ends FOR_CL_S6
+.SUBCKT MUX2_BASIC_GEN A B S Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+B_ABMGATE YINT 0 V=IF(V(S) > {VTHRESH}, V(B),V(A))
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS MUX2_BASIC_GEN
+.SUBCKT INV_DELAY_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n
+B_ABMGATE1 YINT1 0 V=IF(V(A) > {VTHRESH} ,{VDD},{VSS})
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.443}
+B_ABMGATE2 YINT3 0 V=IF(V(YINT2) > {VTHRESH}, {VSS},{VDD})
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS INV_DELAY_BASIC_GEN
+.SUBCKT BUF_DELAY_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n
+B_ABMGATE1 YINT1 0 V=IF(V(A) > {VTHRESH}, {VDD},{VSS})
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.443}
+B_ABMGATE2 YINT3 0 V=IF(V(YINT2) > {VTHRESH}, {VDD},{VSS})
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS BUF_DELAY_BASIC_GEN
+.SUBCKT BUF_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+B_ABMGATE YINT 0 V=IF(V(A) > {VTHRESH}, {VDD}, {VSS})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS BUF_BASIC_GEN
+.SUBCKT SRLATCHSHP_BASIC_GEN S R Q QB PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+BQ 0 Qint I= IF(V(S) > {VTHRESH},5,IF(V(R)>{VTHRESH},-5, 0))
+CQint Qint 0 1n
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS}
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+RQq Qqqd1 Q 1
+BQb Qbr 0 V=IF(V(Q) > {VTHRESH}, {VSS},{VDD})
+RQb Qbr QB 1
+Cdummy1 Q 0 1n
+Cdummy2 QB 0 1n
+.ENDS SRLATCHSHP_BASIC_GEN
+.SUBCKT SRLATCHRHP_BASIC_GEN S R Q QB PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+BQ 0 Qint I=IF(V(R) > {VTHRESH},-5,IF(V(S)>{VTHRESH},5, 0))
+CQint Qint 0 1n
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS}
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+RQq Qqqd1 Q 1
+BQb Qbr 0 V=IF(V(Q) > {VTHRESH}, {VSS},{VDD})
+RQb Qbr QB 1
+Cdummy1 Q 0 1n
+Cdummy2 QB 0 1n
+.ENDS SRLATCHRHP_BASIC_GEN
+.SUBCKT SBRBLATCHRHP_BASIC_GEN SB RB Q QB PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+BQ 0 Qint I=IF(V(RB) < {VTHRESH},-5,IF(V(SB) < {VTHRESH},5, 0))
+CQint Qint 0 1n
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS}
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+RQq Qqqd1 Q 1
+BQb Qbr 0 V=IF( V(Q) > {VTHRESH}, {VSS},{VDD})
+RQb Qbr QB 1
+.ENDS SBRBLATCHRHP_BASIC_GEN
+.SUBCKT SBRBLATCHSHP_BASIC_GEN SB RB Q QB PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+BQ 0 Qint I=IF(V(SB) < {VTHRESH},5,IF(V(RB) < {VTHRESH},-5, 0))
+CQint Qint 0 1n
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS}
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+RQq Qqqd1 Q 1
+BQb Qbr 0 V=IF( V(Q) > {VTHRESH}, {VSS},{VDD})
+RQb Qbr QB 1
+.ENDS SBRBLATCHSHP_BASIC_GEN

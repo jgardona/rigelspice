@@ -1,0 +1,39 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM2596xx.txt
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Source File: lm2596adjblk.asc,lm2596fixblk.asc
+* Developer: ETech (eetech00@yahoo.com)
+* Created: Mar 16 2015
+* Revision: Jul 29 2019
+*
+* This LM2596 spice behavioural model was tested
+* with LTSpice. Temperature is not modelled.
+*
+* Texas Instruments
+* LM2596 SIMPLE SWITCHER Power Converter 150 KHz 3A Step-Down Voltage Regulator
+*
+* LM2596-3.3 3.3V Fixed Regulator
+* ----
+
+.subckt switcherblk pwm_in pwr_in output
+Q1 pwr_in vb output 0 NP
+E1 vce output pwm_in 0 1
+R2 vce vb {Rb}
+R3 vb output {Rbe}
+R5 pwm_in 0 1e8
+C1 vb vce 100p
+.param Rb=55
+.param Rbe=Rb*10
+.param TD=2n
+.param TRISE=1n
+.param HIGH=2.5
+.param LOW=1u
+.param SUT=20u
+.param SR=0.01
+.MODEL NP npn IS=6.79633e-13 BF=253.337 NF=0.96553 VAF=10.1301 IKF=10 ISE=1e-16 NE=1.00002 BR=100 NR=0.966363 VAR=696.751 IKR=9.97557 ISC=5.11802e-15 NC=1 RB=0.1 IRB=0.1 RBM=0.1 RE=0.0286179 RC=0.32276665 XTB=1.37787 XTI=1.00005 EG=1.206 CJE=6.91588e-10 VJE=0.602415 MJE=0.342146 TF=3.63488e-10 XTF=1000 VTF=2211.72 ITF=69.0691 CJC=1.43005e-10 VJC=0.697127 MJC=0.482949 XCJC=1 FC=0.794695 CJS=0 VJS=0.75 MJS=0.5 TR=3.18732e-08 PTF=0 KF=0 AF=1
+.ends switcherblk

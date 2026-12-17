@@ -1,0 +1,54 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/control.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*	-----------------------------------------------------------------------------------------------------
+*	Control library for LTSpice			KM 2008
+*	-----------------------------------------------------------------------------------------------------
+*	The models and results are believed to be accurate, but the author cannot take any
+*	responsibility for possible damage caused by mistakes or inaccuracies.
+*	The content on this site is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+*	without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+*
+*	Use with SwitcherCAD III program, best to turn 'Skip initial operating point solution' option ON when
+*	doing transient simulation.
+*
+*	See http://home.scarlet.be/kpm/
+*	-----------------------------------------------------------------------------------------------------
+*
+*	PID controller
+*	with dampened differentator for real world behavior and better convergence
+*	Vo(s)/Vi(s) = Kp[ 1 + 1/(Ti.s) + Td.s/(1 + dampfactor.Td.s)]
+*	parameters:
+*	limit : the output is limited between +limit and -limit, the output will saturate as with real world devices
+*	Kp : proportional gain constant
+*	Ti : intergration time constant
+*	Td : differentation time constant
+*	dampfactor : higher value means more damping. When a unit step is applied to IN the differentiator term
+*	will contribute a 1/dampfactor Dirac pulse to OUT
+* ----
+
+.subckt dac OUT GND D0 D1 D2 D3 D4 D5 D6 D7
+R7 D7 8 200K
+R6 D6 7 200K
+R5 D5 6 200K
+R4 D4 5 200K
+R3 D3 4 200K
+R2 D2 3 200K
+R1 D1 2 200K
+R0 D0 1 200K
+R9 8 7 100k
+R10 7 6 100k
+R11 6 5 100k
+R12 5 4 100k
+R13 4 3 100k
+R14 3 2 100k
+R15 2 1 100k
+R16 1 0 200k
+Gout GND OUT 8 0 1
+Rout OUT GND 1
+.ends

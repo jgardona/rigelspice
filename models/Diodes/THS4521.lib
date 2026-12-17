@@ -1,0 +1,55 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/THS4521.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* THS4521
+*****************************************************************************
+* (C) Copyright 2016 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer.
+*****************************************************************************
+*
+** Released by: WEBENCH(R) Design Center, Texas Instruments Inc.
+* Part: THS4521
+* Date: 10/03/2016
+* Model Type: All In One
+* Simulator: Pspice
+* Simulator Version: 16.2
+* EVM Order Number: N/A
+* EVM Users Guide:  N/A
+* Datasheet: SBOS458H  DECEMBER 2008  REVISED JUNE 2015
+*
+* Model Version: 1.0
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Version 1.0 : Release to Web
+*
+*****************************************************************************
+* Notes:
+*    The following parameters are modeled:
+*    Input Offset Voltage, Input Bias Current, Input Bias Current Offset
+*    Current Consumption, Frequency Response, Voltage Noise, Current Noise,
+*    Slew Rate, Large Signal Bandwidth, CMRR, PSRR, Input Resistance and
+*    Cap, Input range, Output Impendance, Output swing, Output current
+*    CMFB frequency response, CMFB Slew Rate, CMFB offset, CMFB ib current,
+*    CMFB input resistance and capacitance, CMFB input range
+*****************************************************************************
+* ----
+
+.MODEL VINRANGE_DIDEAL         D N=1m
+.MODEL RECOVERYCIRCUIT_DIDEAL  D N=1m
+.MODEL OUTPUTCIR_ISC_DIDEAL    D N=0.1m
+.MODEL OUTPUTCIR_VOHVOL_DIDEAL D N=1m
+.MODEL DBASIC D

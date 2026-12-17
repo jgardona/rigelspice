@@ -1,0 +1,1158 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/burrbn.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* IVC102M (switched integrator) MULTIPLE POLE/ZERO MACROMODEL
+*
+* Created 5-30-96 BCB
+*
+*  ------------------------------------------------------------------------
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------
+* |-------------------------------------------------------------|
+* |  This macro model is being supplied as an aid to            |
+* |  circuit designs.  While it reflects reasonably close       |
+* |  similarity to the actual device in terms of performance,   |
+* |  it is not suggested as a replacement for breadboarding.    |
+* |  Simulation should be used as a forerunner or a supplement  |
+* |  to traditional lab testing.                                |
+* |                                                             |
+* |  Neither this library nor any part may be copied without    |
+* |  the express written consent of Burr-Brown Corporation.     |
+* |                                                             |
+* |  The users should carefully note the following factors      |
+* |  regarding this model.                                      |
+* |                                                             |
+* |-------------------------------------------------------------|
+*
+* NOTES :
+*    1.  The transient time for the input to the switches (HOLD and
+*        RESET) should be programmed to 6V/usec.
+*        Complying with this requirment will give you greater
+*        success in convergence during transient analysis and
+*        a more accurate simulation of the effect of the 200nsec
+*        switching speed of the actual switching transistors in
+*        the IVC102.  This is easily implemented with the PULSE
+*        command in Spice.  If your input signal to the switches
+*        is faster than recommended above, the R-C, low-pass filter
+*        on the input of the switch will slow the signal down some-
+*        what, however not enough to comply with the data sheet stated
+*        switching speeds of 200nsec.
+*    2.  To insure proper operation, always establish the initial
+*        bias point for the transient analysis with RESET and
+*        HOLD equal to the potential at COM
+*
+*
+*                AGND
+*                |  SWIN (SWITCH IN)
+*                |  |  INM
+*                |  |  |  C1
+*                |  |  |  |  C2
+*                |  |  |  |  |  C3
+*                |  |  |  |  |  |  VM (NEGATIVE SUPPLY)
+*                |  |  |  |  |  |  |  VOUT
+*                |  |  |  |  |  |  |  |  S1 (HOLD)
+*                |  |  |  |  |  |  |  |  |  S2 (RESET)
+*                |  |  |  |  |  |  |  |  |  |  DGND
+*                |  |  |  |  |  |  |  |  |  |  |  VP (POSITIVE SUPPLY)
+*                |  |  |  |  |  |  |  |  |  |  |  |
+* ----
+
+.SUBCKT  OPA_BB   2  3  6  4  7
+J11 15 2 14 JX
+J12 16 13 14 JX
+C12 15 16 18.2E-12
+R13 15 7 796
+R14 16 7 796
+ISS 14 4 1.11E-3
+VOS 13 3 0.5E-3
+G1 2 30 POLY(3) (15,2) (14,2) (30,2) 0 1E-12 1E-12 1E-12
+G2 13 30 POLY(3) (16,13) (14,13) (30,13) 0 1E-12 1E-12 1E-12
+R27 7 21 2.45E9
+R28 4 21 2.45E9
+C22 7 21 100E-12
+C23 4 21 100E-12
+G21 7 21 POLY(1) 15 16 1.451E-3 1.256E-3
+G22 21 4 POLY(1) 16 15 1.451E-3 1.256E-3
+I22 7 13 2.2E-3
+V21 7 22 1.885
+V22 23 4 1.885
+D21 21 22 DX
+D22 23 21 DX
+IPS 7 30 9E-3
+RPS 7 30 100E3
+R9 7 71 100E3
+R10 4 71 100E3
+D91 21 6 DX
+D92 6 21 DX
+D93 7 94 DX
+D94 7 95 DX
+D95 4 94 DY
+D96 4 95 DY
+G91 7 6 21 7 .020387
+G92 4 6 21 4 .020387
+G95 94 4 6 21 .020387
+G96 95 4 21 6 .020387
+R91 7 6 49.051
+R92 4 6 49.051
+.MODEL JX NJF(BETA=.788E-3 VTO=-2 IS=5E-14)
+.MODEL DX D(IS=1E-15)
+.MODEL DY D(IS=1E-15  BV=50)
+.ENDS
+.SUBCKT LOG100M_BB  1  3  4  5  6  7  9 10 14
+X1 10 1 6 9 23 10 OPA1_BB
+X2 10 14 6 9 7 OPA2_BB
+Q1 1 2 21 QX
+Q2 14 10 21 QX
+R1 2 3 15E3
+R2 2 3 15E3
+R3 2 4 48E3
+R4 2 4 48E3
+R5 2 5 78E3
+R6 2 5 78E3
+R7 10 2 490
+R8 23 21 6.5E3
+C8 1 23 10P
+D1 21 2 DX
+DD1 1 10 DX
+D2 21 10 DX
+DD2 14 10 DX
+.MODEL DX D(BV=2)
+.MODEL QX NPN IS=.29FA      BF=378         BR=1           NF=.99         NR=.99 EG=1.2056     ISE=.12FA      NE=1.38        ISC=2.05FA     NC=1.01 VAF=101       VAR=6.79       IKF=1.59MA     IKR=6MA        RB=157 IRB=60UA      RBM=65         RE=3.93        RC=100 CJE=0.5PF     VJE=0.77       MJE=0.3 CJC=0.2PF     VJC=0.64       MJC=0.425 CJS=1.5PF     VJS=0.58       MJS=0.5 FC=0.0        XCJC=1.0       TF=300PS      TR=1.0US       XTF=1.0 VTF=0.0       ITF=10MA       PTF=5         XTB=.006       XTI=2.33
+.ENDS
+.SUBCKT OPA1_BB  3 2 7 4 6 10
+J1 13 2 12 PJ
+J2 14 3 12 PJ
+R3 4 13 583.56
+R4 4 14 583.56
+IEE 7 12 1E-3
+G51 2 4 POLY(2) (13,2) (12,2) 0 1E-12 1E-12
+G52 3 4 POLY(2) (14,3) (12,3) 0 1E-12 1E-12
+V21 10 21 0.1
+D21 20 21 DX
+V22 22 4 0.1
+D22 22 20 DX
+G21 7 20 POLY(1) (13,14)  2.092E-3   3E-3
+G22 4 20 POLY(1) (13,14) -2.092E-3   3E-3
+R27 7 20 47.79E6
+R28 4 20 47.79E6
+C22 7 20 6.6E-9
+C23 4 20 6.6E-9
+D3 20 71 DX
+D4 72 20 DX
+D5 7 73 DX
+D6 7 74 DX
+D7 4 73 DZ
+D8 4 74 DZ
+G14 73 4 6 20 20E-3
+G13 74 4 20 6 20E-3
+V3 71 6 0.387
+V4 6 72 0.387
+G11 6 7 7 20   20E-3
+G12 4 6 20  4  20E-3
+R23 7 6 50
+R24 4 6 50
+.MODEL DX D(IS=1E-15)
+.MODEL PJ PJF(BETA=1.67E-3 VTO=-2 IS=5E-13)
+.MODEL DZ D(IS=1E-15 BV=50)
+.ENDS
+.SUBCKT OPA2_BB  3 2 7 4 6
+J1 13 2 12 PJ
+J2 14 3 12 PJ
+R3 4 13 583.56
+R4 4 14 583.56
+IEE 7 12 1E-3
+G51 2 4 POLY(2) (13,2) (12,2) 0 1E-12 1E-12
+G52 3 4 POLY(2) (14,3) (12,3) 0 1E-12 1E-12
+V21 7 21 3.432
+D21 20 21 DX
+V22 22 4 3.432
+D22 22 20 DX
+G21 7 20 POLY(1) (13,14)  2.092E-3   3E-3
+G22 4 20 POLY(1) (13,14) -2.092E-3   3E-3
+R27 7 20 47.79E6
+R28 4 20 47.79E6
+C22 7 20 6.6E-9
+C23 4 20 6.6E-9
+D3 20 71 DX
+D4 72 20 DX
+D5 7 73 DX
+D6 7 74 DX
+D7 4 73 DZ
+D8 4 74 DZ
+G14 73 4 6 20 20E-3
+G13 74 4 20 6 20E-3
+V3 71 6 0.387
+V4 6 72 0.387
+G11 6 7 7 20   20E-3
+G12 4 6 20  4  20E-3
+R23 7 6 50
+R24 4 6 50
+.MODEL DX D(IS=1E-15)
+.MODEL PJ PJF(BETA=1.67E-3 VTO=-2 IS=5E-13)
+.MODEL DZ D(IS=1E-15 BV=50)
+.ENDS
+.SUBCKT  OPA655M_BB  2  3  4  6  7
+R1      1    2   5E11
+R2      1    3   5E11
+R3      7   15   19.2
+R4      7   16   19.2
+C1     15   16   1.1E-11
+ISS    14    4   14E-3
+IOS     2    3   2E-12
+EOS    12    2   POLY(1)  70  9  0.5E-3  1
+J1     15   12   14    JX
+J2     16    3   14    JX
+R7      7   23   15385
+R8      4   23   15385
+C2      7   23   34.5E-12
+C3      4   23   34.5E-12
+G1      7   23   POLY(1) 15  16  10E-3  0.052
+G2     23    4   POLY(1) 16  15  10E-3  0.052
+V1      7    8   0.5V
+V2     10    4   0.5V
+D1     23    8   DX
+D2     10   23   DX
+R9      7    9   1E4
+R10     9    4   1E4
+R11     7    20  1E6
+R12    20     4  1E6
+C11     7    20  0.2E-16
+C12    20     4  0.2E-16
+G3      7    20  23   9   1E-6
+G4     20     4   9  23   1E-6
+R30    7     30  1E6
+R31    4     30  1E6
+C30    7     30  6.3E-17
+C31    4     30  6.3E-17
+G30    7     30  20   9  1E-6
+G31   30      4   9  20  1E-6
+R19    71   70   1E6
+R20    70   72   1E6
+L3      7   71   0.851
+L4     72    4   0.851
+G7      7   70   1   9   5.623E-10
+G8     70    4   9   1   5.623E-10
+R21     7   80   1E6
+R22     4   80   1E6
+C21     7   80   1.1E-16
+C22     4   80   1.1E-16
+G9      7   80   20    9   1E-6
+G10     80   4    9   20   1E-6
+R23     7   81   64
+R24    81    4   64
+L5     81   88   1.8E-9
+R5     88    6   1
+C5     6     0   1E-12
+G11    81    7    7   80  1.5625E-2
+G12     4   81   80    4  1.5625E-2
+G13    84    4   80   81  1.5625E-2
+G14    85    4   81   80  1.5625E-2
+V3     82   81   1.64
+V4     81   83   1.64
+D3     80   82   DX
+D4     83   80   DX
+D5      7   84   DX
+D6      7   85   DX
+D7      4   84   DY
+D8      4   85   DY
+.MODEL JX  NJF(BETA=0.205  VTO=-1.55  IS=2.5E-12  CGD=5E-13 AF=3.5   KF=8E-10)
+.MODEL DX  D(IS=1E-15)
+.MODEL DY  D(IS=1E-15  BV=20)
+.ENDS
+.subckt OPT301_BB   8 2 1 3 5 4
+X1               8 2 1 3 55  OPAMP_BB
+RFB    2 4  1E6
+ROUT  55 5  75
+CFB   55 2  40E-12
+RPHOTO 2 8  100E6
+CPHOTO 2 8  4000E-12
+DPHOTO 2 8  DIODE
+.MODEL DIODE  D
+.ENDS
+.SUBCKT OPAMP_BB  1 2 3 4 5
+C1   11 12 10.49E-12
+C2    6  7 45.00E-12
+CSS  10 99 61.36E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 29.43E9 -30E9 30E9 30E9 -30E9
+GA    6  0 11 12 107.4E-6
+GCM   0  6 10 99 1.074E-9
+ISS   3 10 DC 117.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 9.307E3
+RD2   4 12 9.307E3
+RO1   8  5 75
+RO2   7 99 2
+RP    3  4 75.00E3
+RSS  10 99 1.709E6
+VB    9  0 DC 0
+VC    3 53 DC 1.
+VE   54  4 DC .5
+VLIM  7  8 DC 0
+VLP  91  0 DC 15
+VLN   0 92 DC 15
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=500.0E-15 BETA=58.E-6 VTO=-1)
+.ENDS
+.SUBCKT OPAMP_BB    1 2 3 4 5
+C1   11 12 7.002E-12
+C2    6  7 20.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 265.3E6 -30E6 30E6 30E6 -30E6
+GA    6  0 11 12 754.0E-6
+GCM   0  6 10 99 754.0E-12
+ISS  10  4 DC 600.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   3 11 1.326E3
+RD2   3 12 1.326E3
+RO1   8  5 10
+RO2   7 99 5
+RP    3  4 8.036E3
+RSS  10 99 333.3E3
+VB    9  0 DC 0
+VC    3 53 DC 2.300
+VE   54  4 DC 1.500
+VLIM  7  8 DC 0
+VLP  91  0 DC 10
+VLN   0 92 DC 10
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX NJF(IS=1.000E-12 BETA=947.5E-6 VTO=-1)
+.ENDS
+.subckt OPAMP_BB  1 2 3 4 5
+c1   11 12 5.715E-12
+c2    6  7 1.000E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 99.47E6 -99E6 99E6 99E6 -99E6
+ga    6  0 11 12 100.5E-6
+gcm   0  6 10 99 503.8E-12
+iss   3 10 dc 4.000E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.947E3
+rd2   4 12 9.947E3
+ro1   8  5 75
+ro2   7 99 100
+rp    3  4 75.00E3
+rss  10 99 50.00E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=250.0E-15 Beta=2.527E-3 Vto=-1)
+.ends
+.subckt OPAMP_BB  1 2 3 4 5
+c1   11 12 12.63E-12
+c2    6  7 4.000E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 99.7E6 -99E6 99E6 99E6 -99E6
+ga    6  0 11 12 100.5E-6
+gcm   0  6 10 99 1.005E-9
+iss   3 10 dc 16.00E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.947E3
+rd2   4 12 9.947E3
+ro1   8  5 75
+ro2   7 99 100
+rp    3  4 75.00E3
+rss  10 99 12.50E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=250.0E-15 Beta=631.7E-6 Vto=-1)
+.ends
+.subckt OPAMP_BB  1 2 3 4 5
+c1   11 12 5.715E-12
+c2    6  7 1.000E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 99E7 -99E7 99E7 99E7 -99E7
+ga    6  0 11 12 100.5E-6
+gcm   0  6 10 99 503.8E-12
+iss   3 10 dc 4.000E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.947E3
+rd2   4 12 9.947E3
+ro1   8  5 5
+ro2   7 99 5
+rp    3  4 75.00E3
+rss  10 99 50.00E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=250.0E-15 Beta=2.527E-3 Vto=-1)
+.ends
+.SUBCKT AND_BB  16  15  14  75
+D71  71  16  DX
+D72  71  15  DX
+D73  71  72  DX
+D74  72  73  DX
+Q71  74  73  14  QX
+Q72  75  74  14  QX
+R71  80  71  4E3
+R72  80  74  8E3
+R73  73  76  7E3
+R74  80  75  1E3
+VBIAS  14  76  2
+VSUP  80  14  5
+.MODEL  DX D(IS=1E-15)
+.MODEL  QX  NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT  AND_BB  16  15  14  75
+D71  71 16 DX
+D72  71 15 DX
+D73  71 72 DX
+D74  72 73 DX
+Q71  74 73 14 QX
+Q72  75 74 14 QX
+R71  80 71 4E3
+R72  80 74 8E3
+R73  73 76 7E3
+R74  80 75 1E3
+VBIAS 14 76 2
+VSUP 80 14 5
+.MODEL  DX D(IS=1E-15)
+.MODEL  QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT   XOR_BB 57 17 14 88
+R52     57      51      450
+R53     57      52      450
+Q50     55      51      14       QX
+Q52     53      52      14       QX
+R56     80      55      2000
+Q51     55      53      14       QX
+Q53     51      54      14       QX
+R54     53      17      450
+R55     54      17      450
+Q54     88   55      14       QX
+R57     80      88   2000
+VSUP    80      14     2.5
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT NOR_BB 16 15 14 85 86
+R61     16      61      450
+Q60     85  61      14       QX
+R62     15      63      450
+R60     80      85  3E3
+Q61     85  63      14       QX
+VSUP    80      14     2
+Q62     86  85 14       QX
+R63     86  80      2000
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT NOR_BB 16 15 14 85 86
+R61     16      61      450
+Q60     85  61      14       QX
+R62     15      63      450
+R60     80      85  3K
+Q61     85  63      14       QX
+VSUP    80      14     2
+Q62     86  85 14       QX
+R63     86  80      2000
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT BUF600X1_BB 1 4 5 8
+C208 8 0 2E-12
+I21  21 24  0.1E-6
+V41  1 41  1.5
+V42  42 5  1.5
+C33  33 0  2E-12
+C39  39 0  0.02E-12
+C40  40 0  0.02E-12
+R33  33 0  6.4E6
+R34  33 4  100
+RQC  22 5  590
+Q21  21 21  1 [5]  PII
+Q22  21 24 22 [1]  NI 12
+Q23  24 21  1 [5]  PII
+Q24  24 24  5 [1]  NI
+Q29  39 21  1 [5]  PII
+Q30  40 24  5 [1]  NI
+Q33   5 33 39 [5]  PII
+Q34   1 33 40 [1]  NI
+Q41  41 39  8 [1]  NIL 16
+Q42  42 40  8 [5]  PIL 16
+.MODEL PII PNP
+.MODEL NI NPN
+.MODEL NIL NPN (BF = 500)
+.MODEL PIL PNP (BF = 500)
+.ENDS
+.MODEL NI NPN
+.MODEL PII PNP
+.SUBCKT BUF600X2_BB 1 4 5 8
+I21  21 24  0.1E-6
+RQC  22  5  730
+C204  4 0  2E-12
+C208  8 0  2E-12
+Q21  21 21  1 [5]  PII
+Q22  21 24 22 [1]  NI 12
+Q23  24 21  1 [5]  PII
+Q24  24 24  5 [1]  NI
+Q25  28 21  1 [5]  PII
+Q26  27 24  5 [1]  NI
+Q27  27 27  1 [5]  PIJ 1.4
+Q28  28 28  5 [1]  NIJ 1.4
+Q29  31 27  1 [5]  PIJ 1.4
+Q30  32 28  5 [1]  NIJ 1.4
+Q31  31 31 35 [1]  NIJ 2
+Q32  32 32 36 [5]  PIJ 2
+Q33  28  4 35 [5]  PIJ
+Q34  27  4 36 [1]  NIJ
+Q35  35 35 34 [1]  NIJ
+Q36  36 36 34 [5]  PIJ
+Q37   1 31 39 [1]  NIJ 6
+Q38   5 32 40 [5]  PIJ 6
+Q39  39 39 41 [1]  NIJ 6
+Q40  40 40 41 [5]  PIJ 6
+Q41   1 39  8 [1]  NIJ 16
+Q42   5 40  8 [5]  PIJ 16
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.ENDS
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.SUBCKT BUF601X1_BB 1 4 5 8
+I21  21 24  0.1E-6
+V41  1 41  1.5
+V42  42 5  1.5
+C33  33 0  2E-12
+C39  39 0  0.04E-12
+C40  40 0  0.04E-12
+C208  8 0  2E-12
+R33  33 0  2.4E6
+R34  33 4  65
+RQC  22 5  320
+Q21  21 21  1 [5]  PII
+Q22  21 24 22 [1]  NI 12
+Q23  24 21  1 [5]  PII
+Q24  24 24  5 [1]  NI
+Q29  39 21  1 [5]  PII
+Q30  40 24  5 [1]  NI
+Q33   5 33 39 [5]  PII
+Q34   1 33 40 [1]  NI
+Q41  41 39  8 [1]  NIL 16
+Q42  42 40  8 [5]  PIL 16
+.MODEL PII PNP
+.MODEL NI NPN
+.MODEL NIL NPN (BF = 500)
+.MODEL PIL PNP (BF = 500)
+.ENDS
+.SUBCKT BUF601X2_BB 1 4 5 8
+I21  21 24  0.1E-6
+RQC  22  5  351
+C204  4 0  2E-12
+C208  8 0  2E-12
+Q21  21 21  1 [5]  PII
+Q22  21 24 22 [1]  NI 12
+Q23  24 21  1 [5]  PII
+Q24  24 24  5 [1]  NI
+Q25  28 21  1 [5]  PII
+Q26  27 24  5 [1]  NI
+Q27  27 27  1 [5]  PIJ 1.4
+Q28  28 28  5 [1]  NIJ 1.4
+Q29  31 27  1 [5]  PIJ 1.4
+Q30  32 28  5 [1]  NIJ 1.4
+Q31  31 31 35 [1]  NIJ 2
+Q32  32 32 36 [5]  PIJ 2
+Q33  28  4 35 [5]  PIJ
+Q34  27  4 36 [1]  NIJ
+Q35  35 35 34 [1]  NIJ
+Q36  36 36 34 [5]  PIJ
+Q37   1 31 39 [1]  NIJ 6
+Q38   5 32 40 [5]  PIJ 6
+Q39  39 39 41 [1]  NIJ 6
+Q40  40 40 41 [5]  PIJ 6
+Q41   1 39  8 [1]  NIJ 16
+Q42   5 40  8 [5]  PIJ 16
+.MODEL PII PNP
+.MODEL NI NPN
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.ENDS
+.SUBCKT ISO120X_BB 3  4  9 10 11 12 13 14 15 16 21 23 24
+I1 3 24 4.0E-3
+I2 24 4 4.0E-3
+I3 15 12 4.5E-3
+I4 12 16 4.5E-3
+VOS 23 60 5E-3
+R1 60 50 200E3
+R2 50 51 200E3
+E1 51 21 21 50 100E3
+E2 52 9 51 21 1
+R3 52 13 200E3
+R4 13 11 200E3
+R5 10 12 20E3
+C1 13 14 150E-12
+E3 14 12 9 13 1.6E3
+E4 54 12 14 12 6.28
+Q1 55 55 54 N
+Q2 56 56 54 P
+Q3 57 55 10 N
+Q4 58 56 10 P
+.MODEL N NPN BF=100
+.MODEL P PNP BF=100
+V1 15 57 2.5
+V2 58 16 2.5
+I5 15 55 250E-6
+I6 56 16 250E-6
+R6 24 12 100E12
+C2 24 12 2E-12
+R7 23 0 100E9
+.ENDS
+.SUBCKT ISO121X_BB 3  4 17 18 19 20 21 22 23 24 37 39 40
+I1 3 40 4.0E-3
+I2 40 4 4.0E-3
+I3 23 20 4.5E-3
+I4 20 24 4.5E-3
+VOS 39 60 5E-3
+R1 60 50 200E3
+R2 50 51 200E3
+E1 51 37 37 50 100E3
+E2 52 17 51 37 1
+R3 52 21 200E3
+R4 21 19 200E3
+R5 18 20 20E3
+C1 21 22 150E-12
+E3 22 20 17 21 1.6E3
+E4 54 20 22 20 6.28
+Q1 55 55 54 N
+Q2 56 56 54 P
+Q3 57 55 18 N
+Q4 58 56 18 P
+.MODEL N NPN BF=100
+.MODEL P PNP BF=100
+V1 23 57 2.5
+V2 58 24 2.5
+I5 23 55 250E-6
+I6 56 24 250E-6
+R6 40 20 100E12
+C2 40 20 2E-12
+R7 39 0 100E9
+.ENDS
+.SUBCKT MPC100X1_BB 1 3 5 7 8 9 10 11 12 13 14
+X1  1 10 11 12 14  MUX1_BB
+X2  3 10 11 12 13  MUX1_BB
+X3  5 10 11 12  9  MUX1_BB
+X4  7 10 11 12  8  MUX1_BB
+C208    8  0   2E-12
+C209    9  0   2E-12
+C211   11  0   2E-12
+C213   13  0   2E-12
+C214   14  0   2E-12
+.ENDS
+.SUBCKT MUX1_BB 1 10 11 12 14
+V22  22  0  1.5
+V27  12 27  1.5
+V28  28 10  1.5
+G21  25 26  14 22  -87E-6
+C23  23  0  2.0E-12
+C24  23 11  0.1E-12
+C25  25  0  0.6E-12
+C26  26  0  0.6E-12
+R21  14  0  40E3
+R22  22  0  1E9
+R23  23  0  1.3E6
+R24  23  1  145
+Q21  10 10 25  NI
+Q22  26 26 12  NI
+Q23  10 23 25  PII
+Q24  12 23 26  NI
+Q25  27 25 11  NI 4
+Q26  28 26 11  PII 4
+.MODEL NI NPN
+.MODEL PII PNP
+.ENDS
+.SUBCKT MPC100X2_BB 1 3 5 7 8 9 10 11 12 13 14
+X1  1 10 11 12 14  MUX2_BB
+X2  3 10 11 12 13  MUX2_BB
+X3  5 10 11 12  9  MUX2_BB
+X4  7 10 11 12  8  MUX2_BB
+C201    1  0   2E-12
+C203    3  0   2E-12
+C205    5  0   2E-12
+C207    7  0   2E-12
+C208    8  0   2E-12
+C209    9  0   2E-12
+C211   11  0   2E-12
+C213   13  0   2E-12
+C214   14  0   2E-12
+.ENDS
+.SUBCKT MUX2_BB 1 10 11 12 14
+C24  24  0  3.0E-12
+C28  28 10  0.1E-12
+C33   1 11  0.1E-12
+R21  21 14  40E3
+R23  23 24  22E3
+R29  29 12  100
+R30  30 10  100
+R31  31 12  100
+R32  32 10  100
+R43  43 12  40E3
+R44  44 10  40E3
+R45  45 46  80E3
+Q21  24 21 22  NI
+Q22  22 22  0  NI
+Q23  23 23 12  PII
+Q24  25 23 12  PII
+Q25  25 25 26  NI
+Q26   0  0 26  PII
+Q27  27 25 42  NI  8
+Q28  28  0 42  PII  8
+Q29  27 27 29  PIJ 6
+Q30  28 28 30  NIJ 6
+Q31  35 27 31  PIJ 6
+Q32  36 28 32  NIJ 6
+Q33  10  1 33  PIJ 2
+Q34  12  1 34  NIJ 2
+Q35  35 35 33  NIJ 2
+Q36  36 36 34  PIJ 2
+Q37  35 35 39  NIJ 6
+Q38  36 36 40  PIJ 6
+Q39  39 39 41  NIJ 6
+Q40  40 40 41  PIJ 6
+Q41  12 39 11  NIJ 10
+Q42  10 40 11  PIJ 10
+Q43  36 45 43  PII
+Q44  35 46 44  NI
+Q45  45 45 43  PII  5
+Q46  46 46 44  NI  5
+.MODEL PII PNP
+.MODEL NI NPN
+.MODEL PIJ PNP BF  = 110       IS  = 0.1567E-16 CJC = 0.029p    AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017p    EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050p    FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80p    MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00p    MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680
+.MODEL NIJ NPN BF  = 110       IS  = 0.1567E-16 CJC = 0.029p    AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017p    EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050p    FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80p    MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00p    MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680
+.ENDS
+.SUBCKT DB_BB 3 5 8 12 131 141
+R63  63 3  40
+C61  61 0  0.02E-12
+C62  62 0  0.02E-12
+C63  63 0  2E-12
+Q61  61 131 12 12  PII
+Q62  62 141  5  5  NI
+Q63   5 63  61 12  PII
+Q64  12 63  62  5  NI
+Q65  12 61   8  5  NI 6
+Q66   5 62   8 12  PII 6
+.ENDS
+.SUBCKT DB_BB 3 5 8 12 131 141
+Q61  64 131 12 12  PII
+Q62  63 141  5  5  NI
+Q63  63 63  12 12  PIJ 10
+Q64  64 64   5  5  NIJ 10
+Q65  69 63  12 12  PIJ 10
+Q66  70 64   5  5  NIJ 10
+Q67  64  3  69 12  PIJ
+Q68  63  3  70  5  NIJ
+Q69  69 69  68  5  NIJ
+Q70  70 70  68 12  PIJ
+Q71  73 69   8  5  NIJ 6
+Q72  74 70   8 12  PIJ 6
+Q73  73 73  12 12  PIJ 4
+Q74  74 74   5  5  NIJ 4
+.ENDS
+.SUBCKT CB_BB 6 9 11 111 121
+Q35  11 111 37  6  NI
+Q36   6 121 38 11  PII
+Q37  37 37  39  6  NI
+Q38  38 38  39 11  PII
+Q39  11 37   9  6  NI 2.2
+Q40   6 38   9 11  PII 2.2
+.ENDS
+.SUBCKT CB_BB 6 9 11 111 125
+Q43  11 111 45  6  NIJ 4
+Q44   6 125 46 11  PIJ 4
+Q45  45 45  47  6  NIJ 12
+Q46  46 46  47 11  PIJ 12
+Q47  11 45   9  6  NIJ 48
+Q48   6 46   9 11  PIJ 48
+.ENDS
+.SUBCKT BC_BB 2 5 12 131 141
+R122  122  5  100k
+R123  122  2  200
+Q121  131 131  12 12  PII
+Q122  131 141 122  5  NI 10
+Q123  141 131  12 12  PII
+Q124  141 141   5  5  NI
+.ENDS
+.SUBCKT BC_BB 2 5 12 131 141
+E13  131 0  121 0  1
+E14  141 0  124 0  1
+I121  121 124  0.1E-6
+R122  122  5  100E3
+R123  122  2  200
+C121  121  12 10E-12
+C124  124   5 10E-12
+Q121  121 121  12 12  PII
+Q122  121 124 122  5  NI 6
+Q123  124 121  12 12  PII
+Q124  124 124   5  5  NI
+Q125   5  131  12 12  PII 11
+.ENDS
+.SUBCKT CB1_BB 4 6 7 111 121
+Q35   7 111 37  4  NI
+Q36   4 121 38  7  PII
+Q37  37 37  39  4  NI
+Q38  38 38  39  7  PII
+Q39   7 37   6  4  NI 2.2
+Q40   4 38   6  7  PII 2.2
+.ENDS
+.SUBCKT BC1_BB 4 7 131 141
+RQC  122 4  630
+Q121  131 131   7 7  PII
+Q122  131 141 122 4  NI 10
+Q123  141 131   7 7  PII
+Q124  141 141   4 4  NI
+.ENDS
+.SUBCKT CB2_BB 4 6 7 111 123
+Q43   7 111 45  4  NIJ 4
+Q44   4 123 46  7  PIJ 4
+Q45  45 45  47  4  NIJ 12
+Q46  46 46  47  7  PIJ 12
+Q47   7 45   6  4  NIJ 48
+Q48   4 46   6  7  PIJ 48
+.ENDS
+.SUBCKT BC2_BB 4 7 131 141
+E13  131 0  121 0  1
+E14  141 0  124 0  1
+RQC   122  4  745
+C121  121  7  10E-12
+C124  124  4  10E-12
+Q121  121 121   7  7  PII
+Q122  121 124 122  4  NI 6
+Q123  124 121   7  7  PII
+Q124  124 124   4  4  NI
+Q125    4 131   7  7  PII 11
+.ENDS
+.SUBCKT OPA660X1_BB 1 2 3 4 5 6 7 8
+X1 4 5 6 7 13 14 MDB_BB
+X2 2 3 4 7 8 13 14 MDT_BB
+X3 1 4 7 13 14 MBC_BB
+C201  1 0  2.0E-12
+C202  2 0  3.3E-12
+C206  6 0  2.0E-12
+C208  8 0  4.2E-12
+.ENDS
+.SUBCKT MDB_BB 4 5 6 7 13 14
+C71  71 0  0.06E-12
+C72  72 0  0.06E-12
+C73  73 0  2.00E-12
+R73  73 5  90
+Q71  71 13  7  PII 2
+Q72  72 14  4  NI 2
+Q73   4 73 71  PII
+Q74   7 73 72  NI
+Q75   7 71  6  NI 7
+Q76   4 72  6  PII 7
+.MODEL NI NPN
+.MODEL PII PNP
+.ENDS
+.SUBCKT MDT_BB 2 3 4 7 8 13 14
+R23  23 3  90
+C21  21 0  0.06E-12
+C22  22 0  0.06E-12
+C23  23 0  2.00E-12
+C25  25 0  28E-12
+C26  26 0  28E-12
+Q21  21 13  7  PII 2
+Q22  22 14  4  NI 2
+Q23   4 23 21  PII
+Q24   7 23 22  NI
+Q25  25 21  2  NI 7
+Q26  26 22  2  PII 7
+Q27  25 25  7  PIJ
+Q28  26 26  4  NIJ
+Q29   8 25  7  PIJ
+Q30   8 26  4  NIJ
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL NIJ NPN (VAF=100)
+.MODEL PIJ PNP (VAF=100)
+.ENDS
+.SUBCKT MBC_BB 1 4 7 13 14
+R122  122  4  50E3
+R123  122  1  100
+Q121  13 13   7  PII
+Q122  13 14 122  NI 9
+Q123  14 13   7  PII
+Q124  14 14   4  NI
+.MODEL NI NPN
+.MODEL PII PNP
+.ENDS
+.SUBCKT MDB_BB 4 5 6 7 13 14
+R77 77 5 25
+Q71 74 13  7 7 PII 2.8
+Q72 73 14  4 4 NI 2.8
+Q73 73 73  7 7 PIJ 18
+Q74 74 74  4 4 NIJ 18
+Q75 79 73  7 7 PIJ 18
+Q76 80 74  4 4 NIJ 18
+Q77 74 77 79 7 PIJ
+Q78 73 77 80 4 NIJ
+Q79 79 79 78 4 NIJ 6
+Q80 80 80 78 7 PIJ 6
+Q81  7 79  6 4 NIJ 18
+Q82  4 80  6 7 PIJ 18
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.ENDS
+.SUBCKT MDT_BB 2 3 4 7 8 13 14
+R27 27 3 25
+R33 33 7 50
+R34 34 4 50
+R35 35 7 50
+R36 36 4 50
+C38  2 0 2.2E-12
+Q21 24 13  7 7 PII 2.8
+Q22 23 14  4 4 NI 2.8
+Q23 23 23  7 7 PIJ 18
+Q24 24 24  4 4 NIJ 18
+Q25 29 23  7 7 PIJ 18
+Q26 30 24  4 4 NIJ 18
+Q27 24 27 29 7 PIJ
+Q28 23 27 30 4 NIJ
+Q29 29 29 28 4 NIJ 6
+Q30 30 30 28 7 PIJ 6
+Q31 31 29  2 4 NIJ 18
+Q32 32 30  2 7 PIJ 18
+Q33 31 31 33 7 PIJ 18
+Q34 32 32 34 4 NIJ 18
+Q35  8 31 35 7 PIJ 18
+Q36  8 32 36 4 NIJ 18
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.ENDS
+.SUBCKT MBC_BB 1 4 7 13 14
+R122 122 4 50E3
+R123 122 1 100
+C121 121 0 10E-12
+C124 124 0 10E-12
+I121 121 124 0.1E-6
+E13  13 0  121 0  1
+E14  14 0  124 0  1
+Q121 121 121   7 7 PII
+Q122 121 124 122 4 NI 27
+Q123 124 121   7 7 PII
+Q124 124 124   4 4 NI
+Q125   4  13   7 7 PII 32
+.MODEL NI NPN
+.MODEL PII PNP
+.ENDS
+.SUBCKT OPA660X2_BB 1 2 3 4 5 6 7 8
+X1 4 5 6 7 13 14 MDB_BB
+X2 2 3 4 7 8 13 14 MDT_BB
+X3 1 4 7 13 14 MBC_BB
+C201  1 0  2E-12
+C202  2 0  2E-12
+C203  3 0  2E-12
+C205  5 0  2E-12
+C206  6 0  2E-12
+C208  8 0  2E-12
+.ENDS
+.SUBCKT ISO130X_BB  1  2  3  4  5  6  7  8
+D1   2    1   DMOD
+D2   3    1   DMOD
+R1   2    9   530
+R2   3    10  530
+D3   4    9   DMOD
+D4   4    10  DMOD
+R3   4    9   530k
+R4   4    10  530k
+I1   4    9   670n
+I2   4    10  670n
+GVS1 1    4   POLY(1) (22,23) 4.37M 0 -445U 0 69.1U 0 -6.34U
+R5   1    4   790
+E1   11   5   POLY(1) (9,10) -3.6M 4
+V2   13   11  2.395
+V3   12   5   3.61
+Q1   13   11  14   QMOD
+Q2   17   5   16   QMOD
+RE1  14   15  31k
+RE2  15   16  31k
+I3   15   5   37.356U
+R6   12   17  65.7k
+TDELAY 17 5 18 5 Z0=65.7k TD=970n
+C1   18   5   6.3p
+R7   18   19  65.7k
+C2   19   5   6.3p
+R8   19   20  52.7k
+C3   20   22  15.2p
+R9   20   21  52.7k
+C4   21   5   6.52p
+E2   22   5  21  5  1
+E3   23   5   POLY(1) (22,5) 4.79 -1
+R10  22   7   11
+R11  23   6   11
+R12  8    5   2.2k
+GVS2 8    5   POLY(1) (22,23) 8.71M 145U 189U -1.22U -15.8U -127N 1.43U
+.MODEL  DMOD  D  IS=8E-13
+.MODEL  QMOD  NPN
+.ENDS
+.SUBCKT MPC102X1_BB 1 3 4 5 7 8  9 10 11 12 13 14
+X1  1  4  12  11  14  MUX1_BB
+X2  3  4  12  11  13  MUX1_BB
+X3  5  4  10  11   9  MUX1_BB
+X4  7  4  10  11   8  MUX1_BB
+C208    8  0   2E-12
+C209    9  0   2E-12
+C210   10  0   2E-12
+C212   12  0   2E-12
+C213   13  0   2E-12
+C214   14  0   2E-12
+.ENDS
+.SUBCKT MPC104X1_BB 1  3  4  5  6  7  8
+X1  1  3  6  7  8  MUX1_BB
+X2  4  3  6  7  5  MUX1_BB
+C208    8  0   2E-12
+C205    5  0   2E-12
+C206    6  0   2E-12
+.ENDS
+.subckt OPT201KP_BB 8 2 1 3 5 4
+X1               8 2 1 3 55  OPAMP_BB
+RFB    2 4  1E6
+ROUT  55 5  75
+CFB   55 2  40E-12
+RPHOTO 2 8  100E6
+CPHOTO 2 8  4000E-12
+DPHOTO 2 8  DIODE
+.MODEL DIODE  D
+.ENDS
+.subckt OPT101_BB   vs in vpd feed vout com
+c1   11 12 1E-12
+c2    6  7 1E-12
+cee  10 99 9E-12
+cpar in feed 5.5e-12
+cf   in vout 9e-12
+cphoto in com 1200e-12
+dc   vout 53 dx
+de   54  vout dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4 vs dx
+egnd 99  0 poly(2) (vs,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 1.061E9 -1E9 1E9 1E9 -1E9
+ga    6  0 11 12 22.5E-6
+gcm   0  6 10 99 314.2E-12
+iee  vs 10 dc 10.00E-6
+hlim 90  0 vlim 1K
+q1   11  in 13 qx
+q2   12  1 14 qx
+jpd  ed vout vout jp
+r2    6  9 100e3
+rc1   44 11 79.58E3
+rc2   44 12 79.58E3
+re1  13 10 74.40E3
+re2  14 10 74.40E3
+ree  10 99 20.00E6
+ro1   8 vout 3
+ro2   7 99 3
+rp   vs 4 2.8e6
+rf   in feed 1e6
+vb    9  0 dc 0
+vc   vs 53 dc 1.815
+ve   54  4 dc 0
+vlim  7  8 dc 0
+vlp  91  0 dc 15
+vln   0 92 dc 15
+vls  4 44 dc 0.7
+vped 1 com dc 7.5e-3
+vbulk 4 0 dc 0
+vdrain ed vpd dc 0
+iq   vs 4 dc 100u
+fdrain vs 4 vdrain 1
+.model dx D(Is=800.0E-18)
+.model qx PNP(Is=800.0E-18 Bf=25.00E3)
+.model jp PJF(VTO=-1.2 BETA=72U LAMBDA=7M)
+.ends
+.subckt OPT202_BB   8 2 1 3 5 4
+X1               8 2 1 3 55  OPAMP_BB
+RFB    2 4  1MEG
+ROUT  55 5  5
+CFB   55 2  3pF
+RPHOTO 2 8  100MEG
+CPHOTO 2 8  600pF
+DPHOTO 2 8  DIODE
+.MODEL DIODE  D
+.ENDS
+.subckt OPT209_BB   8 2 1 3 5 4
+X1               8 2 1 3 55  OPAMP_BB
+RFB    2 4  1MEG
+ROUT  55 5  5
+CFB   55 2  10pF
+RPHOTO 2 8  1000MEG
+CPHOTO 2 8  600pF
+DPHOTO 2 8  DIODE
+.MODEL DIODE  D
+.ENDS
+.subckt OPT211_BB   8 2 1 3 5 7
+X1               8 2 1 3 5   OPAMP_BB
+RPHOTO     2  7  1000GIG
+CPHOTO     2  7  600pF
+DPHOTO     2  7  DIODE
+CSUB       2  8  80pF
+.MODEL DIODE D
+.ENDS

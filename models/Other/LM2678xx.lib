@@ -1,0 +1,32 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM2678xx.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Source File: lm2678fixblk.asc,lm2678adjblk.asc
+* Developer: ETech (eetech00@yahoo.com)
+* Created: Jun 28 2016
+* Revision: Jul 3 2016
+*
+* This LM2678 spice behavioural model was tested
+* with LTSpice. Temperature is not modelled.
+*
+* Texas Instruments
+* LM2678 SIMPLE SWITCHER Power Converter 260KHz 5A Step-Down Voltage Regulator
+*
+* LM2678-3.3
+* ----
+
+.subckt pwrswblk pwm_in pwr_in output g_in
+E1 drv output pwm_in 0 2.2
+R2 drv g_in {Rg}
+R3 g_in output {Rgs}
+R1 pwm_in 0 1e8
+M1 pwr_in g_in output output DMOS
+.param Rg=55
+.param Rgs={Rg*10}
+.model DMOS VDMOS ( Rg=28 Vto=1.8772 Rd=50m Rs=60m Rb=25m Kp=12.5 Lambda=0.05 Cgdmin=10p Cgdmax=120p A=0.6 Cgso=158p Is=5.9569p N=1.111 Cjo=95.567p M=467.79m Vj=781.56m TT=27n mfg=Rohm Vds=60 Ron=120m Qg=2.7n )
+.ends pwrswblk

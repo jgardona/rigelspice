@@ -1,0 +1,52 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/SOAtherm-NMOS.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Copyright (c) 2014 Linear Technology Corporation.  All rights reserved.
+* Author: Dan Eddleman
+*
+*Combined NMOS/DanThermSpirito Model
+***************************************************************
+* ----
+
+.subckt IXTQ88N30P-70VDS-MAX D G S D2 G2 S2 Tj Tc
+.param Tambient=85 RthetaJA=50 Cheatsink=0
+.param Imult=1.00E+03 Iexponent=1.00E-01 R6=4.44E-03 C6=1.97E-03 R5=2.01E-03  C5=1.28E-02 R4=2.00E-02  C4=1.92E-03 R3=1.30E-01  C3=5.79E-02 R2=6.80E-02  C2=1.03E+00 R1=1.28E-03  C1=2.72E-02
+RthetaJA Tambient Tc {RthetaJA}
+VTambient Tambient 0 {Tambient}
+Cheatsink Tc 0 {Cheatsink}
+Vsense D D2 0
+VshortG G2 G 0
+VshortS S2 S 0
+R6 T1 N001 {R6}
+C6 T1 0 {C6}
+R5 N001 N002 {R5}
+C5 N001 0 {C5}
+R4 N002 N003 {R4}
+C4 N002 0 {C4}
+R3 N003 N004 {R3}
+C3 N003 0 {C3}
+R2 N004 N005 {R2}
+C2 N004 0 {C2}
+R1 N005 Tc {R1}
+C1 N005 0 {C1}
+R7 Spirito N006 {R6}
+C7 Spirito 0 {C6}
+R8 N006 N007 {R5}
+C8 N006 0 {C5}
+R9 N007 N008 {R4}
+C9 N007 0 {C4}
+R10 N008 N009 {R3}
+C10 N008 0 {C3}
+R11 N009 N010 {R2}
+C11 N009 0 {C2}
+R12 N010 0 {R1}
+C12 N010 0 {C1}
+BI1 0 T1 I=ABS(I(Vsense))*ABS(V(D2,S))
+BI2 0 Spirito I=ABS(V(D2,S))*pwr(I(Vsense),{Iexponent})/{Imult}
+B2 Tj 0 V=V(Tc) + V(T1,Tc)/(1-Min(V(Spirito),0.99))
+.ends IXTQ88N30P-70VDS-MAX

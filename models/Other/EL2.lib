@@ -1,0 +1,108 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/EL2.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+****************************
+*This library of macromodels is being supplied to users as an  aid
+*to   circuit  designs.    While  it  reflects  reasonably   close
+*similarity  to the actual device in terms of performance,  it  is
+*not  suggested  as a replacement for  breadboarding.   Simulation
+*should be used as a forerunner or a supplement to traditional lab
+*testing.
+*
+*Users  should very carefully note the following factors regarding
+*these models:
+*
+*Model performance in general will reflect typical baseline  specs
+*for a given device, and certain aspects of performance may not be
+*modeled  fully  to  keep  the model as simple  as  possible  thus
+*minimizing  computer running time.  For example,  PSRR  and  CMRR
+*effects,  parametric variation with temperature,  operation under
+*output short circuit conditions,  and input noise sources are not
+*included in the models.
+*
+**********
+*While  reasonable  care has been taken in their  preparation,  we
+*cannot  be  responsible for correct application on  any  and  all
+*computer  systems.  Model  users are hereby notified  that  these
+*models  are  supplied  "as  is",   with  no  direct  or   implied
+*responsibility on the part of Elantec,  Inc.  for their operation
+*within  a  customer circuit or  system.   Further,  Elantec  Inc.
+*reserves the right to change these models without prior notice.
+*
+*In all cases, the current data sheet information for a given real
+*device  is  your final design guideline,  and is the only  actual
+*performance guarantee.   For further technical information, refer
+*to individual device data sheets.
+*
+*The  Elantec  Engineering staff is in the  process  of  improving
+*these  models,   and  we  welcome  your  comments  and  feedback.
+*Inquiries should be made to:
+*
+*                  Applications Engineering Manager
+*                  Elantec, Inc.
+*                  1996 Tarob Ct.
+*                  Milpitas, CA 95035
+*
+*Voice Telephone:  (800) 333-6314, ext. 311
+*
+*FAX: (408) 945-9305
+*
+*TELEX: 910-997-0649
+****************************
+*SRC=EL2008E;EL2008E;Opamps;Elantec;
+*SYM=ADBUF2
+*EL2008 MACROMODEL
+* CONNECTIONS:        +INPUT
+*                       | +VSUPPLY
+*                       |    | -VSUPPLY
+*                       |    |    |  OUTPUT
+*                       |    |    |    |
+* ----
+
+.SUBCKT EL4094E         1    4    6    7    8
+ROL    810 0 290K
+CCOMP  810 0 3.5PF
+G1      10 0 810 0 -10
+ROUT    10 0 0.1
+LOUT    10 4 350.2NH
+RLOUT   10 4 80
+R1      10 910 10
+C1     910 911 300PF
+R2     911  0 90
+RINA   22 10 16K
+RA     11  0  1K
+CFEEDA 23  8 130PF
+RFEEDA 8  22 1.0
+E1A   23  22 1 0 1.0
+RSPICE3 23 22 1E12
+G1A  11 0 POLY(1) 22 910 0.0 0.001 -3E6
+G2A 810 0 POLY(2)  11 0   13 0  0.0 0.0 0.0 0.0 0.001
+RINB   25 10 16K
+RB     20  0  1K
+CFEEDB 24  1 130PF
+RFEEDB  1 25 1.0
+ELB    24 25 8 0 1.0
+RSPICE4 24 25 1E12
+G1B  20 0 POLY(1)  25 910  0.0 0.001 -3E6
+G2B 810 0 POLY(2)  20 0   19 0  0.0 0.0 0.0 0.0 0.001
+RSPICE1 13 0 1E12
+RSPICE2 18 0 1E12
+R10     14 0 1E7
+C10     14 0 8E-16
+D1      14 15 DCLAMP
+D2      16 14 DCLAMP
+.MODEL DCLAMP D(TT=200NS)
+V1     15  0 4999.3
+V2      0 16 4999.3
+V3     13 17 0.5
+V4     19 18 0.5
+G10    14  0  7  6 -0.001
+G11     7  6 14  0 -2E-8
+E10    17  0 14  0  1E-4
+E11    18  0 14  0 -1E-4
+.ENDS

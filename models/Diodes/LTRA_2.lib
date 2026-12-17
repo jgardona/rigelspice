@@ -1,0 +1,35 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/LTRA_2.CIR
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.model diod1 d(tt=0.75ns vj=0.6 rs=909 bv=10)
+.model diod2 d(tt=0.5ns vj=0.3 rs=100 bv=10)
+.subckt dioload 28 4 5
+c1 28 0 5pF
+r503 0 4 5.55
+r4 0 28 120k
+r5 1 5 7.5k
+d5 4 28 diod2
+d1 1 28 diod1
+d4 2 0 diod1
+d3 3 2 diod1
+d2 1 3 diod1
+.ends dioload
+.subckt r10 1 2
+r1 1 2 1.245
+.ends r10
+.subckt lump10 1 2
+l1 1 3 0.0.8792nH
+c1 2 0 0.0468pF
+x1 3 2 r10
+.ends lump10
+.model diod d
+.model dmod1 d(n=2.25 is=1.6399e-4 bv=10)
+.model dmod2 d
+.model dmod d(vj=0.3v)

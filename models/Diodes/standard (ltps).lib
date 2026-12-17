@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/cmp/standard.dio
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Copyright (c) 2000-2020 Analog Devices, Inc.   All rights reserved.
+*
+* ----
+
+.MODEL GAP05SLT_220 D IS=14.067f N=1.3760 Rs={42.6+(TEMP-24)*0.81} IKF=157.39u EG=1.2 XTI=-85 CJO=21.838p M=0.258 Vj=3.198 bv=9000 ibv=1m TT=100p IAVE=30m Vpk=8000 MFG=GeneSiC_Semiconductor TYPE=schottky
+.MODEL GAP3SLT33 D IS=13.9f n=1.0120127 Rs={2.88+(TEMP-24)*0.0535} ikf=36.05 EG=1.2 XTI=-3 CJO=60p m=0.3084545 vj=0.924257443 bv=3300 ibv=1m tt=100p IAVE=300m Vpk=3300 MFG=GeneSiC_Semiconductor TYPE=schottky
+.MODEL GAP05SLT80_220 D IS=14.067E-15 N=1.3760 RS={42.6+((TEMP-24)*0.81)} IKF=157.39E-6 EG=1.2 XTI=-85 CJO=21.838E-12 M=0.258 VJ=3.198 BV=9000 IBV=1E-3 TT=1.0000E-10 VPK=8000 IAVE=3E-2 TYPE=SiC_Schottky MFG=GeneSiC_Semiconductor

@@ -1,0 +1,124 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Digital Logic/54S.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1997
+* All Rights Reserved
+**********
+*********************************************************
+*     SCHOTTKY (S) DIGITAL LIBRARY BASED ON THE TEXAS   *
+*           INSTRUMENTS DATABOOK (Volume 1)		        *
+*									                    *
+*DEVELOPPED FOR INTUSOFT BY JEAN-CLAUDE MBOLI		    *
+*Phone:(33) 4 76 44 43 30	    Fax:(33) 4 76 44 43 52  *
+*e-mail:101736.631@compuserve.com				        *
+*									                    *
+*				September 1996              			*
+*				  					                    *
+*********************************************************
+**********************
+*SRC=54S00;54S00;TTL;54Sxx;2 input NAND gate
+*SYM=NAND2
+*54S00 QUADRUPLE 2-INPUT POSITIVE-NAND GATES
+***
+* ----
+
+.subckt 54S00 in1 in2 out
+anand [in1 in2] out ls_nand
+.model ls_nand d_nand(rise_delay=3n fall_delay=3n)
+.ends
+.subckt 54S02 in1 in2 out
+anor [in1 in2] out ls_nor
+.model ls_nor d_nor(rise_delay=5n fall_delay=5n)
+.ends
+.subckt 54S03 in1 in2 out
+anand [in1 in2] outi ls_nand
+aopenc outi out ls_openc
+.model ls_nand d_nand(rise_delay=5n fall_delay=4.5n)
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.ends
+.subckt 54S04 in out
+ainv in out ls_inv
+.model ls_inv d_inverter(rise_delay=3n fall_delay=3n)
+.ends
+.subckt 54S05 in out
+ainv in outi ls_inv
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_inv d_inverter(rise_delay=5n fall_delay=4.5n)
+.ends
+.subckt 54S08 in1 in2 out
+aand [in1 in2] out ls_and
+.model ls_and d_and(rise_delay=4.5n fall_delay=5n)
+.ends
+.subckt 54S09 in1 in2 out
+aand [in1 in2] outi ls_and
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_and d_and(rise_delay=6.5n fall_delay=6.5n)
+.ends
+.subckt 54S10 in1 in2 in3 out
+anand [in1 in2 in3] out ls_nand
+.model ls_nand d_nand(rise_delay=3n fall_delay=3n)
+.ends
+.subckt 54S11 in1 in2 in3 out
+aand [in1 in2 in3] out ls_and
+.model ls_and d_and(rise_delay=4.5n fall_delay=5n)
+.ends
+.subckt 54S20 in1 in2 in3 in4 out
+anand [in1 in2 in3 in4] out ls_nand
+.model ls_nand d_nand(rise_delay=3n fall_delay=3n)
+.ends
+.subckt 54S32 in1 in2 out
+aor [in1 in2] out ls_or
+.model ls_or d_or(rise_delay=4n fall_delay=4n)
+.ends
+.subckt 54S37 in1 in2 out
+anor [in1 in2] outi ls_nand
+abuf outi out ls_buf
+.model ls_nand d_nand
+.model ls_buf d_buffer(rise_delay=4n fall_delay=4n)
+.ends
+.subckt 54S38 in1 in2 out
+anand [in1 in2] outi ls_nand
+abuf outi outj ls_buf
+aopenc outj out ls_openc
+.model ls_openc d_open_c
+.model ls_nand d_nand
+.model ls_buf d_buffer(rise_delay=6.5n fall_delay=6.5n)
+.ends
+.subckt 54S74 clrbar d clk prebar q qbar
+adff d clk prebar clrbar q qbar ls_dff
+.model ls_dff d_dff(clk_delay=1p rise_delay=6n fall_delay=6n ic=1)
+.ends
+.subckt 54S86 in1 in2 out
+axor [in1 in2] out ls_xor
+.model ls_xor d_xor(rise_delay=7n fall_delay=6.5n)
+.ends
+.subckt 54S132 in1 in2 y
+anand [a b] y ls_nand
+aadc  [in1 in2] [a b] ls_adc
+.model ls_adc adc_bridge(in_low=1.77 in_high=1.22)
+.model ls_nand d_nand(rise_delay=7n fall_delay=8.5n)
+.ends
+.subckt 54S135 1a 1b 2a 2b c 1y 2y
+axor1 [1a 1b] x1 xor
+axor2 [2a 2b] x2 xor
+axor3 [c x1] 1y s_xor
+axor4 [c x2] 2y s_xor
+.model xor d_xor
+.model s_xor d_xor(rise_delay=8.5n fall_delay=8.5n)
+.ends
+.subckt 54S140 a b c d y
+anand [a b c d] y ls_nand
+.model ls_nand d_nand(rise_delay=5n fall_delay=5n)
+.ends
+.subckt 54S260 a b c d e y
+anor [a b c d e] y ls_nor
+.model ls_nor d_nor(rise_delay=4n fall_delay=4n)
+.ends

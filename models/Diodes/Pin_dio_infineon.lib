@@ -1,0 +1,57 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Pin_dio_infineon.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PIN-Diode Models from Infineon
+*
+* BA592, BA892, BAT18    single diode
+* BAR88_02V              single diode
+* BAR15_0                pseudo single BAR14,15,16
+* BAR15_1                2 diodes with common cathode
+*
+* http://www.infineon.com/cmc_upload/0/000/011/828/appli034.pdf
+*
+* ----
+
+.SUBCKT BA592 100 200
+LAO   10  100    0.65nH
+CAC   10   20    120fF
+LAI    1   10    0.76nH
+LCO   20  200    0.60nH
+D1     1   20    D194
+.ENDS
+.MODEL D194 D(IS=185F RS=.30 N=1.305 BV=70 IBV=.1N CJO=1.17P VJ=.12 M=.096 TT=125n)
+.SUBCKT BA892 100 200
+LAO   10  100    0.15nH
+CAC   10   20    90fF
+LAI    1   10    0.45nH
+LCO   20  200    0.10nH
+D1     1   20    D194
+.ENDS
+.SUBCKT BAT18 100 200
+LAO   10  100    0.63nH
+CAC   10   20    140fF
+LAI    1   10    0.67nH
+LCO   20  200    0.51nH
+D1     1   20    D194
+.ENDS
+.SUBCKT BAR88_02V 100 200
+LAO   10  100    0.15nH
+CAC   10   20    90fF
+LAI    1   10    0.45nH
+LCO   20  200    0.10nH
+D1     1   20    D0391
+.ENDS
+.MODEL D0391 D(IS=100E-18 IKF=70E-3 CJO=350E-15 M=.1 VJ=.224 ISR=100E-12 BV=80 IBV=5E-6 TT=500E-9)
+.SUBCKT BAR15_0   100  300
+L1I    1   10    0.50nH
+C13    3   10    140fF
+L1O   10  100    0.45nH
+L3O    3  300    0.41nH
+D1     1    3    D148
+.ENDS
+.MODEL D148 D(IS=38n RS=.30 N=1.948 Rs=0.8 BV=100 IBV=100u CJO=0.368P VJ=1.1 M=0.284 TT=1.0u)

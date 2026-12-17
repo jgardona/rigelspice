@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/20ets12s.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.MODEL 20ets12a+3s d IS=2.797e-10 RS=0.0113232 N=1.38813 EG=1.07556 XTI=4 BV=1200 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1

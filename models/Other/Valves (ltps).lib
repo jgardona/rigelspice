@@ -1,0 +1,481 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Valves.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT 5AR4   P K
+GP  P  K  VALUE={3.96E-3*(PWR(V(P,K),1.5)+PWRS(V(P,K),1.5))/2}
+.ENDS 5AR4
+.SUBCKT 5U4GB A K
+GP  A  K  VALUE={7.55E-4*(PWR(V(A,K),1.5)+PWRS(V(A,K),1.5))/2}
+.ENDS 5U4GB
+.SUBCKT 5V3A A K
+GP  A  K  VALUE={1.287E-3*(PWR(V(A,K),1.5)+PWRS(V(A,K),1.5))/2}
+.ENDS 5V3A
+.SUBCKT 5V4GA A K
+GP  A  K  VALUE={1.4E-3*(PWR(V(A,K),1.5)+PWRS(V(A,K),1.5))/2}
+.ENDS 5V4GA
+.SUBCKT 5Y3GT A K
+GP  A  K  VALUE={2.69E-4*(PWR(V(A,K),1.5)+PWRS(V(A,K),1.5))/2}
+.ENDS 5Y3GT
+.SUBCKT 6D22S A K
+GP  A  K  VALUE={6.769E-3*(PWR(V(A,K),1.2646)+PWRS(V(A,K),1.2646))/2}
+CP  A  K  12p
+.ENDS 6D22S
+.SUBCKT NHSV5723 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 0.0018
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.0012 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 0.5 )+URAMP(V(GG))* 0
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.0002 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 3.79928 )
+BEP  EP  0 V=(V(EM)** 1.4 )*V(RP)* 0.0000425
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0.0000349
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.000000000001
+CGK  G   K  0.000000000004
+CGA  G   A  0.000000000004
+.ENDS
+.SUBCKT SV572_3 1 2 3 4
+.PARAM CGF=7P CGP=8P CPF=1P
+Rf1 3 10 {0.7875}
+Rf2 4 10 {0.7875}
+Ebivarpoly bivarpoly 0 POLY(2) (2,10) (1,10) 0 0.00326165 0.000927247 -6.61478e-07 -1.90336e-06 -4.66966e-07 -8.92592e-09 1.0011e-09 2.53544e-09 4.42151e-10
+Evptrans vptrans 0 POLY(1) (2,10) 381.879 -1.83142 0.0067966
+Eipt ipt 0 POLY(1) (2,10) 0.310621 0.00150527 4.9858e-06 -5.73161e-09 -2.42485e-11 4.90307e-15 1.38818e-16
+Ederiv deriv 0 POLY(1) (2,10) 0.000764037 -1.11871e-07 -3.29874e-09 1.4428e-12 6.12738e-14
+Eunsat unsat 0 VALUE = {IF(V(1,10)<0,0, IF(V(bivarpoly)<0,0, IF(V(1,10)<V(vptrans),V(bivarpoly)**1.5, (V(ipt)+V(deriv)*(V(1,10)-V(vptrans)))**1.5)))}
+Eipint ipint 0 VALUE = {IF(V(2,10)<0,V(unsat), (1.0-exp(-1.65*V(1,10)/V(2,10)))*V(unsat))}
+Gip 1 10 ipint 0 1.0
+Rp 1 10 100MEG
+Eigint igint 0 VALUE = {IF(V(2,10)<0,0,V(2,10)*(6.90943e-05*V(2,10)+2.28861e-06*V(2,10)**.5*V(1,10))/ (0.0122676+0.0273447*V(2,10)+0.0261406*V(1,10)))}
+Gig 2 10 igint 0 0.25
+Rg 2 10 100MEG
+Cgf 2 10 {Cgf}
+Cgp 1 2 {Cgp}
+Cpf 1 10 {Cpf}
+.ENDS
+.SUBCKT SV572_10 1 2 3 4
+.PARAM CGF=7P CGP=8P CPF=1P
+Rf1 3 10 {0.7875}
+Rf2 4 10 {0.7875}
+Ebivarpoly bivarpoly 0 POLY(2) (2,10) (1,10) 0 0.00530932 0.000621768 -1.94875e-05 -1.366e-06 -1.44984e-07 7.08133e-08 2.61984e-08 9.06238e-10 2.07195e-11
+Eipint ipint 0 VALUE = {IF(V(1,10)<0,0, IF(V(bivarpoly)<0,0, V(bivarpoly)**1.5*(1.0-exp(-12 *(V(1,10)/(V(2,10)+50))**2))))}
+Gip 1 10 ipint 0 1.0
+Rp 1 10 100MEG
+Eigint igint 0 VALUE = {IF(V(2,10)<0,0,(0.00460839*V(2,10)+-1.31543e-06 *V(2,10)**2)**1.5+(0.00212098*V(2,10)+1.53563e-05*V(2,10)**2)*exp(-0.0124132*V(1,10)))}
+Gig 2 10 igint 0 0.25
+Rg 2 10 100MEG
+Cgf 2 10 {Cgf}
+Cgp 1 2 {Cgp}
+Cpf 1 10 {Cpf}
+.ENDS
+.SUBCKT SV572B 1 2 3 4
+.PARAM CGF=5.9P CGP=6.0P CPF=0.8P
+Rf1 3 10 {6.3/8}
+Rf2 10 4 {6.3/8}
+Epoly poly 0 POLY(2) (2,10) (1,10) -0.00398173 0.00182285 1.21148e-05 -2.81751e-05 1.93947e-06 0.0 3.73694e-06 -4.77805e-08 0.0 0.0 -5.6177e-08 9.9102e-10 0.0 0.0 0.0 2.58459e-10 -5.58546e-12 0.0 0.0 0.0 0.0
+Eipint ipint 0 VALUE = {IF(V(1,10)<0,0,IF(V(2,10)<0,V(poly),V(poly)*(1-exp(-1.2*(V(1,10)/V(2,10))**2))))}
+Gip 1 10 VALUE = {IF(V(ipint)>0,V(ipint),0)}
+Rp 1 10 100MEG
+Gig 2 10 VALUE = {IF(V(2,10)<0,0,V(2,10)*(0.000745364+(0.00223981+-4.81686e-06*V(2,10))*exp(-V(1,10)/(0.762427*V(2,10)+92.4444))))}
+Cgf 2 10 {CGF}
+Cgp 2 1 {CGP}
+Cpf 1 10 {CPF}
+Rg 2 10 100MEG
+.ENDS
+.SUBCKT GL211  P G K
+E1  2  0  VALUE={V(P,K)+12.11*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={9.39E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Gg  G  K  VALUE={358E-6*(PWR(V(G,K),1.5)+PWRS(V(G,K),1.5))/2}
+Cgk G  K  6.0P
+Cgp G  P  14.5P
+Cpk P  K  5.5P
+.ENDS GL211
+.SUBCKT VT4 1 2 3
+X1 1 2 3 GL211
+.ENDS
+.SUBCKT 12BH7A P G K
+E1  2  0  VALUE={V(P,K)+16.64*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={22.34E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  3.2P
+Cgp G  P  2.6P
+Cpk P  K  0.5P
+.ENDS 12BH7A
+.SUBCKT 6BL7A 1 2 3
+X1 1 2 3 12BH7A
+.ENDS
+.SUBCKT 6SL7GT P G K
+E1  2  0  VALUE={V(P,K)+65.5*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={1.54E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  3.2P
+Cgp G  P  2.8P
+Cpk P  K  3.5P
+.ENDS 6SL7GT
+.SUBCKT ECC35 1 2 3
+X1 1 2 3 6SL7GT
+.ENDS
+.SUBCKT 5691 1 2 3
+X1 1 2 3 6SL7GT
+.ENDS
+.SUBCKT 6SN7GTB P G K
+E1  2  0  VALUE={V(P,K)+20.43*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={10.89E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  2.4P
+Cgp G  P  4.0P
+Cpk P  K  0.7P
+.ENDS
+.SUBCKT NH6DJ8 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 10
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.09 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 0.2 )+URAMP(V(GG))* 0
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.02 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 33 )
+BEP  EP  0 V=(V(EM)** 1.35 )*V(RP)* 0.0000795
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)--0.2 )**1.5)* 0
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000018
+CGK  G   K  0.0000000000033
+CGA  G   A  0.0000000000014
+.ENDS
+.SUBCKT 6DJ8   P G K
+E1  2  0  VALUE={V(P,K)+30.95*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={34.56E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  3.1P
+Cgp G  P  1.4P
+Cpk P  K  0.18P
+.ENDS 6DJ8
+.SUBCKT NHSV6AS7 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 0.01
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.0058 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 0.7 )+URAMP(V(GG))* 0.035
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.0017 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 2.05 )
+BEP  EP  0 V=(V(EM)** 1.5 )*V(RP)* 0.0005
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.000000000003
+CGK  G   K  0.000000000008
+CGA  G   A  0.000000000011
+.ENDS
+.SUBCKT 12AT7A  P G K
+E1  2  0  VALUE={V(P,K)+63.19*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={6.717E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  2.2P
+Cgp G  P  1.5P
+Cpk P  K  0.5P
+.ENDS
+.SUBCKT ECC81A 1 2 3
+X1 1 2 3 12AT7A
+.ENDS
+.SUBCKT 12AU7A P G K
+E1  2  0  VALUE={V(P,K)+18.28*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={10.88E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  1.6P
+Cgp G  P  1.5P
+Cpk P  K  0.5P
+.ENDS 12AU7A
+.SUBCKT ECC82A 1 2 3
+X1 1 2 3 12AU7A
+.ENDS
+.SUBCKT EC90A 1 2 3
+X1 1 2 3 12AU7A
+.ENDS
+.SUBCKT 6C4A 1 2 3
+X1 1 2 3 12AU7A
+.ENDS
+.SUBCKT 12DW7A 1 2 3
+X1 1 2 3 12AU7A
+.ENDS
+.SUBCKT 12AX7A P G K
+E1  2  0  VALUE={45+V(P,K)+95.43*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={1.147E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  1.6P
+Cgp G  P  1.7P
+Cpk P  K  0.46P
+.ENDS 12AX7A
+.SUBCKT 6EU7A 1 2 3
+X1 1 2 3 12AX7A
+.ENDS
+.SUBCKT 7025A 1 2 3
+X1 1 2 3 12AX7A
+.ENDS
+.SUBCKT 6681A 1 2 3
+X1 1 2 3 12AX7A
+.ENDS
+.SUBCKT NH2A3 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 0.003
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.0082 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 0.423522 )+URAMP(V(GG))* 0.005
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.0015 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 4.2 )
+BEP  EP  0 V=(V(EM)** 1.55 )*V(RP)* 0.0000868
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0.0001
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000055
+CGK  G   K  0.0000000000075
+CGA  G   A  0.0000000000165
+.ENDS
+.SUBCKT WE300B P G K
+E1  2  0  VALUE={V(P,K)+3.87*V(G,K)}
+R1  2  0  1.0K
+Gp  P  K  VALUE={119.5E-6*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+Cgk G  K  9.0P
+Cgp G  P  15P
+Cpk P  K  4.3P
+.ENDS
+.SUBCKT STC4300B 1 2 3
+X1 1 2 3 WE300B
+.ENDS
+.SUBCKT 6BM8P A S G K
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/15)}
+Egs     gs      0       VALUE={LIMIT{V(S,K)/7+V(G,K)*1.3+V(A,K)/700,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.24)}
+Ecath   cc      0       VALUE={V(gs2)*V(at)}
+Ga      A       K       VALUE={3.45E-3*V(cc)}
+Escrn   sc      0       VALUE={V(gs2)*(1.1-V(at))}
+Gs      S       K       VALUE={3.7E-3*V(sc)*LIMIT{V(S,K),0,10}/10}
+Cg1     G       K       9.6p
+Cak     A       K       9.3p
+Cg1a    G       A       0.35p
+.ENDS
+.SUBCKT ECL82P 1 2 3 4
+X1 1 2 3 4 6BM8P
+.ENDS
+.SUBCKT EL34D A S G K
+Eat	at	0	VALUE={0.636*ATAN(V(A,K)/23)}
+Egs	gs	0	VALUE={LIMIT(V(S,K)/9.3+V(G,K)*0.95,0,1E6)}
+Egs2	gs2	0	VALUE={PWRS(V(gs),1.5)}
+Ecath  	cc    	0 	VALUE={V(gs2)*V(at)}
+Ga     	A     	K     	VALUE={1.86E-3*V(cc)}
+Escrn	sc	0	VALUE={V(gs2)*(1.1-V(at))}
+Gs     	S     	K	VALUE={1.518E-3*V(sc)*LIMIT(V(S,K),0,10)/10}
+Gg	G	K	VALUE={PWR(LIMIT(V(G,K)+1,0,1E6),1.5)*50E-6}
+Cg1	G	K	15.4p
+Cak	A	K	8.4p
+Cg1a	G	A	1.1p
+.ENDS
+.Subckt 6CA7D 1 2 3 4
+X1 1 2 3 4 EL34D
+.Ends
+.SUBCKT  6L6G P S G K
+Esp 2  0  VALUE={V(P,K)+15.15*V(S,K)+134.6*V(G,K)}
+E1  3  2  VALUE={7.731E-7*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+E2  3  4  VALUE={7.731E-7*PWR(15.15*V(S,K),1.5)*V(P,K)/60}
+E3  5  4  VALUE={(1-V(4,2)/ABS(V(4,2)+0.001))/2}
+R1  5  0  1.0K
+Gk  S  K  VALUE={V(3,2)}
+Gp  P  S  VALUE={0.94*(V(3,4)*(1-V(5,4))+V(3,2)*V(5,4))}
+Cgk G  K  5P
+Cgs G  S  5P
+Cgp G  P  0.6P
+Cpk P  K  6.5P
+.ENDS
+.SUBCKT 6L6 A S G K
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/5)}
+Eme     me      0       VALUE={PWR(LIMIT{V(A,K),0,2000},1.5)/1750}
+Emu     mu      0       VALUE={PWRS(V(G,K),1-(LIMIT{-V(G,K),30,9999}-30)/2000)}
+Egs     gs      0       VALUE={LIMIT{V(A,K)/2.5+V(S,K)*15.15+V(mu)*134,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.5)*0.8E-6}
+Ecath   cc      0       VALUE={LIMIT{V(gs2)*V(at),0,V(me)}}
+Ga      A       K       VALUE={V(cc)}
+Escrn   sc      0       VALUE={0.76*V(gs2)*(1.1-V(at))}
+Gs1      S       K       VALUE={V(sc)*LIMIT{V(S,K),0,10}/10}
+Gg      G       K       VALUE={PWR(LIMIT{V(G,K)+1,0,1E6},1.5)*(1.25-V(at))*650E-6}
+Cg1     G       K       5.0p
+Cgs     G       S       5.0p
+Cak     A       K       6.5p
+Cg1a    G       A       0.6p
+.ENDS
+.subckt Tetrode A S G K params: MU=46.13 EX=1.350 KG1=730 KG2=720 KP=149.94 KVB=8.0 VCT=0.00 RGI=100 CCG=5.2p cpg=0.0025p CCP=3.4p
+RE1   E1 0  1MEG
+Ee1   E1 0  Value={(V(S,K)/kP) * log(1+exp(kP * (1/Mu+V(G,K)/V(S,K))))}
+GIP   A  K  Value={(PWR(V(E1),EX)+PWRS(V(E1),EX))/KG1*ATAN(V(A,K)/KVB)}
+GIG2  S  K  Value={(EXP(EX*(LOG((V(S,K)/MU)+V(G,K)))))/KG2}
+R1    G  5  {rgi}
+D3    5  K  DX
+RZ    5  0  1G
+CM1   G  K  {ccg}
+CM2   A  G  {cpg}
+CM3   A  K  {ccp}
+RF1   A  0  1G
+RF2   S  0  1G
+RF3   G  0  1G
+RF4   K  0  1G
+.MODEL DX D(Ron=1 Roff=1G Vfwd=.75)
+.ends
+.subckt EF89 A S G K
+XV1 A S G K Tetrode params: MU=30.52 EX=1.350 KG1=1110 KG2=460 KP=39.49 KVB=23.6 VCT=0.00 RGI=100 CCG=5.5p cpg=0.002p CCP=5.1p
+.ends
+.subckt ECF80p A S G K
+XV1 A S G K Tetrode params: MU=46.13 EX=1.350 KG1=730 KG2=720 KP=149.94 KVB=8.0 VCT=0.00 RGI=100 CCG=5.2p cpg=0.0025p CCP=3.4p
+.ends
+.subckt ECF82p A S G K
+XV1 A S G K Tetrode params: MU=37.97 EX=1.350 KG1=823 KG2=674 KP=90.97 KVB=20.1 VCT=0.00 RGI=100 CCG=5.0p cpg=0.007p CCP=3.5p
+.ends
+.subckt ECF83p A S G K
+XV1 A S G K Tetrode params: MU=12.24 EX=1.350 KG1=2401.0 KG2=1740 KP=27.36 KVB=23.5 VCT=0.00 RGI=100 CCG=4.1p cpg=0.025p CCP=4.1p
+.ends
+.SUBCKT 6BQ5D A S G K
+Eat	at	0	VALUE={0.636*ATAN(V(A,K)/15)}
+Egs	gs	0	VALUE={LIMIT(V(S,K)/19+V(G,K)+V(A,K)/1400,0,1E6)}
+Egs2	gs2	0	VALUE={PWRS(V(gs),1.5)}
+Ecath  	cc    	0 	VALUE={V(gs2)*V(at)}
+Ga     	A     	K     	VALUE={3.2E-3*V(cc)}
+Escrn	sc	0	VALUE={V(gs2)*(1.1-V(at))}
+Gs     	S     	K	VALUE={2.0E-3*V(sc)*LIMIT(V(S,K),0,10)/10}
+Gg	G	K	VALUE={PWR(LIMIT(V(G,K)+1,0,1E6),1.5)*50E-6}
+Cg1	G	K	10.8p
+Cak	A	K	6.5p
+Cg1a	G	A	0.5p
+.ENDS
+.SUBCKT EL84D 1 2 3 4
+X1 1 2 3 4 6BQ5D
+.ENDS
+.SUBCKT 6KG6 A S G K
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/20)}
+Eme     me      0       VALUE={PWR(LIMIT{V(A,K),0,10000},1.5)/17}
+Emu     mu      0       VALUE={PWRS(V(G,K),1-(LIMIT{-V(G,K),5,9999}-5)/1150)}
+Egs     gs      0       VALUE={LIMIT{V(S,K)/19+V(mu)/4.3+V(A,K)/800,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.5)}
+Ecath   cc      0       VALUE={LIMIT{V(gs2)*V(at),0,V(me)}}
+Elim    el      0       VALUE={LIMIT{V(gs2)*V(at)-V(cc),0,99999}}
+Ga      A       K       VALUE={6E-2*V(cc)}
+Escrn   sc      0       VALUE={V(gs2)*(1.1-V(at))+1.2*V(el)}
+Gs      S       K       VALUE={1.2E-2*V(sc)*LIMIT{V(S,K),0,10}/10}
+Gg      G       K       VALUE={PWR(LIMIT{V(G,K)+1,0,1E6},1.5)*50E-6}
+Cg1     G       K       37p
+Cak     A       K       18.5p
+Cg1a    G       A       2.5p
+.ENDS
+.Subckt 40KG6 1 2 3 4
+X1 1 2 3 4 6KG6
+.ENDS
+.Subckt EL509 1 2 3 4
+X1 1 2 3 4 6KG6
+.ENDS
+.Subckt PL509 1 2 3 4
+X1 1 2 3 4 6KG6
+.ENDS
+.SUBCKT 6V6 A S G K
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/10)}
+Eme     me      0       VALUE={PWR(LIMIT{V(A,K),0,2000},1.5)/1300}
+Egs     gs      0       VALUE={LIMIT{V(A,K)/600+V(S,K)/14+V(G,K)*0.65,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.5)*1.45E-3}
+Ecath   cc      0       VALUE={LIMIT{V(gs2)*V(at),0,V(me)}}
+Ga      A       K       VALUE={V(cc)}
+Escrn   sc      0       VALUE={0.7*V(gs2)*(1.1-V(at))}
+Gs      S       K       VALUE={V(sc)*LIMIT{V(S,K),0,10}/10}
+Gg      G       K       VALUE={PWR(LIMIT{V(G,K)+1,0,1E6},1.5)*(1.25-V(at))*650E-6}
+Cg1     G       K       7.5p
+Cak     A       K       9p
+Cg1a    G       A       0.7p
+.ENDS
+.SUBCKT 6V6GTA P S G K
+Esp 2  0  VALUE={V(P,K)+13.49*V(S,K)+130.4*V(G,K)}
+E1  3  2  VALUE={5.521E-7*(PWR(V(2),1.5)+PWRS(V(2),1.5))/2}
+E2  3  4  VALUE={5.521E-7*PWR(13.49*V(S,K),1.5)*V(P,K)/25}
+E3  5  4  VALUE={(1-V(4,2)/ABS(V(4,2)+0.001))/2}
+R1  5  0  1.0K
+Gk  S  K  VALUE={V(3,2)}
+Gp  P  S  VALUE={0.92*(V(3,4)*(1-V(5,4))+V(3,2)*V(5,4))}
+Cgk G  K  4.5P
+Cgs G  S  4.5P
+Cgp G  P  0.7P
+Cpk P  K  7.5P
+.ENDS 6V6GTA
+.SUBCKT 6AQ5A 1 2 3 4
+X1 1 2 3 4 6V6GTA
+.ENDS 6AQ5A
+.SUBCKT EL90 1 2 3 4
+X1 1 2 3 4 6V6GTA
+.ENDS EL90
+.SUBCKT SV83 A S G K
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/15)}
+Egs     gs      0       VALUE={LIMIT{V(S,K)/19+V(G,K)*1.2+V(A,K)/1400,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.5)*1.6}
+Ecath   cc      0       VALUE={V(gs2)*V(at)}
+Ga      A       K       VALUE={LIMIT{3.5E-3*V(cc),0,9999}}
+Escrn   sc      0       VALUE={V(gs2)*(1.1-V(at))}
+Gs      S       K       VALUE={2.0E-3*V(sc)*LIMIT{V(S,K),0,10}/10}
+Gg      G       K       VALUE={PWR(LIMIT{V(G,K)+1,0,1E6},1.5)*50E-6}
+Cg1     G       K       13.5p
+Cak     A       K       7.0p
+Cg1a    G       A       0.07p
+.ENDS
+.SUBCKT 6146 A S G K
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/10)}
+Eme     me      0       VALUE={LIMIT{V(A,K),0,10000}/130}
+Emu     mu      0       VALUE={PWRS(V(G,K),1-(LIMIT{-V(G,K),30,9999}-30)/2000)}
+Egs     gs      0       VALUE={LIMIT{V(A,K)/10+V(S,K)*4.5+V(mu)*19,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.5)*16E-6}
+Ecath   cc      0       VALUE={LIMIT{V(gs2)*V(at),0,V(me)}}
+Esd     sd      0       VALUE={LIMIT{V(gs2)*V(at)-V(me),0,99999}}
+Ga      A       K       VALUE={V(cc)}
+Escrn   sc      0       VALUE={2.5E-4*PWRS(V(S,K),1.5)*V(gs2)*(1.1-V(at))+V(sd)}
+Gs      S       K       VALUE={V(sc)}
+Gg      G       K       VALUE={PWR(LIMIT{V(G,K)+1,0,1E6},1.5)*(1.25-V(at))*870E-6}
+Cg1     G       K       13.0p
+Cak     A       K       8.5p
+Cg1a    G       A       0.24p
+.ENDS
+.SUBCKT EF86 A S G K
+Emu     mu      0       VALUE={LIMIT{V(G,K),-3,999}+LIMIT{V(G,K)+3,-999,0}*0.714}
+Eat     at      0       VALUE={0.636*ATAN(V(A,K)/15)}
+Egs     gs      0       VALUE={LIMIT{V(S,K)/27.5+V(mu)*1.32+1,0,1E6}}
+Egs2    gs2     0       VALUE={PWRS(V(gs),1.5)}
+Ecath   cc      0       VALUE={V(gs2)*V(at)}
+Ga      A       K       VALUE={5.83E-4*V(cc)}
+Escrn   sc      0       VALUE={V(gs2)*(1.1-V(at))}
+Gs      S       K       VALUE={0.5E-3*V(sc)}
+Cg1     G       K       3.8p
+Cak     A       K       5.3p
+Cg1a    G       A       0.05p
+.ENDS
+.SUBCKT 12AX7_KG 1 2 3 PARAMS: MU=100 EX=1.4 KG1=1060 KP=600 KVB=300 RGI=2000 CCG=2.3P  CGP=2.4P CCP=.9P
+E1 7 0 VALUE= {V(1,3)/KP*LOG(1+EXP(KP*(1/MU+V(2,3)/SQRT(KVB+V(1,3)*V(1,3)))))}
+RE1 7 0 1G
+G1 1 3 VALUE={(PWR(V(7),EX)+PWRS(V(7),EX))/KG1}
+RCP 1 3 1G
+C1 2 3 {CCG}
+C2 2 1 {CGP}
+C3 1 3 {CCP}
+E2 77 0 VALUE={LOG(1+EXP(V(2,3)))-0.5}
+GP  2  3  VALUE={5E-4*(PWR(V(77,0),1.5)+PWRS(V(77,0),1.5))/2}
+.ENDS

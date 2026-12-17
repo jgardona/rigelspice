@@ -1,0 +1,268 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/IR.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*SRC=10BQ015;10BQ015;Diodes;Schottky;1A 15V
+* ----
+
+.SUBCKT HFA04TB60 11 16
+rs 11 12 1e-05
+vdsense 13 1 0
+b9 12 13 v=3.00478*i(vdsense)/(1e+10*v(3)+0.00300478)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=1.65377e-07 n=1.58818 eg=1.3 xti=2.97811)
+h2 2 0 vqe 3.12424e-08
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=1.17871e+08*v(3)
+b4 4 0 v=v(6)-8.58632e+07*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=8.58632e+07*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=1.55692e-18)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=4.87923e-11 vj=0.460323 m=0.410407)
+.ends hfa04tb60
+.SUBCKT HFA08PB120 11 16
+rs 11 12 1e-05
+vdsense 13 1 0
+b9 12 13 v=11.5081*i(vdsense)/(1e+10*v(3)+0.0115081)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=4.03143e-09 n=1.19012 eg=0.6 xti=4)
+h2 2 0 vqe 6.52185e-08
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=3.7752e+07*v(3)
+b4 4 0 v=v(6)-2.2419e+07*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=2.2419e+07*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=1.10766e-17)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=1.59932e-10 vj=0.4 m=0.425526)
+.ends hfa08pb120
+.SUBCKT HFA08TB60M 11 16
+rs 11 12 0.0548705
+vdsense 13 1 0
+b9 12 13 v=4.76278*i(vdsense)/(1e+10*v(3)+0.00476278)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=0.0001 n=1.54731 eg=0.6 xti=0.5)
+h2 2 0 vqe 3.53024e-08
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=8.24967e+07*v(3)
+b4 4 0 v=v(6)-5.41701e+07*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=5.41701e+07*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=5.76714e-17)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=1.3717e-10 vj=0.4 m=0.41996)
+.ends hfa08tb60
+.SUBCKT HFA15TB60M 11 16
+rs 11 12 1e-05
+vdsense 13 1 0
+b9 12 13 v=6.18986*i(vdsense)/(1e+10*v(3)+0.00618986)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=4.20947e-10 n=0.871082 eg=1.3 xti=4)
+h2 2 0 vqe 3.60187e-08
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=6.94444e+07*v(3)
+b4 4 0 v=v(6)-4.16811e+07*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=4.16811e+07*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=9.27255e-16)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=2.14404e-10 vj=1.45904 m=0.440128)
+.ends hfa15tb60
+.SUBCKT HFA16PB120 11 16
+rs 11 12 1e-05
+vdsense 13 1 0
+b9 12 13 v=20.72*i(vdsense)/(1e+10*v(3)+0.02072)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=1.81291e-07 n=1.24837 eg=1.29999 xti=0.686554)
+h2 2 0 vqe 8.06642e-08
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=2.48488e+07*v(3)
+b4 4 0 v=v(6)-1.24517e+07*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=1.24517e+07*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=1e-15)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=4.09078e-10 vj=0.4 m=0.430275)
+.ends hfa16pb120
+.SUBCKT HFA25TB60 11 16
+rs 11 12 0.0118374
+vdsense 13 1 0
+b9 12 13 v=7.69079*i(vdsense)/(1e+10*v(3)+0.00769079)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=0.0001 n=1.88655 eg=0.6 xti=0.5)
+h2 2 0 vqe 4.14718e-08
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=5.76594e+07*v(3)
+b4 4 0 v=v(6)-3.35466e+07*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=3.35466e+07*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=1.1884e-21)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=1.16911e-09 vj=0.4 m=0.494936)
+.ends hfa25tb60
+.SUBCKT HFA320NJ40C 11 16
+rs 11 12 0.00165
+vdsense 13 1 0
+b9 12 13 v=0.248401*i(vdsense)/(1e+10*v(3)+0.000248401)
+r9 12 13 1e12
+b1 1 16 i=v(7)+v(8)
+rdc2 2 0 1e12
+e2 22 0 1 16 0.5
+vqe 22 23 0
+dqe 23 0 dqemod
+.model dqemod d (is=7.80537e-06 n=1.20853 eg=0.6 xti=0.5)
+h2 2 0 vqe 2.28405e-07
+c3 3 0 100u
+rdc3 3 0 1e12
+d3 0 3 dqmod
+.model dqmod d
+vsense 4 5
+f3 3 0 vsense 1
+rdc6 6 0 1e12
+b6 6 0 v=1.04302e+09*v(3)
+b4 4 0 v=v(6)-1.03864e+09*v(2)
+r5 5 0 10K
+rdc7 7 0 1e12
+b7 7 0 v=1.03864e+09*(v(2)-v(3))
+rdc8 8 0 1e12
+e8 88 0 1 16 1
+vie 88 89 0
+die 89 0 diomod
+.model diomod d (is=9.82699e-21)
+h8 8 0 vie 1
+dcj 12 16 dmod
+.model dmod d(is=1e-25 n=10 cjo=5.22093e-09 vj=0.708752 m=0.482762)
+.ends hfa320nj40c
+.MODEL 10BQ015 d IS=1.66692e-05 RS=0.0549971 N=1.0339 EG=0.6 XTI=0.5 BV=15 IBV=0.001 CJO=4.70891e-10 VJ=1.5 M=0.699718 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 10BQ040 d IS=2.13126e-05 RS=0.123203 N=1.53952 EG=0.600841 XTI=3.78803 BV=40 IBV=0.0001 CJO=1.53747e-10 VJ=1.5 M=0.476132 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 10TQ045 d IS=9.81804e-08 RS=0.00739225 N=0.993075 EG=0.6 XTI=0.5 BV=45 IBV=0.0001 CJO=1.42434e-09 VJ=1.5 M=0.479175 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 12CTQ045 d IS=5.30534e-09 RS=0.014271 N=0.891364 EG=0.6 XTI=0.5 BV=45 IBV=0.0001 CJO=7.11199e-10 VJ=1.5 M=0.484798 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 12TQ045 d IS=1.61329e-12 RS=0.01 N=0.5 EG=0.600004 XTI=0.5 BV=45 IBV=0.0001 CJO=1.59319e-09 VJ=1.5 M=0.52241 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 15CLQ100 d IS=6.44968e-05 RS=0.014091 N=2 EG=0.996757 XTI=0.5 BV=100 IBV=0.005 CJO=1.38463e-09 VJ=0.4 M=0.466344 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 18TQ045 d IS=1.97424e-13 RS=0.00628392 N=0.530234 EG=0.6 XTI=0.05 BV=45 IBV=0.0001 CJO=8.24939e-09 VJ=1.5 M=0.462568 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 20CLQ045 d IS=5.55194e-10 RS=0.01 N=0.736126 EG=0.6 XTI=0.5 BV=45 IBV=0.005 CJO=2.42073e-09 VJ=0.470122 M=0.477502 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 20ETS12 d IS=8.28224e-09 RS=0.00791517 N=1.61051 EG=1.12793 XTI=0.5 BV=1000 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 20ETS12AVG d IS=3.14987e-10 RS=0.01 N=1.37516 EG=1.06967 XTI=4 BV=1200 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 20ETS12A3S d IS=2.797e-10 RS=0.0113232 N=1.38813 EG=1.07556 XTI=4 BV=1200 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 32CTQ030 d IS=2.21746e-11 RS=0.01 N=0.5 EG=0.6 XTI=2.38672 BV=30 IBV=0.00175 CJO=2.11811e-09 VJ=1.5 M=0.499425 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 32CTQ030H d IS=1e-15 RS=0.01 N=0.5 EG=1.07785 XTI=4 BV=30 IBV=0.00175 CJO=2.11811e-09 VJ=1.5 M=0.499425 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 40EPS08 d IS=1e-15 RS=0.00426912 N=0.926332 EG=0.6 XTI=0.5 BV=800 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 40EPS12 d IS=1e-15 RS=0.00426912 N=0.926332 EG=0.6 XTI=0.5 BV=1200 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 40EPS16 d IS=1e-15 RS=0.00426912 N=0.926332 EG=0.6 XTI=0.5 BV=1600 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 5EQ100 d IS=8.77154e-05 RS=0.0202145 N=2 EG=0.815312 XTI=3.9995 BV=100 IBV=0.005 CJO=1.06148e-09 VJ=0.79108 M=0.475554 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 6TQ045 d IS=1.1357e-08 RS=0.0148614 N=0.895316 EG=1.3 XTI=4 BV=45 IBV=0.0001 CJO=7.53573e-10 VJ=1.5 M=0.502931 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 8EQ045 d IS=1.8026e-05 RS=0.0138308 N=1.50131 EG=0.689509 XTI=4 BV=45 IBV=0.005 CJO=1.98488e-09 VJ=0.711167 M=0.477336 FC=0.5 TT=0 KF=0 AF=1
+.MODEL 8EWS08 d IS=1.04304e-07 RS=0.0103888 N=2 EG=1.28885 XTI=3.00461 BV=800 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 8EWS10 d IS=1.17378e-07 RS=0.0104837 N=2 EG=1.29966 XTI=3.06473 BV=1000 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL 8EWS12 d IS=1e-07 RS=0.0115955 N=1.9747 EG=0.6 XTI=0.5 BV=1200 IBV=0.0001 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1
+.MODEL DCAP D IS=1e-32 N=50 CJO=4.39251e-09 VJ=0.4 M=0.9 FC=0.5
+.MODEL DL D IS=1e-10 N=0.4
+.MODEL irKD235 d IS=7.75629e-16 RS=0.46044 N=1.09796 EG=1.23653 XTI=3.30648 BV=2200 IBV=0.05 CJO=1e-11 VJ=0.7 M=0.5 FC=0.5 TT=1e-09 KF=0 AF=1

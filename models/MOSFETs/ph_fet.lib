@@ -1,0 +1,14 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ph_fet.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*PHILIPS SEMICONDUCTORS        Version: 1.0
+*Filename: BF410A.PRM        Date: sep 1992
+*
+* ----
+
+.MODEL BSS83_PH NMOS ( LEVEL=3 W=1E-3 L=1E-6 VTO=2 VMAX=1E6 RS=3 RD=3 CJ=0.001396 MJ=0.3936 THETA=1E-6 ETA=0.009307 KAPPA=2.226 )

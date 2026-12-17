@@ -1,0 +1,28 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM2679xx.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Source File: lm2679fixblk.asc,lm2679adjblk.asc
+* Developer: ETech (eetech00@yahoo.com)
+* Created: Jul 03 2016
+* Revision: NA
+*
+* This LM2679 spice behavioural model was tested
+* with LTSpice. Temperature is not modelled.
+*
+* Texas Instruments
+* LM2679 SIMPLE SWITCHER Power Converter 260KHz 5A Step-Down Voltage Regulator
+*
+* LM2679-3.3
+* ----
+
+.subckt cbootblk cb in psin
+JFET1 in cb cb JREG1MA
+D1 psIn cb DZEN
+.MODEL DZEN D(RS=8.4831 BV=9.8303 CJO=233.41P TT=50N M=.33 VJ=.75 IS=1E-11 N=1.27 IBV=20mA)
+.MODEL JREG1MA NJF (VTO=-1.35 BETA=.67m LAMBDA=1.0m RD=49 RS=125 IS=1.56F PB=1 FC=.5 CGS=5P CGD=3.8P)
+.ends cbootblk

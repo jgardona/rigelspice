@@ -1,0 +1,105 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/WE-MCRI.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**************************************************
+* Manufacturer:       Wurth Elektronik
+* Kinds:     Molded Coupled Inductor
+* Matchcode:          WE-MCRI
+* Library Type:       Ltspice
+* Version:        rev18a
+* Created/modified by:    Fredo
+* Date and Time   :       10/15/2018
+* Team:           eiSos EDA Service
+* Contact:        libraries@we-online.com
+**************************************************
+* ----
+
+.subckt  1090_7448990010_1u  1  2  3  4  PARAMS: Cww=76p Rp1=2131 Cp1=18.45p Lp1=1.112u Rp2=2113 Cp2=19.055p Lp2=1.076u RDC1=0.007 RDC2=0.007 K=0.9
+C_C1  2  1    {Cww/2}
+R_R50  2  1  5000g
+C_C2  3  4    {Cww/2}
+C_C5  3  2    {Cp1}
+R_R1  3  N05454    {RDC1}
+R_R2  3  2    {Rp1}
+L_L1  N05454  2    {Lp1}
+L_L2  N05750  1    {Lp2}
+C_C6  4  1    {Cp2}
+R_R3  4  1    {Rp2}
+R_R4  4  N05750    {RDC2}
+Kn_K1  L_L1  L_L2      {K}
+.ends
+.subckt  1090_7448990100_10u  1  2  3  4  PARAMS: Cww=178p Rp1=7321 Cp1=28.172p Lp1=10.072u Rp2=7421 Cp2=28.127p Lp2=10.088u RDC1=0.064 RDC2=0.064 K=0.986154146165801
+C_C1  2  1    {Cww/2}
+R_R50  2  1  5000g
+C_C2  3  4    {Cww/2}
+C_C5  3  2    {Cp1}
+R_R1  3  N05454    {RDC1}
+R_R2  3  2    {Rp1}
+L_L1  N05454  2    {Lp1}
+L_L2  N05750  1    {Lp2}
+C_C6  4  1    {Cp2}
+R_R3  4  1    {Rp2}
+R_R4  4  N05750    {RDC2}
+Kn_K1  L_L1  L_L2      {K}
+.ends
+.subckt  1090_7448990150_15u  1  2  3  4  PARAMS: Cww=199p Rp1=8298 Cp1=26.456p Lp1=15.755u Rp2=8175 Cp2=26.386p Lp2=15.757u RDC1=0.075 RDC2=0.075 K=0.990252493054171
+C_C1  2  1    {Cww/2}
+R_R50  2  1  5000g
+C_C2  3  4    {Cww/2}
+C_C5  3  2    {Cp1}
+R_R1  3  N05454    {RDC1}
+R_R2  3  2    {Rp1}
+L_L1  N05454  2    {Lp1}
+L_L2  N05750  1    {Lp2}
+C_C6  4  1    {Cp2}
+R_R3  4  1    {Rp2}
+R_R4  4  N05750    {RDC2}
+Kn_K1  L_L1  L_L2      {K}
+.ends
+.subckt  1090_7448990220_22u  1  2  3  4  PARAMS: Cww=226p Rp1=9865 Cp1=24.449p Lp1=20.839u Rp2=10350 Cp2=24.482p Lp2=20.811u RDC1=0.099 RDC2=0.099 K=0.99304398877208
+C_C1  2  1    {Cww/2}
+R_R50  2  1  5000g
+C_C2  3  4    {Cww/2}
+C_C5  3  2    {Cp1}
+R_R1  3  N05454    {RDC1}
+R_R2  3  2    {Rp1}
+L_L1  N05454  2    {Lp1}
+L_L2  N05750  1    {Lp2}
+C_C6  4  1    {Cp2}
+R_R3  4  1    {Rp2}
+R_R4  4  N05750    {RDC2}
+Kn_K1  L_L1  L_L2      {K}
+.ends
+.subckt  1090_7448990330_33u  1  2  3  4  PARAMS: Cww=345p Rp1=11110 Cp1=29.2p Lp1=32.34u Rp2=11322 Cp2=29.225p Lp2=32.429u RDC1=0.129 RDC2=0.129 K=0.994530496812898
+C_C1  2  1    {Cww/2}
+R_R50  2  1  5000g
+C_C2  3  4    {Cww/2}
+C_C5  3  2    {Cp1}
+R_R1  3  N05454    {RDC1}
+R_R2  3  2    {Rp1}
+L_L1  N05454  2    {Lp1}
+L_L2  N05750  1    {Lp2}
+C_C6  4  1    {Cp2}
+R_R3  4  1    {Rp2}
+R_R4  4  N05750    {RDC2}
+Kn_K1  L_L1  L_L2      {K}
+.ends
+.subckt  1090_7448990470_47u  1  2  3  4  PARAMS: Cww=363p Rp1=26460 Cp1=26.452p Lp1=44.153u Rp2=28240 Cp2=29.49p Lp2=44.089u RDC1=0.222 RDC2=0.222 K=0.996162850909386
+C_C1  2  1    {Cww/2}
+R_R50  2  1  5000g
+C_C2  3  4    {Cww/2}
+C_C5  3  2    {Cp1}
+R_R1  3  N05454    {RDC1}
+R_R2  3  2    {Rp1}
+L_L1  N05454  2    {Lp1}
+L_L2  N05750  1    {Lp2}
+C_C6  4  1    {Cp2}
+R_R3  4  1    {Rp2}
+R_R4  4  N05750    {RDC2}
+Kn_K1  L_L1  L_L2      {K}
+.ends

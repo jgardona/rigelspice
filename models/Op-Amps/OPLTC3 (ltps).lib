@@ -1,0 +1,450 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/OPLTC3.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*         (C) COPYRIGHT LINEAR TECHNOLOGY CORPORATION 1998
+*                       All rights reserved.
+*
+*   Linear Technology Corporation hereby grants the users of this
+* macromodel a non-exclusive, nontransferrable license to use this
+*            macromodel under the following conditions:
+*
+* The user agrees that this macromodel is licensed from Linear
+* Technology and agrees that the macromodel may be used, loaned,
+* given away or included in other model libraries as long as this
+* notice and the model in its entirety and unchanged is included.
+* No right to make derivative works or modifications to the
+* macromodel is granted hereby.  All such rights are reserved.
+*
+* This model is provided as is.  Linear Technology makes no
+* warranty, either expressed or implied about the suitability or
+* fitness of this model for any particular purpose.  In no event
+* will Linear Technology be liable for special, collateral,
+* incidental or consequential damages in connection with or arising
+* out of the use of this macromodel.  It should be remembered that
+* models are a simplification of the actual circuit.
+*
+* Linear Technology reserves the right to change these macromodels
+* without prior notice.  Contact Linear Technology at 1630 McCarthy
+* Blvd., Milpitas, CA, 95035-7417 or telephone (408) 432-1900 for
+* datasheets on the actual amplifiers or the latest macromodels.
+* Also check our website at:
+*
+*      www.linear-tech.com
+*
+* LT and LTC are registered trademarks of Linear Technology Corporation
+***************
+* OPLTC3.LIB 1/28/98
+* RELEASE 3.2 (website only)
+* A library of Linear Technology SPICE subcircuit definitions
+*
+* This library of macromodels is being supplied to LTC users as an
+* aid to circuit designs.  While the models reflect reasonably
+* close similarity to corresponding devices in performance terms,
+* their use is not suggested as a replacement for breadboarding.
+* Simulation should be used as a forerunner or a supplement to
+* traditional lab testing.
+*
+* Users should very carefully note the following factors regarding
+* these models: Model performance in general will reflect typical
+* baseline specs for a given device, and certain aspects of per-
+* formance may not be modeled fully.  While reasonable care has
+* been taken in their preparation, we cannot be responsible for
+* correct application on any and all computer systems. Model users
+* are hereby notified that these models are supplied "as is", with
+* no direct or implied responsibility on the part of LTC for their
+* operation within a customer circuit or system.  Further, Linear
+* Technology Corporation reserves the right to change these models
+* without prior notice.
+*
+* In all cases, the current data sheet information for a given real
+* device is your final design guideline, and is the only actual
+* performance guarantee.  For further technical information, refer
+* to individual device data sheets.  Your feedback and suggestions
+* on these models is appreciated!
+*
+* Linear Technology Corporation
+* 1630 McCarthy Blvd.
+* Milpitas, CA   95035-7417
+* voice: (408) 432-1900
+* fax:   (408) 434-0507
+*
+* Model updates are immediately posted to our website at:
+*
+* www.linear-tech.com
+*
+* This file contains the following models:
+*
+* Name       connections
+*
+* LT1056A    3 2 7 4 6
+* LT1077A    3 2 7 4 6
+* LT1101A    1 2 3 4 5 6 7 8
+* LT1102     1   2   3   4   5   6   7   8
+* LT1102A    1   2   3   4   5   6   7   8
+* LT1124     3 2 7 4 6
+* LT1125     3 2 7 4 6
+* LT1126     3 2 7 4 6
+* LT1127     3 2 7 4 6
+* LT1169     3 2 7 4 6
+* LT1206     3 2 7 4 6 8
+* LT1207     3 2 7 4 6 8
+* LT1210     3 2 7 4 6 8
+* LT1251     1 2 3 4 5 6 7 8 9 10 11 12 13 14
+* LT1256     1 2 3 4 5 6 7 8 9 10 11 12 13 14
+* LT1259     3 2 7 4 6
+* LT1328     IN FILTER FSW GND DATA VCC MODE VBIAS
+* LT1351     3 2 7 4 6
+* LT1352     3 2 7 4 6
+* LT1353     3 2 7 4 6
+* LT1354     3 2 7 4 6
+* LT1355     3 2 7 4 6
+* LT1356     3 2 7 4 6
+* LT1357     3 2 7 4 6
+* LT1358     3 2 7 4 6
+* LT1359     3 2 7 4 6
+* LT1360     3 2 7 4 6
+* LT1361     3 2 7 4 6
+* LT1362     3 2 7 4 6
+* LT1363     3 2 7 4 6
+* LT1364     3 2 7 4 6
+* LT1365     3 2 7 4 6
+* LT1366     3 2 7 4 6
+* LT1367     3 2 7 4 6
+* LT1413     1 2 3 4 5
+* LT1413A    1 2 3 4 5
+* LT1490     1   2   3   4   5
+* LT1491     3 2 7 4 6
+* LT1497     3 2 7 4 6
+* LT1498     3 2 7 4 6
+* LT1499     3 2 7 4 6
+* LT2078     3 2 7 4 6
+* LT2078A    3 2 7 4 6
+* LT2079     3 2 7 4 6
+* LT2079A    3 2 7 4 6
+* LT2178     3 2 7 4 6
+* LT2178A    3 2 7 4 6
+* LT2179     3 2 7 4 6
+* LT2179A    3 2 7 4 6
+* LTC1047    3 2 7 4 6
+* LTC1051A   3 2 7 4 6
+* LTC1100    1   2   3   4   5   6   7   8
+* LTC1100A   1 2 3 4 5 6 7 8
+* LTC1151    3 2 7 4 6
+*******************
+* Macromodel connections:
+*
+* The LTC model library has one basic connection type.
+* Almost all of the op amp models use a conventional 8-pin, single op amp
+* pinout.  This means the connection node numbers match the pin numbers
+* on an actual "standard" 8-pin, single op amp package:
+*
+* CONNECTIONS:     +  -  V+ V- O
+*.SUBCKT LT1078A   3  2  7  4  6
+*
+* Even if the op amp is a dual, quad, or has a non-"standard" pinout
+* or package, it still uses this node order and numbering system to denote
+* the five pins/nodes essential to any op amp.
+*
+* Some amplifiers have compensation pins, and nodes 1 and 8 are used for
+* this purpose. Compensation nodes are listed after the first 5 connections:
+*
+* CONNECTIONS:     +  -  V+ V- O  CA CB
+*.SUBCKT LM101A    3  2  7  4  6  1  8
+* USE C=30 PF IN MAIN CIRCUIT (CA TO CB).
+*
+* A few devices have other features, such as the reference on the LM10C. For
+* this model nodes 1 and 8 match the pins:  1=ref out, 8=ref feedback. In
+* other cases node numbers 1 and 8 may not match the physical pinout
+* of the actual device, but are still used by the subcircuit to designate
+* connections to the extra features.  There are several cases where, to avoid
+* confusion, nodes connecting to the extra features carry the pin name,
+* instead of the pin number.
+*
+* The 1006, 1013, 1014, and 1490 node connections are in the + - V+ V- O
+* order, but the nodes are named 1-2-3-4-5.
+*
+* Several devices have unusual features or functions and do not follow the
+* 3-2-7-4-6 connection convention.  For these special cases the node
+* connections are explained at the beginning of the model.  Examples include:
+*
+* LT1251 video fader
+* LT1256 video fader
+* LT1228 OTA/CFA
+* LT1100 instrumentation amplifier
+* LT1101 instrumentation amplifier
+* LT1102 instrumentation amplifier
+*
+* The whole purpose for following the 3-2-7-4-6 convention is to simplify
+* swapping models within a circuit file, making it easy to compare the
+* response of various amplifiers.  It is important to note that when a
+* model is called within a circuit file, you are allowed to name the nodes
+* as you see fit; only the ORDER and QUANTITY of the connections is
+* important.
+***********
+*SRC=LT1056A;LT1056A;Opamps;LT-"LTxxx";
+*SYM=LTOPAMP
+* ----
+
+.SUBCKT LT1206     3 2 7 4 6 8
+Q2A 4 3 10 QPI
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11A 7 QPI 0.55
+Q6A 13 11A 7 QPI
+RBC 11 11A 60
+Q7A 4 9 12 QPI
+Q8A 12 12 13 QPI
+Q9A 7  13 14 QNI
+Q10A 4 9 14  QPI
+Q11A 7 15 16 QNI 24
+RSCA 16 6 1.2
+RBA 14 15 50
+IBA 7 10 DC 750U
+ROA 7 10 73K
+DIA 10 7 DCC 2
+Q2B 7 3 110 QNI
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111B 4 QNI 0.55
+Q6B 113 111B 4 QNI
+RBD 111 111B 60
+Q7B 7 9 112 QNI
+Q8B 112 112 113 QNI
+Q9B 4 113 114 QPI
+Q10B 7 9 114  QNI
+Q11B 4 115 116 QPI 24
+RSCB 6 116  1.2
+RBB 114 115 50
+IBB 110 4 DC 750U
+ROB 110 4 73K
+DIB 4 110 DCC 2
+CM1 7 11 70PF
+CM2 111 4 70PF
+CM3 9 0 2PF
+CM4 9 18 8PF
+RIB 7 11 75K
+RC 2 200 10
+R9 9 0 250K
+R10 18 8 500
+R11 8 17 100
+D1 9 6 DCC
+D2 6 9 DCC
+D3 9 7 DCC 1.4
+D4 4 9 DCC 1.4
+EC 17 0 9 0 1
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN BF=150 TF=400P
+.MODEL QPI PNP BF=150 TF=400P
+.ENDS LT1206
+.SUBCKT LT1207     3 2 7 4 6 8
+X_LT1207 3 2 7 4 6 8 LT1206
+.ENDS LT1207
+.SUBCKT LT1210     3 2 7 4 6 8
+Q2A 4 3A 10 QPI
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11A 7 QPI 0.55
+Q6A 13 11A 7 QPI
+RBC 11 11A 60
+Q7A 4 9 12 QPI
+Q8A 12 12 13 QPI
+Q9A 7  13 14 QNI  2
+Q10A 4 9 14  QPI  2
+Q11A 7 15 16 QNI 48
+RSCA 16 6A .3
+RBA 14 15 12
+IBA 7 10 DC 750U
+ROA 7 10 73K
+DIA 10 7 DCC 2
+Q2B 7 3A 110 QNI
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111B 4 QNI 0.55
+Q6B 113 111B 4 QNI
+RBD 111 111B 60
+Q7B 7 9 112 QNI
+Q8B 112 112 113 QNI
+Q9B 4 113 114 QPI 2
+Q10B 7 9 114  QNI 2
+Q11B 4 115 116 QPI 48
+RSCB 6A 116  .3
+RBB 114 115 12
+IBB 110 4 DC 750U
+ROB 110 4 73K
+DIB 4 110 DCC 2
+CM1 7 11 100PF
+CM2 111 4 100PF
+CM3 9 0 2PF
+CM4 9 18 8PF
+RIB 7 11 75K
+RC 2 200 10
+R9 9 0 250K
+R10 18 8 500
+R11 8 17 100
+D1 9 6A DCC
+D2 6A 9 DCC
+D3 9 7 DCC 1.4
+D4 4 9 DCC 1.4
+EC 17 0 9 0 1
+LINP  3 3A 5N
+LOUT  6A 6 5N
+KIO LINP LOUT .7
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN BF=150 TF=400P
+.MODEL QPI PNP BF=150 TF=400P
+.ENDS LT1210
+.SUBCKT LT1259     3 2 7 4 6
+Q2A 4 3 10 QPI 0.5
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11 7 QPI
+Q6A 12 11 7 QPI 2
+Q7A 4 9 12 QPI
+Q8A 7 12 13 QNI 10
+RSCA 13 6 12
+IBA 7 10 DC 50UA
+RBA 7 10 73K
+DIA 10 7 DCC 2.0
+Q2B 7 3 110 QNI 0.5
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111 4 QNI
+Q6B 112 111 4 QNI 2
+Q7B 7 9 112 QNI
+Q8B 4 112 113 QPI 10
+RS 6 113 12
+IBB 110 4 DC 50UA
+RBB 110 4 73K
+DIB 4 110 DCC 2.0
+CM1 7 11 1PF
+CM2 111 4 1PF
+RIB 7 11 75K
+RC 2 200 75
+R9 9 0 250K
+D1 9 6 DC
+D2 6 9 DC
+D3 9 7 DCC .55
+D4 4 9 DCC .55
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN TF=225PS
+.MODEL QPI PNP TF=225PS
+.ENDS LT1259
+.SUBCKT LT1328     IN FILTER FSW GND DATA VCC MODE VBIAS
+GPREAMP 0 VPG NVB IN 7.7E-3
+QC1 VPG VPG VC1 NPN
+VC1 VC1 GND DC 4
+QC2 VC2 VC2 VPG NPN
+VC2 VC2 GND DC 1
+RPREG VPG 0 200K
+CPREG VPG 0 10PF
+EPREAMP PREOUT1 0 VPG 0 1
+RFB IN PREOUT1 50K
+RBPRE PREOUT1 RB 1K
+REPRE IN RE 25
+QPRE VCC RB RE NPN 10X
+QDPRE IN IN PREOUT1 NPN
+VBIAS  NVB 0 DC 1.4V
+GAC 0 FILTER PREOUT1 NVB 16.7E-6
+EAC NAC 0 FILTER 0 1
+RFILTER FILTER 0 10MEG
+QC3 FILTER FILTER VC3 NPN
+VC3 VC3 GND DC 4
+QC4 VC4 VC4 FILTER NPN
+VC4 VC4 GND DC 1
+RIN IN NAC 2K
+VT VP1 PREOUT1 DC .7V
+RVP VP1 VP 10K
+QP VCC VP   NEP   NPN
+QB VCC PRE  VBIAS NPN
+RBQB PRE VP      2K
+RTH  NEP PREOUT  500
+IP PREOUT GND DC 10U
+IB VBIAS  GND DC 10U
+GCOMP 0 NCOMP VBIAS PREOUT 2
+QC5  NCOMP NCOMP VC5   NPN
+VC5 VC5 GND DC 4.3V
+QC6  VC6 VC6 NCOMP NPN
+VC6 VC6 GND DC .7V
+QC7  NCT   NCT   NCOMP NPN
+QC8  NCT   NCT   NCO   NPN
+QC9  NCOMP NCOMP NCB   NPN
+QC10 NCO   NCO   NCB   NPN
+ICT VCC NCT DC 400UA
+ICB NCB GND DC 2MA
+CCOMP NCO 0 10PF
+QC11 NCO  NCO  VC11 NPN
+VC11 VC11 GND DC 3.6
+QC12 VC12 VC12 NCO  NPN
+VC12 VC12 GND DC 1.2
+VECOMP DATA 0 PULSE 0 1 200N
+RF MODE NSW 10K
+QF1 NSW NSW NSWE NPN
+RF2 NSWE NSWB 5K
+QF2 FSW NSWB GND NPN 50X
+ICC VCC 0 DC 1.6mA
+IEE 0 GND DC -8.2mA
+.MODEL NPN NPN (BF=200 IS=1E-16 NF=1 NE=1.5 NC=2)
+.ENDS LT1328
+.SUBCKT LT1497     3 2 7 4 6
+Q1A  4   33   10  QP
+Q2A  4   33   110 QP
+Q3A  11  10   22  QN 0.45X
+Q4A  11  11   14  QP
+RBC  11  11A      300
+Q5A  9   11A  16  QP
+Q6A  12  11A  17  QP 2X
+Q7A  4   9    12  QP 2X
+Q8A  15  18   13  QN 21X
+RBA  12  18       150
+RSCA 13  6        2.4
+IBA  7   10       370U
+ROA  7   10       80K
+DIA  10  7        DCC 3X
+Q1B  7   33   110 QN
+Q2B  7   33   10  QN
+Q3B  111 110  22  QP 0.55X
+Q4B  111 111  114 QN
+RBD  111 111B     300
+Q5B  9   111B 116 QN
+Q6B  112 111B 117 QN 2X
+Q7B  7   9    112 QN 2X
+Q8B  115 118  113 QP 21X
+RBB  112 118      150
+RSCB 6   113      2.4
+IBB  110 4        370U
+ROB  110 4        80K
+DIB  4   110      DCC 3X
+RIP  3   33       .01
+RIM  2   22       15
+RIB  7   11       120K
+R4A  14  15       400
+R5A  16  15       400
+R6A  17  7        200
+RBSA 7   15       6
+R4B  114 115      400
+R5B  116 115      400
+R6B  117 4        200
+RBSB 4   115      6
+R9A  7   9        1200K
+R9B  9   4        1200K
+C9   9   4        3PF
+D1   9   6        DCC
+D2   6   9        DCC
+D3   9   7        DCC 2X
+D4   4   9        DCC 2X
+CMA  7   11       4PF
+CMB  111 4        4PF
+IB   7   4        600UA
+.MODEL DCC D CJO=3PF VJ=0.57 M=0.36
+.MODEL QN NPN BF=150 TF=400P
+.MODEL QP PNP BF=150 TF=400P
+.ENDS LT1497

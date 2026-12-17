@@ -1,0 +1,36 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/HEF4000.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* HEF4000.lib
+* Transistor output in the model.
+*
+* Developer Bordodynov Alexander
+*
+* M - number of parallel gates
+*
+* HEF4000B
+* HEF4000B_INV
+* HEF4069UB
+* HEF4001B
+* HEF4071B
+* HEF4011B
+* HEF4081B
+* HEF4030B
+* HEF4070B
+* HEF4049B
+* HEF4050B
+* HEF40106B
+* HEF4093B
+* HEF4013B
+* ----
+
+.subckt currcross Vdd Vss in m1=1
+R1 in vss 1T
+B1 Vdd Vss i=a*(V(in,vss)>vt)*(V(in,vss)<(V(vdd,vss)-vt))*(-abs(v(in,vss)-V(vdd,vss)/2)+V(vdd,vss)/2-vt)**2
+.param Vt=1.5 a=0.11m*m1
+.ends

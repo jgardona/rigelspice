@@ -1,0 +1,112 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/njf_subthres.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.subckt njf_subthres D G S beta=0.0378643 vto=-0.37 lambda=4.783719m is=3.55773e-14 n=1 rd=10.6565 rs=6.8790487 cgd=3.99e-11 cgs=4.06518e-11 pb=0.981382 mj=0.794653 fc=0.5 kf=5e-18 af=1 isr=1.5p nr=2 Ksubthres=200m
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends njf_subthres
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.subckt LSK170A _x D G S  Ksubthres=200m BETA=0.0378643 VTO=-0.4025156 LAMBDA=4.783719m IS=3.55773E-14 N=1 RD=10.6565 RS=6.8790487 CGD=3.99E-11 CGS=4.06518E-11 PB=0.981382 MJ=0.794653 FC=0.5 KF=5e-18 AF=1 isr=1p nr=2 Alpha=1u Vk=100
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends
+.subckt LSK170B_x D G S  Ksubthres=200m BETA=0.0350699 VTO=-0.5375582 LAMBDA=4.951m IS=2.76212E-14 N=1 RD=7.82168 RS=6.9525888 CGD=4.36E-11 CGS=4.36E-11 PB=1.2 MJ=0.8892205 FC=0.5 KF=5e-18 AF=1 isr=1p nr=2 Alpha=1u Vk=100
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends
+.subckt LSK170C_x D G S  Ksubthres=200m BETA=0.0278541 VTO=-0.800434 LAMBDA=0.0122435 IS=2.45217E-14 N=1 RD=12 RS=5.8 CGD=4.22E-11 CGS=4.23E-11 PB=0.9265487 MJ=0.6098477 FC=0.5 KF=4e-18 AF=1 isr=1p nr=2 Alpha=1u Vk=100
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends
+.subckt LSK389A _x D G S  Ksubthres=200m BETA=0.0378643 VTO=-0.4025156 LAMBDA=4.783719m IS=3.55773E-14 N=1 RD=10.6565 RS=6.8790487 CGD=3.99E-11 CGS=4.06518E-11 PB=0.981382 MJ=0.794653 FC=0.5 KF=5e-18 AF=1 isr=1p nr=2 Alpha=1u Vk=100
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends
+.subckt LSK389B_x D G S  Ksubthres=200m BETA=0.0350699 VTO=-0.5375582 LAMBDA=4.951m IS=2.76212E-14 N=1 RD=7.82168 RS=6.9525888 CGD=4.36E-11 CGS=4.36E-11 PB=1.2 MJ=0.8892205 FC=0.5 KF=5e-18 AF=1 isr=1p nr=2 Alpha=1u Vk=100
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends
+.subckt LSK389C_x D G S  Ksubthres=200m BETA=0.0278541 VTO=-0.800434 LAMBDA=0.0122435 IS=2.45217E-14 N=1 RD=12 RS=5.8 CGD=4.22E-11 CGS=4.23E-11 PB=0.9265487 MJ=0.6098477 FC=0.5 KF=4e-18 AF=1 isr=1p nr=2 Alpha=1u Vk=100
+M1 N002 G N004 N004 Msub
+M2 N003 G N001 N001 Msub
+D1 N001 N002 Di
+D2 N004 N003 Di
+Ri N004 S {Rs}
+Rd D N001 {Rd}
+D3 G N001 DpnD
+D4 G N004 DpnS
+.model Msub VDMOS Rb=999T is=0.1f n=1000 Vto={vto}  lambda={ lambda}  KP={2*beta}  kf={kf*2.3e-11} Af={af} Ksubthres={Ksubthres} noiseless
+.model Di d vfwd=0 ron=100u Roff=999T Epsilon=0m
+.model Dpnd d is={is/2} n={n} cjo={cgd} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.model Dpns d is={is/2} n={n} cjo={cgs} mj={mj} fc={fc} isr={isr/2} nr={nr} VJ={PB}
+.ends

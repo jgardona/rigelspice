@@ -1,0 +1,23 @@
+* 555 astable of the manual page kicad-models.md (feature 036, research R9).
+* The LM555 definition is included as ext.inc by the test, copied as the SPICE library device does.
+VCC vcc 0 9
+RA vcc dis 1k
+RB dis thr 10k
+C1 thr 0 100n
+C2 ctl 0 10n
+* pins: 1 GND, 2 TRIG, 3 OUT, 4 RESET, 5 CTRL, 6 THR, 7 DIS, 8 VCC
+X1 0 thr out vcc ctl thr dis vcc LM555
+RL out 0 1k
+.tran 1u 12m 0 1u
+.control
+run
+meas tran t1 WHEN v(out)=4.5 RISE=3
+meas tran t2 WHEN v(out)=4.5 RISE=4
+meas tran tf WHEN v(out)=4.5 FALL=4
+meas tran vhi MAX v(out) from=5m to=12m
+let freq = 1/(t2-t1)
+let duty = (tf-t1)/(t2-t1)
+print freq
+print duty
+.endc
+.end

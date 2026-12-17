@@ -1,0 +1,25 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Maths.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Basic Maths behavioural macro functions - Tony Casey 2008
+* ----
+
+.subckt sum 1 2 3
+B1 3 0 V={Gain}*(V(1)+V(2))
+.param Gain=1
+.ends sum
+.subckt diff 1 2 3
+B1 3 0 V={Gain}*(V(1)-V(2))
+.param Gain=1
+.ends diff
+.subckt mult 1 2 3
+B1 3 0 V=V(1)*V(2)
+.ends mult
+.subckt div 1 2 3
+B1 3 0 V=V(1)/V(2)
+.ends div

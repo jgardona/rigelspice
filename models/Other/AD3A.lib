@@ -1,0 +1,663 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/AD3A.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*SRC=AD9630;AD9630;Buffers;Analog Devices;Amplifier
+*SYM=ADBUFF
+* AD9630 SPICE Macro-Model                    1/91, Rev. A
+*                                             BT / IED
+*
+***
+*** WRITTEN BY BILL TOLLEY       ***
+*** ANALOG DEVICES, IED DIVISION ***
+*** GREENSBORO, NORTH CAROLINA   ***
+***                              ***
+*** PATENT PENDING               ***
+***                              ***
+*** FOR APPLICATIONS ASSITANCE:  ***
+*** CALL (919) 668-9511 AND ASK  ***
+*** FOR MARKETING APPLICATIONS   ***
+***
+*
+* ----
+
+.SUBCKT AD9630 1 14 100 110
+C1 100 7 5.0E-12
+C2 5 110 5.0E-12
+C3 2 0 2.4E-12
+C4 3 0 2.7E-12
+C5 8 0 2.4E-12
+C6 6 0 2.7E-12
+F1 100 7 V1 1
+F2 5 110 V2 1
+F3 1 110 V3 1
+GM1 4  5    POLY(1)  2 6    -0.027    0.020
+GM2 7 10    POLY(1)  3 8    -0.027   -0.020
+I1 100 2 1.5E-3
+I2 3 110 1.5E-3
+I3 100 8 1.5E-3
+I4 6 110 1.5E-3
+I5 100 7 2E-3
+I6 5 110 2E-3
+I7 100 17 1.5E-3
+I8 18 110 1.5E-3
+Q1 110 1 2 100 QPA
+Q2 100 1 3 110 QNA
+Q3 100 14 6 110 QNA
+Q4 110 14 8 100 QPA
+Q5 7 7 11 110 QNA
+Q6 5 5 12 100 QPB
+Q7 100 7 13 110 QNB 8
+Q8 110 5 15 100 QPB 8
+Q9 110 16 17 100 QPA
+Q10 100 16 18 110 QNA
+R1 100 2 45E3
+R2 3 110 161E3
+R3 110 7 53E3
+R4 5 110 17E3
+R5 13 14 6
+R6 14 15 6
+R7 11 12 24
+R8 100 8 45E3
+R9 6 110 161E3
+R10 100 17 45E3
+R11 18 110 45E3
+V1 100 4 0
+V2 10 110 0
+V3 16 110 DC 5
+.MODEL QNA NPN  RB=35, IRB=0, RBM=8, RC=20, RE=0.56, IS=4E-16, EG=1.2, XTI=2, XTB=2.4, BF=220, IKF=15E-3, VAF=66, ISE=3E-15, NE=1.7, BR=4, IKR=1E6, VAR=3, ISC=4.8E-20, NC=1.7, TF=24E-12, TR=4.4N, CJE=4.3E-13, VJE=1.11, MJE=0.5, CJC=3.4E-13, VJC=0.642 XCJC=0.18,  CJS=4.9E-13, VJS=0.5, MJS=0.32, ITF=65E-3, VTF=10, XTF=15
+.MODEL QNB NPN  RB=6, IRB=0, RBM=1.33, RC=3.1, RE=0.09, IS=24E-16, EG=1.21, XTI=2, XTB=2.4, BF=220, IKF=90E-3, VAF=66, ISE=18E-15, NE=1.7, BR=4, IKR=1E6, VAR=3, ISC=29E-20, NC=1.7, TF=22E-12, TR=7.3N, CJE=1.8E-12, VJE=1.11, MJE=0.5, CJC=1.59E-12, VJC=0.62, MJC=0.34, XCJC=0.23, CJS=1.28E-12, VJS=0.5, MJS=0.32, ITF=200E-3, VTF=10, XTF=15
+.MODEL QPA PNP  RB=36, IRB=0, RBM=13, RC=14, RE=0.3, IS=2.4E-16, EG=1.21, XTI=1.5, XTB=2.1, BF=115, IKF=30E-3, VAF=30, ISE=12E-15, NE=1.6, BR=4, IKR=1E6, VAR=1.4, ISC=5E-18, NC=1.6, TF=41E-12, TR=5.3N, CJE=2.4E-13, VJE=0.89, MJE=0.49, CJC=5.37E-13, VJC=0.53, MJC=0.19, XCJC=0.17, CJS=1.11E-12, VJS=0.6, MJS=0.35, ITF=150E-3, VTF=10, XTF=5
+.MODEL QPB PNP  RB=29, IRB=0, RBM=10, RC=13, RE=0.24, IS=3.03E-16, EG=1.21, XTI=1.5, XTB=2.1, BF=115, IKF=38E-3, VAF=30, ISE=15E-15, NE=1.56, BR=4, IKR=1E6, VAR=1.4, ISC=6E-18, NC=1.63, TF=39E-12, TR=5.45N, CJE=3.9E-13, VJE=0.89, MJE=0.49, CJC=6.41E-13, VJC=0.53, MJC=0.19, XCJC=0.18, CJS=1E-12, VJS=0.6, MJS=0.35, ITF=150E-3, VTF=10, XTF=5
+.MODEL QPC PNP  RB=4.76, IRB=0, RBM=1.71, RC=2.84, RE=0.04, IS=18.15E-16, EG=1.21, XTI=1.5, XTB=2.1, BF=115, IKF=225E-3, VAF=30, ISE=92E-15, NE=1.56, BR=4, IKR=1E6, VAR=1.4, ISC=3.74E-17, NC=1.63, TF=31E-12, TR=7.6N, CJE=1.8E-12, VJE=0.89, MJE=0.49, CJC=3E-12, VJC=0.53, MJC=0.19, XCJC=0.23, CJS=4.52E-12, VJS=0.6, MJS=0.35, ITF=200E-3, VTF=10, XTF=4
+.ENDS
+.SUBCKT MAT-04 1 2 3 4 5 6 7 8 9 10 12 13 14
+Q1   1  2  3   NMAT
+Q2   7  6  5   NMAT
+Q3   8  9  10  NMAT
+Q4   14 13 12  NMAT
+D1   3  2      DMAT1
+D2   5  6      DMAT1
+D3   10 9      DMAT1
+D4   12 13     DMAT1
+D5   4  3      DMAT1
+D6   4  5      DMAT1
+D7   4 10      DMAT1
+D8   4 12      DMAT1
+D9   4  1      DMAT2
+D10  4  7      DMAT2
+D11  4  8      DMAT2
+D12  4  14     DMAT2
+.MODEL    DMAT1  D(IS=2E-16 RS=20)
+.MODEL    DMAT2  D(IS=5E-15 VJ=0.6 CJO=25E-12)
+.MODEL    NMAT NPN(BF=500 IS=3E-13 VAF=150 BR=0.5 VAR=7 RB=26 RC=16 RE=0.4 CJE=41E-12 VJE=0.7 MJE=0.4 TF=0.3E-9 TR=5E-9 CJC=17E-12 VJC=0.55 MJC=0.5 CJS=0 IKF=0.150 PTF=25)
+.ENDS
+.SUBCKT REF01   2  4  5  6
+I1     4  10   1.22889E-6
+R1     10  4   1000E3  RMOD
+.MODEL RMOD R TC1=3E-6
+G1     4  10   2  4  73.9E-12
+F1     4  10   VS  61.5E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   1.3
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.38E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.2602E3
+R8     19  4   2E3
+R9     19  5   50E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS
+.SUBCKT REF01A  2  4  5  6
+I1     4  10   537.719E-9
+R1     10  4   2.284E6 RMOD
+.MODEL RMOD R TC1=8.5E-6
+G1     4  10   2  4  54.0E-12
+F1     4  10   VS  43.2E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   2.0
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.78E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.2114E3
+R8     19  4   2E3
+R9     19  5   52.97E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS
+.SUBCKT REF01C  2  4  5  6
+I1     4  10   386.887E-9
+R1     10  4   3.172E6 RMOD
+.MODEL RMOD R TC1=65E-6
+G1     4  10   2  4  58.74E-12
+F1     4  10   VS  58.74E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   2.0
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.98E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.0976E3
+R8     19  4   2E3
+R9     19  5   46.87E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS
+.SUBCKT REF01E  2  4  5  6
+I1     4  10   537.719E-9
+R1     10  4   2.284E6 RMOD
+.MODEL RMOD R TC1=8.5E-6
+G1     4  10   2  4  54.0E-12
+F1     4  10   VS  43.2E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   2.0
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.78E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.2114E3
+R8     19  4   2E3
+R9     19  5   52.97E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS
+.SUBCKT REF01H  2  4  5  6
+I1     4  10   537.717E-9
+R1     10  4   2.284E6 RMOD
+.MODEL RMOD R TC1=25E-6
+G1     4  10   2  4  54.10E-12
+F1     4  10   VS  54.1E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   2.0
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.78E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.1789E3
+R8     19  4   2E3
+R9     19  5   49.83E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS
+.SUBCKT REF02   2  4  5  6
+I1     4  10   1.22889E-6
+R1     10  4   1000E3 RMOD
+.MODEL RMOD R TC1=3E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  61.5E-9
+E1     20  4   2  4  73.8
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.3
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.385E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.13008E3
+R8     19  4   2E3
+R9     19  5   25E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF02A  2  4  5  6
+I1     4  10   5.3398E-7
+R1     10  4   2300E6 RMOD
+.MODEL RMOD R TC1=8.5E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  53.45E-9
+E1     20  4   2  4  53.45
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.785E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.1057E3
+R8     19  4   2E3
+R9     19  5   44.5E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF02C  2  4  5  6
+I1     4  10   3.6095E-7
+R1     10  4   3400E3 RMOD
+.MODEL RMOD R TC1=65E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  54.6E-9
+E1     20  4   2  4  54.6
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.985E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.0488E3
+R8     19  4   2E3
+R9     19  5   56.0E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF02D  2  4  5  6
+I1     4  10   3.5959E-7
+R1     10  4   3400E3 RMOD
+.MODEL RMOD R TC1=250E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  144.7E-9
+E1     20  4   2  4  144.7
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   1.385E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   5.9675E3
+R8     19  4   2E3
+R9     19  5   76.1E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF02E  2  4  5  6
+I1     4  10   5.3398E-7
+R1     10  4   2300E3 RMOD
+.MODEL RMOD R TC1=8.5E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  53.45E-9
+E1     20  4   2  4  53.45
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.785E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.1057E3
+R8     19  4   2E3
+R9     19  5   44.5E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF02H  2  4  5  6
+I1     4  10   5.3398E-7
+R1     10  4   2300E3 RMOD
+.MODEL RMOD R TC1=25E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  53.48E-9
+E1     20  4   2  4  53.48
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.785E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.0894E3
+R8     19  4   2E3
+R9     19  5   44.5E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF05   2  4  5  6
+I1     4  10   1.22889E-6
+R1     10  4   1000E3 RMOD
+.MODEL RMOD R TC1=3E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  61.5E-9
+E1     20  4   2  4  73.8
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.3
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.385E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.13008E3
+R8     19  4   2E3
+R9     19  5   25E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF05A  2  4  5  6
+I1     4  10   5.3398E-7
+R1     10  4   2300E3 RMOD
+.MODEL RMOD R TC1=8.5E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  53.45E-9
+E1     20  4   2  4  53.45
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.785E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.1057E3
+R8     19  4   2E3
+R9     19  5   44.5E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF05B  2  4  5  6
+I1     4  10   5.3398E-7
+R1     10  4   2300E3 RMOD
+.MODEL RMOD R TC1=25E-6
+G1     4  10   21  4  1E-6
+F1     4  10   VS  53.48E-9
+E1     20  4   2  4  53.48
+R11    20 21   1E6
+R12    21  4   1
+C4     20 21   27E-8
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.6E-10
+D1     11 12   DX
+V1     2  12   1.9
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   2.4E-13
+ISY    2   4   0.785E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   6.0894E3
+R8     19  4   2E3
+R9     19  5   44.5E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   19
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-18)
+.ENDS
+.SUBCKT REF10A  2  4  5  6
+I1     4  10   537.719E-9
+R1     10  4   2.284E6 RMOD
+.MODEL RMOD R TC1=8.5E-6
+G1     4  10   2  4  54.0E-12
+F1     4  10   VS  43.2E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   2.0
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.78E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.2114E3
+R8     19  4   2E3
+R9     19  5   52.97E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS
+.SUBCKT REF10B  2  4  5  6
+I1     4  10   537.717E-9
+R1     10  4   2.284E6 RMOD
+.MODEL RMOD R TC1=25E-6
+G1     4  10   2  4  54.10E-12
+F1     4  10   VS  54.1E-9
+G2     4  11   10  19  2E-3
+R2     4  11   150E6
+C1     4  11   2.1E-10
+D1     11 12   DX
+V1     2  12   2.0
+G3     4  13   11  0  1E-6
+R3     4  13   1E6
+C2     4  13   1.2E-13
+ISY    2   4   0.78E-3
+FSY    2   4   V1  -1
+G4     4  14   13  0  25E-6
+R4     4  14   40E3
+R7     17 19   14.1789E3
+R8     19  4   2E3
+R9     19  5   49.83E3
+R10    5   4   1E12
+Q1     16 14   17   QN
+VS     18 17   DC 0
+L1     18  6   1E-7
+Q2     15  2   16  QN
+R6     2  16   21
+R5     2  15   18E3
+C3     2  15   1E-6
+G5     14  4   2  15  1
+.MODEL  QN  NPN(IS=1E-15  BF=1000)
+.MODEL  DX  D(IS=1E-15)
+.ENDS

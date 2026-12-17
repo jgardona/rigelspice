@@ -1,0 +1,90 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ECL2.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*Motorola ECL SPICE Models
+*Date:5/4/94
+**********
+*       ECLinPS I/O Modelling Kit - Netlist Schematics         *
+*                                                              *
+*     The purpose of this document is to provide the netlists  *
+* for the various schematics supplied in the ECLinPS I/O SPICE *
+* Modelling Kit Application Note.  This information will save  *
+* design engineers who have no schematic capture tools         *
+* at their disposal the task of producing the SPICE netlists   *
+* for the schematics. To use these netlists it will require    *
+* a copy of the ECLinPS I/O SPICE Modelling Kit application    *
+* note.  This note is required to identify the appropriate     *
+* input and output models for a specific device as well as the *
+* appropriate package model and ESD structure.  In addition a  *
+* copy of this note will help visualize the netlists and ease  *
+* the building of the simulation circuits.  The note also      *
+* provides suggestions on simulating the various ECLinPS and   *
+* ECLinPS Lite devices.                                        *
+************
+*                   Netlist Organization                       *
+*                                                              *
+*     The netlists are organized as a group of subcircuits so  *
+* that the user can simply build a simulation netlist by       *
+* calling the appropriate subcircuit models.  In this way any  *
+* problems associated with commonality in node numbering       *
+* or component naming due to the use of multiple copies of a   *
+* schematic will be eliminated.                                *
+*     There are a group of GLOBAL nodes for the schematics,    *
+* they are as follows:                                         *
+*                                                              *
+*                VCC = Node (100)                              *
+*                VEE = Node (200)                              *
+*                VBB = Node (300)                              *
+*                VCS = Node (400)                              *
+*                                                              *
+* A detailed discussion on these nodes can be found in the     *
+* application note. Notice that the subcircuit models all      *
+* list these nodes in the external node list parameters.       *
+* This will serve to simplify building the individual netlists *
+* into interconnect simulation netlists.                       *
+***********
+*     All of the subcircuits are labeled as to what they rep-  *
+* represent (ie. typical input gate) and are cross referen-    *
+* ced to the figure numbers in the application note.  In       *
+* addition all of the subcircuits list the node numbers for    *
+* the specified inputs and outputs for the cell.  This will    *
+* ease the task of interconnecting the simulation netlist.     *
+* The component labels used in the netlists are identical to   *
+* those on the schematics in the application note.  With the   *
+* simplicity of the models this should allow the user to trace *
+* the netlists back to the schematics.                         *
+*     The output netlists all include the temperature compen-  *
+* sation network circuitry for the 100E style output buffers.  *
+* The components which make up the temperature compensation    *
+* networks  are QT1, QT2 and RTC.  For simulating 10E style    *
+* outputs these components should either be deleted or         *
+* commented out of the subcircuit netlists.                    *
+*   The user may notice that there are four terminals on       *
+* the transistor models.  The fouth terminal represents the    *
+* the connection to the substrate and is always biased to VEE. *
+*                                                              *
+**********
+*                     Subcircuit Netlists                      *
+*                                                              *
+*               Typical Input Gate (Figure 1)                  *
+*                                                              *
+* IN = Node (601) Q = Node (612) QB = Node (611)               *
+**********
+*SRC=TYPIN;TYPIN;ECL;ECLinPS;
+*SYM=TYPIN
+* ----
+
+.SUBCKT ESDLITE 95 96 100 200
+DESD1 95 100 CBVCC
+DESD2 200 95 CBSUB
+RB 95 96 185 RMOD
+.MODEL RMOD R TC1=.405M TC2=2.6U
+.ENDS
+.MODEL CBVCC D ( IS = 1.00E-15  CJO = 527fF  Vj = 0.545  M = 0.32  BV = 14.5 IBV = 0.1E-6  XTI = 5  TT = 1nS )
+.MODEL CBSUB D ( IS = 1.00E-15  CJO = 453fF  TT = 1nS )

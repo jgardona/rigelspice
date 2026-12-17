@@ -1,0 +1,54 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/TL598.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***********************************************************************************
+**** SPICE MODELING by JIM THOMPSON, http://www.analog-innovations.com/ © 2015 ****
+***********************************************************************************
+**** TI TL598 Pulse-Width-Modulation Control Circuit ****
+**** Model Derived Only with Datasheet Information - Performance?  YMMV ****
+*******************************************************************************************
+*** PIN Numbers:  1    2    3    4  5  6    7     8    9     10   11 12   13   14   15   16
+* ----
+
+.SUBCKT MOST_POS A B OUT COM PARAMS: W=0.1 D=500m
+.PARAM K={679m/W} F={D/K}
+E OUT COM VALUE {(V(A)+V(B)+V(A,B)*TANH(K*V(A,B)))/2+F*(1-TANH(K*V(A,B))*TANH(K*V(A,B)))}
+.ENDS MOST_POS
+.SUBCKT MOST_NEG A B OUT COM PARAMS: W=0.1 D=500m
+.PARAM K={679m/W} F={D/K}
+E OUT COM VALUE {(V(A)+V(B)+V(B,A)*TANH(K*V(A,B)))/2-F*(1-TANH(K*V(A,B))*TANH(K*V(A,B)))}
+.ENDS MOST_NEG
+.SUBCKT B_INPUT_INV I O VN PARAMS: TP=1ns VTH=0.5
+R_R1  P VN  1
+R_R2  P O  14
+C_C1  P VN  {1.4067*TP}
+E_E1  O VN VALUE {0.5+0.225*TANH(70*(V(P,VN)-0.5))+0.275*TANH(11*(V(P,VN)-0.5))}
+G_G1  VN P VALUE {(1-TANH(6*(V(I,VN)-VTH)))/2}
+.ENDS B_INPUT_INV
+.SUBCKT B_INPUT_BUF_HYS I O VN PARAMS: TP=1ns VTH=0.5
+R_R1  P VN  1
+R_R2  P O  1
+C_C1  P VN  {0.8604527*TP}
+E_E1  O VN VALUE {0.5+0.225*TANH(70*(V(P,VN)-0.5))+0.275*TANH(11*(V(P,VN)-0.5))}
+G_G1  VN P VALUE {(1+TANH(6*(V(I,VN)-VTH)))/2}
+.ENDS B_INPUT_BUF_HYS
+.SUBCKT B_INPUT_BUF I O VN PARAMS: TP=1ns VTH=0.5
+R_R1  P VN  1
+R_R2  P O  1G
+C_C1  P VN  {1.51*TP}
+E_E1  O VN VALUE {0.5+0.225*TANH(70*(V(P,VN)-0.5))+0.275*TANH(11*(V(P,VN)-0.5))}
+G_G1  VN P VALUE {(1+TANH(6*(V(I,VN)-VTH)))/2}
+.ENDS B_INPUT_BUF
+.SUBCKT COMP_BEH_DIG INP INN OUT VN PARAMS: TDLY=10n DELTAV=5m
+.PARAM A={2.197774/DELTAV}
+R1 INT1 0 1G
+R2 INT1 INT2 {SQRT(TDLY/0.693147)}
+C1 INT2 0 {SQRT(TDLY/0.693147)}
+E2 OUT VN VALUE {V(INT2,0)}
+E1 INT1 0 VALUE {(TANH(A*V(INP,INN))+1)/2}
+.ENDS COMP_BEH_DIG

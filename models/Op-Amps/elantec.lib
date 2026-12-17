@@ -1,0 +1,196 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/elantec.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*This library of macromodels is being supplied to users as an  aid
+*to   circuit  designs.    While  it  reflects  reasonably   close
+*similarity  to the actual device in terms of performance,  it  is
+*not  suggested  as a replacement for  breadboarding.   Simulation
+*should be used as a forerunner or a supplement to traditional lab
+*testing.
+*
+*Users  should very carefully note the following factors regarding
+*these models:
+*
+*Model performance in general will reflect typical baseline  specs
+*for a given device, and certain aspects of performance may not be
+*modeled  fully  to  keep  the model as simple  as  possible  thus
+*minimizing  computer running time.  For example,  PSRR  and  CMRR
+*effects,  parametric variation with temperature,  operation under
+*output short circuit conditions,  and input noise sources are not
+*included in the models.
+*
+*While  reasonable  care has been taken in their  preparation,  we
+*cannot  be  responsible for correct application on  any  and  all
+*computer  systems.  Model  users are hereby notified  that  these
+*models  are  supplied  "as  is",   with  no  direct  or   implied
+*responsibility on the part of Elantec,  Inc.  for their operation
+*within  a  customer circuit or  system.   Further,  Elantec  Inc.
+*reserves the right to change these models without prior notice.
+*
+*In all cases, the current data sheet information for a given real
+*device  is  your final design guideline,  and is the only  actual
+*performance guarantee.   For further technical information, refer
+*to individual device data sheets.
+*
+*The  Elantec  Engineering staff is in the  process  of  improving
+*these  models,   and  we  welcome  your  comments  and  feedback.
+*Inquiries should be made to:
+*
+*                  Applications Engineering Manager
+*                  Elantec Semiconductor, Inc.
+*                  675 Trade Zone Boulevard
+*                  Milpitas, CA 95035
+*
+*Voice Telephone:  (888) ELANTEC (356-6832), Extension 311
+*
+*FAX: (408) 945-9305
+*
+*TELEX: 910-997-0649
+*
+*ELH0002 Model
+*
+* Connections     input
+*                   |   V1+
+*                   |    |   V2+
+*                   |    |    |   V1-
+*                   |    |    |    |   V2-
+*                   |    |    |    |    |  output
+*                   |    |    |    |    |    |
+* ----
+
+.subckt EL2250_EL     3    2    7    4    6     1
+i1  7 10 250uA
+i2  7 11 250uA
+r1 10 11 4K
+q1 12  2 10 qp
+q2 13  3 11 qpa
+r2 12  4 100
+r3 13  4 100
+gm 15 4 13 12 4.6m
+r4 15 4 15Meg
+c1 15 4 0.36pF
+e1 17  4 15 4 1.0
+r6 17 25 0.4K
+c3 25  4 1pF
+r7 25 18 0.5K
+c4 18  4 1pF
+i3 20 4 1.0mA
+v1 23 4 1.0v
+q3  7 23 20 qn
+q4  7 18 19 qn
+q5  7 18 21 qn
+q6  4 20 22 qp
+q7  7 23 18 qn
+d2 18  1 da
+r8 21 6 2
+r9 22 6 2
+r10 18 21 10k
+ips 7 4 3.2mA
+.model qn  npn(is=800e-18 bf=150 tf=0.02nS)
+.model qpa pnp(is=810e-18 bf=50 tf=0.02nS)
+.model qp  pnp(is=800e-18 bf=54 tf=0.02nS)
+.model da d(tt=0nS)
+.ends
+.param rset=50e3
+.subckt EL2360_EL       3    2    7    4    6
+e1  10 0 3 0 1.0
+vis 10 9 0V
+h2   9 12 vxx 1.0
+r1   2 11 130
+l1  11  12 25nH
+iinp 3  0 0.5uA
+iinm 2  0 5uA
+r12  3  0 2Meg
+h1 13  0 vis 600
+r2 13 14 1K
+d1 14  0  dclamp
+d2  0 14  dclamp
+e2 30 0 14 0 0.00166666666
+l3 30 17 0.43uH
+c5 17 0 0.27pF
+r5 17 0 500
+g1 0 18 17 0 1.0
+rol 18 0 2Meg
+cdp 18 0 2.285pF
+q1 4 18 19 qp
+q2 7 18 20 qn
+q3 7 19 21 qn
+q4 4 20 22 qp
+r7 21 6  4
+r8 22 6  4
+ios1 7 19 2mA
+ios2 20 4 2mA
+ips 7 4 2mA
+ivos 0 23 5mA
+vxx 23  0 0V
+e4  24 0 3 0 1.0
+e5  25 0 7 0 1.0
+e6  26 0 4 0 1.0
+r9  24 23 3K
+r10 25 23 1K
+r11 26 23 1K
+.model qn npn(is=5e-15 bf=100 tf=0.1nS)
+.model qp pnp(is=5e-15 bf=100 tf=0.1nS)
+.model dclamp d(is=1e-30 ibv=0.266 bv=2.24 n=4)
+.ends
+.SUBCKT EL5220_EL	3	2	8	4	1
+M1   401  3 301 301 PIN L=0.8E-6 W=125E-6
+M2   6  7 301 301 PIN L=0.8E-6 W=125E-6
+RC1  401 4  4E3
+RC2  6 4  4E3
+C1   401  6 3E-12
+I1  8  301 100E-6
+M3  10  3 12 12 NIN L=0.8E-6 W=125E-6
+M4  11  7 12 12 NIN L=0.8E-6 W=125E-6
+RC3 10 8 4E3
+RC4 11 8 4E3
+C2  10 11 3E-12
+I2  12 4  100E-6
+EOS  7  2 POLY(3) (21,98) (73,98) (61,0) 1E-3 0 0 1
+IOS  3  2 2.5E-12
+V1  8  9 0.9
+D1   301  9 DX
+V2  14 4  0.9
+D2  14 12 DX
+ECM1 20 98 POLY(2) (1,98) (2,98) 0 .5 .5
+RCM1 20 21 79.6E3
+CCM1 20 21 100E-12
+RCM2 21 98 50
+RPS1 70  0 1E6
+RPS2 71  0 1E6
+CPS1 8 70 1E-5
+CPS2 4  71 1E-5
+EPSY 98 72 POLY(2) (70,0) (0,71) 0 1 1
+RPS3 72 73 53E3
+CPS3 72 73 500E-12
+RPS4 73 98 80
+EREF 98  0 POLY(2) (8,0) (4,0) 0 .5 .5
+GSY  8 4  POLY(1) (8,4) 20E-6 10E-7
+VN1 60 0 0
+RN1 60 0 16.45E-3
+HN  61 0 VN1 30
+RN2 61 0 1
+G2  98 30 POLY(2) (401,6) (10,11) 0 .75E-5 .75E-5
+R2  30 98 85E6
+CF  1 30 0.5E-12
+D3  30 31 DX
+D4  32 30 DX
+V3  8 31 0.6
+V4  32 4  0.6
+M5  1 46 8 8 POUT L=0.1E-6 W=2E-3
+M6  1 47 4  4  NOUT L=0.1E-6 W=2E-3
+EG1 8 48 POLY(1) (98,30) 1.06 1
+EG2 49 4  POLY(1) (30,98) 1.05 1
+RG1 48 46 3E3
+RG2 49 47 3E3
+.MODEL PIN PMOS (LEVEL=2,KP=2E-5,VTO=-0.7,LAMBDA=0.01,KF=1E-31)
+.MODEL NIN NMOS (LEVEL=2,KP=2E-5,VTO=0.7,LAMBDA=0.01,KF=1E-31)
+.MODEL POUT PMOS (LEVEL=2,KP=8E-6,VTO=-1,LAMBDA=0.067)
+.MODEL NOUT NMOS (LEVEL=2,KP=13.4E-6,VTO=1,LAMBDA=0.067)
+.MODEL DX D(IS=1E-14)
+.ENDS EL5220_EL

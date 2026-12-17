@@ -1,0 +1,24 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Igbt.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* SGR20N40L FAIRCHILD NIGBT SPICE Model Parameters
+* ================================================
+* High Input ImPedance
+* High Peak Current Capability (150A)
+* Eagy Gate Drive
+* ================================================
+* Connections: 1(Collector) 2(Gate) 3(Emitter)
+* ------------------------------------------------
+* ----
+
+.subckt SGN20N40L 1 2 3
+M1 4 2 3 Qi
+Q1 3 4 1 Qo
+.model Qi vdmos(Rg=3 Rs=1.6 Vto=1.2 Kp=22 Is=0 Cgdmax=8n Cgdmin=10p Cgs=4n Cjo=1n)
+.model Qo pnp(Is=5u Nf=2.7 Bf=150 Rb=0.5 Ikf=200 Trb1=18m Eg=.75 Xtb=-.25 Cjc=1n Cje=0.3n tf=5n)
+.ends SGN20N40L

@@ -1,0 +1,250 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/burrbn.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* IVC102M (switched integrator) MULTIPLE POLE/ZERO MACROMODEL
+*
+* Created 5-30-96 BCB
+*
+*  ------------------------------------------------------------------------
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------
+* |-------------------------------------------------------------|
+* |  This macro model is being supplied as an aid to            |
+* |  circuit designs.  While it reflects reasonably close       |
+* |  similarity to the actual device in terms of performance,   |
+* |  it is not suggested as a replacement for breadboarding.    |
+* |  Simulation should be used as a forerunner or a supplement  |
+* |  to traditional lab testing.                                |
+* |                                                             |
+* |  Neither this library nor any part may be copied without    |
+* |  the express written consent of Burr-Brown Corporation.     |
+* |                                                             |
+* |  The users should carefully note the following factors      |
+* |  regarding this model.                                      |
+* |                                                             |
+* |-------------------------------------------------------------|
+*
+* NOTES :
+*    1.  The transient time for the input to the switches (HOLD and
+*        RESET) should be programmed to 6V/usec.
+*        Complying with this requirment will give you greater
+*        success in convergence during transient analysis and
+*        a more accurate simulation of the effect of the 200nsec
+*        switching speed of the actual switching transistors in
+*        the IVC102.  This is easily implemented with the PULSE
+*        command in Spice.  If your input signal to the switches
+*        is faster than recommended above, the R-C, low-pass filter
+*        on the input of the switch will slow the signal down some-
+*        what, however not enough to comply with the data sheet stated
+*        switching speeds of 200nsec.
+*    2.  To insure proper operation, always establish the initial
+*        bias point for the transient analysis with RESET and
+*        HOLD equal to the potential at COM
+*
+*
+*                AGND
+*                |  SWIN (SWITCH IN)
+*                |  |  INM
+*                |  |  |  C1
+*                |  |  |  |  C2
+*                |  |  |  |  |  C3
+*                |  |  |  |  |  |  VM (NEGATIVE SUPPLY)
+*                |  |  |  |  |  |  |  VOUT
+*                |  |  |  |  |  |  |  |  S1 (HOLD)
+*                |  |  |  |  |  |  |  |  |  S2 (RESET)
+*                |  |  |  |  |  |  |  |  |  |  DGND
+*                |  |  |  |  |  |  |  |  |  |  |  VP (POSITIVE SUPPLY)
+*                |  |  |  |  |  |  |  |  |  |  |  |
+* ----
+
+.SUBCKT XN4LC_BB 1 2 3 SUB
+Q1 4 2 3 [SUB] N4
+RCDC 1 4 250
+RCAC 1 5 85
+CRC  4 5 1NF
+CS   1 0 0.45PF
+.MODEL N4 NPN IS=4.4FA BF=250 VA=100 IKF=14MA BR=0.1 RE=1.5 RB=200 RBM=75 IRB=22MA RC=0 CJE=2.2PF VJE=0.77 MJE=0.3 CJC=0.98PF VJC=0.64 MJC=0.425 XCJC=0.2 CCS=0 VJS=0.75 MJS=0 FC=0.9 TF=65P XTF=20 VTF=10 ITF=300MA TR=1US EG=1.20561 XTB=6M XTI=2.33 KF=0.16F
+.ENDS
+.SUBCKT XN16HC_BB 1 2 3 SUB
+Q1 4 2 3 [SUB] N16HC 1
+RCDC 1 4 62.5
+RCAC 1 5 20
+CRC 5 4 100N
+CS 1 0 0.80PF
+.MODEL N16HC NPN IS=16FA BF=250 VA=100 IKF=56MA BR=0.1 RE=187.5M RB=50 RBM=9 IRB=176MA RC=0 CJE=11.2PF VJE=0.77 MJE=0.3 CJC=2.929PF VJC=0.64 MJC=0.36 XCJC=0.2 CCS=0 VJS=0.75 MJS=0 FC=0.8 TF=150P XTF=80 VTF=50 ITF=1.6 TR=1US EG=1.20561 XTB=6M XTI=2.33  KF=0.16F
+.ENDS
+.SUBCKT XP4LC_BB 1 2 3 SUB
+Q1 4 2 3 [SUB] P4
+RCDC 1 4 300
+RCAC 1 5 100
+CRC  4 5 1NF
+CS   1 0 0.54PF
+.MODEL P4 PNP IS=4.4FA BF=100 VA=60 IKF=14MA BR=0.1 RE=3 RB=100 RBM=15 IRB=1.93MA RC=0 CJE=2PF VJE=0.77 MJE=0.3 CJC=1.6PF VJC=0.64 MJC=0.425 XCJC=0.21 CCS=0 VJS=0.75 MJS=0 FC=0.9 TF=150P XTF=20 ITF=160MA TR=1US EG=1.205612 XTB=6M XTI=2.33 KF=0.16F
+.ENDS
+.SUBCKT XP16HC_BB 1 2 3 SUB
+Q1 4 2 3 [SUB] P16HC 1
+RCDC 1 4 75
+RCAC 1 5 75
+CRC 5 4 100N
+CS 1 0 0.93PF
+.MODEL P16HC PNP IS=16FA BF=100 VA=60 IKF=40MA BR=0.1 RE=0.3 RB=25 RBM=5 IRB=68MA RC=0 CJE=9.6PF VJE=0.6 MJE=0.3 CJC=4.383PF VJC=0.64 MJC=0.3 XCJC=0.2 CCS=0 VJS=0.75 MJS=0 FC=0.95 TF=100P XTF=25 VTF=100 ITF=500MA TR=1US EG=1.20561 XTB=6M XTI=2.33 KF=0.16F
+.ENDS
+.SUBCKT DT_BB 4 5 10 12 13 111 121 131 141
+R23  23 4  40
+C10  10 0  2.0E-12
+C21  21 0  0.02E-12
+C22  22 0  0.02E-12
+C23  23 0  2E-12
+C27  27 0  14E-12
+C28  28 0  14E-12
+Q21  21  131 12 12  PII
+Q22  22  141  5  5  NI
+Q23   5  23  21 12  PII
+Q24  12  23  22  5  NI
+Q25  27  21  13  5  NI 6
+Q26  28  22  13 12  PII 6
+Q27  27  27  12 12  PIM
+Q28  28  28   5  5  NIM
+Q29  111 27  12 12  PIM
+Q30  121 28   5  5  NIM
+Q31  111 111 33  5  NI
+Q32  121 121 34 12  PII
+Q33  33  33  10  5  NI
+Q34  34  34  10 12  PII
+.ENDS
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL NIM NPN (VAF=18)
+.MODEL PIM PNP (VAF=18)
+.SUBCKT DT_BB 4 5 10 12 13 111 125 131 141
+Q21  24 131 12 12  PII
+Q22  23 141  5  5  NI
+Q23  23 23  12 12  PIJ 10
+Q24  24 24   5  5  NIJ 10
+Q25  29 23  12 12  PIJ 10
+Q26  30 24   5  5  NIJ 10
+Q27  24  4  29 12  PIJ
+Q28  23  4  30  5  NIJ
+Q29  29 29  28  5  NIJ
+Q30  30 30  28 12  PIJ
+Q31  33 29  13  5  NIJ 6
+Q32  34 30  13 12  PIJ 6
+Q33  33 33  12 12  PIJ 8
+Q34  34 34   5  5  NIJ 8
+Q35  111 33 12 12  PIJ 8
+Q36  125 34  5  5  NIJ 8
+Q37  111 37 10  5  NIJ 5
+Q38  10 38 125  5  NIJ 5
+Q39  10 37 111 12  PIJ 5
+Q40  125 38 10 12  PIJ 5
+.ENDS
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.SUBCKT DT1_BB 2 3 4 7 111 121 131 141
+R23  23 3  40
+C21  21 0  0.02E-12
+C22  22 0  0.02E-12
+C23  23 0  2E-12
+C27  27 0  14E-12
+C28  28 0  14E-12
+C35  35 0  3.1E-12
+Q21  21  131  7  7  PII
+Q22  22  141  4  4  NI
+Q23   4  23  21  7  PII
+Q24   7  23  22  4  NI
+Q25  27  21   2  4  NI 6
+Q26  28  22   2  7  PII 6
+Q27  27  27   7  7  PIM
+Q28  28  28   4  4  NIM
+Q29  111 27   7  7  PIM
+Q30  121 28   4  4  NIM
+Q31  111 111 33  4  NI
+Q32  121 121 34  7  PII
+Q33  33  33  35  4  NI
+Q34  34  34  35  7  PII
+.ENDS
+.SUBCKT DT2_BB 2 3 4 7 111 123 131 141
+C39  39 0   0.6E-12
+Q21  24 131  7  7  PII
+Q22  23 141  4  4  NI
+Q23  23 23   7  7  PIJ 10
+Q24  24 24   4  4  NIJ 10
+Q25  29 23   7  7  PIJ 10
+Q26  30 24   4  4  NIJ 10
+Q27  24  3  29  7  PIJ
+Q28  23  3  30  4  NIJ
+Q29  29 29  28  4  NIJ
+Q30  30 30  28  7  PIJ
+Q31  33 29   2  4  NIJ 6
+Q32  34 30   2  7  PIJ 6
+Q33  33 33   7  7  PIJ 10
+Q34  34 34   4  4  NIJ 10
+Q35  111 33  7  7  PIJ 10
+Q36  123 34  4  4  NIJ 10
+Q37  111 37 39  4  NIJ 5
+Q38  39 38 123  4  NIJ 5
+Q39  39 37 111  7  PIJ 5
+Q40  123 38 39  7  PIJ 5
+.ENDS
+.SUBCKT MDT_BB 2 3 4 7 8 13 14
+R23  23 3  90
+C21  21 0  0.06E-12
+C22  22 0  0.06E-12
+C23  23 0  2.00E-12
+C25  25 0  28E-12
+C26  26 0  28E-12
+Q21  21 13  7  PII 2
+Q22  22 14  4  NI 2
+Q23   4 23 21  PII
+Q24   7 23 22  NI
+Q25  25 21  2  NI 7
+Q26  26 22  2  PII 7
+Q27  25 25  7  PIJ
+Q28  26 26  4  NIJ
+Q29   8 25  7  PIJ
+Q30   8 26  4  NIJ
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL NIJ NPN (VAF=100)
+.MODEL PIJ PNP (VAF=100)
+.ENDS
+.SUBCKT MDT_BB 2 3 4 7 8 13 14
+R27 27 3 25
+R33 33 7 50
+R34 34 4 50
+R35 35 7 50
+R36 36 4 50
+C38  2 0 2.2E-12
+Q21 24 13  7 7 PII 2.8
+Q22 23 14  4 4 NI 2.8
+Q23 23 23  7 7 PIJ 18
+Q24 24 24  4 4 NIJ 18
+Q25 29 23  7 7 PIJ 18
+Q26 30 24  4 4 NIJ 18
+Q27 24 27 29 7 PIJ
+Q28 23 27 30 4 NIJ
+Q29 29 29 28 4 NIJ 6
+Q30 30 30 28 7 PIJ 6
+Q31 31 29  2 4 NIJ 18
+Q32 32 30  2 7 PIJ 18
+Q33 31 31 33 7 PIJ 18
+Q34 32 32 34 4 NIJ 18
+Q35  8 31 35 7 PIJ 18
+Q36  8 32 36 4 NIJ 18
+.MODEL NI NPN
+.MODEL PII PNP
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.ENDS

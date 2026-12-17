@@ -1,0 +1,13 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/SWeq.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.subckt SWeq 1 2 x=1 y=1 Rmin=1u Rmax=1T
+R 1 2 R=if((x==y),Rmin,Rmax)
+.ends SWeq

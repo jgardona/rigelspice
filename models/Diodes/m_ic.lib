@@ -1,0 +1,44 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/m_ic.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ------------------------------------------------------------ *
+*
+* MOTOROLA Semiconductor Product Sector
+* Semiconductor Component Group
+* MC33363 model developed by Christophe BASSO, Toulouse (FRANCE)
+* email: R38010@email.sps.mot.com
+* MICROSIM's PSpice compatible
+* Requires PSpice 6.2a or higher
+*
+* Last modified: 3/13/99
+*
+* ------------------------------------------------------------ *
+***********
+* ----
+
+.SUBCKT MBR20100_MC 1 2
+LPKG 1 3 8N
+RS 3 4 6.552M
+RB 4 5 65.52M
+RFR 3 6 1K
+CFR 6 5 10P
+MFR 4 6 5 5 BULK
+DIO 5 7 DMOD1
+VDIO 7 2
+GDIO 5 2 VALUE = { I(VDIO)*EXP(0.025*V(2,5)) }
+DCAP 5 2 DMOD2
+CPAR 5 2 23P
+.MODEL DMOD1 D(IS=2.26U N=.9 XTI=1 EG=.605 )
+.MODEL DMOD2 D(CJO=1.02N VJ=.75 M=.333)
+.MODEL BULK NMOS(VTO=.19 KP=320)
+.ENDS
+.MODEL MUR110 D BV=133.3 CJO=45P IBV=2U IS=13.5N M=.302 N=1.59 RS=25.7M TT=50.4N VJ=.75
+.MODEL MUR120 D BV=266 CJO=15.7P IBV=5U IS=1.08U M=.310 N=2.59 RS=55.5M TT=108N VJ=.75
+.MODEL MUR160 D BV=800 CJO=15.7P IBV=5U IS=1.08U M=.310 N=2.59 RS=55.5M TT=108N VJ=.75
+.MODEL DN5818 D BV=4.00E+01 CJO=1.84E-10 EG=0.69 IBV=5.00E-04 IS=1.65E-05 M=.637 N=1.34 RS=5.07E-02 TT=7.20E-11 VJ=1.95 XTI=2
+.MODEL DZENER D(RS=8.4832 BV=9.8303 CJO=233.41P TT=50N M=.33 VJ=.75 IS=1E-11 N=1.27 IBV=10MA)

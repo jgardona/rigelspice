@@ -1,0 +1,71 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Digital Logic/54actxx.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*********************************************************
+*    ADVANCED CMOS (ACT) DIGITAL LIBRARY BASED ON THE   *
+*        NATIONAL SEMICONDUCTOR FACT ADVANCED CMOS 	    *
+*			 DATA HANDBOOK		  	   	                *
+*									                    *
+*DEVELOPPED FOR INTUSOFT BY JEAN-CLAUDE MBOLI		    *
+*Phone:(33) 4 76 44 43 30	    Fax:(33) 4 76 44 43 52  *
+*e-mail:101736.631@compuserve.com				        *
+*					*				                    *
+*				February 1997			                *
+*				  	*				                    *
+*********************************************************
+**********************
+*SRC=54ACT00;54ACT00;CMOS;54ACTxx;2 input NAND gate
+*SYM=NAND2
+*54ACT00 QUAD 2-INPUT NAND GATE
+***
+* ----
+
+.subckt 54act00 in1 in2 out
+anand [in1 in2] out ls_nand
+.model ls_nand d_nand(rise_delay=5.5n fall_delay=4.8n)
+.ends
+.subckt 54act74 clrbar d clk prebar q qbar
+adff d clk prebar clrbar q qbar ls_dff
+.model ls_dff d_dff(clk_delay=1p rise_delay=6.3n fall_delay=6.8n ic=1)
+.ends
+.subckt 54act109 clk prebar clrbar j kbar q qbar
+ajk j k clk pre clr q qbar ls_jkff
+ainv1 prebar pre ls_inv
+ainv2 clrbar clr ls_inv
+ainv3 kbar k ls_inv
+.model ls_jkff d_jkff(clk_delay=1p set_delay=1p reset_delay=1p rise_delay=7.5n fall_delay=6.5n)
+.model ls_inv d_inverter
+.ends
+.subckt 54act139 a b gb y0 y1 y2 y3
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 gb en invmod
+anand0 [ab bb en] iy0 nand
+anand1 [a bb en] iy1 nand
+anand2 [ab b en] iy2 nand
+anand3 [a b en] iy3 nand
+abuf0 iy0 y0 buf
+abuf1 iy1 y1 buf
+abuf2 iy2 y2 buf
+abuf3 iy3 y3 buf
+.model inv d_inverter
+.model buf d_buffer
+.model invmod d_inverter(rise_delay=6.5n fall_delay=6.5n)
+.model nand d_nand(rise_delay=6.5n fall_delay=6n)
+.ends
+.subckt 54act174 clrb clk d1 d2 d3 d4 d5 d6 q1 q2 q3 q4 q5 q6
+adff1 d1 clk pre clrb q1 q1b ls_dff
+adff2 d2 clk pre clrb q2 q2b ls_dff
+adff3 d3 clk pre clrb q3 q3b ls_dff
+adff4 d4 clk pre clrb q4 q4b ls_dff
+adff5 d5 clk pre clrb q5 q5b ls_dff
+adff6 d6 clk pre clrb q6 q6b ls_dff
+aone pre plup
+.model ls_dff d_dff(rise_delay=7n fall_delay=7.3n)
+.model plup d_pullup
+.ends

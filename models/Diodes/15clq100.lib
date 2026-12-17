@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/15clq100.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.MODEL 15clq100 d IS=6.44968e-05 RS=0.014091 N=2 EG=0.996757 XTI=0.5 BV=100 IBV=0.005 CJO=1.38463e-09 VJ=0.4 M=0.466344 FC=0.5 TT=0 KF=0 AF=1

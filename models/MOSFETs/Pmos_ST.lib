@@ -1,0 +1,12 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Pmos_ST.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* MODELLING FOR STB80PF55T4
+* ----
+
+.MODEL MOS PMOS LEVEL = 3 VTO   = -3.683 PHI   = 0.974 IS    = 0.1P JS    = 0 THETA = 0.426 KP    = 10.642

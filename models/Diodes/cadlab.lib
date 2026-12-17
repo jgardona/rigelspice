@@ -1,0 +1,100 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/cadlab.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+          ****************************************************
+          * CAD-LAB PSpice Library collection - VER. 03.2000 *
+          ****************************************************
+*----------------------------------------------------------------------------
+                                  **********
+                                  * DIODES *
+                                  **********
+*
+* A list from school's catalog *
+********************************
+* LEGEND:
+*          (+) A PSpice library available
+*          (-) A PSpice library not available
+*
+* (+) 1N914     Diode (silicon)
+* (-) 1N34      Diode (germanium)
+* (+) 1N4002    1 Amp rectifier diode (1N4001/2/3/4/5/6/7/8)
+*
+** ZENER DIODES   1 W
+*
+* (+) 1N5226  3.3 Volt «W CASE DO-35 (& 1N4728 1W CASE DO-41) ZENER DIODE
+* (+) 1N5227# 3.6 Volt «W CASE DO-35 (& 1N4729 1W CASE DO-41) ZENER DIODE
+* (+) 1N5228  3.9 Volt «W CASE DO-35 (& 1N4730 1W CASE DO-41) ZENER DIODE
+* (+) 1N5229# 4.3 Volt «W CASE DO-35 (& 1N4731 1W CASE DO-41) ZENER DIODE
+* (+) 1N5230  4.7 Volt «W CASE DO-35 (& 1N4732 1W CASE DO-41) ZENER DIODE
+* (+) 1N5231# 5.1 Volt «W CASE DO-35 (& 1N4733 1W CASE DO-41) ZENER DIODE
+* (+) 1N5232  5.6 Volt «W CASE DO-35 (& 1N4734 1W CASE DO-41) ZENER DIODE
+* (+) 1N5233#   6 Volt «W CASE DO-35
+* (+) 1N5234# 6.2 Volt «W CASE DO-35 (& 1N4735 1W CASE DO-41) ZENER DIODE
+* (+) 1N5235  6.8 Volt «W CASE DO-35 (& 1N4736 1W CASE DO-41) ZENER DIODE
+* (+) 1N5236# 7.5 Volt «W CASE DO-35 (& 1N4737 1W CASE DO-41) ZENER DIODE
+* (+) 1N5237  8.2 Volt «W CASE DO-35 (& 1N4738 1W CASE DO-41) ZENER DIODE
+* (+) 1N5238# 8.7 Volt «W CASE DO-35
+* (+) 1N5239# 9.1 Volt «W CASE DO-35 (& 1N4739 1W CASE DO-41) ZENER DIODE
+* (+) 1N5240   10 Volt «W CASE DO-35 (& 1N4740 1W CASE DO-41) ZENER DIODE
+* (+) 1N5241#  11 Volt «W CASE DO-35 (& 1N4741 1W CASE DO-41) ZENER DIODE
+* (+) 1N5242   12 Volt «W CASE DO-35 (& 1N4742 1W CASE DO-41) ZENER DIODE
+* (+) 1N5243#  13 Volt «W CASE DO-35 (& 1N4743 1W CASE DO-41) ZENER DIODE
+* (+) 1N5244#  14 Volt «W CASE DO-35
+* (+) 1N5245   15 Volt «W CASE DO-35 (& 1N4744 1W CASE DO-41) ZENER DIODE
+* (+) 1N5246#  16 Volt «W CASE DO-35 (& 1N4745 1W CASE DO-41) ZENER DIODE
+* (+) 1N5247#  17 Volt «W CASE DO-35
+* (+) 1N5248   18 Volt «W CASE DO-35 (& 1N4746 1W CASE DO-41) ZENER DIODE
+* (+) 1N5249#  19 Volt «W CASE DO-35
+* (+) 1N5250#  20 Volt «W CASE DO-35 (& 1N4747 1W CASE DO-41) ZENER DIODE
+* (+) 1N5251#  22 Volt «W CASE DO-35 (& 1N4748 1W CASE DO-41) ZENER DIODE
+* (+) 1N5252#  24 Volt «W CASE DO-35 (& 1N4749 1W CASE DO-41) ZENER DIODE
+* (+) 1N5253#  25 Volt «W CASE DO-35
+* (+) 1N5254#  27 Volt «W CASE DO-35 (& 1N4750 1W CASE DO-41) ZENER DIODE
+**---------------------------------------------------------------------
+** ZENER DIODES   0.5 W
+*(+) 1N746     3.3 V  0.5W  CASE DO-35
+*(+) 1N747     3.6 V  0.5W  CASE DO-35
+*(+) 1N748     3.9 V  0.5W  CASE DO-35
+*(+) 1N749     4.3 V  0.5W  CASE DO-35
+*(+) 1N750     4.7 V  0.5W  CASE DO-35
+*(+) 1N751     5.1 V  0.5W  CASE DO-35
+*(+) 1N752     5.6 V  0.5W  CASE DO-35
+*(+) 1N753     6.2 V  0.5W  CASE DO-35
+*(+) 1N754     6.8 V  0.5W  CASE DO-35
+*(+) 1N755     7.5 V  0.5W  CASE DO-35
+*(+) 1N756     8.2 V  0.5W  CASE DO-35
+*(+) 1N757     9.1 V  0.5W  CASE DO-35
+*(+) 1N758    10.0 V  0.5W  CASE DO-35
+*(+) 1N759    12.0 V  0.5W  CASE DO-35
+*(+) 1N757A    6.8 V  0.5W  CASE DO-35
+*(+) 1N758A    7.5 V  0.5W  CASE DO-35
+*(+) 1N759A    8.2 V  0.5W  CASE DO-35
+*(+) 1N760A    9.1 V  0.5W  CASE DO-35
+*(+) 1N761A    10  V  0.5W  CASE DO-35
+*(+) 1N762A    11  V  0.5W  CASE DO-35
+*(+) 1N763A    12  V  0.5W  CASE DO-35
+*(+) 1N764A    13  V  0.5W  CASE DO-35
+*(+) 1N765A    15  V  0.5W  CASE DO-35
+*(+) 1N966A    16  V  0.5W  CASE DO-35
+*(+) 1N767A    18  V  0.5W  CASE DO-35
+*(+) 1N9687A   20  V  0.5W  CASE DO-35
+*(+) 1N969A    22  V  0.5W  CASE DO-35
+*(+) 1N970A    24  V  0.5W  CASE DO-35
+*(+) 1N971A    27  V  0.5W  CASE DO-35
+*
+* general purpose diodes *
+**************************
+**---------------------------------------------------------------------------
+* ----
+
+.model D1N914   D(Is=0.1p Rs=16 CJO=2p Tt=12n Bv=100 Ibv=0.1p)
+.model D1N914A  D(Is=0.1p Rs=4 CJO=2p Tt=12n Bv=100 Ibv=0.1p)
+.model D1N914B  D(Is=0.1p Rs=2 CJO=2p Tt=12n Bv=100 Ibv=0.1p)
+.model D1N4001  D(Is=14.11n N=1.984 Rs=33.89m Ikf=94.81 Xti=3 Eg=1.11 Cjo=25.89p M=.44 Vj=.3245 Fc=.5 Bv=75 Ibv=10u Tt=5.7u)
+.model D1N4009  D(Is=0.1p Rs=4 CJO=2p Tt=3n Bv=60 Ibv=0.1p)
+.model MLED15  D(Is=1.1p Rs=.66 Ikf=30m N=1.9 Xti=3 Cjo=40p M=.34 Vj=.75 Isr=30n Nr=3.8 Bv=6 Ibv=100u Tt=.5u)

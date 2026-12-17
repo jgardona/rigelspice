@@ -1,0 +1,380 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/cmp/Original_IV/standard.dio
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections:
+*   model 10MQ060N: label iave removed
+*   model 10MQ060N: label mfg removed
+*   model 10MQ060N: label type removed
+*   model 10MQ060N: label vpk removed
+*   model 1N4148: label iave removed
+*   model 1N4148: label mfg removed
+*   model 1N4148: label type removed
+*   model 1N4148: label vpk removed
+*   model 1N5369B: label mfg removed
+*   model 1N5369B: label type removed
+*   model 1N5369B: label vpk removed
+*   model 1N5371B: label mfg removed
+*   model 1N5371B: label type removed
+*   model 1N5371B: label vpk removed
+*   model 1N5373B: label mfg removed
+*   model 1N5373B: label type removed
+*   model 1N5373B: label vpk removed
+*   model 1N5375B: label mfg removed
+*   model 1N5375B: label type removed
+*   model 1N5375B: label vpk removed
+*   model 1N5378B: label mfg removed
+*   model 1N5378B: label type removed
+*   model 1N5378B: label vpk removed
+*   model 1N5817: label iave removed
+*   model 1N5817: label mfg removed
+*   model 1N5817: label type removed
+*   model 1N5817: label vpk removed
+*   model 1N5818: label iave removed
+*   model 1N5818: label mfg removed
+*   model 1N5818: label type removed
+*   model 1N5818: label vpk removed
+*   model 1N5819: label iave removed
+*   model 1N5819: label mfg removed
+*   model 1N5819: label type removed
+*   model 1N5819: label vpk removed
+*   model 1N750: label mfg removed
+*   model 1N750: label type removed
+*   model 1N750: label vpk removed
+*   model 1N914: label iave removed
+*   model 1N914: label mfg removed
+*   model 1N914: label type removed
+*   model 1N914: label vpk removed
+*   model 30BQ060: label iave removed
+*   model 30BQ060: label mfg removed
+*   model 30BQ060: label type removed
+*   model 30BQ060: label vpk removed
+*   model AOT-2015: label iave removed
+*   model AOT-2015: label mfg removed
+*   model AOT-2015: label type removed
+*   model AOT-2015: label vpk removed
+*   model B520C: label iave removed
+*   model B520C: label mfg removed
+*   model B520C: label type removed
+*   model B520C: label vpk removed
+*   model B530C: label iave removed
+*   model B530C: label mfg removed
+*   model B530C: label type removed
+*   model B530C: label vpk removed
+*   model B540C: label iave removed
+*   model B540C: label mfg removed
+*   model B540C: label type removed
+*   model B540C: label vpk removed
+*   model B550C: label iave removed
+*   model B550C: label mfg removed
+*   model B550C: label type removed
+*   model B550C: label vpk removed
+*   model B560C: label iave removed
+*   model B560C: label mfg removed
+*   model B560C: label type removed
+*   model B560C: label vpk removed
+*   model BAT54: label iave removed
+*   model BAT54: label mfg removed
+*   model BAT54: label type removed
+*   model BAT54: label vpk removed
+*   model BZX84C10L: label mfg removed
+*   model BZX84C10L: label type removed
+*   model BZX84C10L: label vpk removed
+*   model BZX84C12L: label mfg removed
+*   model BZX84C12L: label type removed
+*   model BZX84C12L: label vpk removed
+*   model BZX84C15L: label mfg removed
+*   model BZX84C15L: label type removed
+*   model BZX84C15L: label vpk removed
+*   model BZX84C6V2L: label mfg removed
+*   model BZX84C6V2L: label type removed
+*   model BZX84C6V2L: label vpk removed
+*   model BZX84C8V2L: label mfg removed
+*   model BZX84C8V2L: label type removed
+*   model BZX84C8V2L: label vpk removed
+*   model CMDSH2-3: label iave removed
+*   model CMDSH2-3: label mfg removed
+*   model CMDSH2-3: label type removed
+*   model CMDSH2-3: label vpk removed
+*   model DFLS220L: label iave removed
+*   model DFLS220L: label mfg removed
+*   model DFLS220L: label type removed
+*   model DFLS220L: label vpk removed
+*   model DFLZ33: label mfg removed
+*   model DFLZ33: label type removed
+*   model DFLZ33: label vpk removed
+*   model ES1D: label iave removed
+*   model ES1D: label mfg removed
+*   model ES1D: label type removed
+*   model ES1D: label vpk removed
+*   model GSD2004W-V: label iave removed
+*   model GSD2004W-V: label mfg removed
+*   model GSD2004W-V: label type removed
+*   model GSD2004W-V: label vpk removed
+*   model LUW-W5AP: label iave removed
+*   model LUW-W5AP: label mfg removed
+*   model LUW-W5AP: label type removed
+*   model LXHL-BW02: label iave removed
+*   model LXHL-BW02: label mfg removed
+*   model LXHL-BW02: label type removed
+*   model LXHL-BW02: label vpk removed
+*   model LXK2-PW14: label iave removed
+*   model LXK2-PW14: label mfg removed
+*   model LXK2-PW14: label type removed
+*   model LXK2-PW14: label vpk removed
+*   model MBR0520L: label iave removed
+*   model MBR0520L: label mfg removed
+*   model MBR0520L: label type removed
+*   model MBR0520L: label vpk removed
+*   model MBR0530L: label iave removed
+*   model MBR0530L: label mfg removed
+*   model MBR0530L: label type removed
+*   model MBR0530L: label vpk removed
+*   model MBR0540: label iave removed
+*   model MBR0540: label mfg removed
+*   model MBR0540: label type removed
+*   model MBR0540: label vpk removed
+*   model MBR20100CT: label iave removed
+*   model MBR20100CT: label mfg removed
+*   model MBR20100CT: label type removed
+*   model MBR20100CT: label vpk removed
+*   model MBR735: label iave removed
+*   model MBR735: label mfg removed
+*   model MBR735: label type removed
+*   model MBR735: label vpk removed
+*   model MBR745: label iave removed
+*   model MBR745: label mfg removed
+*   model MBR745: label type removed
+*   model MBR745: label vpk removed
+*   model MBRB2545CT: label iave removed
+*   model MBRB2545CT: label mfg removed
+*   model MBRB2545CT: label type removed
+*   model MBRB2545CT: label vpk removed
+*   model MBRS1100: label iave removed
+*   model MBRS1100: label mfg removed
+*   model MBRS1100: label type removed
+*   model MBRS1100: label vpk removed
+*   model MBRS130L: label iave removed
+*   model MBRS130L: label mfg removed
+*   model MBRS130L: label type removed
+*   model MBRS130L: label vpk removed
+*   model MBRS140: label iave removed
+*   model MBRS140: label mfg removed
+*   model MBRS140: label type removed
+*   model MBRS140: label vpk removed
+*   model MBRS340: label iave removed
+*   model MBRS340: label mfg removed
+*   model MBRS340: label type removed
+*   model MBRS340: label vpk removed
+*   model MBRS360: label iave removed
+*   model MBRS360: label mfg removed
+*   model MBRS360: label type removed
+*   model MBRS360: label vpk removed
+*   model MMSD4148: label iave removed
+*   model MMSD4148: label mfg removed
+*   model MMSD4148: label type removed
+*   model MMSD4148: label vpk removed
+*   model MUR460: label iave removed
+*   model MUR460: label mfg removed
+*   model MUR460: label type removed
+*   model MUR460: label vpk removed
+*   model MURS120: label iave removed
+*   model MURS120: label mfg removed
+*   model MURS120: label type removed
+*   model MURS120: label vpk removed
+*   model MURS320: label iave removed
+*   model MURS320: label mfg removed
+*   model MURS320: label type removed
+*   model MURS320: label vpk removed
+*   model MV2201: label mfg removed
+*   model MV2201: label type removed
+*   model MV2201: label vpk removed
+*   model NSCW100: label iave removed
+*   model NSCW100: label mfg removed
+*   model NSCW100: label type removed
+*   model NSCW100: label vpk removed
+*   model NSPW500BS: label iave removed
+*   model NSPW500BS: label mfg removed
+*   model NSPW500BS: label type removed
+*   model NSPW500BS: label vpk removed
+*   model NSSW008CT-P1: label iave removed
+*   model NSSW008CT-P1: label mfg removed
+*   model NSSW008CT-P1: label type removed
+*   model NSSW008CT-P1: label vpk removed
+*   model NSSWS108T: label iave removed
+*   model NSSWS108T: label mfg removed
+*   model NSSWS108T: label type removed
+*   model NSSWS108T: label vpk removed
+*   model PDS5100: label iave removed
+*   model PDS5100: label mfg removed
+*   model PDS5100: label type removed
+*   model PDS5100: label vpk removed
+*   model PDS760: label iave removed
+*   model PDS760: label mfg removed
+*   model PDS760: label type removed
+*   model PDS760: label vpk removed
+*   model PMEG2005AEA: label iave removed
+*   model PMEG2005AEA: label mfg removed
+*   model PMEG2005AEA: label type removed
+*   model PMEG2005AEA: label vpk removed
+*   model PMEG2005EB: label iave removed
+*   model PMEG2005EB: label mfg removed
+*   model PMEG2005EB: label type removed
+*   model PMEG2005EB: label vpk removed
+*   model PMEG2010AEB: label iave removed
+*   model PMEG2010AEB: label mfg removed
+*   model PMEG2010AEB: label type removed
+*   model PMEG2010AEB: label vpk removed
+*   model PMEG2010BEA: label iave removed
+*   model PMEG2010BEA: label mfg removed
+*   model PMEG2010BEA: label type removed
+*   model PMEG2010BEA: label vpk removed
+*   model PMEG2010EA: label iave removed
+*   model PMEG2010EA: label mfg removed
+*   model PMEG2010EA: label type removed
+*   model PMEG2010EA: label vpk removed
+*   model PMEG2020AEA: label iave removed
+*   model PMEG2020AEA: label mfg removed
+*   model PMEG2020AEA: label type removed
+*   model PMEG2020AEA: label vpk removed
+*   model PMEG3005AEA: label iave removed
+*   model PMEG3005AEA: label mfg removed
+*   model PMEG3005AEA: label type removed
+*   model PMEG3005AEA: label vpk removed
+*   model PMEG3010BEA: label iave removed
+*   model PMEG3010BEA: label mfg removed
+*   model PMEG3010BEA: label type removed
+*   model PMEG3010BEA: label vpk removed
+*   model PMEG4005AEA: label iave removed
+*   model PMEG4005AEA: label mfg removed
+*   model PMEG4005AEA: label type removed
+*   model PMEG4005AEA: label vpk removed
+*   model PMEG4010BEA: label iave removed
+*   model PMEG4010BEA: label mfg removed
+*   model PMEG4010BEA: label type removed
+*   model PMEG4010BEA: label vpk removed
+*   model PMEG6010AED: label iave removed
+*   model PMEG6010AED: label mfg removed
+*   model PMEG6010AED: label type removed
+*   model PMEG6010AED: label vpk removed
+*   model PRLL5817: label iave removed
+*   model PRLL5817: label mfg removed
+*   model PRLL5817: label type removed
+*   model PRLL5817: label vpk removed
+*   model PT-121-B: label iave removed
+*   model PT-121-B: label mfg removed
+*   model PT-121-B: label type removed
+*   model PT-121-B: label vpk removed
+*   model QTLP690C: label iave removed
+*   model QTLP690C: label mfg removed
+*   model QTLP690C: label type removed
+*   model QTLP690C: label vpk removed
+*   model RB10L-40: label iave removed
+*   model RB10L-40: label mfg removed
+*   model RB10L-40: label type removed
+*   model RB10L-40: label vpk removed
+*   model SS24: label iave removed
+*   model SS24: label mfg removed
+*   model SS24: label type removed
+*   model SS24: label vpk removed
+*   model UPSC600: label iave removed
+*   model UPSC600: label mfg removed
+*   model UPSC600: label type removed
+*   model UPSC600: label vpk removed
+*   model W5AP-LZMZ-5K8L: label iave removed
+*   model W5AP-LZMZ-5K8L: label mfg removed
+*   model W5AP-LZMZ-5K8L: label type removed
+*   model W5AP-LZMZ-5K8L: label vpk removed
+*   model ZLLS1000: label iave removed
+*   model ZLLS1000: label mfg removed
+*   model ZLLS1000: label type removed
+*   model ZLLS1000: label vpk removed
+*   model ZLLS2000: label iave removed
+*   model ZLLS2000: label mfg removed
+*   model ZLLS2000: label type removed
+*   model ZLLS2000: label vpk removed
+*
+* ---- notice of the source file, unchanged ----
+* Copyright © 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008 Linear Technology Corporation.   All rights reserved.
+*
+* Mike Engelhardt
+*
+* ----
+
+.model 1N914 D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n)
+.model 1N4148 D(Is=2.52n Rs=.568 N=1.752 Cjo=4p M=.4 tt=20n)
+.model MMSD4148 D(Is=2.52n Rs=.568 N=1.752 Cjo=.64p M=.4 tt=5n)
+.model 1N5817 D(Is=31.7u Rs=.051 N=1.373 Cjo=190p M=.3 Eg=.69 Xti=2)
+.model 1N5818 D(Is=31.7u Rs=.051 N=1.373 Cjo=160p M=.38 Eg=.69 Xti=2)
+.model 1N5819 D(Is=31.7u Rs=.051 N=1.373 Cjo=110p M=.35 Eg=.69 Xti=2)
+.model BAT54 D(Is=.1u Rs=2.2 N=1 Cjo=12p M=.3 Eg=.69 Xti=2)
+.model MBR0520L D(Is=82.5n Rs=.115 N=.7228 Cjo=180p M=.63 Eg=.69 Xti=2)
+.model MBR0530L D(Is=1.55u Rs=.0858 N=1.079 Cjo=180p Eg=.69 Xti=2)
+.model MBRS1100 D(Is=20.6u Rs=.0079 N=2.303 Cjo=270p M=.575 Eg=.69 Xti=2)
+.model MBRS130L D(Is=772n Rs=.0299 N=.8442 Cjo=290p M=.7 Eg=.69 Xti=2)
+.model MBRS140 D(Is=235n Rs=.109 N=.7760 Cjo=160p M=.6 Eg=.69 Xti=2)
+.model MBRS340 D(Is=22.6u Rs=.042 N=1.094 Cjo=480p M=.61 Eg=.69 Xti=2)
+.model MBRS360 D(Is=22.6u Rs=.042 N=1.094 Cjo=480p M=.61 Eg=.69 Xti=2)
+.model CMDSH2-3 D(Is=210nA Rs=.5 N=1.09 Cjo=50p M=.5 Eg=.69 Xti=2)
+.model DFLS220L D(Is=25u Rs=.047 N=1 Cjo=252p M=.33 Eg=.69 Xti=2)
+.model MURS120 D(Is=33.8n Rs=.0236 N=1.718 Cjo=45p M=.6 tt=45n)
+.model MURS320 D(Is=1.06n Rs=.0111 N=1.367 Cjo=135p M=.45 tt=45n)
+.model MBR735 D(Is=159u Rs=.02 N=1.76 Cjo=740p M=.6 Eg=.69 Xti=2)
+.model MBR745 D(Is=159u Rs=.02 N=1.76 Cjo=740p M=.6 Eg=.69 Xti=2)
+.model BZX84C6V2L D(Is=1.5n Rs=.5 Cjo=185p nbv=3 bv=6.2 Ibv=1m)
+.model BZX84C8V2L D(Is=.8n Rs=.5 Cjo=135p nbv=3 bv=8.2 Ibv=1m)
+.model BZX84C10L D(Is=.6n Rs=.5 Cjo=150p nbv=5 bv=10 Ibv=1m)
+.model BZX84C12L D(Is=.6n Rs=.5 Cjo=150p nbv=5 bv=12 Ibv=1m)
+.model BZX84C15L D(Is=.6n Rs=.5 Cjo=110p nbv=6 bv=15 Ibv=1m)
+.model RB10L-40 D(Is=2.6u Rs=.0674 N=1.163 Cjo=180p M=.6 Eg=.69 Xti=2)
+.model 1N750 D(Is=.88f Rs=.25 Cjo=175p M=.55 nbv=1.7 bv=4.7 Vj=.75 Isr=1.86n Nr=2 Ibv=20.245m Ibvl=1.96m Nbvl=15 Tbv1=-21.3u)
+.model MV2201 D(Is=1.365p Rs=1 Cjo=14.93p M=.4261 Vj=.75 Isr=16.02p Nr=2 Bv=25 Ibv=10u)
+.model MBR0540 D(Is=9.11u Rs=.121 N=1.33753 Eg=.69 Xti=2 Cjo=194p Vj=.25 M=.4)
+.model MUR460 D(Is=149n Rs=.0384 N=2 EG=1.285 XTI=.5 BV=800 IBV=1e-05 Cjo=126.4p Vj=1.34 M=.52 tt=44.4n)
+.model MBRB2545CT D(Is=19.4n Rs=.01 N=.733 Eg=.718 Xti=.535 Cjo=2.05n Vj=.4 M=.41)
+.model MBR20100CT D(Is=10u Rs=.005 N=1.5 Ikf=.3 Isr=10u Nr=3 Cjo=1e-11 Vj=.7)
+.model 30BQ060 D(Is=10u Rs=.04 N=1.4 Cjo=180p Eg=.69 Xti=2)
+.model UPSC600 D(Is=2p Rs=.33 N=1.5 Cjo=50p M=.3)
+.model NSPW500BS D(Is=.27n Rs=5.65 N=6.79 Cjo=42p)
+.model NSCW100 D(Is=16.88n Rs=8.163 N=9.626 Cjo=42p)
+.model QTLP690C D(Is=1e-22 Rs=6 N=1.5 Cjo=50p)
+.model LXHL-BW02 D(Is=4.5e-20 Rs=.85 N=2.6 Cjo=1.18n)
+.model LXK2-PW14 D(Is=3.5e-17 Rs=.725 N=3.12 Cjo=1.2n)
+.model AOT-2015 D(Is=5.961e-10 Rs=1.07 N=6.222 Cjo=.5n)
+.model NSSW008CT-P1 D(Is=.23f Rs=17.6 N=3.43 Cjo=42p)
+.model NSSWS108T D(Is=1.13e-18 Rs=14.9 N=3.02 Cjo=42p)
+.model PMEG2020AEA D(Is=5.409u Rs=.05676 N=1.02 Cjo=.1908n M=.4863 Eg=.69 Xti=2 BV=22 IBV=50u Vj=.3408)
+.model PMEG2010EA D(Is=1.686u Rs=.1249 N=1.015 Cjo=90.86p M=.4542 Eg=.69 Xti=2 BV=21 IBV=1u Vj=.1939)
+.model PMEG2010BEA D(Is=3.334u Rs=.08222 N=.9791 Cjo=.1266n M=.5 Eg=.69 Xti=2 BV=22 IBV=.0001 Vj=.3619)
+.model PMEG3010BEA D(Is=2.936u Rs=.1166 N=.9839 Cjo=.1068n M=.4948 Eg=.69 Xti=2 BV=33 IBV=75u Vj=.3459)
+.model PMEG4010BEA D(Is=2.831u Rs=.1975 N=.9816 Cjo=84.37p M=.4789 Eg=.69 Xti=2 BV=44 IBV=50u Vj=.3116)
+.model PMEG2005AEA D(Is=3.334u Rs=.08222 N=.9791 Cjo=.1266n M=.5 Eg=.69 Xti=2 BV=22 IBV=.0001 Vj=.3619)
+.model PMEG3005AEA D(Is=2.936u Rs=.1166 N=.9839 Cjo=.1068n M=.4948 Eg=.69 Xti=2 BV=33 IBV=75u Vj=.3459)
+.model PMEG4005AEA D(Is=2.831u Rs=.1975 N=.9816 Cjo=84.37p M=.4789 Eg=.69 Xti=2 BV=44 IBV=50u Vj=.3116)
+.model PMEG2010AEB D(Is=87.24u Rs=.2728 N=.9699 Cjo=29.99p M=.3755 Eg=.69 Xti=2 BV=22 IBV=.0004 Vj=.2604)
+.model PMEG2005EB D(Is=.9985u Rs=.2146 N=.9283 Cjo=61.05p M=.4159 Eg=.69 Xti=2 BV=32 IBV=.001 Vj=.1)
+.model PMEG6010AED D(Is=.5u Rs=.3422 N=.9751 Cjo=.175n M=.4725 Eg=.69 Xti=2 BV=66 IBV=.0004 Vj=.3761)
+.model PRLL5817 D(Is=2.119u Rs=.0419 N=1.02 Cjo=.252n M=.5104 Eg=.69 Xti=2 BV=1000 IBV=.001 Vj=.4792)
+.model GSD2004W-V D(Is=.01p Rs=1.6 N=1 Cjo=5p tt=50n)
+.model DFLZ33 D(Is=12.5p Rs=.6 N=1.1 Cjo=220p VJ=1 M=.33 tt=50n BV=29 IBV=1e-10 NBV=8)
+.model PDS760 D(Is=360n Rs=.016 N=1.04 Cjo=1200p M=.33 Eg=.69 Xti=2)
+.model B520C D(Is=200u Rs=8m Cjo=300p N=1.7 Ikf=2 Isr=200u Nr=2)
+.model B530C D(Is=200u Rs=8m Cjo=300p N=1.7 Ikf=2 Isr=200u Nr=2)
+.model B540C D(Is=200u Rs=8m Cjo=300p N=1.7 Ikf=2 Isr=200u Nr=2)
+.model B550C D(Is=20u Rs=25m Cjo=300p N=1.7 Ikf=10 Isr=100u Nr=2)
+.model B560C D(Is=20u Rs=25m Cjo=300p N=1.7 Ikf=10 Isr=100u Nr=2)
+.model 10MQ060N D(Is=.1u Rs=.14 Cjo=102p N=1 M=.3 Eg=.69 Xti=2)
+.model ZLLS1000 D(Is=750n Rs=.13 N=1 Cjo=76p M=.3 Eg=.69)
+.model ZLLS2000 D(Is=2u Rs=.06 N=1 Cjo=182p M=.3 Eg=.69)
+.model PDS5100 D(Is=49.0u Rs=7.63m BV=100 IBV=200u Cjo=375p M=0.333 N=1.84 TT=21.6n)
+.model ES1D  D(Is=.5u Rs=25m N=2 Cjo=10.5p M=.4 tt=15n)
+.model SS24 D(Is=.4mA Rs=.016 N=2.1 Cjo=800p Eg=.69 Xti=2)
+.model PT-121-B D(Is=4.352e-7 Rs=.032 N=8.37 Cjo=5n)
+.model 1N5373B D(IS=1.54e-17 N=1 XTI=1 Rs=.1 Cjo=10p TT=10n BV=68  IBV=20m NBV=50)
+.model 1N5378B D(IS=1.54e-17 N=1 XTI=1 Rs=.1 Cjo=10p TT=10n BV=100 IBV=12m NBV=48)
+.model 1N5375B D(IS=1.54e-17 N=1 XTI=1 Rs=.1 Cjo=10p TT=10n BV=82  IBV=15m NBV=35)
+.model 1N5371B D(IS=1.54e-17 N=1 XTI=1 Rs=.1 Cjo=10p TT=10n BV=60  IBV=20m NBV=30)
+.model 1N5369B D(IS=1.54e-17 N=1 XTI=1 Rs=.1 Cjo=10p TT=10n BV=51  IBV=25m NBV=35)
+.model W5AP-LZMZ-5K8L D(Is=3.5e-17 Rs=.25 N=3.12 Cjo=2.75n)
+.model LUW-W5AP D(Is=6.572e-8 Rs=.147 N=7.267 Cjo=5n)

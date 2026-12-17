@@ -1,0 +1,223 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LMR36015FB_AB.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.PARAM  vminboot=1.6 dy_shiftup=25n fpwm=1 cramp=3.3p gain_comp2i={ {imaxpk-iminpk}/{vcomp_maxpk-vcomp_min}} rdsls=150m dy_ls_ok=40n vcomp_maxvy={ {pk2vl*imaxvy}/{gain_comp2i}} fsmin_ratio=0.1 ifoldbacksupply=1u osc_gain= {250m-osc_gain_ext} rt={gain_ramp/(cramp*vosc*freq)} rvtoi_ls={rvtoi_hs/pk2vl} imaxneg=-1.2 iclamp=0.0 rdshs=225m vcomp_min=0.19 iminpk=0.48 dy_dr_ls=5n cds_ls={4.8e-10/rdsls} imaxpk=2.4 vcomp_max=1 gain_ramp=0.25 rvtoi_hs= {rsense_hs/gain_comp2i/rdshs} rsense_ls={rsense_hs*rdsls/rdshs} freq=1000k dy_add_ls_on=2n gain_slope2i={1.051/gain_comp2i/vosc} dy_dr_hs=5n fdbkvtoi=35m gain_lowslope2i={2.1/gain_comp2i/vosc} vcomp_maxpk=1 rsense_hs=6k vosc=1.1 pk2vl=2 eagain=10u rvtoi_slope={rvtoi_hs/gain_slope2i} imaxvy=1.8 dy_hs_ok=40n vref=1 dy_shiftdn=5n osc_gain_ext={250m*90k/freq} vcc=5
+.subckt SOFT_START_U2_S1 1 2 3 4
+S_U2_S1         3 4 1 2 _U2_S1
+RS_U2_S1         1 2 1G
+.MODEL         _U2_S1 SW Roff=1e9 Ron=3k Vt=0.35 Vh=0.15
+.ends SOFT_START_U2_S1
+.subckt Driver_U4_S1 1 2 3 4
+S_U4_S1         3 4 1 2 _U4_S1
+RS_U4_S1         1 2 1G
+.MODEL         _U4_S1 SW Roff=1e9 Ron={RDSHS} Vt=0.35 Vh=0.15
+.ends Driver_U4_S1
+.subckt Driver_U4_S31 1 2 3 4
+S_U4_S31         3 4 1 2 _U4_S31
+RS_U4_S31         1 2 1G
+.MODEL         _U4_S31 SW Roff=100e6 Ron=3  Vt=0.5 Vh=0.05
+.ends Driver_U4_S31
+.subckt Driver_U4_S2 1 2 3 4
+S_U4_S2         3 4 1 2 _U4_S2
+RS_U4_S2         1 2 1G
+.MODEL         _U4_S2 SW Roff=1e9 Ron={RDSLS} Vt=0.35 Vh=0.15
+.ends Driver_U4_S2
+.subckt Driver_U4_F3 1 2 3 4
+F_U4_F3         3 4 VF_U4_F3 250m
+VF_U4_F3         1 2 0V
+.ends Driver_U4_F3
+.subckt Driver_U4_S33 1 2 3 4
+S_U4_S33         3 4 1 2 _U4_S33
+RS_U4_S33         1 2 1G
+.MODEL         _U4_S33 SW Roff=100e6 Ron=6 Vt=0.5 Vh=0.05
+.ends Driver_U4_S33
+.subckt Driver_U4_S30 1 2 3 4
+S_U4_S30         3 4 1 2 _U4_S30
+RS_U4_S30         1 2 1G
+.MODEL         _U4_S30 SW Roff=100e6 Ron=6 Vt=0.5 Vh=0.05
+.ends Driver_U4_S30
+.subckt Driver_U4_S9 1 2 3 4
+S_U4_S9         3 4 1 2 _U4_S9
+RS_U4_S9         1 2 1G
+.MODEL         _U4_S9 SW Roff=5G Ron=200m Vt=0.5 Vh=0.05
+.ends Driver_U4_S9
+.subckt Driver_U4_S3 1 2 3 4
+S_U4_S3         3 4 1 2 _U4_S3
+RS_U4_S3         1 2 1G
+.MODEL         _U4_S3 SW Roff=1e9 Ron=100m Vt=0.5 Von=0.3
+.ends Driver_U4_S3
+.subckt Driver_U4_S32 1 2 3 4
+S_U4_S32         3 4 1 2 _U4_S32
+RS_U4_S32         1 2 1G
+.MODEL         _U4_S32 VSWITCH Roff=100e6 Ron=3 Vt=0.5 Von=0.05
+.ends Driver_U4_S32
+.subckt ERROR_AMPLIFIER_U1_S5 1 2 3 4
+S_U1_S5         3 4 1 2 _U1_S5
+RS_U1_S5         1 2 1G
+.MODEL         _U1_S5 SW Roff=2G Ron=200m Vt=0.5 Von=0.25
+.ends ERROR_AMPLIFIER_U1_S5
+.subckt ERROR_AMPLIFIER_U1_H2 1 2 3 4
+H_U1_H2         3 4 VH_U1_H2 1
+VH_U1_H2         1 2 0V
+.ends ERROR_AMPLIFIER_U1_H2
+.subckt ERROR_AMPLIFIER_U1_S4 1 2 3 4
+S_U1_S4         3 4 1 2 _U1_S4
+RS_U1_S4         1 2 1G
+.MODEL         _U1_S4 SW Roff=200m  Ron=2G Vt=0.5 Vh=0.25
+.ends ERROR_AMPLIFIER_U1_S4
+.subckt ERROR_AMPLIFIER_U1_S3 1 2 3 4
+S_U1_S3         3 4 1 2 _U1_S3
+RS_U1_S3         1 2 1G
+.MODEL         _U1_S3 SW Roff=1e9 Ron=100m Vt=0.5 Vh=0.25
+.ends ERROR_AMPLIFIER_U1_S3
+.subckt HICCUP_U5_S4 1 2 3 4
+S_U5_S4         3 4 1 2 _U5_S4
+RS_U5_S4         1 2 1G
+.MODEL         _U5_S4 SW Roff=1e6 Ron=1m Vt=0.525 Vh=0.25
+.ends HICCUP_U5_S4
+.subckt GmIphase_U6_S7 1 2 3 4
+S_U6_S7         3 4 1 2 _U6_S7
+RS_U6_S7         1 2 1G
+.MODEL         _U6_S7 SW Roff=2e9 Ron=10k Vt=0.5 Vh=0.25
+.ends GmIphase_U6_S7
+.subckt GmIphase_U6_H1 1 2 3 4
+H_U6_H1         3 4 VH_U6_H1 1
+VH_U6_H1         1 2 0V
+.ends GmIphase_U6_H1
+.subckt GmIphase_U6_S8 1 2 3 4
+S_U6_S8         3 4 1 2 _U6_S8
+RS_U6_S8         1 2 1G
+.MODEL         _U6_S8 VSWITCH Roff=2e9 Ron=10k Voff=.25 Von=.75
+.ends GmIphase_U6_S8
+.subckt GmIphase_U6_S1 1 2 3 4
+S_U6_S1         3 4 1 2 _U6_S1
+RS_U6_S1         1 2 1G
+.MODEL         _U6_S1 VSWITCH Roff=1e6 Ron=1.0 Voff=0.2V Von=0.8V
+.ends GmIphase_U6_S1
+.subckt PGOOD_U10_S19 1 2 3 4
+S_U10_S19         3 4 1 2 _U10_S19
+RS_U10_S19         1 2 1G
+.MODEL         _U10_S19 VSWITCH Roff=100e6 Ron=60 Voff=0.2 Von=0.8
+.ends PGOOD_U10_S19
+.subckt Oscillator_U3_S28 1 2 3 4
+S_U3_S28         3 4 1 2 _U3_S28
+RS_U3_S28         1 2 1G
+.MODEL         _U3_S28 VSWITCH Roff=5e9 Ron=200m Voff=0.45 Von=0.55
+.ends Oscillator_U3_S28
+.subckt Oscillator_U3_F3 1 2 3 4
+F_U3_F3         3 4 VF_U3_F3 250m
+VF_U3_F3         1 2 0V
+.ends Oscillator_U3_F3
+.subckt Oscillator_U3_S26 1 2 3 4
+S_U3_S26         3 4 1 2 _U3_S26
+RS_U3_S26         1 2 1G
+.MODEL         _U3_S26 SW Roff=1e9 Ron=1m Vt=0.5 Vh=0.3
+.ends Oscillator_U3_S26
+.subckt Oscillator_U3_S30 1 2 3 4
+S_U3_S30         3 4 1 2 _U3_S30
+RS_U3_S30         1 2 1G
+.MODEL         _U3_S30 SW Roff=5e9 Ron=200m Vt=0.5 Vh=0.25
+.ends Oscillator_U3_S30
+.subckt Oscillator_U3_F2 1 2 3 4
+F_U3_F2         3 4 VF_U3_F2 {OSC_GAIN_EXT}
+VF_U3_F2         1 2 0V
+.ends Oscillator_U3_F2
+.subckt Oscillator_U3_F1 1 2 3 4
+F_U3_F1         3 4 VF_U3_F1 {OSC_GAIN}
+VF_U3_F1         1 2 0V
+.ends Oscillator_U3_F1
+.subckt Oscillator_U3_S29 1 2 3 4
+S_U3_S29         3 4 1 2 _U3_S29
+RS_U3_S29         1 2 1G
+.MODEL         _U3_S29 VSWITCH Roff=1e9 Ron=1m Voff=0.45 Von=0.55
+.ends Oscillator_U3_S29
+.subckt one_shot in out params:  t=100
+s_s1         meas 0 reset2 0 s1
+e_abm1         ch 0 value { if( v(in)>0.5 | v(out)>0.5,1,0)    }
+r_r2         reset2 reset  0.1
+e_abm3         out 0 value { if( v(meas)<0.5 & v(ch)>0.5,1,0)    }
+r_r1         meas ch  {t}
+c_c2         0 reset2  1.4427n
+c_c1         0 meas  1.4427n
+e_abm2         reset 0 value { if(v(ch)<0.5,1,0)    }
+.model s1 vswitch roff=1e+009 ron=1 voff=0.25 von=0.75
+.ends one_shot
+.model D_D1 d is=1e-015 tt=1e-011 rs=0.5 n=0.1
+.subckt red in out params: vthresh=0.5 width=75n vss=0 vdd=1
+c_c2         0 out  0.1n
+r_r1         inv inv_del  {width*1e9}
+c_c1         0 inv_del  1.443n
+r_r2         out_int out  1
+e_abm2         out_int 0 value { if(v(in)>{vthresh} & v(inv_del)>{vthresh}, {vdd},{vss})    }
+e_abm1         inv 0 value { if(v(in)<{vthresh},{vdd},{vss})    }
+d_d1         inv inv_del d_dred
+.model d_dred d is=1e-015 tt=1e-011 n=0.01
+.ends red
+.SUBCKT LDCR IN OUT PARAMs:  L=1u DCR=0.01 IC=0
+L	IN 1  {L} IC={IC}
+RDCR	1 OUT {DCR}
+.ENDS LDCR
+.SUBCKT CESR IN OUT PARAMs:  C=100u ESR=0.01 X=2 IC=0
+C	IN 1  {C*X} IC={IC}
+RESR	1 OUT {ESR/X}
+.ENDS CESR
+.SUBCKT AND3_BASIC_GEN A B C Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH}  & V(B) > {VTHRESH} & V(C) > {VTHRESH},{VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS AND3_BASIC_GEN
+.SUBCKT COMP_BASIC_GEN INP INM Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+E_ABM Yint 0 VALUE {IF (V(INP) > V(INM), {VDD},{VSS})}
+R1 Yint Y 1
+C1 Y 0 1n
+.ENDS COMP_BASIC_GEN
+.SUBCKT COMP_BASIC_GEN INP INM Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+bE_ABM 0 Y i=IF (V(INP)>V(INM), {VDD},{VSS}) Rpar=1 Cpar=1n
+.ENDS COMP_BASIC_GEN
+.SUBCKT BUF_DELAY_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n
+E_ABMGATE1    YINT1 0 VALUE {{IF(V(A) > {VTHRESH} , {VDD},{VSS})}}
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.3}
+E_ABMGATE2    YINT3 0 VALUE {{IF(V(YINT2) > {VTHRESH} , {VDD},{VSS})}}
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS BUF_DELAY_BASIC_GEN
+.SUBCKT INV_DELAY_BASIC_GEN A  Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n
+E_ABMGATE1    YINT1 0 VALUE {{IF(V(A) > {VTHRESH} , {VDD},{VSS})}}
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.3}
+E_ABMGATE2    YINT3 0 VALUE {{IF(V(YINT2) > {VTHRESH} , {VSS},{VDD})}}
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS INV_DELAY_BASIC_GEN
+.SUBCKT OR3_BASIC_GEN A B C Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+E_ABMGATE    YINT 0 VALUE {{IF(V(A) > {VTHRESH}  | V(B) > {VTHRESH} | V(C) > {VTHRESH},{VDD},{VSS})}}
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS OR3_BASIC_GEN
+.SUBCKT OR3_BASIC_GEN A B C Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+A A B C 0 0 0 Y 0 OR Ref={VTHRESH} Vhigh={VDD} Vlow={VSS} Rout=1 Cout=2n tripdt=5n Td=1n
+.ENDS OR3_BASIC_GEN
+.SUBCKT SRLATCHRHP_BASIC_NEW Q Qb R S  PARAMS:  ic=1 thresh=2.5 vdd=5 vss=0
+C_C1         Q 0  1n IC={IC}
+C_C2         0 QB  1n
+E_ABM5         N00055 0 VALUE { if(v(R) >{THRESH},{VSS},if(v(S)>{THRESH},{VDD}, V(Q)))    }
+R_R1         N00055 Q  1
+E_ABM6         N14322195 0 VALUE { IF(V(Q)<{THRESH},{VDD},{VSS})    }
+R_R2         N14322195 QB  1
+.ENDS SRLATCHRHP_BASIC_NEW
+.SUBCKT COMPHYS_BASIC_GEN INP INM HYS OUT PARAMS: VDD=1 VSS=0 VTHRESH=0.5
+EIN INP1 INM1 INP INM 1
+EHYS INP1 INP2 VALUE { IF( V(1) > {VTHRESH},-V(HYS),0) }
+EOUT OUT 0 VALUE { IF( V(INP2)>V(INM1), {VDD} ,{VSS}) }
+R1 OUT 1 1
+C1 1 0 5n
+RINP1 INP1 0 1K
+.ENDS COMPHYS_BASIC_GEN

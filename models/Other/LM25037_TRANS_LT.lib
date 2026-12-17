@@ -1,0 +1,117 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM25037_TRANS_LT.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM25037
+*****************************************************************************
+* (C) Copyright 2016 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose. The model is
+** provided solely on an "as is" basis. The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM25037
+* Date: 10NOV2016
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number:LM25037 Evaluation Board
+* EVM Users Guide: SNVA352C–July 2008–Revised May 2013
+* Datasheet: SNVS572C -January 8, 2010
+*
+* Model Version: Final 1.20
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+* Final 1.10
+* Bugfix in the Error Amplifier
+*
+* Final 1.20
+* Digital spice implemenation were modified to make the model
+* compatible to other spice simulators.
+*
+*****************************************************************************
+*
+* Model Usage Notes:
+*
+* 1. The following features have been modeled
+* a. Switching Characteristics and variation with VIN
+* b. Line UVLO, Soft-Start
+* c. Current limit, Hiccup
+* 2. Temperature effects are not modeled.
+* 3. Ground node has been tied to 0V internally. This model can not be used for inverting topologies.
+*
+*****************************************************************************
+* ----
+
+.SUBCKT Si7892BDP 4 1 2
+M1 3 1 2 2 NMOS W=7013158u L=0.25u
+M2 2 1 2 4 PMOS W=7013158u L=0.25u
+R1 4 3 RTEMP 15E-4
+CGS 1 2 2500E-12
+DBD 2 4 DBD
+.MODEL NMOS NMOS ( LEVEL = 3 TOX = 5E-8 RS = 15E-4 RD = 0 NSUB = 2.81E17 KP = 1.2E-5 UO = 650 VMAX = 0 XJ = 5E-7 KAPPA = 1E-1 ETA = 1E-4 TPG = 1 IS = 0 LD = 0 CGSO = 0 CGDO = 0 CGBO = 0 NFS = 0.8E12 DELTA = 0.1)
+.MODEL PMOS PMOS ( LEVEL = 3 TOX = 5E-8 NSUB = 3E16 TPG = -1)
+.MODEL DBD D (CJO=1250E-12 VJ=0.38 M=0.29 FC=0.1 IS=1E-12 TT=5E-8 N=1 BV=30.2)
+.MODEL RTEMP RES (TC1=5E-3 TC2=5.5E-6)
+.ENDS
+.subckt PULLDOWN A params: VALUE=300
+Rpull A 0 {VALUE}
+.ends
+.SUBCKT PL140-100L SCT P1 P2 S1 S2 PCT
+BE_M14 LP1X2 LP1X3 V=0.999*15uH*V(SCT,LS2X0)/7.5uH
+BE_M42 LS2X1 LS2X2 V=0.999*15uH*V(PCT,LP2X0)/30uH
+BE_M34 LS1X2 LS1X3 V=0.999*7.5uH*V(SCT,LS2X0)/7.5uH
+BE_M31 LS1X0 LS1X1 V=0.999*15uH*V(P1,LP1X0)/30uH
+BE_M13 LP1X1 LP1X2 V=0.999*15uH*V(S1,LS1X0)/7.5uH
+BE_M23 LP2X1 LP2X2 V=0.999*15uH*V(S1,LS1X0)/7.5uH
+R_Rs1 SCT LS1X3 2m
+BE_M24 LP2X2 LP2X3 V=0.999*15uH*V(SCT,LS2X0)/7.5uH
+R_Rp1 PCT LP1X3 12m
+BE_M32 LS1X1 LS1X2 V=0.999*15uH*V(PCT,LP2X0)/30uH
+BE_M43 LS2X2 LS2X3 V=0.999*7.5uH*V(S1,LS1X0)/7.5uH
+BE_M41 LS2X0 LS2X1 V=0.999*15uH*V(P1,LP1X0)/30uH
+R_Rp2 P2 LP2X3 12m
+R_Rs2 S2 LS2X3 2m
+BE_M21 LP2X0 LP2X1 V=0.999*30uH*V(P1,LP1X0)/30uH
+BE_M12 LP1X0 LP1X1 V=0.999*30uH*V(PCT,LP2X0)/30uH
+L_L3 S1 LS1X0 7.5uH
+L_L4 SCT LS2X0 7.5uH
+L_L1 P1 LP1X0 30uH
+L_L2 PCT LP2X0 30uH
+.ENDS
+.SUBCKT Si7456DP 4 1 2
+M1 3 1 2 2 NMOS W=4357764u L=0.50u
+M2 2 1 2 4 PMOS W=4357764u L=0.40u
+R1 4 3 RTEMP 17E-3
+CGS 1 2 1450E-12
+DBD 2 4 DBD
+.MODEL NMOS NMOS ( LEVEL = 3 TOX = 7E-8 RS = 2.67E-3 RD = 0 NSUB = 2.23E17 KP = 2.5E-5 UO = 650 VMAX = 0 XJ = 5E-7 KAPPA = 75E-2 ETA = 1E-4 TPG = 1 IS = 0 LD = 0 CGSO = 0 CGDO = 0 CGBO = 0 NFS = 0.8E12 DELTA = 0.1)
+.MODEL PMOS PMOS ( LEVEL = 3 TOX = 7E-8 NSUB = 0.6E16 TPG = -1)
+.MODEL DBD D (CJO=1150E-12 VJ=0.38 M=0.40 FC=0.1 IS=1E-12 TT=3.15E-8 N=1 BV=100.5)
+.MODEL RTEMP RES (TC1=7.5E-3 TC2=5.5E-6)
+.ENDS
+.SUBCKT CESR IN OUT PARAMs: C=100u ESR=0.01
+C IN 1 {C}
+RESR 1 OUT {ESR}
+.ENDS

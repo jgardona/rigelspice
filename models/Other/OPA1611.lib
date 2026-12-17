@@ -1,0 +1,245 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/OPA1611.txt
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* OPA1611
+******************************************************************************
+* (C) Copyright 2018 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensor's and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+****************************************************************************
+*
+** Released by: Online Design Tools, Texas Instruments Inc.
+* Part: OPA1611
+* Date: 22MAY2018
+* Model Type: Generic (suitable for all analysis types)
+* EVM Order Number: N/A
+* EVM Users Guide:  N/A
+* Datasheet: SBOS450C –JULY 2009–REVISED AUGUST 2014
+* Created with Green-Williams-Lis Op Amp Macro-model Architecture
+*
+* Model Version: Final 1.1
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.1
+* Model created with new Green-Williams-Lis Op Amp Macro-model Architecture.
+*
+* Final 1.0
+* Release to Web.
+*
+****************************************************************************
+* Model Usage Notes:
+* 1. The following parameters are modeled:
+* 		OPEN-LOOP GAIN AND PHASE VS. FREQUENCY  WITH RL, CL EFFECTS (Aol)
+* 		UNITY GAIN BANDWIDTH (GBW)
+* 		INPUT COMMON-MODE REJECTION RATIO VS. FREQUENCY (CMRR)
+* 		POWER SUPPLY REJECTION RATIO VS. FREQUENCY (PSRR)
+* 		DIFFERENTIAL INPUT IMPEDANCE (Zid)
+* 		COMMON-MODE INPUT IMPEDANCE (Zic)
+* 		OPEN-LOOP OUTPUT IMPEDANCE VS. FREQUENCY (Zo)
+* 		OUTPUT CURRENT THROUGH THE SUPPLY (Iout)
+* 		INPUT VOLTAGE NOISE DENSITY VS. FREQUENCY (en)
+* 		INPUT CURRENT NOISE DENSITY VS. FREQUENCY (in)
+* 		OUTPUT VOLTAGE SWING vs. OUTPUT CURRENT (Vo)
+* 		SHORT-CIRCUIT OUTPUT CURRENT (Isc)
+* 		QUIESCENT CURRENT (Iq)
+* 		SETTLING TIME VS. CAPACITIVE LOAD (ts)
+* 		SLEW RATE (SR)
+* 		SMALL SIGNAL OVERSHOOT VS. CAPACITIVE LOAD
+* 		LARGE SIGNAL RESPONSE
+* 		OVERLOAD RECOVERY TIME (tor)
+* 		INPUT BIAS CURRENT (Ib)
+* 		INPUT OFFSET CURRENT (Ios)
+* 		INPUT OFFSET VOLTAGE (Vos)
+* 		INPUT COMMON-MODE VOLTAGE RANGE (Vcm)
+* 		INPUT OFFSET VOLTAGE VS. INPUT COMMON-MODE VOLTAGE (Vos vs. Vcm)
+* 		INPUT/OUTPUT ESD CELLS (ESDin, ESDout)
+* 2. Model represent the device operating at room temperature only. No temperature dependency is modeled
+******************************************************
+* ----
+
+.SUBCKT PSRR_CMRR_0 psrr_in psrr_vccb mid
+.model R_NOISELESS RES ( TCE=0 T_ABS=-273.15)
+R74         mid psrr_in R_NOISELESS 1
+G_2         psrr_in mid 4 mid  -140.513
+R2b         mid 4 R_NOISELESS 716778.969
+C2a         4 5 2.2044e-14
+R73         5 4 R_NOISELESS 100MEG
+R49         mid 5 R_NOISELESS 1
+GVCCS7      5 mid 6 mid  -1
+R2a         mid 6 R_NOISELESS 716778.969
+C1a         6 7 2.2044e-14
+R48         7 6 R_NOISELESS 100MEG
+G_1         7 mid psrr_vccb mid  -0.00016265
+Rsrc        mid 7 R_NOISELESS 1
+.ENDS
+.SUBCKT PSRR_CMRR_1 psrr_in psrr_vccb psrr_mid
+.model R_NOISELESS RES ( TCE=0 T_ABS=-273.15)
+R80         psrr_mid psrr_in R_NOISELESS 79.383
+C27         psrr_in 4 2.1432e-10
+R79         4 psrr_in R_NOISELESS 100MEG
+GVCCS8      4 psrr_mid psrr_vccb psrr_mid  -0.11572
+R78         psrr_mid 4 R_NOISELESS 1
+.ENDS
+.SUBCKT PSRR_CMRR_2 psrr_in psrr_vccb psrr_mid
+.model R_NOISELESS RES ( TCE=0 T_ABS=-273.15)
+R80         psrr_mid psrr_in R_NOISELESS 74.0813
+C27         psrr_in 4 3.1831e-10
+R79         4 psrr_in R_NOISELESS 100MEG
+GVCCS8      4 psrr_mid psrr_vccb psrr_mid  -0.12195
+R78         psrr_mid 4 R_NOISELESS 1
+.ENDS
+.SUBCKT VCCS_LIM_2_0  VC+ VC- IOUT+ IOUT-
+.PARAM GAIN = 0.0053649
+.PARAM IPOS = 0.028032
+.PARAM INEG = -0.027711
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VC+,VC-),INEG,IPOS)}
+.ENDS
+.SUBCKT VCCS_LIM_1_0  VC+ VC- IOUT+ IOUT-
+.PARAM GAIN = 1E-4
+.PARAM IPOS = .5
+.PARAM INEG = -.5
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VC+,VC-),INEG,IPOS)}
+.ENDS
+.SUBCKT AOL_ZO_0 AOL_INP AOL_INN CLAMP VSENSE CLAW_CLAMP CL_CLAMP ZO_CLEFT ZO_CRIGHT ZO_OUT MID
+.MODEL R_NOISELESS RES ( TCE=0 T_ABS=-273.15)
+C1_A0          CLAMP MID 9.2525e-10
+R4_A0          MID CLAMP R_NOISELESS 1MEG
+XVCCS_LIM_2_A0 4_A0 MID MID CLAMP VCCS_LIM_2_0
+R3_A0          MID 4_A0 R_NOISELESS 1MEG
+XVCCS_LIM_1_A0 AOL_INP AOL_INN MID 4_A0 VCCS_LIM_1_0
+R4_VS         VSENSE MID 1K
+GVCCS4_VS     VSENSE MID CLAMP MID  -1M
+C2_A2          out2 MID 2.316e-14
+R3_A2          out2 MID 1MEG
+GVCCS3_A2      out2 MID VSENSE MID  -1U
+C3_A3          4_A3 out3 1.061e-13
+GVCCS4_A3      4_A3 MID out2 MID  -21.5263
+R4_A3          4_A3 MID 1
+R5_A3          out3 4_A3 10K
+R6_A3          out3 MID 487.1795
+C3_A4          4_A4 out4 1.4283e-12
+GVCCS4_A4      4_A4 MID out3 MID  -21.5263
+R4_A4          4_A4 MID 1
+R5_A4          out4 4_A4 10K
+R6_A4          out4 MID 487.1795
+R4_CC         CLAW_CLAMP MID 1K
+GVCCS4_CC     CLAW_CLAMP MID out4 MID  -1M
+R4_CL         CL_CLAMP MID 1K
+GVCCS4_CL     CL_CLAMP MID CLAW_CLAMP MID  -1M
+G_Aol_Zo    Zo_Cleft MID CL_CLAMP ZO_OUT  -89.0524
+GVCCS1_1      outz1 MID Zo_Cright MID  -270.7824
+C1_1          Zo_Cleft Zo_Cright 1.1766e-07
+R2_1          Zo_Cright MID R_NOISELESS 37.0669
+R1_1          Zo_Cright Zo_Cleft R_NOISELESS 10K
+Rdc_1         Zo_Cleft MID R_NOISELESS 1
+GVCCS2_2      outz2 MID net2 MID  -1
+C2_2          5_2 MID 1.1756e-12
+R5_2          net2 5_2 R_NOISELESS 10K
+R4_2          net2 outz1 R_NOISELESS 1312633.434
+R7_2          outz1 MID R_NOISELESS 1
+R1_3          2_3  MID R_NOISELESS 1
+R11_3         5_3  MID R_NOISELESS 9.2681
+C4_3          5_3  outz2 4.138e-13
+R10_3         5_3  outz2 R_NOISELESS 10K
+XVCVS_LIM_1 5_3  MID MID 2_3   VCCS_LIM_ZO_0
+R9_3          outz2 MID R_NOISELESS 1
+Rdummy      MID ZO_OUT R_NOISELESS 1410
+Rx          ZO_OUT 2_3 R_NOISELESS 14100
+.ENDS
+.SUBCKT VCCS_LIM_ZO_0  VC+ VC- IOUT+ IOUT-
+.PARAM GAIN = 1079.9748
+.PARAM IPOS = 1551
+.PARAM INEG = -1748.4
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VC+,VC-),INEG,IPOS)}
+.ENDS
+.SUBCKT FEMT_0  1 2
+.PARAM FLWF=0.1
+.PARAM NLFF=39529.1
+.PARAM NVRF=1683.74
+.PARAM GLFF={PWR(FLWF,0.25)*NLFF/1164}
+.PARAM RNVF={1.184*PWR(NVRF,2)}
+.MODEL DVNF D KF={PWR(FLWF,0.5)/1E11} IS=1.0E-16
+I1 0 7 10E-3
+I2 0 8 10E-3
+D1 7 0 DVNF
+D2 8 0 DVNF
+E1 3 6 7 8 {GLFF}
+R1 3 0 1E9
+R2 3 0 1E9
+R3 3 6 1E9
+E2 6 4 5 0 10
+R4 5 0 {RNVF}
+R5 5 0 {RNVF}
+R6 3 4 1E9
+R7 4 0 1E9
+G1 1 2 3 4 1E-6
+.ENDS
+.SUBCKT VNSE_0  1 2
+.PARAM FLW=0.1
+.PARAM NLF=23.8513
+.PARAM NVR=1.24
+.PARAM GLF={PWR(FLW,0.25)*NLF/1164}
+.PARAM RNV={1.184*PWR(NVR,2)}
+.MODEL DVN D KF={PWR(FLW,0.5)/1E11} IS=1.0E-16
+I1 0 7 10E-3
+I2 0 8 10E-3
+D1 7 0 DVN
+D2 8 0 DVN
+E1 3 6 7 8 {GLF}
+R1 3 0 1E9
+R2 3 0 1E9
+R3 3 6 1E9
+E2 6 4 5 0 10
+R4 5 0 {RNV}
+R5 5 0 {RNV}
+R6 3 4 1E9
+R7 4 0 1E9
+E3 1 2 3 4 1
+.ENDS
+.SUBCKT VCCS_LIM_GR_0  VC+ VC- IOUT+ IOUT-
+.PARAM GAIN = 1
+.PARAM IPOS = 0.056064
+.PARAM INEG = -0.056064
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VC+,VC-),INEG,IPOS)}
+.ENDS
+.SUBCKT VCCS_LIM_4_0  VC+ VC- IOUT+ IOUT-
+.PARAM GAIN = 1
+.PARAM IPOS = 0.2016
+.PARAM INEG = -0.1974
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VC+,VC-),INEG,IPOS)}
+.ENDS
+.SUBCKT VCCS_LIM_CLAW+_0  VC+ VC- IOUT+ IOUT-
+G1 IOUT+ IOUT- TABLE {ABS(V(VC+,VC-))} = (0, 0.0006667) (48.1473, 0.001) (49.2541, 0.0012) (49.8, 0.0013)
+.ENDS
+.SUBCKT VCCS_LIM_CLAW-_0  VC+ VC- IOUT+ IOUT-
+G1 IOUT+ IOUT- TABLE {ABS(V(VC+,VC-))} = (0, 0.0006667) (45.4769, 0.0008314) (46.5224, 0.00085953) (47, 0.0010745)
+.ENDS
+.SUBCKT VCCS_LIM_3_0  VC+ VC- IOUT+ IOUT-
+.PARAM GAIN = 1
+.PARAM IPOS = 0.1008
+.PARAM INEG = -0.0987
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VC+,VC-),INEG,IPOS)}
+.ENDS
+.SUBCKT VCCS_EXT_LIM_0  VIN+ VIN- IOUT- IOUT+ VP+ VP-
+.PARAM GAIN = 1
+G1 IOUT+ IOUT- VALUE={LIMIT(GAIN*V(VIN+,VIN-),V(VP-,VIN-), V(VP+,VIN-))}
+.ENDS

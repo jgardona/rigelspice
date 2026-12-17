@@ -1,0 +1,113 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/cadlab.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+          ****************************************************
+          * CAD-LAB PSpice Library collection - VER. 03.2000 *
+          ****************************************************
+*----------------------------------------------------------------------------
+                                  **********
+                                  * DIODES *
+                                  **********
+*
+* A list from school's catalog *
+********************************
+* LEGEND:
+*          (+) A PSpice library available
+*          (-) A PSpice library not available
+*
+* (+) 1N914     Diode (silicon)
+* (-) 1N34      Diode (germanium)
+* (+) 1N4002    1 Amp rectifier diode (1N4001/2/3/4/5/6/7/8)
+*
+** ZENER DIODES   1 W
+*
+* (+) 1N5226  3.3 Volt «W CASE DO-35 (& 1N4728 1W CASE DO-41) ZENER DIODE
+* (+) 1N5227# 3.6 Volt «W CASE DO-35 (& 1N4729 1W CASE DO-41) ZENER DIODE
+* (+) 1N5228  3.9 Volt «W CASE DO-35 (& 1N4730 1W CASE DO-41) ZENER DIODE
+* (+) 1N5229# 4.3 Volt «W CASE DO-35 (& 1N4731 1W CASE DO-41) ZENER DIODE
+* (+) 1N5230  4.7 Volt «W CASE DO-35 (& 1N4732 1W CASE DO-41) ZENER DIODE
+* (+) 1N5231# 5.1 Volt «W CASE DO-35 (& 1N4733 1W CASE DO-41) ZENER DIODE
+* (+) 1N5232  5.6 Volt «W CASE DO-35 (& 1N4734 1W CASE DO-41) ZENER DIODE
+* (+) 1N5233#   6 Volt «W CASE DO-35
+* (+) 1N5234# 6.2 Volt «W CASE DO-35 (& 1N4735 1W CASE DO-41) ZENER DIODE
+* (+) 1N5235  6.8 Volt «W CASE DO-35 (& 1N4736 1W CASE DO-41) ZENER DIODE
+* (+) 1N5236# 7.5 Volt «W CASE DO-35 (& 1N4737 1W CASE DO-41) ZENER DIODE
+* (+) 1N5237  8.2 Volt «W CASE DO-35 (& 1N4738 1W CASE DO-41) ZENER DIODE
+* (+) 1N5238# 8.7 Volt «W CASE DO-35
+* (+) 1N5239# 9.1 Volt «W CASE DO-35 (& 1N4739 1W CASE DO-41) ZENER DIODE
+* (+) 1N5240   10 Volt «W CASE DO-35 (& 1N4740 1W CASE DO-41) ZENER DIODE
+* (+) 1N5241#  11 Volt «W CASE DO-35 (& 1N4741 1W CASE DO-41) ZENER DIODE
+* (+) 1N5242   12 Volt «W CASE DO-35 (& 1N4742 1W CASE DO-41) ZENER DIODE
+* (+) 1N5243#  13 Volt «W CASE DO-35 (& 1N4743 1W CASE DO-41) ZENER DIODE
+* (+) 1N5244#  14 Volt «W CASE DO-35
+* (+) 1N5245   15 Volt «W CASE DO-35 (& 1N4744 1W CASE DO-41) ZENER DIODE
+* (+) 1N5246#  16 Volt «W CASE DO-35 (& 1N4745 1W CASE DO-41) ZENER DIODE
+* (+) 1N5247#  17 Volt «W CASE DO-35
+* (+) 1N5248   18 Volt «W CASE DO-35 (& 1N4746 1W CASE DO-41) ZENER DIODE
+* (+) 1N5249#  19 Volt «W CASE DO-35
+* (+) 1N5250#  20 Volt «W CASE DO-35 (& 1N4747 1W CASE DO-41) ZENER DIODE
+* (+) 1N5251#  22 Volt «W CASE DO-35 (& 1N4748 1W CASE DO-41) ZENER DIODE
+* (+) 1N5252#  24 Volt «W CASE DO-35 (& 1N4749 1W CASE DO-41) ZENER DIODE
+* (+) 1N5253#  25 Volt «W CASE DO-35
+* (+) 1N5254#  27 Volt «W CASE DO-35 (& 1N4750 1W CASE DO-41) ZENER DIODE
+**---------------------------------------------------------------------
+** ZENER DIODES   0.5 W
+*(+) 1N746     3.3 V  0.5W  CASE DO-35
+*(+) 1N747     3.6 V  0.5W  CASE DO-35
+*(+) 1N748     3.9 V  0.5W  CASE DO-35
+*(+) 1N749     4.3 V  0.5W  CASE DO-35
+*(+) 1N750     4.7 V  0.5W  CASE DO-35
+*(+) 1N751     5.1 V  0.5W  CASE DO-35
+*(+) 1N752     5.6 V  0.5W  CASE DO-35
+*(+) 1N753     6.2 V  0.5W  CASE DO-35
+*(+) 1N754     6.8 V  0.5W  CASE DO-35
+*(+) 1N755     7.5 V  0.5W  CASE DO-35
+*(+) 1N756     8.2 V  0.5W  CASE DO-35
+*(+) 1N757     9.1 V  0.5W  CASE DO-35
+*(+) 1N758    10.0 V  0.5W  CASE DO-35
+*(+) 1N759    12.0 V  0.5W  CASE DO-35
+*(+) 1N757A    6.8 V  0.5W  CASE DO-35
+*(+) 1N758A    7.5 V  0.5W  CASE DO-35
+*(+) 1N759A    8.2 V  0.5W  CASE DO-35
+*(+) 1N760A    9.1 V  0.5W  CASE DO-35
+*(+) 1N761A    10  V  0.5W  CASE DO-35
+*(+) 1N762A    11  V  0.5W  CASE DO-35
+*(+) 1N763A    12  V  0.5W  CASE DO-35
+*(+) 1N764A    13  V  0.5W  CASE DO-35
+*(+) 1N765A    15  V  0.5W  CASE DO-35
+*(+) 1N966A    16  V  0.5W  CASE DO-35
+*(+) 1N767A    18  V  0.5W  CASE DO-35
+*(+) 1N9687A   20  V  0.5W  CASE DO-35
+*(+) 1N969A    22  V  0.5W  CASE DO-35
+*(+) 1N970A    24  V  0.5W  CASE DO-35
+*(+) 1N971A    27  V  0.5W  CASE DO-35
+*
+* general purpose diodes *
+**************************
+**---------------------------------------------------------------------------
+* ----
+
+.subckt Qhpar  C         B     E
+Rhie  B e1 1k
+vsample e1 E 0
+fhie C E vsample 100
+Rhoe C E 100K
+.ends
+.model Q2N3904  NPN(Is=6.734f Xti=3 Eg=1.11 Vaf=74.03 Bf=416.4 Ne=1.259 Ise=6.734f Ikf=66.78m Xtb=1.5 Br=.7371 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=3.638p Mjc=.3085 Vjc=.75 Fc=.5 Cje=4.493p Mje=.2593 Vje=.75 Tr=239.5n Tf=301.2p Itf=.4 Vtf=4 Xtf=2 Rb=10)
+.model Q2N3906  PNP(Is=1.41f Xti=3 Eg=1.11 Vaf=18.7 Bf=180.7 Ne=1.5 Ise=0 Ikf=80m Xtb=1.5 Br=4.977 Nc=2 Isc=0 Ikr=0 Rc=2.5 Cjc=9.728p Mjc=.5776 Vjc=.75 Fc=.5 Cje=8.063p Mje=.3677 Vje=.75 Tr=33.42n Tf=179.3p Itf=.4 Vtf=4 Xtf=6 Rb=10)
+.model Q2N2905  PNP(Is=650.6E-18 Xti=3 Eg=1.11 Vaf=115.7 Bf=231.7 Ne=1.829 Ise=54.81f Ikf=1.079 Xtb=1.5 Br=3.563 Nc=2 Isc=0 Ikr=0 Rc=.715 Cjc=14.76p Mjc=.5383 Vjc=.75 Fc=.5 Cje=19.82p Mje=.3357 Vje=.75 Tr=111.3n Tf=603.7p Itf=.65 Vtf=5 Xtf=1.7 Rb=10)
+.model Q2N2905A PNP(Is=650.6E-18 Xti=3 Eg=1.11 Vaf=115.7 Bf=231.7 Ne=1.829 Ise=54.81f Ikf=1.079 Xtb=1.5 Br=3.563 Nc=2 Isc=0 Ikr=0 Rc=.715 Cjc=14.76p Mjc=.5383 Vjc=.75 Fc=.5 Cje=19.82p Mje=.3357 Vje=.75 Tr=111.3n Tf=603.7p Itf=.65 Vtf=5 Xtf=1.7 Rb=10)
+.model Q2N2219  NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model Q2N2219A NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model Q2N2222  NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model Q2N2222A NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
+.model Q2N3439  NPN(Is=2.644p Xti=3 Eg=1.11 Vaf=100 Bf=1.557K Ne=1.305 Ise=5.292p Ikf=38.4m Xtb=1.5 Br=10.22 Nc=2 Isc=0 Ikr=0 Rc=6 Cjc=24.28p Mjc=.4169 Vjc=.75 Fc=.5 Cje=105.8p Mje=.3681 Vje=.75 Tr=303.6n Tf=2.033n Itf=5 Vtf=10 Xtf=20 Rb=10)
+.model Q2N5416  PNP(Is=77.48f Xti=3 Eg=1.11 Vaf=100 Bf=53.77 Ne=1.67 Ise=4.061p Ikf=1.205 Xtb=1.5 Br=5.622 Nc=2 Isc=0 Ikr=0 Rc=1.3 Cjc=44.48p Mjc=.4495 Vjc=.75 Fc=.5 Cje=148.7p Mje=.4081 Vje=.75 Tr=617.4n Tf=3.386n Itf=.5 Vtf=8 Xtf=40 Rb=10)
+.model NSC_5A   PNP(Is=66.19f Xti=3 Eg=1.11 Vaf=100 Bf=137.6 Ise=862.2f Ne=1.481 Ikf=1.642 Nk=.5695 Xtb=2 Br=5.88 Isc=273.5f Nc=1.24 Ikr=3.555 Rc=79.39m Cjc=870.4p Mjc=.6481 Vjc=.75 Fc=.5 Cje=390.1p Mje=.4343 Vje=.75 Tr=235.4n Tf=23.21n Itf=71.33 Xtf=5.982 Vtf=10 Rb=.1)
+.model NSC_4A   NPN(Is=457.5f Xti=3 Eg=1.11 Vaf=50 Bf=156.7 Ise=1.346p Ne=1.34 Ikf=3.296 Nk=.5961 Xtb=2.2 Br=7.639 Isc=604.1f Nc=2.168 Ikr=8.131m Rc=91.29m Cjc=278.7p Mjc=.385 Vjc=.75 Fc=.5 Cje=433p Mje=.5 Vje=.75 Tr=1.412u Tf=37.34n Itf=35.68 Xtf=1.163 Vtf=10 Rb=.1)
+.model Q2N3055  NPN(Is=974.4f Xti=3 Eg=1.11 Vaf=50 Bf=99.49 Ne=1.941 Ise=902.5p Ikf=4.029 Xtb=1.5 Br=2.949 Nc=2 Isc=0 Ikr=0 Rc=.1 Cjc=276p Vjc=.75 Mjc=.3333 Fc=.5 Cje=569.1p Vje=.75 Mje=.3333 Tr=971.7n Tf=39.11n Itf=20 Vtf=10 Xtf=2 Rb=.1)

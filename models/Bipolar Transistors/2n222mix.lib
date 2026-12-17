@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/2n222mix.cir
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*2N2222 Singly-balanced mixer circuit
+*.TRAN 10US 1MS
+*.TRAN 10us 100us
+*.TRAN 10US 250US
+* ----
+
+.model Q2N2222 NPN(Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=2555.9 Ne=1.307 Ise=14.34f Ik=.2847 Xtb=1.5 Br=6.092 Nc=2 Isc=0 Ikr=0 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5 Cje=22.01p Mje=.377 Vje=.75 Tr=4.91n Tf=4111.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)

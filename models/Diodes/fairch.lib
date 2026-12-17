@@ -1,0 +1,33 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/fairch.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*BSS138 ELECTRICAL MODEL (SOT-23 Single N-Ch DMOS)
+*-----------------------
+* ----
+
+.model 1N3064  D(Is=0.1p Rs=4 CJO=1p Tt=8n Bv=100 Ibv=0.1p)
+.model 1N4009  D(Is=0.1p Rs=4 CJO=2p Tt=3n Bv=60 Ibv=0.1p)
+.model 1N4149  D(Is=0.1p Rs=8 CJO=1p Tt=12n Bv=100 Ibv=0.1p)
+.model 1N4151  D(Is=0.1p Rs=3 CJO=1p Tt=3n Bv=100 Ibv=0.1p)
+.model 1N4152  D(Is=0.1p Rs=6 CJO=1p Tt=3n Bv=70 Ibv=0.1p)
+.model 1N4153  D(Is=0.1p Rs=6 CJO=1p Tt=3n Bv=100 Ibv=0.1p)
+.model 1N4154  D(Is=0.1p Rs=4 CJO=2p Tt=3n Bv=60 Ibv=0.1p)
+.model 1N4305  D(Is=0.1p Rs=4 CJO=1p Tt=8n Bv=100 Ibv=0.1p)
+.model 1N4446  D(Is=0.1p Rs=4 CJO=2p Tt=12n Bv=100 Ibv=0.1p)
+.model 1N4447  D(Is=0.1p Rs=4 CJO=1p Tt=12n Bv=100 Ibv=0.1p)
+.model 1N4448  D(Is=0.1p Rs=2 CJO=2p Tt=12n Bv=100 Ibv=0.1p)
+.model 1N4449  D(Is=0.1p Rs=4 CJO=1p Tt=12n Bv=100 Ibv=0.1p)
+.model 1N4454  D(Is=0.1p Rs=4 CJO=1p Tt=8n Bv=100 Ibv=0.1p)
+.model 1N4938  D(Is=0.1p Rs=2 CJO=2.5p Tt=35n Bv=300 Ibv=0.1p)
+.model MMBD1201  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)
+.model MMBD1202  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)
+.model MMBD1203  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)
+.model MMBD1204  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)
+.model MMBD1205  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)
+.model MMBD4148  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)
+.model MMBD914  D(Is=10E-15 Rs=1.0 CJO=1.3p Tt=12n Bv=70 Ibv=0.1p)

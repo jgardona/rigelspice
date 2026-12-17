@@ -1,0 +1,20 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Cordell_Mods
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*
+* Cordell Models - 12/07/2010
+*
+* copyright Cordell Audio December 2010
+*
+* 		BJT Models
+*
+* 2N3904C - created November 22, 2010 copyright Cordell Audio
+* ----
+
+.MODEL LS844C NJF (LEVEL= 1 BETA=9E-4 VTO=-1.8 LAMBDA=8.5E-3 IS=3E-15 N=1 RD=11 RS=13 CGD=1E-12 CGS=1E-12 PB=0.8 FC=0.5 KF=0 AF=1 XTI=0)
+.MODEL LSK389C NJF BETA=0.035 VTO=-0.54 LAMBDA=5.0E-3 IS=3E-14 N= 1 RD=8 RS=7 CGD=5E-11 CGS=5E-11 PB=1.2 FC=0.5 KF=0 AF=1

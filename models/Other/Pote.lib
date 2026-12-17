@@ -1,0 +1,20 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Pote.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* This is the potentiometer
+*      _____
+*  1--|_____|--2
+*        |
+*        3
+*
+* ----
+
+.SUBCKT POT 1 2 3 PARAMS: Rt=1K SET=0.5
+RA 1 3 {Rt*(1-SET)+.001}
+RB 3 2 {Rt*SET+.001}
+.ENDS

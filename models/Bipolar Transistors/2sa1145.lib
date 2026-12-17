@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Manufacturer/TRT-Electronics/2sa1145.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.model Q2SA1145 PNP(Is=173.9p  Eg=1.11 Vaf=60 Bf=110  Br=1  Nc=2  Cjs=2p Cjc= 6.02p Mjc=.330  Vjc=.75  Cje=1p Mje=.33  Vje=.75 Tr=10n Tf=0.788n)

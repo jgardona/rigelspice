@@ -1,0 +1,76 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/TAUelements.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* TAUelements.lib Kubov V.I. 27.02.2010
+*
+* ------------------ Line ------------------
+* ----
+
+.subckt amp in out
+E1 out 0 in 0 {K}
+.param K=1
+.ends amp
+.subckt ampInv in out
+E1 out 0 in 0 {-K}
+.param K=1
+.ends ampInv
+.subckt sum in1 in2 out
+E1 N001 0 in1 0 1
+E2 out N001 in2 0 1
+.ends sum
+.subckt subtr inP inN out
+E1 N001 0 inN 0 -1
+E2 out N001 inP 0 1
+.ends subtr
+.subckt mul in1 in2 out
+B1 out 0 V=V(in1)*V(in2)
+R1 in1 0 1G
+R2 in2 0 1G
+.ends mul
+.subckt div in1 in2 out
+B1 out 0 V=V(in1)/V(in2)
+R1 in1 0 1G
+R2 in2 0 1G
+.ends div
+.subckt int in out
+G1 0 out in 0 1
+C1 out 0 {T}
+.param T=1m
+.ends int
+.subckt sinX in out
+B1 out 0 V=sin(V(in))
+R1 in 0 1G
+.ends sinX
+.subckt cosX in out
+B1 out 0 V=cos(V(in))
+R1 in 0 1G
+.ends cosX
+.subckt expX in out
+B1 out 0 V=exp(V(in))
+R1 in 0 1G
+.ends expX
+.subckt LnX in out
+B1 out 0 V=Ln(V(in))
+R1 in 0 1G
+.ends LnX
+.subckt powN in out
+B1 out 0 V=pow(V(in),{N})
+R1 in 0 1G
+.param N=2
+.ends powN
+.subckt genSin p
+V1 p 0 SINE(0 1 {F}) AC 1 0
+.param F=1K
+.ends genSin
+.subckt genSinA p
+V1 p 0 SINE(0 {A} {F}) AC 1 0
+.param A=2 F=1K
+.ends genSinA
+.subckt genTime p
+B1 p 0 V=time
+.ends genTime

@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/irfp250.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT irfp250 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=3.8858 LAMBDA=0 KP=11.6742 CGSO=2.57041e-05 CGDO=1e-11
+RS 8 3 0.0158621
+D1 3 1 MD
+.MODEL MD D IS=2.94554e-09 RS=0.0086738 N=1.33841 BV=200 IBV=0.00025 EG=1 XTI=3.99192 TT=0 CJO=2.3286e-09 VJ=5 M=0.873415 FC=0.5
+RDS 3 1 8e+06
+RD 9 1 0.0327294
+RG 2 7 5.27426
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50 CJO=4.52073e-09 VJ=1.14881 M=0.9 FC=1e-08
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.437105 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 4.52073e-09
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.437105
+.ENDS

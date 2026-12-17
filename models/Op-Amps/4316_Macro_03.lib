@@ -1,0 +1,82 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/4316_Macro_03.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*4316 Macro Model Rev. 02 by GKH 9-25-2016
+*4316 Macro Model Rev. 03 by RB  6-21-2017
+*
+* This information is protected under the United States copyright
+* laws. THAT Corporation ("THAT") hereby grants users of this
+* macromodel (the "User"), a nonexclusive, nontransferable
+* license to use this macromodel as long as the licensee abides
+* by the terms of this agreement.  Before using the macromodel,
+* the User should read this license.  If the User does not accept
+* these terms, the macromodel contained herein should be erased,
+* destroyed or returned to THAT within 30 days.
+*
+* The User may copy and distribute, at no charge, verbatim copies
+* of the Macromodel as contained herein, in any medium, provided
+* that the User conspicuously publishes on each copy this copyright
+* notice and disclaimer of warranty.  The User may modify this
+* macromodel to suit his or her specific applications, and the User
+* may make copies of the modified macromodel for use within his or
+* her company only, and provided the modified files carry prominent
+* notices stating that the files have been changed, and the date of
+* any changes.
+*
+* This macromodel is provided "AS IS, WHERE IS, AND WITH NO WARRANTY
+* OF ANY KIND EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED
+* TO ANY IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+* PARTICULAR PURPOSE."  In no event will THAT be liable for special,
+* collateral, incidental, or consequential damages in connection
+* with or arising out of the use of this macromodel.  THAT reserves
+* the right to make changes to the products and macromodel without
+* prior notice.
+*
+*
+* THAT4316 macromodel
+* Rev 03 RB 6-21-17
+* All in one subcircuit and changed pin names to match datasheet
+*
+* ----
+
+.subckt 4316_REFBUF 1 2 3 4 5
+c1   11 12 2.6449E-12
+c2    6  7 30.000E-12
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 88.419E6 -1E3 1E3 88E6 -88E6
+ga    6  0 11 12 282.74E-6
+gcm   0  6 10 99 2.8274E-9
+iee  10  4 dc 15.200E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx1
+q2   12  1 14 qx2
+r2    6  9 100.00E3
+rc1   3 11 3.5368E3
+rc2   3 12 3.5368E3
+re1  13 10 87.058
+re2  14 10 87.058
+ree  10 99 13.158E6
+ro1   8  5 36
+ro2   7 99 36
+rp    3  4 38.197E3
+vb    9  0 dc 0
+vc    3 53 dc 1.8131
+ve   54  4 dc 1.8131
+vlim  7  8 dc 0
+vlp  91  0 dc 36
+vln   0 92 dc 36
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model qx1 NPN(Is=800.00E-18 Bf=75)
+.model qx2 NPN(Is=831.5365E-18 Bf=75)
+.ends

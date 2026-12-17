@@ -1,0 +1,131 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/movs.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT V130L20C 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*5.27E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 3.65E+003 ? 26 : 26 - ((ABS(I(VC))/3.65E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.60E-009
+RON 3 4 4.25E-003
+VC 4 7
+.ENDS
+.SUBCKT V150L20C 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*4.00E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 3.65E+003 ? 27 : 27 - ((ABS(I(VC))/3.65E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.60E-009
+RON 3 4 5.00E-003
+VC 4 7
+.ENDS
+.SUBCKT V230L40C 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*2.99E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 3.65E+003 ? 26 : 26 - ((ABS(I(VC))/3.65E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.60E-009
+RON 3 4 7.50E-003
+VC 4 7
+.ENDS
+.SUBCKT V130L10C 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*7.80E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 3.85E+003 ? 22 : 22 - ((ABS(I(VC))/3.85E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.60E-009
+RON 3 4 9.33E-003
+VC 4 7
+.ENDS
+.SUBCKT V150L10C 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*5.40E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 3.60E+003 ? 24 : 24 - ((ABS(I(VC))/3.60E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.60E-009
+RON 3 4 9.96E-003
+VC 4 7
+.ENDS
+.SUBCKT V230L20C 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*4.13E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 3.85E+003 ? 23 : 23 - ((ABS(I(VC))/3.85E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.60E-009
+RON 3 4 1.50E-002
+VC 4 7
+.ENDS
+.SUBCKT V112CA60 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*9.42E-003
+BUPTURN 100 0 V = ABS(I(VC)) < 8.80E+003 ? 23 : 23 - ((ABS(I(VC))/8.80E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 2.20E-009
+RON 3 4 1.48E-002
+VC 4 7
+.ENDS
+.SUBCKT V142CA60 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*1.29E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 9.00E+003 ? 20 : 20 - ((ABS(I(VC))/9.00E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.80E-009
+RON 3 4 1.84E-002
+VC 4 7
+.ENDS
+.SUBCKT V242CA60 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*7.53E-003
+BUPTURN 100 0 V = ABS(I(VC)) < 9.00E+003 ? 20 : 20 - ((ABS(I(VC))/9.00E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.00E-009
+RON 3 4 3.16E-002
+VC 4 7
+.ENDS
+.SUBCKT V130L20A 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*7.85E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 2.00E+003 ? 23 : 23 - ((ABS(I(VC))/2.00E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.90E-009
+RON 3 4 5.17E-003
+VC 4 7
+.ENDS
+.SUBCKT V250L40A 1 7
+LIN 1 2 5.00E-009H
+B1 5 0 V = (ABS(V(2)-V(3)))*4.82E-002
+BUPTURN 100 0 V = ABS(I(VC)) < 2.00E+003 ? 22 : 22 - ((ABS(I(VC))/2.00E+003)-1)^2
+B2 6 0 V = 1E-32 * (V(5)^V(100))
+B3 2 3 I = V(2,3) > 0 ? V(6) : -1 * V(6)
+ROFF 2 3 1G
+C1 2 3 1.00E-009
+RON 3 4 9.88E-003
+VC 4 7
+.ENDS

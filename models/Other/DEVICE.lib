@@ -1,0 +1,32 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/DEVICE.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*Needs new sym for tline and ltline.
+**********
+* Copyright Intusoft 1988-1997
+* All Rights Reserved
+**********
+**********
+*SRC=NBJT;NBJT;Generic Models;BJT;NPN Small Signal
+*SYM=NBJT
+* ----
+
+.SUBCKT PWM 1 2 3 4 5
+RP 1 2 1MEG
+E 6 2 POLY(2) 1 2 4 5 0 0 0 0 1
+G 1 2 POLY(2) 6 3 4 5 0 0 0 0 1K
+RS 6 3 1M
+.ENDS
+.SUBCKT VARES2 1    2     3
+R1 1 2 1E10
+G1 1 2 POLY(2) 1 2 3 0 0 0 0 0 1
+.ENDS
+.SUBCKT SWITCH 1     2     3
+R1 1 2 1E10
+G1 1 2 POLY(2) 1 2 3 0 0 0 0 0 1
+.ENDS

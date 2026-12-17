@@ -1,0 +1,171 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/OptoAcop.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* OPTO TRIAC
+* Helmut Sennewald  8/10/2004
+* MOC3020  I_trig=8mA
+*  D+  D-  MT2  MT1
+* ----
+
+.SUBCKT MOC3020 1 2 3 4
+.PARAM Itrig=15m
+.PARAM RH1=20k
+.PARAM RH2=20k
+.PARAM RH3=16.7k
+Q2 vb1 vb1p vd1 0 PNP1
+Q1 vb1p vb1 4 0 NPN1
+R3 vb1 4 {RH2}
+D1 1 2 DL
+R1 ctrl1 4 1
+C1 ctrl1 4 10µ
+R2 ctrl1 vb1 {RH1}
+R4 vd1 vb1p {RH3}
+B1 ctrl1 4 I=-500*I(D1)*3m/Itrig
+R6 vd2 vb2 {RH2}
+D3 vd2 3 D1
+Q3 vb2 vb2p 4 0 PNP1
+Q4 vb2p vb2 vd2 0 NPN1
+E1 vd2 N001 ctrl1 4 -1
+R5 N001 vb2 {RH1}
+R7 vb2p 4 {RH3}
+D2 3 vd1 D1
+R34 3 4 100MEG
+.MODEL PNP1 PNP(Is=1e-15 BF=10 Cjc=10p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL NPN1 NPN(Is=1e-15 BF=10 Cjc=10p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL D1 D(Is=0.1u Rs=2 Cj0=50p)
+.MODEL DL D(Is=1e-20 Rs=5)
+.ENDS
+.SUBCKT MOC3021 1 2 3 4
+.PARAM Itrig=8m
+.PARAM RH1=20k
+.PARAM RH2=20k
+.PARAM RH3=16.7k
+Q2 vb1 vb1p vd1 0 PNP1
+Q1 vb1p vb1 4 0 NPN1
+R3 vb1 4 {RH2}
+D1 1 2 DL
+R1 ctrl1 4 1
+C1 ctrl1 4 10µ
+R2 ctrl1 vb1 {RH1}
+R4 vd1 vb1p {RH3}
+B1 ctrl1 4 I=-500*I(D1)*3m/Itrig
+R6 vd2 vb2 {RH2}
+D3 vd2 3 D1
+Q3 vb2 vb2p 4 0 PNP1
+Q4 vb2p vb2 vd2 0 NPN1
+E1 vd2 N001 ctrl1 4 -1
+R5 N001 vb2 {RH1}
+R7 vb2p 4 {RH3}
+D2 3 vd1 D1
+R34 3 4 100MEG
+.MODEL PNP1 PNP(Is=1e-15 BF=10 Cjc=10p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL NPN1 NPN(Is=1e-15 BF=10 Cjc=10p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL D1 D(Is=0.1u Rs=2 Cj0=50p)
+.MODEL DL D(Is=1e-20 Rs=5)
+.ENDS
+.SUBCKT MOC3022 1 2 3 4
+.PARAM Itrig=5m
+.PARAM RH1=20k
+.PARAM RH2=20k
+.PARAM RH3=16.7k
+Q2 vb1 vb1p vd1 0 PNP1
+Q1 vb1p vb1 4 0 NPN1
+R3 vb1 4 {RH2}
+D1 1 2 DL
+R1 ctrl1 4 1
+C1 ctrl1 4 10µ
+R2 ctrl1 vb1 {RH1}
+R4 vd1 vb1p {RH3}
+B1 ctrl1 4 I=-500*I(D1)*3m/Itrig
+R6 vd2 vb2 {RH2}
+D3 vd2 3 D1
+Q3 vb2 vb2p 4 0 PNP1
+Q4 vb2p vb2 vd2 0 NPN1
+E1 vd2 N001 ctrl1 4 -1
+R5 N001 vb2 {RH1}
+R7 vb2p 4 {RH3}
+D2 3 vd1 D1
+R34 3 4 100MEG
+.MODEL PNP1 PNP(Is=1e-15 BF=10 Cjc=10p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL NPN1 NPN(Is=1e-15 BF=10 Cjc=10p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL D1 D(Is=0.1u Rs=2 Cj0=50p)
+.MODEL DL D(Is=1e-20 Rs=5)
+.ENDS
+.SUBCKT MOC3023 1 2 3 4
+.PARAM Itrig=3m
+.PARAM RH1=20k
+.PARAM RH2=20k
+.PARAM RH3=16.7k
+Q2 vb1 vb1p vd1 0 PNP1
+Q1 vb1p vb1 4 0 NPN1
+R3 vb1 4 {RH2}
+D1 1 2 DL
+R1 ctrl1 4 1
+C1 ctrl1 4 10µ
+R2 ctrl1 vb1 {RH1}
+R4 vd1 vb1p {RH3}
+B1 ctrl1 4 I=-500*I(D1)*3m/Itrig
+R6 vd2 vb2 {RH2}
+D3 vd2 3 D1
+Q3 vb2 vb2p 4 0 PNP1
+Q4 vb2p vb2 vd2 0 NPN1
+E1 vd2 N001 ctrl1 4 -1
+R5 N001 vb2 {RH1}
+R7 vb2p 4 {RH3}
+D2 3 vd1 D1
+R34 3 4 100MEG
+C34 3 4 30p
+.MODEL PNP1 PNP(Is=1e-15 BF=10 Cjc=5p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL NPN1 NPN(Is=1e-15 BF=10 Cjc=5p Cje=20p Tf=0.1u Ise=1e-12)
+.MODEL D1 D(Is=0.1u Rs=2 Cj0=50p)
+.MODEL DL D(Is=1e-20 Rs=5)
+.ENDS
+.subckt 4N25 1 2 3 4 5
+R1 N003 2 2
+D1 1 N003 LD
+G1 3 5 N003 2 .876m
+C1 1 2 18p
+Q1 3 5 4 [4] NP
+.model LD D(Is=1e-20 Cjo=18p)
+.model NP NPN(Bf=610 Vaf=140 Ikf=15m Rc=1 Cjc=19p Cje=7p Cjs=7p C2=1e-15)
+.ends
+.subckt 4N27 1 2 3 4 5
+R1 N003 2 2
+D1 1 N003 LD
+G1 3 5 N003 2 .582m
+C1 1 2 18p
+Q1 3 5 4 [4] NP
+.model LD D(Is=1e-20 Cjo=18p)
+.model NP NPN(Bf=610 Vaf=140 Ikf=15m Rc=1 Cjc=19p Cje=7p Cjs=7p C2=1e-15)
+.ends
+.SUBCKT HCNR200  1 2 3 4 5 6
+QLED1 8 2 7 QCPL .5
+QLED2 9 2 7 QCPL .5
+VLED 7 1 DC .685
+VPD1 8 1 DC 2
+VPD2 9 1 DC 2
+DPD1 4 3 DPHOTO
+FPD1 3 4 VPD1 -1
+CPD1 4 3 8P
+DPD2 5 6 DPHOTO
+FPD2 6 5 VPD2 -1
+CPD2 5 6 8P
+.MODEL DPHOTO D(IS=4.5E-12 RS=150 N=1.3 XTI=4 EG=1.11 CJO=14P M=1.96 VJ=1.9)
+.model QCPL NPN(IS=2.214E-19 BF=10m NF=1.010 IKF=11.00m ISE=1.167P NE=1.737 RB=3.469 VAF=100 TF=1.77U CJE=80P)
+.ENDS HCNR200
+.SUBCKT OPTOISO 1 2 4 5 6
+VM    1 12 DC 0
+D1   12  2 LED
+R1   10 11 450
+C1   11  0 1000PF
+H1   10  0 VM 3.33E-2
+G1    5  6 11 0 1
+Q1    5  6  4 QNPN
+.MODEL LED D(IS=2.5E-12 RS=.75 CJO=3.5E-11 N=2)
+.MODEL QNPN NPN(IS=3.33E-11 NF=1.35 CJC=4.74E-11 CJE=167E-12 TF=9.23E-10 TR=1.48E-7 BF=150 BR=10 IKF=.1 VAF=100
+.ENDS OPTOISO

@@ -1,0 +1,12 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/IGBT_ST.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* MODELLING FOR stgd7nb60k
+* ----
+
+.MODEL MOS NMOS LEVEL = 3 VTO   = 6.955 KP    = 6.798 THETA = 0.264

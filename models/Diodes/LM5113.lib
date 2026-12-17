@@ -1,0 +1,18 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5113.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.subckt d_d1 1 2
+d1 1 2 dd1
+.model dd1 d is=1e-015 tt=1e-011 rs=1 n=0.05 cjo=10f
+.ends d_d1
+.subckt d_d 1 2
+d1 1 2 dd
+.model dd d vfwd=7m Ron=10m
+.ends d_d

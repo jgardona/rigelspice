@@ -1,0 +1,50 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ALVTFAST.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Intusoft - Philips (Signetics) SPICE Modeling Series
+* ALVT SPICE Models
+* 29 July 1998
+*
+* Source: Intusoft P.O. Box 710 San Pedro, Ca. 90733-0710
+*         Phone: (310) 833-0710 FAX: (310) 833-9658
+*
+* INTUSOFT hereby grants the users of these macromodels a
+* non-exclusive, nontransferrable license to use these macromodels under
+* the following conditions:
+*
+*  These models are provided as is.  INTUSOFT makes no warranty, either
+*  expressed or implied about the suitability or fitness of these models
+*  for any particular purpose.  In no event will INTUSOFT be liable for
+*  special, collateral, incidental or consequential damages in
+*  connection with or arising out of the use of these macromodels.  It
+*  should be remembered that models are a simplification of the actual
+*  circuit.
+*
+*  INTUSOFT reserves the right to change these macromodels without
+*  prior notice.
+*
+* ************************
+*  IsSpice Models        *
+*  Nominal Case(s)       *
+* ************************
+* *********
+* The fastest, high-output drive family is the recently-introduced ALVT family.
+* It is operating from 2.5-volt to 3.6-volt power supply levels with full I/O compatibility
+* up to 5.5 volts. ALVT features a family of 16-bit wide functions, available in 48- and
+* 56-pin SSOP and TSSOP packages. It provides a 20% speed advantage over LVT16.
+* At the same time, output buffers provide 64 mA - capable of handling heavily-loaded
+* backplanes or buses.
+**********
+*SRC=ALVTS240f;ALVTS240f;BiCMOS;ALVT (fast);I/O Only
+*SYM=ALVT
+* ----
+
+.MODEL FHWNMOS NMOS LEVEL=3 TOX=14.25E-9 UO=460 VTO=0.625 NFS=1E11 NSUB=1E17 VMAX=153.4K XJ=0.2884E-6 RSH=6.0E3 LD=0.1125E-6 DELTA=0.598 THETA=0.04 ETA=0.0649 KAPPA=20E-18 CJ=0.415E-3 MJ=0.325 CJSW=0.247E-9 MJSW=0.249 PB=0.76 CGDO=0.428E-9 CGSO=0.428E-9 JS=420E-9 IS=0 KF=3.180E-27  AF=1.160
+.MODEL FHWPMOS PMOS LEVEL=3 TOX=14.25E-9 UO=180 VTO=-0.625 NFS=1E12 NSUB=7E16 VMAX=172K XJ=0.254E-6 RSH=4.0E3 LD=0.1075E-6 DELTA=2 THETA=0.12 ETA=0.0805 KAPPA=20E-18 CJ=0.319E-3 MJ=0.328 CJSW=0.203E-9 MJSW=0.27 PB=0.65 CGDO=0.342E-9 CGSO=0.342E-9 JS=120E-9 IS=0 KF=4.180E-28  AF=1.160
+.MODEL FHWPMOSNVBS PMOS LEVEL=3 TOX=14.25E-9 UO=180 VTO=-0.625 NFS=1E12 NSUB=7E16 VMAX=172K XJ=0.254E-6 RSH=4.0E3 LD=0.1075E-6 DELTA=2 THETA=0.12 ETA=0.0805 KAPPA=20E-18 CJ=0.319E-3 MJ=0.328 CJSW=0.203E-9 MJSW=0.27 PB=0.65 CGDO=0.342E-9 CGSO=0.342E-9 JS=120E-9 IS=0 KF=4.180E-28  AF=1.160

@@ -1,0 +1,114 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5106_TRANS.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PSpice Model Editor - Version 16.2.0
+*LM5106
+*****************************************************************************
+*  (C) Copyright 2017, 2014 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer.
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center,Texas Instruments Inc.
+* Part: LM5106
+* Date: 03MAR2017
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number:
+* EVM Users Guide:
+* Datasheet: SNVS424B-JANUARY 2006-REVISED OCTOBER 2009
+*
+*
+* Model Version: Final 1.2
+*
+*****************************************************************************
+*
+* Updates:
+* Final 1.20
+*<Made this change to the model>
+*       1. Internal boot diode has been removed.
+*
+*
+* Final 1.10
+*<Made this change to the model>
+*       1. Added VSS as internal reference to IN,EN and VDD as per datasheet
+*
+* Final 1.00
+* Release to Web
+*
+*****************************************************************************
+* ----
+
+.SUBCKT COMPHYST_VD IN OUT
+e12 out 0 value ={if((v(out)<6 & v(in)>7.15 ) | ( v(out)>6 & v(in)>6.65) ,12,0) }
+.ENDS COMPHYST_VD
+.SUBCKT COMPHYST_BST IN OUT
+e12 out 0 value ={ if((v(out)<6 & v(in)>6.8 ) | ( v(out)>6 & v(in)>6.4 ) ,12,0) }
+.ENDS COMPHYST_BST
+.SUBCKT INV IN VOUT VDD VSS
+e12 vout vss value ={if(v(in)>6,0,v(vdd,vss))}
+.ENDS INV
+.SUBCKT HIGHSIDE_DRIVER IN HO VDD_HS VSS_HS
+xinv in ho_inv vdd_hs vss_hs INV
+m1 ho ho_inv vdd_hs vdd_hs _m1
+m2 ho ho_inv vss_hs vss_hs _m2
+.model _m1 pmos w=500u l=0.6u
+.model _m2 nmos w=750u l=0.6u
+.ENDS HIGHSIDE_DRIVER
+.SUBCKT LOWSIDE_DRIVER IN LO VDD_LS VSS_LS
+xinv IN lo_inv vdd_ls vss_ls INV
+m1 lo lo_inv vdd_ls vdd_ls _m1
+m2 lo lo_inv vss_ls vss_ls _m2
+.model _m1 pmos w=500u l=0.6u
+.model _m2 nmos w=750u l=0.6u
+.ENDS LOWSIDE_DRIVER
+.SUBCKT DEADTIME HO LO RT HO_OUT LO_OUT
+v1 1 0 dc=3
+rlimit 1 101 2k
+vdummy 101 rt
+e2 10 0 table {i(vdummy)} (0,0) (19.7u, 35.4u) (21.0u,37.9u) (22.6u,40.7u) (24.6u,44.3u) (26.8u,48.5u)(29.4u,53.2u)(32.4u,58.9u)(36.4u,66.2u) (40.9u,74.5u)(47.9u,88.3u) (56.5u,106.3u)(70.3u,133.7u) (93.0u,180.1u)(135.6u,284.3u) (250.0u,657.0u)
+vref 5 0 dc=2
+vvdd 8 0 dc=12
+g1ho 0 3_ho value={i(vdummy)+v(10)}
+c1ho 3_ho 0 22.10p
+s1ho 3_ho 0 ho 0 _s1ho
+.model _s1ho vswitch ron=1 roff=10meg von=1 voff=0
+s2ho 8 ho_out 3_ho 5 _s2ho
+.model _s2ho vswitch ron=1 roff=10meg von=0.1 voff=-0.1
+r_s2ho ho_out 0 1k
+g1lo 0 3_lo value={i(vdummy)+v(10)}
+c1lo 3_lo 0 22.10p
+s1lo 3_lo 0 lo 0 _s1lo
+.model _s1lo vswitch ron=1 roff=10meg von=1 voff=0
+s2lo 8 lo_out 3_lo 5  _s2lo
+.model _s2lo vswitch ron=1 roff=10meg von=0.1 voff=-0.1
+r_s2lo lo_out 0 1k
+.ENDS DEADTIME
+.SUBCKT POWERMOS G D S PARAMS: RDSON=16m Ciss=1375p Crss=70p Coss=340p VSP=3.5 RG=1
+C_C1         S Da  {Coss} IC=0
+R_R1         Da D  10
+C_C2         Ga D  {Crss}  IC=0
+R_R2         G Ga {RG}
+C_C3         Ga S  {Ciss} IC=0
+D_D1         S Db Dbreak
+R_R3         Db D 1m
+S_switchM         D S Ga S _switchM
+RS_switchM         Ga S 100Meg
+.MODEL         _switchM VSWITCH Roff=100e6 Ron={RDSON} Voff=1.1 Von={VSP}
+.model Dbreak D Is=1e-14 Cjo=.1pF Rs=0.01
+.ENDS POWERMOS
+.SUBCKT D_D1 1 2
+D1 1 2 DD1
+.MODEL DD1 D( IS=1e-15 TT=10p Rs=0.05 N=0.1  )
+.ENDS D_D1

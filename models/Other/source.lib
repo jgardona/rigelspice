@@ -1,0 +1,65 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/source.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.Subckt 3Phases F1 F2 F3 Nul V=220 Fr=50
+V1 F1  Nul DC 0 SIN( 0 {1.4142*V} {Fr} 0 0 0)
+V3 F3  Nul DC 0 SIN( 0 {1.4142*V} {fr} 0 0 120)
+V2 F2  Nul DC 0 SIN( 0 {1.4142*V} {fr} 0 0 240)
+.ends 3Phases
+.Subckt IEC1000_4_4 COM OUT
+R1 N3  5  50
+V1 N1  COM DC 4000
+R2 N3  COM  10m
+V s  0 PULSE( 1 0 10u 10n 10n 1 2)
+C2 5  OUT  10n
+S2 N2  N3  s 0 S2_switch off
+C1 N2  COM  6u
+S1 N1  N2  s 0 switch on
+.model switch SW  vt = .5   vh = 0   ron = 10m   roff = 1Gig
+.model S2_switch SW  vt = .5   vh = 0   ron = 1gig   roff = 1m
+.ends
+.SUBCKT VIDEO NTSC
+V_HSYNC 1 0 PULSE(0 -0.4 1.4U 0.2U 0.2U 4.7U 63.56U)
+V_CB 2 0 SIN(0 0.2 3579545)
+V_CB_GATE 3 0 PULSE(0 1 7U 0.2U 0.2U 2.6U 63.56U)
+E_CB 4 0 POLY(2) (2 0) (3 0) 0 0 0 0 1
+E_HI 5 0 POLY(2) (1 0) (4 0) 0 1 1
+V_WB2 55 0 PULSE(0 1 13.4U 0.2U 0.2U 18U 63.56U)
+V_2TGEN 50 0 SIN(0 1 894886 0 0 203)
+E_2TGN 51 0 POLY(1) (50 0) 0 0 1
+V_2TGAT 52 0 PULSE(0 1 35.1255U 1N 1N 557N 63.56U)
+E_2TGTE 53 0 POLY(2) (51 0) (52 0) 0 0 0 0 1
+V_SC1 56 0 PULSE(0 0.18 47.4U 10N 10N 15U 63.56U)
+V_SC2 57 0 PULSE(0 0.18 50.4U 10N 10N 12U 63.56U)
+V_SC3 58 0 PULSE(0 0.18 53.4U 10N 10N 9U 63.56U)
+V_SC4 59 0 PULSE(0 0.18 56.4U 10N 10N 6U 63.56U)
+V_SC5 60 0 PULSE(0 0.18 59.4U 10N 10N 3U 63.56U)
+V_CB_STC 61 0 PULSE(0 1 43.4U 10N 10N 19U 63.56U)
+E_CBSTC 62 0 POLY(2) (2 0) (61 0) 0 0 0 0 1
+E_COMP NTSC 0 POLY(9) (5 0) (55 0) (53 0) (62 0) (56 0) (57 0) (58 0) (59 0) (60 0) 0 1 1 1 1 1 1 1 1 1
+R0 1 0 1MEG
+R1 2 0 1MEG
+R2 3 0 1MEG
+R3 4 0 1MEG
+R4 5 0 1MEG
+R5 50 0 1MEG
+R6 51 0 1MEG
+R7 52 0 1MEG
+R8 53 0 1MEG
+R8A 55 0 1MEG
+R9 56 0 1MEG
+R10 57 0 1MEG
+R11 58 0 1MEG
+R12 59 0 1MEG
+R13 60 0 1MEG
+R14 61 0 1MEG
+R15 62 0 1MEG
+R16 NTSC 0 1MEG
+.ENDS VIDEO

@@ -29,6 +29,7 @@ use super::modal::{self, DialogSize};
 use super::model_window::{self, ModelText};
 use super::symbol_gallery::{self, Choice};
 use crate::platform::file_dialogs::FileDialogs;
+use crate::platform::model_folder::model_folder;
 
 const ERROR: Color32 = Color32::from_rgb(220, 60, 60);
 /// The width of the content in points.
@@ -223,6 +224,15 @@ impl FileComponentDialog {
             dialog.start_reading(ctx);
         }
         Some(dialog)
+    }
+
+    /// The folder the model file picker opens in: that of the chosen file, or else the bundled
+    /// model library (feature 036, contracts/user-interface.md).
+    pub fn start_folder(&self) -> Option<PathBuf> {
+        (!self.path.is_empty())
+            .then(|| resolve_source(&self.path, self.folder.as_deref()))
+            .and_then(|file| file.parent().filter(|d| d.is_dir()).map(Path::to_path_buf))
+            .or_else(model_folder)
     }
 
     /// Reads the file at [`Self::path`] on another thread.
@@ -550,7 +560,7 @@ fn file_rows(ui: &mut Ui, dialog: &mut FileComponentDialog, files: &mut dyn File
                 .labelled_by(label)
                 .on_hover_text(&dialog.path);
             if ui.add(modal::button("Browse…")).clicked()
-                && let Some(path) = files.pick_model_file()
+                && let Some(path) = files.pick_model_file(dialog.start_folder().as_deref())
             {
                 dialog.choose_file(&path, ui.ctx());
             }

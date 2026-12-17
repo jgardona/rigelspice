@@ -1,0 +1,25 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/cmp/standard.mos
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Copyright (c) 2000-2020 Analog Devices, Inc.   All rights reserved.
+*
+* ----
+
+.model VT6K1_AB VDMOS(Rg=20 vto={0.65-1.6m*(TEMP-25)} Rds=100Meg kp=0.44 theta=0.225 Rd=0.1 Rs=200m Rb=40m Ksubthres=.1 Mtriode=1.1 Lambda=40m Cgdmin=1.5p Cgdmax=5p Cgs=7p tt=100n ibv=250u nbv=3 a=0.7 is=1.4e-13 cjo=9p bv={20+25m*(TEMP-25)} m=0.36 vj=0.8 Theta=500m mfg=ROHM Vds=20 Ron=3 Qg=0.7n Tnom={Temp})
+.model FDV301N_AB VDMOS(Rg=100 vto={0.9-2.1m*(TEMP-25)} Rds=100Meg kp=0.29 theta=0.225 Rd=0.7 Rs=20m Rb=40m Ksubthres=.1 Mtriode=0.9 Lambda=1m Cgdmin=0.6p Cgdmax=20p Cgs=9p tt=100n ibv=250u nbv=3 a=0.7 is=1.4e-13 cjo=13p bv={26+25m*(TEMP-25)} m=0.36 vj=0.8 mfg=Fairchild Vds=25 Ron=5 Qg=0.7n Tnom={Temp}))
+.model DN2540_Temp VDMOS (Rg=1 Vto={-1.52-4.5m*(temp-25)} Lambda=6m Rs={0.35*(1+3m*(temp-25))} Kp={800m/(1+6m*(temp-25))} Ksubthres=0.11 Mtriode=0.35 Rd={6*(1+3m*(Temp-25))} Cgdmax=10p Cgdmin=1p a=0.25 Cgs=100p Cjo=200p m=0.7 VJ=2.5 IS=4.0E-8 N=2.4 Rb=10 Tnom={Temp}))
+.model IRF610 VDMOS (Rg=5 Vto={4.3-6m*(temp-25)} Lambda=3m Rs={35m*(1+3.5m*(temp-25))} Kp={0.5/(1+8.8m*(temp-25))} Ksubthres={0.23*(1+4m*(temp-25))} Mtriode=0.35 Rd={0.1*(1+5m*(temp-25))} Cgdmax=260p Cgdmin=10p a=0.35 Cgs=125p Cjo=300p m=0.75 VJ=5 IS=1n N=1.3 Rb=0.01 Vds=200 Ron=0.15 Qg=67nC mfg=IH201802 )
+.model IRFP340_ VDMOS (Rg=5 Vto={3.9-6m*(temp-25)} Lambda=3m Rs={35m*(1+3.5m*(temp-25))} Kp={7.3/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.2 Rd={0.3*(1+5m*(temp-25))} Cgdmax=260p Cgdmin=10p a=0.35 Cgs=150p Cjo=300p m=0.75 VJ=5 IS=1n N=1.3 Rb=0.1 Vds=400 Ron=0.5 Qg=62nC mfg=VishIH1904)
+.model ZVP2110G_ VDMOS (pchan Rg=65 Vto={-(2.8-6m*(temp-25))} Lambda=6m Rs={2*(1+3.5m*(temp-25))} Kp={0.17/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.5 Rd={2.5*(1+5m*(temp-25))} Cgdmax=20p Cgdmin=3p a=0.5 Cgs=140p Cjo=60p Tnom=Temp m=0.5 Vj=0.75 N=3 Is=5p Rb=1 Vds=-100 Ron=8 Qg=2nC mfg=DioInc1904)
+.model IRFP340 VDMOS (Rg=5 Vto={3.9-6m*(temp-25)} Lambda=3m Rs={35m*(1+3.5m*(temp-25))} Kp={7.3/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.2 Rd={0.3*(1+5m*(temp-25))} Cgdmax=260p Cgdmin=10p a=0.35 Cgs=150p Cjo=300p m=0.75 VJ=5 IS=1n N=1.3 Rb=0.1 Vds=400 Ron=0.5 Qg=62nC mfg=VishIH1904)
+.model IRFP9140_ VDMOS (nchan Rg=6 Vto={4-6m*(temp-25)} Lambda=4m Rs={35m*(1+3.5m*(temp-25))} Kp={12/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.25 Rd={0.1*(1+5m*(temp-25))} Cgdmax=1800p Cgdmin=50p a=0.5 Cgs=900p Cjo=1100p m=0.5 Vj=0.75 N=3 Is=10p Rb=0.08 Vds=-100 Ron=0.2 Qg=61nC mfg=VishIH1904)
+.model ZVP2110G VDMOS (pchan Rg=65 Vto={-(2.8-6m*(temp-25))} Lambda=6m Rs={2*(1+3.5m*(temp-25))} Kp={0.17/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.5 Rd={2.5*(1+5m*(temp-25))} Cgdmax=20p Cgdmin=3p a=0.5 Cgs=140p Cjo=60p Tnom=Temp m=0.5 Vj=0.75 N=3 Is=5p Rb=1 Vds=-100 Ron=8 Qg=2nC mfg=DioInc1904)
+.model VN88AFD VDMOS (Rg=1 Vto={1.25-3.5m*(temp-25)} Lambda=0m Rs={3*(1+1m*(temp-25))} Kp={0.41/(1+9m*(temp-25))} Ksubthres={0.4*(1+1m*(temp-25))} Mtriode=1 Rd={0.1*(1+1m*(temp-25))} Cgdmax=10p Cgdmin=0.7p a=1 Cgs=35p Cjo=40p m=0.75 VJ=5 IS=1p N=1.3 Rb=0.1 Vds=80 Ron=4 Qg=0.5nC mfg=VishIH1904)
+.model VN88AFD_ VDMOS (Rg=1 Vto={1.25-3.5m*(temp-25)} Lambda=0m Rs={3*(1+1m*(temp-25))} Kp={0.41/(1+9m*(temp-25))} Ksubthres={0.4*(1+1m*(temp-25))} Mtriode=1 Rd={0.1*(1+1m*(temp-25))} Cgdmax=10p Cgdmin=0.7p a=1 Cgs=35p Cjo=40p m=0.75 VJ=5 IS=1p N=1.3 Rb=0.1 Vds=80 Ron=4 Qg=0.5nC mfg=VishIH1904)
+.model ZVP2110G__ VDMOS (pchan Rg=65 Vto={-(2.8-6m*(temp-25))} Lambda=6m Rs={2*(1+3.5m*(temp-25))} Kp={0.17/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.5 Rd={2.5*(1+5m*(temp-25))} Cgdmax=20p Cgdmin=3p a=0.5 Cgs=140p Cjo=60p Tnom=Temp m=0.5 Vj=0.75 N=3 Is=5p Rb=1 Vds=-100 Ron=8 Qg=2nC mfg=DioInc1904)
+.model IRFP9240_ VDMOS (nchan Rg=6 Vto={4.0-6m*(temp-25)} Lambda=4m Rs={64m*(1+3.5m*(temp-25))} Kp={9/(1+8.8m*(temp-25))} Ksubthres={0.15*(1+4m*(temp-25))} Mtriode=0.2 Rd={0.25*(1+5m*(temp-25))} Cgdmax=1800p Cgdmin=50p a=0.5 Cgs=900p Cjo=1100p m=0.5 Vj=0.75 N=3 Is=10p Rb=0.08 Vds=-200 Ron=0.5 Qg=44nC mfg=VishIH1904)

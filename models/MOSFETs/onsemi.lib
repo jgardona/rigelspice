@@ -1,0 +1,68 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/onsemi.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*
+* ----
+
+.subckt mtd3055vlG_ON  10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 0.04691 TC=0.01288,1.94363e-05
+RDRAIN2    4   5 1e-06 TC=0.01288,1.94363e-05
+RSOURCE   31   6 0.0252 TC=-0.00485,3.38002e-06
+RDBODY     8  30 0.0135  TC=0.002173,9.40064e-07
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.8e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 3.754e-10
+M1       5  2  6  6  MAIN
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 1.86 KP      = 6.9 GAMMA   = 2 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 3.902e-10 VJ      = 0.1831 M       = 0.6195 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.model DBODY D  ( IS      = 9.601e-13 RS      = 0 N       = 1.026 TT      = 6e-08 CJO     = 4.47e-10 VJ      = 0.789657 M       = 0.450627 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 65 IBV     = 0.00025)
+.ENDS
+.subckt mtp75n03hdlG_ON  10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 0.00307 TC=0.009252,-1.73292e-05
+RDRAIN2    4   5 1e-06 TC=0.009252,-1.73292e-05
+RSOURCE   31   6 0.0008 TC=-0.01848,9.07198e-05
+RDBODY     8  30 0.0028  TC=0.003339,3.54098e-06
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.8e-08
+RGDMAX      2   3 1e+08
+CGS         2   6 3.881e-09
+M1       5  2  6  6  MAIN
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 1.95 KP      = 113.3 GAMMA   = 1.5 PHI     = 0.6 LAMBDA  = 0.1 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 0.1 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 3.902e-10 VJ      = 0.1831 M       = 0.6195 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.132e-11 RS      = 0 N       = 1.005 TT      = 1.8e-08 CJO     = 5.088e-09 VJ      = 0.6819 M       = 0.3862 EG      = 1.11 XTI     = 2 KF      = 0 AF      = 1 FC      = 0.5 BV      = 36 IBV     = 0.00025)
+.ENDS
+.subckt mtsf2p03hdG_ON  10 20 30
+LDRAIN  10  11  1e-09
+LGATE   20  21  1e-09
+LSOURCE 30  31  1e-09
+RDRAIN1    4  11 0.0422 TC=0.00903767,-1.24229e-05
+RDRAIN2    4   5 0.001 TC=0.00903767,-1.24229e-05
+RSOURCE   31   6 0.01085 TC=-0.0196256,9.73821e-05
+RDBODY     8  30 0.006711  TC=-0.0267059,0.00019042
+RGATE      21   2 5
+DBODY       11  8  DBODY
+DGD         11  3  DGD
+CGDMAX      2   3 2.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 4.18e-10
+M1       5  2  6  6  MAIN
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -2.103 KP      = 5.5 GAMMA   = 1.1 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.1)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 3.902e-10 VJ      = 0.1831 M       = 0.6195 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 4.805e-13 RS      = 0.0471 N       = 1.014 TT      = 7e-09 CJO     = 5.996e-10 VJ      = 0.6743 M       = 0.3906 EG      = 1.11 XTI     = 5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 43 IBV     = 0.00015)
+.ENDS

@@ -1,0 +1,1025 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/lin_tech.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Linear Technology op-amps and reference diodes models
+*
+*------------------------------------------------------------------
+*
+* LTC.LIB 5/31/99
+* RELEASE 3.6
+* A library of Linear Technology SPICE subcircuit definitions
+*
+* This library of macromodels is being supplied to LTC users as an
+* aid to circuit designs.  While the models reflect reasonably
+* close similarity to corresponding devices in performance terms,
+* their use is not suggested as a replacement for breadboarding.
+* Simulation should be used as a forerunner or a supplement to
+* traditional lab testing.
+*
+* Users should very carefully note the following factors regarding
+* these models:  Model performance in general will reflect typical
+* baseline specs for a given device, and certain aspects of per-
+* formance may not be modeled fully.  While reasonable care has
+* been taken in their preparation, we cannot be responsible for
+* correct application on any and all computer systems. Model users
+* are hereby notified that these models are supplied "as is", with
+* no direct or implied responsibility on the part of LTC for their
+* operation within a customer circuit or system.  Further, Linear
+* Technology Corporation reserves the right to change these models
+* without prior notice.
+*
+* In all cases, the current data sheet information for a given real
+* device is your final design guideline, and is the only actual
+* performance guarantee.  For further technical information, refer
+* to individual device data sheets.  Your feedback and suggestions
+* on these models is appreciated!
+*
+* Linear Technology Corporation
+* 1630 McCarthy Blvd.
+* Milpitas, CA   95035-7417
+* voice: (408) 432-1900
+* fax:   (408) 434-0507
+*
+* Model updates are immediately posted to our website at:
+*
+* www.linear-tech.com
+*
+* This file contains the following models:
+*
+* Name       connections
+*
+* COMP1016/LT   1   2   101 102 200 300 400 500
+* COMP1116/LT   1   2   101 102 200 300 400 500
+* COMP1442/LT   1  2  101 200 300  350  420
+* COMP1443/LT   1   2   101 200 300 400
+* COMP1444/LT   1   2   101 200  300  360
+* COMP1445/LT   1   2   101 200 300 360
+* COMP1540/LT   1   2   101 200 300 350 400 420
+* HYST1444/LT   350 360 101 200 300 420
+* HYST1445/LT   350 360 101 200 300 420
+* LF155/LT 3 2 7 4 6
+* LF155A/LT 3 2 7 4 6
+* LF156/LT 3 2 7 4 6
+* LF156A/LT 3 2 7 4 6
+* LF355/LT 3 2 7 4 6
+* LF355A/LT 3 2 7 4 6
+* LF356/LT 3 2 7 4 6
+* LF356A/LT 3 2 7 4 6
+* LF412/LT 3 2 7 4 6
+* LF412A/LT 3 2 7 4 6
+* LH2108/LT     3 2 7 4 6 1 8
+* LH2108A/LT    3 2 7 4 6 1 8
+* LM101A/LT 3 2 7 4 6 1 8
+* LM107/LT 3 2 7 4 6
+* LM108/LT 3 2 7 4 6 1 8
+* LM108A/LT 3 2 7 4 6 1 8
+* LM10C/LT 3 2 7 4 6 1 8
+* LM118/LT 3 2 7 4 6
+* LM301A/LT 3 2 7 4 6 1 8
+* LM307/LT 3 2 7 4 6
+* LM308/LT 3 2 7 4 6 1 8
+* LM308A/LT 3 2 7 4 6 1 8
+* LM318/LT 3 2 7 4 6
+* LM318S8/LT 3 2 7 4 6
+* LT1001/LT 3 2 7 4 6
+* LT1001A/LT 3 2 7 4 6
+* LT1001S8/LT 3 2 7 4 6
+* LT1002/LT 3 2 7 4 6
+* LT1002A/LT 3 2 7 4 6
+* LT1006/LT 1 2 3 4 5
+* LT1006A/LT 1 2 3 4 5
+* LT1006S8/LT 1 2 3 4 5
+* LT1007/LT 3 2 7 4 6
+* LT1007A/LT 3 2 7 4 6
+* LT1007CS/LT 3 2 7 4 6
+* LT1008/LT 3 2 7 4 6 1 8
+* LT1010/LT     1    2    3    4    5
+* LT1012/LT 3 2 7 4 6
+* LT1012A/LT 3 2 7 4 6
+* LT1012D/LT 3 2 7 4 6
+* LT1012S8/LT 3 2 7 4 6
+* LT1013/LT 1 2 3 4 5
+* LT1013A/LT 1 2 3 4 5
+* LT1013D/LT 1 2 3 4 5
+* LT1014/LT 1 2 3 4 5
+* LT1014A/LT 1 2 3 4 5
+* LT1014D/LT 1 2 3 4 5
+* LT1016/LT     1   2   3   4   5   6   7   8
+* LT1022/LT 3 2 7 4 6
+* LT1022A/LT 3 2 7 4 6
+* LT1024/LT 3 2 7 4 6
+* LT1024A/LT 3 2 7 4 6
+* LT1028/LT 3 2 7 4 6
+* LT1028A/LT 3 2 7 4 6
+* LT1028CS/LT 3 2 7 4 6
+* LT1028N/LT    3 2 7 4 6 5
+* LT1037/LT 3 2 7 4 6
+* LT1037A/LT 3 2 7 4 6
+* LT1037CS/LT 3 2 7 4 6
+* LT1055/LT 3 2 7 4 6
+* LT1055A/LT 3 2 7 4 6
+* LT1055S8/LT 3 2 7 4 6
+* LT1056/LT 3 2 7 4 6
+* LT1056A/LT 3 2 7 4 6
+* LT1056S8/LT 3 2 7 4 6
+* LT1057/LT 3 2 7 4 6
+* LT1057A/LT 3 2 7 4 6
+* LT1057S/LT 3 2 7 4 6
+* LT1058/LT 3 2 7 4 6
+* LT1058A/LT 3 2 7 4 6
+* LT1059/LT     3 2 7 4 6
+* LT1059A/LT    3 2 7 4 6
+* LT1077/LT 3 2 7 4 6
+* LT1077A/LT    3 2 7 4 6
+* LT1078/LT 3 2 7 4 6
+* LT1078A/LT 3 2 7 4 6
+* LT1079/LT 3 2 7 4 6
+* LT1079A/LT 3 2 7 4 6
+* LT1083/LT     1   2   3
+* LT1084/LT     1   2   3
+* LT1085/LT     1   2   3
+* LT1097/LT 3 2 7 4 6
+* LT1101/LT 1 2 3 4 5 6 7 8
+* LT1101A/LT    1 2 3 4 5 6 7 8
+* LT1102/LT     1   2   3   4   5   6   7   8
+* LT1102A/LT    1   2   3   4   5   6   7   8
+* LT1112/LT     3 2 7 4 6
+* LT1113/LT     1 2 3 4 5
+* LT1114/LT     3 2 7 4 6
+* LT1115/LT 3 2 7 4 6
+* LT1116/LT     1   2   3   4   5   6   7   8
+* LT1121/LT     1   2   3   5   8
+* LT1122/LT 3 2 7 4 6
+* LT1124/LT     3 2 7 4 6
+* LT1125/LT     3 2 7 4 6
+* LT1126/LT     3 2 7 4 6
+* LT1127/LT     3 2 7 4 6
+* LT1128/LT     1 2 3 4 5 6
+* LT1129/LT     1   2   3   4   5
+* LT1167/LT     1   2   3   4   5   6   7   8
+* LT1167_IN1/LT 1 2 3 4 5
+* LT1167_IN2/LT 1 2 3 4 5
+* LT1167_OUT/LT 1 2 3 4 5
+* LT1169/LT     3 2 7 4 6
+* LT1178/LT 3 2 7 4 6
+* LT1178A/LT 3 2 7 4 6
+* LT1179/LT 3 2 7 4 6
+* LT1179A/LT 3 2 7 4 6
+* LT1187/LT 3 2 7 4 6 REF FB
+* LT1189/LT 3 2 7 4 6 REF FB
+* LT118A/LT 3 2 7 4 6
+* LT1190/LT 3 2 7 4 6
+* LT1191/LT 3 2 7 4 6
+* LT1192/LT 3 2 7 4 6
+* LT1193/LT 3 2 7 4 6 REF FB
+* LT1194/LT 3 2 7 4 6 REF VOS1 VOS2
+* LT1195/LT 3 2 7 4 6
+* LT1200/LT 3 2 7 4 6
+* LT1201/LT 3 2 7 4 6
+* LT1202/LT 3 2 7 4 6
+* LT1206/LT  3  2  7  4  6  8
+* LT1207/LT     3 2 7 4 6 8
+* LT1208/LT 3 2 7 4 6
+* LT1209/LT 3 2 7 4 6
+* LT1210/LT     3 2 7 4 6 8
+* LT1211/LT 3 2 7 4 6
+* LT1212/LT 3 2 7 4 6
+* LT1213/LT 3 2 7 4 6
+* LT1214/LT 3 2 7 4 6
+* LT1215/LT 3 2 7 4 6
+* LT1216/LT 3 2 7 4 6
+* LT1217/LT 3 2 7 4 6
+* LT1218/LT     3 2 7 4 6
+* LT1219/LT     1 2 3 4 5 8
+* LT1220/LT 3 2 7 4 6
+* LT1221/LT 3 2 7 4 6
+* LT1222/LT     3 2 7 4 6 8
+* LT1223/LT 3 2 7 4 6
+* LT1224/LT 3 2 7 4 6
+* LT1225/LT 3 2 7 4 6
+* LT1226/LT 3 2 7 4 6
+* LT1227/LT 3 2 7 4 6
+* LT1228/LT 1 2 3 4 5 6 7 8
+* LT1229/LT 3 2 7 4 6
+* LT1230/LT 3 2 7 4 6
+* LT1251/LT   1 2 3 4 5 6 7 8 9 10 11 12 13 14
+* LT1252/LT 3 2 7 4 6
+* LT1253/LT 3 2 7 4 6
+* LT1254/LT 3 2 7 4 6
+* LT1256/LT   1 2 3 4 5 6 7 8 9 10 11 12 13 14
+* LT1259/LT  3  2  7  4  6
+* LT1260/LT  3  2  7  4  6
+* LT1328/LT     IN FILTER FSW GND DATA VCC MODE VBIAS
+* LT1328PD/LT   A K L
+* LT1351/LT     3 2 7 4 6
+* LT1352/LT     3 2 7 4 6
+* LT1353/LT     3 2 7 4 6
+* LT1354/LT  3  2  7  4  6
+* LT1355/LT  3  2  7  4  6
+* LT1356/LT  3  2  7  4  6
+* LT1357/LT  3  2  7  4  6
+* LT1358/LT  3  2  7  4  6
+* LT1359/LT  3  2  7  4  6
+* LT1360/LT  3  2  7  4  6
+* LT1361/LT  3  2  7  4  6
+* LT1362/LT  3  2  7  4  6
+* LT1363/LT  3  2  7  4  6
+* LT1364/LT  3  2  7  4  6
+* LT1365/LT  3  2  7  4  6
+* LT1366/LT     3 2 7 4 6
+* LT1367/LT     3 2 7 4 6
+* LT1368/LT     1 2 3 4 5
+* LT1369/LT     3 2 7 4 6
+* LT1394/LT     1    2    3    4    5    6    7    8
+* LT1394_MD/LT  1 2 101 102 200 300 400 600
+* LT1398/LT     2   1  14  11  15  16
+* LT1398_MD/LT  1 2 3 4 5 6
+* LT1399/LT     2   1   14  11  15  16
+* LT1399_MD/LT  1 2 3 4 5 6
+* LT1413/LT     1 2 3 4 5
+* LT1413A/LT    1 2 3 4 5
+* LT1431/LT     1 2 3 4 5 6 7 8
+* LT1462/LT     1 2 3 4 5
+* LT1463/LT     3 2 7 4 6
+* LT1464/LT     1 2 3 4 5
+* LT1465/LT     3 2 7 4 6
+* LT1466/LT     1 2 3 4 5
+* LT1466L/LT    3 2 7 4 6
+* LT1467/LT     3 2 7 4 6
+* LT1467L/LT    3 2 7 4 6
+* LT1468/LT     3 2 7 4 6
+* LT1490/LT     1 2 3 4 5
+* LT1491/LT     3 2 7 4 6
+* LT1492/LT     1 2 3 4 5
+* LT1493/LT     3 2 7 4 6
+* LT1495/LT     1 2 3 4 5
+* LT1496/LT     3 2 7 4 6
+* LT1497/LT     3 2 7 4 6
+* LT1498/LT     3 2 7 4 6
+* LT1499/LT     3 2 7 4 6
+* LT1521/LT     1   2   3   5   8
+* LT1529/LT     1   2   3   4   5
+* LT1630/LT     3   2   8   4   1
+* LT1630_MD/LT 1 2 3 4 5
+* LT1631/LT     3   2   4  11  1
+* LT1631_MD/LT  1 2 3 4 5
+* LT1632/LT     3   2   8   4   1
+* LT1632_MD/LT  1 2 3 4 5
+* LT1633/LT     3   2   4   11  1
+* LT1633_MD/LT  1 2 3 4 5
+* LT1635/LT     3 2 7 4 6 1 8
+* LT1636/LT     3   2   7   4   6   5
+* LT1636_MD/LT  1 2 3 4 5 8
+* LT1638/LT     3   2   8   4   1
+* LT1638_MD/LT  1 2 3 4 5
+* LT1639/LT     3   2   4   11  1
+* LT1639_MD/LT  1 2 3 4 5
+* LT1671/LT     1    2    3    4    5    6    7    8
+* LT1671_MD/LT  1 2 101 102 200 300 400 600
+* LT1720/LT     1   2   8   5   7
+* LT1720_MD/LT  1 2 101 200 300
+* LT2078/LT     3 2 7 4 6
+* LT2078A/LT    3 2 7 4 6
+* LT2079/LT     3 2 7 4 6
+* LT2079A/LT    3 2 7 4 6
+* LT2178/LT     3 2 7 4 6
+* LT2178A/LT    3 2 7 4 6
+* LT2179/LT     3 2 7 4 6
+* LT2179A/LT    3 2 7 4 6
+* LT318A/LT 3 2 7 4 6
+* LTC1043/LT    7   8   11  13  14  12  16  4   17
+* LTC1047/LT  3  2  7  4  6
+* LTC1049/LT  3  2  7  4  6
+* LTC1050/LT  3  2  7  4  6
+* LTC1050A/LT  3  2  7  4  6
+* LTC1051/LT  3  2  7  4  6
+* LTC1051A/LT   3 2 7 4 6
+* LTC1052/LT  3  2  7  4  6
+* LTC1052CS/LT  3  2  7  4  6
+* LTC1053/LT   3  2  7  4  6
+* LTC1100/LT    1   2   3   4   5   6   7   8
+* LTC1100A/LT   1 2 3 4 5 6 7 8
+* LTC1150/LT  3  2  7  4  6
+* LTC1151/LT    3 2 7 4 6
+* LTC1152/LT    1 2 3 4 5   6    8    9
+* LTC1250/LT    1 2 3 4 5
+* LTC1440/LT    1    2    200  300  101  400    420  350
+* LTC1441/LT    1   2   3   4   7
+* LTC1441MD/LT  1   2   101 200 300
+* LTC1442/LT    1    2    3    4    5    6    7    8
+* LTC1443/LT    2    3    4    5    8    9    14
+* LTC1444/LT    2    3    4    5    8    9    14
+* LTC1445/LT    2    3    4    5    8    9    14
+* LTC1540/LT    1    2    3    4    5    6    7    8
+* LTC1541/LT    1 2 3 4 5 6 7 8
+* LTC1541_COMP/LT 1 2 101 200 300
+* LTC1541_OP/LT 1 2 3 4 5
+* LTC1541_REF/LT 420 200 300
+* LTC1542/LT    1 2 3 4 5 6 7 8
+* LTC1542_COMP/LT 1 2 101 200 300
+* LTC1542_OP/LT 1 2 3 4 5
+* LTC7652/LT  3  2  7  4  6
+* MD1010/LT     1 3 4 5 6
+* MD1028/LT     1 2 3 4 5 6
+* MD1121/LT     1 2 3 4 5
+* MD1521/LT     1 2 3 4 5
+* OP-05/LT       3 2 7 4 6
+* OP-05A/LT 3 2 7 4 6
+* OP-05C/LT 3 2 7 4 6
+* OP-05E/LT 3 2 7 4 6
+* OP-07/LT 3 2 7 4 6
+* OP-07A/LT 3 2 7 4 6
+* OP-07C/LT 3 2 7 4 6
+* OP-07CS8/LT 3 2 7 4 6
+* OP-07E/LT 3 2 7 4 6
+* OP-15A/LT 3 2 7 4 6
+* OP-15B/LT 3 2 7 4 6
+* OP-15C/LT 3 2 7 4 6
+* OP-15E/LT 3 2 7 4 6
+* OP-15F/LT 3 2 7 4 6
+* OP-15G/LT 3 2 7 4 6
+* OP-16A/LT 3 2 7 4 6
+* OP-16B/LT 3 2 7 4 6
+* OP-16C/LT 3 2 7 4 6
+* OP-16E/LT 3 2 7 4 6
+* OP-16F/LT 3 2 7 4 6
+* OP-16G/LT 3 2 7 4 6
+* OP-215A/LT 3 2 7 4 6
+* OP-215C/LT 3 2 7 4 6
+* OP-215E/LT 3 2 7 4 6
+* OP-215G/LT 3 2 7 4 6
+* OP-227/LT 3 2 7 4 6
+* OP-227A/LT 3 2 7 4 6
+* OP-227C/LT 3 2 7 4 6
+* OP-227E/LT 3 2 7 4 6
+* OP-227G/LT 3 2 7 4 6
+* OP-237/LT 3 2 7 4 6
+* OP-237A/LT 3 2 7 4 6
+* OP-237C/LT 3 2 7 4 6
+* OP-237E/LT 3 2 7 4 6
+* OP-237G/LT 3 2 7 4 6
+* OP-27/LT 3 2 7 4 6
+* OP-27A/LT 3 2 7 4 6
+* OP-27C/LT 3 2 7 4 6
+* OP-27E/LT 3 2 7 4 6
+* OP-27G/LT 3 2 7 4 6
+* OP-37/LT 3 2 7 4 6
+* OP-37A/LT 3 2 7 4 6
+* OP-37C/LT 3 2 7 4 6
+* OP-37E/LT 3 2 7 4 6
+* OP-37G/LT 3 2 7 4 6
+* OP-97/LT 3 2 7 4 6
+* OP1635/LT     1 2 3 4 5
+* OP-16F/LT      3 2 7 4 6
+* REF1442/LT    420 300
+* REF1443/LT    420 300
+* REF1444/LT    420 300
+* REF1445/LT    420 300
+* REF1540/LT    420 300
+* REF1635/LT    1 4 7 8
+* X1LTC1043/LT  1  2 25 14 15 ;NESTED SUBCIRCUIT--DO NOT CALL
+*
+*
+* Each model is written as a subcircuit using the .SUBCKT statement, and ends
+* with a .ENDS statement.  There are also comment line asterisks "*" and an
+* asterisk dollar sign "*$" separating each file as shown below:
+*
+*        .ENDS LT1078
+*        *
+*        *$
+*        *
+*        .SUBCKT LT1079
+*
+* You can copy models and paste them into your own customized library files,
+* but make sure you get everything between the * *$ * separators.
+*
+* Some of our models, such as the duals and quads of a single op amp, call
+* the .SUBCKT of the single, thereby nesting .SUBCKT calls.  Where this
+* occurs, you'll have to copy not only the .SUBCKT for the device you're
+* after, but also the nested .SUBCKT.  For example, if you want to copy the
+* LT1101 instrumentation amplifier, you'll have to also copy the LT1078
+* subcircuit from which the LT1101 is constructed.  Presently, maximum nesting
+* is one deep, simplifying this task, but some top-level models combine
+* several subcircuits.
+*
+* Calls from a SPICE circuit file to a model .SUBCKT file are accomplished as
+* follows:
+*
+* XANYNAME 3 2 7 4 6 LT1078
+* .LIB LTC.LIB
+*
+* The device XANYNAME must start with the letter X, and can be followed
+* with a name of your choice. X1, X2, X3, XOA1 XOA2, XPREAMP, XFILTER,
+* XBUFFER, XGAIN10 are examples of names you can use for subcircuit calls.
+*
+* The node numbers DO NOT have to match those used by LTC in the .SUBCKT
+* file.  Only the ORDER and QUANTITY of node numbers are important.  You can
+* just as easily use the following pin numbering scheme:
+*
+* XANYNAME POS NEG 7 0 385 LT1078
+*
+* When SPICE calls the LT1078, nodes POS NEG 7 0 385 from your circuit file
+* will be paired with 3 2 7 4 6 from the .SUBCKT in that order.  You can
+* pick your own names, but you can't change the order of the connections.
+* For example, you can't use
+*
+* XANYNAME 7 4 3 2 6 LT1078
+*
+* and expect node 7 to be the positive supply connection.  SPICE will connect
+* node 7 to the first .SUBCKT node entry, the non-inverting input.
+*
+* The last item in a subcircuit call is the name of the subcircuit, shown
+* in the examples above as LT1078.
+*
+* Don't forget the .LIB statement. The circuit file will use this to
+* look for your subcircuit calls.  In the example above, SPICE will search
+* the file LTC.LIB until it finds a statement .SUBCKT LT1078. Next it extracts
+* all lines that follow until it finds .ENDS LT1078. This becomes the XANYNAME
+* subcircuit definition for your circuit file.
+*
+* If you have a complicated circuit with 2 or more different op amps, only one
+* .LIB statement is necessary.  For example:
+*
+* XPREAMP 3  2  7  4  6  LT2078
+* XDRIVE  13 12 7  4  16 LT1413
+* XCOMP   16 22 7  4  26 LT1413
+* .LIB LTC.LIB
+*
+* Note that on the website and CDROM our library file now carries the version
+* number (e.g. LTC36.LIB for version 3.6).  This should eliminate previous
+* confusion surrounding the revision number of a particular .LIB file.
+*
+* Macromodel connections:
+*
+* The LTC model library has one basic connection type.
+* Almost all of the op amp models use a conventional 8-pin, single op amp
+* pinout.  This means the connection node numbers match the pin numbers
+* on an actual "standard" 8-pin, single op amp package:
+*
+* CONNECTIONS:     +  -  V+ V- O
+*.SUBCKT LT1078A   3  2  7  4  6
+*
+* Even if the op amp is a dual, quad, or has a non-"standard" pinout
+* or package, we still try to adhere to this node order and numbering system
+* to denote the five pins/nodes essential to any amplifier.
+*
+* Some amplifiers have compensation pins, and nodes 1 and 8 are used for
+* this purpose. Compensation nodes are listed after the first 5 connections:
+*
+* CONNECTIONS:     +  -  V+ V- O  CA CB
+*.SUBCKT LM101A    3  2  7  4  6  1  8
+* USE C=30 PF IN MAIN CIRCUIT (CA TO CB).
+*
+* A few devices have other features, such as the reference on the LM10C. For
+* this model nodes 1 and 8 match the pins:  1=ref out, 8=ref feedback. In
+* other cases node numbers 1 and 8 may not match the physical pinout
+* of the actual device, but are still used by the subcircuit to designate
+* connections to the extra features.  There are several cases where, to avoid
+* confusion, nodes connecting to the extra features carry the pin name,
+* instead of the pin number, such as REF, FB, etc.
+*
+* The 1006, 1413, 1014, and 1490 node connections are in the + - V+ V- O
+* order, but the nodes are named 1-2-3-4-5.
+*
+* Several devices have unusual features or functions and do not follow the
+* 3-2-7-4-6 connection convention.  For these special cases the node
+* connections are explained at the beginning of the model.  Examples include:
+*
+* LT1251 video fader
+* LT1256 video fader
+* LT1228 OTA/CFA
+* LT1100 instrumentation amplifier
+* LT1101 instrumentation amplifier
+* LT1102 instrumentation amplifier
+*
+* The whole purpose for following the 3-2-7-4-6 convention is to simplify
+* swapping models within a circuit file, making it easy to compare the
+* response of various amplifiers.  It is important to note that when a
+* model is called within a circuit file, you are allowed to name the nodes
+* as you see fit; only the ORDER and QUANTITY of the connections is
+* important.
+*
+*
+*
+* Macromodels follow:
+*
+*
+*$
+* ----------------------------------------------------------------------- *
+* ----
+
+.SUBCKT LT1206/LT  3  2  7  4  6  8
+Q2A 4 3 10 QPI
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11A 7 QPI 0.55
+Q6A 13 11A 7 QPI
+RBC 11 11A 60
+Q7A 4 9 12 QPI
+Q8A 12 12 13 QPI
+Q9A 7  13 14 QNI
+Q10A 4 9 14  QPI
+Q11A 7 15 16 QNI 24
+RSCA 16 6 1.2
+RBA 14 15 50
+IBA 7 10 DC 750U
+ROA 7 10 73K
+DIA 10 7 DCC 2
+Q2B 7 3 110 QNI
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111B 4 QNI 0.55
+Q6B 113 111B 4 QNI
+RBD 111 111B 60
+Q7B 7 9 112 QNI
+Q8B 112 112 113 QNI
+Q9B 4 113 114 QPI
+Q10B 7 9 114  QNI
+Q11B 4 115 116 QPI 24
+RSCB 6 116  1.2
+RBB 114 115 50
+IBB 110 4 DC 750U
+ROB 110 4 73K
+DIB 4 110 DCC 2
+CM1 7 11 70PF
+CM2 111 4 70PF
+CM3 9 0 2PF
+CM4 9 18 8PF
+RIB 7 11 75K
+RC 2 200 10
+R9 9 0 250K
+R10 18 8 500
+R11 8 17 100
+D1 9 6 DCC
+D2 6 9 DCC
+D3 9 7 DCC 1.4
+D4 4 9 DCC 1.4
+EC 17 0 9 0 1
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN BF=150 TF=400P
+.MODEL QPI PNP BF=150 TF=400P
+.ENDS LT1206/LT
+.SUBCKT LT1207/LT     3 2 7 4 6 8
+X_LT1207 3 2 7 4 6 8 LT1206/LT
+.ENDS LT1207/LT
+.SUBCKT LT1210/LT     3 2 7 4 6 8
+Q2A 4 3A 10 QPI
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11A 7 QPI 0.55
+Q6A 13 11A 7 QPI
+RBC 11 11A 60
+Q7A 4 9 12 QPI
+Q8A 12 12 13 QPI
+Q9A 7  13 14 QNI  2
+Q10A 4 9 14  QPI  2
+Q11A 7 15 16 QNI 48
+RSCA 16 6A .3
+RBA 14 15 12
+IBA 7 10 DC 750U
+ROA 7 10 73K
+DIA 10 7 DCC 2
+Q2B 7 3A 110 QNI
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111B 4 QNI 0.55
+Q6B 113 111B 4 QNI
+RBD 111 111B 60
+Q7B 7 9 112 QNI
+Q8B 112 112 113 QNI
+Q9B 4 113 114 QPI 2
+Q10B 7 9 114  QNI 2
+Q11B 4 115 116 QPI 48
+RSCB 6A 116  .3
+RBB 114 115 12
+IBB 110 4 DC 750U
+ROB 110 4 73K
+DIB 4 110 DCC 2
+CM1 7 11 100PF
+CM2 111 4 100PF
+CM3 9 0 2PF
+CM4 9 18 8PF
+RIB 7 11 75K
+RC 2 200 10
+R9 9 0 250K
+R10 18 8 500
+R11 8 17 100
+D1 9 6A DCC
+D2 6A 9 DCC
+D3 9 7 DCC 1.4
+D4 4 9 DCC 1.4
+EC 17 0 9 0 1
+LINP  3 3A 5N
+LOUT  6A 6 5N
+KIO LINP LOUT .7
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN BF=150 TF=400P
+.MODEL QPI PNP BF=150 TF=400P
+.ENDS LT1210/LT
+.SUBCKT LT1227/LT 3 2 7 4 6
+Q2A 4 3 10 QPI 0.5
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11 7 QPI
+Q6A 12 11 7 QPI 2
+Q7A 4 9 12 QPI
+Q8A 7 12 13 QNI 10
+RSCA 13 6 12
+IBA 7 10 DC 325U
+RBA 7 10 73K
+DIA 10 7 DCC 3
+Q2B 7 3 110 QNI 0.5
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111 4 QNI
+Q6B 112 111 4 QNI 2
+Q7B 7 9 112 QNI
+Q8B 4 112 113 QPI 10
+RSCB 6 113  12
+IBB 110 4 DC 325U
+RBB 110 4 73K
+DIB 4 110 DCC 5
+CM1 7 11 10PF
+CM2 111 4 10PF
+RIB 7 11 75K
+RC 2 200 75
+R9 9 0 250K
+D1 9 6 DC
+D2 6 9 DC
+D3 9 7 DCC
+D4 4 9 DCC
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN TF=225P
+.MODEL QPI PNP TF=225P
+.ENDS LT1227/LT
+.SUBCKT LT1252/LT 3 2 7 4 6
+Q2A 4 3 10 QPI 0.5
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11 7 QPI
+Q6A 12 11 7 QPI 2
+Q7A 4 9 12 QPI
+Q8A 7 12 13 QNI 10
+RSCA 13 6 12
+IBA 7 10 DC 325U
+RBA 7 10 73K
+DIA 10 7 DCC 3
+Q2B 7 3 110 QNI 0.5
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111 4 QNI
+Q6B 112 111 4 QNI 2
+Q7B 7 9 112 QNI
+Q8B 4 112 113 QPI 10
+RSCB 6 113  12
+IBB 110 4 DC 325U
+RBB 110 4 73K
+DIB 4 110 DCC 5
+CM1 7 11 10PF
+CM2 111 4 10PF
+RIB 4 111 35K
+RC 2 200 75
+R9 9 0 250K
+D1 9 6 DC
+D2 6 9 DC
+D3 9 7 DCC
+D4 4 9 DCC
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN TF=225P
+.MODEL QPI PNP TF=225P
+.ENDS LT1252/LT
+.SUBCKT LT1259/LT  3  2  7  4  6
+Q2A 4 3 10 QPI 0.5
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11 7 QPI
+Q6A 12 11 7 QPI 2
+Q7A 4 9 12 QPI
+Q8A 7 12 13 QNI 10
+RSCA 13 6 12
+IBA 7 10 DC 50UA
+RBA 7 10 73K
+DIA 10 7 DCC 2.0
+Q2B 7 3 110 QNI 0.5
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111 4 QNI
+Q6B 112 111 4 QNI 2
+Q7B 7 9 112 QNI
+Q8B 4 112 113 QPI 10
+RS 6 113 12
+IBB 110 4 DC 50UA
+RBB 110 4 73K
+DIB 4 110 DCC 2.0
+CM1 7 11 1PF
+CM2 111 4 1PF
+RIB 7 11 75K
+RC 2 200 75
+R9 9 0 250K
+D1 9 6 DC
+D2 6 9 DC
+D3 9 7 DCC .55
+D4 4 9 DCC .55
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN TF=225PS
+.MODEL QPI PNP TF=225PS
+.ENDS LT1259/LT
+.SUBCKT LT1260/LT  3  2  7  4  6
+Q2A 4 3 10 QPI 0.5
+Q3A 11 10 200 QNI
+Q4A 11 11 7 QPI
+Q5A 9 11 7 QPI
+Q6A 12 11 7 QPI 2
+Q7A 4 9 12 QPI
+Q8A 7 12 13 QNI 10
+RSCA 13 6 12
+IBA 7 10 DC 50UA
+RBA 7 10 73K
+DIA 10 7 DCC 2.0
+Q2B 7 3 110 QNI 0.5
+Q3B 111 110 200 QPI
+Q4B 111 111 4 QNI
+Q5B 9 111 4 QNI
+Q6B 112 111 4 QNI 2
+Q7B 7 9 112 QNI
+Q8B 4 112 113 QPI 10
+RS 6 113 12
+IBB 110 4 DC 50UA
+RBB 110 4 73K
+DIB 4 110 DCC 2.0
+CM1 7 11 1PF
+CM2 111 4 1PF
+RIB 7 11 75K
+RC 2 200 75
+R9 9 0 250K
+D1 9 6 DC
+D2 6 9 DC
+D3 9 7 DCC .55
+D4 4 9 DCC .55
+.MODEL DC D
+.MODEL DCC D CJO=3PF VJ=0.62 M=0.44
+.MODEL QNI NPN TF=225PS
+.MODEL QPI PNP TF=225PS
+.ENDS LT1260/LT
+.SUBCKT LT1497/LT     3 2 7 4 6
+Q1A  4   33   10  QP
+Q2A  4   33   110 QP
+Q3A  11  10   22  QN 0.45X
+Q4A  11  11   14  QP
+RBC  11  11A      300
+Q5A  9   11A  16  QP
+Q6A  12  11A  17  QP 2X
+Q7A  4   9    12  QP 2X
+Q8A  15  18   13  QN 21X
+RBA  12  18       150
+RSCA 13  6        2.4
+IBA  7   10       370U
+ROA  7   10       80K
+DIA  10  7        DCC 3X
+Q1B  7   33   110 QN
+Q2B  7   33   10  QN
+Q3B  111 110  22  QP 0.55X
+Q4B  111 111  114 QN
+RBD  111 111B     300
+Q5B  9   111B 116 QN
+Q6B  112 111B 117 QN 2X
+Q7B  7   9    112 QN 2X
+Q8B  115 118  113 QP 21X
+RBB  112 118      150
+RSCB 6   113      2.4
+IBB  110 4        370U
+ROB  110 4        80K
+DIB  4   110      DCC 3X
+RIP  3   33       .01
+RIM  2   22       15
+RIB  7   11       120K
+R4A  14  15       400
+R5A  16  15       400
+R6A  17  7        200
+RBSA 7   15       6
+R4B  114 115      400
+R5B  116 115      400
+R6B  117 4        200
+RBSB 4   115      6
+R9A  7   9        1200K
+R9B  9   4        1200K
+C9   9   4        3PF
+D1   9   6        DCC
+D2   6   9        DCC
+D3   9   7        DCC 2X
+D4   4   9        DCC 2X
+CMA  7   11       4PF
+CMB  111 4        4PF
+IB   7   4        600UA
+.MODEL DCC D CJO=3PF VJ=0.57 M=0.36
+.MODEL QN NPN BF=150 TF=400P
+.MODEL QP PNP BF=150 TF=400P
+.ENDS LT1497/LT
+.SUBCKT LT1638/LT     3   2   8   4   1
+XOP1 3 2 8 4 1 LT1638_MD/LT
+.ENDS LT1638/LT
+.SUBCKT LT1638_MD/LT  1 2 3 4 5
+RIP1 1 111 1.0000e+003
+RIP2 2 112 1.0000e+003
+DIP1 4 111 DX
+DIP2 4 112 DX
+IBP 303 0 DC -2.0E-08
+RBP 303 0 1E6 TC=-1.6154E-02
+IBN 304 0 DC -2.1E-08
+RBN 304 0 1E6 TC=-1.4615E-02
+GCV1 0 306 POLY(3) 3 0 1 0 2 0 -0.75E-4 1.0E-4 -0.5E-4 -0.5E-4
+RCV1 306 0 1.0E5
+DCV1 307 306 DX
+DCV2 308 307 DX
+VCV1 308 0 DC -0.35
+RCV2 307 0 1.0E5
+GCV2 0 309 POLY(3) 3 0 1 0 2 0 -0.1E-4 1.0E-4 -0.5E-4 -0.5E-4
+RCV3 309 0 1.0E5
+DCV3 310 309 DX
+DCV4 311 310 DX
+VCV2 311 0 DC -0.35
+RCV4 310 0 1.0E5
+GBP 1 99 POLY(3) 303 0 307 0 310 0 0.0 1.0E-6 60.0E-9 6.2E-6
+GBN 2 99 POLY(3) 304 0 307 0 310 0 0.0 1.0E-6 68.0E-9 8.2E-6
+ROFF1 301 0 1.000e+00 TC=-2.0000e-06
+ROFF2 302 0 1.00018e+00
+IOFF1 0 301 DC 1
+IOFF2 0 302 DC 1
+EOFF  114 112 301 302 1
+ROFF3 114 112 1.0000e+09
+GCM1 0 20 POLY(2) 111 0 112 0 0 5.0000e-04 5.0000e-04
+RCM1 21 0 1.000000e+03
+RCM2 20 0 1.0000e+06
+LCM 20 21 4.3213e-002
+ECM 113 111 20 0 1.2589e-005
+RCM3 113 111 1E12
+GR 99 60 605 606 1.4747e+000
+IR1 0 605 DC 1
+IR2 0 606 DC 1
+DR1 605 0 DR
+DR2 606 0 DR
+CIN 111 112 4.3e-12
+RDIFF 111 112 2.5e+6
+GIN 99 10 113 114 0.05024
+RCC 10 99 1.9903e+003
+C1 10 99 7.66e-11
+DSRP 10 11 DX
+VSRP 11 99 DC 6.8
+DSRN 12 10 DX
+VSRN 12 99 DC -5.1
+GA 60 99 10 99 1.538e-5
+RP1 601 99 6.6667e+003
+CP1 60 601 4.7746e-011
+RP11 60 99 1.0000e+004
+GP1 99 6 60 99 1.0000e-004
+R2 6 99 1.0000e+003
+C2 6 7 2.2368e-010
+GB 7 99 6 99 1.1372e+004
+R01 7 99 8.6900e+001
+R02 7 50 1.0000e-001
+R03 50 51 6.4533e+001
+R04 51 500 2.3467e+001
+SOUT 500 5 3 4  SHDN
+R05 5 99 5.9379e+009
+DOP 50 51 DOUT
+DON 51 50 DOUT
+VC 53 50 DC 1.0306e+000
+VE 54 50 DC -1.0092e+000
+DC1 53 55 DX
+DC2 55 56 DX
+DE1 57 54 DX
+DE2 58 57 DX
+GVC1 3 56 3 56 1.0E-4
+GVE1 4 58 4 58 1.0E-4
+GVC2 3 55 3 55 1.0E-5
+GVE2 4 57 4 57 1.0E-5
+GVLP 99 60 56 3 1.0000e+000
+GVLN 99 60 58 4 1.0000e+000
+ECLP 91 0 7 50 4.0000e+002
+ECLN 92 0 7 50 4.0000e+002
+DCLP 91 90 DX
+DCLN 90 92 DX
+VLIM 90 0 DC 0
+FB 7 99 VLIM 2.1900e+001
+EGND 99 0 POLY(2) 3 0 4 0 0 0.5 0.5
+DSUB 4 3 DX
+IP 3 4 DC 1.7e-004
+GV 31 0 7 50 1.0000e+001
+DP1 3 31 DX
+DP2 33 4 DX
+RGV 32 33 9.7531
+EGV 31 32 POLY(1) 3 4 -0.8 1.0
+.MODEL DX D (IS=8.2592e-016 RS=0 XTI=0)
+.MODEL DR D (IS=8.2592e-016 KF=3.6798e-018 RS=0 XTI=0)
+.MODEL DOUT D (IS=9.0917e-007 RS=0 XTI=0)
+.MODEL SHDN VSWITCH (RON=0.1 ROFF=1.0E9 VON=2.4 VOFF=2.2)
+.ENDS LT1638_MD/LT
+.SUBCKT LT1639/LT     3   2   4   11  1
+XOP1 3 2 4 11 1 LT1639_MD/LT
+.ENDS LT1639/LT
+.SUBCKT LT1639_MD/LT  1 2 3 4 5
+RIP1 1 111 1.0000e+003
+RIP2 2 112 1.0000e+003
+DIP1 4 111 DX
+DIP2 4 112 DX
+IBP 303 0 DC -2.0E-08
+RBP 303 0 1E6 TC=-1.6154E-02
+IBN 304 0 DC -2.1E-08
+RBN 304 0 1E6 TC=-1.4615E-02
+GCV1 0 306 POLY(3) 3 0 1 0 2 0 -0.75E-4 1.0E-4 -0.5E-4 -0.5E-4
+RCV1 306 0 1.0E5
+DCV1 307 306 DX
+DCV2 308 307 DX
+VCV1 308 0 DC -0.35
+RCV2 307 0 1.0E5
+GCV2 0 309 POLY(3) 3 0 1 0 2 0 -0.1E-4 1.0E-4 -0.5E-4 -0.5E-4
+RCV3 309 0 1.0E5
+DCV3 310 309 DX
+DCV4 311 310 DX
+VCV2 311 0 DC -0.35
+RCV4 310 0 1.0E5
+GBP 1 99 POLY(3) 303 0 307 0 310 0 0.0 1.0E-6 60.0E-9 6.2E-6
+GBN 2 99 POLY(3) 304 0 307 0 310 0 0.0 1.0E-6 68.0E-9 8.2E-6
+ROFF1 301 0 1.000e+00 TC=-2.0000e-06
+ROFF2 302 0 1.00018e+00
+IOFF1 0 301 DC 1
+IOFF2 0 302 DC 1
+EOFF  114 112 301 302 1
+ROFF3 114 112 1.0000e+09
+GCM1 0 20 POLY(2) 111 0 112 0 0 5.0000e-04 5.0000e-04
+RCM1 21 0 1.000000e+03
+RCM2 20 0 1.0000e+06
+LCM 20 21 4.3213e-002
+ECM 113 111 20 0 1.2589e-005
+RCM3 113 111 1E12
+GR 99 60 605 606 1.4747e+000
+IR1 0 605 DC 1
+IR2 0 606 DC 1
+DR1 605 0 DR
+DR2 606 0 DR
+CIN 111 112 4.3e-12
+RDIFF 111 112 2.5e+6
+GIN 99 10 113 114 0.05024
+RCC 10 99 1.9903e+003
+C1 10 99 7.66e-11
+DSRP 10 11 DX
+VSRP 11 99 DC 6.8
+DSRN 12 10 DX
+VSRN 12 99 DC -5.1
+GA 60 99 10 99 1.538e-5
+RP1 601 99 6.6667e+003
+CP1 60 601 4.7746e-011
+RP11 60 99 1.0000e+004
+GP1 99 6 60 99 1.0000e-004
+R2 6 99 1.0000e+003
+C2 6 7 2.2368e-010
+GB 7 99 6 99 1.1372e+004
+R01 7 99 8.6900e+001
+R02 7 50 1.0000e-001
+R03 50 51 6.4533e+001
+R04 51 500 2.3467e+001
+SOUT 500 5 3 4  SHDN
+R05 5 99 5.9379e+009
+DOP 50 51 DOUT
+DON 51 50 DOUT
+VC 53 50 DC 1.0306e+000
+VE 54 50 DC -1.0092e+000
+DC1 53 55 DX
+DC2 55 56 DX
+DE1 57 54 DX
+DE2 58 57 DX
+GVC1 3 56 3 56 1.0E-4
+GVE1 4 58 4 58 1.0E-4
+GVC2 3 55 3 55 1.0E-5
+GVE2 4 57 4 57 1.0E-5
+GVLP 99 60 56 3 1.0000e+000
+GVLN 99 60 58 4 1.0000e+000
+ECLP 91 0 7 50 4.0000e+002
+ECLN 92 0 7 50 4.0000e+002
+DCLP 91 90 DX
+DCLN 90 92 DX
+VLIM 90 0 DC 0
+FB 7 99 VLIM 2.1900e+001
+EGND 99 0 POLY(2) 3 0 4 0 0 0.5 0.5
+DSUB 4 3 DX
+IP 3 4 DC 1.7e-004
+GV 31 0 7 50 1.0000e+001
+DP1 3 31 DX
+DP2 33 4 DX
+RGV 32 33 9.7531
+EGV 31 32 POLY(1) 3 4 -0.8 1.0
+.MODEL DX D (IS=8.2592e-016 RS=0 XTI=0)
+.MODEL DR D (IS=8.2592e-016 KF=3.6798e-018 RS=0 XTI=0)
+.MODEL DOUT D (IS=9.0917e-007 RS=0 XTI=0)
+.MODEL SHDN VSWITCH (RON=0.1 ROFF=1.0E9 VON=2.4 VOFF=2.2)
+.ENDS LT1639_MD/LT

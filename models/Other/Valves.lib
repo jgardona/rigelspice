@@ -1,0 +1,431 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Valves.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT NH76 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 10
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.015 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1.8 )+URAMP(V(GG))* 0
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.001 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 12.8 )
+BEP  EP  0 V=(V(EM)** 1.6 )*V(RP)* 0.000008
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000025
+CGK  G   K  0.0000000000035
+CGA  G   A  0.0000000000028
+.ENDS
+.SUBCKT NHSV57210 A G K
+XV1 A G K TRIODENH PARAMS: LIP= 1.4 LIF= 0.0008 RAF= 0.001 RAS= 1 CDO= 0 RAP=-0.00117 ERP= 1.38 MU0= 10 MUR= 0.0001 EMC= 0.0000272 GCO=-0.2 GCF= 0.0003 CGA=5.00E-12 CGK=6.40E-12 CAK=1.00E-12
+.ENDS
+.SUBCKT TRIODENH A G K PARAMS: LIP=1 LIF=3.7E-3 RAF=18E-3 RAS=1 CDO=0 RAP=4E-3 ERP=1.5 MU0=17.3 MUR=19E-3 EMC=9.6E-6 GCO=0 GCF=213E-6 CGA=3.9p CGK=2.4p CAK=0.7p
+Elim  LI 0  VALUE {PWR(LIMIT(V(A,K),0,1E6),{LIP})*{LIF}}
+Egg   GG 0  VALUE {V(G,K)-{CDO}}
+Erpf  RP 0  VALUE {1-PWR(LIMIT(-V(GG)*{RAF},0,0.999),{RAS})+LIMIT(V(GG),0,1E6)*{RAP}}
+Egr   GR 0  VALUE {LIMIT(V(GG),0,1E6)+LIMIT((V(GG))*(1+V(GG)*{MUR}),0,-1E6)}
+Eem   EM 0  VALUE {LIMIT(V(A,K)+V(GR)*{MU0},0,1E6)}
+Eep   EP 0  VALUE {PWR(V(EM),ERP)*{EMC}*V(RP)}
+Eel   EL 0  VALUE {LIMIT(V(EP),0,V(LI))}
+Eld   LD 0  VALUE {LIMIT(V(EP)-V(LI),0,1E6)}
+Ga    A  K  VALUE {V(EL)}
+Egf   GF 0  VALUE {PWR(LIMIT(V(G,K)-{GCO},0,1E6),1.5)*{GCF}}
+Gg    G  K  VALUE {(V(GF)+V(LD))}
+CM1	G	K	{CGK}
+CM2	A	G	{CGA}
+CM3	A	K	{CAK}
+RF1	A	0	1000MEG
+RF2	G	0	1000MEG
+RF3	K	0	1000MEG
+.ENDS
+.SUBCKT SV57210 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.4 )* 0.0008
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.001 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1 )+URAMP(V(GG))*-0.00117
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.0001 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 10 )
+BEP  EP  0 V=(V(EM)** 1.38 )*V(RP)* 0.0000272
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)--0.2 )**1.5)* 0.0003
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.000000000001
+CGK  G   K  0.0000000000064
+CGA  G   A  0.000000000005
+.ENDS
+.subckt 807 a g k
+bout  ap k   i = ((uramp((v(ap, k)/8.9966)+v(g, k)))**1.5)/714.69
+cgk   g  k   7e-12
+cga   g  a   0.2e-12
+cak   a  k   6e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt 845 a g k
+bout  ap k   i = ((uramp((v(ap, k)/5.2631)+v(g, k)))**1.5)/3586.23
+cgk   g  k   6e-12
+cga   g  a   13.5e-12
+cak   a  k   6.5e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt 6bx7 a g k
+bout  ap k   i = ((uramp((v(ap, k)/9.88822)+v(g, k)))**1.5)/417.777
+cgk   g  k   4.8e-12
+cga   g  a   4.2e-12
+cak   a  k   1.2e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt 6bl7 a g k
+bout  ap k   i = ((uramp((v(ap, k)/14.8353)+v(g, k)))**1.5)/397.744
+cgk   g  k   4.8e-12
+cga   g  a   4.2e-12
+cak   a  k   1.2e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt 6sl7 a g k
+bout  ap k   i = ((uramp((v(ap, k)/67.0734)+v(g, k)))**1.5)/945.925
+cgk   g  k   3.4e-12
+cga   g  a   2.8e-12
+cak   a  k   3.8e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt 6sn7rca a g k
+bout  ap k   i = ((uramp((v(ap, k)/20.7392)+v(g, k)))**1.5)/972.563
+cgk   g  k   2.2e-12
+cga   g  a   4e-12
+cak   a  k   0.7e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.SUBCKT 6SN7GTBDM A G K H1 H2
+XV1 A G K H1 H2 TRIODE PARAMS: RCO= 3.2 RHO= 21 HTV= 6.3 HWU= 10.5 LIP= 1 LIF= 0.0037 RAF= 0.02 RAS= 2 CDO= 0 RAP= 0.002 ERP= 1.4 MU0= 19.2642 MUR= 0.006167 EMC= 0.0000189 GCO= 0 GCF= 0.000213 CGA=3.90E-12 CGK=2.40E-12 CAK=7.00E-13
+.ENDS
+.SUBCKT TRIODE A G K H1 H2 PARAMS: RCO=1.6 RHO=10.5 HTV=6.3 HWU=10.5 LIP=1 LIF=3.7E-3 RAF=18E-3 RAS=1 CDO=0 RAP=4E-3 ERP=1.5 MU0=17.3 MUR=19E-3 EMC=9.6E-6 GCO=0 GCF=213E-6 CGA=3.9p CGK=2.4p CAK=0.7p
+Rcool H1 HA {RCO}
+Rload HA HB 1M
+Esens HD 0  VALUE {V(HA,HB)*1000}
+Epwr  HE 0  VALUE {V(H1,H2)*V(HD)/(PWR({HTV},2)/{RHO})}
+RH1   HE HF 91k
+CH1   HF 0  {HWU/1E6}
+EH2   HG 0  VALUE {V(HF)}
+RH2   HG HH 270k
+CH2   HH 0  {HWU/1E6}
+EH3   HJ 0  VALUE {LIMIT(V(HH)-0.75,0,1E6)*4}
+RH3   HJ HK 91k
+CH3   HK 0  {HWU/1E6}
+Ghot  HB H2 VALUE {(1/(V(HG)+0.001))/({RHO}-{RCO})*V(HB,H2)}
+Elim  LI 0  VALUE {PWR(LIMIT(V(A,K),0,1E6),{LIP})*{LIF}}
+Egg   GG 0  VALUE {V(G,K)-{CDO}}
+Erpf  RP 0  VALUE {1-PWR(LIMIT(-V(GG)*{RAF},0,0.999),{RAS})+LIMIT(V(GG),0,1E6)*{RAP}}
+Egr   GR 0  VALUE {LIMIT(V(GG),0,1E6)+LIMIT((V(GG))*(1+V(GG)*{MUR}),0,-1E6)}
+Eem   EM 0  VALUE {LIMIT(V(A,K)+V(GR)*{MU0},0,1E6)}
+Eep   EP 0  VALUE {PWR(V(EM),ERP)*{EMC}*V(RP)}
+Eel   EL 0  VALUE {LIMIT(V(EP),0,V(LI))}
+Eld   LD 0  VALUE {LIMIT(V(EP)-V(LI),0,1E6)}
+Ga    A  K  VALUE {V(HK)*V(EL)}
+Egf   GF 0  VALUE {PWR(LIMIT(V(G,K)-{GCO},0,1E6),1.5)*{GCF}}
+Gg    G  K  VALUE {(V(GF)+V(LD))*V(HK)}
+CM1	G	K	{CGK}
+CM2	A	G	{CGA}
+CM3	A	K	{CAK}
+RF1	A	0	1000MEG
+RF2	G	0	1000MEG
+RF3	K	0	1000MEG
+.ENDS
+.SUBCKT NH6SN7GTB A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 0.0037
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.02 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 2 )+URAMP(V(GG))* 0.002
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.006167 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 19.2642 )
+BEP  EP  0 V=(V(EM)** 1.4 )*V(RP)* 0.0000189
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0.000213
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000007
+CGK  G   K  0.0000000000024
+CGA  G   A  0.0000000000039
+.ENDS
+.subckt 6c19c a g k
+bout  ap k   i = ((uramp((v(ap, k)/2.62419)+v(g, k)))**1.5)/647.903
+cgk   g  k   5e-12
+cga   g  a   5e-12
+cak   a  k   4e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt 6c33c-b a g k
+bout  ap k   i = ((uramp((v(ap, k)/2.73644)+v(g, k)))**1.5)/85.5547
+cgk   g  k   36e-12
+cga   g  a   37e-12
+cak   a  k   45e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt e182cc a g k
+bout  ap k   i = ((uramp((v(ap, k)/20.1785)+v(g, k)))**1.5)/137.904
+cgk   g  k   6.7e-12
+cga   g  a   4.6e-12
+cak   a  k   1.45e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.subckt e288cc a g k
+bout  ap k   i = ((uramp((v(ap, k)/23.1522)+v(g, k)))**1.5)/105.79
+cgk   g  k   4.7e-12
+cga   g  a   1.8e-12
+cak   a  k   1.9e-12
+rleak g  gp  10e+3
+d1    a  ap  dx
+d2    k  ap  dx2
+d3    pg k   dx
+.model dx d(is=1.0e-12 rs=1.0)
+.model dx2 d(is=1.0e-9 rs=1.0)
+.ends
+.SUBCKT NH6N1P A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 10
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.01 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1 )+URAMP(V(GG))* 0
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.01 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 37.5 )
+BEP  EP  0 V=(V(EM)** 1.6 )*V(RP)* 0.000005
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000015
+CGK  G   K  0.0000000000032
+CGA  G   A  0.0000000000016
+.ENDS
+.SUBCKT 12AT7DM A G K H1 H2
+XV1 A G K H1 H2 TRIODE PARAMS: RCO= 6.2 RHO= 42 HTV= 6.3 HWU= 10.5 LIP= 1 LIF= 0.0037 RAF= 0.09869 RAS= 1 CDO=-0.5 RAP= 0.1 ERP= 1.4 MU0= 45.093 MUR= 0.012937 EMC= 0.00000863 GCO=-0.5 GCF= 0.00012 CGA=1.60E-12 CGK=2.30E-12 CAK=4.00E-13
+.ENDS
+.SUBCKT NH12AT7 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 0.0037
+BGG  GG  0 V=V(G)-V(K)--0.5
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.09869 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1 )+URAMP(V(GG))* 0.1
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.012937 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 45.093 )
+BEP  EP  0 V=(V(EM)** 1.4 )*V(RP)* 0.00000863
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)--0.5 )**1.5)* 0.00012
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000004
+CGK  G   K  0.0000000000023
+CGA  G   A  0.0000000000016
+.ENDS
+.SUBCKT NHECC81 1 2 3
+X1 1 2 3 NH12AT7
+.ENDS
+.SUBCKT 12AU7DM A G K H1 H2
+XV1 A G K H1 H2 TRIODE PARAMS: RCO= 6.2 RHO= 42 HTV= 6.3 HWU= 10.5 LIP= 1 LIF= 0.0037 RAF= 0.024778659 RAS= 2.040491735 CDO= 0 RAP= 0.18 ERP= 1.35 MU0= 14.27427 MUR= 0.005857103 EMC= 0.0000236 GCO= 0 GCF= 0.00012 CGA=1.60E-12 CGK=1.80E-12 CAK=4.50E-13
+.ENDS
+.SUBCKT NH12AU7 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 0.0037
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.024778659 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 2.040491735 )+URAMP(V(GG))* 0.18
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.005857103 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 14.27427 )
+BEP  EP  0 V=(V(EM)** 1.35 )*V(RP)* 0.0000236
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0.00012
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.00000000000045
+CGK  G   K  0.0000000000018
+CGA  G   A  0.0000000000016
+.ENDS
+.SUBCKT 6C4NH 1 2 3
+X1 1 2 3 NH12Au7
+.Ends
+.SUBCKT 12AX7DM A G K H1 H2
+XV1 A G K H1 H2 TRIODE PARAMS: RCO= 6.2 RHO= 42 HTV= 6.3 HWU= 10.5 LIP= 1.5 LIF= 0.000016 RAF= 0.076498 RAS= 1 CDO=-0.53056 RAP= 0.18 ERP= 1.5 MU0= 87.302 MUR=-0.013621 EMC= 0.00000111 GCO=-0.2 GCF= 0.00001 CGA=3.90E-12 CGK=2.40E-12 CAK=7.00E-13
+.ENDS
+.SUBCKT NH12AX7 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 0.000016
+BGG  GG  0 V=V(G)-V(K)--0.53056
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.076498 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1 )+URAMP(V(GG))* 0.18
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)*-0.013621 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 87.302 )
+BEP  EP  0 V=(V(EM)** 1.5 )*V(RP)* 0.00000111
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)--0.2 )**1.5)* 0.00001
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000007
+CGK  G   K  0.0000000000024
+CGA  G   A  0.0000000000039
+.ENDS
+.SUBCKT ECC83DM 1 2 3
+X1 1 2 3 NH12AX7
+.ENDS
+.SUBCKT NH3CX300 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 10
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.00536 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1 )+URAMP(V(GG))* 0.005
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.0012 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 8.321 )
+BEP  EP  0 V=(V(EM)** 1.25 )*V(RP)* 0.000533
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0.0001
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.000000000001
+CGK  G   K  0.000000000025
+CGA  G   A  0.00000000001
+.ENDS
+.SUBCKT NH300B A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1 )* 10
+BGG  GG  0 V=V(G)-V(K)- 0
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.00311 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1.013608 )+URAMP(V(GG))* 0
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.000362 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 3.7992 )
+BEP  EP  0 V=(V(EM)** 1.5 )*V(RP)* 0.000116
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.0000000000043
+CGK  G   K  0.000000000009
+CGA  G   A  0.000000000015
+.ENDS
+.SUBCKT NH5751 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 0.000016
+BGG  GG  0 V=V(G)-V(K)--0.53056
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.075772 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 1 )+URAMP(V(GG))* 0.131285
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)*-0.0111 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 62.94685 )
+BEP  EP  0 V=(V(EM)** 1.5 )*V(RP)* 0.00000142
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)--0.2 )**1.5)* 0.00001
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.00000000000045
+CGK  G   K  0.0000000000014
+CGA  G   A  0.0000000000014
+.ENDS
+.SUBCKT NH6BM8 A G K
+BLIM LI  0 V=(URAMP(V(A)-V(K))** 1.5 )* 10
+BGG  GG  0 V=V(G)-V(K)--0.5
+BRP1 RP1 0 V=URAMP(-V(GG)* 0.030667 )
+BRP2 RP2 0 V=V(RP1)-URAMP(V(RP1)-0.999)
+BRPF RP  0 V=(1-V(RP2)** 5 )+URAMP(V(GG))* 0.587
+BGR  GR  0 V=URAMP(V(GG))-URAMP(-(V(GG)*(1+V(GG)* 0.035 )))
+BEM  EM  0 V=URAMP(V(A)-V(K)+V(GR)* 50 )
+BEP  EP  0 V=(V(EM)** 1.5 )*V(RP)* 0.00000256
+BEL1 EL1 0 V=URAMP(V(EP))
+BEL  EL  0 V=V(EL1)-URAMP(V(EL1)-V(LI))
+BLD  LD  0 V=URAMP(V(EP)-V(LI))
+BAK  A   K I=V(EL)
+BGF  GF  0 V=(URAMP(V(G)-V(K)- 0 )**1.5)* 0
+BG   G   K I=V(GF)+V(LD)
+CAK  A   K  0.000000000004
+CGK  G   K  0.0000000000027
+CGA  G   A  0.000000000004
+.ENDS
+.Subckt NHECL82 1 2 3
+X1 1 2 3 NH6BM8
+.Ends
+.subckt ECF80t A G K params: MU=22.97 EX=1.3 KG1=616.4 KP=71.31 KVB=150.9 VCT=0.50 CCG=3.0p cpg=2.2p CCP=2.3p Rgi=100
+Rg G 1 {Rgi}
+D1 1 K DX
+RE1 E1 0 1G
+Ee1 E1 0 Value={(V(A,K)/kP) * log(1 + exp(kP * (1/mu + V(G,K)/sqrt(kVB + V(A,K)**2))))}
+GIP A K  Value={(pwr(V(E1),{EX})/{kG1}) * (1 + sgn(V(E1)))}
+.MODEL DX D(Ron=1 Roff=1G Vfwd=0.75)
+.ends
+.SUBCKT Filam f1 f2  params: VNOM=6.3 INOM=300m
+Grms  1  0  VALUE={1E-3*(V(f2,f1))*(V(f2,f1))/(VNOM*VNOM)}
+Rt    1  0  1k
+Ct    1  0  9.94m
+Gf   f2 f1  VALUE={V(f2,f1)*1.16*INOM/(VNOM*(PWR(V(1),0.3)+0.16))}
+.ENDS

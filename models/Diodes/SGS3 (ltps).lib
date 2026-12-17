@@ -1,0 +1,25 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/SGS3.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***********
+*SRC=TSH22;TSH22;Opamps;SGS;
+*SYM=SGSOPAMP2
+* ----
+
+.SUBCKT DIODE310 TOP BOT
+.MODEL DIDEAL1 D N=2 IS=1E-06
+D1 TOP A DIDEAL1 13000E-12
+R1 A BOT 150K
+D2 TOP B DIDEAL1 13000E-12
+R2 B BOT 150K
+.MODEL DIDEAL2 D N=2 IS=1E-08
+D3 TOP C DIDEAL2 400E-12
+R3 C BOT 150K
+D4 TOP D DIDEAL2 400E-12
+R4 D BOT 150K
+.ENDS DIODE310

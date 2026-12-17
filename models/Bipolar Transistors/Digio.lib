@@ -1,0 +1,19 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/Digio.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***** The following digital default timing models are used in the digital
+***** libraries.  All of these models have zero delays and zero constraints.
+*
+* STANDARD GATES
+* ----
+
+.param CD4000_VDD=5V
+.param CD4000_VSS=0V
+.param V555_VDD=5V
+.param V555_VSS=0V
+.model Q74 npn (ISE=1E-16 ISC=4E-16 BF=49 BR=.33 CJE=1P CJC=.5P VJE=.9 VJC=.8 MJE=.5 MJC=.33 TF=.2N TR=10N CJS=3P VJS=.7 RC=40 MJS=.33)

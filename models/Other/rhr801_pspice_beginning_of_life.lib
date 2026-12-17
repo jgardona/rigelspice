@@ -1,0 +1,49 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/rhr801_pspice_beginning_of_life.mod
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***************************************************************************
+*
+* WARNING : please consider following remarks before usage
+*
+* 1) All models are a tradeoff between accuracy and complexity (ie. simulation
+*    time).
+* 2) Macromodels are not a substitute to breadboarding, they rather confirm the
+*    validity of a design approach and help to select surrounding component values.
+* 3) A macromodel emulates the NOMINAL performance of a TYPICAL device within
+*    SPECIFIED OPERATING CONDITIONS (ie. temperature, supply voltage, etc.).
+*    Thus the macromodel is often not as exhaustive as the datasheet, its goal
+*    is to illustrate the main parameters of the product.
+* 4) Data issued from macromodels used outside of its specified conditions
+*    (Vcc, Temperature, etc) or even worse: outside of the device operating
+*    conditions (Vcc, Vicm, etc) are not reliable in any way.
+*
+***************************************************************************
+****
+****  RHR801  Spice macromodel subckt
+***
+***  October 2014
+***
+****
+************ CONNECTIONS:
+****                 NON-INVERTING INPUT
+****                   |  INVERTING INPUT
+****                   |    |     POSITIVE POWER SUPPLY
+****                   |    |       |     NEGATIVE POWER SUPPLY
+****                   |    |       |       |   OUTPUT
+****                   |    |       |       |     |
+****                   |    |       |       |     |
+* ----
+
+.SUBCKT VCCAP_PSPICE Vctrl_plus Vctrl_minus Vout_plus Vout_minus PARAMS: CAP_scale=1u  Rserie=1
+EVin 2 0 VALUE={1/V(Vctrl_plus,Vctrl_minus)}
+EV2 8 Vout_plus POLY(2) 6 0 2 0 0 0 0 0 1 0 0 0 0 0
+RR1 8 Vout_minus {Rserie}
+GI1 0 6 Vout_minus 8 {1/Rserie}
+RR2 0 6 100G
+CC1 6 0 {CAP_scale}
+.ENDS VCCAP_PSPICE

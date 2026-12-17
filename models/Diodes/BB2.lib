@@ -1,0 +1,38 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/BB2.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*  ------------------------------------------------------------------------
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------
+**********
+*SRC=OPA603X;OPA603X;Opamps;Burr-Brown;High Speed, Current Feedback
+*SYM=BBOPAMP
+* OPA603X CURRENT-FEEDBACK AMPLIFIER "CIRCUIT MODEL" SUBCIRCUIT
+* "X" IS SIMPLIFIED CIRCUIT MODEL
+* CREATED USING BLOOD,SWEAT AND TEARS ON 10/12/90 AT 09:03AM
+* LAST BURR-BROWN ENGINEERING MODIFICATION MADE 5/23/91
+* MODIFIED 10/20/92 - SYNTAX ERRORS BCB
+*
+*
+* CONNECTIONS:   NON-INVERTING INPUT
+*                | INVERTING INPUT
+*                | | POSITIVE POWER SUPPLY
+*                | | | NEGATIVE POWER SUPPLY
+*                | | | | OUTPUT
+*                | | | | |
+* ----
+
+.MODEL DCLAMP D

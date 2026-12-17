@@ -1,0 +1,95 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/GenSemiUltraRect.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.subckt ES2G 1 5
+d1 1 2 dmod1
+.model dmod1 d is = 1.00318E-015 n = 1.18788 eg = 1.2313 xti = 3.49979 cjo = 1.72169E-011 vj = 2.37492 m = 0.25 fc = 0.5
+g1 1 2 100 0 0.000136778
+rs 2 3 0.0106098
+e2 3 4 value = {25.2 * i(vs2) / ( abs ( v(51) * 12.6 / v(30) ) + 1 )}
+vs2 4 5 0
+h2 50 0 vs1 3.74166
+rtf1 50 51 10000
+ctf 51 0 1.44E-010
+rtf2 51 0 1E+007
+e1 20 0 1 2 1
+vs4 20 21 0
+d2 21 0 dmod2
+.model dmod2 d is = 1.1198E-005 n = 2.37576 eg = 1.2313 xti = 3.49948
+i1 0 30 1e-3
+r1 30 0 rmod 25.86417
+.model rmod res tc1=3.331667e-003 tc2=0 tnom=27
+h1 40 0 vs4 7311.1
+rt1 40 100 27355.6
+rt2 100 41 1953.97
+l1 41 42 0.000136778
+vs1 42 0 0
+dbv1 1 200 bvmod
+dbv2 5 200 bvmod
+.model bvmod d is = 1E-009 n = 2 rs = 0.01 bv = 440 ibv = 0.2
+rl 5 1 rlmod 3.59189E+007
+.model rlmod res tc1 = -0.0075 tc2 = 0 tnom = 25
+.ends
+.subckt UG5JT 1 5
+d1 1 2 dmod1
+.model dmod1 d is = 1.00579E-012 n = 1.84998 eg = 1.11 xti = 3
+g1 1 2 100 0 0.000124467
+rs 2 3 0.0246602
+e2 3 4 value = {v(30) * 1.935E-007 * i(vs2) / ( abs ( v(51) * 12.9 ) + v(30) * 7.5E-009 )}
+vs2 4 5 0
+h2 50 0 vs1 1.54919E-008
+rtf1 50 51 10000
+ctf 51 0 8.8E-011
+rtf2 51 0 1E+007
+e1 20 0 1 2 1
+vs4 20 21 0
+d2 21 0 dmod2
+.model dmod2 d is = 0.000153571 n = 3.69997 eg = 1.11 xti = 3
+i1 0 30 1e-3
+r1 30 0 rmod 25.86417
+.model rmod res tc1=3.331667e-003 tc2=0 tnom=27
+h1 40 0 vs4 8034.28
+rt1 40 100 16595.5
+rt2 100 41 3889.58
+l1 41 42 0.000124467
+vs1 42 0 0
+dbv 1 5 bvmod
+.model bvmod d is = 1E-030 n = 2 rs = 200 bv = 660 ibv = 0.01 cjo = 2.06487E-011 vj = 11.4912 m = 0.250204 fc = 0.5
+rl 5 1 rlmod 2.8487E+009
+.model rlmod res tc1 = -0.0075 tc2 = 0 tnom = 25
+.ends
+.subckt UG8JT 1 5
+d1 1 2 dmod1
+.model dmod1 d is = 1.0025E-012 n = 1.74999 eg = 1.11 xti = 3
+g1 1 2 100 0 0.000134102
+rs 2 3 0.0222587
+e2 3 4 value = {v(30) * 1.4112E-007 * i(vs2) / ( abs ( v(51) * 7.2 ) + v(30) * 9.8E-009 )}
+vs2 4 5 0
+h2 50 0 vs1 1.79833E-008
+rtf1 50 51 10000
+ctf 51 0 8E-011
+rtf2 51 0 1E+007
+e1 20 0 1 2 1
+vs4 20 21 0
+d2 21 0 dmod2
+.model dmod2 d is = 0.000129651 n = 3.49997 eg = 1.11 xti = 3
+i1 0 30 1e-3
+r1 30 0 rmod 25.86417
+.model rmod res tc1=3.331667e-003 tc2=0 tnom=27
+h1 40 0 vs4 7457.01
+rt1 40 100 13683.9
+rt2 100 41 4063.69
+l1 41 42 0.000134102
+vs1 42 0 0
+dbv 1 5 bvmod
+.model bvmod d is = 1E-030 n = 2 rs = 150 bv = 660 ibv = 0.01 cjo = 2.61582E-011 vj = 12.2279 m = 0.25 fc = 0.5
+rl 5 1 rlmod 1E+015
+.model rlmod res tc1 = -0.0075 tc2 = 0 tnom = 25
+.ends

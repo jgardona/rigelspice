@@ -1,0 +1,30 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/5Spice.lb5
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*5Spice internal library file
+*version 1.3
+*  >> DO NOT MOVE OR MODIFY THIS FILE <<
+*
+*!STOP_INDEXING
+*
+*=============================
+* VOLTAGE AND CURRENT CONTROLLED SWITCHES
+* ----
+
+.SUBCKT SWITCHI 1 2 3 4 Params: VON=10 VOFF=0 RON=10 ROFF=1e8
+Vs  3  4  0
+Hs  5  0  Vs  1
+xsw 1 2 5 0 SWITCHV  Params: VON={VON} VOFF={VOFF} RON={RON} ROFF={ROFF}
+.ENDS SwitchI
+.SUBCKT  SWITCHV  1  2  3  4  PARAMS:  VON=10 VOFF=0 RON=10 ROFF=1e8
+Rc  3  4  1e9
+Vs  9  2  0
+Bpol pol  0 v = ({VON - VOFF}) >= 0 ? 5 : -5
+Bctrl  ctrl 0  v = V(3)-V(4)
+Brr  1  9   v =  ((V(pol)>0 & V(ctrl) > {VON}) |  (V(pol)<0 & V(ctrl) < {VON})) ?     i(Vs) * {RON} :  ((V(pol)>0 & V(ctrl) < {VOFF}) |  (V(pol)<0 & V(ctrl) > {VOFF})) ?     i(Vs) * {ROFF} :   i(Vs) * exp( ln({(RON*ROFF)^0.5}) + 3 * ln({RON/ROFF}) * (V(ctrl) - {(VON+VOFF)/2})  / {2 * (VON - VOFF)} - (2 * ln({RON/ROFF}) * ((V(ctrl) - {(VON+VOFF)/2}) / {VON - VOFF})^3)   )
+.ENDS SwitchV

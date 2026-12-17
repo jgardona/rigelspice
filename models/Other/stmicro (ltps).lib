@@ -1,0 +1,39 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/stmicro.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+** Macanal, Analog macromodels generator, v.1.0
+** J. REMY, SGS THOMSON, ANACA Grenoble, Aug. 1992.
+** Standard Linear Ics Macromodels, 1993.
+** CONNECTIONS :
+* 1 INVERTING INPUT
+* 2 NON-INVERTING INPUT
+* 3 OUTPUT
+* 4 POSITIVE POWER SUPPLY
+* 5 NEGATIVE POWER SUPPLY
+* ----
+
+.SUBCKT SWITCH902_ST 20 10 IN OUT COM
+.MODEL DIDEAL D N=0.1 IS=1E-08
+DP IN 1 DIDEAL 400E-12
+DN OUT 2 DIDEAL 400E-12
+EP 1 OUT COM 10 2
+EN 2 IN COM 10 2
+RFUIT1 IN 1 1E+09
+RFUIT2 OUT 2 1E+09
+RCOM COM 0 1E+12
+.ENDS SWITCH902_ST
+.SUBCKT INV902_ST 20 10 IN OUT
+.MODEL DIDEAL D N=0.1 IS=1E-08
+RP1 20 15 1E+09
+RN1 15 10 1E+09
+RIN IN 10 1E+12
+RIP IN 20 1E+12
+DPINV OUT 20 DIDEAL 400E-12
+DNINV 10 OUT DIDEAL 400E-12
+GINV 0 OUT IN 15 -6.7E-10
+.ENDS INV902_ST

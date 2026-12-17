@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/32ctq030.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.MODEL 32ctq030 d IS=2.21746e-11 RS=0.01 N=0.5 EG=0.6 XTI=2.38672 BV=30 IBV=0.00175 CJO=2.11811e-09 VJ=1.5 M=0.499425 FC=0.5 TT=0 KF=0 AF=1

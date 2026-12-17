@@ -1,0 +1,99 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/TL598.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***********************************************************************************
+**** SPICE MODELING by JIM THOMPSON, http://www.analog-innovations.com/ © 2015 ****
+***********************************************************************************
+**** TI TL598 Pulse-Width-Modulation Control Circuit ****
+**** Model Derived Only with Datasheet Information - Performance?  YMMV ****
+*******************************************************************************************
+*** PIN Numbers:  1    2    3    4  5  6    7     8    9     10   11 12   13   14   15   16
+* ----
+
+.SUBCKT OP-AMP-CONFIG INP INN OUT PARAMS: GDC=100K GBW=10 SLEW=1 ROUT=100 VP=10 VN=-10 PM=45
+.PARAM  PI=3.141593 PMR={PM/180*PI} GBR={GBW*1E6*2*PI} DELT={(90-PM)/90}
+.PARAM  OMEGAZ={GBR/DELT} PROCPM={(1-TAN(PMR/2))/(1+TAN(PMR/2))} L={(PROCPM-DELT)/GBR/GBR/(PROCPM-(1/DELT))}
+.PARAM  R={(1-OMEGAZ*OMEGAZ*L)/OMEGAZ}
+G1 0 N2 N1 0 1
+G2 N2 0 N2 N3 1
+R1 N3 OUT {ROUT}
+R2 N2 0 {GDC}
+R3 N5 N4 {R/(sqrt(L))}
+E1 N3 0 VALUE {LIMIT(V(N2),{VN},{VP})}
+E2 N1 0 VALUE {LIMIT(V(N4),{-(SLEW)/(2*PI*GBW)},{SLEW/(2*PI*GBW)})}
+E3 N5 0 INP INN 1
+RE3 N5 0 100K
+E4 0 N6 INP INN 1
+RE4 N6 0 100K
+C1 0 N2 {1/(2*PI*GBW*1E6)}
+C2 N4 N7 {sqrt(L)}
+L1 N7 N6 {sqrt(L)}
+.ENDS OP-AMP-CONFIG
+.SUBCKT B_INPUT_BUF I O VN PARAMS: TP=1ns VTH=0.5
+R_R1  P VN  1
+R_R2  P O  1G
+C_C1  P VN  {1.51*TP}
+E_E1  O VN VALUE {0.5+0.225*TANH(70*(V(P,VN)-0.5))+0.275*TANH(11*(V(P,VN)-0.5))}
+G_G1  VN P VALUE {(1+TANH(6*(V(I,VN)-VTH)))/2}
+.ENDS B_INPUT_BUF
+.SUBCKT B_AND-2IN A B Y VN PARAMS: TP=1ns VTH=0.5
+XBUF1 A AP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+XBUF2 B BP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+EYA     YA VN VALUE {(1+TANH(4*(V(AP,VN)-0.5))/TANH(2))}
+EYB     YB VN VALUE {(1+TANH(4*(V(BP,VN)-0.5))/TANH(2))}
+EY      Y VN VALUE {V(YA)*V(YB)/4}
+.ENDS B_AND-2IN
+.SUBCKT B_NAND-2IN A B Y VN PARAMS: TP=1ns VTH=0.5
+XBUF1 A AP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+XBUF2 B BP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+EYA     YA VN VALUE {(1+TANH(4*(V(AP,VN)-0.5))/TANH(2))}
+EYB     YB VN VALUE {(1+TANH(4*(V(BP,VN)-0.5))/TANH(2))}
+EYI     YI VN VALUE {V(YA)*V(YB)/4}
+EY      Y VN  VALUE {-1*V(YI)+1}
+.ENDS B_NAND-2IN
+.SUBCKT B_NAND-3IN A B C Y VN PARAMS: TP=1ns VTH=0.5
+XBUF1 A AP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+XBUF2 B BP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+XBUF3 C CP VN B_INPUT_BUF PARAMS: TP={TP} VTH={VTH}
+EYA     YA VN VALUE {(1+TANH(4*(V(AP,VN)-0.5))/TANH(2))}
+EYB     YB VN VALUE {(1+TANH(4*(V(BP,VN)-0.5))/TANH(2))}
+EYC     YC VN VALUE {(1+TANH(4*(V(CP,VN)-0.5))/TANH(2))}
+EYI     YI VN VALUE {V(YA)*V(YB)*V(YC)/8}
+EY      Y VN  VALUE {-1*V(YI)+1}
+.ENDS B_NAND-3IN
+.SUBCKT B_INPUT_INV I O VN PARAMS: TP=1ns VTH=0.5
+R_R1  P VN  1
+R_R2  P O  14
+C_C1  P VN  {1.4067*TP}
+E_E1  O VN VALUE {0.5+0.225*TANH(70*(V(P,VN)-0.5))+0.275*TANH(11*(V(P,VN)-0.5))}
+G_G1  VN P VALUE {(1-TANH(6*(V(I,VN)-VTH)))/2}
+.ENDS B_INPUT_INV
+.SUBCKT B_NOR-2IN A B Y VN PARAMS: TP=1ns VTH=0.5
+XBUF1 A AP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+XBUF2 B BP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+EYA     YA VN VALUE {(1+TANH(4*(V(AP,VN)-0.5))/TANH(2))}
+EYB     YB VN VALUE {(1+TANH(4*(V(BP,VN)-0.5))/TANH(2))}
+EY      Y VN VALUE {V(YA)*V(YB)/4}
+.ENDS B_NOR-2IN
+.SUBCKT B_NOR-3IN A B C Y VN PARAMS: TP=1ns VTH=0.5
+XBUF1 A AP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+XBUF2 B BP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+XBUF3 C CP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+EYA     YA VN VALUE {(1+TANH(4*(V(AP,VN)-0.5))/TANH(2))}
+EYB     YB VN VALUE {(1+TANH(4*(V(BP,VN)-0.5))/TANH(2))}
+EYC     YC VN VALUE {(1+TANH(4*(V(CP,VN)-0.5))/TANH(2))}
+EY      Y VN VALUE {V(YA)*V(YB)*V(YC)/8}
+.ENDS B_NOR-3IN
+.SUBCKT B_OR-2IN A B Y VN PARAMS: TP=1ns VTH=0.5
+XBUF1 A AP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+XBUF2 B BP VN B_INPUT_INV PARAMS: TP={TP} VTH={VTH}
+EYA     YA VN VALUE {(1+TANH(4*(V(AP,VN)-0.5))/TANH(2))}
+EYB     YB VN VALUE {(1+TANH(4*(V(BP,VN)-0.5))/TANH(2))}
+EYI     YI VN VALUE {V(YA)*V(YB)/4}
+EY      Y VN  VALUE {-1*V(YI)+1}
+.ENDS B_OR-2IN

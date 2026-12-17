@@ -1,0 +1,47 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/phil_fet.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of PHILIPS Field Effect Transistors
+* $Revision:   1.2  $
+* $Author:   rperez  $
+* $Date:   16 Feb 1999 14:50:26  $
+*
+*---------------------------------------------------------------
+*
+* PHILIPS welcomes comments with respect to the usefulness and/or accuracy
+* of the data presented herein. Please direct your comments to your local
+* sales office or directly using the fax form to:
+*                        PHILIPS Semiconductors
+*                        Business Unit Transistors & Diodes
+*                        attention: Mr. B. Moran, bldg BY-3.072
+*                        Gerstweg 2
+*                        6534 AE Nijmegen
+*                        The Netherlands
+*                        Facs: +31-80-532901
+*                        Tel : +31-80-532165
+*
+*                     *****   DISCLAMER   *****
+*
+* This data is intended for use by customers in the design of electrical
+* circuits using PHILIPS semiconductors. The usual care has been taken,
+* first, in generating the data, and second, in transcribing into the data
+* disk. However, no responsibility for inaccuracies can be assumed by
+* PHILIPS. PHILIPS does not assume any liability arising out of the use
+* of the data or circuits builts therefrom; neither does it convey any
+* license under its patent rights nor the rights of others.
+*
+* PHILIPS reserves the right to make changes without further notice to any
+* products described in the part herein to improve reliability, function or
+* design.
+*
+*----------------------------------------------------------------
+*$
+* ----
+
+.MODEL BSS83/PLP NMOS LEVEL=3 W=1E-3 L=1E-6 VTO=2 VMAX=1E6 RS=3 RD=3 CJ=0.001396 MJ=0.3936 THETA=1E-6 ETA=0.009307 KAPPA=2.226
+.MODEL BSV81/PLP NMOS LEVEL=3 W=1E-3 L=1E-6 UO=380.8 VTO=-1.035 NFS=1E12 TOX=1E-7 NSUB=1.153E15 NSS=0 VMAX=1E6 RS=3 RD=3 RSH=0 CBD=0 CBS=0 CJ=0.001396 MJ=0.3936 CJSW=0 MJSW=0.33 IS=1E-14 PB=0.5983 FC=0.5 XJ=0 LD=0 DELTA=0 THETA=1E-6 ETA=0.009307 KAPPA=2.226

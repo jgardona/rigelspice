@@ -1,0 +1,44 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/DIGITAL.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1992-1997
+* All Rights Reserved
+**********
+**********
+* SRC=BUF;BUF;Digital;Generic;Buffer
+* ----
+
+.SUBCKT NAND2 1 2 3
+B1 4 0 V= ~(V(1)&V(2))
+RD 4 3 1
+CD 3 0 .87NF
+.ENDS
+.SUBCKT SN03  4 5 3 7
+S1 2 0 1 0 SWIT1
+S2 3 0 2 0 SWIT2
+R2 7 2 1K
+X1 4 5 1 NAND2
+.MODEL SWIT1 SW(RON=833 ROFF=4.5K VT=.4)
+.MODEL SWIT2 SW(RON=1 ROFF=100MEG VT=3)
+.ENDS
+.SUBCKT OR2 1 2 3
+B1 4 0 V= V(1)|V(2)
+RD 4 3 1
+CD 3 0 .87NF
+.ENDS
+.SUBCKT OR2 1 2 3
+B1 3 0 V= V(1)|V(2)
+.ENDS
+.SUBCKT SN13  1 4 5
+R1 5 2 2K
+R3 2 0 4K
+X3 2 2 4 OR2
+S1 2 0 1 0 SWIT
+.MODEL SWIT SW(ROFF=10MEG RON=1 VT=1.2 VH=.42)
+.ENDS

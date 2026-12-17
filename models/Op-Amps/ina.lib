@@ -1,0 +1,1266 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/ina.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* INA103 = A1_103 + A2_103 + A3_103 OP AMPS + PRECISION RESISTOR NETWORK
+* CREATED ON 10/30/90 AT 15:01
+* REV.A
+*  ------------------------------------------------------------------------
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------
+*
+*
+***** INA103 SUB-CIRCUIT
+* CONNECTIONS:          NON-INVERTING INPUT
+*                       |   INVERTING INPUT
+*                       |   |   POSITIVE POWER SUPPLY
+*                       |   |   |   NEGATIVE POWER SUPPLY
+*                       |   |   |   |   OUTPUT
+*                       |   |   |   |   |   REFERENCE
+*                       |   |   |   |   |   |   GAIN SENSE 1
+*                       |   |   |   |   |   |   |   GAIN SENSE 2
+*                       |   |   |   |   |   |   |   |
+*.SUBCKT INA103         1   2   3   4   5   8   9  10
+*** Reference: http://focus.ti.com/lit/ds/symlink/ina103.pdf, HS 6/8/2003
+*** Change, add missing pins, HS 6/8/2003
+*** Change, remove internal shorts of feedback resistors to other pins, HS 6/8/2003
+***                                                    -RG +RG -GD +GD SNS G100
+* ----
+
+.SUBCKT INA103          1   2   3   4   5   8   9  10  109 110  11  12 105 111
+X1                     15  17   3   4  11   A1_103
+X2                     15  16   3   4  12   A2_103
+X3                     14  13   3   4   5   A3_103
+R910 109 111 60.6
+R1    11  13   6.0000K
+R2    13   105   5.9994K
+C2    13   5   2.0000PF
+R3    12  14   6.0000K
+R4    14   8   6.0000K
+R1FB   109  11   3.0000K
+CC1   17  11  35.0000PF
+R2FB  110  12   3.0000K
+CC2   16  12  35.0000PF
+RCE   17   9   75MEG
+I1     3  16  DC  1.300E-3
+I2     3  17  DC  1.300E-3
+I3    10   4  DC  1.300E-3
+I4     9   4  DC  1.300E-3
+D1    17  15      DX
+D2    16  15      DX
+Q1    16   1  10  QX
+Q2    17   2   9  QX
+V1     3  15  DC  2.000
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.ENDS
+.SUBCKT A1_103   1 2 3 4 5
+C1   11 12 2.098E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E6 -3E6 3E6 3E6 -3E6
+GA    6  0 11 12 188.5E-6
+GCM   0  6 10 99 2.987E-9
+ISS   3 10 DC 100.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 5.305E3
+RD2   4 12 5.305E3
+RO1   8  5 20
+RO2   7 99 20
+RP    3  4 14.06E3
+RSS  10 99 2.000E6
+VB    9  0 DC 0
+VC    3 53 DC 3
+VE   54  4 DC 3
+VLIM  7  8 DC 0
+VLP  91  0 DC 50
+VLN   0 92 DC 50
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=2.500E-12 BETA=177.7E-6 VTO=-1)
+.ENDS
+.SUBCKT A2_103   1 2 3 4 5
+C1   11 12 2.098E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E6 -3E6 3E6 3E6 -3E6
+GA    6  0 11 12 188.5E-6
+GCM   0  6 10 99 2.987E-9
+ISS   3 10 DC 100.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 5.305E3
+RD2   4 12 5.305E3
+RO1   8  5 20
+RO2   7 99 20
+RP    3  4 14.06E3
+RSS  10 99 2.000E6
+VB    9  0 DC 0
+VC    3 53 DC 3
+VE   54  4 DC 3
+VLIM  7  8 DC 0
+VLP  91  0 DC 50
+VLN   0 92 DC 50
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=2.500E-12 BETA=177.7E-6 VTO=-1)
+.ENDS
+.SUBCKT A3_103   1 2 3 4 5
+C1   11 12 3.356E-12
+C2    6  7 8.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 16.62E6 -20E6 20E6 20E6 -20E6
+GA    6  0 11 12 301.6E-6
+GCM   0  6 10 99 4.780E-9
+ISS   3 10 DC 160.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 3.316E3
+RD2   4 12 3.316E3
+RO1   8  5 10
+RO2   7 99 10
+RP    3  4 14.06E3
+RSS  10 99 1.250E6
+VB    9  0 DC 0
+VC    3 53 DC 3
+VE   54  4 DC 3
+VLIM  7  8 DC 0
+VLP  91  0 DC 70
+VLN   0 92 DC 70
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=2.500E-12 BETA=284.3E-6 VTO=-1)
+.ENDS
+.SUBCKT INA111/BB          1   2   3   4   5   8   9  10
+X1                     15  17   3   4  11   A1_111
+X2                     15  16   3   4  12   A2_111
+X3                     14  13   3   4   5   A3_111
+R1    11  13   10.0000E3
+R3    12  14   10.0000E3
+R2    13   5    9.9993E3
+R4    14   8   10.0000E3
+C2    13   5    6.0000E-12
+C4    14   8    5.0000E-12
+R1FB   9  11   25.0000E3
+R2FB  10  12   25.0000E3
+CC1   17  11   5.0000E-12
+CC2   16  12   5.5000E-12
+RCE   17   9   400E6
+I1     3  16  DC  50.00E-6
+I2     3  17  DC  50.00E-6
+I3    10   4  DC  50.00E-6
+I4     9   4  DC  50.00E-6
+I5     3  21  DC 200.00E-6
+I6     3  22  DC 200.00E-6
+CG1    9   0  13.5000E-12
+CG2   10   0  12.0000E-12
+D1    17  15      DX
+D2    16  15      DX
+Q1    16  21  10  QX
+Q2    17  22   9  QX
+J1     4   1  21  JX
+J2     4   2  22  JX
+V1     3  15  DC  3.000
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.MODEL JX PJF(IS=10.00E-12 BETA=500.0E-6 VTO=-1)
+.ENDS
+.SUBCKT A1_111   1 2 3 4 5
+C1   11 12 1.443E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E3 -3E3 3E3 3E3 -3E3
+GA    6  0 11 12 628.3E-6
+GCM   0  6 10 99 6.283E-6
+ISS   3 10 DC 250.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 1.592E3
+RD2   4 12 1.592E3
+RO1   8  5 60
+RO2   7 99 60
+RP    3  4 37.50E3
+RSS  10 99 800.0E3
+VB    9  0 DC 0
+VC    3 53 DC 2
+VE   54  4 DC 1
+VLIM  7  8 DC 0
+VLP  91  0 DC 60
+VLN   0 92 DC 60
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=789.5E-6 VTO=-1)
+.ENDS
+.SUBCKT A2_111   1 2 3 4 5
+C1   11 12 1.443E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E3 -3E3 3E3 3E3 -3E3
+GA    6  0 11 12 628.3E-6
+GCM   0  6 10 99 6.283E-6
+ISS   3 10 DC 250.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 1.592E3
+RD2   4 12 1.592E3
+RO1   8  5 60
+RO2   7 99 60
+RP    3  4 37.50E3
+RSS  10 99 800.0E3
+VB    9  0 DC 0
+VC    3 53 DC 2
+VE   54  4 DC 1
+VLIM  7  8 DC 0
+VLP  91  0 DC 60
+VLN   0 92 DC 60
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=789.5E-6 VTO=-1)
+.ENDS
+.SUBCKT A3_111   1 2 3 4 5
+C1   11 12 7.151E-12
+C2    6  7 12.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 27.96E6 -30E6 30E6 30E6 -30E6
+GA    6  0 11 12 377.0E-6
+GCM   0  6 10 99 1.889E-9
+ISS   3 10 DC 240.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 2.653E3
+RD2   4 12 2.653E3
+RO1   8  5 30
+RO2   7 99 30
+RP    3  4 37.50E3
+RSSS  10 99 833.3E3
+VB    9  0 DC 0
+VC    3 53 DC 2.300
+VE   54  4 DC 2.300
+VLIM  7  8 DC 0
+VLP  91  0 DC 25
+VLN   0 92 DC 25
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=296.0E-6 VTO=-1)
+.ENDS
+.SUBCKT INA111E/BB         1   2   3   4   5   8   9  10
+X1                     15  17   3   4  11   A1_111E
+X2                     15  16   3   4  12   A2_111E
+X3                     14  13   3   4   5   A3_111E
+R1    11  13   10.0000E3
+R3    12  14   10.0000E3
+R2    13   5    9.9993E3
+R4    14   8   10.0000E3
+C2    13   5    6.0000E-12
+C4    14   8    5.0000E-12
+R1FB   9  11   25.0000E3
+R2FB  10  12   25.0000E3
+CC1   17  11    5.0000E-12
+CC2   16  12    5.5000E-12
+RCE   17   9   400E6
+I1     3  16  DC  50.00E-6
+I2     3  17  DC  50.00E-6
+I3    10   4  DC  50.00E-6
+I4     9   4  DC  50.00E-6
+I5     3  21  DC 200.00E-6
+I6     3  22  DC 200.00E-6
+CG1    9   0   13.5000E-12
+CG2   10   0   12.0000E-12
+D1    17  15      DX
+D2    16  15      DX
+Q1    16  21  10  QX
+Q2    17  22   9  QX
+J1     4   1  21  JX
+J2     4   2  22  JX
+V1     3  15  DC  3.000
+C1CM   1   0    1.0E-12
+C2CM   2   0    1.0E-12
+CDIF   1   2    6.0E-12
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.MODEL JX PJF(IS=10.00E-12 BETA=500.0E-6 VTO=-1)
+.ENDS
+.SUBCKT A1_111E  1 2 3 4 5
+C1   11 12 1.443E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E3 -3E3 3E3 3E3 -3E3
+GA    6  0 11 12 628.3E-6
+GCM   0  6 10 99 6.283E-6
+ISS   3 10 DC 250.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 1.592E3
+RD2   4 12 1.592E3
+RO1   8  5 60
+RO2   7 99 60
+RSS  10 99 800.0E3
+VB    9  0 DC 0
+VC    3 53 DC 2
+VE   54  4 DC 1
+VLIM  7  8 DC 0
+VLP  91  0 DC 60
+VLN   0 92 DC 60
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  4.16E-4  1
+FQ2   0  4 POLY(1) VQ2  4.16E-4 -1
+RQ    3  4  2.25E5
+CDIF  1  2  1.0E-12
+C1CM  1  99 1.0E-12
+C2CM  2  99 1.0E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=789.5E-6 VTO=-1)
+.ENDS
+.SUBCKT A2_111E  1 2 3 4 5
+C1   11 12 1.443E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E3 -3E3 3E3 3E3 -3E3
+GA    6  0 11 12 628.3E-6
+GCM   0  6 10 99 6.283E-6
+ISS   3 10 DC 250.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 1.592E3
+RD2   4 12 1.592E3
+RO1   8  5 60
+RO2   7 99 60
+RSS  10 99 800.0E3
+VB    9  0 DC 0
+VC    3 53 DC 2
+VE   54  4 DC 1
+VLIM  7  8 DC 0
+VLP  91  0 DC 60
+VLN   0 92 DC 60
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  4.16E-4  1
+FQ2   0  4 POLY(1) VQ2  4.16E-4 -1
+RQ    3  4  2.25E5
+CDIF  1  2  1.0E-12
+C1CM  1  99 1.0E-12
+C2CM  2  99 1.0E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=789.5E-6 VTO=-1)
+.ENDS
+.SUBCKT A3_111E  1 2 3 4 5
+C1   11 12 7.151E-12
+C2    6  7 12.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 27.96E6 -30E6 30E6 30E6 -30E6
+GA    6  0 11 12 377.0E-6
+GCM   0  6 10 99 1.889E-9
+ISS   3 10 DC 240.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 2.653E3
+RD2   4 12 2.653E3
+RO1   8  5 30
+RO2   7 99 30
+RSSS  10 99 833.3E3
+VB    9  0 DC 0
+VC    3 53 DC 2.300
+VE   54  4 DC 2.300
+VLIM  7  8 DC 0
+VLP  91  0 DC 25
+VLN   0 92 DC 25
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  4.264E-4  1
+FQ2   0  4 POLY(1) VQ2  4.264E-4 -1
+RQ    3  4  2.25E5
+CDIF  1  2  1.0E-12
+C1CM  1  99 1.0E-12
+C2CM  2  99 1.0E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=296.0E-6 VTO=-1)
+.ENDS
+.SUBCKT INA111Z/BB      1   2   3   4   5   8   9  10
+X1                     15  17   3   4  11   A1_111Z
+X2                     15  16   3   4  12   A2_111Z
+X3                     14  13   3   4   5   A3_111Z
+R1    11  13   10.0000E3
+R3    12  14   10.0000E3
+R2    13   5    9.9993E3
+R4    14   8   10.0000E3
+C2    13   5    6.0000E-12
+C4    14   8    5.0000E-12
+R1FB   9  11   25.0000E3
+R2FB  10  12   25.0000E3
+CC1   17  11    5.0000E-12
+CC2   16  12    5.5000E-12
+RCE   17   9    400E6
+I1     3  16  DC  50.00E-6
+I2     3  17  DC  50.00E-6
+I3    10   4  DC  50.00E-6
+I4     9   4  DC  50.00E-6
+I5     3  21  DC 200.00E-6
+I6     3  22  DC 200.00E-6
+CG1    9   0   13.5000E-12
+CG2   10   0   12.0000E-12
+D1    17  15       DX
+D2    16  15       DX
+Q1    16  21   10  QX
+Q2    17  22    9  QX
+J1     4   1   21  JX
+J2     4   2   22  JX
+V1     3  15  DC  3.000
+C1CM   1   0    1.0E-12
+C2CM   2   0    1.0E-12
+CDIF   1   2    6.0E-12
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.MODEL JX PJF(IS=10.00E-12 BETA=500.0E-6 VTO=-1)
+.ENDS
+.SUBCKT A1_111Z  1 2 3 4 5
+C1   11 12 1.443E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E3 -3E3 3E3 3E3 -3E3
+GA    6  0 11 12 628.3E-6
+GCM   0  6 10 99 6.283E-6
+ISS   3 10 DC 250.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 1.592E3
+RD2   4 12 1.592E3
+RO1   8  5 60
+RO2   7 99 60
+RSS  10 99 800.0E3
+VB    9  0 DC 0
+VC    3 53 DC 2
+VE   54  4 DC 1
+VLIM  7  8 DC 0
+VLP  91  0 DC 60
+VLN   0 92 DC 60
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  4.16E-4  1
+FQ2   0  4 POLY(1) VQ2  4.16E-4 -1
+RQ    3  4  2.25E5
+CDIF  1  2  1.0E-12
+C1CM  1  99 1.0E-12
+C2CM  2  99 1.0E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=789.5E-6 VTO=-1)
+.ENDS
+.SUBCKT A2_111Z  1 2 3 4 5
+C1   11 12 1.443E-12
+C2    6  7 5.000E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.653E3 -3E3 3E3 3E3 -3E3
+GA    6  0 11 12 628.3E-6
+GCM   0  6 10 99 6.283E-6
+ISS   3 10 DC 250.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 1.592E3
+RD2   4 12 1.592E3
+RO1   8  5 60
+RO2   7 99 60
+RSS  10 99 800.0E3
+VB    9  0 DC 0
+VC    3 53 DC 2
+VE   54  4 DC 1
+VLIM  7  8 DC 0
+VLP  91  0 DC 60
+VLN   0 92 DC 60
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  4.16E-4  1
+FQ2   0  4 POLY(1) VQ2  4.16E-4 -1
+RQ    3  4  2.25E5
+CDIF  1  2  1.0E-12
+C1CM  1  99 1.0E-12
+C2CM  2  99 1.0E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=789.5E-6 VTO=-1)
+.ENDS
+.SUBCKT A3_111Z  1 2 3 4 5
+C1   11 12  7.151E-12
+C2    6  7 12.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 27.96E6 -30E6 30E6 30E6 -30E6
+GA    6  0 11 12 377.0E-6
+GCM   0  6 10 99 1.889E-9
+ISS   3 10 DC 240.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 2.653E3
+RD2   4 12 2.653E3
+RO1   8  5 30
+RO2   7 99 30
+RSSS  10 99 833.3E3
+VB    9  0 DC 0
+VC    3 53 DC 2.300
+VE   54  4 DC 2.300
+VLIM  7  8 DC 0
+VLP  91  0 DC 25
+VLN   0 92 DC 25
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  4.264E-4  1
+FQ2   0  4 POLY(1) VQ2  4.264E-4 -1
+RQ    3  4  2.25E5
+CDIF  1  2  1.0E-12
+C1CM  1  99 1.0E-12
+C2CM  2  99 1.0E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=5.000E-12 BETA=296.0E-6 VTO=-1)
+.ENDS
+.SUBCKT INA117          1  2  3  4  5  8  9
+X1                     14 13  3  4  5  A3_117
+R1    2   13   380.0000K
+R2   13    5   380.0000K
+C2   13    5     0.500PF
+R3    1   14   380.0000K
+R4   14    8    19.9990K
+R5   13    9    21.1111K
+C1CM 14    0     3PF
+C2CM 13    0     3PF
+CDIF 14   13     7PF
+.ENDS
+.SUBCKT A3_117   1 2 3 4 5
+C1   11 12 9.283E-12
+C2    6  7 13.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 4.081E6 -4E6 4E6 4E6 -4E6
+GA    6  0 11 12 408.4E-6
+GCM   0  6 10 99 408.4E-12
+IEE  10  4 DC 39.14E-6
+HLIM 90  0 VLIM 1K
+Q1   11  2 13 QX
+Q2   12  1 14 QX
+R2    6  9 100.0E3
+RC1   3 11 2.449E3
+RC2   3 12 2.449E3
+RE1  13 10 1.118E3
+RE2  14 10 1.118E3
+REE  10 99 5.110E6
+RO1   8  5 60
+RO2   7 99 60
+RP    3  4 20.53E3
+VB    9  0 DC 0
+VC    3 53 DC 4.500
+VE   54  4 DC 2
+VLIM  7  8 DC 0
+VLP  91  0 DC 20
+VLN   0 92 DC 20
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=278.6)
+.ENDS
+.SUBCKT INA118          1   2   3   4   5   8   9  10
+X1                     15  17   3   4  11   A1_118
+X2                     15  16   3   4  12   A2_118
+X3                     14  13   3   4   5   A3_118
+R1    11  13   60.0000K
+R2    13   5   59.994K
+R3    12  14   60.0000K
+R4    14   8   60.0000K
+CIN   13  14    4.0000PF
+R1FB   9  11   25.0000K
+CC1   17  11  13.0000PF
+R2FB  10  12   25.0000K
+CC2   16  12  13.0000PF
+CG1    9   0  10.0000PF
+CG2   10   0   9.0000PF
+RCE   17   9   1.7G
+I1     3  16  DC  15.00E-6
+I2     3  17  DC  15.00E-6
+IB1CAN 3   1  DC  29.00E-9
+IB2CAN 3   2  DC  29.00E-9
+Ibal   0   4  DC  31.30E-6
+D1    15  17      DX
+D2    15  16      DX
+Q1    16   1  10  QX
+Q2    17   2   9  QX
+V1     3  15  DC  1.100
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.ENDS
+.subckt A1_118   1 2 3 4 5
+c1   11 12 1.340E-12
+c2    6  7 10.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 127.3E6 -130E6 130E6 130E6 -130E6
+ga    6  0 11 12 110.0E-6
+gcm   0  6 10 99 11.00E-12
+iss   3 10 dc 10.00E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.095E3
+rd2   4 12 9.095E3
+ro1   8  5 50
+ro2   7 99 25
+rp    3  4 900.0E12
+rss  10 99 20.00E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=15.00E-12 Beta=1.209E-3 Vto=-1)
+.ends
+.subckt A2_118   1 2 3 4 5
+c1   11 12 1.340E-12
+c2    6  7 10.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 127.3E6 -130E6 130E6 130E6 -130E6
+ga    6  0 11 12 110.0E-6
+gcm   0  6 10 99 11.00E-12
+iss   3 10 dc 10.00E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.095E3
+rd2   4 12 9.095E3
+ro1   8  5 50
+ro2   7 99 25
+rp    3  4 900.0E12
+rss  10 99 20.00E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=15.00E-12 Beta=1.209E-3 Vto=-1)
+.ends
+.subckt A3_118   1 2 3 4 5
+c1   11 12 3.501E-12
+c2    6  7 10.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 212.2E6 -210E6 210E6 210E6 -210E6
+ga    6  0 11 12 75.40E-6
+gcm   0  6 10 99 754.0E-12
+iee  10  4 dc 9.002E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 13.26E3
+rc2   3 12 13.26E3
+re1  13 10 7.514E3
+re2  14 10 7.514E3
+ree  10 99 22.22E6
+ro1   8  5 75
+ro2   7 99 75
+rp    3  4 103.09E3
+vb    9  0 dc 0
+vc    3 53 dc 1.400
+ve   54  4 dc .8
+vlim  7  8 dc 0
+vlp  91  0 dc 4.5
+vln   0 92 dc 11.5
+.model dx D(Is=800.0E-18)
+.model qx NPN(Is=800.0E-18 Bf=4.500E3)
+.ends
+.SUBCKT INA121E        1   2   3   4   5   8   9  10
+X1                    15  17   3   4  11   A1_121E
+X2                    15  16   3   4  12   A2_121E
+X3                    14  13   3   4   5   A3_121E
+CIN   13  14   4PF
+C4    14   8   .50000E-12
+CC1   17  11   11.00E-12
+CC2   16  12   11.00E-12
+CG1    9   0   11.500E-12
+CG2   10   0   10.000E-12
+R1    11  13   40.0000E3
+R2    13   5   39.996E3
+R3    12  14   40.0000E3
+R4    14   8   40.0000E3
+R1FB   9  11   25.0000E3
+R2FB  10  12   25.0000E3
+RCE   17   9   500E6
+I1     3  16  DC  10.00E-6
+I2     3  17  DC  10.00E-6
+I3    10   4  DC  10.00E-6
+I4     9   4  DC  10.00E-6
+I5     3  21  DC  30.00E-6
+I6     3  22  DC  30.00E-6
+Q1    16  21  10  QX
+Q2    17  22   9  QX
+D1    17  15      DX
+D2    16  15      DX
+D12   15  17	  DX
+D22   15  16	  DX
+J1     4  31  21  JX
+J2     4  33  22  JX
+G11  31 4 POLY(2) (21,1) (4,1) 28E-12 3E-12 4.2E-12
+G21  33 4 POLY(2) (22,2) (4,2) 28E-12 3E-12 4.2E-12
+V1     3  15  DC  1.000
+RINP 1    30   10
+J1P  31   32   30  jy 15x
+J2P  32   32   30  jz 1x
+D1P  31   3    dx
+D2P  4    31   dx
+RINN 2    35   10
+J1N  33   34   35  jy 15x
+J2N  34   34   35  jz 1x
+D1N  33   3    dx
+D2N  4    33   dx
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.MODEL JX PJF(IS=1E-12 BETA=750.0E-6 VTO=-1)
+.MODEL JY PJF(IS=800.0E-18 VTO=-1.2 BETA=10U LAMBDA=13M)
+.MODEL JZ PJF(IS=800.0E-18 VTO=-1.2 BETA=1U LAMBDA=13M)
+.ENDS
+.subckt A1_121E  1 2 3 4 5
+c1   11 12 2.8868E-12
+c2    6  7 10.000E-12
+css  10 99 1.0000E-30
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 17.684E6 -1E3 1E3 18E6 -18E6
+ga    6  0 11 12 1.2566E-3
+gcm   0  6 10 99 12.566E-9
+iss   3 10 dc 12.000E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx1
+j2   12  1 10 jx2
+r2    6  9 100.00E3
+rd1   4 11 795.77
+rd2   4 12 795.77
+ro1   8  5 1
+ro2   7 99 9
+rp    3  4 3E6
+rss  10 99 16.667E6
+vb    9  0 dc 0
+vc    3 53 dc 1.6621
+ve   54  4 dc 1.0621
+vlim  7  8 dc 0
+vlp  91  0 dc 5
+vln   0 92 dc 5
+FQ3   0 20 POLY(1) VLIM 0 1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1 70u 1
+FQ2   0  4 POLY(1) VQ2 70u -1
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model jx1 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.model jx2 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.ends
+.subckt A2_121E  1 2 3 4 5
+c1   11 12 2.8868E-12
+c2    6  7 10.000E-12
+css  10 99 1.0000E-30
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 17.684E6 -1E3 1E3 18E6 -18E6
+ga    6  0 11 12 1.2566E-3
+gcm   0  6 10 99 12.566E-9
+iss   3 10 dc 12.000E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx1
+j2   12  1 10 jx2
+r2    6  9 100.00E3
+rd1   4 11 795.77
+rd2   4 12 795.77
+ro1   8  5 1
+ro2   7 99 9
+rp    3  4 3E6
+rss  10 99 16.667E6
+vb    9  0 dc 0
+vc    3 53 dc 1.6621
+ve   54  4 dc 1.0621
+vlim  7  8 dc 0
+vlp  91  0 dc 5
+vln   0 92 dc 5
+FQ3   0 20 POLY(1) VLIM 0 1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1 70u 1
+FQ2   0  4 POLY(1) VQ2 70u -1
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model jx1 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.model jx2 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.ends
+.subckt A3_121E  1 2 3 4 5
+c1   11 12 1.6246E-12
+c2    6  7 10.000E-12
+cee  10 99 714.29E-15
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 1.3263E9 -1E3 1E3 1E9 -1E9
+ga    6  0 11 12 50.265E-6
+gcm   0  6 10 99 502.65E-12
+iee   3 10 dc 7.5400E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx1
+q2   12  1 14 qx2
+r2    6  9 100.00E3
+rc1   4 11 19.894E3
+rc2   4 12 19.894E3
+re1  13 10 12.928E3
+re2  14 10 12.928E3
+ree  10 99 26.525E6
+ro1   8  5 1
+ro2   7 99 9
+rp    3  4 3E6
+vb    9  0 dc 0
+vc    3 53 dc 1.6905
+ve   54  4 dc 1.0905
+vlim  7  8 dc 0
+vlp  91  0 dc 15
+vln   0 92 dc 15
+FQ3   0 20 POLY(1) VLIM 0 1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1 150U 1
+FQ2   0  4 POLY(1) VQ2 150U -1
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model qx1 PNP(Is=800.00E-18 Bf=187.50)
+.model qx2 PNP(Is=800.00E-18 Bf=187.50)
+.ends
+.SUBCKT INA121         1   2   3   4   5   8   9  10
+X1                    15  17   3   4  11   A1_121
+X2                    15  16   3   4  12   A2_121
+X3                    14  13   3   4   5   A3_121
+CIN   13  14   4PF
+C4    14   8   .50000E-12
+CC1   17  11   11.00E-12
+CC2   16  12   11.00E-12
+CG1    9   0   11.5000E-12
+CG2   10   0   10.000E-12
+R1    11  13   40.0000E3
+R2    13   5   39.996E3
+R3    12  14   40.0000E3
+R4    14   8   40.0000E3
+R1FB   9  11   25.0000E3
+R2FB  10  12   25.0000E3
+RCE   17   9   500E6
+I1     3  16  DC  10.00E-6
+I2     3  17  DC  10.00E-6
+I3    10   4  DC  10.00E-6
+I4     9   4  DC  10.00E-6
+I5     3  21  DC  30.00E-6
+I6     3  22  DC  30.00E-6
+Q1    16  21  10  QX
+Q2    17  22   9  QX
+J1     4   1  21  JX
+J2     4   2  22  JX
+G11    1   4  POLY(2) (21,1) (4,1) 0 3E-12 1.75E-12
+G12    2   4  POLY(2) (22,2) (4,2) 0 3E-12 1.75E-12
+D1    17  15      DX
+D2    16  15      DX
+D12   15  17	  DX
+D22   15  16	  DX
+V1     3  15  DC  1.000
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.MODEL JX PJF(IS=1E-12 BETA=750.0E-6 VTO=-1)
+.ENDS
+.subckt A1_121   1 2 3 4 5
+c1   11 12 2.8868E-12
+c2    6  7 10.000E-12
+css  10 99 1.0000E-30
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 17.684E6 -1E3 1E3 18E6 -18E6
+ga    6  0 11 12 1.2566E-3
+gcm   0  6 10 99 12.566E-9
+iss   3 10 dc 12.000E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx1
+j2   12  1 10 jx2
+r2    6  9 100.00E3
+rd1   4 11 795.77
+rd2   4 12 795.77
+ro1   8  5 1
+ro2   7 99 9
+rp    3  4 3E6
+ip    3  4 dc 80uA
+rss  10 99 16.667E6
+vb    9  0 dc 0
+vc    3 53 dc 1.6621
+ve   54  4 dc 1.0621
+vlim  7  8 dc 0
+vlp  91  0 dc 5
+vln   0 92 dc 5
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model jx1 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.model jx2 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.ends
+.subckt A2_121   1 2 3 4 5
+c1   11 12 2.8868E-12
+c2    6  7 10.000E-12
+css  10 99 1.0000E-30
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 17.684E6 -1E3 1E3 18E6 -18E6
+ga    6  0 11 12 1.2566E-3
+gcm   0  6 10 99 12.566E-9
+iss   3 10 dc 12.000E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx1
+j2   12  1 10 jx2
+r2    6  9 100.00E3
+rd1   4 11 795.77
+rd2   4 12 795.77
+ro1   8  5 1
+ro2   7 99 9
+rp    3  4 3E6
+ip    3  4 dc 80u
+rss  10 99 16.667E6
+vb    9  0 dc 0
+vc    3 53 dc 1.6621
+ve   54  4 dc 1.0621
+vlim  7  8 dc 0
+vlp  91  0 dc 5
+vln   0 92 dc 5
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model jx1 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.model jx2 PJF(Is=1.5000E-12 Beta=.13159 Vto=-1)
+.ends
+.subckt A3_121   1 2 3 4 5
+c1   11 12 1.6246E-12
+c2    6  7 10.000E-12
+cee  10 99 714.29E-15
+dc    5 53 dy
+de   54  5 dy
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 1.3263E9 -1E3 1E3 1E9 -1E9
+ga    6  0 11 12 50.265E-6
+gcm   0  6 10 99 502.65E-12
+iee   3 10 dc 7.5400E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx1
+q2   12  1 14 qx2
+r2    6  9 100.00E3
+rc1   4 11 19.894E3
+rc2   4 12 19.894E3
+re1  13 10 12.928E3
+re2  14 10 12.928E3
+ree  10 99 26.525E6
+ro1   8  5 1
+ro2   7 99 9
+rp    3  4 3E6
+ip    3  4 dc 150u
+vb    9  0 dc 0
+vc    3 53 dc 1.6905
+ve   54  4 dc 1.0905
+vlim  7  8 dc 0
+vlp  91  0 dc 15
+vln   0 92 dc 15
+.model dx D(Is=800.00E-18)
+.model dy D(Is=800.00E-18 Rs=1m Cjo=10p)
+.model qx1 PNP(Is=800.00E-18 Bf=187.50)
+.model qx2 PNP(Is=800.00E-18 Bf=187.50)
+.ends
+.SUBCKT INA132E         1  2  3  4  5  8  9
+X1                     14 13  3  4  5  A3_132E
+R1   2  13   40000
+R2   13  9   39997
+C2   13  9   .15p
+R3   1  14   40000
+R4   14  8   40000
+.ENDS
+.subckt A3_132E  1 2 3 4 5
+c1   11 12 7.279E-12
+c2    6  7 40.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 1.326E9 -1E9 1E9 1E9 -1E9
+ga    6  0 11 12 75.40E-6
+gcm   0  6 10 99 377.0E-12
+iee   3 10 dc 4.730E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12 64 14 qx
+r2    6  9 100.0E3
+rc1   4 11 13.26E3
+rc2   4 12 13.26E3
+re1  13 10 .9k
+re2  14 10 .9k
+ree  10 99 42.28E6
+ro1   8  5  200
+ro2   7 99  200
+vb    9  0 dc 0
+vc    3 53 dc 1.350
+ve   54  4 dc .80
+vlim  7  8 dc 0
+vlp  91  0 dc 12
+vln   0 92 dc 12
+rp    3  4  5E6
+dq1  20  21  dx
+dq2  22  20  dx
+vq1  21  0   0
+vq2  22  0   0
+fq1  3   0   poly(1) vq1  149u  1
+fq2  0   4   poly(1) vq2  149u  -1
+fq3  0   20  poly(1) vlim 0     1
+vn1  61  0   .6
+vn2  0   62  .6
+dn1  61  63  dy
+dn2  63  62  dy
+en   64  1   63  0  .6
+.model dx D(Is=800.0E-18)
+.model dy D(Is=1.9E-16 AF=1 KF=2.258E-17)
+.model qx PNP(Is=800.0E-18 Bf=300)
+.ENDS
+.SUBCKT INA132          1  2  3  4  5  8  9
+X1                     14 13  3  4  5  A3_132
+R1   2  13   40000
+R2   13  9   39997
+C2   13  9   .15p
+R3   1  14   40000
+R4   14  8   40000
+.ENDS
+.subckt A3_132   1 2 3 4 5
+c1   11 12 7.279E-12
+c2    6  7 40.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 1.326E9 -1E9 1E9 1E9 -1E9
+ga    6  0 11 12 75.40E-6
+gcm   0  6 10 99 377.0E-12
+iee   3 10 dc 4.730E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   4 11 13.26E3
+rc2   4 12 13.26E3
+re1  13 10 .9k
+re2  14 10 .9k
+ree  10 99 42.28E6
+ro1   8  5  200
+ro2   7 99  200
+vb    9  0 dc 0
+vc    3 53 dc 1.350
+ve   54  4 dc .80
+vlim  7  8 dc 0
+vlp  91  0 dc 12
+vln   0 92 dc 12
+rp    3  4  5E6
+ip    3  4  149u
+.model dx D(Is=800.0E-18)
+.model qx PNP(Is=800.0E-18 Bf=300)
+.ENDS
+.SUBCKT INA154E		1  2  3  4  5  8  9
+X1       14 13 3 4 5  A3_154E
+R1       2 13   25K
+R2       13 9   24.9985K
+R3       1 14   25K
+R4       14 8   25K
+CDIF     14 13  1.8PF
+C1CM     4 14   0.05PF
+.ENDS
+.subckt A3_154E  1 2 3 4 5
+c1   11 12 7.151E-12
+c2    6  7 12.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 122.8E6 -120E6 120E6 120E6 -120E6
+ga    6  0 11 12 271.4E-6
+gcm   0  6 10 99 271.4E-12
+iee  10  4 dc 168.5E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 3.684E3
+rc2   3 12 3.684E3
+re1  13 10 3.366E3
+re2  14 10 3.366E3
+ree  10 99 1.187E6
+ro1   8  5 15
+ro2   7 99 15
+vb    9  0 dc 0
+vc    3 53 dc 2.500
+ve   54  4 dc 2.200
+vlim  7  8 dc 0
+vlp  91  0 dc 70
+vln   0 92 dc 70
+FQ3   0 20 POLY(1) VLIM 0  1
+DQ1  20 21 DX
+DQ2  22 20 DX
+VQ1  21  0 0
+VQ2  22  0 0
+FQ1   3  0 POLY(1) VQ1  2.1E-3  1
+FQ2   0  4 POLY(1) VQ2  2.1E-3 -1
+RQ    3  4  2.8E5
+.model dx D(Is=800.0E-18)
+.model qx NPN(Is=800.0E-18 Bf=336)
+.ends

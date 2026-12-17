@@ -1,0 +1,131 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Digital Logic/74HC.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1997
+* All Rights Reserved
+**********
+*********************************************************
+*       HIGH-SPEED (HC)DIGITAL LIBRARY BASED ON THE     *
+*	         TEXAS INSTRUMENTS DATA BOOK		  		*
+*									  					*
+*DEVELOPPED FOR INTUSOFT BY JEAN-CLAUDE MBOLI		  	*
+*Phone:(33) 4 76 44 43 30	    Fax:(33) 4 76 44 43 52	*
+*e-mail:101736.631@compuserve.com				  		*
+*												  		*
+*				September 1996					  		*
+*				  					  			  		*
+*********************************************************
+*********************************************************
+*SRC=74HC00;74HC00;CMOS;74HCxx;2 input NAND gate
+*SYM=NAND2
+*74HC00 QUADRUPLE 2-INPUT POSITIVE-NAND GATES
+***
+* ----
+
+.subckt 74HC00 in1 in2 out
+anand [in1 in2] out ls_nand
+.model ls_nand d_nand(rise_delay=9n fall_delay=9n)
+.ends
+.subckt 74HC02 in1 in2 out
+anor [in1 in2] out ls_nor
+.model ls_nor d_nor(rise_delay=14n fall_delay=14n)
+.ends
+.subckt 74HC03 in1 in2 out
+anand [in1 in2] outi ls_nand
+aopenc outi out ls_openc
+.model ls_nand d_nand(rise_delay=19n fall_delay=15n)
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.ends
+.subckt 74HC04 in out
+ainv in out ls_inv
+.model ls_inv d_inverter(rise_delay=17n fall_delay=14n)
+.ends
+.subckt 74HC05 in out
+ainv in outi ls_inv
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_inv d_inverter(rise_delay=18n fall_delay=13n)
+.ends
+.subckt 74HC08 in1 in2 out
+aand [in1 in2] out ls_and
+.model ls_and d_and(rise_delay=10n fall_delay=10n)
+.ends
+.subckt 74HC10 in1 in2 in3 out
+anand [in1 in2 in3] out ls_nand
+.model ls_nand d_nand(rise_delay=10n fall_delay=10n)
+.ends
+.subckt 74HC11 in1 in2 in3 out
+aand [in1 in2 in3] out ls_and
+.model ls_and d_and(rise_delay=10n fall_delay=10n)
+.ends
+.subckt 74HC14 in out
+ainv a out ls_inv
+aadc  [in] [a] ls_adc
+.model ls_inv d_inverter(rise_delay=19n fall_delay=19n)
+.model ls_adc adc_bridge(in_low=2.35 in_high=1.67)
+.ends
+.subckt 74HC20 in1 in2 in3 in4 out
+anand [in1 in2 in3 in4] out ls_nand
+.model ls_nand d_nand(rise_delay=14n fall_delay=14n)
+.ends
+.subckt 74HC21 in1 in2 in3 in4 out
+aand [in1 in2 in3 in4] out ls_and
+.model ls_and d_and(rise_delay=14n fall_delay=14n)
+.ends
+.subckt 74HC27 in1 in2 in3 out
+anor [in1 in2 in3] out ls_nor
+.model ls_nor d_nor(rise_delay=14n fall_delay=14n)
+.ends
+.subckt 74HC32 in1 in2 out
+aor [in1 in2] out ls_or
+.model ls_or d_or(rise_delay=10n fall_delay=10n)
+.ends
+.subckt 74HC74 clrbar d clk prebar q qbar
+adff d clk prebar clrbar q qbar ls_dff
+.model ls_dff d_dff(nset_delay=9n nreset_delay=9n rise_delay=27n fall_delay=27n ic=1)
+.ends
+.subckt 74HC86 in1 in2 out
+axor [in1 in2] out ls_xor
+.model ls_xor d_xor(rise_delay=16n fall_delay=16n)
+.ends
+.subckt 74HC125 a gbar y
+atri a g y ls_tri
+ainv gbar g ls_inv
+.model ls_tri d_tristate(delay=5n)
+.model ls_inv d_inverter(rise_delay=19n fall_delay=19n)
+.ends
+.subckt 74HC126 a g y
+atri a gi y ls_tri
+abuf g gi ls_buf
+.model ls_tri d_tristate(delay=1p)
+.model ls_buf d_buffer(rise_delay=19n fall_delay=19n)
+.ends
+.subckt 74HC132 in1 in2 y
+anand [a b] y ls_nand
+aadc  [in1 in2] [a b] ls_adc
+.model ls_adc adc_bridge(in_low=2.35 in_high=1.67)
+.model ls_nand d_nand(rise_delay=19n fall_delay=19n)
+.ends
+.subckt 74HC139 a b gb y0 y1 y2 y3
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 gb en invmod
+anand0 [ab bb en] iy0 nand
+anand1 [a bb en] iy1 nand
+anand2 [ab b en] iy2 nand
+anand3 [a b en] iy3 nand
+abuf0 iy0 y0 buf
+abuf1 iy1 y1 buf
+abuf2 iy2 y2 buf
+abuf3 iy3 y3 buf
+.model inv d_inverter
+.model buf d_buffer
+.model invmod d_inverter(rise_delay=27.5n fall_delay=27.5n)
+.model nand d_nand(rise_delay=27.5n fall_delay=27.5n)
+.ends

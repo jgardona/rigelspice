@@ -1,0 +1,82 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/SYS.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1988-1997
+* All Rights Reserved
+**********
+**********
+*SRC=SINT;SINT;Behavioral;MathCalc;Integrate(Vin)
+*SYM=SINT
+* ----
+
+.SUBCKT SQROOT 1  2
+B1 2 0 V = SQRT( V(1) )
+.ENDS
+.SUBCKT VAREXP 1   2   3
+B1 3 0 V = V(1)^V(2)
+.ENDS
+.SUBCKT LOG   1  2
+B1 2 0 V = LOG( V(1) )
+.ENDS
+.SUBCKT SIN   1  2
+B1 2 0 V = SIN( V(1) )
+.ENDS
+.SUBCKT COS   1  2
+B1 2 0 V = COS( V(1) )
+.ENDS
+.SUBCKT TAN   1  2
+B1 2 0 V = TAN( V(1) )
+.ENDS
+.SUBCKT DIVIDE 1   2   4
+B1 4 0 V = V(1) / V(2)
+.ENDS
+.SUBCKT EXP   1  2
+B1 2 0 V = EXP( V(1) )
+.ENDS
+.SUBCKT HTAN  6  7
+B1 7 0 V = TANH( V(6) )
+.ENDS
+.SUBCKT BESSEL 1   3   2
+E0 2 0 1 0 1 0 -.25 0 .015625 0 -4.34028E-4 0 6.78168E-6 0 -6.78168E-8
+E1 3 0 1 0 0 .5 0 -.0625 0 2.60417E-3 0 -5.42535E-5 0 6.78168E-7 0 -5.6514E-9
+R1 2 0 1G
+R2 3 0 1G
+R3 1 0 1G
+.ENDS
+.SUBCKT ABS   1   4
+B1 4 0 V = ABS( V(1) )
+.ENDS
+.SUBCKT SIGNUM   1   3
+.MODEL DIODE D N=0.1
+D3 5 2 DIODE
+D4 2 6 DIODE
+D2 1 6 DIODE
+R2 6 7 1MEG
+VEE 7 0 -15
+R1 5 4 1MEG
+VCC 4 0 15
+R3 2 3 68K
+R4 1 2 10K
+E1 3 0 0 2 1MEG
+D1 5 1 DIODE
+.ENDS
+.SUBCKT MIN  1   2   3
+BMIN 3 0 V=V(1) < V(2) ? V(1) : V(2)
+.ENDS
+.SUBCKT MAX  1   2   3
+BMAX 3 0 V=V(1) > V(2) ? V(1) : V(2)
+.ENDS
+.SUBCKT MIN3  1   2  3   4
+BMIN1 5 0 V=V(1) < V(2) ? V(1) : V(2)
+BMIN2 4 0 V=V(3) < V(5) ? V(3) : V(5)
+.ENDS
+.SUBCKT MAX3  1   2  3   4
+BMAX1 5 0 V=V(1) > V(2) ? V(1) : V(2)
+BMAX2 4 0 V=V(3) > V(5) ? V(3) : V(5)
+.ENDS

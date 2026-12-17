@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Pmos_ST.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* MODELLING FOR STB80PF55T4
+* ----
+
+.MODEL DGD D IS    = 0.1E-12 CJO   = 0.238E-10 VJ    = 0.772 M     = 0.377
+.MODEL DBD D IS    = 0.1E-12 CJO   = 0.101E-10 VJ    = 0.751 M     = 0.334
+.MODEL DBS D IS    = 0.1E-12 BV    = 66 N     = 1 TT    = 0.949E-07 RS    = 0.511E-02
+.MODEL DID D IS    = 0.01E-12 RS    = 0 BV    = 76

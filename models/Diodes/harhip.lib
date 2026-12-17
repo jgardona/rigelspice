@@ -1,0 +1,13 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/harhip.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* HIP2500 MACRO MODEL SUBCIRCUIT NETLIST FOR SPICE2G.
+*               vdd hin sd  lin vss vb  ho  vs  vcc lo  com
+* ----
+
+.MODEL DIOLIM D IS=+5.00000009E-13 N=+2.81862988E-02

@@ -1,0 +1,22 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/analog.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* SSM2275 SPICE Macro-Model Typcial Values * 8/97, Ver. 1
+* TAM / ADSC
+*
+* Node assignments
+*               noninverting input
+*               |       inverting input
+*               |       |       positive supply
+*               |       |       |       negative supply
+*               |       |       |       |       output
+*               |       |       |       |       |
+*               |       |       |       |       |
+* ----
+
+.model qn1 npn()

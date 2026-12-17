@@ -1,0 +1,108 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/elantec.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*This library of macromodels is being supplied to users as an  aid
+*to   circuit  designs.    While  it  reflects  reasonably   close
+*similarity  to the actual device in terms of performance,  it  is
+*not  suggested  as a replacement for  breadboarding.   Simulation
+*should be used as a forerunner or a supplement to traditional lab
+*testing.
+*
+*Users  should very carefully note the following factors regarding
+*these models:
+*
+*Model performance in general will reflect typical baseline  specs
+*for a given device, and certain aspects of performance may not be
+*modeled  fully  to  keep  the model as simple  as  possible  thus
+*minimizing  computer running time.  For example,  PSRR  and  CMRR
+*effects,  parametric variation with temperature,  operation under
+*output short circuit conditions,  and input noise sources are not
+*included in the models.
+*
+*While  reasonable  care has been taken in their  preparation,  we
+*cannot  be  responsible for correct application on  any  and  all
+*computer  systems.  Model  users are hereby notified  that  these
+*models  are  supplied  "as  is",   with  no  direct  or   implied
+*responsibility on the part of Elantec,  Inc.  for their operation
+*within  a  customer circuit or  system.   Further,  Elantec  Inc.
+*reserves the right to change these models without prior notice.
+*
+*In all cases, the current data sheet information for a given real
+*device  is  your final design guideline,  and is the only  actual
+*performance guarantee.   For further technical information, refer
+*to individual device data sheets.
+*
+*The  Elantec  Engineering staff is in the  process  of  improving
+*these  models,   and  we  welcome  your  comments  and  feedback.
+*Inquiries should be made to:
+*
+*                  Applications Engineering Manager
+*                  Elantec Semiconductor, Inc.
+*                  675 Trade Zone Boulevard
+*                  Milpitas, CA 95035
+*
+*Voice Telephone:  (888) ELANTEC (356-6832), Extension 311
+*
+*FAX: (408) 945-9305
+*
+*TELEX: 910-997-0649
+*
+*ELH0002 Model
+*
+* Connections     input
+*                   |   V1+
+*                   |    |   V2+
+*                   |    |    |   V1-
+*                   |    |    |    |   V2-
+*                   |    |    |    |    |  output
+*                   |    |    |    |    |    |
+* ----
+
+.subckt EL2252_EL       2    3   14    7    4    5    13
+i1  22  7 1.7mA
+r1  14 20 300
+r2  14 21 300
+q1  20  2 22 qn
+q2  21  3 22 qn
+q3  20 26 23 qn
+q4  21 25 23 qn
+q13 25 27 20 qp
+q14 26 27 21 qp
+v1  14 27 1.2v
+r3  23 24 1.4K
+d1  24 4 ds
+r4  25 33 700
+r5  26 33 700
+q16 33 33 34 qn
+q17 34 34 37 qn
+v4  37 7 1.2v
+i2 30 7  3mA
+i3 14 28 1.5mA
+q7  0 35 28 qp
+v2  44 0 1.2V
+s1  44 35 5 0 swa
+s2  45 35 5 0 swb
+rsw 14 5 10K
+v3  45 0 2.5v
+q5  0 26 30 qn
+q6 28 25 30 qn
+d3 0 28 ds
+i4 14 38 1mA
+q8 38 38 39 qn
+q9 32 32 39 qp
+q10 7 28 32 qp
+q11 14 38 40 qn 2
+q12  7 28 13 qp 2
+r6 40 13 50
+.model qn npn(is=2e-15 bf=120 tf=0.2nS cje=0.2pF cjc=0.2pF ccs=0.2pF)
+.model qp pnp(is=0.6e-15 bf=60 tf=0.2nS cje=0.5pF cjc=0.3pF ccs=0.2pF)
+.model ds d(is=3e-12 tt=0.05nS eg=0.72V vj=0.58)
+.model swa vswitch(von=0v voff=2.5v)
+.model swb vswitch(von=2.5 voff= 0v)
+.ends
+.param rset=50e3

@@ -1,0 +1,633 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/burrbn.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* IVC102M (switched integrator) MULTIPLE POLE/ZERO MACROMODEL
+*
+* Created 5-30-96 BCB
+*
+*  ------------------------------------------------------------------------
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------
+* |-------------------------------------------------------------|
+* |  This macro model is being supplied as an aid to            |
+* |  circuit designs.  While it reflects reasonably close       |
+* |  similarity to the actual device in terms of performance,   |
+* |  it is not suggested as a replacement for breadboarding.    |
+* |  Simulation should be used as a forerunner or a supplement  |
+* |  to traditional lab testing.                                |
+* |                                                             |
+* |  Neither this library nor any part may be copied without    |
+* |  the express written consent of Burr-Brown Corporation.     |
+* |                                                             |
+* |  The users should carefully note the following factors      |
+* |  regarding this model.                                      |
+* |                                                             |
+* |-------------------------------------------------------------|
+*
+* NOTES :
+*    1.  The transient time for the input to the switches (HOLD and
+*        RESET) should be programmed to 6V/usec.
+*        Complying with this requirment will give you greater
+*        success in convergence during transient analysis and
+*        a more accurate simulation of the effect of the 200nsec
+*        switching speed of the actual switching transistors in
+*        the IVC102.  This is easily implemented with the PULSE
+*        command in Spice.  If your input signal to the switches
+*        is faster than recommended above, the R-C, low-pass filter
+*        on the input of the switch will slow the signal down some-
+*        what, however not enough to comply with the data sheet stated
+*        switching speeds of 200nsec.
+*    2.  To insure proper operation, always establish the initial
+*        bias point for the transient analysis with RESET and
+*        HOLD equal to the potential at COM
+*
+*
+*                AGND
+*                |  SWIN (SWITCH IN)
+*                |  |  INM
+*                |  |  |  C1
+*                |  |  |  |  C2
+*                |  |  |  |  |  C3
+*                |  |  |  |  |  |  VM (NEGATIVE SUPPLY)
+*                |  |  |  |  |  |  |  VOUT
+*                |  |  |  |  |  |  |  |  S1 (HOLD)
+*                |  |  |  |  |  |  |  |  |  S2 (RESET)
+*                |  |  |  |  |  |  |  |  |  |  DGND
+*                |  |  |  |  |  |  |  |  |  |  |  VP (POSITIVE SUPPLY)
+*                |  |  |  |  |  |  |  |  |  |  |  |
+* ----
+
+.SUBCKT INA114E_BB   1   2   3   4   5   6   8   9   10
+X1                2   9   3   4   11   A1_114E_BB
+X2                1   10  3   4   12   A2_114E_BB
+X3                14  13  3   4   5   A3_114E_BB
+R1 11 13 25K
+R2 13 6 24.9985K
+C2 13 6 5P
+R3 12 14 25K
+R4 14 8 25K
+RFB1 9 11 25K
+CC1 9 11 5P
+RFB2 10 12 25K
+CC2 10 12 5P
+.ENDS
+.SUBCKT A1_114E_BB  1   2   3   4   5
+C1 11 12 6.060E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 165.8E6 -20E6 20E6 20E6 -20E6
+GA 6 0 11 12 188.5E-6
+GCM 0 6 10 99 188.5E-12
+IEE 10 4 DC 27E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 5.305E3
+RC2 3 12 5.305E3
+RE1 13 10 4.348E3
+RE2 14 10 4.348E3
+REE 10 99 7.4074E6
+RO1 8 5 40
+RO2 7 99 320
+VB 9 0 DC 0
+VC 3 53 DC 1.672
+VE 54 4 DC 1.672
+VLIM 7 8 DC 0
+VLP 91 0 DC 2
+VLN 0 92 DC 2
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 52.53E3
+CDIF 1 2 3E-12
+C1CM 1 0 3E-12
+C2CM 2 0 3E-12
+VS11 3 31 0
+FS11 0 3 VS11 1
+S11 31 0 1 0 SP
+FS12 1 4 VS11 1
+VS21 32 4 0
+FS21 4 0 VS21 1
+S21 0 32 1 0 SM
+FS22 3 1 VS21 1
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=36.00E3 NC=100 NR=100)
+.MODEL SP VSWITCH(RON=10K ROFF=100G VON=15.6 VOFF=15.5)
+.MODEL SM VSWITCH(RON=10K ROFF=100G VON=-15.6 VOFF=-15.5)
+.ENDS
+.SUBCKT A2_114E_BB  1   2   3   4   5
+C1 11 12 6.060E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 165.8E6 -20E6 20E6 20E6 -20E6
+GA 6 0 11 12 188.5E-6
+GCM 0 6 10 99 188.5E-12
+IEE 10 4 DC 27E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 5.305E3
+RC2 3 12 5.305E3
+RE1 13 10 4.348E3
+RE2 14 10 4.348E3
+REE 10 99 7.4074E6
+RO1 8 5 40
+RO2 7 99 320
+VB 9 0 DC 0
+VC 3 53 DC 1.672
+VE 54 4 DC 1.672
+VLIM 7 8 DC 0
+VLP 91 0 DC 2
+VLN 0 92 DC 2
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 52.53E3
+CDIF 1 2 3E-12
+C1CM 1 0 3E-12
+C2CM 2 0 3E-12
+VS11 3 31 0
+FS11 0 3 VS11 1
+S11 31 0 1 0 SP
+FS12 1 4 VS11 1
+VS21 32 4 0
+FS21 4 0 VS21 1
+S21 0 32 1 0 SM
+FS22 3 1 VS21 1
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=36.00E3 NC=100 NR=100)
+.MODEL SP VSWITCH(RON=10K ROFF=100G VON=15.6 VOFF=15.5)
+.MODEL SM VSWITCH(RON=10K ROFF=100G VON=-15.6 VOFF=-15.5)
+.ENDS
+.SUBCKT A3_114E_BB  1 2 3 4 5
+C1 11 12 13.51E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 251.9E6 -30E6 30E6 30E6 -30E6
+GA 6 0 11 12 339.3E-6
+GCM 0 6 10 99 339.3E-12
+IEE 10 4 DC 18E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 2.947E3
+RC2 3 12 2.947E3
+RE1 13 10 74.778
+RE2 14 10 74.778
+REE 10 99 11.111E6
+RO1 8 5 13
+RO2 7 99 117
+VB 9 0 DC 0
+VC 3 53 DC 1.972
+VE 54 4 DC 1.972
+VLIM 7 8 DC 0
+VLP 91 0 DC 12
+VLN 0 92 DC 12
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 30.123E3
+CDIF 1 2 10E-12
+C1CM 1 0 5E-12
+C2CM 2 0 5E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=30.00E3)
+.ENDS
+.SUBCKT INA115E_BB   5   4   13  7   11  12   10  3   14  2   15
+X1                4   2   13  7   1   A1_115E_BB
+X2                5   15  13  7   8   A1_115E_BB
+X3                17  18  13  7   11   A3_115E_BB
+RFB1 1 3 25K
+RFB2 8 14 25K
+R1 1 18 25K
+R2 18 12 24.9985K
+R3 8 17 25K
+R4 17 10 25K
+C1 17 10 5P
+C2 18 12 5P
+CC1 1 3 5P
+CC2 8 14 5P
+.ENDS
+.SUBCKT A1_115E_BB  1   2   3   4   5
+C1 11 12 6.060E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 165.8E6 -20E6 20E6 20E6 -20E6
+GA 6 0 11 12 188.5E-6
+GCM 0 6 10 99 188.5E-12
+IEE 10 4 DC 27E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 5.305E3
+RC2 3 12 5.305E3
+RE1 13 10 4.348E3
+RE2 14 10 4.348E3
+REE 10 99 7.4074E6
+RO1 8 5 40
+RO2 7 99 320
+VB 9 0 DC 0
+VC 3 53 DC 1.672
+VE 54 4 DC 1.672
+VLIM 7 8 DC 0
+VLP 91 0 DC 2
+VLN 0 92 DC 2
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 52.53E3
+CDIF 1 2 3E-12
+C1CM 1 0 3E-12
+C2CM 2 0 3E-12
+VS11 3 31 0
+FS11 0 3 VS11 1
+S11 31 0 1 0 SP
+FS12 1 4 VS11 1
+VS21 32 4 0
+FS21 4 0 VS21 1
+S21 0 32 1 0 SM
+FS22 3 1 VS21 1
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=36.00E3 NC=100 NR=100)
+.MODEL SP VSWITCH(RON=10K ROFF=100G VON=15.6 VOFF=15.5)
+.MODEL SM VSWITCH(RON=10K ROFF=100G VON=-15.6 VOFF=-15.5)
+.ENDS
+.SUBCKT A3_115E_BB  1 2 3 4 5
+C1 11 12 13.51E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 251.9E6 -30E6 30E6 30E6 -30E6
+GA 6 0 11 12 339.3E-6
+GCM 0 6 10 99 339.3E-12
+IEE 10 4 DC 18E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 2.947E3
+RC2 3 12 2.947E3
+RE1 13 10 74.778
+RE2 14 10 74.778
+REE 10 99 11.111E6
+RO1 8 5 13
+RO2 7 99 117
+VB 9 0 DC 0
+VC 3 53 DC 1.972
+VE 54 4 DC 1.972
+VLIM 7 8 DC 0
+VLP 91 0 DC 12
+VLN 0 92 DC 12
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 30.123E3
+CDIF 1 2 10E-12
+C1CM 1 0 5E-12
+C2CM 2 0 5E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=30.00E3)
+.ENDS
+.SUBCKT INA118E_BB         1   2   3   4   5   8   9  10
+X1                     15  17   3   4  11   A1_118E_BB
+X2                     15  16   3   4  12   A2_118E_BB
+X3                     14  13   3   4   5   A3_118E_BB
+R1    11  13   60.0000K
+R2    13   5   59.994K
+R3    12  14   60.0000K
+R4    14   8   60.0000K
+CIN   13  14    4.0000PF
+R1FB   9  11   25.0000K
+CC1   17  11  13.0000PF
+R2FB  10  12   25.0000K
+CC2   16  12  13.0000PF
+CG1    9   0  10.0000PF
+CG2   10   0   9.0000PF
+RDIFF  1   2   1.0000E10
+R1CM   1   0   2.5000E10
+R2CM   2   0   2.5000E10
+CDIF   1   2   1.0000PF
+C1CM   1   0   4.0000PF
+C2CM   2   0   4.0000PF
+RCE   17   9   1.7G
+I1     3  16  DC  15.00E-6
+I2     3  17  DC  15.00E-6
+IB1CAN 3   1  DC  29.00E-9
+IB2CAN 3   2  DC  29.00E-9
+D1    15  17      DX
+D2    15  16      DX
+Q1    16   1  10  QX
+Q2    17   2   9  QX
+V1     3  15  DC  1.100
+VS11 3  31 0
+S11  31  0 1 0 SP
+FS12 1   4 VS11 1
+FS11 0   3 VS11 1
+VS21 32  4 0
+S21  0  32 1 0 SM
+FS22 3   1 VS21 1
+FS21 4   0 VS21 1
+VS11- 3  33 0
+S11-  33  0 2 0 SP
+FS12- 2   4 VS11- 1
+FS11- 0   3 VS11- 1
+VS21- 34  4 0
+S21-  0  34 2 0 SM
+FS22- 3   2 VS21- 1
+FS21- 4   0 VS21- 1
+.model sp vswitch(ron=300k roff=100g von=14.8 voff=14.7)
+.model sm vswitch(ron=3.5k roff=100g von=-15.1 voff=-15.0)
+.MODEL DX D(IS=1.0E-24)
+.MODEL QX NPN(IS=800.0E-18 BF=500)
+.ENDS
+.subckt A1_118E_BB  1 2 3 4 5
+c1   11 12 1.340E-12
+c2    6  7 10.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 127.3E6 -130E6 130E6 130E6 -130E6
+ga    6  0 11 12 110.0E-6
+gcm   0  6 10 99 11.00E-12
+iss   3 10 dc 10.00E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.095E3
+rd2   4 12 9.095E3
+ro1   8  5 50
+ro2   7 99 25
+rss  10 99 20.00E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=15.00E-12 Beta=1.209E-3 Vto=-1)
+.ends
+.subckt A2_118E_BB  1 2 3 4 5
+c1   11 12 1.340E-12
+c2    6  7 10.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 127.3E6 -130E6 130E6 130E6 -130E6
+ga    6  0 11 12 110.0E-6
+gcm   0  6 10 99 11.00E-12
+iss   3 10 dc 10.00E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   4 11 9.095E3
+rd2   4 12 9.095E3
+ro1   8  5 50
+ro2   7 99 25
+rss  10 99 20.00E6
+vb    9  0 dc 0
+vc    3 53 dc .6
+ve   54  4 dc .6
+vlim  7  8 dc 0
+vlp  91  0 dc 20
+vln   0 92 dc 20
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+.model dx D(Is=800.0E-18)
+.model jx PJF(Is=15.00E-12 Beta=1.209E-3 Vto=-1)
+.ends
+.subckt A3_118E_BB  1 2 3 4 5
+c1   11 12 3.501E-12
+c2    6  7 10.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 212.2E6 -210E6 210E6 210E6 -210E6
+ga    6  0 11 12 75.40E-6
+gcm   0  6 10 99 754.0E-12
+iee  10  4 dc 9.002E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 13.26E3
+rc2   3 12 13.26E3
+re1  13 10 7.514E3
+re2  14 10 7.514E3
+ree  10 99 22.22E6
+ro1   8  5 75
+ro2   7 99 75
+vb    9  0 dc 0
+vc    3 53 dc 1.400
+ve   54  4 dc .8
+vlim  7  8 dc 0
+vlp  91  0 dc 4.5
+vln   0 92 dc 11.5
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 260.8E-6 1
+FQ2 0 4 POLY(1) VQ2 261.0E-6 -1
+RQ 3 4 1.365E6
+.model dx D(Is=800.0E-18)
+.model qx NPN(Is=800.0E-18 Bf=4.500E3)
+.ends
+.SUBCKT INA131E_BB   3   2   7   4   6   5   1   8
+X1                2   1   7   4   10   A1_131E_BB
+X2                3   8   7   4   11   A1_131E_BB
+X3                13  12  7   4   6   A3_131E_BB
+RFB1 10 1 25K
+RFB2 11 8 25K
+R1 10 12 5K
+R2 12 6 24.9985K
+R3 11 13 5K
+R4 13 5 25K
+C1 12 6 5P
+C2 13 5 5P
+CC1 10 1 5P
+CC2 11 8 5P
+RG1 1 8 2631.58
+.ENDS
+.SUBCKT A1_131E_BB  1   2   3   4   5
+C1 11 12 6.060E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 165.8E6 -20E6 20E6 20E6 -20E6
+GA 6 0 11 12 188.5E-6
+GCM 0 6 10 99 188.5E-12
+IEE 10 4 DC 27E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 5.305E3
+RC2 3 12 5.305E3
+RE1 13 10 4.348E3
+RE2 14 10 4.348E3
+REE 10 99 7.4074E6
+RO1 8 5 40
+RO2 7 99 320
+VB 9 0 DC 0
+VC 3 53 DC 1.672
+VE 54 4 DC 1.672
+VLIM 7 8 DC 0
+VLP 91 0 DC 2
+VLN 0 92 DC 2
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 52.53E3
+CDIF 1 2 3E-12
+C1CM 1 0 3E-12
+C2CM 2 0 3E-12
+VS11 3 31 0
+FS11 0 3 VS11 1
+S11 31 0 1 0 SP
+FS12 1 4 VS11 1
+VS21 32 4 0
+FS21 4 0 VS21 1
+S21 0 32 1 0 SM
+FS22 3 1 VS21 1
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=36.00E3 NC=100 NR=100)
+.MODEL SP VSWITCH(RON=10K ROFF=100G VON=15.6 VOFF=15.5)
+.MODEL SM VSWITCH(RON=10K ROFF=100G VON=-15.6 VOFF=-15.5)
+.ENDS
+.SUBCKT A3_131E_BB  1 2 3 4 5
+C1 11 12 13.51E-12
+C2 6 7 30.00E-12
+DC 5 53 DX
+DE 54 5 DX
+DLP 90 91 DX
+DLN 92 90 DX
+DP 4 3 DX
+EGND 99 0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB 7 99 POLY(5) VB VC VE VLP VLN 0 251.9E6 -30E6 30E6 30E6 -30E6
+GA 6 0 11 12 339.3E-6
+GCM 0 6 10 99 339.3E-12
+IEE 10 4 DC 18E-6
+HLIM 90 0 VLIM 1K
+Q1 11 2 13 QX
+Q2 12 1 14 QX
+R2 6 9 100.0E3
+RC1 3 11 2.947E3
+RC2 3 12 2.947E3
+RE1 13 10 74.778
+RE2 14 10 74.778
+REE 10 99 11.111E6
+RO1 8 5 13
+RO2 7 99 117
+VB 9 0 DC 0
+VC 3 53 DC 1.972
+VE 54 4 DC 1.972
+VLIM 7 8 DC 0
+VLP 91 0 DC 12
+VLN 0 92 DC 12
+FQ3 0 20 POLY(1) VLIM 0 1
+DQ1 20 21 DX
+DQ2 22 20 DX
+VQ1 21 0 0
+VQ2 22 0 0
+FQ1 3 0 POLY(1) VQ1 0 1
+FQ2 0 4 POLY(1) VQ2 0 -1
+RQ 3 4 30.123E3
+CDIF 1 2 10E-12
+C1CM 1 0 5E-12
+C2CM 2 0 5E-12
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=30.00E3)
+.ENDS

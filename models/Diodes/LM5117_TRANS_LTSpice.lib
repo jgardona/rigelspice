@@ -1,0 +1,72 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5117_TRANS_LTSpice.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM25117
+*****************************************************************************
+* (C) Copyright 2015 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM25117
+* Date: 07JAN2015
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: AN-2103 LM5117
+* EVM Users Guide: SNVA466BMay 2011Revised April 2013
+* Datasheet: SNVS714E APRIL 2011REVISED MARCH 2013
+*
+* Model Version: Final 1.10
+* modified 08/17/2017 for LTspice by eetech00@yahoo.com
+* This model is made from a TI LM25117 model.
+****************************************************************************
+*
+* Updates:
+*
+* Final 1.10
+* Implemented the CM, VCCDIS and Hiccup current limit.
+*
+* Final 1.00
+* Release to Customer.
+*
+****************************************************************************
+* ----
+
+.SUBCKT CESR 1 2 PARAMS: C=10u
+Ccap 1 3 {C}
+Resr 3 2 0.015
+.ENDS
+.SUBCKT D8_EXT A C
+D5 A C _D8E_mod
+.MODEL _D8E_mod D AF=1 CJO=2.667776e-11 EG=1.11 FC=0.5 IBV=10e-6 IS 2.843488e-9 KF=0 M=388.7e-3 N=1.091 RS=4.21e-1 TNOM=25 TT=0 VJ=632.1e-3 XTI=3 IBVL=0 ISR=0 NBV=1 NBVL=1 NR=2 TBV1=0 TBV2=0 TRS1=0 TRS2=0
+.ENDS
+.SUBCKT D_D1_CL 1 2
+D1 1 2 DD1
+.MODEL DD1 D( IS=1e-15 TT=10p Rs=0.05 N=.1 )
+.ENDS D_D1_CL
+.MODEL _D2_mod D N=1.09
+.MODEL _D3_mod D IS=1e-21 N=2.7
+.MODEL _D5_mod D IS=1.0e-16 VJ=.31
+.MODEL D_D1_0_CLK D RS=0.1n N=0.1m
+.MODEL _D_IDEAL D N=0.01 RS=1m IS=1f
+.MODEL _D4_mod D RS=10
+.MODEL DIODE_SCHOTTKY D ( IS=34.9u RS=0.210 BV=60.0 IBV=2.00u M=0.333 N=2.28 TT=7.20n )
+.model D_D1 d is=1e-015 tt=1e-011 RS=0.05 n=0.1

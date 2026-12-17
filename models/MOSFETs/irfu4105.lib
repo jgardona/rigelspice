@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/irfu4105.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT irfru4105 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=3.63895 LAMBDA=0 KP=15.6814 CGSO=6.12732e-06 CGDO=1.00004e-11
+RS 8 3 0.0312085
+D1 3 1 MD
+.MODEL MD D IS=6.38959e-11 RS=0.0109898 N=1.21196 BV=55 IBV=0.00025 EG=1.2 XTI=3.00272 TT=1e-07 CJO=7.30205e-10 VJ=0.5214 M=0.423292 FC=0.5
+RDS 3 1 2.2e+06
+RD 9 1 0.0001
+RG 2 7 1.61405
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50 CJO=7.75098e-10 VJ=0.50212 M=0.518648 FC=1e-08
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.429646 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 1.1433e-09
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.429646
+.ENDS

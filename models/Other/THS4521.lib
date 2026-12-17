@@ -1,0 +1,298 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/THS4521.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* THS4521
+*****************************************************************************
+* (C) Copyright 2016 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer.
+*****************************************************************************
+*
+** Released by: WEBENCH(R) Design Center, Texas Instruments Inc.
+* Part: THS4521
+* Date: 10/03/2016
+* Model Type: All In One
+* Simulator: Pspice
+* Simulator Version: 16.2
+* EVM Order Number: N/A
+* EVM Users Guide:  N/A
+* Datasheet: SBOS458H  DECEMBER 2008  REVISED JUNE 2015
+*
+* Model Version: 1.0
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Version 1.0 : Release to Web
+*
+*****************************************************************************
+* Notes:
+*    The following parameters are modeled:
+*    Input Offset Voltage, Input Bias Current, Input Bias Current Offset
+*    Current Consumption, Frequency Response, Voltage Noise, Current Noise,
+*    Slew Rate, Large Signal Bandwidth, CMRR, PSRR, Input Resistance and
+*    Cap, Input range, Output Impendance, Output swing, Output current
+*    CMFB frequency response, CMFB Slew Rate, CMFB offset, CMFB ib current,
+*    CMFB input resistance and capacitance, CMFB input range
+*****************************************************************************
+* ----
+
+.subckt BALUN V VCM VN VP
+R9 V NET023  1e-6
+R4 NET035 VCM  1e-6
+R5 NET023 NET016  1e-6
+R3 NET027 VN  1e-6
+R6 0 NET021  1e-6
+R7 NET023 NET019  1e-6
+R8 0 NET017  1e-6
+R1 NET022 VP  1e-6
+XTRANSFORMEREK0 NET016 NET021 NET022 NET035 TRANSFORMEREK0
+XTRANSFORMEREK1 NET019 NET017 NET035 NET027 TRANSFORMEREK1
+.ends BALUN
+.SUBCKT TRANSFORMEREK0 1 2 3 4
+K1 L1 L2 0.5
+L1 1 2 10uH
+L2 3 4 10uH
+.ends
+.SUBCKT TRANSFORMEREK1 1 2 3 4
+K1 L1 L2 0.5
+L1 1 2 10uH
+L2 3 4 10uH
+.ends
+.subckt PHASEDELAY A B VIN VOUT PARAMS: R1=1 R2=1e9 C1=1e-15 C2=1e-15 Gain=1 L=1e-12
+R5 VOUT NET026  1e-3
+R3 NET15 NET024  1e-3
+R1 NET27 NET15   {R1}
+R4 NET15 A  1e9
+R2 VOUT B   {R2}
+C1 NET024 A   {C1}
+C2 NET026 B   {C2}
+E0 NET27 0 VIN 0  {Gain}
+L0 NET15 VOUT  {L}
+.ends PHASEDELAY
+.subckt DOMPOLE A B C PARAMS: R2=1e-3 R1=2.653e6 C2=1e-15 C1=10e-12
+R2 NET7 A   {R2}
+R1 B A   {R1}
+C2 NET7 C   {C2}
+C1 A B   {C1}
+.ends DOMPOLE
+.subckt ANALOG_BUFFER VOUT VIN
+R0 VIN 0  1e9
+R1 VOUT 0  1e9
+E0 VOUT 0 VIN 0 1
+.ends ANALOG_BUFFER
+.subckt NONDOMPOLE C VIN VOUT PARAMS: L=1e-12 Gain=1 C=226.7e-12 Rp=1e9 Rs=1
+L0 NET020 VOUT  {L}
+E0 NET4 0 VIN 0  {Gain}
+C1 NET019 C   {C}
+R3 VOUT C   {Rp}
+R2 VOUT NET019  1e-3
+R1 NET020 NET4   {Rs}
+.ends NONDOMPOLE
+.subckt ZIN IN1 IN2 OUT1 OUT2 PARAMS: R5=100e-3 R4=100e-3 C3=50e-15 C2=50e-15 C1=50e-15 R2=10e9 R1=10e9 R3=1e9
+R5 IN2 OUT2   {R5}
+R4 IN1 OUT1   {R4}
+C3 OUT1 OUT2   {C3}
+C2 OUT2 0   {C2}
+C1 OUT1 0   {C1}
+GR2 OUT2 0 OUT2 0  {1/R2}
+GR1 0 OUT1 0 OUT1  {1/R1}
+GR3 OUT1 OUT2 OUT1 OUT2  {1/R3}
+.ends ZIN
+.SUBCKT AVG VIN1 VIN2 VOUT
+E1 VOUT 0 VALUE = { ( V(VIN1) + V(VIN2) ) / 2 }
+.ENDS
+.SUBCKT CMRR A B C PARAMS: CMRR_DC 	        = -100 CMRR_f3dB             = 50e3 CMRR_f3dB_FudgeFactor = 3.4
+.PARAM CMRR       = {0-CMRR_DC}
+.PARAM FCMRR	  = {CMRR_f3dB * CMRR_f3dB_FudgeFactor}
+X1 A B C 0 CMRR_NEW PARAMS: CMRR = {CMRR} FCMRR = {FCMRR}
+.ENDS
+.SUBCKT CMRR_NEW   VI  VO VX GNDF PARAMS: CMRR = 130 FCMRR = 1.6K
+.PARAM PI = 3.141592
+.PARAM RCMRR = 1
+.PARAM GCMRR = {PWR(10,-CMRR/20)/RCMRR}
+.PARAM LCMRR = {RCMRR/(2*PI*FCMRR)}
+G1  GNDF 1 VX GNDF {GCMRR}
+R1  1 2 {RCMRR}
+L1  2 GNDF {LCMRR}
+EA  101 GNDF 1 GNDF 1
+GRA  101 102 VALUE = {V(101,102)/1e6}
+CA  102 GNDF 1e3
+EB  1 1a VALUE = {V(102,GNDF)}
+E1  VI VO 1a GNDF 1
+.ENDS
+.SUBCKT DomPoleBias VIN1 VIN2 VOUT
+E1 VOUT 0 VALUE = { ( V(VIN1) + V(VIN2) ) / 2 * 1/2}
+R1 VOUT 0 1G
+.ENDS
+.SUBCKT Inoise A B PARAMS: X = { 10  } Y = { 25000 } Z = { 600 }
+X1 A B FEMT PARAMS: NLFF = { Y }  FLWF = { X } NVRF = { Z }
+.ENDS
+.SUBCKT FEMT  1 2 PARAMS: NLFF = 0.1 FLWF = 0.001 NVRF = 0.1
+.PARAM GLFF={PWR(FLWF,0.25)*NLFF/1164}
+.PARAM RNVF={1.184*PWR(NVRF,2)}
+.MODEL DVNF D KF={PWR(FLWF,0.5)/1E11} IS=1.0E-16
+I1 0 7 10E-3
+I2 0 8 10E-3
+D1 7 0 DVNF
+D2 8 0 DVNF
+E1 3 6 7 8 {GLFF}
+R1 3 0 1E9
+R2 3 0 1E9
+R3 3 6 1E9
+E2 6 4 5 0 10
+R4 5 0 {RNVF}
+R5 5 0 {RNVF}
+R6 3 4 1E9
+R7 4 0 1E9
+G1 1 2 3 4 1E-6
+C1 1 0 1E-15
+C2 2 0 1E-15
+C3 1 2 1E-15
+.ENDS
+.SUBCKT OutputCir_IscVlimit A B VCC VEE PARAMS: RIsc 		 = { 1 } IscVsVsupply_X1 = { 3.0 } IscVsVsupply_Y1 = { 75m } IscVsVsupply_X2 = { 5.0 } IscVsVsupply_Y2 = { 100m }
+.PARAM IscVsVsupply_SLOPE = { ( IscVsVsupply_Y2 - IscVsVsupply_Y1 ) / ( IscVsVsupply_X2 - IscVsVsupply_X1 ) }
+.PARAM IscVsVsupply_INTCP = { IscVsVsupply_Y1 - IscVsVsupply_SLOPE * IscVsVsupply_X1 }
+EIscVsVsupply IscVsVsupply 0 VALUE = { IscVsVsupply_SLOPE * V(VCC,VEE) + IscVsVsupply_INTCP  }
+E1 A B VALUE = { V(IscVsVsupply) * RIsc }
+.ENDS
+.SUBCKT OutputCir_Rout B A VIMON PARAMS: Ro_Iout_0A = 100 RIsc = 1 Isc = 100m Islope_const = 1/100
+.PARAM Islope = { Islope_const * Isc }
+G1 A B VALUE = { V(A,B) * 1 / ( (Ro_Iout_0A - RIsc) * Islope / ( Islope + ABS(V(VIMON)) ) )   }
+.ENDS
+.SUBCKT OutputCir_VOHVOL A B C  PARAMS: VSUPPLYREF    = {2.5} VOUTvsIOUT_X1 = { ABS(0) } VOUTvsIOUT_Y1 = { 2.4 } VOUTvsIOUT_X2 = { ABS(100m) } VOUTvsIOUT_Y2 = { 2.1 }
+.PARAM VDROPvsIOUT_X1 = { VOUTvsIOUT_X1 }
+.PARAM VDROPvsIOUT_Y1 = { ABS(VSUPPLYREF-VOUTvsIOUT_Y1) }
+.PARAM VDROPvsIOUT_X2 = { VOUTvsIOUT_X2 }
+.PARAM VDROPvsIOUT_Y2 = { ABS(VSUPPLYREF-VOUTvsIOUT_Y2) }
+.PARAM VDROPvsIOUT_SLOPE = { ( VDROPvsIOUT_Y2 - VDROPvsIOUT_Y1 ) / ( VDROPvsIOUT_X2 - VDROPvsIOUT_X1 ) }
+.PARAM VDROPvsIOUT_INTCP = { VDROPvsIOUT_Y1 - VDROPvsIOUT_SLOPE * VDROPvsIOUT_X1 }
+EVDROPvsIOUT VDROPvsIOUT 0 VALUE = { VDROPvsIOUT_SLOPE * V(C) + VDROPvsIOUT_INTCP  }
+E1 A B VALUE = { V(VDROPvsIOUT) }
+.ENDS
+.SUBCKT PSRR VDD VSS A B PARAMS: PSRRP_DC    = -100 PSRRP_f3dB  = 100k PSRRN_DC    = -90 PSRRN_f3dB  = 90k
+.PARAM PSRRP       = {0-PSRRP_DC}
+.PARAM PSRRN       = {0-PSRRN_DC}
+.PARAM FPSRRP      = {PSRRP_f3dB}
+.PARAM FPSRRN      = {PSRRN_f3dB}
+X1 VDD VSS A B 0 PSRR_DUAL_NEW PARAMS: PSRRP = {PSRRP} FPSRRP = {FPSRRP} PSRRN = {PSRRN} FPSRRN = {FPSRRN}
+.ENDS
+.SUBCKT PSRR_DUAL_NEW   VDD  VSS  VI  VO  GNDF PARAMS: PSRRP = 130 FPSRRP = 1.6 PSRRN = 130 FPSRRN = 1.6
+.PARAM PI = 3.141592
+.PARAM RPSRRP = 1
+.PARAM GPSRRP = {PWR(10,-PSRRP/20)/RPSRRP}
+.PARAM LPSRRP = {RPSRRP/(2*PI*FPSRRP)}
+.PARAM RPSRRN = 1
+.PARAM GPSRRN = {PWR(10,-PSRRN/20)/RPSRRN}
+.PARAM LPSRRN = {RPSRRN/(2*PI*FPSRRN)}
+G1  GNDF 1 VDD GNDF {GPSRRP}
+R1  1 2 {RPSRRP}
+L1  2 GNDF {LPSRRP}
+EA  101 GNDF 1 GNDF 1
+GRA  101 102 VALUE = { V(101,102)/1e6 }
+CA  102 GNDF 1e3
+EB  1 1a VALUE = {V(102,GNDF)}
+G2  GNDF 3 VSS GNDF {GPSRRN}
+R2  3 4 {RPSRRN}
+L2  4 GNDF {LPSRRN}
+EC  301 GNDF 3 GNDF 1
+GRC  301 302 VALUE = { V(301,302)/1e6 }
+CC  302 GNDF 1e3
+ED  3 3a VALUE = {V(302,GNDF)}
+E1  VO VI VALUE = {V(1a,GNDF) + V(3a,GNDF)}
+C3  VDD VSS 10P
+.ENDS
+.SUBCKT Vnoise A B PARAMS: X = { 10  } Y = { 22.5 } Z = { 4.6  }
+X1 A B VNSE PARAMS: NLF = { Y } FLW = { X }  NVR = { Z }
+.ENDS
+.SUBCKT VNSE  1 2 PARAMS: NLF = 10 FLW = 4  NVR = 4.6
+.PARAM GLF={PWR(FLW,0.25)*NLF/1164}
+.PARAM RNV={1.184*PWR(NVR,2)}
+.MODEL DVN D KF={PWR(FLW,0.5)/1E11} IS=1.0E-16
+I1 0 7 10E-3
+I2 0 8 10E-3
+D1 7 0 DVN
+D2 8 0 DVN
+E1 3 6 7 8 {GLF}
+R1 3 0 1E9
+R2 3 0 1E9
+R3 3 6 1E9
+E2 6 4 5 0 10
+R4 5 0 {RNV}
+R5 5 0 {RNV}
+R6 3 4 1E9
+R7 4 0 1E9
+E3 1 2 3 4 1
+C1 1 0 1E-15
+C2 2 0 1E-15
+C3 1 2 1E-15
+.ENDS
+.SUBCKT PSRR_SINGLE   VDD  VSS  VI  VO  GNDF PARAMS: PSRR = 130 FPSRR = 1.6
+.PARAM PI = 3.141592
+.PARAM RPSRR = 1
+.PARAM GPSRR = {PWR(10,-PSRR/20)/RPSRR}
+.PARAM LPSRR = {RPSRR/(2*PI*FPSRR)}
+G1  GNDF 1 VDD VSS {GPSRR}
+R1  1 2 {RPSRR}
+L1  2 GNDF {LPSRR}
+E1  VO VI 1 GNDF 1
+C2  VDD VSS 10P
+.ENDS
+.SUBCKT PSRR_SINGLE_NEW   VDD  VSS  VI  VO  GNDF PARAMS: PSRR = 130 FPSRR = 1.6
+.PARAM PI = 3.141592
+.PARAM RPSRR = 1
+.PARAM GPSRR = {PWR(10,-PSRR/20)/RPSRR}
+.PARAM LPSRR = {RPSRR/(2*PI*FPSRR)}
+G1  GNDF 1 VDD VSS {GPSRR}
+R1  1 2 {RPSRR}
+L1  2 GNDF {LPSRR}
+EA  101 GNDF 1 GNDF 1
+GRA  101 102 VALUE = { V(101,102)/1e6 }
+CA  102 GNDF 1e3
+EB  1 1a VALUE = {V(102,GNDF)}
+E1  VO VI 1a GNDF 1
+C2  VDD VSS 10P
+.ENDS
+.SUBCKT PSRR_DUAL   VDD  VSS  VI  VO  GNDF PARAMS: PSRRP = 130 FPSRRP = 1.6 PSRRN = 130 FPSRRN = 1.6
+.PARAM PI = 3.141592
+.PARAM RPSRRP = 1
+.PARAM GPSRRP = {PWR(10,-PSRRP/20)/RPSRRP}
+.PARAM LPSRRP = {RPSRRP/(2*PI*FPSRRP)}
+.PARAM RPSRRN = 1
+.PARAM GPSRRN = {PWR(10,-PSRRN/20)/RPSRRN}
+.PARAM LPSRRN = {RPSRRN/(2*PI*FPSRRN)}
+G1  GNDF 1 VDD GNDF {GPSRRP}
+R1  1 2 {RPSRRP}
+L1  2 GNDF {LPSRRP}
+G2  GNDF 3 VSS GNDF {GPSRRN}
+R2  3 4 {RPSRRN}
+L2  4 GNDF {LPSRRN}
+E1  VO VI VALUE = {V(1,GNDF) + V(3,GNDF)}
+C3  VDD VSS 10P
+.ENDS
+.SUBCKT CMRR_OLD   VI  VO  VX GNDF PARAMS: CMRR = 130 FCMRR = 1.6K
+.PARAM PI = 3.141592
+.PARAM RCMRR = 1
+.PARAM GCMRR = {PWR(10,-CMRR/20)/RCMRR}
+.PARAM LCMRR = {RCMRR/(2*PI*FCMRR)}
+G1  GNDF 1 VX GNDF {GCMRR}
+R1  1 2 {RCMRR}
+L1  2 GNDF {LCMRR}
+E1  VI VO 1 GNDF 1
+.ENDS
+.SUBCKT SWITCH_IDEAL A B C PARAMS: Ron  = 100m Roff = 0.1G
+G1 A B VALUE = { V(A,B) * 1 / ( Roff/2 * TANH( 0 - ( 20*V(C) - 5 ) ) + Roff/2 + Ron )  }
+R1 A 0 1000G
+R2 B 0 1000G
+.ENDS

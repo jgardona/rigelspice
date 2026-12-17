@@ -1,0 +1,4335 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/analog.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* SSM2275 SPICE Macro-Model Typcial Values * 8/97, Ver. 1
+* TAM / ADSC
+*
+* Node assignments
+*               noninverting input
+*               |       inverting input
+*               |       |       positive supply
+*               |       |       |       negative supply
+*               |       |       |       |       output
+*               |       |       |       |       |
+*               |       |       |       |       |
+* ----
+
+.SUBCKT ADG408B_AD 4 5 6 7 12 11 10 9 15 16 1 2 8 13 14 3
+E_A0_2	  200 14   1 14    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 14          100E-12
+V_AX_1     40  14          1.6
+S_A0_8      9 34 201 14   Sdemux
+S_A0_7     10 34 30  14   Sdemux
+S_A0_6     11 33 201 14   Sdemux
+S_A0_5     12 33 30  14   Sdemux
+S_A0_4      7 32 201 14   Sdemux
+S_A0_3      6 32 30  14   Sdemux
+S_A0_2      5 31 201 14   Sdemux
+S_A0_1      4 31 30  14   Sdemux
+C_A0_X1     1 14          4E-12
+C_A0_D      1 39          4E-12
+C_A0_1      4  14         8E-12
+C_A0_2      5  14         8E-12
+C_A0_3      6  14	  8E-12
+C_A0_4      7  14         8E-12
+C_A0_5     12  14         8E-12
+C_A0_6     11  14         8E-12
+C_A0_7     10  14         8E-12
+C_A0_8      9  14         8E-12
+C_D_1       8  14         80E-12
+R_ON_S1     4 500    1.5E12
+R_ON_S2	    5 500    1.5E12
+R_ON_S3     6 500    1.5E12
+R_ON_S4     7 500    1.5E12
+R_ON_S5    12 500    1.5E12
+R_ON_S6    11 500    1.5E12
+R_ON_S7    10 500    1.5E12
+R_ON_S8     9 500    1.5E12
+SLEAK_ON_D  8 500    8 500  SLEAK
+ILEAK_ON_D  8 500    10E-12
+S_OFF_D     8  58 80 14	  Sdemux
+R_OFF_D    58  14         1E12
+G_OFF_D     8  14 58 14   0.75E-12
+E_A1_2	  170 14 16  14    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 14          100E-12
+S_A1_4     34 42 171 14     Sdemux
+S_A1_3     33 42 41  14     Sdemux
+S_A1_2     32 43 171 14    Sdemux
+S_A1_1     31 43 41  14    Sdemux
+C_A1_X     16 14           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2	  160  14  15  14  1
+E_A2_1     46  40 161  40  -1
+R_A2_1    160 161          1000
+C_A2_X2   161  14          100E-12
+S_A2_2     42 39 161 14    Sdemux
+S_A2_1     43 39  46 14    Sdemux
+C_A2_X     15 14           4E-12
+C_A2_D     15 39           4E-12
+V_1_A     419   14  15
+V_1_B     420   14  -15
+V_1_C     421   13  -1
+V_1_D     422    3  2
+R_1_C      39   0         1E13
+S_1_A     425  39 420  73 SNCM
+R_1_A     412 425         29
+S_1_B     426  39 419  73 SPCM
+R_1_B      73 426         50
+S_1_C      73 412 611  14 SMAINP
+S_1_D     412 411  14 612 SMAINN
+E_1_E     611  14         VALUE = {(10*V(73,500))/(V(421,500)+0.005)}
+E_1_F     612  14         VALUE = {(10*V(73,500))/(V(500,422)+0.005)}
+S_1_G     411  39  99   3 SBASE
+D_1_POS     39  13          DClamp  .001
+G_1_POS     39  13  39  13  -1E-12
+D_2_NEG      3  39          DClamp  .001
+G_2_NEG      3  39   3  39  1E-12
+S_EN_1     73  8  2  14    Sdemux
+C_EN_1      2  8           4.2E-12
+E_EN0_1     80  14 2 82    -2
+V_EN0_1	    82  14          2.5
+I_PS_1     13  14           80E-6
+I_PS_2     14   3           0.0001E-6
+E_PS_1     99  14  13  14   1
+E_PS_2    500   3  13   3   .5
+RXT_1      4 52           1E13
+RXT_2      5 52           1E13
+RXT_3      6 52           1E13
+RXT_4      7 52           1E13
+RXT_5     12 52           1E13
+RXT_6     11 52           1E13
+RXT_7     10 52           1E13
+RXT_8      9 52           1E13
+CXT_1      4 52           1E-12
+CXT_2      5 52           1E-12
+CXT_3      6 52           1E-12
+CXT_4      7 52           1E-12
+CXT_5     12 52           1E-12
+CXT_6     11 52           1E-12
+CXT_7     10 52           1E-12
+CXT_8      9 52           1E-12
+COI_1      4  8           1E-13
+COI_2      5  8           1E-13
+COI_3      6  8           1E-13
+COI_4      7  8           1E-13
+COI_5     12  8           1E-13
+COI_6     11  8           1E-13
+COI_7     10  8           1E-13
+COI_8      9  8           1E-13
+ROI_1        4 1901         1.6E9
+COI_1A    1901    8         10E-12
+ROI_2        5 1902         1.6E9
+COI_2A    1902    8         10E-12
+ROI_3        6 1903         1.6E9
+COI_3A    1903    8         10E-12
+ROI_4        7 1904         1.6E9
+COI_4A    1904    8         10E-12
+ROI_5       12 1905         1.6E9
+COI_5A    1905    8         10E-12
+ROI_6       11 1906         1.6E9
+COI_6A    1906    8         10E-12
+ROI_7       10 1907         1.6E9
+COI_7A    1907    8         10E-12
+ROI_8        9 1908         1.6E9
+COI_8A    1908    8         10E-12
+.MODEL SNCM  VSWITCH (RON=5 ROFF=400001 VON=18 VOFF=-60)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=5 VON=50 VOFF=-13.5)
+.MODEL SBASE VSWITCH (RON=30 ROFF=1400 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=250001 ROFF=17 VON=24.5 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=250001 ROFF=8 VON=24.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13 CJO=1E-12)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG408B_AD
+.SUBCKT ADG408T_AD 4 5 6 7 12 11 10 9 15 16 1 2 8 13 14 3
+E_A0_2	  200 14   1 14    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 14          100E-12
+V_AX_1     40  14          1.6
+S_A0_8      9 34 201 14   Sdemux
+S_A0_7     10 34 30  14   Sdemux
+S_A0_6     11 33 201 14   Sdemux
+S_A0_5     12 33 30  14   Sdemux
+S_A0_4      7 32 201 14   Sdemux
+S_A0_3      6 32 30  14   Sdemux
+S_A0_2      5 31 201 14   Sdemux
+S_A0_1      4 31 30  14   Sdemux
+C_A0_X1     1 14          4E-12
+C_A0_D      1 39          4E-12
+C_A0_1      4  14         8E-12
+C_A0_2      5  14         8E-12
+C_A0_3      6  14	  8E-12
+C_A0_4      7  14         8E-12
+C_A0_5     12  14         8E-12
+C_A0_6     11  14         8E-12
+C_A0_7     10  14         8E-12
+C_A0_8      9  14         8E-12
+C_D_1       8  14         80E-12
+R_ON_S1     4 500    1.5E12
+R_ON_S2	    5 500    1.5E12
+R_ON_S3     6 500    1.5E12
+R_ON_S4     7 500    1.5E12
+R_ON_S5    12 500    1.5E12
+R_ON_S6    11 500    1.5E12
+R_ON_S7    10 500    1.5E12
+R_ON_S8     9 500    1.5E12
+SLEAK_ON_D  8 500    8 500  SLEAK
+ILEAK_ON_D  8 500    10E-12
+S_OFF_D     8  58 80 14	  Sdemux
+R_OFF_D    58  14         1E12
+G_OFF_D     8  14 58 14   0.75E-12
+E_A1_2	  170 14 16  14    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 14          100E-12
+S_A1_4     34 42 171 14     Sdemux
+S_A1_3     33 42 41  14     Sdemux
+S_A1_2     32 43 171 14    Sdemux
+S_A1_1     31 43 41  14    Sdemux
+C_A1_X     16 14           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2	  160  14  15  14  1
+E_A2_1     46  40 161  40  -1
+R_A2_1    160 161          1000
+C_A2_X2   161  14          100E-12
+S_A2_2     42 39 161 14    Sdemux
+S_A2_1     43 39  46 14    Sdemux
+C_A2_X     15 14           4E-12
+C_A2_D     15 39           4E-12
+V_1_A     419   14  15
+V_1_B     420   14  -15
+V_1_C     421   13  -1
+V_1_D     422    3  2
+R_1_C      39   0         1E13
+S_1_A     425  39 420  73 SNCM
+R_1_A     412 425         29
+S_1_B     426  39 419  73 SPCM
+R_1_B      73 426         50
+S_1_C      73 412 611  14 SMAINP
+S_1_D     412 411  14 612 SMAINN
+E_1_E     611  14         VALUE = {(10*V(73,500))/(V(421,500)+0.005)}
+E_1_F     612  14         VALUE = {(10*V(73,500))/(V(500,422)+0.005)}
+S_1_G     411  39  99   3 SBASE
+D_1_POS     39  13          DClamp  .001
+G_1_POS     39  13  39  13  -1E-12
+D_2_NEG      3  39          DClamp  .001
+G_2_NEG      3  39   3  39  1E-12
+S_EN_1     73  8  2  14    Sdemux
+C_EN_1      2  8           4.2E-12
+E_EN0_1     80  14 2 82    -2
+V_EN0_1	    82  14          2.5
+I_PS_1     13  14           80E-6
+I_PS_2     14   3           0.0001E-6
+E_PS_1     99  14  13  14   1
+E_PS_2    500   3  13   3   .5
+RXT_1      4 52           1E13
+RXT_2      5 52           1E13
+RXT_3      6 52           1E13
+RXT_4      7 52           1E13
+RXT_5     12 52           1E13
+RXT_6     11 52           1E13
+RXT_7     10 52           1E13
+RXT_8      9 52           1E13
+CXT_1      4 52           1E-12
+CXT_2      5 52           1E-12
+CXT_3      6 52           1E-12
+CXT_4      7 52           1E-12
+CXT_5     12 52           1E-12
+CXT_6     11 52           1E-12
+CXT_7     10 52           1E-12
+CXT_8      9 52           1E-12
+COI_1      4  8           1E-13
+COI_2      5  8           1E-13
+COI_3      6  8           1E-13
+COI_4      7  8           1E-13
+COI_5     12  8           1E-13
+COI_6     11  8           1E-13
+COI_7     10  8           1E-13
+COI_8      9  8           1E-13
+ROI_1        4 1901         1.6E9
+COI_1A    1901    8         10E-12
+ROI_2        5 1902         1.6E9
+COI_2A    1902    8         10E-12
+ROI_3        6 1903         1.6E9
+COI_3A    1903    8         10E-12
+ROI_4        7 1904         1.6E9
+COI_4A    1904    8         10E-12
+ROI_5       12 1905         1.6E9
+COI_5A    1905    8         10E-12
+ROI_6       11 1906         1.6E9
+COI_6A    1906    8         10E-12
+ROI_7       10 1907         1.6E9
+COI_7A    1907    8         10E-12
+ROI_8        9 1908         1.6E9
+COI_8A    1908    8         10E-12
+.MODEL SNCM  VSWITCH (RON=10 ROFF=400001 VON=18 VOFF=-60)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=10 VON=50 VOFF=-13.5)
+.MODEL SBASE VSWITCH (RON=35 ROFF=1400 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=250001 ROFF=19 VON=24.5 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=250001 ROFF=9 VON=24.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13 CJO=1E-12)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG408T_AD
+.SUBCKT ADG409T_AD 4 5 6 7 13 12 11 10 16 1 2 8 9 14 15 3
+E_A0_2	  200 15   1 15    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 15          100E-12
+V_AX_1     40  15          1.6
+S_A0_4B     10 34 201 15   Sdemux
+S_A0_3B     11 34 30  15   Sdemux
+S_A0_2B     12 33 201 15   Sdemux
+S_A0_1B     13 33 30  15   Sdemux
+S_A0_4A      7 32 201 15   Sdemux
+S_A0_3A      6 32 30  15   Sdemux
+S_A0_2A      5 31 201 15   Sdemux
+S_A0_1A      4 31 30  15   Sdemux
+C_A0_X1     1 15          4E-12
+C_A0_DA      1 43          2E-12
+C_A0_DB      1 42          2E-12
+C_A0_1A      4  15         8E-12
+C_A0_2A      5  15         8E-12
+C_A0_3A      6  15	   8E-12
+C_A0_4A      7  15         8E-12
+C_A0_1B     13  15         8E-12
+C_A0_2B     12  15         8E-12
+C_A0_3B     11  15         8E-12
+C_A0_4B     10  15         8E-12
+C_DA_1       8  15         80E-12
+C_DB_2       9  15         80E-12
+R_ON_SA1     4 500    2.4E9
+R_ON_SA2     5 500    2.4E9
+R_ON_SA3     6 500    2.4E9
+R_ON_SA4     7 500    2.4E9
+R_ON_SB1    13 500    2.4E9
+R_ON_SB2    12 500    2.4E9
+R_ON_SB3    11 500    2.4E9
+R_ON_SB4    10 500    2.4E9
+SLEAK_ON_DA  8 500    8 500  SLEAK
+ILEAK_ON_DA  8 500    10E-12
+SLEAK_ON_DB  9 500    9 500  SLEAK
+ILEAK_ON_DB  9 500    10E-12
+S_OFF_DA     8  58 80 15	  Sdemux
+R_OFF_DA    58  15         1E12
+G_OFF_DA     8  15 58 15   0.75E-12
+S_OFF_DB     9  59 80 15	  Sdemux
+R_OFF_DB    59  15         1E12
+G_OFF_DB     9  15 59 15   0.75E-12
+E_A1_2	  170 15 16  15    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 15          100E-12
+S_A1_2B     34 42 171 15     Sdemux
+S_A1_1B     33 42 41  15     Sdemux
+S_A1_2A     32 43 171 15    Sdemux
+S_A1_1A     31 43 41  15    Sdemux
+C_A1_X     16 15           4E-12
+C_A1_DA    16 43           2E-12
+C_A1_DB    16 42           2E-12
+V_1_A     419   15  15
+V_1_B     420   15  -15
+V_1_C     421   14  -1
+V_1_D     422    3  2
+R_1_C      43   0         1E13
+S_1_A     425  43 420  73 SNCM
+R_1_A     412 425         29
+S_1_B     426  43 419  73 SPCM
+R_1_B      73 426         50
+S_1_C      73 412 611  15 SMAINP
+S_1_D     412 411  15 612 SMAINN
+E_1_E     611  15         VALUE = {(10*V(73,500))/(V(421,500)+0.005)}
+E_1_F     612  15         VALUE = {(10*V(73,500))/(V(500,422)+0.005)}
+S_1_G     411  43  99   3 SBASE
+V_1_AB     519   15  15
+V_1_BB     520   15  -15
+V_1_CB     521   14  -1
+V_1_DB     522    3  2
+R_1_CB      42   0         1E13
+S_1_AB     525  42 520  83 SNCM
+R_1_AB     512 525         29
+S_1_BB     526  42 519  83 SPCM
+R_1_BB      83 526         50
+S_1_CB      83 512 711  15 SMAINP
+S_1_DB     512 511  15 712 SMAINN
+E_1_EB     711  15         VALUE = {(10*V(73,500))/(V(521,500)+0.005)}
+E_1_FB     712  15         VALUE = {(10*V(73,500))/(V(500,522)+0.005)}
+S_1_GB     511  42  99   3 SBASE
+D_1_POSA     43  14          DClamp  .001
+G_1_POSA     43  14  43  14  -1E-12
+D_2_NEGA      3  43          DClamp  .001
+G_2_NEGA      3  43   3  43  1E-12
+D_1_POSB     42  14          DClamp  .001
+G_1_POSB     42  14  42  14  -1E-12
+D_2_NEGB      3  42          DClamp  .001
+G_2_NEGB      3  42   3  42  1E-12
+S_EN_1B    83  9  2  15    Sdemux
+S_EN_1A    73  8  2  15    Sdemux
+C_EN_1A     2  8           4.2E-12
+C_EN_1B     2  9           4.2E-12
+E_EN0_1     80  15 2 82    -2
+V_EN0_1	    82  15          2.5
+I_PS_1     14  15           80E-6
+I_PS_2     15   3           0.0001E-6
+E_PS_1     99  15  14  15   1
+E_PS_2    500   3  14   3   .5
+RXT_1A      4 52           1E13
+RXT_2A      5 52           1E13
+RXT_3A      6 52           1E13
+RXT_4A      7 52           1E13
+RXT_1B     13 52           1E13
+RXT_2B     12 52           1E13
+RXT_3B     11 52           1E13
+RXT_4B     10 52           1E13
+CXT_1A      4 52           1E-12
+CXT_2A      5 52           1E-12
+CXT_3A      6 52           1E-12
+CXT_4A      7 52           1E-12
+CXT_1B     13 52           1E-12
+CXT_2B     12 52           1E-12
+CXT_3B     11 52           1E-12
+CXT_4B     10 52           1E-12
+COI_1AX      4  8           1E-13
+COI_2AX      5  8           1E-13
+COI_3AX      6  8           1E-13
+COI_4AX      7  8           1E-13
+COI_1BX     13  9          1E-13
+COI_2BX     12  9           1E-13
+COI_3BX     11  9           1E-13
+COI_4BX     10  9           1E-13
+ROI_1A        4 1901         1.6E9
+COI_1A    1901    8         10E-12
+ROI_2A        5 1902         1.6E9
+COI_2A    1902    8         10E-12
+ROI_3A        6 1903         1.6E9
+COI_3A    1903    8         10E-12
+ROI_4A        7 1904         1.6E9
+COI_4A    1904    8         10E-12
+ROI_1B       13 1905         1.6E9
+COI_1B    1905    9         10E-12
+ROI_2B       12 1906         1.6E9
+COI_2B    1906    9         10E-12
+ROI_3B       11 1907         1.6E9
+COI_3B    1907    9         10E-12
+ROI_4B       10 1908         1.6E9
+COI_4B    1908    9         10E-12
+.MODEL SNCM  VSWITCH (RON=10 ROFF=400001 VON=18 VOFF=-60)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=10 VON=50 VOFF=-13.5)
+.MODEL SBASE VSWITCH (RON=35 ROFF=1400 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=250001 ROFF=19 VON=24.5 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=250001 ROFF=9 VON=24.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13 CJO=1E-12)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG409T_AD
+.SUBCKT ADG408_AD 4 5 6 7 12 11 10 9 15 16 1 2 8 13 14 3
+E_A0_2	  200 14   1 14    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 14          100E-12
+V_AX_1     40  14          1.6
+S_A0_8      9 34 201 14   Sdemux
+S_A0_7     10 34 30  14   Sdemux
+S_A0_6     11 33 201 14   Sdemux
+S_A0_5     12 33 30  14   Sdemux
+S_A0_4      7 32 201 14   Sdemux
+S_A0_3      6 32 30  14   Sdemux
+S_A0_2      5 31 201 14   Sdemux
+S_A0_1      4 31 30  14   Sdemux
+C_A0_X1     1 14          4E-12
+C_A0_D      1 39          4E-12
+C_A0_1      4  14         8E-12
+C_A0_2      5  14         8E-12
+C_A0_3      6  14	  8E-12
+C_A0_4      7  14         8E-12
+C_A0_5     12  14         8E-12
+C_A0_6     11  14         8E-12
+C_A0_7     10  14         8E-12
+C_A0_8      9  14         8E-12
+C_D_1       8  14         80E-12
+R_ON_S1     4 500    1.5E12
+R_ON_S2	    5 500    1.5E12
+R_ON_S3     6 500    1.5E12
+R_ON_S4     7 500    1.5E12
+R_ON_S5    12 500    1.5E12
+R_ON_S6    11 500    1.5E12
+R_ON_S7    10 500    1.5E12
+R_ON_S8     9 500    1.5E12
+SLEAK_ON_D  8 500    8 500  SLEAK
+ILEAK_ON_D  8 500    10E-12
+S_OFF_D     8  58 80 14	  Sdemux
+R_OFF_D    58  14         1E12
+G_OFF_D     8  14 58 14   0.75E-12
+E_A1_2	  170 14 16  14    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 14          100E-12
+S_A1_4     34 42 171 14     Sdemux
+S_A1_3     33 42 41  14     Sdemux
+S_A1_2     32 43 171 14    Sdemux
+S_A1_1     31 43 41  14    Sdemux
+C_A1_X     16 14           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2	  160  14  15  14  1
+E_A2_1     46  40 161  40  -1
+R_A2_1    160 161          1000
+C_A2_X2   161  14          100E-12
+S_A2_2     42 39 161 14    Sdemux
+S_A2_1     43 39  46 14    Sdemux
+C_A2_X     15 14           4E-12
+C_A2_D     15 39           4E-12
+V_1_A     419   14  15
+V_1_B     420   14  -15
+V_1_C     421   13  -1
+V_1_D     422    3  2
+R_1_C      39   0         1E13
+S_1_A     425  39 420  73 SNCM
+R_1_A     412 425         29
+S_1_B     426  39 419  73 SPCM
+R_1_B      73 426         50
+S_1_C      73 412 611  14 SMAINP
+S_1_D     412 411  14 612 SMAINN
+E_1_E     611  14         VALUE = {(10*V(73,500))/(V(421,500)+0.005)}
+E_1_F     612  14         VALUE = {(10*V(73,500))/(V(500,422)+0.005)}
+S_1_G     411  39  99   3 SBASE
+D_1_POS     39  13          DClamp  .001
+G_1_POS     39  13  39  13  -1E-12
+D_2_NEG      3  39          DClamp  .001
+G_2_NEG      3  39   3  39  1E-12
+S_EN_1     73  8  2  14    Sdemux
+C_EN_1      2  8           4.2E-12
+E_EN0_1     80  14 2 82    -2
+V_EN0_1	    82  14          2.5
+I_PS_1     13  14           80E-6
+I_PS_2     14   3           0.0001E-6
+E_PS_1     99  14  13  14   1
+E_PS_2    500   3  13   3   .5
+RXT_1      4 52           1E13
+RXT_2      5 52           1E13
+RXT_3      6 52           1E13
+RXT_4      7 52           1E13
+RXT_5     12 52           1E13
+RXT_6     11 52           1E13
+RXT_7     10 52           1E13
+RXT_8      9 52           1E13
+CXT_1      4 52           1E-12
+CXT_2      5 52           1E-12
+CXT_3      6 52           1E-12
+CXT_4      7 52           1E-12
+CXT_5     12 52           1E-12
+CXT_6     11 52           1E-12
+CXT_7     10 52           1E-12
+CXT_8      9 52           1E-12
+COI_1      4  8           1E-13
+COI_2      5  8           1E-13
+COI_3      6  8           1E-13
+COI_4      7  8           1E-13
+COI_5     12  8           1E-13
+COI_6     11  8           1E-13
+COI_7     10  8           1E-13
+COI_8      9  8           1E-13
+ROI_1        4 1901         1.6E9
+COI_1A    1901    8         10E-12
+ROI_2        5 1902         1.6E9
+COI_2A    1902    8         10E-12
+ROI_3        6 1903         1.6E9
+COI_3A    1903    8         10E-12
+ROI_4        7 1904         1.6E9
+COI_4A    1904    8         10E-12
+ROI_5       12 1905         1.6E9
+COI_5A    1905    8         10E-12
+ROI_6       11 1906         1.6E9
+COI_6A    1906    8         10E-12
+ROI_7       10 1907         1.6E9
+COI_7A    1907    8         10E-12
+ROI_8        9 1908         1.6E9
+COI_8A    1908    8         10E-12
+.MODEL SNCM  VSWITCH (RON=1 ROFF=400001 VON=18 VOFF=-60)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=1 VON=50 VOFF=-13.5)
+.MODEL SBASE VSWITCH (RON=27 ROFF=1400 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=250001 ROFF=12 VON=24.5 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=250001 ROFF=6 VON=24.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13 CJO=1E-12)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG408_AD
+.SUBCKT ADG409B_AD 4 5 6 7 13 12 11 10 16 1 2 8 9 14 15 3
+E_A0_2	  200 15   1 15    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 15          100E-12
+V_AX_1     40  15          1.6
+S_A0_4B     10 34 201 15   Sdemux
+S_A0_3B     11 34 30  15   Sdemux
+S_A0_2B     12 33 201 15   Sdemux
+S_A0_1B     13 33 30  15   Sdemux
+S_A0_4A      7 32 201 15   Sdemux
+S_A0_3A      6 32 30  15   Sdemux
+S_A0_2A      5 31 201 15   Sdemux
+S_A0_1A      4 31 30  15   Sdemux
+C_A0_X1     1 15          4E-12
+C_A0_DA      1 43          2E-12
+C_A0_DB      1 42          2E-12
+C_A0_1A      4  15         8E-12
+C_A0_2A      5  15         8E-12
+C_A0_3A      6  15	   8E-12
+C_A0_4A      7  15         8E-12
+C_A0_1B     13  15         8E-12
+C_A0_2B     12  15         8E-12
+C_A0_3B     11  15         8E-12
+C_A0_4B     10  15         8E-12
+C_DA_1       8  15         80E-12
+C_DB_2       9  15         80E-12
+R_ON_SA1     4 500    1.5E12
+R_ON_SA2    5 500    1.5E12
+R_ON_SA3     6 500    1.5E12
+R_ON_SA4     7 500    1.5E12
+R_ON_SB1    13 500    1.5E12
+R_ON_SB2    12 500    1.5E12
+R_ON_SB3    11 500    1.5E12
+R_ON_SB4    10 500    1.5E12
+SLEAK_ON_DA  8 500    8 500  SLEAK
+ILEAK_ON_DA  8 500    10E-12
+SLEAK_ON_DB  9 500    9 500  SLEAK
+ILEAK_ON_DB  9 500    10E-12
+S_OFF_DA     8  58 80 15	  Sdemux
+R_OFF_DA    58  15         1E12
+G_OFF_DA     8  15 58 15   0.75E-12
+S_OFF_DB     9  59 80 15	  Sdemux
+R_OFF_DB    59  15         1E12
+G_OFF_DB     9  15 59 15   0.75E-12
+E_A1_2	  170 15 16  15    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 15          100E-12
+S_A1_2B     34 42 171 15     Sdemux
+S_A1_1B     33 42 41  15     Sdemux
+S_A1_2A     32 43 171 15    Sdemux
+S_A1_1A     31 43 41  15    Sdemux
+C_A1_X     16 15           4E-12
+C_A1_DA    16 43           2E-12
+C_A1_DB    16 42           2E-12
+V_1_A     419   15  15
+V_1_B     420   15  -15
+V_1_C     421   14  -1
+V_1_D     422    3  2
+R_1_C      43   0         1E13
+S_1_A     425  43 420  73 SNCM
+R_1_A     412 425         29
+S_1_B     426  43 419  73 SPCM
+R_1_B      73 426         50
+S_1_C      73 412 611  15 SMAINP
+S_1_D     412 411  15 612 SMAINN
+E_1_E     611  15         VALUE = {(10*V(73,500))/(V(421,500)+0.005)}
+E_1_F     612  15         VALUE = {(10*V(73,500))/(V(500,422)+0.005)}
+S_1_G     411  43  99   3 SBASE
+V_1_AB     519   15  15
+V_1_BB     520   15  -15
+V_1_CB     521   14  -1
+V_1_DB     522    3  2
+R_1_CB      42   0         1E13
+S_1_AB     525  42 520  83 SNCM
+R_1_AB     512 525         29
+S_1_BB     526  42 519  83 SPCM
+R_1_BB      83 526         50
+S_1_CB      83 512 711  15 SMAINP
+S_1_DB     512 511  15 712 SMAINN
+E_1_EB     711  15         VALUE = {(10*V(73,500))/(V(521,500)+0.005)}
+E_1_FB     712  15         VALUE = {(10*V(73,500))/(V(500,522)+0.005)}
+S_1_GB     511  42  99   3 SBASE
+D_1_POSA     43  14          DClamp  .001
+G_1_POSA     43  14  43  14  -1E-12
+D_2_NEGA      3  43          DClamp  .001
+G_2_NEGA      3  43   3  43  1E-12
+D_1_POSB     42  14          DClamp  .001
+G_1_POSB     42  14  42  14  -1E-12
+D_2_NEGB      3  42          DClamp  .001
+G_2_NEGB      3  42   3  42  1E-12
+S_EN_1B    83  9  2  15    Sdemux
+S_EN_1A    73  8  2  15    Sdemux
+C_EN_1A     2  8           4.2E-12
+C_EN_1B     2  9           4.2E-12
+E_EN0_1     80  15 2 82    -2
+V_EN0_1	    82  15          2.5
+I_PS_1     14  15           80E-6
+I_PS_2     15   3           0.0001E-6
+E_PS_1     99  15  14  15   1
+E_PS_2    500   3  14   3   .5
+RXT_1A      4 52           1E13
+RXT_2A      5 52           1E13
+RXT_3A      6 52           1E13
+RXT_4A      7 52           1E13
+RXT_1B     13 52           1E13
+RXT_2B     12 52           1E13
+RXT_3B     11 52           1E13
+RXT_4B     10 52           1E13
+CXT_1A      4 52           1E-12
+CXT_2A      5 52           1E-12
+CXT_3A      6 52           1E-12
+CXT_4A      7 52           1E-12
+CXT_1B     13 52           1E-12
+CXT_2B     12 52           1E-12
+CXT_3B     11 52           1E-12
+CXT_4B     10 52           1E-12
+COI_1AX      4  8           1E-13
+COI_2AX      5  8           1E-13
+COI_3AX      6  8           1E-13
+COI_4AX      7  8           1E-13
+COI_1BX     13  9          1E-13
+COI_2BX     12  9           1E-13
+COI_3BX     11  9           1E-13
+COI_4BX     10  9           1E-13
+ROI_1A        4 1901         1.6E9
+COI_1A    1901    8         10E-12
+ROI_2A        5 1902         1.6E9
+COI_2A    1902    8         10E-12
+ROI_3A        6 1903         1.6E9
+COI_3A    1903    8         10E-12
+ROI_4A        7 1904         1.6E9
+COI_4A    1904    8         10E-12
+ROI_1B       13 1905         1.6E9
+COI_1B    1905    9         10E-12
+ROI_2B       12 1906         1.6E9
+COI_2B    1906    9         10E-12
+ROI_3B       11 1907         1.6E9
+COI_3B    1907    9         10E-12
+ROI_4B       10 1908         1.6E9
+COI_4B    1908    9         10E-12
+.MODEL SNCM  VSWITCH (RON=5 ROFF=400001 VON=18 VOFF=-60)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=5 VON=50 VOFF=-13.5)
+.MODEL SBASE VSWITCH (RON=30 ROFF=1400 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=250001 ROFF=17 VON=24.5 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=250001 ROFF=8 VON=24.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13 CJO=1E-12)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG409B_AD
+.SUBCKT ADG426B_AD 19 20 21 22 23 24 25 26 11 10 9 8 7 6 5 4 14 15 16 17 18 28 1 12 27
+E_A0_2    200 12  17 12    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 12          100E-12
+V_AX_1     40  12          1.6
+S_A0_16     4 31 201 12   Sdemux
+S_A0_15     5 31 30  12   Sdemux
+S_A0_14     6 32 201 12   Sdemux
+S_A0_13     7 32 30  12   Sdemux
+S_A0_12     8 33 201 12   Sdemux
+S_A0_11     9 33 30  12   Sdemux
+S_A0_10    10 34 201 12   Sdemux
+S_A0_9     11 34 30  12   Sdemux
+S_A0_8     26 35 201 12   Sdemux
+S_A0_7     25 35 30  12   Sdemux
+S_A0_6     24 36 201 12   Sdemux
+S_A0_5     23 36 30  12   Sdemux
+S_A0_4     22 37 201 12   Sdemux
+S_A0_3     21 37 30  12   Sdemux
+S_A0_2     20 38 201 12   Sdemux
+S_A0_1     19 38 30  12   Sdemux
+C_A0_X1     17 12          4E-12
+C_A0_D      17 39          4E-12
+C_A0_1     19  12          8E-12
+C_A0_2     20  12         8E-12
+C_A0_3     21  12         8E-12
+C_A0_4     22  12         8E-12
+C_A0_5     23  12         8E-12
+C_A0_6     24  12         8E-12
+C_A0_7     25  12         8E-12
+C_A0_8     26  12         8E-12
+C_A0_9     11  12         8E-12
+C_A0_10    10  12         8E-12
+C_A0_11     9  12         8E-12
+C_A0_12     8  12         8E-12
+C_A0_13     7  12         8E-12
+C_A0_14     6  12         8E-12
+C_A0_15     5  12         8E-12
+C_A0_16     4  12         8E-12
+C_D_1      28  12         80E-12
+R_ON_S1    19 500    12E9
+R_ON_S2    20 500    12E9
+R_ON_S3    21 500    12E9
+R_ON_S4    22 500    12E9
+R_ON_S5    23 500    12E9
+R_ON_S6    24 500    12E9
+R_ON_S7    25 500    12E9
+R_ON_S8    26 500    12E9
+R_ON_S9    11 500    12E9
+R_ON_S10   10 500    12E9
+R_ON_S11    9 500    12E9
+R_ON_S12    8 500    12E9
+R_ON_S13    7 500    12E9
+R_ON_S14    6 500    12E9
+R_ON_S15    5 500    12E9
+R_ON_S16    4 500    12E9
+SLEAK_ON_D 28 500    28 500  SLEAK
+ILEAK_ON_D 500 28    200E-12
+S_OFF_D     28  58 80 12          Sdemux
+R_OFF_D     58  12                1E12
+G_OFF_D     28  12 58 12          0.75E-12
+E_A1_2    170 12 16  12    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 12          100E-12
+S_A1_1     31 42 171 12     Sdemux
+S_A1_2     32 42 41  12     Sdemux
+S_A1_3     33 43 171 12    Sdemux
+S_A1_4     34 43 41  12    Sdemux
+S_A1_5     35 44 171 12    Sdemux
+S_A1_6     36 44 41  12    Sdemux
+S_A1_7     37 45 171 12    Sdemux
+S_A1_8     38 45 41  12    Sdemux
+C_A1_X     16 12           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2    160 12 15  12    1
+E_A2_1     46 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  12          100E-12
+S_A2_1     42 47 161 12     Sdemux
+S_A2_2     43 47 46  12    Sdemux
+S_A2_3     44 48 161 12    Sdemux
+S_A2_4     45 48 46  12    Sdemux
+C_A2_X     15 12           4E-12
+C_A2_D     15 39           4E-12
+E_A3_2    140  12  14 12   1
+E_A3_1     49  40 141 40   -1
+R_A3_1    140 141         1000
+C_A3_X2   141  12          100E-12
+S_A3_1     47 39 141 12     Sdemux
+S_A3_2     48 39 49  12    Sdemux
+C_A3_X     14 12           4E-12
+C_A3_D     14 39           4E-12
+V_1_A     419  12  15
+V_1_B     420  12  -15
+V_1_C     421  500 -0.5
+V_1_D     422  27  2.5
+R_1_C     39   0   1E13
+S_1_A     425  39  420 73 SNCM
+R_1_A    412 425  24
+S_1_B      426  39  419 73 SPCM
+R_1_B     73 426  30
+S_1_C      73 412 611  12 SMAINP
+S_1_D     412 411  12 612 SMAINN
+E_1_E     611  12         VALUE = {(10*V(73,421))/(0.5*V(1,500)+0.005)}
+E_1_F     612  12         VALUE = {(10*V(73,500))/(PWR(V(500,422),1)+0.005)}
+S_1_G     411  39   1  27 SBASE
+I_XX_1  99 0 0
+I_XX_3 421 0 0
+I_XX_4 422 0 0
+D_1_POS     39  1    DClamp
+G_1_POS     39  1  39  1  -1E-12
+D_2_NEG     27  39   DClamp
+G_2_NEG     27  39 27  39 1E-12
+S_EN_1     73 28 18  12     Sdemux
+C_EN_1     18 28           4.2E-12
+E_EN0_1     18  81 80 12    -2
+V_EN0_1     82  12          2.5
+R_EN0_1     82  81         1
+R_EN0_2     80  12          1E12
+I_PS_1      1  12           80E-6
+I_PS_2     12  27           0.0001E-6
+E_PS_1     99  12  1  12    1
+E_PS_2    500  27  1  27    .5
+RXT_1     19 52           1E13
+RXT_2     20 52           1E13
+RXT_3     21 52           1E13
+RXT_4     22 52           1E13
+RXT_5     23 52           1E13
+RXT_6     24 52           1E13
+RXT_7     25 52           1E13
+RXT_8     26 52           1E13
+RXT_9     11 52           1E13
+RXT_10    10 52           1E13
+RXT_11     9 52           1E13
+RXT_12     8 52           1E13
+RXT_13     7 52           1E13
+RXT_14     6 52           1E13
+RXT_15     5 52           1E13
+RXT_16     4 52           1E13
+CXT_1     19 52           1E-12
+CXT_2     20 52           1E-12
+CXT_3     21 52           1E-12
+CXT_4     22 52           1E-12
+CXT_5     23 52           1E-12
+CXT_6     24 52           1E-12
+CXT_7     25 52           1E-12
+CXT_8     26 52           1E-12
+CXT_9     11 52           1E-12
+CXT_10    10 52           1E-12
+CXT_11     9 52           1E-12
+CXT_12     8 52           1E-12
+CXT_13     7 52           1E-12
+CXT_14     6 52           1E-12
+CXT_15     5 52           1E-12
+CXT_16     4 52           1E-12
+COI_1     19 28           1E-13
+COI_2     20 28           1E-13
+COI_3     21 28           1E-13
+COI_4     22 28           1E-13
+COI_5     23 28           1E-13
+COI_6     24 28           1E-13
+COI_7     25 28           1E-13
+COI_8     26 28           1E-13
+COI_9     11 28           1E-13
+COI_10    10 28           1E-13
+COI_11     9 28           1E-13
+COI_12     8 28           1E-13
+COI_13     7 28           1E-13
+COI_14     6 28           1E-13
+COI_15     5 28           1E-13
+COI_16     4 28           1E-13
+ROI_1     19 1901         1.6E9
+COI_1A    1901 28         10E-12
+ROI_2     20 1902         1.6E9
+COI_2A    1902 28         10E-12
+ROI_3     21 1903         1.6E9
+COI_3A    1903 28         10E-12
+ROI_4     22 1904         1.6E9
+COI_4A    1904 28         10E-12
+ROI_5     23 1905         1.6E9
+COI_5A    1905 28         10E-12
+ROI_6     24 1906         1.6E9
+COI_6A    1906 28         10E-12
+ROI_7     25 1907         1.6E9
+COI_7A    1907 28         10E-12
+ROI_8     26 1908         1.6E9
+COI_8A    1908 28         10E-12
+ROI_9     11 1909         1.6E9
+COI_9A    1909 28         10E-12
+ROI_10     10 1910         1.6E9
+COI_10A    1910 28         10E-12
+ROI_11     9 1911         1.6E9
+COI_11A    1911 28         10E-12
+ROI_12     8 1912         1.6E9
+COI_12A    1912 28         10E-12
+ROI_13     7 1913         1.6E9
+COI_13A    1913 28         10E-12
+ROI_14     6 1914         1.6E9
+COI_14A    1914 28         10E-12
+ROI_15     5 1915         1.6E9
+COI_15A    1915 28         10E-12
+ROI_16     4 1916         1.6E9
+COI_16A    1916 28         10E-12
+.MODEL SNCM  VSWITCH (RON=30 ROFF=500001 VON=9 VOFF=-44)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=30 VON=41 VOFF=-6.5)
+.MODEL SBASE VSWITCH (RON=75 ROFF=3500 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=650001 ROFF=60 VON=32 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=700001 ROFF=40 VON=28.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13)
+.MODEL SLEAK VSWITCH (RON=9E8 ROFF=8E8 VON=-15 VOFF=15)
+.ENDS ADG426B_AD
+.SUBCKT ADG409_AD 4 5 6 7 13 12 11 10 16 1 2 8 9 14 15 3
+E_A0_2	  200 15   1 15    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 15          100E-12
+V_AX_1     40  15          1.6
+S_A0_4B     10 34 201 15   Sdemux
+S_A0_3B     11 34 30  15   Sdemux
+S_A0_2B     12 33 201 15   Sdemux
+S_A0_1B     13 33 30  15   Sdemux
+S_A0_4A      7 32 201 15   Sdemux
+S_A0_3A      6 32 30  15   Sdemux
+S_A0_2A      5 31 201 15   Sdemux
+S_A0_1A      4 31 30  15   Sdemux
+C_A0_X1     1 15          4E-12
+C_A0_DA      1 43          2E-12
+C_A0_DB      1 42          2E-12
+C_A0_1A      4  15         8E-12
+C_A0_2A      5  15         8E-12
+C_A0_3A      6  15	   8E-12
+C_A0_4A      7  15         8E-12
+C_A0_1B     13  15         8E-12
+C_A0_2B     12  15         8E-12
+C_A0_3B     11  15         8E-12
+C_A0_4B     10  15         8E-12
+C_DA_1       8  15         80E-12
+C_DB_2       9  15         80E-12
+R_ON_SA1     4 500    1.5E12
+R_ON_SA2    5 500    1.5E12
+R_ON_SA3     6 500    1.5E12
+R_ON_SA4     7 500    1.5E12
+R_ON_SB1    13 500    1.5E12
+R_ON_SB2    12 500    1.5E12
+R_ON_SB3    11 500    1.5E12
+R_ON_SB4    10 500    1.5E12
+SLEAK_ON_DA  8 500    8 500  SLEAK
+ILEAK_ON_DA  8 500    10E-12
+SLEAK_ON_DB  9 500    9 500  SLEAK
+ILEAK_ON_DB  9 500    10E-12
+S_OFF_DA     8  58 80 15	  Sdemux
+R_OFF_DA    58  15         1E12
+G_OFF_DA     8  15 58 15   0.75E-12
+S_OFF_DB     9  59 80 15	  Sdemux
+R_OFF_DB    59  15         1E12
+G_OFF_DB     9  15 59 15   0.75E-12
+E_A1_2	  170 15 16  15    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 15          100E-12
+S_A1_2B     34 42 171 15     Sdemux
+S_A1_1B     33 42 41  15     Sdemux
+S_A1_2A     32 43 171 15    Sdemux
+S_A1_1A     31 43 41  15    Sdemux
+C_A1_X     16 15           4E-12
+C_A1_DA    16 43           2E-12
+C_A1_DB    16 42           2E-12
+V_1_A     419   15  15
+V_1_B     420   15  -15
+V_1_C     421   14  -1
+V_1_D     422    3  2
+R_1_C      43   0         1E13
+S_1_A     425  43 420  73 SNCM
+R_1_A     412 425         29
+S_1_B     426  43 419  73 SPCM
+R_1_B      73 426         50
+S_1_C      73 412 611  15 SMAINP
+S_1_D     412 411  15 612 SMAINN
+E_1_E     611  15         VALUE = {(10*V(73,500))/(V(421,500)+0.005)}
+E_1_F     612  15         VALUE = {(10*V(73,500))/(V(500,422)+0.005)}
+S_1_G     411  43  99   3 SBASE
+V_1_AB     519   15  15
+V_1_BB     520   15  -15
+V_1_CB     521   14  -1
+V_1_DB     522    3  2
+R_1_CB      42   0         1E13
+S_1_AB     525  42 520  83 SNCM
+R_1_AB     512 525         29
+S_1_BB     526  42 519  83 SPCM
+R_1_BB      83 526         50
+S_1_CB      83 512 711  15 SMAINP
+S_1_DB     512 511  15 712 SMAINN
+E_1_EB     711  15         VALUE = {(10*V(73,500))/(V(521,500)+0.005)}
+E_1_FB     712  15         VALUE = {(10*V(73,500))/(V(500,522)+0.005)}
+S_1_GB     511  42  99   3 SBASE
+D_1_POSA     43  14          DClamp  .001
+G_1_POSA     43  14  43  14  -1E-12
+D_2_NEGA      3  43          DClamp  .001
+G_2_NEGA      3  43   3  43  1E-12
+D_1_POSB     42  14          DClamp  .001
+G_1_POSB     42  14  42  14  -1E-12
+D_2_NEGB      3  42          DClamp  .001
+G_2_NEGB      3  42   3  42  1E-12
+S_EN_1B    83  9  2  15    Sdemux
+S_EN_1A    73  8  2  15    Sdemux
+C_EN_1A     2  8           4.2E-12
+C_EN_1B     2  9           4.2E-12
+E_EN0_1     80  15 2 82    -2
+V_EN0_1	    82  15          2.5
+I_PS_1     14  15           80E-6
+I_PS_2     15   3           0.0001E-6
+E_PS_1     99  15  14  15   1
+E_PS_2    500   3  14   3   .5
+RXT_1A      4 52           1E13
+RXT_2A      5 52           1E13
+RXT_3A      6 52           1E13
+RXT_4A      7 52           1E13
+RXT_1B     13 52           1E13
+RXT_2B     12 52           1E13
+RXT_3B     11 52           1E13
+RXT_4B     10 52           1E13
+CXT_1A      4 52           1E-12
+CXT_2A      5 52           1E-12
+CXT_3A      6 52           1E-12
+CXT_4A      7 52           1E-12
+CXT_1B     13 52           1E-12
+CXT_2B     12 52           1E-12
+CXT_3B     11 52           1E-12
+CXT_4B     10 52           1E-12
+COI_1AX      4  8           1E-13
+COI_2AX      5  8           1E-13
+COI_3AX      6  8           1E-13
+COI_4AX      7  8           1E-13
+COI_1BX     13  9          1E-13
+COI_2BX     12  9           1E-13
+COI_3BX     11  9           1E-13
+COI_4BX     10  9           1E-13
+ROI_1A        4 1901         1.6E9
+COI_1A    1901    8         10E-12
+ROI_2A        5 1902         1.6E9
+COI_2A    1902    8         10E-12
+ROI_3A        6 1903         1.6E9
+COI_3A    1903    8         10E-12
+ROI_4A        7 1904         1.6E9
+COI_4A    1904    8         10E-12
+ROI_1B       13 1905         1.6E9
+COI_1B    1905    9         10E-12
+ROI_2B       12 1906         1.6E9
+COI_2B    1906    9         10E-12
+ROI_3B       11 1907         1.6E9
+COI_3B    1907    9         10E-12
+ROI_4B       10 1908         1.6E9
+COI_4B    1908    9         10E-12
+.MODEL SNCM  VSWITCH (RON=1 ROFF=400001 VON=18 VOFF=-60)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=1 VON=50 VOFF=-13.5)
+.MODEL SBASE VSWITCH (RON=27 ROFF=1400 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=250001 ROFF=12 VON=24.5 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=250001 ROFF=6 VON=24.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13 CJO=1E-12)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG409_AD
+.SUBCKT ADG441S_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201           1000
+C_IN1_1   201   5           50E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           50E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40    -1
+R_IN3     204 205           1000
+C_IN3_1   205   5           50E-12
+E_IN4_2	  206   5   8  5    1
+E_IN4_1   304  40 207 40    -1
+R_IN4     206 207           1000
+C_IN4_1   207   5           50E-12
+V_INX      40   0         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          0.5E-12
+C_IN1_D      1 31          0.5E-12
+C_IN2_X1    16  5          0.5E-12
+C_IN2_D     16 32          0.5E-12
+C_IN3_X1     9  5          0.5E-12
+C_IN3_D      9 33          0.5E-12
+C_IN4_X1     8  5          0.5E-12
+C_IN4_D      8 34          0.5E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    6.6E-12
+G_ON_S2	   14  5 14  5    6.6E-12
+G_ON_S3    11  5 11  5    6.6E-12
+G_ON_S4     6  5  6  5    6.6E-12
+G_ON_D1     2  5  2  5    6.6E-12
+G_ON_D2    15  5 15  5    6.6E-12
+G_ON_D3    10  5 10  5    6.6E-12
+G_ON_D4     7  5  7  5    6.6E-12
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  -5E-12
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  -5E-12
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  -5E-12
+S_OFF_S4       6 587   8  5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  -5E-12
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  -5E-12
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  -5E-12
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  -5E-12
+S_OFF_D4       7 586   8  5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  -5E-12
+S_1_A     412 31    2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           0.0001E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG441S_AD
+.SUBCKT ADG441TS_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201           1000
+C_IN1_1   201   5           65E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           65E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40   -1
+R_IN3     204 205         1000
+C_IN3_1   205   5          65E-12
+E_IN4_2	  206   5   8  5  1
+E_IN4_1   304  40 207 40  -1
+R_IN4     206 207         1000
+C_IN4_1   207   5         65E-12
+V_INX      40   5         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412  31   2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG441TS_AD
+.SUBCKT ADG441T_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201           1000
+C_IN1_1   201   5           65E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           65E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40   -1
+R_IN3     204 205         1000
+C_IN3_1   205   5          65E-12
+E_IN4_2	  206   5   8  5  1
+E_IN4_1   304  40 207 40  -1
+R_IN4     206 207         1000
+C_IN4_1   207   5         65E-12
+V_INX      40   5         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG441T_AD
+.SUBCKT ADG441BS_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201           1000
+C_IN1_1   201   5           65E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           65E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40   -1
+R_IN3     204 205         1000
+C_IN3_1   205   5          65E-12
+E_IN4_2	  206   5   8  5  1
+E_IN4_1   304  40 207 40  -1
+R_IN4     206 207         1000
+C_IN4_1   207   5         65E-12
+V_INX      40   5         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412  31   2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG441BS_AD
+.SUBCKT ADG441B_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201           1000
+C_IN1_1   201   5           65E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           65E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40   -1
+R_IN3     204 205         1000
+C_IN3_1   205   5          65E-12
+E_IN4_2	  206   5   8  5  1
+E_IN4_1   304  40 207 40  -1
+R_IN4     206 207         1000
+C_IN4_1   207   5         65E-12
+V_INX      40   5         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG441B_AD
+.SUBCKT ADG442S_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   1
+R_IN1     200 201           1000
+C_IN1_1   201   5           50E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   1
+R_IN2     202 203           1000
+C_IN2_1   203   5           50E-12
+E_IN3_2	  204   5   9   5   1
+E_IN3_1   303  40 205  40   1
+R_IN3     204 205           1000
+C_IN3_1   205   5           50E-12
+E_IN4_2	  206   5   8   5   1
+E_IN4_1   304  40 207  40   1
+R_IN4     206 207           1000
+C_IN4_1   207   5           50E-12
+V_INX      40   0         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          0.5E-12
+C_IN1_D      1 31          0.5E-12
+C_IN2_X1    16  5          0.5E-12
+C_IN2_D     16 32          0.5E-12
+C_IN3_X1     9  5          0.5E-12
+C_IN3_D      9 33          0.5E-12
+C_IN4_X1     8  5          0.5E-12
+C_IN4_D      8 34          0.5E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    6.6E-12
+G_ON_S2	   14  5 14  5    6.6E-12
+G_ON_S3    11  5 11  5    6.6E-12
+G_ON_S4     6  5  6  5    6.6E-12
+G_ON_D1     2  5  2  5    6.6E-12
+G_ON_D2    15  5 15  5    6.6E-12
+G_ON_D3    10  5 10  5    6.6E-12
+G_ON_D4     7  5  7  5    6.6E-12
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  -5E-12
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  -5E-12
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  -5E-12
+S_OFF_S4       6 587   8  5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  -5E-12
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  -5E-12
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  -5E-12
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  -5E-12
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  -5E-12
+S_1_A     412  31   2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           0.0001E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG442S_AD
+.SUBCKT ADG441_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201           1000
+C_IN1_1   201   5           50E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           50E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40    -1
+R_IN3     204 205           1000
+C_IN3_1   205   5           50E-12
+E_IN4_2	  206   5   8  5    1
+E_IN4_1   304  40 207 40    -1
+R_IN4     206 207           1000
+C_IN4_1   207   5           50E-12
+V_INX      40   0         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          0.5E-12
+C_IN1_D      1 31          0.5E-12
+C_IN2_X1    16  5          0.5E-12
+C_IN2_D     16 32          0.5E-12
+C_IN3_X1     9  5          0.5E-12
+C_IN3_D      9 33          0.5E-12
+C_IN4_X1     8  5          0.5E-12
+C_IN4_D      8 34          0.5E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    6.6E-12
+G_ON_S2	   14  5 14  5    6.6E-12
+G_ON_S3    11  5 11  5    6.6E-12
+G_ON_S4     6  5  6  5    6.6E-12
+G_ON_D1     2  5  2  5    6.6E-12
+G_ON_D2    15  5 15  5    6.6E-12
+G_ON_D3    10  5 10  5    6.6E-12
+G_ON_D4     7  5  7  5    6.6E-12
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  -5E-12
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  -5E-12
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  -5E-12
+S_OFF_S4       6 587   8  5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  -5E-12
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  -5E-12
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  -5E-12
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  -5E-12
+S_OFF_D4       7 586   8  5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  -5E-12
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           0.0001E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG441_AD
+.SUBCKT ADG442B_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   1
+R_IN1     200 201           1000
+C_IN1_1   201   5           65E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   1
+R_IN2     202 203           1000
+C_IN2_1   203   5           65E-12
+E_IN3_2	  204   5   9   5   1
+E_IN3_1   303  40 205  40   1
+R_IN3     204 205           1000
+C_IN3_1   205   5           65E-12
+E_IN4_2	  206   5   8   5   1
+E_IN4_1   304  40 207  40   1
+R_IN4     206 207           1000
+C_IN4_1   207   5           65E-12
+V_INX      40   0         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG442B_AD
+.SUBCKT ADG442BS_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   1
+R_IN1     200 201           1000
+C_IN1_1   201   5           65E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   1
+R_IN2     202 203           1000
+C_IN2_1   203   5           65E-12
+E_IN3_2	  204   5   9   5   1
+E_IN3_1   303  40 205  40   1
+R_IN3     204 205           1000
+C_IN3_1   205   5           65E-12
+E_IN4_2	  206   5   8   5   1
+E_IN4_1   304  40 207  40   1
+R_IN4     206 207           1000
+C_IN4_1   207   5           65E-12
+V_INX      40   0         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412  31   2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG442BS_AD
+.SUBCKT ADG442_AD 1 2 3 4 5 6 7 8 9 10 11 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   1
+R_IN1     200 201           1000
+C_IN1_1   201   5           50E-12
+E_IN2_2	  202   5  16   5   1
+E_IN2_1   302  40 203  40   1
+R_IN2     202 203           1000
+C_IN2_1   203   5           50E-12
+E_IN3_2	  204   5   9   5   1
+E_IN3_1   303  40 205  40   1
+R_IN3     204 205           1000
+C_IN3_1   205   5           50E-12
+E_IN4_2	  206   5   8   5   1
+E_IN4_1   304  40 207  40   1
+R_IN4     206 207           1000
+C_IN4_1   207   5           50E-12
+V_INX      40   0         2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          0.5E-12
+C_IN1_D      1 31          0.5E-12
+C_IN2_X1    16  5          0.5E-12
+C_IN2_D     16 32          0.5E-12
+C_IN3_X1     9  5          0.5E-12
+C_IN3_D      9 33          0.5E-12
+C_IN4_X1     8  5          0.5E-12
+C_IN4_D      8 34          0.5E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    6.6E-12
+G_ON_S2	   14  5 14  5    6.6E-12
+G_ON_S3    11  5 11  5    6.6E-12
+G_ON_S4     6  5  6  5    6.6E-12
+G_ON_D1     2  5  2  5    6.6E-12
+G_ON_D2    15  5 15  5    6.6E-12
+G_ON_D3    10  5 10  5    6.6E-12
+G_ON_D4     7  5  7  5    6.6E-12
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  -5E-12
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  -5E-12
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  -5E-12
+S_OFF_S4       6 587   8  5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  -5E-12
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  -5E-12
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  -5E-12
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  -5E-12
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  -5E-12
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           80E-6
+I_PS_2      5  4           0.0001E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG442_AD
+.SUBCKT ADG444B_AD 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201          1000
+C_IN1_1   201   5          65E-12
+E_IN2_2	  202   5  16   5  1
+E_IN2_1   302  40 203  40  -1
+R_IN2     202 203          1000
+C_IN2_1   203   5          65E-12
+E_IN3_2	  204   5   9   5  1
+E_IN3_1   303  40 205  40  -1
+R_IN3     204 205          1000
+C_IN3_1   205   5          65E-12
+E_IN4_2	  206   5   8  5  1
+E_IN4_1   304  40 207 40  -1
+R_IN4     206 207         1000
+C_IN4_1   207   5         65E-12
+V_INX      40  12         -2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           2.5E-6
+I_PS_2      5  4           2.5E-6
+I_PS_3     12  5           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG444B_AD
+.SUBCKT ADG444BS_AD 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+E_IN1_2	  200   5   1   5   1
+E_IN1_1   301  40 201  40   -1
+R_IN1     200 201          1000
+C_IN1_1   201   5          65E-12
+E_IN2_2	  202   5  16   5  1
+E_IN2_1   302  40 203  40  -1
+R_IN2     202 203          1000
+C_IN2_1   203   5          65E-12
+E_IN3_2	  204   5   9   5  1
+E_IN3_1   303  40 205  40  -1
+R_IN3     204 205          1000
+C_IN3_1   205   5          65E-12
+E_IN4_2	  206   5   8  5  1
+E_IN4_1   304  40 207 40  -1
+R_IN4     206 207         1000
+C_IN4_1   207   5         65E-12
+V_INX      40  12         -2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          3E-12
+C_IN1_D      1 31          3E-12
+C_IN2_X1    16  5          3E-12
+C_IN2_D     16 32          3E-12
+C_IN3_X1     9  5          3E-12
+C_IN3_D      9 33          3E-12
+C_IN4_X1     8  5          3E-12
+C_IN4_D      8 34          3E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    0.25E-9
+G_ON_S2	   14  5 14  5    0.25E-9
+G_ON_S3    11  5 11  5    0.25E-9
+G_ON_S4     6  5  6  5    0.25E-9
+G_ON_D1     2  5  2  5    0.25E-9
+G_ON_D2    15  5 15  5    0.25E-9
+G_ON_D3    10  5 10  5    0.25E-9
+G_ON_D4     7  5  7  5    0.25E-9
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  0.25E-9
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  0.25E-9
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  0.25E-9
+S_OFF_S4       6 587  8   5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  0.25E-9
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  0.25E-9
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  0.25E-9
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  0.25E-9
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  0.25E-9
+S_1_A     412  31   2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           2.5E-6
+I_PS_2      5  4           2.5E-6
+I_PS_3     12  5           2.5E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG444BS_AD
+.SUBCKT ADG444S_AD 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+E_IN1_2	  200   5   1  5   1
+E_IN1_1   301  40 201 40   -1
+R_IN1     200 201          1000
+C_IN1_1   201   5          50E-12
+E_IN2_2	  202   5  16   5    1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           50E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40   -1
+R_IN3     204 205          1000
+C_IN3_1   205   5          50E-12
+E_IN4_2	  206   5   8   5  1
+E_IN4_1   304  40 207  40  -1
+R_IN4     206 207          1000
+C_IN4_1   207   5          50E-12
+V_INX      40  12         -2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          0.5E-12
+C_IN1_D      1 31          0.5E-12
+C_IN2_X1    16  5          0.5E-12
+C_IN2_D     16 32          0.5E-12
+C_IN3_X1     9  5          0.5E-12
+C_IN3_D      9 33          0.5E-12
+C_IN4_X1     8  5          0.5E-12
+C_IN4_D      8 34          0.5E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    6.6E-12
+G_ON_S2	   14  5 14  5    6.6E-12
+G_ON_S3    11  5 11  5    6.6E-12
+G_ON_S4     6  5  6  5    6.6E-12
+G_ON_D1     2  5  2  5    6.6E-12
+G_ON_D2    15  5 15  5    6.6E-12
+G_ON_D3    10  5 10  5    6.6E-12
+G_ON_D4     7  5  7  5    6.6E-12
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  -5E-12
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  -5E-12
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  -5E-12
+S_OFF_S4       6 587   8  5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  -5E-12
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  -5E-12
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  -5E-12
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  -5E-12
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  -5E-12
+S_1_A     412  31   2   4 SNCMA
+S_1_AA    412 411   4 612 SNCMB
+R_1_A     412 411         250
+S_1_B       2 412  13   2 SPCMA
+S_1_BB      2 412   0   2 SPCMB
+R_1_B       2 412         175
+S_1_C       2 412 611   0 SMAINP
+S_1_D     412 411   0 612 SMAINN
+E_1_E     611   0         VALUE = {(10*V(2,500))/(PWR(V(13,500),2)+0.5)}
+E_1_F     612   0         VALUE = {(10*V(2,500))/(V(500,4)-0.2)}
+S_1_G     411  31  13   4 SBASE
+S_2_A     414  32  15   4 SNCMA
+S_2_AA    414 413   4 614 SNCMB
+R_2_A     414 413         250
+S_2_B      15 414  13  15 SPCMA
+S_2_BB     15 414   0  15 SPCMB
+R_2_B      15 414         175
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613   0         VALUE = {(10*V(15,500))/(PWR(V(13,500),15)+0.5)}
+E_2_F     614   0         VALUE = {(10*V(15,500))/(V(500,4)-0.2)}
+S_2_G     413  32  13   4 SBASE
+S_3_A     416  33  10   4 SNCMA
+S_3_AA    416 415   4 616 SNCMB
+R_3_A     416 415         250
+S_3_B      10 416  13  10 SPCMA
+S_3_BB     10 416   0  10 SPCMB
+R_3_B      10 416         175
+S_3_C      10 416 615   0 SMAINP
+S_3_D     416 415   0 616 SMAINN
+E_3_E     615   0         VALUE = {(10*V(10,500))/(PWR(V(13,500),10)+0.5)}
+E_3_F     616   0         VALUE = {(10*V(10,500))/(V(500,4)-0.2)}
+S_3_G     415  33  13   4 SBASE
+S_4_A     418  34   7   4 SNCMA
+S_4_AA    418 417   4 618 SNCMB
+R_4_A     418 417         250
+S_4_B       7 418  13   7 SPCMA
+S_4_BB      7 418   0   7 SPCMB
+R_4_B       7 418         175
+S_4_C       7 418 617   0 SMAINP
+S_4_D     418 417   0 618 SMAINN
+E_4_E     617   0         VALUE = {(10*V(7,500))/(PWR(V(13,500),7)+0.5)}
+E_4_F     618   0         VALUE = {(10*V(7,500))/(V(500,4)-0.2)}
+S_4_G     417  34  13   4 SBASE
+I_PS_1     13  5           0.001E-6
+I_PS_2      5  4           0.0001E-6
+I_PS_3     12  5           0.001E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCMA  VSWITCH (RON=400 ROFF=150 VON=2 VOFF=-1)
+.MODEL SNCMB  VSWITCH (RON=16 ROFF=300 VON=9 VOFF=4)
+.MODEL SPCMA  VSWITCH (RON=280 ROFF=25 VON=1.5 VOFF=-0.5)
+.MODEL SPCMB  VSWITCH (RON=350 ROFF=30 VON=-3.8 VOFF=-5.1)
+.MODEL SBASE VSWITCH (RON=55 ROFF=275 VON=17 VOFF=-5)
+.MODEL SMAINP VSWITCH (RON=300 ROFF=0.1 VON=1.6 VOFF=.2)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG444S_AD
+.SUBCKT ADG444_AD 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
+E_IN1_2	  200   5   1  5   1
+E_IN1_1   301  40 201 40   -1
+R_IN1     200 201          1000
+C_IN1_1   201   5          50E-12
+E_IN2_2	  202   5  16   5    1
+E_IN2_1   302  40 203  40   -1
+R_IN2     202 203           1000
+C_IN2_1   203   5           50E-12
+E_IN3_2	  204   5   9  5    1
+E_IN3_1   303  40 205 40   -1
+R_IN3     204 205          1000
+C_IN3_1   205   5          50E-12
+E_IN4_2	  206   5   8   5  1
+E_IN4_1   304  40 207  40  -1
+R_IN4     206 207          1000
+C_IN4_1   207   5          50E-12
+V_INX      40  12         -2.5
+S_IN1      3 31 301 5	  Sdemux
+S_IN2     14 32 302 5	  Sdemux
+S_IN3     11 33 303 5     Sdemux
+S_IN4      6 34 304 5     Sdemux
+C_IN1_X1     1  5          0.5E-12
+C_IN1_D      1 31          0.5E-12
+C_IN2_X1    16  5          0.5E-12
+C_IN2_D     16 32          0.5E-12
+C_IN3_X1     9  5          0.5E-12
+C_IN3_D      9 33          0.5E-12
+C_IN4_X1     8  5          0.5E-12
+C_IN4_D      8 34          0.5E-12
+C_S1      3  5          4E-12
+C_S2     14  5          4E-12
+C_S3     11  5 	 	4E-12
+C_S4      6  5          4E-12
+C_D1      2  5          4E-12
+C_D2     15  5          4E-12
+C_D3     10  5          4E-12
+C_D4      7  5          4E-12
+G_ON_S1     3  5  3  5    6.6E-12
+G_ON_S2	   14  5 14  5    6.6E-12
+G_ON_S3    11  5 11  5    6.6E-12
+G_ON_S4     6  5  6  5    6.6E-12
+G_ON_D1     2  5  2  5    6.6E-12
+G_ON_D2    15  5 15  5    6.6E-12
+G_ON_D3    10  5 10  5    6.6E-12
+G_ON_D4     7  5  7  5    6.6E-12
+S_OFF_S1       3 581   1  5  Sdemux
+R_OFF_S1     581   5         1E12
+G_OFF_S1       3   5 581  5  -5E-12
+S_OFF_S2      14 583  16  5  Sdemux
+R_OFF_S2     583   5         1E12
+G_OFF_S2      14   5 583  5  -5E-12
+S_OFF_S3      11 585   9  5  Sdemux
+R_OFF_S3     585   5         1E12
+G_OFF_S3      11   5 585  5  -5E-12
+S_OFF_S4       6 587   8  5  Sdemux
+R_OFF_S4     587   5         1E12
+G_OFF_S4       6   5 587  5  -5E-12
+S_OFF_D1       2 580   1  5  Sdemux
+R_OFF_D1     580   5         1E12
+G_OFF_D1       2   5 580  5  -5E-12
+S_OFF_D2      15 582  16  5  Sdemux
+R_OFF_D2     582   5         1E12
+G_OFF_D2      15   5 582  5  -5E-12
+S_OFF_D3      10 584   9  5  Sdemux
+R_OFF_D3     584   5         1E12
+G_OFF_D3      10   5 584  5  -5E-12
+S_OFF_D4       7 586  8   5  Sdemux
+R_OFF_D4     586   5         1E12
+G_OFF_D4       7   5 586  5  -5E-12
+S_1_A     412 411  4 2 SNCM
+R_1_A     412 411  200
+S_1_B       2 412  13   2 SPCM
+S_1_C       2 412 611 0 SMAINP
+S_1_D     412 411 0 612 SMAINN
+E_1_E     611 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_1_F     612 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_1_G     411  31  13  4  SBASE
+S_2_A     414 413   4  15 SNCM
+R_2_A     414 413         200
+S_2_B      15 414  13  15 SPCM
+S_2_C      15 414 613   0 SMAINP
+S_2_D     414 413   0 614 SMAINN
+E_2_E     613 0  VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_2_F     614 0  VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_2_G     413  32  13  4  SBASE
+S_3_A     416 415   4  10  SNCM
+R_3_A     416 415          200
+S_3_B      10 416  13  10  SPCM
+S_3_C      10 416 615   0  SMAINP
+S_3_D     416 415   0 616  SMAINN
+E_3_E     615   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_3_F     616   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_3_G     415  33  13   4  SBASE
+S_4_A     418 417   4   7  SNCM
+R_4_A     418 417          200
+S_4_B       7 418  13   7  SPCM
+S_4_C       7 418 617   0  SMAINP
+S_4_D     418 417   0 618  SMAINN
+E_4_E     617   0          VALUE = {(10*V(2,500))/(PWR(V(13,500),1.13)+0.005)}
+E_4_F     618   0          VALUE = {(10*V(2,500))/(V(500,4)+0.005)}
+S_4_G     417  34  13   4  SBASE
+I_PS_1     13  5           0.001E-6
+I_PS_2      5  4           0.0001E-6
+I_PS_3     12  5           0.001E-6
+E_PS_1     99  5 13  5     1
+E_PS_2    500  4 13  4     .5
+RXT_12     31 32           1E12
+RXT_13     31 33           1E12
+RXT_14     31 34           1E12
+RXT_23     32 33           1E12
+RXT_24     32 34           1E12
+RXT_34     33 34           1E12
+CXT_12     31 32           1.6E-13
+CXT_13     31 33           1.6E-13
+CXT_14     31 34           1.6E-13
+CXT_23     32 33           1.6E-13
+CXT_24     32 34           1.6E-13
+CXT_34     33 34           1.6E-13
+COI_1	    2  3           7E-13
+COI_2       6  7           7E-13
+COI_3      10 11           7E-13
+COI_4      14 15           7E-13
+.MODEL SNCM  VSWITCH (RON=8 ROFF=250 VON=1 VOFF=-8)
+.MODEL SPCM  VSWITCH (RON=200 ROFF=25 VON=2 VOFF=-1)
+.MODEL SBASE VSWITCH (RON=34 ROFF=120 VON=32.5 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=190 ROFF=0.05 VON=9.22 VOFF=-1)
+.MODEL SMAINN VSWITCH (RON=200 ROFF=0.1 VON=12 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG444_AD
+.SUBCKT ADG406B_AD 19 20 21 22 23 24 25 26 11 10 9 8 7 6 5 4 14 15 16 17 18 28 1 12 27
+E_A0_2    200 12  17 12    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 12          100E-12
+V_AX_1     40  12          1.6
+S_A0_16     4 31 201 12   Sdemux
+S_A0_15     5 31 30  12   Sdemux
+S_A0_14     6 32 201 12   Sdemux
+S_A0_13     7 32 30  12   Sdemux
+S_A0_12     8 33 201 12   Sdemux
+S_A0_11     9 33 30  12   Sdemux
+S_A0_10    10 34 201 12   Sdemux
+S_A0_9     11 34 30  12   Sdemux
+S_A0_8     26 35 201 12   Sdemux
+S_A0_7     25 35 30  12   Sdemux
+S_A0_6     24 36 201 12   Sdemux
+S_A0_5     23 36 30  12   Sdemux
+S_A0_4     22 37 201 12   Sdemux
+S_A0_3     21 37 30  12   Sdemux
+S_A0_2     20 38 201 12   Sdemux
+S_A0_1     19 38 30  12   Sdemux
+C_A0_X1     17 12          4E-12
+C_A0_D      17 39          4E-12
+C_A0_1     19  12          8E-12
+C_A0_2     20  12         8E-12
+C_A0_3     21  12         8E-12
+C_A0_4     22  12         8E-12
+C_A0_5     23  12         8E-12
+C_A0_6     24  12         8E-12
+C_A0_7     25  12         8E-12
+C_A0_8     26  12         8E-12
+C_A0_9     11  12         8E-12
+C_A0_10    10  12         8E-12
+C_A0_11     9  12         8E-12
+C_A0_12     8  12         8E-12
+C_A0_13     7  12         8E-12
+C_A0_14     6  12         8E-12
+C_A0_15     5  12         8E-12
+C_A0_16     4  12         8E-12
+C_D_1      28  12         80E-12
+R_ON_S1    19 500    12E9
+R_ON_S2    20 500    12E9
+R_ON_S3    21 500    12E9
+R_ON_S4    22 500    12E9
+R_ON_S5    23 500    12E9
+R_ON_S6    24 500    12E9
+R_ON_S7    25 500    12E9
+R_ON_S8    26 500    12E9
+R_ON_S9    11 500    12E9
+R_ON_S10   10 500    12E9
+R_ON_S11    9 500    12E9
+R_ON_S12    8 500    12E9
+R_ON_S13    7 500    12E9
+R_ON_S14    6 500    12E9
+R_ON_S15    5 500    12E9
+R_ON_S16    4 500    12E9
+SLEAK_ON_D 28 500    28 500  SLEAK
+ILEAK_ON_D 500 28    200E-12
+S_OFF_D     28  58 80 12          Sdemux
+R_OFF_D     58  12                1E12
+G_OFF_D     28  12 58 12          0.75E-12
+E_A1_2    170 12 16  12    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 12          100E-12
+S_A1_1     31 42 171 12     Sdemux
+S_A1_2     32 42 41  12     Sdemux
+S_A1_3     33 43 171 12    Sdemux
+S_A1_4     34 43 41  12    Sdemux
+S_A1_5     35 44 171 12    Sdemux
+S_A1_6     36 44 41  12    Sdemux
+S_A1_7     37 45 171 12    Sdemux
+S_A1_8     38 45 41  12    Sdemux
+C_A1_X     16 12           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2    160 12 15  12    1
+E_A2_1     46 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  12          100E-12
+S_A2_1     42 47 161 12     Sdemux
+S_A2_2     43 47 46  12    Sdemux
+S_A2_3     44 48 161 12    Sdemux
+S_A2_4     45 48 46  12    Sdemux
+C_A2_X     15 12           4E-12
+C_A2_D     15 39           4E-12
+E_A3_2    140  12  14 12   1
+E_A3_1     49  40 141 40   -1
+R_A3_1    140 141         1000
+C_A3_X2   141  12          100E-12
+S_A3_1     47 39 141 12     Sdemux
+S_A3_2     48 39 49  12    Sdemux
+C_A3_X     14 12           4E-12
+C_A3_D     14 39           4E-12
+V_1_A     419  12  15
+V_1_B     420  12  -15
+V_1_C     421  500 -0.5
+V_1_D     422  27  2.5
+R_1_C     39   0   1E13
+S_1_A     425  39  420 73 SNCM
+R_1_A    412 425  24
+S_1_B      426  39  419 73 SPCM
+R_1_B     73 426  30
+S_1_C      73 412 611  12 SMAINP
+S_1_D     412 411  12 612 SMAINN
+E_1_E     611  12         VALUE = {(10*V(73,421))/(0.5*V(1,500)+0.005)}
+E_1_F     612  12         VALUE = {(10*V(73,500))/(PWR(V(500,422),1)+0.005)}
+S_1_G     411  39   1  27 SBASE
+I_XX_1  99 0 0
+I_XX_3 421 0 0
+I_XX_4 422 0 0
+D_1_POS     39  1    DClamp
+G_1_POS     39  1  39  1  -1E-12
+D_2_NEG     27  39   DClamp
+G_2_NEG     27  39 27  39 1E-12
+S_EN_1     73 28 18  12     Sdemux
+C_EN_1     18 28           4.2E-12
+E_EN0_1     18  81 80 12    -2
+V_EN0_1     82  12          2.5
+R_EN0_1     82  81         1
+R_EN0_2     80  12          1E12
+I_PS_1      1  12           80E-6
+I_PS_2     12  27           0.0001E-6
+E_PS_1     99  12  1  12    1
+E_PS_2    500  27  1  27    .5
+RXT_1     19 52           1E13
+RXT_2     20 52           1E13
+RXT_3     21 52           1E13
+RXT_4     22 52           1E13
+RXT_5     23 52           1E13
+RXT_6     24 52           1E13
+RXT_7     25 52           1E13
+RXT_8     26 52           1E13
+RXT_9     11 52           1E13
+RXT_10    10 52           1E13
+RXT_11     9 52           1E13
+RXT_12     8 52           1E13
+RXT_13     7 52           1E13
+RXT_14     6 52           1E13
+RXT_15     5 52           1E13
+RXT_16     4 52           1E13
+CXT_1     19 52           1E-12
+CXT_2     20 52           1E-12
+CXT_3     21 52           1E-12
+CXT_4     22 52           1E-12
+CXT_5     23 52           1E-12
+CXT_6     24 52           1E-12
+CXT_7     25 52           1E-12
+CXT_8     26 52           1E-12
+CXT_9     11 52           1E-12
+CXT_10    10 52           1E-12
+CXT_11     9 52           1E-12
+CXT_12     8 52           1E-12
+CXT_13     7 52           1E-12
+CXT_14     6 52           1E-12
+CXT_15     5 52           1E-12
+CXT_16     4 52           1E-12
+COI_1     19 28           1E-13
+COI_2     20 28           1E-13
+COI_3     21 28           1E-13
+COI_4     22 28           1E-13
+COI_5     23 28           1E-13
+COI_6     24 28           1E-13
+COI_7     25 28           1E-13
+COI_8     26 28           1E-13
+COI_9     11 28           1E-13
+COI_10    10 28           1E-13
+COI_11     9 28           1E-13
+COI_12     8 28           1E-13
+COI_13     7 28           1E-13
+COI_14     6 28           1E-13
+COI_15     5 28           1E-13
+COI_16     4 28           1E-13
+ROI_1     19 1901         1.6E9
+COI_1A    1901 28         10E-12
+ROI_2     20 1902         1.6E9
+COI_2A    1902 28         10E-12
+ROI_3     21 1903         1.6E9
+COI_3A    1903 28         10E-12
+ROI_4     22 1904         1.6E9
+COI_4A    1904 28         10E-12
+ROI_5     23 1905         1.6E9
+COI_5A    1905 28         10E-12
+ROI_6     24 1906         1.6E9
+COI_6A    1906 28         10E-12
+ROI_7     25 1907         1.6E9
+COI_7A    1907 28         10E-12
+ROI_8     26 1908         1.6E9
+COI_8A    1908 28         10E-12
+ROI_9     11 1909         1.6E9
+COI_9A    1909 28         10E-12
+ROI_10     10 1910         1.6E9
+COI_10A    1910 28         10E-12
+ROI_11     9 1911         1.6E9
+COI_11A    1911 28         10E-12
+ROI_12     8 1912         1.6E9
+COI_12A    1912 28         10E-12
+ROI_13     7 1913         1.6E9
+COI_13A    1913 28         10E-12
+ROI_14     6 1914         1.6E9
+COI_14A    1914 28         10E-12
+ROI_15     5 1915         1.6E9
+COI_15A    1915 28         10E-12
+ROI_16     4 1916         1.6E9
+COI_16A    1916 28         10E-12
+.MODEL SNCM  VSWITCH (RON=30 ROFF=500001 VON=9 VOFF=-44)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=30 VON=41 VOFF=-6.5)
+.MODEL SBASE VSWITCH (RON=75 ROFF=3500 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=650001 ROFF=60 VON=32 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=700001 ROFF=40 VON=28.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13)
+.MODEL SLEAK VSWITCH (RON=9E8 ROFF=8E8 VON=-15 VOFF=15)
+.ENDS ADG406B_AD
+.SUBCKT ADG406_AD 19 20 21 22 23 24 25 26 11 10 9 8 7 6 5 4 14 15 16 17 18 28 1 12 27
+E_A0_2    200 12  17 12    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 12          100E-12
+V_AX_1     40  12          1.6
+S_A0_16     4 31 201 12   Sdemux
+S_A0_15     5 31 30  12   Sdemux
+S_A0_14     6 32 201 12   Sdemux
+S_A0_13     7 32 30  12   Sdemux
+S_A0_12     8 33 201 12   Sdemux
+S_A0_11     9 33 30  12   Sdemux
+S_A0_10    10 34 201 12   Sdemux
+S_A0_9     11 34 30  12   Sdemux
+S_A0_8     26 35 201 12   Sdemux
+S_A0_7     25 35 30  12   Sdemux
+S_A0_6     24 36 201 12   Sdemux
+S_A0_5     23 36 30  12   Sdemux
+S_A0_4     22 37 201 12   Sdemux
+S_A0_3     21 37 30  12   Sdemux
+S_A0_2     20 38 201 12   Sdemux
+S_A0_1     19 38 30  12   Sdemux
+C_A0_X1     17 12          4E-12
+C_A0_D      17 39          4E-12
+C_A0_1     19  12          8E-12
+C_A0_2     20  12         8E-12
+C_A0_3     21  12         8E-12
+C_A0_4     22  12         8E-12
+C_A0_5     23  12         8E-12
+C_A0_6     24  12         8E-12
+C_A0_7     25  12         8E-12
+C_A0_8     26  12         8E-12
+C_A0_9     11  12         8E-12
+C_A0_10    10  12         8E-12
+C_A0_11     9  12         8E-12
+C_A0_12     8  12         8E-12
+C_A0_13     7  12         8E-12
+C_A0_14     6  12         8E-12
+C_A0_15     5  12         8E-12
+C_A0_16     4  12         8E-12
+C_D_1      28  12         80E-12
+R_ON_S1    19 500    1.5E12
+R_ON_S2    20 500    1.5E12
+R_ON_S3    21 500    1.5E12
+R_ON_S4    22 500    1.5E12
+R_ON_S5    23 500    1.5E12
+R_ON_S6    24 500    1.5E12
+R_ON_S7    25 500    1.5E12
+R_ON_S8    26 500    1.5E12
+R_ON_S9    11 500    1.5E12
+R_ON_S10   10 500    1.5E12
+R_ON_S11    9 500    1.5E12
+R_ON_S12    8 500    1.5E12
+R_ON_S13    7 500    1.5E12
+R_ON_S14    6 500    1.5E12
+R_ON_S15    5 500    1.5E12
+R_ON_S16    4 500    1.5E12
+SLEAK_ON_D 28 500    28 500  SLEAK
+ILEAK_ON_D 28 500   -10E-12
+S_OFF_D     28  58 80 12          Sdemux
+R_OFF_D     58  12                1E12
+G_OFF_D     28  12 58 12          0.75E-12
+E_A1_2    170 12 16  12    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 12          100E-12
+S_A1_1     31 42 171 12     Sdemux
+S_A1_2     32 42 41  12     Sdemux
+S_A1_3     33 43 171 12    Sdemux
+S_A1_4     34 43 41  12    Sdemux
+S_A1_5     35 44 171 12    Sdemux
+S_A1_6     36 44 41  12    Sdemux
+S_A1_7     37 45 171 12    Sdemux
+S_A1_8     38 45 41  12    Sdemux
+C_A1_X     16 12           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2    160 12 15  12    1
+E_A2_1     46 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  12          100E-12
+S_A2_1     42 47 161 12     Sdemux
+S_A2_2     43 47 46  12    Sdemux
+S_A2_3     44 48 161 12    Sdemux
+S_A2_4     45 48 46  12    Sdemux
+C_A2_X     15 12           4E-12
+C_A2_D     15 39           4E-12
+E_A3_2    140  12  14 12   1
+E_A3_1     49  40 141 40   -1
+R_A3_1    140 141         1000
+C_A3_X2   141  12          100E-12
+S_A3_1     47 39 141 12     Sdemux
+S_A3_2     48 39 49  12    Sdemux
+C_A3_X     14 12           4E-12
+C_A3_D     14 39           4E-12
+V_1_A     419  12  15
+V_1_B     420  12  -15
+V_1_C     421  500 -0.5
+V_1_D     422  27  2.5
+R_1_C     39   0   1E13
+S_1_A     425  39  420 73 SNCM
+R_1_A    412 425  24
+S_1_B      426  39  419 73 SPCM
+R_1_B     73 426  30
+S_1_C      73 412 611  12 SMAINP
+S_1_D     412 411  12 612 SMAINN
+E_1_E     611  12         VALUE = {(10*V(73,421))/(0.5*V(1,500)+0.005)}
+E_1_F     612  12         VALUE = {(10*V(73,500))/(PWR(V(500,422),1)+0.005)}
+S_1_G     411  39   1  27 SBASE
+I_XX_1    99 0 0
+I_XX_3   421 0 0
+I_XX_4   422 0 0
+D_1_POS     39  1    DClamp
+G_1_POS     39  1  39  1  -1E-12
+D_2_NEG     27  39   DClamp
+G_2_NEG     27  39 27  39 1E-12
+S_EN_1     73 28 18  12     Sdemux
+C_EN_1     18 28           4.2E-12
+E_EN0_1     18  81 80 12    -2
+V_EN0_1     82  12          2.5
+R_EN0_1     82  81         1
+R_EN0_2     80  12          1E12
+I_PS_1      1  12           80E-6
+I_PS_2     12  27           0.0001E-6
+E_PS_1     99  12  1  12    1
+E_PS_2    500  27  1  27    .5
+RXT_1     19 52           1E13
+RXT_2     20 52           1E13
+RXT_3     21 52           1E13
+RXT_4     22 52           1E13
+RXT_5     23 52           1E13
+RXT_6     24 52           1E13
+RXT_7     25 52           1E13
+RXT_8     26 52           1E13
+RXT_9     11 52           1E13
+RXT_10    10 52           1E13
+RXT_11     9 52           1E13
+RXT_12     8 52           1E13
+RXT_13     7 52           1E13
+RXT_14     6 52           1E13
+RXT_15     5 52           1E13
+RXT_16     4 52           1E13
+CXT_1     19 52           1E-12
+CXT_2     20 52           1E-12
+CXT_3     21 52           1E-12
+CXT_4     22 52           1E-12
+CXT_5     23 52           1E-12
+CXT_6     24 52           1E-12
+CXT_7     25 52           1E-12
+CXT_8     26 52           1E-12
+CXT_9     11 52           1E-12
+CXT_10    10 52           1E-12
+CXT_11     9 52           1E-12
+CXT_12     8 52           1E-12
+CXT_13     7 52           1E-12
+CXT_14     6 52           1E-12
+CXT_15     5 52           1E-12
+CXT_16     4 52           1E-12
+COI_1     19 28           1E-13
+COI_2     20 28           1E-13
+COI_3     21 28           1E-13
+COI_4     22 28           1E-13
+COI_5     23 28           1E-13
+COI_6     24 28           1E-13
+COI_7     25 28           1E-13
+COI_8     26 28           1E-13
+COI_9     11 28           1E-13
+COI_10    10 28           1E-13
+COI_11     9 28           1E-13
+COI_12     8 28           1E-13
+COI_13     7 28           1E-13
+COI_14     6 28           1E-13
+COI_15     5 28           1E-13
+COI_16     4 28           1E-13
+ROI_1     19 1901         1.6E9
+COI_1A    1901 28         10E-12
+ROI_2     20 1902         1.6E9
+COI_2A    1902 28         10E-12
+ROI_3     21 1903         1.6E9
+COI_3A    1903 28         10E-12
+ROI_4     22 1904         1.6E9
+COI_4A    1904 28         10E-12
+ROI_5     23 1905         1.6E9
+COI_5A    1905 28         10E-12
+ROI_6     24 1906         1.6E9
+COI_6A    1906 28         10E-12
+ROI_7     25 1907         1.6E9
+COI_7A    1907 28         10E-12
+ROI_8     26 1908         1.6E9
+COI_8A    1908 28         10E-12
+ROI_9     11 1909         1.6E9
+COI_9A    1909 28         10E-12
+ROI_10     10 1910         1.6E9
+COI_10A    1910 28         10E-12
+ROI_11     9 1911         1.6E9
+COI_11A    1911 28         10E-12
+ROI_12     8 1912         1.6E9
+COI_12A    1912 28         10E-12
+ROI_13     7 1913         1.6E9
+COI_13A    1913 28         10E-12
+ROI_14     6 1914         1.6E9
+COI_14A    1914 28         10E-12
+ROI_15     5 1915         1.6E9
+COI_15A    1915 28         10E-12
+ROI_16     4 1916         1.6E9
+COI_16A    1916 28         10E-12
+.MODEL SNCM  VSWITCH (RON=1 ROFF=500001 VON=9 VOFF=-44)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=1 VON=41 VOFF=-6.5)
+.MODEL SBASE VSWITCH (RON=11 ROFF=3500 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=650001 ROFF=19 VON=32 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=700001 ROFF=7 VON=28.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG406_AD
+.SUBCKT ADG407_AD 19 20 21 22 23 24 25 26 11 10 9 8 7 6 5 4 15 16 17 18 28 2 1 12 27
+E_A0_2    200 12  17 12    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 12          100E-12
+V_AX_1     40  12          1.6
+SB_A0_8      4 31 201 12  Sdemux
+SB_A0_7      5 31 30  12  Sdemux
+SB_A0_6      6 32 201 12  Sdemux
+SB_A0_5      7 32 30  12  Sdemux
+SB_A0_4      8 33 201 12  Sdemux
+SB_A0_3      9 33 30  12  Sdemux
+SB_A0_2     10 34 201 12  Sdemux
+SB_A0_1     11 34 30  12  Sdemux
+SA_A0_8     26 35 201 12  Sdemux
+SA_A0_7     25 35 30  12  Sdemux
+SA_A0_6     24 36 201 12  Sdemux
+SA_A0_5     23 36 30  12  Sdemux
+SA_A0_4     22 37 201 12  Sdemux
+SA_A0_3     21 37 30  12  Sdemux
+SA_A0_2     20 38 201 12  Sdemux
+SA_A0_1     19 38 30  12  Sdemux
+CA_A0_X1     17 12          4E-12
+CA_A0_D      17 48          4E-12
+CB_A0_X1     17 12          4E-12
+CB_A0_D      17 47          4E-12
+CA_A0_1     19  12         8E-12
+CA_A0_2     20  12         8E-12
+CA_A0_3     21  12         8E-12
+CA_A0_4     22  12         8E-12
+CA_A0_5     23  12         8E-12
+CA_A0_6     24  12         8E-12
+CA_A0_7     25  12         8E-12
+CA_A0_8     26  12         8E-12
+CB_A0_1    11  12         8E-12
+CB_A0_2    10  12         8E-12
+CB_A0_3     9  12         8E-12
+CB_A0_4     8  12         8E-12
+CB_A0_5     7  12         8E-12
+CB_A0_6     6  12         8E-12
+CB_A0_7     5  12         8E-12
+CB_A0_8     4  12         8E-12
+C_D_1      28  12         80E-12
+C_D_2       2  12         80E-12
+RA_ON_S1   19 500    1.5E12
+RA_ON_S2   20 500    1.5E12
+RA_ON_S3   21 500    1.5E12
+RA_ON_S4   22 500    1.5E12
+RA_ON_S5   23 500    1.5E12
+RA_ON_S6   24 500    1.5E12
+RA_ON_S7   25 500    1.5E12
+RA_ON_S8   26 500    1.5E12
+RB_ON_S1   11 500    1.5E12
+RB_ON_S2   10 500    1.5E12
+RB_ON_S3    9 500    1.5E12
+RB_ON_S4    8 500    1.5E12
+RB_ON_S5    7 500    1.5E12
+RB_ON_S6    6 500    1.5E12
+RB_ON_S7    5 500    1.5E12
+RB_ON_S8    4 500    1.5E12
+SLEAK_ON_DA 28 500    28 500  SLEAK
+ILEAK_ON_DA 28 500    10E-12
+SLEAK_ON_DB 2 500    2 500  SLEAK
+ILEAK_ON_DB 2 500    10E-12
+SA_OFF_D     28  58 80 12         Sdemux
+RA_OFF_D     58  12                1E12
+GA_OFF_D     28  12 58 12          0.75E-12
+SB_OFF_D     2  58 80 12          Sdemux
+RB_OFF_D     58  12                1E12
+GB_OFF_D     2  12 58 12          0.75E-12
+E_A1_2    170 12 16  12    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 12          100E-12
+SB_A1_1     31 42 171 12     Sdemux
+SB_A1_2     32 42 41  12     Sdemux
+SB_A1_3     33 43 171 12    Sdemux
+SB_A1_4     34 43 41  12    Sdemux
+SA_A1_1     35 44 171 12    Sdemux
+SA_A1_2     36 44 41  12    Sdemux
+SA_A1_3     37 45 171 12    Sdemux
+SA_A1_4     38 45 41  12    Sdemux
+CA_A1_X     16 12           4E-12
+CA_A1_D     16 48           4E-12
+CB_A1_X     16 12           4E-12
+CB_A1_D     16 47           4E-12
+E_A2_2    160 12 15  12    1
+E_A2_1     46 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  12          100E-12
+SB_A2_1     42 47 161 12     Sdemux
+SB_A2_2     43 47 46  12    Sdemux
+SA_A2_3     44 48 161 12    Sdemux
+SA_A2_4     45 48 46  12    Sdemux
+CA_A2_X     15 12           4E-12
+CA_A2_D     15 48           4E-12
+CB_A2_X     15 12           4E-12
+CB_A2_D     15 47           4E-12
+VA_1_A     519 500         15
+VA_1_B     520 500         -15
+RVA_1_A   519 500  1E6
+RVA_1_B   520 500 1E6
+VA_1_C     521 500         -0.5
+VA_1_D     522  27         2.5
+RA_1_C     48    0         1E13
+SA_1_A     525  48 520  83 SNCM
+RA_1_A     512 525         24
+SA_1_B     526  48 519  83 SPCM
+RA_1_B      83 526         30
+SA_1_C      83 512 711 500 SMAINP
+SA_1_D     512 511 500 712 SMAINN
+EA_1_E     711 500         VALUE = {(10*V(83,521))/(0.5*V(1,500)+0.005)}
+EA_1_F     712 500         VALUE = {(10*V(83,500))/(PWR(V(500,522),1)+0.005)}
+SA_1_G     511  48   1  27 SBASE
+R_VA_B     521 500 1E6
+R_VA_C     522 500 1E6
+VB_1_A     419 500         15
+VB_1_B     420 500         -15
+RVB_1_A   419 500  1E6
+RVB_1_B   420 500 1E6
+VB_1_C     421 500         -0.5
+VB_1_D     422  27         2.5
+RB_1_C      47   0         1E13
+SB_1_A     425  47 420  73 SNCM
+RB_1_A     412 425         24
+SB_1_B     426  47 419  73 SPCM
+RB_1_B      73 426         30
+SB_1_C      73 412 611 500 SMAINP
+SB_1_D     412 411 500 612 SMAINN
+EB_1_E     611 500         VALUE = {(10*V(73,421))/(0.5*V(1,500)+0.005)}
+EB_1_F     612 500         VALUE = {(10*V(73,500))/(PWR(V(500,422),1)+0.005)}
+SB_1_G     411  47   1  27 SBASE
+R_VB_B     421 500 1E6
+R_VB_C     422 500 1E6
+DA_1_POS     48  1    DClamp
+GA_1_POS     48  1  48  1  -1E-12
+DA_2_NEG     27  48   DClamp
+GA_2_NEG     27  48 27  48 1E-12
+DB_1_POS     47  1    DClamp
+GB_1_POS     47  1  47  1  -1E-12
+DB_2_NEG     27  47   DClamp
+GB_2_NEG     27  47 27  47 1E-12
+SB_EN_1     73 2 18  12     Sdemux
+SA_EN_1     83  28 18  12     sdemux
+CA_EN_1     18  2           4.2E-12
+CB_EN_1     18 28           4.2E-12
+E_EN0_1     18  81 80 12    -2
+V_EN0_1     82  12          2.5
+R_EN0_1     82  81         1
+R_EN0_2     80  12          1E12
+I_PS_1      1  12           80E-6
+I_PS_2     12  27           0.0001E-6
+E_PS_1     99  12  1  12    1
+E_PS_2    500  27  1  27    .5
+I_E_PS1  99  12  0
+RAXT_1     19 52           1E13
+RAXT_2     20 52           1E13
+RAXT_3     21 52           1E13
+RAXT_4     22 52           1E13
+RAXT_5     23 52           1E13
+RAXT_6     24 52           1E13
+RAXT_7     25 52           1E13
+RAXT_8     26 52           1E13
+RBXT_1     11 53           1E13
+RBXT_2     10 53           1E13
+RBXT_3      9 53           1E13
+RBXT_4      8 53           1E13
+RBXT_5      7 53           1E13
+RBXT_6      6 53           1E13
+RBXT_7      5 53           1E13
+RBXT_8      4 53           1E13
+CAXT_1     19 52           1E-12
+CAXT_2     20 52           1E-12
+CAXT_3     21 52           1E-12
+CAXT_4     22 52           1E-12
+CAXT_5     23 52           1E-12
+CAXT_6     24 52           1E-12
+CAXT_7     25 52           1E-12
+CAXT_8     26 52           1E-12
+CBXT_1     11 53           1E-12
+CBXT_2     10 53           1E-12
+CBXT_3      9 53           1E-12
+CBXT_4      8 53           1E-12
+CBXT_5      7 53           1E-12
+CBXT_6      6 53           1E-12
+CBXT_7      5 53           1E-12
+CBXT_8      4 53           1E-12
+CAOI_1     19 28           1E-13
+CAOI_2     20 28           1E-13
+CAOI_3     21 28           1E-13
+CAOI_4     22 28           1E-13
+CAOI_5     23 28           1E-13
+CAOI_6     24 28           1E-13
+CAOI_7     25 28           1E-13
+CAOI_8     26 28           1E-13
+CBOI_9     11  2           1E-13
+CBOI_10    10  2           1E-13
+CBOI_11     9  2           1E-13
+CBOI_12     8  2           1E-13
+CBOI_13     7  2           1E-13
+CBOI_14     6  2           1E-13
+CBOI_15     5  2           1E-13
+CBOI_16     4  2           1E-13
+RAOI_1     19 1901         1.6E9
+CAOI_1A    1901 28         10E-12
+RAOI_2     20 1902         1.6E9
+CAOI_2A    1902 28         10E-12
+RAOI_3     21 1903         1.6E9
+CAOI_3A    1903 28         10E-12
+RAOI_4     22 1904         1.6E9
+CAOI_4A    1904 28         10E-12
+RAOI_5     23 1905         1.6E9
+CAOI_5A    1905 28         10E-12
+RAOI_6     24 1906         1.6E9
+CAOI_6A    1906 28         10E-12
+RAOI_7     25 1907         1.6E9
+CAOI_7A    1907 28         10E-12
+RAOI_8     26 1908         1.6E9
+CAOI_8A    1908 28         10E-12
+RBOI_1     11 1909         1.6E9
+CBAOI_1A    1909 2         10E-12
+RBOI_2     10 1910         1.6E9
+CBOI_2A    1910 2         10E-12
+RBOI_3     9 1911         1.6E9
+CBOI_3A    1911 2         10E-12
+RBOI_4     8 1912         1.6E9
+CBOI_4A    1912 2         10E-12
+RBOI_5     7 1913         1.6E9
+CBOI_5A    1913 2         10E-12
+RBOI_6     6 1914         1.6E9
+CBOI_6A    1914 2         10E-12
+RBOI_7     5 1915         1.6E9
+CBOI_7A    1915 2         10E-12
+RBOI_8     4 1916         1.6E9
+CBOI_8A    1916 2         10E-12
+.MODEL SNCM  VSWITCH (RON=1 ROFF=500001 VON=9 VOFF=-44)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=1 VON=41 VOFF=-6.5)
+.MODEL SBASE VSWITCH (RON=11 ROFF=3500 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=650001 ROFF=19 VON=32 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=700001 ROFF=7 VON=28.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG407_AD
+.SUBCKT ADG407B_AD 19 20 21 22 23 24 25 26 11 10 9 8 7 6 5 4 15 16 17 18 28 2 1 12 27
+E_A0_2    200 12  17 12    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 12          100E-12
+V_AX_1     40  12          1.6
+SB_A0_8      4 31 201 12  Sdemux
+SB_A0_7      5 31 30  12  Sdemux
+SB_A0_6      6 32 201 12  Sdemux
+SB_A0_5      7 32 30  12  Sdemux
+SB_A0_4      8 33 201 12  Sdemux
+SB_A0_3      9 33 30  12  Sdemux
+SB_A0_2     10 34 201 12  Sdemux
+SB_A0_1     11 34 30  12  Sdemux
+SA_A0_8     26 35 201 12  Sdemux
+SA_A0_7     25 35 30  12  Sdemux
+SA_A0_6     24 36 201 12  Sdemux
+SA_A0_5     23 36 30  12  Sdemux
+SA_A0_4     22 37 201 12  Sdemux
+SA_A0_3     21 37 30  12  Sdemux
+SA_A0_2     20 38 201 12  Sdemux
+SA_A0_1     19 38 30  12  Sdemux
+CA_A0_X1     17 12          4E-12
+CA_A0_D      17 48          4E-12
+CB_A0_X1     17 12          4E-12
+CB_A0_D      17 47          4E-12
+CA_A0_1     19  12         8E-12
+CA_A0_2     20  12         8E-12
+CA_A0_3     21  12         8E-12
+CA_A0_4     22  12         8E-12
+CA_A0_5     23  12         8E-12
+CA_A0_6     24  12         8E-12
+CA_A0_7     25  12         8E-12
+CA_A0_8     26  12         8E-12
+CB_A0_1    11  12         8E-12
+CB_A0_2    10  12         8E-12
+CB_A0_3     9  12         8E-12
+CB_A0_4     8  12         8E-12
+CB_A0_5     7  12         8E-12
+CB_A0_6     6  12         8E-12
+CB_A0_7     5  12         8E-12
+CB_A0_8     4  12         8E-12
+C_D_1      28  12         80E-12
+C_D_2       2  12         80E-12
+RA_ON_S1   19 500    12E9
+RA_ON_S2   20 500    12E9
+RA_ON_S3   21 500    12E9
+RA_ON_S4   22 500    12E9
+RA_ON_S5   23 500    12E9
+RA_ON_S6   24 500    12E9
+RA_ON_S7   25 500    12E9
+RA_ON_S8   26 500    12E9
+RB_ON_S1   11 500    12E9
+RB_ON_S2   10 500    12E9
+RB_ON_S3    9 500    12E9
+RB_ON_S4    8 500    12E9
+RB_ON_S5    7 500    12E9
+RB_ON_S6    6 500    12E9
+RB_ON_S7    5 500    12E9
+RB_ON_S8    4 500    12E9
+SLEAK_ON_DA 28 500    28 500  SLEAK
+ILEAK_ON_DA 28 500    200E-12
+SLEAK_ON_DB 2 500    2 500  SLEAK
+ILEAK_ON_DB 2 500    200E-12
+SA_OFF_D     28  58 80 12         Sdemux
+RA_OFF_D     58  12                1E12
+GA_OFF_D     28  12 58 12          0.75E-12
+SB_OFF_D     2  58 80 12          Sdemux
+RB_OFF_D     58  12                1E12
+GB_OFF_D     2  12 58 12          0.75E-12
+E_A1_2    170 12 16  12    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 12          100E-12
+SB_A1_1     31 42 171 12     Sdemux
+SB_A1_2     32 42 41  12     Sdemux
+SB_A1_3     33 43 171 12    Sdemux
+SB_A1_4     34 43 41  12    Sdemux
+SA_A1_1     35 44 171 12    Sdemux
+SA_A1_2     36 44 41  12    Sdemux
+SA_A1_3     37 45 171 12    Sdemux
+SA_A1_4     38 45 41  12    Sdemux
+CA_A1_X     16 12           4E-12
+CA_A1_D     16 48           4E-12
+CB_A1_X     16 12           4E-12
+CB_A1_D     16 47           4E-12
+E_A2_2    160 12 15  12    1
+E_A2_1     46 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  12          100E-12
+SB_A2_1     42 47 161 12     Sdemux
+SB_A2_2     43 47 46  12    Sdemux
+SA_A2_3     44 48 161 12    Sdemux
+SA_A2_4     45 48 46  12    Sdemux
+CA_A2_X     15 12           4E-12
+CA_A2_D     15 48           4E-12
+CB_A2_X     15 12           4E-12
+CB_A2_D     15 47           4E-12
+VA_1_A     519 500         15
+VA_1_B     520 500         -15
+RVA_1_A   519 500  1E6
+RVA_1_B   520 500 1E6
+VA_1_C     521 500         -0.5
+VA_1_D     522  27         2.5
+RA_1_C     48    0         1E13
+SA_1_A     525  48 520  83 SNCM
+RA_1_A     512 525         24
+SA_1_B     526  48 519  83 SPCM
+RA_1_B      83 526         30
+SA_1_C      83 512 711 500 SMAINP
+SA_1_D     512 511 500 712 SMAINN
+EA_1_E     711 500         VALUE = {(10*V(83,521))/(0.5*V(1,500)+0.005)}
+EA_1_F     712 500         VALUE = {(10*V(83,500))/(PWR(V(500,522),1)+0.005)}
+SA_1_G     511  48   1  27 SBASE
+R_VA_B     521 500 1E6
+R_VA_C     522 500 1E6
+VB_1_A     419 500         15
+VB_1_B     420 500         -15
+RVB_1_A   419 500  1E6
+RVB_1_B   420 500 1E6
+VB_1_C     421 500         -0.5
+VB_1_D     422  27         2.5
+RB_1_C      47   0         1E13
+SB_1_A     425  47 420  73 SNCM
+RB_1_A     412 425         24
+SB_1_B     426  47 419  73 SPCM
+RB_1_B      73 426         30
+SB_1_C      73 412 611 500 SMAINP
+SB_1_D     412 411 500 612 SMAINN
+EB_1_E     611 500         VALUE = {(10*V(73,421))/(0.5*V(1,500)+0.005)}
+EB_1_F     612 500         VALUE = {(10*V(73,500))/(PWR(V(500,422),1)+0.005)}
+SB_1_G     411  47   1  27 SBASE
+R_VB_B     421 500 1E6
+R_VB_C     422 500 1E6
+DA_1_POS     48  1    DClamp
+GA_1_POS     48  1  48  1  -1E-12
+DA_2_NEG     27  48   DClamp
+GA_2_NEG     27  48 27  48 1E-12
+DB_1_POS     47  1    DClamp
+GB_1_POS     47  1  47  1  -1E-12
+DB_2_NEG     27  47   DClamp
+GB_2_NEG     27  47 27  47 1E-12
+SB_EN_1     73 2 18  12     Sdemux
+SA_EN_1     83  28 18  12     sdemux
+CA_EN_1     18  2           4.2E-12
+CB_EN_1     18 28           4.2E-12
+E_EN0_1     18  81 80 12    -2
+V_EN0_1     82  12          2.5
+R_EN0_1     82  81         1
+R_EN0_2     80  12          1E12
+I_PS_1      1  12           80E-6
+I_PS_2     12  27           0.0001E-6
+E_PS_1     99  12  1  12    1
+E_PS_2    500  27  1  27    .5
+I_E_PS1  99  12  0
+RAXT_1     19 52           1E13
+RAXT_2     20 52           1E13
+RAXT_3     21 52           1E13
+RAXT_4     22 52           1E13
+RAXT_5     23 52           1E13
+RAXT_6     24 52           1E13
+RAXT_7     25 52           1E13
+RAXT_8     26 52           1E13
+RBXT_1     11 53           1E13
+RBXT_2     10 53           1E13
+RBXT_3      9 53           1E13
+RBXT_4      8 53           1E13
+RBXT_5      7 53           1E13
+RBXT_6      6 53           1E13
+RBXT_7      5 53           1E13
+RBXT_8      4 53           1E13
+CAXT_1     19 52           1E-12
+CAXT_2     20 52           1E-12
+CAXT_3     21 52           1E-12
+CAXT_4     22 52           1E-12
+CAXT_5     23 52           1E-12
+CAXT_6     24 52           1E-12
+CAXT_7     25 52           1E-12
+CAXT_8     26 52           1E-12
+CBXT_1     11 53           1E-12
+CBXT_2     10 53           1E-12
+CBXT_3      9 53           1E-12
+CBXT_4      8 53           1E-12
+CBXT_5      7 53           1E-12
+CBXT_6      6 53           1E-12
+CBXT_7      5 53           1E-12
+CBXT_8      4 53           1E-12
+CAOI_1     19 28           1E-13
+CAOI_2     20 28           1E-13
+CAOI_3     21 28           1E-13
+CAOI_4     22 28           1E-13
+CAOI_5     23 28           1E-13
+CAOI_6     24 28           1E-13
+CAOI_7     25 28           1E-13
+CAOI_8     26 28           1E-13
+CBOI_9     11  2           1E-13
+CBOI_10    10  2           1E-13
+CBOI_11     9  2           1E-13
+CBOI_12     8  2           1E-13
+CBOI_13     7  2           1E-13
+CBOI_14     6  2           1E-13
+CBOI_15     5  2           1E-13
+CBOI_16     4  2           1E-13
+RAOI_1     19 1901         1.6E9
+CAOI_1A    1901 28         10E-12
+RAOI_2     20 1902         1.6E9
+CAOI_2A    1902 28         10E-12
+RAOI_3     21 1903         1.6E9
+CAOI_3A    1903 28         10E-12
+RAOI_4     22 1904         1.6E9
+CAOI_4A    1904 28         10E-12
+RAOI_5     23 1905         1.6E9
+CAOI_5A    1905 28         10E-12
+RAOI_6     24 1906         1.6E9
+CAOI_6A    1906 28         10E-12
+RAOI_7     25 1907         1.6E9
+CAOI_7A    1907 28         10E-12
+RAOI_8     26 1908         1.6E9
+CAOI_8A    1908 28         10E-12
+RBOI_1     11 1909         1.6E9
+CBAOI_1A    1909 2         10E-12
+RBOI_2     10 1910         1.6E9
+CBOI_2A    1910 2         10E-12
+RBOI_3     9 1911         1.6E9
+CBOI_3A    1911 2         10E-12
+RBOI_4     8 1912         1.6E9
+CBOI_4A    1912 2         10E-12
+RBOI_5     7 1913         1.6E9
+CBOI_5A    1913 2         10E-12
+RBOI_6     6 1914         1.6E9
+CBOI_6A    1914 2         10E-12
+RBOI_7     5 1915         1.6E9
+CBOI_7A    1915 2         10E-12
+RBOI_8     4 1916         1.6E9
+CBOI_8A    1916 2         10E-12
+.MODEL SNCM  VSWITCH (RON=30 ROFF=500001 VON=9 VOFF=-44)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=30 VON=41 VOFF=-6.5)
+.MODEL SBASE VSWITCH (RON=75 ROFF=3500 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=650001 ROFF=60 VON=32 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=700001 ROFF=40 VON=28.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13)
+.MODEL SLEAK VSWITCH (RON=9E8 ROFF=8E8 VON=-15 VOFF=15)
+.ENDS ADG407B_AD
+.SUBCKT ADG528FT_AD 5 6 7 8 13 12 11 10 16 17 2 3 9 14 15 4
+E_A0_2	  200  0  2  0    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201  0          130E-12
+V_AX_1     40  0          1.6
+S_A0_8     10 31 201 0	  Sdemux
+S_A0_7     11 31 30  0	  Sdemux
+S_A0_6     12 32 201 0    Sdemux
+S_A0_5     13 32 30  0    Sdemux
+S_A0_4      8 33 201 0    Sdemux
+S_A0_3      7 33 30  0    Sdemux
+S_A0_2      6 34 201 0    Sdemux
+S_A0_1      5 34 30  0    Sdemux
+C_A0_X1     2  0          1E-12
+C_A0_D      2 38          1E-12
+C_A0_1      5  0          5E-12
+C_A0_2      6  0          5E-12
+C_A0_3      7  0 	  5E-12
+C_A0_4      8  0          5E-12
+C_A0_5     13  0          5E-12
+C_A0_6     12  0          5E-12
+C_A0_7     11  0          5E-12
+C_A0_8     10  0          5E-12
+C_D_1       9  0          50E-12
+G_ON_S1     5  0  5  0    5E-9
+G_ON_S2	    6  0  6  0    5E-9
+G_ON_S3     7  0  7  0    5E-9
+G_ON_S4     8  0  8  0    5E-9
+G_ON_S5    13  0 13  0    5E-9
+G_ON_S6    12  0 12  0    5E-9
+G_ON_S7    11  0 11  0    5E-9
+G_ON_S8    10  0 10  0    5E-9
+G_ON_D	    9  0  9  0    15E-9
+S_OFF_D     9  58 80  0	  Sdemux
+R_OFF_D     58  0         1E12
+G_OFF_D     9   0 58  0   5E-9
+E_A1_2	  170  0 17  0    1
+E_A1_1     37 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171  0          130E-12
+S_A1_1     31 35 171 0     Sdemux
+S_A1_2     32 35 37  0     Sdemux
+S_A1_3     33 36 171 0     Sdemux
+S_A1_4     34 36 37  0     Sdemux
+C_A1_X     17  0           1E-12
+C_A1_D     17 38           1E-12
+E_A2_2	  160  0 16  0    1
+E_A2_1     39 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  0          130E-12
+S_A2_1     35 38 161 0     Sdemux
+S_A2_2     36 38 39  0     Sdemux
+C_A2_X     16  0           1E-12
+C_A2_D     16 38           1E-12
+S_1_E     41  73 611 0     SMAINP
+S_1_F     380  41 612 0     SMAINN
+E_1_E     611 0   VALUE = {(10*V(9,0))/(V(14,15)+0.15)}
+E_1_F     612 0   VALUE = {(10*V(9,0))/(V(4,15)+0.15)}
+SBASE     38  380  14  4  SBASE
+S_EN_1     73  9  3  0     Sdemux
+C_EN_1      3 73           3E-12
+E_EN0_1     80  0  3  81   -2
+V_EN0_1	    81  0          2.5
+I_PS_1     14  0           0.05E-3
+I_PS_2      0  4           0.01E-3
+E_PS_1     99  0 14  0     1
+.MODEL SBASE  VSWITCH(RON=450 ROFF=2640 VON=30 VOFF=-10)
+.MODEL SMAINN VSWITCH(RON=10000 ROFF=3 VON=13 VOFF=0)
+.MODEL SMAINP VSWITCH(RON=10000 ROFF=3 VON=13 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG528FT_AD
+.SUBCKT ADG528FB_AD 5 6 7 8 13 12 11 10 16 17 2 3 9 14 15 4
+E_A0_2	  200  0  2  0    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201  0          130E-12
+V_AX_1     40  0          1.6
+S_A0_8     10 31 201 0	  Sdemux
+S_A0_7     11 31 30  0	  Sdemux
+S_A0_6     12 32 201 0    Sdemux
+S_A0_5     13 32 30  0    Sdemux
+S_A0_4      8 33 201 0    Sdemux
+S_A0_3      7 33 30  0    Sdemux
+S_A0_2      6 34 201 0    Sdemux
+S_A0_1      5 34 30  0    Sdemux
+C_A0_X1     2  0          1E-12
+C_A0_D      2 38          1E-12
+C_A0_1      5  0          5E-12
+C_A0_2      6  0          5E-12
+C_A0_3      7  0 	  5E-12
+C_A0_4      8  0          5E-12
+C_A0_5     13  0          5E-12
+C_A0_6     12  0          5E-12
+C_A0_7     11  0          5E-12
+C_A0_8     10  0          5E-12
+C_D_1       9  0          50E-12
+G_ON_S1     5  0  5  0    5E-9
+G_ON_S2	    6  0  6  0    5E-9
+G_ON_S3     7  0  7  0    5E-9
+G_ON_S4     8  0  8  0    5E-9
+G_ON_S5    13  0 13  0    5E-9
+G_ON_S6    12  0 12  0    5E-9
+G_ON_S7    11  0 11  0    5E-9
+G_ON_S8    10  0 10  0    5E-9
+G_ON_D	    9  0  9  0    1E-9
+S_OFF_D     9  58 80  0	  Sdemux
+R_OFF_D     58  0         1E12
+G_OFF_D     9   0 58  0   5E-9
+E_A1_2	  170  0 17  0    1
+E_A1_1     37 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171  0          130E-12
+S_A1_1     31 35 171 0     Sdemux
+S_A1_2     32 35 37  0     Sdemux
+S_A1_3     33 36 171 0     Sdemux
+S_A1_4     34 36 37  0     Sdemux
+C_A1_X     17  0           1E-12
+C_A1_D     17 38           1E-12
+E_A2_2	  160  0 16  0    1
+E_A2_1     39 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  0          130E-12
+S_A2_1     35 38 161 0     Sdemux
+S_A2_2     36 38 39  0     Sdemux
+C_A2_X     16  0           1E-12
+C_A2_D     16 38           1E-12
+S_1_E     41  73 611 0     SMAINP
+S_1_F     380  41 612 0     SMAINN
+E_1_E     611 0   VALUE = {(10*V(9,0))/(V(14,15)+0.15)}
+E_1_F     612 0   VALUE = {(10*V(9,0))/(V(4,15)+0.15)}
+SBASE     38  380  14  4  SBASE
+S_EN_1     73  9  3  0     Sdemux
+C_EN_1      3 73           3E-12
+E_EN0_1     80  0  3  81   -2
+V_EN0_1	    81  0          2.5
+I_PS_1     14  0           0.05E-3
+I_PS_2      0  4           0.01E-3
+E_PS_1     99  0 14  0     1
+.MODEL SBASE  VSWITCH(RON=400 ROFF=1846 VON=30 VOFF=-10)
+.MODEL SMAINN VSWITCH(RON=10000 ROFF=3 VON=13 VOFF=0)
+.MODEL SMAINP VSWITCH(RON=10000 ROFF=3 VON=13 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG528FB_AD
+.SUBCKT ADG528F_AD 5 6 7 8 13 12 11 10 16 17 2 3 9 14 15 4
+E_A0_2	  200  0  2  0    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201  0          130E-12
+V_AX_1     40  0          1.6
+S_A0_8     10 31 201 0	  Sdemux
+S_A0_7     11 31 30  0	  Sdemux
+S_A0_6     12 32 201 0    Sdemux
+S_A0_5     13 32 30  0    Sdemux
+S_A0_4      8 33 201 0    Sdemux
+S_A0_3      7 33 30  0    Sdemux
+S_A0_2      6 34 201 0    Sdemux
+S_A0_1      5 34 30  0    Sdemux
+C_A0_X1     2  0          1E-12
+C_A0_D      2 38          1E-12
+C_A0_1      5  0          5E-12
+C_A0_2      6  0          5E-12
+C_A0_3      7  0 	  5E-12
+C_A0_4      8  0          5E-12
+C_A0_5     13  0          5E-12
+C_A0_6     12  0          5E-12
+C_A0_7     11  0          5E-12
+C_A0_8     10  0          5E-12
+C_D_1       9  0          50E-12
+G_ON_S1     5  0  5  0    2E-12
+G_ON_S2	    6  0  6  0    2E-12
+G_ON_S3     7  0  7  0    2E-12
+G_ON_S4     8  0  8  0    2E-12
+G_ON_S5    13  0 13  0    2E-12
+G_ON_S6    12  0 12  0    2E-12
+G_ON_S7    11  0 11  0    2E-12
+G_ON_S8    10  0 10  0    2E-12
+G_ON_D	    9  0  9  0    2E-12
+S_OFF_D     9  58 80  0	  Sdemux
+R_OFF_D     58  0         1E12
+G_OFF_D     9   0 58  0   2E-12
+E_A1_2	  170  0 17  0    1
+E_A1_1     37 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171  0          130E-12
+S_A1_1     31 35 171 0     Sdemux
+S_A1_2     32 35 37  0     Sdemux
+S_A1_3     33 36 171 0     Sdemux
+S_A1_4     34 36 37  0     Sdemux
+C_A1_X     17  0           1E-12
+C_A1_D     17 38           1E-12
+E_A2_2	  160  0 16  0    1
+E_A2_1     39 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  0          130E-12
+S_A2_1     35 38 161 0     Sdemux
+S_A2_2     36 38 39  0     Sdemux
+C_A2_X     16  0           1E-12
+C_A2_D     16 38           1E-12
+S_1_E     41  73 611 0     SMAINP
+S_1_F     380  41 612 0     SMAINN
+E_1_E     611 0   VALUE = {(10*V(9,0))/(V(14,15)+0.15)}
+E_1_F     612 0   VALUE = {(10*V(9,0))/(V(4,15)+0.15)}
+SBASE     38  380  14  4  SBASE
+S_EN_1     73  9  3  0     Sdemux
+C_EN_1      3 73           3E-12
+E_EN0_1     80  0  3  81   -2
+V_EN0_1	    81  0          2.5
+I_PS_1     14  0           0.05E-3
+I_PS_2      0  4           0.01E-3
+E_PS_1     99  0 14  0     1
+.MODEL SBASE  VSWITCH(RON=260 ROFF=1200 VON=30 VOFF=-10)
+.MODEL SMAINN VSWITCH(RON=10000 ROFF=3 VON=13 VOFF=0)
+.MODEL SMAINP VSWITCH(RON=10000 ROFF=3 VON=13 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.ENDS ADG528F_AD
+.SUBCKT ADG426_AD 19 20 21 22 23 24 25 26 11 10 9 8 7 6 5 4 14 15 16 17 18 28 1 12 27
+E_A0_2    200 12  17 12    1
+E_A0_1     30 40 201 40   -1
+R_A0_1    200 201         1000
+C_A0_X2   201 12          100E-12
+V_AX_1     40  12          1.6
+S_A0_16     4 31 201 12   Sdemux
+S_A0_15     5 31 30  12   Sdemux
+S_A0_14     6 32 201 12   Sdemux
+S_A0_13     7 32 30  12   Sdemux
+S_A0_12     8 33 201 12   Sdemux
+S_A0_11     9 33 30  12   Sdemux
+S_A0_10    10 34 201 12   Sdemux
+S_A0_9     11 34 30  12   Sdemux
+S_A0_8     26 35 201 12   Sdemux
+S_A0_7     25 35 30  12   Sdemux
+S_A0_6     24 36 201 12   Sdemux
+S_A0_5     23 36 30  12   Sdemux
+S_A0_4     22 37 201 12   Sdemux
+S_A0_3     21 37 30  12   Sdemux
+S_A0_2     20 38 201 12   Sdemux
+S_A0_1     19 38 30  12   Sdemux
+C_A0_X1     17 12          4E-12
+C_A0_D      17 39          4E-12
+C_A0_1     19  12          8E-12
+C_A0_2     20  12         8E-12
+C_A0_3     21  12         8E-12
+C_A0_4     22  12         8E-12
+C_A0_5     23  12         8E-12
+C_A0_6     24  12         8E-12
+C_A0_7     25  12         8E-12
+C_A0_8     26  12         8E-12
+C_A0_9     11  12         8E-12
+C_A0_10    10  12         8E-12
+C_A0_11     9  12         8E-12
+C_A0_12     8  12         8E-12
+C_A0_13     7  12         8E-12
+C_A0_14     6  12         8E-12
+C_A0_15     5  12         8E-12
+C_A0_16     4  12         8E-12
+C_D_1      28  12         80E-12
+R_ON_S1    19 500    1.5E12
+R_ON_S2    20 500    1.5E12
+R_ON_S3    21 500    1.5E12
+R_ON_S4    22 500    1.5E12
+R_ON_S5    23 500    1.5E12
+R_ON_S6    24 500    1.5E12
+R_ON_S7    25 500    1.5E12
+R_ON_S8    26 500    1.5E12
+R_ON_S9    11 500    1.5E12
+R_ON_S10   10 500    1.5E12
+R_ON_S11    9 500    1.5E12
+R_ON_S12    8 500    1.5E12
+R_ON_S13    7 500    1.5E12
+R_ON_S14    6 500    1.5E12
+R_ON_S15    5 500    1.5E12
+R_ON_S16    4 500    1.5E12
+SLEAK_ON_D 28 500    28 500  SLEAK
+ILEAK_ON_D 28 500   -10E-12
+S_OFF_D     28  58 80 12          Sdemux
+R_OFF_D     58  12                1E12
+G_OFF_D     28  12 58 12          0.75E-12
+E_A1_2    170 12 16  12    1
+E_A1_1     41 40 171 40   -1
+R_A1_1    170 171         1000
+C_A1_X2   171 12          100E-12
+S_A1_1     31 42 171 12     Sdemux
+S_A1_2     32 42 41  12     Sdemux
+S_A1_3     33 43 171 12    Sdemux
+S_A1_4     34 43 41  12    Sdemux
+S_A1_5     35 44 171 12    Sdemux
+S_A1_6     36 44 41  12    Sdemux
+S_A1_7     37 45 171 12    Sdemux
+S_A1_8     38 45 41  12    Sdemux
+C_A1_X     16 12           4E-12
+C_A1_D     16 39           4E-12
+E_A2_2    160 12 15  12    1
+E_A2_1     46 40 161 40   -1
+R_A2_1    160 161         1000
+C_A2_X2   161  12          100E-12
+S_A2_1     42 47 161 12     Sdemux
+S_A2_2     43 47 46  12    Sdemux
+S_A2_3     44 48 161 12    Sdemux
+S_A2_4     45 48 46  12    Sdemux
+C_A2_X     15 12           4E-12
+C_A2_D     15 39           4E-12
+E_A3_2    140  12  14 12   1
+E_A3_1     49  40 141 40   -1
+R_A3_1    140 141         1000
+C_A3_X2   141  12          100E-12
+S_A3_1     47 39 141 12     Sdemux
+S_A3_2     48 39 49  12    Sdemux
+C_A3_X     14 12           4E-12
+C_A3_D     14 39           4E-12
+V_1_A     419  12  15
+V_1_B     420  12  -15
+V_1_C     421  500 -0.5
+V_1_D     422  27  2.5
+R_1_C     39   0   1E13
+S_1_A     425  39  420 73 SNCM
+R_1_A    412 425  24
+S_1_B      426  39  419 73 SPCM
+R_1_B     73 426  30
+S_1_C      73 412 611  12 SMAINP
+S_1_D     412 411  12 612 SMAINN
+E_1_E     611  12         VALUE = {(10*V(73,421))/(0.5*V(1,500)+0.005)}
+E_1_F     612  12         VALUE = {(10*V(73,500))/(PWR(V(500,422),1)+0.005)}
+S_1_G     411  39   1  27 SBASE
+I_XX_1    99 0 0
+I_XX_3   421 0 0
+I_XX_4   422 0 0
+D_1_POS     39  1    DClamp
+G_1_POS     39  1  39  1  -1E-12
+D_2_NEG     27  39   DClamp
+G_2_NEG     27  39 27  39 1E-12
+S_EN_1     73 28 18  12     Sdemux
+C_EN_1     18 28           4.2E-12
+E_EN0_1     18  81 80 12    -2
+V_EN0_1     82  12          2.5
+R_EN0_1     82  81         1
+R_EN0_2     80  12          1E12
+I_PS_1      1  12           80E-6
+I_PS_2     12  27           0.0001E-6
+E_PS_1     99  12  1  12    1
+E_PS_2    500  27  1  27    .5
+RXT_1     19 52           1E13
+RXT_2     20 52           1E13
+RXT_3     21 52           1E13
+RXT_4     22 52           1E13
+RXT_5     23 52           1E13
+RXT_6     24 52           1E13
+RXT_7     25 52           1E13
+RXT_8     26 52           1E13
+RXT_9     11 52           1E13
+RXT_10    10 52           1E13
+RXT_11     9 52           1E13
+RXT_12     8 52           1E13
+RXT_13     7 52           1E13
+RXT_14     6 52           1E13
+RXT_15     5 52           1E13
+RXT_16     4 52           1E13
+CXT_1     19 52           1E-12
+CXT_2     20 52           1E-12
+CXT_3     21 52           1E-12
+CXT_4     22 52           1E-12
+CXT_5     23 52           1E-12
+CXT_6     24 52           1E-12
+CXT_7     25 52           1E-12
+CXT_8     26 52           1E-12
+CXT_9     11 52           1E-12
+CXT_10    10 52           1E-12
+CXT_11     9 52           1E-12
+CXT_12     8 52           1E-12
+CXT_13     7 52           1E-12
+CXT_14     6 52           1E-12
+CXT_15     5 52           1E-12
+CXT_16     4 52           1E-12
+COI_1     19 28           1E-13
+COI_2     20 28           1E-13
+COI_3     21 28           1E-13
+COI_4     22 28           1E-13
+COI_5     23 28           1E-13
+COI_6     24 28           1E-13
+COI_7     25 28           1E-13
+COI_8     26 28           1E-13
+COI_9     11 28           1E-13
+COI_10    10 28           1E-13
+COI_11     9 28           1E-13
+COI_12     8 28           1E-13
+COI_13     7 28           1E-13
+COI_14     6 28           1E-13
+COI_15     5 28           1E-13
+COI_16     4 28           1E-13
+ROI_1     19 1901         1.6E9
+COI_1A    1901 28         10E-12
+ROI_2     20 1902         1.6E9
+COI_2A    1902 28         10E-12
+ROI_3     21 1903         1.6E9
+COI_3A    1903 28         10E-12
+ROI_4     22 1904         1.6E9
+COI_4A    1904 28         10E-12
+ROI_5     23 1905         1.6E9
+COI_5A    1905 28         10E-12
+ROI_6     24 1906         1.6E9
+COI_6A    1906 28         10E-12
+ROI_7     25 1907         1.6E9
+COI_7A    1907 28         10E-12
+ROI_8     26 1908         1.6E9
+COI_8A    1908 28         10E-12
+ROI_9     11 1909         1.6E9
+COI_9A    1909 28         10E-12
+ROI_10     10 1910         1.6E9
+COI_10A    1910 28         10E-12
+ROI_11     9 1911         1.6E9
+COI_11A    1911 28         10E-12
+ROI_12     8 1912         1.6E9
+COI_12A    1912 28         10E-12
+ROI_13     7 1913         1.6E9
+COI_13A    1913 28         10E-12
+ROI_14     6 1914         1.6E9
+COI_14A    1914 28         10E-12
+ROI_15     5 1915         1.6E9
+COI_15A    1915 28         10E-12
+ROI_16     4 1916         1.6E9
+COI_16A    1916 28         10E-12
+.MODEL SNCM  VSWITCH (RON=1 ROFF=500001 VON=9 VOFF=-44)
+.MODEL SPCM  VSWITCH (RON=450000 ROFF=1 VON=41 VOFF=-6.5)
+.MODEL SBASE VSWITCH (RON=11 ROFF=3500 VON=28 VOFF=-10)
+.MODEL SMAINP VSWITCH (RON=650001 ROFF=19 VON=32 VOFF=0)
+.MODEL SMAINN VSWITCH (RON=700001 ROFF=7 VON=28.5 VOFF=0)
+.MODEL Sdemux VSWITCH (RON=1 ROFF=1E12 VON=2.0 VOFF=1.4)
+.MODEL DClamp D(IS=1E-15 IBV=1E-13)
+.MODEL SLEAK VSWITCH (RON=750E9 ROFF=150E9 VON=-15 VOFF=15)
+.ENDS ADG426_AD

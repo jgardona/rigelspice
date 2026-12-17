@@ -1,0 +1,46 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/cores.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT MP58268 1 2 10 {N=1 DCR=.1M IC=0 }
+R1 1 4 {DCR}
+V1 3 2
+G2 4 3 8 2 1
+G1 2 8 7 2 1
+C1 8 9 {N^2*132*1n} IC={IC}
+R2 9 2 {.531*160^1.09/(132*N^2)}
+B1 5 2 V=ABS(1.256*{N}*I(V1)/1.363)
+B2 6 2 V=(1.25*E^-(160*V(5,2)*.000103))-(.25*E^-(160*V(5,2)*.00052))
+B3 7 2 V=V(4,3)/(V(6,2)+.02)
+B4 10 0 V=V(6,2)*{N^2*132*1n}
+.ENDS
+.SUBCKT MP58269 1 2 10 {N=1 DCR=.1M IC=0 }
+R1 1 4 {DCR}
+V1 3 2
+G2 4 3 8 2 1
+G1 2 8 7 2 1
+C1 8 9 {N^2*122*1n} IC={IC}
+R2 9 2 {.531*147^1.09/(122*N^2)}
+B1 5 2 V=ABS(1.256*{N}*I(V1)/1.363)
+B2 6 2 V=(1.25*E^-(147*V(5,2)*.000103))-(.25*E^-(147*V(5,2)*.00052))
+B3 7 2 V=V(4,3)/(V(6,2)+.02)
+B4 10 0 V=V(6,2)*{N^2*122*1n}
+.ENDS
+.SUBCKT MP58270 1 2 10 {N=1 DCR=.1M IC=0 }
+R1 1 4 {DCR}
+V1 3 2
+G2 4 3 8 2 1
+G1 2 8 7 2 1
+C1 8 9 {N^2*103*1n} IC={IC}
+R2 9 2 {.531*125^1.09/(103*N^2)}
+B1 5 2 V=ABS(1.256*{N}*I(V1)/1.363)
+B2 6 2 V=(1.25*E^-(125*V(5,2)*.000103))-(.25*E^-(125*V(5,2)*.00052))
+B3 7 2 V=V(4,3)/(V(6,2)+.02)
+B4 10 0 V=V(6,2)*{N^2*103*1n}
+.ENDS

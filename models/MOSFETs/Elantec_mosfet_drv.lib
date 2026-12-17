@@ -1,0 +1,35 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Elantec_mosfet_drv.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*EL7243C Macromodel
+* Revision A, January 1996
+*Connection    Gnd
+*               |       Inp+
+*               |       |       Inp-
+*               |       |       |       out
+*               |       |       |       |       Vcc
+* ----
+
+.subckt comp1 out inp inm vss
+e1 out vss table {(v(inp)-v(inm))*5000} = (0,0) (3.2,3.2)
+Rout out vss 10meg
+Rinp inp vss 10meg
+Rinm inm vss 10meg
+.ends comp1
+.subckt comp1 out inp inm vss
+e1 out vss table{(v(inp)-v(inm))*5000} = (0, 0) (3.2, 3.2)
+Rout out vss 10meg
+Rinp inp vss 10meg
+Rinm inm vss 10meg
+.ends
+.subckt And-gate inp1 inp2 out-A Vss-A
+e1 out-A Vss-A table{(v(inp1)*v(inp2))} = (0, 3.2 ) (3.2, 0)
+Rout-a out-a vss-a 10meg
+rinpa inp1 vss-a 10meg
+rinpb inp2 vss-a 10meg
+.ends

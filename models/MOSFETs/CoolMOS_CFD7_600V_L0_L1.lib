@@ -1,0 +1,427 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/CoolMOS_CFD7_600V_L0_L1.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*****************************************************************
+* INFINEON Power Transistors                                    *
+* Content:        PSPICE Model Library                          *
+* Device:         CoolMOS (Superjunction MOSFET)                *
+* Model Types:    L0 L1 L3                                      *
+* Technology:     CFD7 600V                                     *
+* Date and time:  04.02.2019  15:04:43                          *
+* Version:        539-26-474-571-356-356-570                    *
+*****************************************************************
+*                                                               *
+* The models for Infineon Power MOSFET are evaluated with       *
+* SIMetrixTM-PSpice simulator. The Infineon Power MOSFET models *
+* are tested, verified and provided in PSpice simulation code.  *
+*                                                               *
+* Infineon | Terminals | Usage suggestion                       *
+* Level    |           |                                        *
+* ------------------------------------------------------------- *
+* L0       | G, D, S   | General electrical simulations/ whole  *
+*          |           | application circuits.                  *
+* ------------------------------------------------------------- *
+* L1       | G, D, S   | Transient, switching losses and        *
+*          |           | efficiency analyses. Behavior of       *
+*          |           | device over full temperature range.    *
+*
+* Detailed Informations:                                        *
+*                                                               *
+* The model files are available on the Infineon web page:       *
+* http://www.infineon.com                                       *
+* Please refer also to the Infineon application note AN 2014-02 *
+* "Simulation models for Infineon Power MOSFET"                 *
+*                                                               *
+* This library contains models of the following INFINEON        *
+* CoolMOS transistors:                                          *
+*                                                               *
+*   CFD7 600V                                                   *
+*      IPW60R031CFD7       IPW60R070CFD7       IPP60R070CFD7    *
+*      IPL60R075CFD7       IPW60R170CFD7       IPP60R170CFD7    *
+*      IPL60R185CFD7       IPD60R170CFD7       IPA60R170CFD7    *
+*      IPD60R280CFD7       IPA60R280CFD7       IPP60R280CFD7    *
+*      IPW60R040CFD7       IPW60R055CFD7       IPP60R090CFD7    *
+*      IPW60R090CFD7       IPP60R125CFD7       IPA60R125CFD7    *
+*      IPW60R125CFD7       IPD60R210CFD7       IPP60R210CFD7    *
+*      IPA60R210CFD7       IPW60R145CFD7       IPA60R145CFD7    *
+*      IPP60R145CFD7       IPL60R160CFD7       IPD60R145CFD7    *
+*      IPW60R105CFD7       IPP60R105CFD7       IPL60R115CFD7    *
+*      IPW60R018CFD7       IPL60R060CFD7       IPL60R095CFD7    *
+*      IPL60R140CFD7       IPW60R024CFD7       IPP60R360CFD7    *
+*                                                               *
+*****************************************************************
+*****************************************************************
+************************ L1 TECHNOLOGY MODEL ********************
+* ----
+
+.SUBCKT cool_tech0a d1 g2 s2 PARAMS: a=1
+.PARAM  MOS_KP_A=4.12
+.PARAM  MOS_VTO=4.726
+.PARAM  MOS_THETA=0.0
+.PARAM  MOS_ETA=0.0
+.PARAM  MOS_RdA=0.69
+.PARAM  MOS_TC_RD=14m
+.PARAM  MOSR_KPR_A=9.166
+.PARAM  MOSR_VTOR=-1
+.PARAM  MOSR_LAMBDAR=0.15
+.PARAM  Dbt_BV=600
+.PARAM  Dbt_M=0.9
+.PARAM  Dbt_CJ0_A=0.343n
+.PARAM  Dbt_VJ=0.5
+.PARAM  DBODY_IS_A=116000p
+.PARAM  DBODY_N=2.2
+.PARAM  DBODY_RRS=5u
+.PARAM  DBODY_EG=1.12
+.PARAM  DBODY_TT=250n
+.PARAM  DBODY_RSA=120m
+.PARAM  DBODY_RS_TC=3m
+.PARAM  DGD_M=0.55
+.PARAM  DGD_VJ=0.5
+.PARAM  CAP_Cox_Aa=0.023n
+.PARAM  CAP_Cgs_Aa=0.24n
+.PARAM  CAP_Cds1_Aa=1.71p
+.PARAM  MOS_KP={MOS_KP_A*a}
+.PARAM  MOS_Rd={MOS_RdA/a}
+.PARAM  MOSR_KPR={MOSR_KPR_A*a}
+.PARAM  Dbt_CJ0={Dbt_CJ0_A*a}
+.PARAM  DBODY_IS={DBODY_IS_A*a}
+.PARAM  DBODY_RS={DBODY_RSA/a}
+.PARAM  CAP_Cox_a={CAP_Cox_Aa*a}
+.PARAM  CAP_Cgs_a={CAP_Cgs_Aa*a}
+.PARAM  CAP_Cds1_a={CAP_Cds1_Aa*a}
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= {MOS_KP}  VTO={MOS_VTO}  THETA={MOS_THETA}  VMAX=1.5e5  ETA={MOS_ETA}  LEVEL=3)
+Rd     d2    d1a    {MOS_Rd} TC1={MOS_TC_RD}
+.MODEL MVDR NMOS (KP={MOSR_KPR} VTO={MOSR_VTOR}   LAMBDA={MOSR_LAMBDAR})
+Mr d1 d2a d1a d1a MVDR W=1u L=1u
+Rx d2a d1a 1m
+Cds1 s2 d2 {CAP_Cds1_a}
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV={Dbt_BV}   M={Dbt_M}  CJO={Dbt_CJ0}  VJ={Dbt_VJ})
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS={DBODY_IS}  N={DBODY_N}  RS={DBODY_RRS}  EG={DBODY_EG}  TT={DBODY_TT})
+Rdiode  d1  21    {DBODY_RS} TC1={DBODY_RS_TC}
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   {10*CAP_Cox_a}
+.MODEL     DGD    D(M={DGD_M}   CJO={CAP_Cox_a}   VJ={DGD_VJ})
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    {CAP_Cgs_a}
+.ENDS cool_tech0a
+.SUBCKT cool_tech0b d1 g2 s2 PARAMS: a=1
+.PARAM  MOS_KP_A=4.12
+.PARAM  MOS_VTO=4.726
+.PARAM  MOS_THETA=0.0
+.PARAM  MOS_ETA=0.0
+.PARAM  MOS_RdA=0.69
+.PARAM  MOS_TC_RD=14m
+.PARAM  MOSR_KPR_A=9.166
+.PARAM  MOSR_VTOR=-1
+.PARAM  MOSR_LAMBDAR=0.15
+.PARAM  Dbt_BV=600
+.PARAM  Dbt_M=0.9
+.PARAM  Dbt_CJ0_A=0.343n
+.PARAM  Dbt_VJ=0.5
+.PARAM  DBODY_IS_A=116000p
+.PARAM  DBODY_N=2.2
+.PARAM  DBODY_RRS=5u
+.PARAM  DBODY_EG=1.12
+.PARAM  DBODY_TT=250n
+.PARAM  DBODY_RSA=120m
+.PARAM  DBODY_RS_TC=3m
+.PARAM  DGD_M=0.55
+.PARAM  DGD_VJ=0.5
+.PARAM  CAP_Cox_Ab=0.023n
+.PARAM  CAP_Cgs_Ab=0.24n
+.PARAM  CAP_Cds1_Ab=1.9p
+.PARAM  MOS_KP={MOS_KP_A*a}
+.PARAM  MOS_Rd={MOS_RdA/a}
+.PARAM  MOSR_KPR={MOSR_KPR_A*a}
+.PARAM  Dbt_CJ0={Dbt_CJ0_A*a}
+.PARAM  DBODY_IS={DBODY_IS_A*a}
+.PARAM  DBODY_RS={DBODY_RSA/a}
+.PARAM  CAP_Cox_b={CAP_Cox_Ab*a}
+.PARAM  CAP_Cgs_b={CAP_Cgs_Ab*a}
+.PARAM  CAP_Cds1_b={CAP_Cds1_Ab*a}
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= {MOS_KP}  VTO={MOS_VTO}  THETA={MOS_THETA}  VMAX=1.5e5  ETA={MOS_ETA}  LEVEL=3)
+Rd     d2    d1a    {MOS_Rd} TC1={MOS_TC_RD}
+.MODEL MVDR NMOS (KP={MOSR_KPR} VTO={MOSR_VTOR}   LAMBDA={MOSR_LAMBDAR})
+Mr d1 d2a d1a d1a MVDR W=1u L=1u
+Rx d2a d1a 1m
+Cds1 s2 d2 {CAP_Cds1_b}
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV={Dbt_BV}   M={Dbt_M}  CJO={Dbt_CJ0}  VJ={Dbt_VJ})
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS={DBODY_IS}  N={DBODY_N}  RS={DBODY_RRS}  EG={DBODY_EG}  TT={DBODY_TT})
+Rdiode  d1  21    {DBODY_RS} TC1={DBODY_RS_TC}
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   {10*CAP_Cox_b}
+.MODEL     DGD    D(M={DGD_M}   CJO={CAP_Cox_b}   VJ={DGD_VJ})
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    {CAP_Cgs_b}
+.ENDS cool_tech0b
+.SUBCKT cool_tech0c d1 g2 s2 PARAMS: a=1
+.PARAM  MOS_KP_A=4.12
+.PARAM  MOS_VTO=4.726
+.PARAM  MOS_THETA=0.0
+.PARAM  MOS_ETA=0.0
+.PARAM  MOS_RdA=0.69
+.PARAM  MOS_TC_RD=14m
+.PARAM  MOSR_KPR_A=9.166
+.PARAM  MOSR_VTOR=-1
+.PARAM  MOSR_LAMBDAR=0.15
+.PARAM  Dbt_BV=600
+.PARAM  Dbt_M=0.9
+.PARAM  Dbt_CJ0_A=0.343n
+.PARAM  Dbt_VJ=0.5
+.PARAM  DBODY_IS_A=116000p
+.PARAM  DBODY_N=2.2
+.PARAM  DBODY_RRS=5u
+.PARAM  DBODY_EG=1.12
+.PARAM  DBODY_TT=250n
+.PARAM  DBODY_RSA=120m
+.PARAM  DBODY_RS_TC=3m
+.PARAM  DGD_M=0.55
+.PARAM  DGD_VJ=0.5
+.PARAM  CAP_Cox_Ac=0.027n
+.PARAM  CAP_Cgs_Ac=0.3n
+.PARAM  CAP_Cds1_Ac=2p
+.PARAM  MOS_KP={MOS_KP_A*a}
+.PARAM  MOS_Rd={MOS_RdA/a}
+.PARAM  MOSR_KPR={MOSR_KPR_A*a}
+.PARAM  Dbt_CJ0={Dbt_CJ0_A*a}
+.PARAM  DBODY_IS={DBODY_IS_A*a}
+.PARAM  DBODY_RS={DBODY_RSA/a}
+.PARAM  CAP_Cox_c={CAP_Cox_Ac*a}
+.PARAM  CAP_Cgs_c={CAP_Cgs_Ac*a}
+.PARAM  CAP_Cds1_c={CAP_Cds1_Ac*a}
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= {MOS_KP}  VTO={MOS_VTO}  THETA={MOS_THETA}  VMAX=1.5e5  ETA={MOS_ETA}  LEVEL=3)
+Rd     d2    d1a    {MOS_Rd} TC1={MOS_TC_RD}
+.MODEL MVDR NMOS (KP={MOSR_KPR} VTO={MOSR_VTOR}   LAMBDA={MOSR_LAMBDAR})
+Mr d1 d2a d1a d1a MVDR W=1u L=1u
+Rx d2a d1a 1m
+Cds1 s2 d2 {CAP_Cds1_c}
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV={Dbt_BV}   M={Dbt_M}  CJO={Dbt_CJ0}  VJ={Dbt_VJ})
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS={DBODY_IS}  N={DBODY_N}  RS={DBODY_RRS}  EG={DBODY_EG}  TT={DBODY_TT})
+Rdiode  d1  21    {DBODY_RS} TC1={DBODY_RS_TC}
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   {8*CAP_Cox_c}
+.MODEL     DGD    D(M={DGD_M}   CJO={CAP_Cox_c}   VJ={DGD_VJ})
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    {CAP_Cgs_c}
+.ENDS cool_tech0c
+.SUBCKT IPW60R031CFD7_L0  drain  gate  source
+.PARAM act=32.55
+X1  d1 g2 s2 cool_tech0a PARAMS: a={act}
+Lg     gate  g1    7.55n
+Ld     drain d1    1.89n
+Ls     source s1   2.84n
+Rs      s1    s2   340u
+Rg     g1    g2     4
+.ENDS  IPW60R031CFD7_L0
+.SUBCKT IPW60R070CFD7_L0  drain  gate  source
+.PARAM act=15.12
+X1  d1 g2 s2 cool_tech0b PARAMS: a={act}
+Lg     gate  g1    8.16E-09
+Ld     drain d1    2.25E-09
+Ls     source s1   3.52E-09
+Rs      s1    s2   6.16E-04
+Rg     g1    g2     5.87
+.ENDS  IPW60R070CFD7_L0
+.SUBCKT IPP60R070CFD7_L0  drain  gate  source
+.PARAM act=15.12
+X1  d1 g2 s2 cool_tech0b PARAMS: a={act}
+Lg     gate  g1    6.41E-09
+Ld     drain d1    2.43E-09
+Ls     source s1   2.77E-09
+Rs      s1    s2   5.51E-04
+Rg     g1    g2     5.87
+.ENDS  IPP60R070CFD7_L0
+.SUBCKT IPL60R075CFD7_L0  drain  gate  source
+.PARAM act=15.12
+X1  d1 g2 s2 cool_tech0b PARAMS: a={act}
+Lg     gate  g1    3.76E-09
+Ld     drain d1    4.31E-11
+Ls     source s1   9.13E-10
+Rs      s1    s2   1.77E-03
+Rg     g1    g2     5.87
+.ENDS  IPL60R075CFD7_L0
+.SUBCKT IPA60R170CFD7_L0  drain  gate  source
+.PARAM act=5.99
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.17E-09
+Ld     drain d1    2.02E-09
+Ls     source s1   2.92E-09
+Rs      s1    s2   9.06E-04
+Rg     g1    g2     10.82
+.ENDS  IPA60R170CFD7_L0
+.SUBCKT IPP60R170CFD7_L0  drain  gate  source
+.PARAM act=5.99
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.43E-09
+Ld     drain d1    2.53E-09
+Ls     source s1   3.36E-09
+Rs      s1    s2   9.29E-04
+Rg     g1    g2     10.82
+.ENDS  IPP60R170CFD7_L0
+.SUBCKT IPW60R170CFD7_L0  drain  gate  source
+.PARAM act=5.99
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    8.17E-09
+Ld     drain d1    2.37E-09
+Ls     source s1   4.36E-09
+Rs      s1    s2   1.16E-03
+Rg     g1    g2     10.82
+.ENDS  IPW60R170CFD7_L0
+.SUBCKT IPD60R170CFD7_L0  drain  gate  source
+.PARAM act=5.99
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    4.10E-09
+Ld     drain d1    8.23E-11
+Ls     source s1   3.06E-09
+Rs      s1    s2   1.21E-03
+Rg     g1    g2     10.82
+.ENDS  IPD60R170CFD7_L0
+.SUBCKT IPL60R185CFD7_L0  drain  gate  source
+.PARAM act=5.99
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    3.74E-09
+Ld     drain d1    4.36E-11
+Ls     source s1   1.07E-09
+Rs      s1    s2   2.86E-03
+Rg     g1    g2     10.82
+.ENDS  IPL60R185CFD7_L0
+.SUBCKT IPA60R280CFD7_L0  drain  gate  source
+.PARAM act=3.64
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.17E-09
+Ld     drain d1    2.08E-09
+Ls     source s1   3.31E-09
+Rs      s1    s2   1.75E-03
+Rg     g1    g2     11.05
+.ENDS  IPA60R280CFD7_L0
+.SUBCKT IPP60R280CFD7_L0  drain  gate  source
+.PARAM act=3.64
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.43E-09
+Ld     drain d1    2.59E-09
+Ls     source s1   3.72E-09
+Rs      s1    s2   1.74E-03
+Rg     g1    g2     11.05
+.ENDS  IPP60R280CFD7_L0
+.SUBCKT IPD60R280CFD7_L0  drain  gate  source
+.PARAM act=3.64
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    4.10E-09
+Ld     drain d1    8.23E-11
+Ls     source s1   3.06E-09
+Rs      s1    s2   1.21E-03
+Rg     g1    g2     11.05
+.ENDS  IPD60R280CFD7_L0
+.SUBCKT IPW60R040CFD7_L0  drain  gate  source
+.PARAM act=24.92
+X1  d1 g2 s2 cool_tech0a PARAMS: a={act}
+Lg     gate  g1    7.72E-09
+Ld     drain d1    1.95E-09
+Ls     source s1   3.12E-09
+Rs      s1    s2   4.37E-04
+Rg     g1    g2     3
+.ENDS  IPW60R040CFD7_L0
+.SUBCKT IPW60R055CFD7_L0  drain  gate  source
+.PARAM act=17.96
+X1  d1 g2 s2 cool_tech0b PARAMS: a={act}
+Lg     gate  g1    8.16E-09
+Ld     drain d1    2.25E-09
+Ls     source s1   3.52E-09
+Rs      s1    s2   6.16E-04
+Rg     g1    g2     5
+.ENDS  IPW60R055CFD7_L0
+.SUBCKT IPP60R090CFD7_L0  drain  gate  source
+.PARAM act=11.411
+X1  d1 g2 s2 cool_tech0b PARAMS: a={act}
+Lg     gate  g1    6.41E-09
+Ld     drain d1    2.43E-09
+Ls     source s1   2.77E-09
+Rs      s1    s2   5.51E-04
+Rg     g1    g2     7
+.ENDS  IPP60R090CFD7_L0
+.SUBCKT IPW60R090CFD7_L0  drain  gate  source
+.PARAM act=11.411
+X1  d1 g2 s2 cool_tech0b PARAMS: a={act}
+Lg     gate  g1    8.16E-09
+Ld     drain d1    2.25E-09
+Ls     source s1   3.52E-09
+Rs      s1    s2   6.16E-04
+Rg     g1    g2     7
+.ENDS  IPW60R090CFD7_L0
+.SUBCKT IPP60R125CFD7_L0  drain  gate  source
+.PARAM act=7.816
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.43E-09
+Ld     drain d1    2.53E-09
+Ls     source s1   3.36E-09
+Rs      s1    s2   9.29E-04
+Rg     g1    g2     8
+.ENDS  IPP60R125CFD7_L0
+.SUBCKT IPA60R125CFD7_L0  drain  gate  source
+.PARAM act=7.816
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.17E-09
+Ld     drain d1    2.02E-09
+Ls     source s1   2.92E-09
+Rs      s1    s2   9.06E-04
+Rg     g1    g2     8
+.ENDS  IPA60R125CFD7_L0
+.SUBCKT IPW60R125CFD7_L0  drain  gate  source
+.PARAM act=7.816
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    8.17E-09
+Ld     drain d1    2.37E-09
+Ls     source s1   4.36E-09
+Rs      s1    s2   1.16E-03
+Rg     g1    g2     8
+.ENDS  IPW60R125CFD7_L0
+.SUBCKT IPW60R024CFD7_L0  drain  gate  source
+.PARAM act=42.4
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    7.55n
+Ld     drain d1    1.89n
+Ls     source s1   2.84n
+Rs      s1    s2   340u
+Rg     g1    g2     4
+.ENDS  IPW60R024CFD7_L0
+.SUBCKT IPP60R360CFD7_L0  drain  gate  source
+.PARAM act=2.87
+X1  d1 g2 s2 cool_tech0c PARAMS: a={act}
+Lg     gate  g1    6.43E-09
+Ld     drain d1    2.53E-09
+Ls     source s1   3.36E-09
+Rs      s1    s2   9.29E-04
+Rg     g1    g2     10.82
+.ENDS  IPP60R360CFD7_L0

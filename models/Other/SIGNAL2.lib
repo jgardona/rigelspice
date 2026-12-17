@@ -1,0 +1,27 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/SIGNAL2.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1994-1997
+* All Rights Reserved
+**********
+*SRC=PSK;PSK;!Generators;Signal;Phase shift key modulation
+*SYM=PSK
+*HELP issyntax.hlp "Coherent Binary PSK Source"
+* ----
+
+.SUBCKT TIME_2  1
+C1 1 0 1 IC=0
+R1 1 0 1E12
+I1 0 1 1
+.ENDS
+.SUBCKT TIME  2
+A1 1 2 S_001
+V1 1 0 1
+.Model S_001 s_xfer(num_coeff=[1] den_coeff=[1 0] out_ic=0)
+.ENDS

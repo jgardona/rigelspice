@@ -1,0 +1,35 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/TORONTO.CIR
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* FILE TORONTO:      SPICE SIMULATION OF DIFFERENTIAL COMPARATOR
+*    SOURCE: MARK MORAES, UNIVERSITY OF TORONTO {...!decwrl!utcsri!moraes}
+*
+* LABELS
+**************************************
+*
+* VDD =  +5.0 volt supply (analog vdd)
+* Vdgt = +5.0 volt supply (digital vdd)
+* VSS =   0.0 volt supply (analog gnd)
+* Vpos = positive input
+* Vneg = negative input
+*
+* vphi1 = PHI1 input clock
+* vphi2 = PHI2 input clock
+* vphi3 = PHI3 input clock
+*
+* phi1b = #PHI1 input clock (PHI1 bar)
+* phi2b = #PHI2 input clock (PHI2 bar)
+* phi3b = #PHI3 input clock (PHI3 bar)
+*
+*************************************
+* VOLTAGE SOURCES *******************
+*************************************
+* ----
+
+.MODEL NMOS NMOS( LEVEL=3,      TOX=.50E-7,   LD=0.26U,    UO=785, PHI=0.73,     KAPPA=1,      RSH=26,      CGSO=3E-10, CGDO=3E-10,   CGBO=2E-10,   CJSW=5.6E-10,MJSW=.5, CJ=8E-4,      MJ=.5,        VMAX=1E5, THETA=.110,   VTO=0.90,     GAMMA=1.15,  NSUB=4.0E16)
+.MODEL PMOS PMOS( LEVEL=3,      TOX=.50E-7,   LD=0.17U,    UO=265, PHI=0.65,     KAPPA=1,      RSH=80,      CGSO=3E-10, CGDO=3E-10,   CGBO=2E-10,   CJSW=3.4E-10,MJSW=.5, CJ=3.6E-4,    MJ=.5,        VMAX=6.6E4, THETA=.135,   VTO=-0.74,    GAMMA=0.40,  NSUB=6E15)

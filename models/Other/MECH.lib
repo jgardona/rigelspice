@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/MECH.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1990-1997
+* All Rights Reserved
+**********
+**********
+* Models Include:
+* Motor, Gears, Inertia, Inertia with test point, slipage
+* dynamic friction, torsion spring, static friction,
+* rate to angle conversion, and SERVO
+**********
+*SRC=MOTOR;MOTOR;Mechanical;V/I in -> Speed/Torque Out;
+*SYM=MOTOR
+*HELP issyntax.hlp "Simple Motor Model"
+* ----
+
+.SUBCKT RTOA 1 2
+V2 4 3
+R1 3 2 .001
+R2 1 0 1MEG
+G1 0 7 1 0 1M
+C1 7 0 1M
+R3 7 0 1G
+E3 0 4 0 7 1
+R4 2 0 1MEG
+F1 1 0 V2 1
+.ENDS

@@ -1,0 +1,22 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Manufacturer/General Semiconductor/General Semiconductor.lb5
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*General Semiconductor devices modeled by Thomatronik
+*December 2002
+*
+****************************************
+* (c)1999 Thomatronik GmbH             *
+*   info@thomatronik.de                *
+*                                      *
+* Author: Arpad Buermen                *
+*   Arpad.Burmen@ieee.org              *
+****************************************
+* ----
+
+.MODEL bc848c npn IS = 4.83404E-013 BF = 674.669 NF = 1.13874 VAF = 22.2529 IKF = 0.103767 BR = 0.245827 NR = 1.27447 VAR = 14296.9 IKR = 0.0114156 ISE = 7.47307E-013 NE = 1.78426 ISC = 4.63267E-020 NC = 2.81345 RB = 0.00705326 IRB = 41.9846 RBM = 0.00477826 RE = 0.978482 RC = 0.140326 XTB = 0.603302 XTI = 1.0692 EG = 1.04084 CJE = 1.0036E-011 VJE = 0.567403 MJE = 0.3 CJC = 7.84004E-012 VJC = 0.500003 MJC = 0.309758 TF = 5.39792E-010 XTF = 9.99051 VTF = 4.71874 ITF = 0.369956 XCJC = 0.999481 FC = 0.146886 PTF = 0 TR = 9.49783E-005 CJS = 0 VJS = 0.75 MJS = 0.5 KF = 9.66754E-013 AF = 1.46811
+.MODEL bc858c pnp IS = 6.68354E-013 BF = 659.077 NF = 1.25247 VAF = 30.4989 IKF = 0.114965 BR = 0.306722 NR = 1.42294 VAR = 210.877 IKR = 7.5225E-005 ISE = 7.74414E-013 NE = 1.97666 ISC = 9.38925E-020 NC = 1.72563 RB = 0.104478 IRB = 0.0477904 RBM = 0.000471608 RE = 1.33718 RC = 0.045818 XTB = 0.514995 XTI = 1.13302 EG = 0.846461 CJE = 1.31989E-011 VJE = 0.500003 MJE = 0.322264 CJC = 1.02065E-011 VJC = 0.5 MJC = 0.381895 TF = 8.95949E-010 XTF = 1.15822 VTF = 3.52858 ITF = 1.14192E-006 XCJC = 0.033019 FC = 0.126844 PTF = 0 TR = 0.00461308 CJS = 0 VJS = 0.75 MJS = 0.5 KF = 7.83169E-013 AF = 1.44443

@@ -1,0 +1,27 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/DG418.txt
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Source File: DG418Blk.asc
+* Developed: ETech (eetech00@yahoo.com)
+* Created: Feb 5 2017
+* Revision: NA
+* This DG418 spice behavioral model was tested
+* with LTSpice. Temperature is not modeled.
+*
+* Vishay Siliconix
+* DG418 Precision CMOS Analog Switche SPST NO (Logic 0=OFF 1=ON)
+*
+* block symbol definitions
+* ----
+
+.subckt inprot IN OUT VDD VSS
+D1 IN VDD Di
+D2 VSS IN Di
+R1 OUT IN 10m
+.MODEL Di D (IS=10p RS=10 N=1.75 M=0.4 Cjo=0.6p TT=20n)
+.ends inprot

@@ -1,0 +1,946 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/m_tmos.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***************************************************
+*          TMOS.LIB VERSION 2.0    Thursday, 21 December 1989
+***************************************************
+*
+*     MOTOROLA/LAAS LIBRARY FOR MOTOROLA POWER MOSFET
+*                      (TMOS) SPICE  MODEL
+*
+*           USING SWITCHES FOR THE CGD CAPACITOR
+*
+*       DEVELOPED BY LAAS / MOTOROLA TOULOUSE 1989
+*
+*         COPYING THIS LIBRARY IS WELCOMED AND ENCOURAGED,
+*                      BUT IT IS NOT FOR COMMERCIAL USE
+*
+***************************************************
+*Motorola reserves the right to make changes without further
+*notice to any products herein to improve reliability, function or
+*design.  Motorola does not assume any liability arising out of the
+*application or use of any product or circuit described herein;
+*neither does it convey any license under its patent rights nor the
+*rights of others.  Motorola products are not authorized for use as
+*components in life support devices or systems intended for
+*surgical implant into the body or intended to support or sustain
+*life.  Buyer agrees to notify Motorola of any such intended end
+*use whereupon Motorola shall determine availability and suitability
+*or its product or products for the use intended.  Motorola is a
+*registered trademark of Motorola, Inc.  Motorola, Inc. is an Equal
+*Employment Opportunity/Affirmative Action Employer.
+***************************************************
+*
+*THIS FILE CONTAINS THE MODELS OF SEVERAL TMOS DEVICES
+*LISTED BELOW:
+*MTP3055E  MTP15N06E  MTP25N06L  MTP25N06  IRF541
+*MTP35N06E  MTH40N06  MTH30N20  MTM15N40  MTP4N50
+*MTH13N50  MTP6N60  MTM8N60  MTH8N60  MTP4N85 MTP3N100
+*MTH5N100  MTP12P10  MTP2P50
+*
+*------------------ ADDED TO TMOS.LIB VERSION 1------------
+*MTP25N10 MTP2N50 MTP7N20 MTH7N45  MTD4N20 MTD2N50
+*MTD5N06 MTP25N10E MTM26N40E MTD10N05E MTP15N05E
+*MTP50N05EL MTD3055EL MTP3055EL MTP40N06M MTP40N06M
+*MTM10N100E MTM24N50E MTP50N06E MTD4P06 MTD2955 MTP20P06
+*MTP8P10
+*--------------------------------------------------------
+*
+*IN ORDER TO USE THIS LIBRARY YOU NEED TO PUT IN YOUR  SOURCE FILE
+* XXX.CIR THE COMMAND
+* X1 2 1 3 MTP25N06L TO CALL THAT DEVICE
+* .LIB TMOS.LIB TO CALL THIS LIBRARY
+*
+*--------------------------------------------------------
+*
+*MTP3055E model created using LAAS version.
+*
+*          TMOS MODEL WITH SWITCHES (SUBCIRCUIT)
+*
+* ----
+
+.subckt mmsf3p02hd 10 20 30
+LDRAIN  10  11  7.5e-09
+LGATE   20  21  4.5e-09
+LSOURCE 30  31  4.5e-09
+RDRAIN1    4  11 RDRAIN 0.04938
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.01649
+RDBODY     8  30 RDBODY  0.166
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 4.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 9e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = -0.003993 TC2    = 4.21478e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.0055 TC2    = -1.73763e-05)
+.MODEL RDBODY RES  ( TC1    = 0.01634 TC2    = 0.00019925)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -2.194 KP      = 14.71 GAMMA   = 0.8 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2.5e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 5000 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.891e-09 VJ      = 0.3367 M       = 0.4348 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.533e-12 RS      = 0 N       = 1.029 TT      = 1e-12 CJO     = 1.571e-09 VJ      = 0.7699 M       = 0.3859 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 28.91 IBV     = 0.00025)
+.ENDS
+.subckt mmsf3p03hd 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.0339
+RDRAIN2    4   5 RDRAIN 0.028
+RSOURCE   31   6 RSOURCE 0.01529
+RDBODY     8  30 RDBODY  0.1358
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 5e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 9e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.00113 TC2    = 3.06513e-06)
+.MODEL RSOURCE RES  ( TC1    = -0.01247 TC2    = 3.962e-05)
+.MODEL RDBODY RES  ( TC1    = 0 TC2    = 0)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -2.154 KP      = 22 GAMMA   = 3.9 PHI     = 1 LAMBDA  = 0.1 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 5e+09 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 1500 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.19991e-09 VJ      = 0.157769 M       = 0.443021 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.76e-12 RS      = 0.5 N       = 1.042 TT      = 1e-09 CJO     = 1.354e-09 VJ      = 0.6905 M       = 0.3909 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 33 IBV     = 0.00025)
+.ENDS
+.subckt mmsf5n03hd 10 20 30
+LDRAIN  10  11  7.5e-09
+LGATE   20  21  4.5e-09
+LSOURCE 30  31  4.5e-09
+RDRAIN1    4  11 RDRAIN 0.02556
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.01518
+RDBODY     8  30 RDBODY  0.03772
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2.3e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.182e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01064 TC2    = -6.14682e-06)
+.MODEL RSOURCE RES  ( TC1    = -0.009967 TC2    = 2.36438e-05)
+.MODEL RDBODY RES  ( TC1    = 0.001953 TC2    = -6.62384e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 2.359 KP      = 22.07 GAMMA   = 1.5 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 8.633e-10 VJ      = 0.1 M       = 0.487 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.668e-12 RS      = 0 N       = 1.018 TT      = 5e-09 CJO     = 1.2e-09 VJ      = 0.5302 M       = 0.3689 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 45.91 IBV     = 0.00025)
+.ENDS
+.subckt mtd1n60e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 6.853
+RDRAIN2    4   5 RDRAIN 0.088
+RSOURCE   31   6 RSOURCE 0.1
+RDBODY     8  30 RDBODY  0.061
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 3e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 2.2e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008186 TC2    = 1.74896e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.001057 TC2    = 6.14713e-05)
+.MODEL RDBODY RES  ( TC1    = 0.002026 TC2    = 1.49534e-05)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.89 KP      = 1.75 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.0001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 1.1e+12 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.403e-10 VJ      = 0.1366 M       = 0.6185 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.891e-11 RS      = 0 N       = 1.196 TT      = 5e-07 CJO     = 1.364e-10 VJ      = 0.9158 M       = 0.6082 EG      = 1.11 XTI     = 4.5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 658.9 IBV     = 0.00025)
+.ENDS
+.subckt mtd1n80e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 10.44
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.1
+RDBODY     8  30 RDBODY  0.08893
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 2.8e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008218 TC2    = 1.54831e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.008374 TC2    = 6.14713e-05)
+.MODEL RDBODY RES  ( TC1    = 0.004636 TC2    = 8.04719e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.9 KP      = 2.2 GAMMA   = 2.5 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.676e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 500 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 7.371e-10 VJ      = 0.1398 M       = 0.9 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 6.384e-12 RS      = 0 N       = 1.055 TT      = 9e-08 CJO     = 1.66e-10 VJ      = 1.097 M       = 0.6814 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 995.3 IBV     = 0.00025)
+.ENDS
+.subckt mtd9n10e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.059
+RDRAIN2    4   5 RDRAIN 0.02
+RSOURCE   31   6 RSOURCE 0.07718
+RDBODY     8  30 RDBODY  0.025
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 9e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 5.3e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.0122 TC2    = 2.63556e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.001326 TC2    = 6.19189e-06)
+.MODEL RDBODY RES  ( TC1    = 0.001355 TC2    = 1.65246e-05)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.815 KP      = 12 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001634 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.079e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 3.785e-10 VJ      = 0.1791 M       = 0.6295 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.284e-12 RS      = 0 N       = 1.039 TT      = 1e-07 CJO     = 7.042e-10 VJ      = 0.7979 M       = 0.4319 EG      = 1.11 XTI     = 5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 113.8 IBV     = 0.00025)
+.ENDS
+.subckt mtd10p06hdl 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.08286
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.03374
+RDBODY     8  30 RDBODY  0.8
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 2.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 7.919e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.004099 TC2    = 1.47717e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.0001518 TC2    = 3.7026e-06)
+.MODEL RDBODY RES  ( TC1    = -0.01362 TC2    = 5.70097e-05)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -2.239 KP      = 23.4 GAMMA   = 0.8 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2.982e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 9.571e-10 VJ      = 0.1872 M       = 0.5743 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.496e-12 RS      = 0 N       = 1.041 TT      = 1.45e-07 CJO     = 7.513e-10 VJ      = 0.8471 M       = 0.4837 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 77 IBV     = 0.00025)
+.ENDS
+.subckt mtd20n06 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.02023
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.004
+RDBODY     8  30 RDBODY  0.0102
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.7e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 5.4e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01033 TC2    = -1.10923e-06)
+.MODEL RSOURCE RES  ( TC1    = -0.0178 TC2    = 8.03093e-05)
+.MODEL RDBODY RES  ( TC1    = 0.001754 TC2    = 3.88813e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.8 KP      = 16.2 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.00275 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.668e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 2000 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 5.291e-10 VJ      = 1.642 M       = 0.8287 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.341e-12 RS      = 0 N       = 1.007 TT      = 1e-08 CJO     = 8.433e-10 VJ      = 0.9657 M       = 0.5177 EG      = 1.11 XTI     = 3.7 KF      = 0 AF      = 1 FC      = 0.5 BV      = 68.29 IBV     = 0.00025)
+.ENDS
+.subckt mtd3055v 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.05751
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.038
+RDBODY     8  30 RDBODY  0.0166
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 9e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 3.824e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01579 TC2    = 4.41418e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.006098 TC2    = -7.82742e-06)
+.MODEL RDBODY RES  ( TC1    = 0.001077 TC2    = -1.19455e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.387 KP      = 4.42 GAMMA   = 2 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 3.5e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 3.902e-10 VJ      = 0.1831 M       = 0.6195 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 2.913e-13 RS      = 0 N       = 1.014 TT      = 5e-08 CJO     = 4.47e-10 VJ      = 0.7897 M       = 0.4506 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 77.89 IBV     = 0.00025)
+.ENDS
+.subckt mtm25n60e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.1746
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.001733
+RDBODY     8  30 RDBODY  0.007506
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.5e-08
+RGDMAX      2   3 1e+08
+CGS         2   6 7.77e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.009347 TC2    = 2.85302e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.009572 TC2    = 7.78189e-05)
+.MODEL RDBODY RES  ( TC1    = 0.004101 TC2    = 1.68394e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.493 KP      = 49.87 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2.485e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.448e-08 VJ      = 0.5196 M       = 1.5 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 4.601e-11 RS      = 0 N       = 1.029 TT      = 4.7e-07 CJO     = 5.4e-09 VJ      = 2 M       = 0.8562 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 670.9 IBV     = 0.00025)
+.ENDS
+.subckt mtp1n50e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 4.005
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.08208
+RDBODY     8  30 RDBODY  0.0553
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4.5e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 2.1e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.009223 TC2    = 3.28847e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.003514 TC2    = 2.85701e-05)
+.MODEL RDBODY RES  ( TC1    = 0.003006 TC2    = 1.35887e-05)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 4 KP      = 1.7 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 7.063e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.535e-10 VJ      = 1.82 M       = 1.26 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.39e-12 RS      = 0 N       = 1.076 TT      = 1.2e-07 CJO     = 1.398e-10 VJ      = 1.027 M       = 0.61 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 549.1 IBV     = 0.00025)
+.ENDS
+.subckt mtp1n100e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 6.91
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.1409
+RDBODY     8  30 RDBODY  0.01
+RGATE      21   2 10
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 7.8e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 4.87e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008254 TC2    = 2.277e-05)
+.MODEL RSOURCE RES  ( TC1    = 1.2e-15 TC2    = 6.668e-05)
+.MODEL RDBODY RES  ( TC1    = 0 TC2    = 0)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.897 KP      = 4.846 GAMMA   = 2.877 PHI     = 0.6 LAMBDA  = 0.001111 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+13 NSS     = 0 NFS     = 5.843e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+06 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.029e-10 VJ      = 1.682 M       = 0.8285 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 8.603e-12 RS      = 0.03996 N       = 1.071 TT      = 1.5e-07 CJO     = 3.898e-10 VJ      = 1 M       = 0.5989 EG      = 1.11 XTI     = 2.222 KF      = 0 AF      = 1 FC      = 0.5 BV      = 1100 IBV     = 1e-05)
+.ENDS
+.subckt mtp3n100e 10 20 30
+LDRAIN  10  11  1e-09
+LGATE   20  21  1e-09
+LSOURCE 30  31  1e-09
+RDRAIN1    4  11 RDRAIN 3.4
+RDRAIN2    4   5 RDRAIN 0.01
+RSOURCE   31   6 RSOURCE 0.01508
+RDBODY     8  30 RDBODY  0.01
+RGATE      21   2 1
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2.8e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.188e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008115 TC2    = 1.948e-05)
+.MODEL RSOURCE RES  ( TC1    = 0 TC2    = 0)
+.MODEL RDBODY RES  ( TC1    = 0 TC2    = 0)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.8 KP      = 8 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.0009889 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.886e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+06 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.109e-09 VJ      = 1.55 M       = 0.9227 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 2.15e-10 RS      = 0.00743 N       = 1.23 TT      = 2.011e-07 CJO     = 5.809e-10 VJ      = 1.425 M       = 0.5887 EG      = 1.11 XTI     = 4.385 KF      = 0 AF      = 1 FC      = 0.5 BV      = 1100 IBV     = 0.00025)
+.ENDS
+.subckt mtp4n50e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 1.077
+RDRAIN2    4   5 RDRAIN 0.2692
+RSOURCE   31   6 RSOURCE 0.03
+RDBODY     8  30 RDBODY  0.02132
+RGATE      21   2 10
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 7e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008365 TC2    = 1.582e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.002385 TC2    = 3.04052e-05)
+.MODEL RDBODY RES  ( TC1    = 0.002158 TC2    = 3.1623e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.867 KP      = 6.624 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001834 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.712e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 6.282e-10 VJ      = 1.373 M       = 1.166 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 5.639e-12 RS      = 0 N       = 1.055 TT      = 2e-07 CJO     = 5.616e-10 VJ      = 1 M       = 0.6261 EG      = 1.11 XTI     = 3.5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 569.1 IBV     = 0.00025)
+.ENDS
+.subckt mtp4n80e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 2.028
+RDRAIN2    4   5 RDRAIN 0.1032
+RSOURCE   31   6 RSOURCE 0.002
+RDBODY     8  30 RDBODY  0.01566
+RGATE      21   2 10
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.211e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.007809 TC2    = 1.744e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.01 TC2    = 1e-05)
+.MODEL RDBODY RES  ( TC1    = -2.434e-05 TC2    = 0)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.599 KP      = 7.27 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.0002017 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.827e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+06 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.2e-09 VJ      = 0.9737 M       = 0.7721 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 4.691e-10 RS      = 1e-06 N       = 1.268 TT      = 2.5e-07 CJO     = 8.152e-10 VJ      = 0.9047 M       = 0.5618 EG      = 1.11 XTI     = 1.8 KF      = 0 AF      = 0 FC      = 0 BV      = 958.2 IBV     = 0.00025)
+.ENDS
+.subckt mtp5n40e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.819
+RDRAIN2    4   5 RDRAIN 0.0101
+RSOURCE   31   6 RSOURCE 0.035
+RDBODY     8  30 RDBODY  0.027
+RGATE      21   2 10
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.75e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 7.4e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008682 TC2    = 1.941e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.001719 TC2    = 0)
+.MODEL RDBODY RES  ( TC1    = 0.002108 TC2    = 1.46885e-05)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.8 KP      = 6.624 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.004396 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.695e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.5e-10 VJ      = 2 M       = 1.272 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 5.55e-12 RS      = 0 N       = 1.05 TT      = 3e-07 CJO     = 5.501e-10 VJ      = 1.037 M       = 0.6014 EG      = 1.11 XTI     = 4.5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 479.2 IBV     = 0.00025)
+.ENDS
+.subckt mtp6n60e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.8036
+RDRAIN2    4   5 RDRAIN 0.0084
+RSOURCE   31   6 RSOURCE 0.02018
+RDBODY     8  30 RDBODY  0.0135
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2.7e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.31e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008891 TC2    = 3.056e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.003198 TC2    = 2.60004e-05)
+.MODEL RDBODY RES  ( TC1    = 0.003945 TC2    = 9.54752e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.8 KP      = 13 GAMMA   = 2.6 PHI     = 0.6 LAMBDA  = 0.0019 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.59e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.129e-09 VJ      = 1.943 M       = 1.476 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.532e-11 RS      = 0 N       = 1.062 TT      = 2.5e-07 CJO     = 9.725e-10 VJ      = 1.127 M       = 0.6627 EG      = 1.11 XTI     = 5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 671 IBV     = 0.00025)
+.ENDS
+.subckt mtp8n50e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.594
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.025
+RDBODY     8  30 RDBODY  0.0131
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.29e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.009715 TC2    = 3.866e-05)
+.MODEL RSOURCE RES  ( TC1    = 0 TC2    = 0)
+.MODEL RDBODY RES  ( TC1    = 0.003858 TC2    = 5.974e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 4.1 KP      = 14 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001982 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 7.071e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.166e-09 VJ      = 1.093 M       = 0.9941 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.053e-11 RS      = 0 N       = 1.052 TT      = 2.5e-07 CJO     = 1.032e-09 VJ      = 1 M       = 0.6441 EG      = 1.11 XTI     = 4.9 KF      = 0 AF      = 1 FC      = 0.5 BV      = 569.1 IBV     = 0.00025)
+.ENDS
+.subckt mtp12n10e 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.25e-08
+LSOURCE 30  31  1.25e-08
+RDRAIN1    4  11 RDRAIN 0.042
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.05
+RDBODY     8  30 RDBODY  0.018
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 2e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 5.291e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01622 TC2    = 5.25711e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.0009106 TC2    = 7.93179e-07)
+.MODEL RDBODY RES  ( TC1    = 0.00131 TC2    = 7.71146e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.6 KP      = 5.4 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.004556 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.32e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 6.809e-10 VJ      = 0.6182 M       = 0.5417 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 2.939e-12 RS      = 0 N       = 1.038 TT      = 9e-08 CJO     = 6.73e-10 VJ      = 0.7382 M       = 0.4151 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 119.1 IBV     = 0.00025)
+.ENDS
+.subckt mtp12p06 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.1172
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.075
+RDBODY     8  30 RDBODY  0.1871
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 5.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 8e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.006926 TC2    = 4.28577e-06)
+.MODEL RSOURCE RES  ( TC1    = 0.0002168 TC2    = -5.28786e-06)
+.MODEL RDBODY RES  ( TC1    = -0.01614 TC2    = 0.000131694)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -4.026 KP      = 5 GAMMA   = 2 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 3e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 5.864e-10 VJ      = 1.012 M       = 0.4898 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.592e-12 RS      = 0 N       = 1.048 TT      = 1.6e-07 CJO     = 1.09e-09 VJ      = 0.7544 M       = 0.4074 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 97.91 IBV     = 0.00025)
+.ENDS
+.subckt mtp12p10 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.114511
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.1258
+RDBODY     8  30 RDBODY  0.2551
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 6.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 7.493e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.00836162 TC2    = 1.051e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.000866003 TC2    = -2.20678e-06)
+.MODEL RDBODY RES  ( TC1    = -0.008836 TC2    = 3.50183e-05)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -4.332 KP      = 11.2 GAMMA   = 1 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 5e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0.2 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 5.33575e-10 VJ      = 1.01196 M       = 0.496344 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.08414e-12 RS      = 0 N       = 1.04719 TT      = 2.1e-07 CJO     = 9.63002e-10 VJ      = 0.801209 M       = 0.410401 EG      = 1.11 XTI     = 5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 115.814 IBV     = 0.00025)
+.ENDS
+.subckt mtp15n06v 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.0392
+RDRAIN2    4   5 RDRAIN 0.01
+RSOURCE   31   6 RSOURCE 0.025
+RDBODY     8  30 RDBODY  0.0145
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.1e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 4.437e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01319 TC2    = 2.60424e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.006341 TC2    = 1.18977e-05)
+.MODEL RDBODY RES  ( TC1    = 0.001906 TC2    = 2.7351e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.24 KP      = 6.2 GAMMA   = 2.5 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 5.622e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.914e-10 VJ      = 0.1894 M       = 0.6107 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 5.312e-13 RS      = 0 N       = 1.037 TT      = 1e-07 CJO     = 5.148e-10 VJ      = 0.7883 M       = 0.4478 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 75.49 IBV     = 0.00025)
+.ENDS
+.subckt mtp23p06 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.03979
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.03038
+RDBODY     8  30 RDBODY  0.1
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 2e-08
+RGDMAX      2   3 1e+08
+CGS         2   6 1.2e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008796 TC2    = 1.09967e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.001207 TC2    = -1.89287e-06)
+.MODEL RDBODY RES  ( TC1    = -0.004894 TC2    = 1.46738e-05)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -3.473 KP      = 11 GAMMA   = 1.5 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.486e-09 VJ      = 0.7926 M       = 0.463 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.219e-12 RS      = 0 N       = 1.048 TT      = 5e-07 CJO     = 1.604e-09 VJ      = 0.8556 M       = 0.4235 EG      = 1.11 XTI     = 5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 83.82 IBV     = 0.00025)
+.ENDS
+.subckt mtp30n06el 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.0058
+RDRAIN2    4   5 RDRAIN 0.000644
+RSOURCE   31   6 RSOURCE 0.018
+RDBODY     8  30 RDBODY  0.014
+RGATE      21   2 1
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 5.75e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.4e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01602 TC2    = 4.67232e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.001129 TC2    = 5.06284e-06)
+.MODEL RDBODY RES  ( TC1    = 0.0009872 TC2    = 1.41639e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 2 KP      = 55 GAMMA   = 2 PHI     = 0.7 LAMBDA  = 0.003248 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+16 NSS     = 0 NFS     = 3.596e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.299e-09 VJ      = 0.1918 M       = 0.5601 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 7.26e-12 RS      = 0 N       = 1.027 TT      = 6e-08 CJO     = 1.832e-09 VJ      = 0.7933 M       = 0.4331 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 69.49 IBV     = 0.00025)
+.ENDS
+.subckt mtp33n10e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.00605
+RDRAIN2    4   5 RDRAIN 0.00605
+RSOURCE   31   6 RSOURCE 0.01783
+RDBODY     8  30 RDBODY  0.009113
+RGATE      21   2 10
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.615e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.011 TC2    = 3.916e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.00147 TC2    = 1.996e-05)
+.MODEL RDBODY RES  ( TC1    = 0.0015 TC2    = -2.02e-07)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.8 KP      = 12.5 GAMMA   = 2 PHI     = 0.6 LAMBDA  = 0.001487 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.693e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+06 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.392e-09 VJ      = 0.3217 M       = 0.5976 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.9 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.383e-12 RS      = 0 N       = 0.9834 TT      = 1.1e-07 CJO     = 2.251e-09 VJ      = 0.7494 M       = 0.4304 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 0 FC      = 0 BV      = 115 IBV     = 0.00025)
+.ENDS
+.subckt mtp50n06v 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.006654
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.01
+RDBODY     8  30 RDBODY  0.007789
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.572e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01783 TC2    = 6.93846e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.002114 TC2    = 3.96589e-06)
+.MODEL RDBODY RES  ( TC1    = 0.001247 TC2    = 1.40021e-07)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.3 KP      = 32 GAMMA   = 2 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 5.368e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.136e-09 VJ      = 0.1956 M       = 0.6081 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.743e-12 RS      = 0 N       = 1.026 TT      = 1.4e-07 CJO     = 1.721e-09 VJ      = 0.7954 M       = 0.4553 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 73.09 IBV     = 0.00025)
+.ENDS
+.subckt mtp50p03hdl 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.006897
+RDRAIN2    4   5 RDRAIN 0.003
+RSOURCE   31   6 RSOURCE 0.008
+RDBODY     8  30 RDBODY  0.2
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 1.4e-08
+RGDMAX      2   3 1e+08
+CGS         2   6 3e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.001128 TC2    = 1.44748e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.0006504 TC2    = 0)
+.MODEL RDBODY RES  ( TC1    = -0.00252 TC2    = -3.07357e-05)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -2.09 KP      = 145.7 GAMMA   = 0.5 PHI     = 0.6 LAMBDA  = 0.01419 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 2.625e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-12 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.822e-09 VJ      = 0.158 M       = 0.4489 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 7.461e-12 RS      = 0 N       = 1.026 TT      = 1e-07 CJO     = 4.658e-09 VJ      = 0.7738 M       = 0.4356 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 35.94 IBV     = 0.00025)
+.ENDS
+.subckt MTP60N06HD 10 20 30
+LDRAIN  10  11  3.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.0025
+RDRAIN2    4   5 RDRAIN 0.0025
+RSOURCE   31   6 RSOURCE 0.003213
+RDBODY     8  30 RDBODY  0.0038
+RGATE      21   2 3
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4.2e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 2.144e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01359 TC2    = 3.48999e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.006082 TC2    = -1.45959e-05)
+.MODEL RDBODY RES  ( TC1    = 0.002835 TC2    = 1.25521e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.683 KP      = 44.01 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.01607 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 5e+16 NSS     = 0 NFS     = 8.64e+10 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+08 NEFF    = 10 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 1e-05 KAPPA   = 0.1)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.818e-09 VJ      = 1.043 M       = 0.7431 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 6.547e-12 RS      = 0 N       = 1.026 TT      = 6e-08 CJO     = 2.852e-09 VJ      = 0.9726 M       = 0.4889 EG      = 1.11 XTI     = 4.05 KF      = 0 AF      = 0 FC      = 0 BV      = 73 IBV     = 0.00025)
+.ENDS
+.subckt mtp75n06hd 10 20 30
+LDRAIN  10  11  1e-09
+LGATE   20  21  1e-09
+LSOURCE 30  31  1e-09
+RDRAIN1    4  11 RDRAIN 0.004151
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.00025
+RDBODY     8  30 RDBODY  0.0027
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 7.2e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 2.681e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.005947 TC2    = 1.45794e-05)
+.MODEL RSOURCE RES  ( TC1    = 0 TC2    = 0)
+.MODEL RDBODY RES  ( TC1    = 0.003698 TC2    = -5.58163e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.9 KP      = 62 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.73e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 2200 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.6e-09 VJ      = 1.654 M       = 0.9497 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 6.617e-12 RS      = 0 N       = 1.012 TT      = 2e-08 CJO     = 4.04e-09 VJ      = 0.9172 M       = 0.5113 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 68.29 IBV     = 0.00025)
+.ENDS
+.subckt mtw6n100e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 1.27
+RDRAIN2    4   5 RDRAIN 0.0676
+RSOURCE   31   6 RSOURCE 0.01
+RDBODY     8  30 RDBODY  0.01769
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 2.687e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008647 TC2    = 2.694e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.004065 TC2    = 9.91473e-05)
+.MODEL RDBODY RES  ( TC1    = 0.003514 TC2    = -5.003e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.7 KP      = 20 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.0003472 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.819e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.2e-09 VJ      = 0.9087 M       = 0.7868 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.512e-11 RS      = 0 N       = 1.061 TT      = 4.5e-07 CJO     = 1.755e-09 VJ      = 1.108 M       = 0.75 EG      = 1.11 XTI     = 3.5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 1100 IBV     = 0.00025)
+.ENDS
+.subckt mtw7n80e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.9716
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.01138
+RDBODY     8  30 RDBODY  0.01554
+RGATE      21   2 7
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 3.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 2.642e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.009478 TC2    = 2.757e-05)
+.MODEL RSOURCE RES  ( TC1    = 0.007887 TC2    = 0)
+.MODEL RDBODY RES  ( TC1    = 0.002749 TC2    = 2.947e-07)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.622 KP      = 15.55 GAMMA   = 3.185 PHI     = 0.6 LAMBDA  = 0.0005952 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.684e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+06 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.672e-09 VJ      = 1.234 M       = 1.443 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 2.046e-11 RS      = 0 N       = 1.045 TT      = 3.869e-07 CJO     = 1.976e-09 VJ      = 0.6107 M       = 0.6118 EG      = 1.11 XTI     = 2.486 KF      = 0 AF      = 1 FC      = 0.5 BV      = 880 IBV     = 0.00025)
+.ENDS
+.subckt mtw8n60e 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.3979
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.0102
+RDBODY     8  30 RDBODY  0.0123
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 3e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.009498 TC2    = 2.69597e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.004862 TC2    = 1.36085e-05)
+.MODEL RDBODY RES  ( TC1    = 0.004374 TC2    = 6.69401e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.5 KP      = 23.5 GAMMA   = 2.5 PHI     = 0.6 LAMBDA  = 0.004279 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.374e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.8e-09 VJ      = 0.975 M       = 1.23 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.012e-11 RS      = 0 N       = 1.049 TT      = 3.5e-07 CJO     = 2.034e-09 VJ      = 1.072 M       = 0.665 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 694.9 IBV     = 0.00025)
+.ENDS
+.subckt mtw14n50e 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.277675
+RDRAIN2    4   5 RDRAIN 1e-06
+RSOURCE   31   6 RSOURCE 0.007018
+RDBODY     8  30 RDBODY  0.012
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 2.95e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.00996674 TC2    = 3.28146e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.0100682 TC2    = 2.51753e-05)
+.MODEL RDBODY RES  ( TC1    = 0.003666 TC2    = 1.83381e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.7 KP      = 20 GAMMA   = 2.5 PHI     = 0.6 LAMBDA  = 0.001474 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.6e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.604e-09 VJ      = 0.4628 M       = 0.906 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.923e-11 RS      = 0 N       = 1.044 TT      = 3.6e-07 CJO     = 2.095e-09 VJ      = 1.12 M       = 0.6523 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 579 IBV     = 0.00025)
+.ENDS
+.subckt mtw15n25e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.1396
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.02374
+RDBODY     8  30 RDBODY  0.01913
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 1.599e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.00995 TC2    = 3.10535e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.001825 TC2    = 4.41927e-06)
+.MODEL RDBODY RES  ( TC1    = 0.002918 TC2    = 3.47249e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.924 KP      = 11.81 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.001 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 3.513e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 0 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.468e-09 VJ      = 1.739 M       = 1.074 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 4.045e-12 RS      = 0 N       = 1.017 TT      = 2.58e-07 CJO     = 1.326e-09 VJ      = 0.9518 M       = 0.5349 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 315 IBV     = 0.00025)
+.ENDS
+.subckt MTW20N50E 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.2456
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.01001
+RDBODY     8  30 RDBODY  0.008396
+RGATE      21   2 1
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 5.5e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 3.619e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.009412 TC2    = 0)
+.MODEL RSOURCE RES  ( TC1    = -0.00218 TC2    = 1.717e-05)
+.MODEL RDBODY RES  ( TC1    = 0.00342 TC2    = -2.02e-07)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.788 KP      = 30.42 GAMMA   = 2.5 PHI     = 0.6 LAMBDA  = 0.0001178 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 5e+17 NSS     = 0 NFS     = 6.121e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 1e+06 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.738e-09 VJ      = 0.5172 M       = 1.12 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.348e-11 RS      = 0 N       = 1.059 TT      = 5.5e-07 CJO     = 2.711e-09 VJ      = 1.039 M       = 0.6409 EG      = 1.11 XTI     = 2.479 KF      = 0 AF      = 0 FC      = 0 BV      = 580 IBV     = 0.00025)
+.ENDS
+.subckt mty10n100e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 1.194
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.01
+RDBODY     8  30 RDBODY  0.01569
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 4e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 3.6e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.008303 TC2    = 1.59209e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.002439 TC2    = 5.94884e-05)
+.MODEL RDBODY RES  ( TC1    = 0.003887 TC2    = 4.95851e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.85 KP      = 28 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.0002815 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.788e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.683e-09 VJ      = 0.2699 M       = 0.912 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 4.732e-11 RS      = 0 N       = 1.055 TT      = 5.5e-07 CJO     = 2.174e-09 VJ      = 1.12 M       = 0.7534 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 1100 IBV     = 0.00025)
+.ENDS
+.subckt mty100n10e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.004561
+RDRAIN2    4   5 RDRAIN 0.0005068
+RSOURCE   31   6 RSOURCE 0.002
+RDBODY     8  30 RDBODY  0.0039
+RGATE      21   2 1
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 3.3e-08
+RGDMAX      2   3 1e+08
+CGS         2   6 5.7e-09
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.01037 TC2    = 2.16839e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.006748 TC2    = -7.93179e-06)
+.MODEL RDBODY RES  ( TC1    = 0.002189 TC2    = 7.62672e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 3.55 KP      = 50 GAMMA   = 3 PHI     = 0.6 LAMBDA  = 0.004932 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.477e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 1.52e-08 VJ      = 1.259 M       = 0.75137 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 3.134e-11 RS      = 0 N       = 1.026 TT      = 1.5e-07 CJO     = 9.213e-09 VJ      = 0.8192 M       = 0.445 EG      = 1.11 XTI     = 4.5 KF      = 0 AF      = 1 FC      = 0.5 BV      = 109.8 IBV     = 0.00025)
+.ENDS
+.subckt mmdf2p01hd 10 20 30
+LDRAIN  10  11  5e-09
+LGATE   20  21  1.3e-08
+LSOURCE 30  31  1.3e-08
+RDRAIN1    4  11 RDRAIN 0.03228
+RDRAIN2    4   5 RDRAIN 0.04
+RSOURCE   31   6 RSOURCE 0.015
+RDBODY     8  30 RDBODY  0.1319
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 6.2e-10
+RGDMAX      2   3 1e+08
+CGS         2   6 3.028e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.001465 TC2    = -7.69112e-07)
+.MODEL RSOURCE RES  ( TC1    = -0.01133 TC2    = 3.04052e-05)
+.MODEL RDBODY RES  ( TC1    = 0 TC2    = 0)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -1.1 KP      = 8.51 GAMMA   = 0 PHI     = 0.6 LAMBDA  = 0.01 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 3e+15 NSS     = 0 NFS     = 1.8e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 10000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 7000 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.693e-09 VJ      = 0.28 M       = 0.7954 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 5.4e-11 RS      = 0.2 N       = 1.04 TT      = 5e-09 CJO     = 5.551e-10 VJ      = 0.6763 M       = 0.3647 EG      = 1.11 XTI     = 0 KF      = 0 AF      = 1 FC      = 0.5 BV      = 14.4 IBV     = 0.00025)
+.ENDS
+.subckt mmdf3n03hdr2 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.0466
+RDRAIN2    4   5 RDRAIN 0.001
+RSOURCE   31   6 RSOURCE 0.00484
+RDBODY     8  30 RDBODY  0.04522
+RGATE      21   2 5
+DBODY       8  11 DBODY
+DGD         3  11 DGD
+CGDMAX      2   3 1.7e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 4.187e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.005891 TC2    = -1.93927e-06)
+.MODEL RSOURCE RES  ( TC1    = -0.00951 TC2    = 7.82935e-05)
+.MODEL RDBODY RES  ( TC1    = 0.0009727 TC2    = 1.27168e-06)
+.MODEL MAIN NMOS  ( LEVEL   = 3 VTO     = 2.14 KP      = 15 GAMMA   = 1.5 PHI     = 0.6 LAMBDA  = 0.0025 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 3e+16 NSS     = 0 NFS     = 1e-12 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 1000 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 4.0707e-10 VJ      = 0.345704 M       = 0.587078 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 8.863e-13 RS      = 0 N       = 1.012 TT      = 2.8e-08 CJO     = 5.00126e-10 VJ      = 0.670493 M       = 0.402236 EG      = 1.11 XTI     = 2.7 KF      = 0 AF      = 1 FC      = 0.5 BV      = 47.91 IBV     = 0.00025)
+.ENDS
+.subckt mtd2955e 10 20 30
+LDRAIN  10  11  4.5e-09
+LGATE   20  21  7.5e-09
+LSOURCE 30  31  7.5e-09
+RDRAIN1    4  11 RDRAIN 0.1045
+RDRAIN2    4   5 RDRAIN 0.01
+RSOURCE   31   6 RSOURCE 0.095
+RDBODY     8  30 RDBODY  0.1269
+RGATE      21   2 5
+DBODY       11  8 DBODY
+DGD         11  3 DGD
+CGDMAX      2   3 3.3e-09
+RGDMAX      2   3 1e+08
+CGS         2   6 5.38e-10
+M1       5  2  6  6  MAIN
+.MODEL RDRAIN RES  ( TC1    = 0.00921634 TC2    = 1.12425e-05)
+.MODEL RSOURCE RES  ( TC1    = -0.000556269 TC2    = 1.04366e-06)
+.MODEL RDBODY RES  ( TC1    = -0.00884122 TC2    = 3.75025e-05)
+.MODEL MAIN PMOS  ( LEVEL   = 3 VTO     = -3.72 KP      = 6.3 GAMMA   = 1.5 PHI     = 0.6 LAMBDA  = 0 RD      = 0 RS      = 0 CBD     = 0 CBS     = 0 IS      = 1e-14 PB      = 0.8 CGSO    = 0 CGDO    = 0 CGBO    = 0 RSH     = 0 CJ      = 0 MJ      = 0.5 CJSW    = 0 MJSW    = 0.33 JS      = 1e-14 TOX     = 1e-07 NSUB    = 1e+15 NSS     = 0 NFS     = 6.326e+11 TPG     = 1 XJ      = 0 LD      = 0 UO      = 600 UCRIT   = 1000 UEXP    = 0 UTRA    = 0 VMAX    = 0 NEFF    = 1 KF      = 0 AF      = 1 FC      = 0.5 DELTA   = 0 THETA   = 0 ETA     = 0 KAPPA   = 0.2)
+.MODEL DGD D  ( IS      = 1e-15 RS      = 0 N       = 1000 TT      = 0 CJO     = 2.75581e-10 VJ      = 1.45842 M       = 0.657579 EG      = 1.11 XTI     = 3 KF      = 0 AF      = 1 FC      = 0.5 BV      = 10000 IBV     = 0.001)
+.MODEL DBODY D  ( IS      = 1.12093e-12 RS      = 0 N       = 1.05243 TT      = 1.2e-07 CJO     = 8.78927e-10 VJ      = 0.821526 M       = 0.421618 EG      = 1.11 XTI     = 4 KF      = 0 AF      = 1 FC      = 0.5 BV      = 74.2776 IBV     = 0.00025)
+.ENDS

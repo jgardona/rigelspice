@@ -1,0 +1,90 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5117_TRANS_LTSpice.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM25117
+*****************************************************************************
+* (C) Copyright 2015 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM25117
+* Date: 07JAN2015
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: AN-2103 LM5117
+* EVM Users Guide: SNVA466BMay 2011Revised April 2013
+* Datasheet: SNVS714E APRIL 2011REVISED MARCH 2013
+*
+* Model Version: Final 1.10
+* modified 08/17/2017 for LTspice by eetech00@yahoo.com
+* This model is made from a TI LM25117 model.
+****************************************************************************
+*
+* Updates:
+*
+* Final 1.10
+* Implemented the CM, VCCDIS and Hiccup current limit.
+*
+* Final 1.00
+* Release to Customer.
+*
+****************************************************************************
+* ----
+
+.SUBCKT LDCR IN OUT PARAMs:  L=1u DCR=0.01 IC=0
+L	IN 1  {L} IC={IC}
+RDCR	1 OUT {DCR}
+.ENDS LDCR
+.SUBCKT Cout 2 4 PARAMS: IC=0
+R1 2 3 6.666666666666666E-4
+C1 3 4 2.998754325259516E-4 IC={IC}
+R3 5 4 5
+R2 2 4 3334717.9913228094
+R4 3 26 148148.14814814818
+R6 3 7 148.14814814814815
+C5 7 1 8.996262975778547E-6 IC={IC}
+R7 3 10 14.814814814814817
+C6 10 1 8.996262975778547E-6 IC={IC}
+R8 3 13 1.4814814814814816
+C7 13 1 8.996262975778547E-6 IC={IC}
+C2 26 1 8.996262975778547E-6 IC={IC}
+R9 3 28 14814.814814814816
+C3 28 1 8.996262975778547E-6 IC={IC}
+R10 3 29 1481.4814814814815
+C4 29 1 8.996262975778547E-6 IC={IC}
+L8 1 5 15p
+R24 1 5 0.0020
+L12 5 4 1n
+.ENDS
+.SUBCKT Si7850DPM1 D G S
+V1 D 4
+V2 G 1
+V3 S 2
+M1 3 1 2 2 NMOS W=1611091u L=0.40u
+M2 2 1 2 4 PMOS W=1611091u L=0.62u
+R1 4 3 66E-4 TC=11.5E-3,5.5E-6
+CGS 1 2 520E-12
+DBD 2 4 DBD
+.MODEL NMOS NMOS (LEVEL = 3 TOX = 7E-8 RS = 88E-4 RD = 0 NSUB = 1.44E17 KP = 2.1E-5 UO = 650 VMAX = 0 XJ = 5E-7 KAPPA = 7E-1 ETA = 1E-4 TPG = 1 IS = 0 LD = 0 CGSO = 0 CGDO = 0 CGBO = 0 NFS = 0.8E12 DELTA = 0.1)
+.MODEL PMOS PMOS (LEVEL = 3 TOX = 7E-8 NSUB = 2E16 TPG = -1)
+.MODEL DBD D (CJO=500E-12 VJ=0.38 M=0.4 RS=0.1 FC=0.5 IS=1E-12 TT=4.8E-8 N=1 BV=60.5)
+.ENDS

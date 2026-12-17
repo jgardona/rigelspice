@@ -1,0 +1,169 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/other.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*-----------------------------------------------------------
+*»Ì¼Ìfq
+*-----------------------------------------------------------
+*@@Xg
+*
+*    vc2  ¤UügÖÇ·éÎ^¤UñHpÌQAub
+*    vc1  ¤UügÖÇ·éÎ^¤UñHpÌub
+*    dp0  _C|[Aei
+*    yag3  21MHz¢¢Á¸RfqªØAei
+*    vr0,vl0,vc0    d³§äÌó®fqiqAkAbj
+*    lq0  PwªÌRC     .ac  @p
+*    lq1  PwªÌRC     .tran  p
+*    6c4  RÉ@gm=5m moh Ê=10 Rp=20K
+*    xtal »U®q
+*    KFT82_43 KFT82_61 KFT50_43 KFT50_61 KFB801 KFB101 `üHgXQü
+*    KFB101-3  `üHgX@Rü
+*    ¼zIyAv@PQOdB@üÍïR 1G
+*
+*-----------------------------------------------------------
+*IyAv@PQOdB@üÍïR 1G
+*-----------------------------------------------------------
+*                + - out
+* ----
+
+.subckt   opamp  1 2 3   params:   adb = 120
+rin  1    2    1G
+eout 3    0    value = { v(1,2)*pwr(10,adb/20) }
+rout 3    0    1G
+.ends
+.subckt   opamp1 1 2 3  4  5  params:   adb = 120,     pi=3.14
+rin  1    2    1G
+eout 5 0 value={atan(pi*v(1,2)*pwr(10,adb/20)/v(3,4))*v(3,4)/pi-v(4)/2}
+rpow 3    4    1G
+.ends
+.subckt   dp0  1    2    params:   f =10Meg
+rd0  1    2    1Meg
+cs   1    10   { 1/(1250*6.28*f) }
+ls   10   2    { 1254/(6.28*f) }
+rs   10   2    22714
+.ends
+.subckt   vr0  1    2    4    5    params:   vs=1.0v   rs=1
+rin  1    2    1G
+rse  4    7    1n
+eout 7    6    value = { v(1,2)*v(3,0)/vs }
+fcop 0    3    vsen 1
+vsen 6    5    0
+rs0  3    0    { rs }
+.ends
+.subckt   vl0  1    2    4    5    params:   vs=1.0v   ls=1uH
+rin  1    2    1G
+rse  4    7    1n
+eout 7    6    value = { v(1,2)*v(3,0)/vs }
+fcop 0    3    vsen 1
+vsen 6    5    0
+ls0  3    0    { ls }
+.ends
+.subckt   vc0  1    2    4    5    params:   vs=1.0v   cs=1uF init=0
+rin  1    2    1G
+ecop 3    6    value = { v(1,2)*v(4,5)/vs }
+fout 4    5    vsen 1
+vsen 0    6    0
+cs0  3    0    { cs } ic={ init }
+.ends
+.subckt   lq1  t0   t1   params: h=2.53uH f0=10Meg q=80 f1=10Meg ic0=0mA
+l00  t0   10   { h }     ic={ ic0 }
+rd0  10   t1   { (6.2832*f0*h)/q*sqrt(f1/f0) }
+.ends
+.subckt   6C4  P    G    K
+g_gk g    k    table {v(g,k)} = (-1, 0) (0, 0.1m) (1, 1m) (2,3m)
+e_ef 1    0    table {v(g,k)+v(p,k)/10} = (0, 0) (1k, 1k)
+r_ef 1    0    100meg
+g_pk p    k    value = { 0.5m*pwr(v(1),1.5) }
+c_gk g    k    10p
+c_pg p    g    10p
+c_pk p    k    5p
+.ends
+.subckt Xtal t0 t1  params:   Fs=9.999Meg  Fd=1k Q=1000000 Cp=5.7pF
+cp0  t0   t1   { Cp }
+rs0  t1   10   { fs/(2*3.141516*Cp*Fd*Q*(Fd+2*Fs)) }
+cs0  10   20   { cp*fd*(fd+2*fs)/(fs*fs) }
+ls0  20   t0   { 1/(4*9.86960*cp*fd*(fd+2*fs)) }
+rlek t0   t1   100Meg
+.ends
+.subckt NFT82_43  ina   inb  outa outb     params:   T=5  N=1
+L00  ina  5    { 557nH * T*T*N }
+L01  inb  6    { 557nH * T*T*N }
+K00  L00  L01  0.999
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KFT82_43  ina   inb  outa outb     params:   T=5  N=1
+L00  ina  5    { 557nH * T*T*N }
+L01  inb  6    { 557nH * T*T*N }
+K00  L00  L01  0.99999
+T    5    6    outa outb z0=150    td={ (21*T-14)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KFT82_61  ina   inb  outa outb     params:   T=5  N=1
+L00  ina  5    { 80nH * T*T*N }
+L01  inb  6    { 80nH * T*T*N }
+K00  L00  L01  0.99999
+T    5    6    outa outb z0=150    td={ (21*T-14)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KFT50_43  ina   inb  outa outb     params:   T=5  N=1
+L00  ina  5    { 523nH * T*T*N }
+L01  inb  6    { 523nH * T*T*N }
+K00  L00  L01  0.99999
+T    5    6    outa outb z0=150    td={ (20*T-12)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KFT50_61  ina   inb  outa outb     params:   T=5  N=1
+L00  ina  5    { 68nH * T*T*N }
+L01  inb  6    { 68nH * T*T*N }
+K00  L00  L01  0.99999
+T    5    6    outa outb z0=150    td={ (20*T-12)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KFB801  ina   inb  outa outb params:   T=5     N=1
+L00  ina  5    { 1565nH * T*T*N }
+L01  inb  6    { 1565nH * T*T*N }
+K00  L00  L01  0.99999
+T    5    6    outa outb z0=150    td={ (20*T-12)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KFB101  ina   inb  outa outb params:   T=5     N=1
+L00  ina  5    { 609nH * T*T*N }
+L01  inb  6    { 609nH * T*T*N }
+K00  L00  L01  0.99999
+T    5    6    outa outb z0=150    td={ (9*T-3)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+C01  ina  inb  1pF
+C02  5    6    1pF
+.ends
+.subckt KDT  ina   inb  outa outb     params:   H=30mH M=0.999
+L00  ina  5    { H }
+L01  inb  6    { H }
+K00  L00  L01  { M }
+L10  5    outa 1uH
+L11  6    outb 1uH
+C01  ina  inb  10pF
+C02  5    6    10pF
+.ends

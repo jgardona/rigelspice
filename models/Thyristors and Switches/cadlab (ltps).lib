@@ -1,0 +1,231 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/cadlab.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+          ****************************************************
+          * CAD-LAB PSpice Library collection - VER. 03.2000 *
+          ****************************************************
+*----------------------------------------------------------------------------
+                                  **********
+                                  * DIODES *
+                                  **********
+*
+* A list from school's catalog *
+********************************
+* LEGEND:
+*          (+) A PSpice library available
+*          (-) A PSpice library not available
+*
+* (+) 1N914     Diode (silicon)
+* (-) 1N34      Diode (germanium)
+* (+) 1N4002    1 Amp rectifier diode (1N4001/2/3/4/5/6/7/8)
+*
+** ZENER DIODES   1 W
+*
+* (+) 1N5226  3.3 Volt «W CASE DO-35 (& 1N4728 1W CASE DO-41) ZENER DIODE
+* (+) 1N5227# 3.6 Volt «W CASE DO-35 (& 1N4729 1W CASE DO-41) ZENER DIODE
+* (+) 1N5228  3.9 Volt «W CASE DO-35 (& 1N4730 1W CASE DO-41) ZENER DIODE
+* (+) 1N5229# 4.3 Volt «W CASE DO-35 (& 1N4731 1W CASE DO-41) ZENER DIODE
+* (+) 1N5230  4.7 Volt «W CASE DO-35 (& 1N4732 1W CASE DO-41) ZENER DIODE
+* (+) 1N5231# 5.1 Volt «W CASE DO-35 (& 1N4733 1W CASE DO-41) ZENER DIODE
+* (+) 1N5232  5.6 Volt «W CASE DO-35 (& 1N4734 1W CASE DO-41) ZENER DIODE
+* (+) 1N5233#   6 Volt «W CASE DO-35
+* (+) 1N5234# 6.2 Volt «W CASE DO-35 (& 1N4735 1W CASE DO-41) ZENER DIODE
+* (+) 1N5235  6.8 Volt «W CASE DO-35 (& 1N4736 1W CASE DO-41) ZENER DIODE
+* (+) 1N5236# 7.5 Volt «W CASE DO-35 (& 1N4737 1W CASE DO-41) ZENER DIODE
+* (+) 1N5237  8.2 Volt «W CASE DO-35 (& 1N4738 1W CASE DO-41) ZENER DIODE
+* (+) 1N5238# 8.7 Volt «W CASE DO-35
+* (+) 1N5239# 9.1 Volt «W CASE DO-35 (& 1N4739 1W CASE DO-41) ZENER DIODE
+* (+) 1N5240   10 Volt «W CASE DO-35 (& 1N4740 1W CASE DO-41) ZENER DIODE
+* (+) 1N5241#  11 Volt «W CASE DO-35 (& 1N4741 1W CASE DO-41) ZENER DIODE
+* (+) 1N5242   12 Volt «W CASE DO-35 (& 1N4742 1W CASE DO-41) ZENER DIODE
+* (+) 1N5243#  13 Volt «W CASE DO-35 (& 1N4743 1W CASE DO-41) ZENER DIODE
+* (+) 1N5244#  14 Volt «W CASE DO-35
+* (+) 1N5245   15 Volt «W CASE DO-35 (& 1N4744 1W CASE DO-41) ZENER DIODE
+* (+) 1N5246#  16 Volt «W CASE DO-35 (& 1N4745 1W CASE DO-41) ZENER DIODE
+* (+) 1N5247#  17 Volt «W CASE DO-35
+* (+) 1N5248   18 Volt «W CASE DO-35 (& 1N4746 1W CASE DO-41) ZENER DIODE
+* (+) 1N5249#  19 Volt «W CASE DO-35
+* (+) 1N5250#  20 Volt «W CASE DO-35 (& 1N4747 1W CASE DO-41) ZENER DIODE
+* (+) 1N5251#  22 Volt «W CASE DO-35 (& 1N4748 1W CASE DO-41) ZENER DIODE
+* (+) 1N5252#  24 Volt «W CASE DO-35 (& 1N4749 1W CASE DO-41) ZENER DIODE
+* (+) 1N5253#  25 Volt «W CASE DO-35
+* (+) 1N5254#  27 Volt «W CASE DO-35 (& 1N4750 1W CASE DO-41) ZENER DIODE
+**---------------------------------------------------------------------
+** ZENER DIODES   0.5 W
+*(+) 1N746     3.3 V  0.5W  CASE DO-35
+*(+) 1N747     3.6 V  0.5W  CASE DO-35
+*(+) 1N748     3.9 V  0.5W  CASE DO-35
+*(+) 1N749     4.3 V  0.5W  CASE DO-35
+*(+) 1N750     4.7 V  0.5W  CASE DO-35
+*(+) 1N751     5.1 V  0.5W  CASE DO-35
+*(+) 1N752     5.6 V  0.5W  CASE DO-35
+*(+) 1N753     6.2 V  0.5W  CASE DO-35
+*(+) 1N754     6.8 V  0.5W  CASE DO-35
+*(+) 1N755     7.5 V  0.5W  CASE DO-35
+*(+) 1N756     8.2 V  0.5W  CASE DO-35
+*(+) 1N757     9.1 V  0.5W  CASE DO-35
+*(+) 1N758    10.0 V  0.5W  CASE DO-35
+*(+) 1N759    12.0 V  0.5W  CASE DO-35
+*(+) 1N757A    6.8 V  0.5W  CASE DO-35
+*(+) 1N758A    7.5 V  0.5W  CASE DO-35
+*(+) 1N759A    8.2 V  0.5W  CASE DO-35
+*(+) 1N760A    9.1 V  0.5W  CASE DO-35
+*(+) 1N761A    10  V  0.5W  CASE DO-35
+*(+) 1N762A    11  V  0.5W  CASE DO-35
+*(+) 1N763A    12  V  0.5W  CASE DO-35
+*(+) 1N764A    13  V  0.5W  CASE DO-35
+*(+) 1N765A    15  V  0.5W  CASE DO-35
+*(+) 1N966A    16  V  0.5W  CASE DO-35
+*(+) 1N767A    18  V  0.5W  CASE DO-35
+*(+) 1N9687A   20  V  0.5W  CASE DO-35
+*(+) 1N969A    22  V  0.5W  CASE DO-35
+*(+) 1N970A    24  V  0.5W  CASE DO-35
+*(+) 1N971A    27  V  0.5W  CASE DO-35
+*
+* general purpose diodes *
+**************************
+**---------------------------------------------------------------------------
+* ----
+
+.subckt Scr anode gate cathode PARAMS: Vdrm=400v     Vrrm=400v     Idrm=10u Ih=6ma        dVdt=5e7 Igt=5ma       Vgt=0.7v Vtm=1.7v      Itm=24 Ton=1u        Toff=15u
+Scr      anode   anode0  control 0       Vswitch
+Dak1     anode0  anode2  Dakfwd  OFF
+Dka      cathode anode0  Dkarev  OFF
+VIak     anode2  cathode
+Emon     dvdt0   0       TABLE {v(anode,cathode)} (0 0) (2000 2000)
+CdVdt    dvdt0   dvdt1   100pfd
+Rdlay    dvdt1   dvdt2   1k
+VdVdt    dvdt2   cathode DC 0.0
+EdVdt    condvdt 0       TABLE {i(vdVdt)-100p*dVdt}  (0 0 ) (.1m 10)
+RdVdt    condvdt 0       1meg
+Rseries  gate    gate1   {(Vgt-0.65)/Igt}
+Rshunt   gate1   gate2   {0.65/Igt}
+Dgkf     gate1   gate2   Dgk
+VIgf     gate2   cathode
+Egate1   gate4   0       TABLE {i(Vigf)-0.95*Igt} (0 0) (1m 10)
+Rgate1   gate4   0       1meg
+Egon1    congate 0       TABLE {v(gate4)*v(anode,cathode)} (0 0) (10 10)
+Rgon1    congate 0       1meg
+EItot    Itot    0       TABLE {i(VIak)+5E-5*i(VIgf)/Igt} (0 0) (2000 2000)
+RItot    Itot    0       1meg
+Eprod    prod    0       TABLE {v(anode,cathode)*v(Itot)} (0 0) (1 1)
+Rprod    prod    0       1meg
+Elin     conmain 0       TABLE {10*(v(prod) - (Vtm*Ih))/(Vtm*Ih)} (0 0) (2 10)
+Rlin     conmain 0       1meg
+Eonoff   contot  0       TABLE {v(congate)+v(conmain)+v(condvdt)} (0 0) (10 10)
+Rton    contot  dlay1   825
+Dton    dlay1   control Delay
+Rtoff   contot  dlay2   {290*Toff/Ton}
+Dtoff   control dlay2   Delay
+Cton    control 0       {Ton/454}
+Dbreak  anode   break1  Dbreak
+Dbreak2 cathode break1  Dseries
+.MODEL Vswitch vswitch (Ron = {(Vtm-0.7)/Itm}, Roff = {Vdrm*Vdrm/(Vtm*Ih)}, Von = 5.0,             Voff = 1.5)
+.MODEL  Dgk     D       (Is=1E-16 Cjo=50pf Rs=5)
+.MODEL  Dseries D       (Is=1E-14)
+.MODEL  Delay   D       (Is=1E-12 Cjo=5pf  Rs=0.01)
+.MODEL  Dkarev  D       (Is=1E-10 Cjo=5pf  Rs=0.01)
+.MODEL  Dakfwd  D       (Is=4E-11 Cjo=5pf)
+.MODEL  Dbreak  D       (Ibv=1E-7 Bv={1.1*Vrrm} Cjo=5pf Rs=0.5)
+Rfloat  gate    cathode 1e10
+.ends
+.subckt 2N4444		anode gate cathode
+X1 anode gate cathode Scr params: Vdrm=600v  Vrrm=600v    Ih=6ma       Vtm=1.0v     Itm=5 dVdt=5e7   Igt=7ma      Vgt=0.75v    Ton=1u       Toff=15u Idrm=10u
+.ends
+.subckt 2N6398          anode gate cathode
+X1 anode gate cathode Scr params: Vdrm=600v  Vrrm=600v    Ih=6ma       Vtm=1.7v     Itm=24 dVdt=5e7   Igt=5ma      Vgt=0.7v     Ton=1u       Toff=15u Idrm=10u
+.ends
+.subckt 2N6399          anode gate cathode
+X1 anode gate cathode Scr params: Vdrm=800v  Vrrm=800v    Ih=6ma       Vtm=1.7v     Itm=24 dVdt=5e7   Igt=5ma      Vgt=0.7v     Ton=1u       Toff=15u Idrm=10u
+.ends
+.subckt 2N6404          anode gate cathode
+X1 anode gate cathode Scr params: Vdrm=600v  Vrrm=600v    Ih=6ma       Vtm=1.7v     Itm=32 dVdt=50e6  Igt=5ma      Vgt=.7v      Ton=1u       Toff=15u Idrm=10u
+.ends
+.subckt 2N6405		anode gate cathode
+X1 anode gate cathode Scr params: Vdrm=800v  Vrrm=800v    Ih=6ma       Vtm=1.7v     Itm=32 dVdt=50e6  Igt=5ma      Vgt=.7v      Ton=1u       Toff=15u Idrm=10u
+.ends
+.subckt Triac MT2 gate MT1 params: Vdrm=400v     Idrm=10u Ih=6ma        dVdt=50e6 Igt=20ma      Vgt=0.9v Vtm=1.3v      Itm=17 Ton=1.5u
+Striac   MT2     MT20    cntrol   0       Vswitch
+Dak1     MT20    MT22    Dak      OFF
+VIak     MT22    MT1
+Striacr  MT2     MT23    cntrolr  0       Vswitch
+Dka1     MT21    MT23    Dak      OFF
+VIka     MT1     MT21
+Emon     dvdt0   0       TABLE {ABS(V(MT2,MT1))} (0 0) (2000 2000)
+CdVdt    dvdt0   dvdt1   100pfd
+Rdlay    dvdt1   dvdt2   1k
+VdVdt    dvdt2   MT1     DC 0.0
+EdVdt    condvdt 0       TABLE {i(vdVdt)-100p*dVdt}  (0 0 ) (.1m 10)
+RdVdt    condvdt 0       1meg
+Rseries  gate    gate1   {(Vgt-0.65)/Igt}
+Rshunt   gate1   gate2   {0.65/Igt}
+Dgkf     gate1   gate2   Dgk
+Dgkr     gate2   gate1   Dgk
+VIgf     gate2   MT1     DC 0.0
+Egate    congate 0       TABLE {(ABS(i(VIgf))-0.95*Igt)} (0 0) (1m 10)
+Rgate    congate 0       1meg
+Emain1   main1   0       TABLE {i(VIak)-Ih+5e-3*i(VIgf)/Igt} (0 0) (.1m 1)
+Rmain1   main1   0       1meg
+Emain2   main2   0       TABLE {v(MT2,MT1)-(Ih*Vtm/Itm)} (0 0) (.1m 1)
+Rmain2   main2   0       1meg
+Emain3   cnhold  0       TABLE {v(main1,0)*v(main2,0)} (0 0 (1 10)
+Rmain3   cnhold  0       1meg
+Emain1r  main1r   0       TABLE {i(VIka)-Ih-5e-3*i(VIgf)/Igt} (0 0) (.1m 1)
+Rmain1r  main1r   0       1meg
+Emain2r  main2r   0       TABLE {v(MT1,MT2)-(Ih*Vtm/Itm)} (0 0) (.1m 1)
+Rmain2r  main2r   0       1meg
+Emain3r  cnholdr  0       TABLE {v(main1r,0)*v(main2r,0)} (0 0 (1 10)
+Rmain3r  cnholdr  0       1meg
+Emain4   main4    0       table {(1.0-ABS(i(VIgf))/Igt)} (0 0) (1 1)
+Rmain4   main4    0       1meg
+Emain5   cnmain   0       table {v(mt2,mt1)-1.05*Vdrm*v(main4)} (0 0) (1 10)
+Rmain5   cnmain   0       1meg
+Emain5r  cnmainr  0       table {v(mt1,mt2)-1.05*Vdrm*v(main4)} (0 0) (1 10)
+Rmain5r  cnmainr  0       1meg
+Eonoff   contot  0       TABLE {v(cnmain)+v(congate)+v(cnhold)+v(condvdt)} (0 0) (10 10)
+Rton     contot  dlay1   825
+Dton     dlay1   cntrol  Delay
+Rtoff    contot  dlay2   {2.9E-3/Ton}
+Dtoff    cntrol  dlay2   Delay
+Cton     cntrol  0       {Ton/454}
+Eonoffr  contotr 0       TABLE {v(cnmainr)+v(congate)+v(cnholdr)+v(condvdt)} (0 0) (10 10)
+Rtonr    contotr dlayr1   825
+Dtonr    dlayr1  cntrolr  Delay
+Rtoffr   contotr dlayr2   {2.9E-3/Ton}
+Dtoffr   cntrolr dlayr2   Delay
+Ctonr    cntrolr 0        {Ton/454}
+.MODEL Vswitch vswitch (Ron = {(Vtm-0.7)/Itm}, Roff = {1.75E-3*Vdrm/Idrm}, Von = 5.0,             Voff = 1.5)
+.MODEL  Dgk     D         (Is=1E-16 Cjo=50pf Rs=5)
+.MODEL  Delay   D         (Is=1E-12 Cjo=5pf  Rs=0.01)
+.MODEL  Dak     D         (Is=4E-11 Cjo=5pf)
+Rfloat  gate    MT1 1e10
+.ends
+.subckt 2N6344          MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=600v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=12ma   Vgt=0.9v     Vtm=1.3v     Itm=11
+.ends
+.subckt 2N6344A		MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=600v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=6ma    Vgt=0.9v     Vtm=1.3v     Itm=17
+.ends
+.subckt 2N6345		MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=800v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=12ma   Vgt=0.9v     Vtm=1.3v     Itm=11
+.ends
+.subckt 2N6345A		MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=800v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=6ma    Vgt=0.9v     Vtm=1.3v     Itm=17
+.ends
+.subckt 2N6348		MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=600v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=12ma   Vgt=0.9v     Vtm=1.3v     Itm=11
+.ends
+.subckt 2N6348A		MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=600v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=6ma    Vgt=0.9v     Vtm=1.3v     Itm=17
+.ends
+.subckt 2N6349          MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=800v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=12ma   Vgt=0.9v     Vtm=1.3v     Itm=11
+.ends
+.subckt 2N6349A         MT2 gate MT1
+X1 MT2 gate MT1 Triac params: Vdrm=800v  Idrm=10u     Ih=6ma       dVdt=1000e6 Ton=1.5u Igt=6ma    Vgt=0.9v     Vtm=1.3v     Itm=17
+.ends

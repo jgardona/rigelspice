@@ -1,0 +1,14 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/IGBT_ST.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* MODELLING FOR stgd7nb60k
+* ----
+
+.MODEL DI D IS    = 0.01E-12 RS    = 0
+.MODEL DO D IS    = 0.01E-12 CJO   = 50E-12 VJ    = 0.75 M     = 0.35
+.MODEL DG D IS    = 0.01E-12 BV    = 665 VJ    = 0.75 M     = 0.35

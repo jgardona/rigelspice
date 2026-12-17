@@ -1,0 +1,766 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/vishay.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT SI4412N_SI  4 1 2
+M1 3 1 2 2 NMOS W=1755000u L=.5u
+R1 4 3 RTEMP 135e-4
+CGS  1 2 550PF
+CGD  1 6 550PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 45.5e-4          RD     = 0               NSUB   = 1.85E17 kp     = 1.5e-5         UO     = 400 VMAX   = 0               XJ     = 5E-7            KAPPA  = 0.25 ETA    = 3.0E-4      TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .1E12            DELTA  = 0.1)
+.MODEL DMIN D (CJO=530E-12     VJ=.15      M=0.5 FC=0.5 IS=1E-20 )
+.MODEL DMAX D (CJO=650E-12     VJ=.60      M=0.45 FC=0.5 is=1e-22 )
+.MODEL DBODY D (CJO=950E-12     VJ=.8      M=0.36 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=7E-3   TC2=12E-6)
+.ENDS
+.SUBCKT si4431P_SI      4    1    2
+M1    3   1  2  2  PMOS W=1673620u  L=.5u
+R1     4   3 RTEMP 10e-3
+CGS  1   2    630PF
+CGD 1   6    650PF
+DMIN    4    6   DMIN
+DMAX  1    6   DMAX
+DBODY 4 2 DBODY
+.MODEL  PMOS       PMOS (LEVEL  = 3		TOX    = 5E-8 RS     = 11E-3		RD     = 0		NSUB   = 7.2E16 UO     = 200		THETA  = .5E-3		KP     = .065E-4 VMAX   = 0		XJ     = 5E-7		KAPPA  = 1.5E-2 ETA    = 1E-3		TPG    = -1                        NFS    = 1.25E12 IS     = 0		LD     = 0		DELTA  = 0.1 CGSO   = 0		CGDO   = 0		CGBO   = 0 )
+.MODEL DMIN     D (CJO=660E-12	VJ=.25	M=0.4	FC=0.5 )
+.MODEL DMAX   D (CJO=1080E-12	VJ=.75	M=0.4	FC=0.5	IS=.5E-15)
+.MODEL DBODY D (CJO=1000E-12	VJ=.35	M=0.335	FC=0.5 IS=5E-10	     TT=6.0E-8	N=1	BV=40)
+.MODEL RTEMP  RES (TC1=10E-3	TC2=2.5E-5)
+.ENDS
+.SUBCKT si4435p_SI  4 1 2
+M1 3 1 2 2 PMOS W=3347240u L=.5u
+R1 4 3 RTEMP 6E-3
+CGS  1 2 1338PF
+CGD  1 6 1300PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  pmos       pmos (LEVEL  = 3		TOX    = 5E-8 RS     = 5e-3		RD     = 0		NSUB   = 7.2E16 uo     = 200		theta  = .5e-3		kp     = .06e-4 VMAX   = 0		XJ     = 5E-7		KAPPA  = 1.5e-2 ETA    = 1E-3		TPG    = -1 IS     = 0		LD     = 0 CGSO   = 0		CGDO   = 0		CGBO   = 0 NFS    = 1.25E12	DELTA  = 0.1)
+.MODEL DMIN D (CJO=1880E-12	VJ=.25	M=0.52	FC=0.5 )
+.MODEL DMAX D (CJO=1080E-12	VJ=.75	M=0.4	FC=0.5	is=.5e-24)
+.MODEL DBODY D(CJO=2000E-12	VJ=.35	M=0.335	FC=0.5 is=5e-10	TT=2.5E-8	N=1	BV=30)
+.MODEL RTEMP RES (TC1=10E-3	TC2=1e-5)
+.ENDS
+.SUBCKT SI6426N_SI 4 1 2
+M1 3 1 2 2 NMOS W=832624U L=.5U
+R1 4 3 RTEMP 18E-3
+CGS  1 2 905PF
+CGD  1 6 2950PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  NMOS       NMOS (	LEVEL  = 3	TOX		= 1.75E-8 RS	= 5E-4			RD	= 0		LD	= 0 NSUB	= 3.365E17 UO	= 800			VMAX	= 2E6		ETA	= 3.0E-4 XJ	= 5E-7			KAPPA	= 0.55		CGBO	= 0 TPG	= 1		DELTA	= 0.1 CGSO	= 0			CGDO	= 0		IS	= 0 NFS	= .8E12			KP	= 0.603E-4	)
+.MODEL DMIN D (CJO=2600E-12	VJ=.06	M=0.55	FC=0.5	IS=1E-20 )
+.MODEL DMAX D (CJO=2400E-12	VJ=.60	M=0.5	FC=0.5	is=1e-16 )
+.MODEL DBODY D (CJO=1200E-12	VJ=.1	M=0.26	FC=0.5	IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=3.6E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6433p_SI 4 1 2
+M1 3 1 2 2 PMOS W=901600U L=.5U
+R1 4 3 RTEMP .018
+CGD  1 6 1450PF
+CGS  1 2 170PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.model pmos  pmos  (LEVEL=3   TOX    =1.75e-8 RS     = .0055           RD     = 0               nsub   = 1e16 ld     = 0               uo     = 200 vto    = -1.495           eta    = 7.1e-4 kp     = 1.09e-5          is     = 0               kappa  =1e-3 theta  = 0               nfs    = 1e12            tpg    = -1.0 vmax   = 4.3e5           xj     = 5e-7 )
+.MODEL DMIN D (            CJO=3100E-12      VJ=0.10    M=0.51 FC=0.5 IS = 12e-12)
+.MODEL DMAX D (            CJO=3000E-12     VJ=0.1      M=0.45 FC=0.5 IS = .8e-20)
+.MODEL DBODY D (            CJO=1200E-12      VJ=0.2    M=0.3 FC=0.5     BV=15     IS=1E-10    TT=1.4E-7    N=1   )
+.MODEL RTEMP RES (TC1=3.0E-3     TC2=1E-6  )
+.ENDS
+.SUBCKT SI6434N_SI 4 1 2
+M1 3   1   2    2 NMOS W=1755000u L=.5u
+R1       4   3 RTEMP 135e-4
+CGS    1   2    550PF
+CGD    1   6    550PF
+DMIN   6    4  DMIN
+DMAX   6   1   DMAX
+DBODY   2   4  DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 45.5e-4          RD      = 0                       NSUB   = 1.85E17 kp     = 1.5e-5             UO      = 400 VMAX   = 0               XJ       = 5E-7                 KAPPA  = 0.25 ETA    = 3.0E-4                                                    TPG    = 1 IS     = 0                       LD     = 0 CGSO   = 0               CGDO   = 0                      CGBO   = 0 NFS    = .1E12                DELTA  = 0.1)
+.MODEL DMIN D (CJO=530E-12     VJ=.15      M=0.5 FC=0.5 IS=1E-20 )
+.MODEL DMAX D (CJO=650E-12     VJ=.60      M=0.45 FC=0.5 is=1e-22 )
+.MODEL DBODY D (CJO=950E-12     VJ=.8      M=0.36 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP  RES (TC1=7E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6436N_SI 4 1 2
+M1 3 1 2 2 NMOS W=492336u L=.5u
+R1 4 3 RTEMP 11e-3
+CGS  1 2 110PF
+CGD  1 6 1200PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3		TOX    = 3E-8 RS     = 5.1E-3	RD     = 0		NSUB   = 4.95E17 UO     = 300		NFS    = 3E10		DELTA  = 0.1 VMAX   = 0		XJ     = 5E-7		KAPPA  = 15E-3 ETA    = 5E-3		THETA  = 35E-2		TPG    = 1 IS     = 0		LD     = 0 CGSO   = 0		CGDO   = 0		CGBO   = 0)
+.MODEL DMIN D (CJO=680E-12     VJ=.5      M=0.71 FC=0.5 )
+.MODEL DMAX D (CJO=440E-12    VJ=.5      M=0.85 FC=0.5 is=1e-25 )
+.MODEL DBODY D (CJO=890E-12    VJ=.5      M=0.33 FC=0.5 is=1e-10 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=15E-3   TC2=15e-6)
+.ENDS
+.SUBCKT SI6447p_SI 4 1 2
+M1 3 1 2 2 pMOS W=492336u L=.5u
+R1 4 3 RTEMP 28e-3
+CGS  1 2 146PF
+CGD  1 6 950PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  pmos       pmos (  LEVEL  = 3               TOX    = 3E-8 RS     = 22e-3           RD     = 0               NSUB   = 1.6E17 uo     = 200             theta  = 1e-6            kp     = .1015e-4 VMAX   = 0               XJ     = 5E-7            KAPPA  = 1e-1 ETA    = 0.8E-3                    TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = 3E12            DELTA  = 0.1 )
+.MODEL DMIN D (CJO=880E-12     VJ=.25      M=0.58 FC=0.5 )
+.MODEL DMAX D (CJO=480E-12     VJ=.75      M=0.4 FC=0.5 is=.5e-24)
+.MODEL DBODY D (CJO=990E-12     VJ=.35      M=0.335 FC=0.5 is=1e-10 TT=1.4E-8 N=1 BV=30)
+.MODEL RTEMP RES (TC1=10E-3   TC2=0)
+.ENDS
+.SUBCKT SI6542N_SI 4 1 2
+M1 3 1 2 2 NMOS W=283290u L=.5u
+R1 4 3 RTEMP 32.5e-3
+CGS  1 2 75PF
+CGD  1 6 500PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 13e-3           RD     = 0               TPG    = 1 LD     = 0               XJ     = 5E-7 UO     = 420             VMAX   = 0               NSUB   = 1.965E17 KAPPA  = 5e-2            ETA    = 1.1E-3          THETA  = 20.0e-2 NFS    = 3E12            DELTA  = 0.1             IS     = 0 CGBO   = 0               CGSO   = 0               CGDO   = 0 )
+.MODEL DMIN D (    CJO=480E-12     VJ=.3    M=0.55  FC=0.5 )
+.MODEL DMAX D (    CJO=240E-12     VJ=.9    M=0.4   FC=0.5   IS=1e-23 )
+.MODEL DBODY D (   CJO=380E-12     VJ=.35   M=0.3   FC=0.5 TT=1.4E-8 N=1 BV=30)
+.MODEL RTEMP RES (TC1=8E-3   TC2=0)
+.ENDS
+.SUBCKT SI6542p_SI 4 1 2
+M1 3 1 2 2 pMOS W=283290u L=.5u
+R1 4 3 RTEMP 40e-3
+CGS  1 2 132PF
+CGD  1 6 450PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  pmos       pmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 56e-3           RD     = 0               NSUB   = 8.7E16 uo     = 110             theta  = 2e-4 VMAX   = 0               XJ     = 5E-7            KAPPA  = 3e-1 ETA    = 0.8E-3                                   TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = 3E12            DELTA  = 0.1)
+.MODEL DMIN D (CJO=380E-12     VJ=.25    M=0.58 FC=0.5 )
+.MODEL DMAX D (CJO=180E-12     VJ=.75    M=0.4 FC=0.5 is=.5e-24)
+.MODEL DBODY D (CJO=590E-12    VJ=.35    M=0.335 FC=0.5 is=1e-10 TT=1.4E-8 N=1 BV=30)
+.MODEL RTEMP RES (TC1=14E-3   TC2=0)
+.ENDS
+.SUBCKT SI6552N_SI 4 1 2
+M1 3 1 2 2 NMOS W=298454U	L=.5U
+R1 4 3 RTEMP 45e-3
+CGS	1  2	280PF
+CGD	1  6	1165PF
+DMIN	6  4	DMIN
+DMAX	6  1	DMAX
+DBODY 2  4	DBODY
+.MODEL  NMOS       NMOS (  	LEVEL  = 	3		TOX	= 	1.75E-8 RS	=	55e-4          	RD	= 	0		LD	=	0 NSUB	= 	2.6E17		kp	= 	0.8e-4 UO	=	800 		VMAX	=	1E6		ETA	= 	3.0E-4 XJ	=	.5E-6		KAPPA	= 	0.25		NFS	=	.8E12 TPG	= 	1		CGBO	=	0 CGSO	=	0		CGDO	=	0		DELTA	=	0.1 IS	=	0		)
+.MODEL DMIN D (CJO=932PF     VJ=.06      M=0.6 	FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=860PF    VJ=.60      M=0.5 	FC=0.5 is=1E-19 )
+.MODEL DBODY D (CJO=430PF    VJ=.15      M=0.26 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=3.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6552p_SI 4 1 2
+M1 3 1 2 2 PMOS W=298454U L=.5U
+R1 4 3 RTEMP 15e-3
+CGS  1 2 400e-12
+CGD  1 6 1195e-12
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  PMOS       PMOS (  LEVEL  = 3               TOX    = 1.75E-8 RS     = 22e-3          RD     = 0              NSUB   = 1.0E16 kp     = 0.250e-4         UO     = 400 VMAX   = 0             XJ     = .5E-6           KAPPA  = 1e-3 ETA    = 1.0E-4                                   TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .8E12           DELTA  = 0.1)
+.MODEL DMIN D (CJO=1617e-12   VJ=.1      M=0.58 FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=900e-12   VJ=.80      M=0.5 FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=580e-12  VJ=.15      M=0.26 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=3.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6801N_SI 4 1 2
+M1 3 1 2 2 NMOS W=168714U	L=.5U
+R1 4 3 RTEMP 69E-3
+CGS	1  2        100E-12
+CGD	1  6	1095E-12
+DMIN	6  4	DMIN
+DMAX 	6  1	DMAX
+DBODY   2  4	DBODY
+.MODEL  NMOS       NMOS (       LEVEL   = 	3		TOX	= 	3.0E-8 RS	=	17e-3          	RD	= 	0		LD	=	0 NSUB	= 	1.45E17		kp	= 	3.15e-5 UO	=	800 		VMAX	=	0		ETA	= 	3.0E-4 XJ	=	.5E-6		KAPPA	= 	0.08		NFS	=	.8E12 TPG	= 	1		CGBO	=	0 CGSO	=	0		CGDO	=	0		DELTA	=	0.1 IS	=	0		)
+.MODEL DMIN D (CJO=60E-12     VJ=.4      M=0.3 FC=0.5)
+.MODEL DMAX D (CJO=200E-12     VJ=.60      M=0.5 FC=0.5 is=1E-27 )
+.MODEL DBODY D (CJO=320E-12     VJ=.5      M=0.35 FC=0.5 IS=1E-15 TT=5.7E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=7.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6801P_SI 4 1 2
+M1 3 1 2 2 PMOS W=232050u L=.3u
+R1 4 3 RTEMP 50e-3
+CGS  1 2 160PF
+CGD  1 6 800PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  PMOS       PMOS (LEVEL  = 3		TOX    = 3E-8 RS     = 57.0e-3	RD     = 0		NSUB   = 4.7E16 uo     = 200		theta  = .01e-3		kp     = .12e-4 VMAX   = 0		XJ     = 5E-7		KAPPA  = 0.5e-2 ETA    = 1E-4		TPG    = -1 IS     = 0		LD     = 0 CGSO   = 0		CGDO   = 0		CGBO   = 0 NFS    = 1.25E12           DELTA  = 0.1)
+.MODEL DMIN D (CJO=260E-12	 	VJ=.2	M=0.4	FC=0.5 )
+.MODEL DMAX D (CJO=180E-12	VJ=.75	M=0.4	FC=0.5	is=.5e-18)
+.MODEL DBODY D(CJO=450E-12	VJ=.35	        M=0.32	FC=0.5 IS=5e-10	TT=2.5E-8	N=1	BV=40)
+.MODEL RTEMP RES (TC1=12E-3	TC2=2.5e-5)
+.ENDS
+.SUBCKT SI6943p_SI 4 1 2
+M1 3 1 2 2 PMOS W=298454U	 L=.5U
+R1 4 3 RTEMP 8e-3
+CGS	 1  2	92E-12
+CGD	 1  6	1195e-12
+DMIN	 4  6	DMIN
+DMAX	 1  6	DMAX
+DBODY	 4  2	DBODY
+.MODEL  PMOS       PMOS (  LEVEL  = 3				TOX	= 	1.75E-8 RS	=	22e-3		RD	= 	0		LD	=	0 NSUB	= 	1.0E16 		kp	= 	0.250e-4 UO	=	400 		VMAX	=	0		ETA	= 	1.0E-4 XJ	=	.5E-6		KAPPA	= 	1e-3		NFS	=	.8E12 TPG	= 	-1		CGBO	=	0 CGSO	=	0		CGDO	=	0		DELTA	=	0.1 IS	=	0		)
+.MODEL DMIN D (CJO=1617e-12   VJ=.1      M=0.58 	FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=900e-12   VJ=.80      M=0.5 	FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=580e-12  VJ=.15      M=0.26 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=3.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6946N_SI 4 1 2
+M1 3 1 2 2 NMOS W=298454U	L=.5U
+R1 4 3 RTEMP 45e-3
+CGS	1  2	280PF
+CGD	1  6	1165PF
+DMIN	6  4	DMIN
+DMAX	6  1	DMAX
+DBODY 2  4	DBODY
+.MODEL  NMOS       NMOS (  	LEVEL  = 	3		TOX	= 	1.75E-8 RS	=	55e-4          	RD	= 	0		LD	=	0 NSUB	= 	2.6E17		kp	= 	0.8e-4 UO	=	800 		VMAX	=	1E6		ETA	= 	3.0E-4 XJ	=	.5E-6		KAPPA	= 	0.25		NFS	=	.8E12 TPG	= 	1		CGBO	=	0 CGSO	=	0		CGDO	=	0		DELTA	=	0.1 IS	=	0		)
+.MODEL DMIN D (CJO=932PF     VJ=.06      M=0.6 	FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=860PF    VJ=.60      M=0.5 	FC=0.5 is=1E-19 )
+.MODEL DBODY D (CJO=430PF    VJ=.15      M=0.26 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=3.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI6953p_SI 4 1 2
+M1 3 1 2 2 pMOS W=283290u L=.5u
+R1 4 3 RTEMP 40e-3
+CGS  1 2 132PF
+CGD  1 6 450PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  pmos       pmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 56e-3           RD     = 0               NSUB   = 8.7E16 uo     = 110             theta  = 2e-4 VMAX   = 0               XJ     = 5E-7            KAPPA  = 3e-1 ETA    = 0.8E-3                                   TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = 3E12            DELTA  = 0.1)
+.MODEL DMIN D (CJO=380E-12     VJ=.25    M=0.58 FC=0.5 )
+.MODEL DMAX D (CJO=180E-12     VJ=.75    M=0.4 FC=0.5 is=.5e-24)
+.MODEL DBODY D (CJO=590E-12    VJ=.35    M=0.335 FC=0.5 is=1e-10 TT=1.4E-8 N=1 BV=30)
+.MODEL RTEMP RES (TC1=14E-3   TC2=0)
+.ENDS
+.SUBCKT SI6954n_SI 4 1 2
+M1   3   1   2   2   NMOS W=639917u  L=.5u
+R1    4   3 RTEMP 140e-4
+CGS  1  2   310e-12
+CGD  1 6   100e-12
+DMIN   6   4 DMIN
+DMAX  6  1 DMAX
+DBODY  2   4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3           TOX    = 5E-8 RS        = 168.5e-4        RD        = 0               NSUB   = 1.995E17 kp         = 1.20e-5         UO        = 400            vto        =  2.80 gamma  =1                    phi        =.15              ETA      = 3.0E-4 XJ         = 2.8E-7          KAPPA  = 0.05          TPG       = 1 IS          = 0                   LD        = 0 CGSO    = 0                  CGDO   = 0               CGBO   = 0 NFS    = .1E12             DELTA  = 0.1)
+.MODEL DMIN D (CJO=230E-12     VJ=.15      M=0.5 FC=0.5 IS=1E-20 )
+.MODEL DMAX D (CJO=650E-12  VJ=.60      M=0.45 FC=0.5 is=1e-22 )
+.MODEL DBODY D (CJO=450E-12     VJ=.8      M =0.36 FC=0.5 IS=1E-15 TT=4E-8 N=1 BV=40)
+.MODEL RTEMP RES  (TC1 =10E-3   TC2 =14E-6)
+.ENDS
+.SUBCKT SI6956N_SI 4 1 2
+M1 3 1 2 2 NMOS W=283290u L=.5u
+R1 4 3 RTEMP 32.5e-3
+CGS  1 2 75PF
+CGD  1 6 500PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 13e-3           RD     = 0               TPG    = 1 LD     = 0               XJ     = 5E-7 UO     = 420             VMAX   = 0               NSUB   = 1.965E17 KAPPA  = 5e-2            ETA    = 1.1E-3          THETA  = 20.0e-2 NFS    = 3E12            DELTA  = 0.1             IS     = 0 CGBO   = 0               CGSO   = 0               CGDO   = 0 )
+.MODEL DMIN D (    CJO=480E-12     VJ=.3    M=0.55  FC=0.5 )
+.MODEL DMAX D (    CJO=240E-12     VJ=.9    M=0.4   FC=0.5   IS=1e-23 )
+.MODEL DBODY D (   CJO=380E-12     VJ=.35   M=0.3   FC=0.5 TT=1.4E-8 N=1 BV=30)
+.MODEL RTEMP RES (TC1=8E-3   TC2=0)
+.ENDS
+.SUBCKT SI9400P_SI 4 1 2
+M1 3 1 2 2 PMOS W=283000U L=1U
+R1 4 3 RTEMP .018
+CGD  1 6 800PF
+CGS  1 2 70PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL pmos	  pmos	  (level=  3		   TOX	  = 5E-8 RS	 = 0.023	   RD	  = 0.0 	   LD	  = .7E-7 NSUB	 = 1E16 	  VTO	 = -3.1 UO	 = 240		   VMAX   = .7E7	   delta  = .1 XJ	 = 1.3E-6	   KAPPA  = 1.000	   ETA	  = 0.014 THETA  = .47		   TPG	  = -1		   NFS	  = 6E10 CGSO	 = 0.0		   CGDO   = 0.0 	   CGBO   = 0.0 GAMMA  = 1		   PHI	  = .5		     )
+.MODEL DMIN D (CJO=800E-12	VJ=0.50     M=0.75 FC=0.5  IS=1E-21  )
+.MODEL DMAX D (CJO=10E-12     VJ=0.50	  M=0.50 FC=0.5	 IS=1E-14	  TT=10E-9	  )
+.MODEL DBODY D (CJO=1100E-12	  VJ=0.504     M=0.487 FC=0.5     IS=1E-8	    N=1.5	  TT=19E-8	 BV=28 )
+.MODEL RTEMP RES (TC1=6E-3	TC2=3E-5)
+.ENDS
+.SUBCKT SI9405P_SI 4 1 2
+M1 3 1 2 2 PMOS W=735640U L=1U
+R1 4 3 RTEMP .009
+CDS 1 6 2500PF
+CGS 1 2 143PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL pmos	  pmos	  (level=  3		   TOX	  = 5E-8 RS	 = 0.009	   RD	  = 0.0 	   LD	  = .45E-7 NSUB	 = 1E16 	  VTO	 = -2.4 UO	 = 200		   VMAX   = .7E6	   delta  = .1 XJ	 = 1.3E-6	   KAPPA  = 1.000	   ETA	  = 0.016 THETA  = .5		   TPG	  = -1		   NFS	  = 6E10 CGSO	 = 0.0		   CGDO   = 0.0 	   CGBO   = 0.0 GAMMA  = 1		   PHI	  = .7		   IS	  = 0  )
+.MODEL DMIN D (CJO=1800E-12	 VJ=0.50     M=0.70 FC=0.5  IS=1E-21 )
+.MODEL DMAX D (CJO=1500E-12	VJ=0.50     M=0.50 FC=0.5  IS=1E-14  TT=10E-9)
+.MODEL DBODY D (CJO=970E-12	 VJ=0.504     M=0.187 FC=0.5   BV=28  IS=1E-12  TT=1.27E-7  N=1)
+.MODEL RTEMP RES (TC1=6E-3    TC2= 3E-5 )
+.ENDS
+.SUBCKT SI9407DY_SI 4 1 2
+M1 3 1 2 2 PMOS W=877600U L=1U
+R1 4 3 RTEMP .054
+CGS  1 2 143PF
+CGD  1 6 1750PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.model PMOS     pmos    (level= 3                   tox    = 5e-8 rs     = .054            rd     = 0               ld     = 0 Nsub   = 1.5e15          vto    = -2.75 uo     = 280             vmax   = 0               eta    = 0.001 xj     = 4.5e-7          kappa  = 0.001 theta  = 1e-10           tpg    = -1.0            CGBO   = 0 CGSO   = 0               CGDO   = 0               is     = 0  )
+.MODEL DMIN D (CJO=2500E-12      VJ=0.150     M=0.79 FC=0.5 is=1e-23)
+.MODEL DMAX D (CJO=2100E-12     VJ=0.15     M=0.99 FC=0.5 is=1e-15 tt=10e-9)
+.MODEL DBODY D (CJO=1700E-12      VJ=0.95     M=0.7 FC=0.5     N=1  IS=1E-12    TT=1.65E-8     BV=68  )
+.MODEL RTEMP RES (TC1=1.25E-3     TC2=2E-5  )
+.ENDS
+.SUBCKT SI9410N_SI 4 1 2
+R1 4 3 RTEMP .008
+M1 3 1 2 2 NMOS W=877600U L=1.0U
+CGD 1 6 2500PF
+CGS  1 2 2PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL NMOS	NMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .008 	   RD	  = 0		    NSUB   = 1E16 LD	 = 0		   GAMMA  = 1 VTO	 = 2.8		   PHI	  = .20000	    UO	   = 320 DELTA  = 1		   IS	  = 0		    ETA    = .008 THETA  = .17		   NFS	  = 5.0E10	    KAPPA  = .0015 VMAX	 = .80E6	   XJ	  = 1.45E-6	    TPG    = 1.0 CGBO=0		   CGSO=0		    CGDO=0 )
+.MODEL DMIN D (CJO=1500E-12	 VJ=0.5    M=0.541 FC=0.503  IS=1E-21  )
+.MODEL DMAX D (CJO=2300E-12	 VJ=0.5    M=0.5 FC=0.503   IS=1E-14	TT=10E-9 )
+.MODEL DBODY D (IS=1E-12   N=2	 CJO=2800E-12  VJ=.413 M=0.57    FC=.500	 BV=38	  TT=9E-8)
+.MODEL RTEMP RES ( TC1=9E-3     TC2=4E-5 )
+.ENDS
+.SUBCKT SI9426N_SI 4 1 2
+M1 3 1 2 2 NMOS W=1900756U L=.35u
+R1 4 3 RTEMP 6.5e-3
+CGS  1 2 1655PF
+CGD  1 6 3901PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 1.75E-8 RS     = 1.6e-3          RD     = 0.1e-3          NSUB   = 1.85E17 kp     = 4.8e-5          UO     = 400             vto   = 1.6 VMAX   = 0               XJ     = 5E-7            KAPPA  = 0.15 ETA    = 1.0E-5                                   TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .1E12           DELTA  = 0.1)
+.MODEL DMIN D (CJO=9528PF     VJ=.02 M=0.6 FC=0.5 IS=1E-20 )
+.MODEL DMAX D (CJO=4847PF     VJ=.95 M=0.1 FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=2482.5PF    VJ=.37 M=0.33 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=7E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI9430P_SI 4 1 2
+R1 4 3 RTEMP .02
+M1 3 1 2 2 PMOS W=1005100U L=1U
+CDS  1 6 2500PF
+CGS  1 2 20PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL PMOS	PMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .02		   RD	  = 0		    NSUB   = 3E16 LD	 = 0		   UO	  = 290 VTO	 = -2.8 	   PHI	  = .20000	    ETA    = .014 DELTA  = .1		   IS	  = 0		    KAPPA  = .005 THETA  = .03		   NFS	  = 1E12	    TPG    = -1.0 VMAX	 = 1E8		   XJ	  = .60E-6	    CGSO   = 0 CGDO	 = 0		   CGBO   = 0 )
+.MODEL DMIN D (    CJO=1500E-12      VJ=.50	M=0.70 FC=0.5  IS=1E-21  )
+.MODEL DMAX D (  CJO=1500E-12	  VJ=0.50     M=0.5 FC=0.5  IS=1E-14  TT=10E-9)
+.MODEL DBODY D ( CJO=1320E-12	   VJ=0.504	M=0.487 FC=0.5    BV=28    IS=1E-12	  N=1	 TT=.55E-7  )
+.MODEL RTEMP RES (TC1=6E-3     TC2=3E-5)
+.ENDS
+.SUBCKT SI9434p_SI 4 1 2
+M1 3 1 2 2 pMOS W=1705200u L=.5u
+R1 4 3 RTEMP 6e-3
+CGS  1 2 247PF
+CGD  1 6 9000PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  pmos       pmos (  LEVEL  = 3               TOX    = 1.75E-8 RS     = 8e-3            RD     = 0               LD     = 0 NSUB   = 12E16           KP     = 1.22E-5 uo     = 200             VMAX   = 5E8             ETA    = 0.8E-3 XJ     = 5E-7            KAPPA  = 1e-1            NFS    = 3E12 THETA  = 5E-3            TPG    = -1              CGBO   = 0 CGSO   = 0               CGDO   = 0               DELTA  = 0.1 IS     = 0               )
+.MODEL DMIN D ( CJO=2800E-12     VJ=.2      M=0.3 FC=0.5 )
+.MODEL DMAX D (CJO=4500E-12      VJ=.98     M=0.5 FC=0.5 is=.5e-19)
+.MODEL DBODY D (CJO=3500E-12     VJ=.2      M=0.53 FC=0.5 is=1e-10 TT=4.5E-8 N=1 BV=30)
+.MODEL RTEMP RES (TC1=70E-4   TC2=0)
+.ENDS
+.SUBCKT SI9435P_SI 4 1 2
+R1 4 3 RTEMP .025
+M1 3 1 2 2 PMOS W=1005100U L=1U
+CDS  1 6 2300PF
+CGS  1 2 100PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL PMOS	PMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .02		   RD	  = 0		    NSUB   = 2E16 LD	 = 0		   UO	  = 270 VTO	 = -2.8 	   PHI	  = .18 	    ETA    = .01 DELTA  = .1		   IS	  = 0		    KAPPA  = .005 THETA  = .07		   NFS	  = 1E10	    TPG    = -1.0 VMAX	 = 1E7		   XJ	  = .60E-6 CGSO	 = 0		   CGDO   = 0		    CGBO   = 0 )
+.MODEL DMIN D ( CJO=1130E-12	  VJ=.50     M=0.75 FC=0.5  IS=1E-21  )
+.MODEL DMAX D (  CJO=1200E-12	  VJ=0.50     M=0.5 FC=0.5  IS=1E-14  TT=10E-9)
+.MODEL DBODY D (  CJO=770E-12	   VJ=0.504	M=0.194 FC=0.5    BV=38    IS=1E-12	  N=1	 TT=1.2E-7  )
+.MODEL RTEMP RES (TC1=6E-3   TC2=3E-5)
+.ENDS
+.SUBCKT SI9529N_SI 4 1 2
+M1 3 1 2 2 NMOS W=803946U L=.35u
+R1 4 3 RTEMP 14.5e-3
+CGS  1 2 700PF
+CGD  1 6 1650PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 1.75E-8 RS     = 7.5e-3            RD     = 4e-6            NSUB   = 1.85E17 kp     = 5e-5            UO     = 400             vto    = 1.59 VMAX   = 0               XJ     = 5E-7            KAPPA  = 0.15 ETA    = 1.0E-5                                   TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .1E12            DELTA  = 0.1)
+.MODEL DMIN D (CJO=4030E-12     VJ=.02      M=0.6 FC=0.5 IS=1E-20 )
+.MODEL DMAX D (CJO=2050E-12     VJ=.95      M=0.1 FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=1050E-12     VJ=.37      M=0.33 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=7E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI9529p_SI 4 1 2
+M1 3 1 2 2 PMOS W=800176U L=.5U
+R1 4 3 RTEMP 20e-3
+CGS  1 2 375e-12
+CGD  1 6 700e-12
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  PMOS       PMOS (  LEVEL  = 3               TOX    = 1.75E-8 RS     = 12e-3           RD     = 0               NSUB   = 3.050E16 kp     = 0.2120e-4        UO     = 400 VMAX   = 0               XJ     = .5E-6           KAPPA  = 5e-3 ETA    = 1.0E-4                                   TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .8E12           DELTA  = 0.1)
+.MODEL DMIN D (CJO=3517e-12   VJ=.07      M=0.6 FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=3500e-12   VJ=.95      M=0.1 FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=1000e-12  VJ=.2      M=0.2 FC=0.5 IS=1E-15 TT=17.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=5.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI9925N_SI 4 1 2
+M1 3 1 2 2 NMOS W=520020U L=1U
+R1 4 3 RTEMP .0195
+CGS  1 2 15PF
+CGD  1 6 950PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 3E-8 RS     = 8.5E-3         RD     = 0.0              NSUB   = 6.5E16 VTO    = 1.74                                     UO     = 539 VMAX   = 6E5             XJ     = 4E-7            KAPPA  = 0.02 ETA    = 3.5E-3          THETA  = 0               TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 )
+.MODEL DMIN D (   CJO=1450E-12     VJ=.35      M=0.82 FC=0.5 IS=1E-23)
+.MODEL DMAX D (   CJO=2300E-12    VJ=.5      M=0.5 FC=0.5   IS=1E-15 TT=10E-9)
+.MODEL DBODY D (  CJO=900E-12     VJ=.45      M=0.30 FC=0.5 IS=1E-12 TT=1.8E-7 N=1 BV=35)
+.MODEL RTEMP RES (TC1=7.5E-3   TC2=1E-5)
+.ENDS
+.SUBCKT SI9928N_SI 4 1 2
+M1 3 1 2 2 NMOS W=520020U L=1U
+R1 4 3 RTEMP .0195
+CGS  1 2 15PF
+CGD  1 6 950PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 3E-8 RS     = 8.5E-3         RD     = 0.0              NSUB   = 6.5E16 VTO    = 1.74                                     UO     = 539 VMAX   = 6E5             XJ     = 4E-7            KAPPA  = 0.02 ETA    = 3.5E-3          THETA  = 0               TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 )
+.MODEL DMIN D (   CJO=1450E-12     VJ=.35      M=0.82 FC=0.5 IS=1E-23)
+.MODEL DMAX D (   CJO=2300E-12    VJ=.5      M=0.5 FC=0.5   IS=1E-15 TT=10E-9)
+.MODEL DBODY D (  CJO=900E-12     VJ=.45      M=0.30 FC=0.5 IS=1E-12 TT=1.8E-7 N=1 BV=35)
+.MODEL RTEMP RES (TC1=7.5E-3   TC2=1E-5)
+.ENDS
+.SUBCKT SI9933P_SI 4 1 2
+M1 3 1 2 2 PMOS W=547200U L=1U
+R1 4 3 RTEMP .058
+CGS  1 2 140PF
+CGD  1 6 2300PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL PMOS     PMOS    (LEVEL= 3                   TOX    = .3E-7 RS     = .02      RD     = 0               NSUB   = 1E16 LD     = 0        UO     = 218 VTO    = -1.7     PHI    = .18             ETA    = .007 DELTA  = .1       IS     = 0               KAPPA  = .005 THETA  = .10      NFS    = 1E10            TPG    = -1.0 VMAX   = .40E6    XJ     = .80E-6 CGSO   = 0        CGDO   = 0               CGBO   = 0 )
+.MODEL DMIN D (CJO=960E-12      VJ=0.50     M=0.97 FC=0.5  )
+.MODEL DMAX D (CJO=1200E-12     VJ=0.50     M=0.50 FC=0.5  IS=1E-14  TT=10E-9 )
+.MODEL DBODY D (CJO=540E-12      VJ=0.504     M=0.3 FC=0.5  BV=16  TT=.8E-9  IS=1E-12   N=1)
+.MODEL RTEMP RES (TC1=3E-3       TC2=1E-5 )
+.ENDS
+.SUBCKT SI9928P_SI 4 1 2
+M1 3 1 2 2 PMOS W=547200U L=1U
+R1 4 3 RTEMP .058
+CGS  1 2 140PF
+CGD  1 6 2300PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL PMOS     PMOS    (LEVEL= 3                   TOX    = .3E-7 RS     = .02             RD     = 0               NSUB   = 1E16 LD     = 0               UO     = 218 VTO    = -1.7            PHI    = .18             ETA    = .007 DELTA  = .1              IS     = 0               KAPPA  = .005 THETA  = .10             NFS    = 1E10            TPG    = -1.0 VMAX   = .40E6           XJ     = .80E-6 CGSO   = 0               CGDO   = 0               CGBO   = 0 )
+.MODEL DMIN D (CJO=960E-12      VJ=0.50     M=0.97 FC=0.5  )
+.MODEL DMAX D (CJO=1200E-12     VJ=0.50     M=0.50 FC=0.5  IS=1E-14  TT=10E-9 )
+.MODEL DBODY D (CJO=540E-12      VJ=0.504     M=0.3 FC=0.5  BV=16  TT=.8E-9  IS=1E-12   N=1)
+.MODEL RTEMP RES (TC1=3E-3       TC2=1E-5 )
+.ENDS
+.SUBCKT SI9934p_SI 4 1 2
+M1 3 1 2 2 PMOS W=800176U L=.5U
+R1 4 3 RTEMP 20e-3
+CGS  1 2 375e-12
+CGD  1 6 700e-12
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  PMOS       PMOS (  LEVEL  = 3               TOX    = 1.75E-8 RS     = 12e-3           RD     = 0               NSUB   = 3.050E16 kp     = 0.2120e-4        UO     = 400 VMAX   = 0               XJ     = .5E-6           KAPPA  = 5e-3 ETA    = 1.0E-4                                   TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .8E12           DELTA  = 0.1)
+.MODEL DMIN D (CJO=3517e-12   VJ=.07      M=0.6 FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=3500e-12   VJ=.95      M=0.1 FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=1000e-12  VJ=.2      M=0.2 FC=0.5 IS=1E-15 TT=17.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=5.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI9936N_SI 4 1 2
+M1 3 1 2 2 NMOS W=2453000u L=.2u
+R1 4 3 RTEMP 9.2e-3
+CGS  1 2 80PF
+CGD  1 6 900PF
+DMIN 6 4  DMIN
+DMAX 6 1  DMAX
+DBODY 2 4  DBODY
+.MODEL  NMOS       NMOS (  LEVEL  = 3               TOX    = 5E-8 RS     = 26e-3           RD     = 0               LD     = 0 NSUB   = 31.5E16         KP     = .165E-5	    IS     = 0 uo     = 500             VMAX   = 4E7             ETA    = .1E-3 XJ     = 5E-7            KAPPA  = .08             NFS    = 3E12 THETA  = 5E-3            TPG    = 1               CGBO   = 0 CGSO   = 0               CGDO   = 0               DELTA  = 0.1)
+.MODEL DMIN D ( CJO=700E-12   VJ=.2   M=0.6 FC=0.5 )
+.MODEL DMAX D ( CJO=800E-12   VJ=.98  M=0.5 FC=0.5 is=.5e-15)
+.MODEL DBODY D (CJO=900E-12   VJ=.4   M=0.3 FC=0.5 is=1e-10 TT=5.5E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=13.5E-3   TC2=5E-5)
+.ENDS
+.SUBCKT SI9939N_SI 4 1 2
+M1 3 1 2 2 NMOS W=492336u L=.5u
+R1 4 3 RTEMP 11e-3
+CGS  1 2 110PF
+CGD  1 6 1200PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 3E-8 RS     = 5.1E-3           RD     = 0              NSUB   = 4.95E17 UO     = 300 VMAX   = 0               XJ     = 5E-7            KAPPA  = 15E-3 ETA    = 5E-3            THETA  = 35E-2           TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = 3E10            DELTA  = 0.1)
+.MODEL DMIN D (CJO=680E-12     VJ=.5      M=0.71 FC=0.5 )
+.MODEL DMAX D (CJO=440E-12     VJ=.5      M=0.85 FC=0.5 is=1e-25 )
+.MODEL DBODY D (CJO=890E-12     VJ=.5      M=0.33 FC=0.5 is=1e-10 TT=1.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=15E-3   TC2=15e-6)
+.ENDS
+.SUBCKT SI9939P_SI 4 1 2
+M1 3 1 2 2 PMOS W=492336U L=.5U
+R1 4 3 RTEMP 40e-3
+CGS  1 2 275e-12
+CGD  1 6 650e-12
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  PMOS       PMOS (  LEVEL  = 3               TOX    = 3E-8 RS     = 22e-3           RD     = 0               NSUB   = 3.050E16 kp     = 0.6520e-5        UO     = 400            vto    = -2.8 VMAX   = 0               XJ     = .5E-6           KAPPA  = 8e-3 ETA    = 1.0E-4                                   TPG    = -1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = .8E12           DELTA  = 0.1)
+.MODEL DMIN D (CJO=1357e-12   VJ=.15      M=0.7 FC=0.5 IS=1E-18 )
+.MODEL DMAX D (CJO=500e-12   VJ=.95      M=0.1 FC=0.5 is=1e-20 )
+.MODEL DBODY D (CJO=900e-12  VJ=.7      M=0.35 FC=0.5 IS=1E-15 TT=17.4E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=5.2E-3   TC2=12E-6)
+.ENDS
+.SUBCKT SI9940N_SI 4 1 2
+M1 3 1 2 2 NMOS W=880000U L=1.0U
+R1 4 3 RTEMP .019
+CGS 1 2 171PF
+CGD 1 6 2500PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL NMOS	NMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .02		   RD	  = 0.0 	    NSUB   = .6E16 LD	 = 0 VTO	 = 2.6		   PHI	  = .20000	    UO	   = 450 DELTA  = 1		   IS	  = 0		    ETA    = .006 THETA  = .001 	   NFS	  = 5.E10	    KAPPA  = .0015 VMAX	 = .90E7	   XJ	  = 1.45E-6	    TPG    = 1.0 CGSO	 = 0		   CGBO   = 0		    CGDO=0	)
+.MODEL DMIN D (CJO=1900E-12	 VJ=0.5      M=0.8 FC=0.503  IS=1E-21 )
+.MODEL DMAX D (CJO=1200E-12	 VJ=0.5    M=0.5 FC=0.503  IS=1E-14  TT=10E-9  )
+.MODEL DBODY D (CJO=1600E-12	  VJ=0.413     M=0.487 FC=0.5      TT=21E-8      IS=1E-12	       N=1	  BV=58)
+.MODEL RTEMP RES (TC1=12E-3    TC2=9E-5)
+.ENDS
+.SUBCKT SI9950P_SI 4 1 2
+R1 4 3 RTEMP  .12
+M1 3 1 2 2 PMOS W=376728U L=1U
+CGD  1 6 900PF
+CGS  1 2 210PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL PMOS	PMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .13		   RD	  = 0		    NSUB   = 2E16 LD	 = 0		   UO	  = 386 VTO	 = -3.9 	   PHI	  = .10000	    ETA    = .001 DELTA  = .1		   IS	  = 0		    KAPPA  = .005 THETA  = .03		   NFS	  = 1E12	    TPG    = -1.0 VMAX	 = 1E7		   XJ	  = .60E-6 CGSO	 = 0		   CGDO   = 0		    CGBO   = 0 )
+.MODEL DMIN D ( CJO=650E-12	 VJ=.50     M=0.93 FC=0.5  IS=1E-21  )
+.MODEL DMAX D (   CJO=700E-12	  VJ=0.50     M=0.5 FC=0.5  IS=1E-14  TT=10E-9)
+.MODEL DBODY D ( CJO=1100E-12	   VJ=0.387	M=0.487 FC=0.5    BV=58    IS=1E-12	  N=1	 TT=1.22E-7  )
+.MODEL RTEMP RES (TC1=6E-3   TC2=3E-5)
+.ENDS
+.SUBCKT SI9952N_SI 4 1 2
+M1 3 1 2 2 NMOS W=301000U L=1.0U
+R1 4 3 RTEMP .03
+CGS 1 2 190PF
+CGD  1 6 480PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL nmos       nmos    (level=  3                TOX    = 5E-8 RS     = 0.03            RD     = 0.0             LD     = 4.5E-8 NSUB   = .5E15           VTO    = 2.95 UO     = 280             DELTA  = 0.5             VMAX   = 1.3E5 XJ     = 2.5E-6          KAPPA  = 0.01            ETA    = 0.0025 THETA  = 1E-7            TPG    = 1               NFS    = 6E10 CGSO   = 0               CGDO   = 0               CGBO   = 0 IS     = 0               )
+.MODEL DMIN D (CJO=700E-12      VJ=0.50     M=0.85 FC=0.5  IS=1E-21  )
+.MODEL DMAX D (CJO=400E-12     VJ=0.50     M=0.70 FC=0.5  IS=1E-20  TT=10E-9 )
+.MODEL DBODY D (CJO=600E-12      VJ=0.504     M=0.43 FC=0.5   IS=1E-12   TT=13E-8  N=1  BV=28 )
+.MODEL RTEMP RES (TC1=4E-3       TC2=2E-5 )
+.ENDS
+.SUBCKT SI9952P_SI 4 1 2
+M1 3 1 2 2 PMOS W=282850U L=1U
+R1 4 3 RTEMP .053
+CGS  1 2 123PF
+CGD  1 6 480PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL pmos       pmos    (level=  3               TOX    = 5E-8 RS     = 0.03           RD     = 0.0            LD     = 0 NSUB   = 1.22E16        VTO    = -2.4 UO     = 298.49          VMAX   = 1.2E5 XJ     = 1.3E-6          KAPPA  = 0.02000         ETA    = 0.000981 THETA  = .00197          TPG    = -1             NFS    = 6E10 CGSO   = 0.0             CGDO   = 0.0            CGBO   = 0.0 IS     = 0  )
+.MODEL DMIN D (CJO=700E-12      VJ=0.50     M=0.85 FC=0.5  IS=1E-21 )
+.MODEL DMAX D (CJO=400E-12     VJ=0.50     M=0.70 FC=0.5        IS=1E-23         TT=10E-9      )
+.MODEL DBODY D (CJO=550E-12      VJ=0.504     M=0.35 FC=0.5     IS=1E-12       N=1         TT=13E-8       BV=28 )
+.MODEL RTEMP RES (TC1=6E-3        TC2=3E-5)
+.ENDS
+.SUBCKT SI9953P_SI 4 1 2
+M1 3 1 2 2 PMOS W=282850U L=1U
+R1 4 3 RTEMP .053
+CDS  1 6 800PF
+CGS  1 2 70PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL pmos	  pmos	  (level=  3		   TOX	  = 5E-8 RS	 = 0.053	   RD	  = 0.0 	   LD	  = -.86E-7 NSUB	 = 1.22E16	  VTO	 = -2.283 UO	 = 298.49	   VMAX   = 1.2E5	   IS	  = 0 XJ	 = 1.3E-6	   KAPPA  = 0.2000	   ETA	  = 0.00981 THETA  = .00197	   TPG	  = -1		   NFS	  = 6E10 CGSO	 = 0.0		   CGDO   = 0.0 	   CGBO   = 0.0 )
+.MODEL DMIN D (CJO=800E-12	VJ=0.50     M=0.75 FC=0.5  IS=1E-21 )
+.MODEL DMAX D (CJO=10E-12     VJ=0.50	  M=0.50 FC=0.5	 IS=1E-14	  TT=10E-9	)
+.MODEL DBODY D (CJO=1100E-12	  VJ=0.504     M=0.487 FC=0.5     IS=1E-8	    N=1.5	  TT=19E-8	 BV=28 )
+.MODEL RTEMP RES (TC1=6E-3	TC2=3E-5)
+.ENDS
+.SUBCKT SI9955N_SI 4 1 2
+M1 3 1 2 2 NMOS W=328800U L=1.2U
+R1 4 3 RTEMP .052
+CGS 1 2 50PF
+CDS 1 4 900PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL nmos	  nmos	  (level=  3		    TOX    = 5E-8 RS	 = 0.035	   RD	  = 0		    LD	   = 4.5E-8 NSUB	 = 5E15 	   VTO	  = 2.9 UO	 = 330		   DELTA  = 0.01	    VMAX   = 4E5 XJ	 = 1.3E-6	   KAPPA  = 0.3291	    ETA    = 0 THETA  = 1E-6 	   TPG	  = 1		    NFS    = 6E10 CGSO	 = 0.0		   CGDO   = 0.0 	    CGBO   = 0.0 IS	 = 0)
+.MODEL DMIN D ( CJO=500E-12	 VJ=0.50     M=0.80 FC=0.5  IS=1E-21 )
+.MODEL DMAX D ( CJO=400E-12	VJ=0.50     M=0.50 FC=0.5  IS=1E-14  TT=10E-9 )
+.MODEL DBODY D ( CJO=500E-12	  VJ=0.504     M=0.42 FC=0.5   TT=37E-8	 IS=1E-12     N=1     BV=58)
+.MODEL RTEMP RES ( TC1=13e-3	TC2=12e-6 )
+.ENDS
+.SUBCKT SI9956N_SI 4 1 2
+M1 3 1 2 2 NMOS W=301000U L=1.0U
+R1 4 3 RTEMP .03
+CGD  1 6 900PF
+CGS 1 2 130PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL nmos	  nmos	  (level=  3		    TOX    = 5E-8 RS	 = 0.03 	   RD	  = 0.0 	    LD	   = 4.5E-8 NSUB	 = .5E15	   VTO	  = 2.95 UO	 = 280		   DELTA  = 0.5 	    VMAX   = 1.3E5 XJ	 = 2.5E-6	   KAPPA  = 0.01	    ETA    = 0.0025 THETA  = 1E-7 	   TPG	  = 1		    NFS    = 6E10 IS	 = 0		   CGSO   = 0		    CGDO   = 0 CGBO	 = 0 )
+.MODEL DMIN D (CJO=500E-12	VJ=0.50     M=0.70 FC=0.5    IS=1E-21 )
+.MODEL DMAX D (CJO=400E-12     VJ=0.50	   M=0.70 FC=0.5	 IS=1E-14	 TT=10E-9  )
+.MODEL DBODY D (CJO=780E-12	 VJ=0.504     M=0.42 FC=0.5   IS=1E-12	 TT=13E-8      N=1   BV=28)
+.MODEL RTEMP RES (TC1=4E-3       TC2=2E-5 )
+.ENDS
+.SUBCKT SI9958N_SI 4 1 2
+R1 4 3 RTEMP .015
+M1 3 1 2 2 NMOS W=258120U L=1.0U
+CGD  1 6 850PF
+CGS 1 2 1PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL NMOS	NMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .005 	   RD	  = 0		    NSUB   = 1E16 LD	 = 0		   UO	  = 400 VTO	 = 2.88 	   PHI	  = .50 	    ETA    = .007 DELTA  = .1		   IS	  = 0 THETA  = .18		   NFS	  = 3E10	    TPG    = 1.0 VMAX	 = .8E7 	   XJ	  = 1.5E-6 CGSO	 = 0		   CGBO   = 0		    CGDO   = 0	    )
+.MODEL DMIN D (  CJO=450E-12	  VJ=0.5    M=0.7 FC=0.503  IS=1E-21	)
+.MODEL DMAX D ( CJO=400E-12	 VJ=0.5    M=0.5 FC=0.503  IS=1E-14  TT=10E-9  )
+.MODEL DBODY D ( IS=1E-12   N=1.0   CJO=580E-12  VJ=.413 M=0.37    FC=.500	 BV=28	TT=.9e-7)
+.MODEL RTEMP RES (TC1=12E-3	TC2=9E-5)
+.ENDS
+.SUBCKT SI9958P_SI 4 1 2
+R1 4 3 RTEMP .06
+M1 3 1 2 2 PMOS W=624148U L=1.0U
+CGD  1 6 900PF
+CGS 1 2 40PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 4 2 DBODY
+.MODEL PMOS	PMOS	(LEVEL= 3		    TOX    = .5E-7 RS	 = .03		   RD	  = 0		    NSUB   = 3E16 LD	 = 0		   UO	  = 250 VTO	 = -2.8 	   PHI	  = .18 	    ETA    = .016 DELTA  = .1		   IS	  = 0		    KAPPA  = .005 THETA  = .08		   NFS	  = 1E10	    TPG    = -1.0 VMAX	 = 1E7		   XJ	  = .60E-6 CGSO	 = 0		   CGDO   = 0		    CGBO   = 0 )
+.MODEL DMIN D (   CJO=650E-12	   VJ=.50     M=0.93 FC=0.5  IS=1E-21 )
+.MODEL DMAX D (    CJO=700E-12	   VJ=0.50     M=0.5 FC=0.5  IS=1E-14  TT=10E-9)
+.MODEL DBODY D (   CJO=1100E-12      VJ=0.504	M=0.387 FC=0.5    BV=28    IS=1E-12	  N=1	 TT=1.2E-7)
+.MODEL RTEMP RES (TC1=6E-3     TC2=3E-5)
+.ENDS
+.SUBCKT SI9959N_SI 4 1 2
+M1 3 1 2 2 NMOS W=172600U L=1.0U
+R1 4 3 RTEMP .075
+CGD  1 6 350PF
+CGS 1 2 45PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL nmos	  nmos	  (level=  3		    TOX    = 5E-8 RS	 = 0.075	   RD	  = 0.0 	    LD	   = 4.5E-8 NSUB	 = .7E16	   VTO	  = 3.77 UO	 = 320		   DELTA  = 0.01	    VMAX   = 1E7 XJ	 = 1.45E-6	   KAPPA  = 0.1 	    ETA    = 1e-6 TPG	 = 1		   NFS	  = 6E10	    phi    = .5 CGSO	 = 0.0		   CGDO   = 0.0 	    CGBO   = 0.0)
+.MODEL DMIN D (CJO=400E-12	VJ=0.50     M=0.95 FC=0.5  is=1E-21 )
+.MODEL DMAX D (CJO=150E-12     VJ=0.50	   M=0.50 FC=0.5   is=1e-14	   tt=10e-9	 )
+.MODEL DBODY D (CJO=180E-12	 VJ=0.504     M=.387 FC=.5    BV = 58	TT=13E-8     IS= 1E-12	      N=1  )
+.MODEL RTEMP RES (TC1=12E-3    TC2=9E-5  )
+.ENDS
+.SUBCKT SMP60N03_10L_SI 4 1 2
+M1 3 1 2 2 NMOS W=2708000u L=.5u
+R1 4 3 RTEMP 2.2e-3
+CGS  1 2 888PF
+CGD  1 6 5000PF
+DMIN 6 4  DMIN
+DMAX 6 1  DMAX
+DBODY 2 4  DBODY
+.MODEL  NMOS       NMOS (  LEVEL  = 3               TOX    = 5E-8 RS     = 3.8e-3          RD     = 0                LD     = 0 NSUB   = 23.9E16         KP     = 2.865E-5 uo     = 500             VMAX   = 0               ETA    = .2E-3 XJ     = 5E-7            KAPPA  = .8              NFS    = 3E12 THETA  = 5E-3            TPG    = 1               CGBO   = 0 CGSO   = 0               CGDO   = 0               DELTA  = 0.1 )
+.MODEL DMIN D (CJO=6300E-12     VJ=.5      M=0.57 FC=0.5 )
+.MODEL DMAX D (CJO=5000E-12     VJ=.98      M=0.5 FC=0.5 is=.5e-19)
+.MODEL DBODY D (CJO=3000E-12     VJ=.6      M=0.36 FC=0.5 is=1e-12 TT=0.5E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1=8.5E-3   TC2=5E-6)
+.ENDS
+.SUBCKT SUP75N05_06_SI 4 1 2
+M1 3 1 2 2 NMOS W=5683760U L=.5U
+R1 4 3 RTEMP 37.5e-4
+CGS  1 2 3600PF
+CGD  1 6 2400PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 8E-8 RS     = 9.0E-4          RD     = 0              NSUB   = 1.695E17 UO     = 385 VMAX   = 0               XJ     = 5E-7            KAPPA  = 0.008 ETA    = 1.0E-4          THETA  = 0.01           TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = 3E10            DELTA  = 0.1)
+.MODEL DMIN D (CJO=4000E-12     VJ=.1      M=0.53 FC=0.5 IS=1E-20 tt=10e-9)
+.MODEL DMAX D (CJO=4000E-12     VJ=.9      M=0.79 FC=0.5   IS=1E-22 TT=10E-10)
+.MODEL DBODY D (CJO=3500E-12     VJ=.22      M=0.36 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=68)
+.MODEL RTEMP RES (TC1=75.5E-4   TC2=12E-6)
+.ENDS
+.SUBCKT SUP75N06_08_SI 4 1 2
+M1 3 1 2 2 NMOS W=8310000U L=.5U
+R1 4 3 RTEMP  49e-4
+CGS  1 2 3354PF
+CGD  1 6 2400PF
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 8E-8 RS     = 14.5E-4         RD     = 0               NSUB   = 1.55E17 UO     = 380             NFS    = 3E10            DELTA  = 0.1 VMAX   = 0               XJ     = 5E-7            KAPPA  = 0.008 ETA    = 1.0E-4          THETA  = 0.02            TPG    = 1 IS     = 0               LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 )
+.MODEL DMIN D (CJO=4000E-12  VJ=.1  M=0.53 FC=0.5 IS=1E-20 TT=10e-9)
+.MODEL DMAX D (CJO=4000E-12  VJ=.9  M=0.79 FC=0.5 IS=1E-22 TT=10E-10)
+.MODEL DBODY D (CJO=3500E-12 VJ=.22 M=0.36 FC=0.5 IS=1E-15 TT=1.4E-8 N=1 BV=68)
+.MODEL RTEMP RES (TC1=75.5E-4   TC2=12E-6)
+.ENDS
+.subckt SUP70N06_14_SI 4 1 2
+m1 3 1 2 2 nmos w=4251000u l=.5u
+r1 4 3 rtemp  5.5e-3
+cgs  1 2 1414pf
+cgd  1 6 2700pf
+dmin 6 4 dmin
+dmax 6 1 dmax
+dbody 2 4 dbody
+.model  nmos       nmos (  level  = 3               tox    = 8e-8 rs     = 2e-3            rd     = 0               ld     = 0 nsub   = 4e15            vto    = 4.26 uo     = 350             vmax   = 2e5             eta    = 3.0e-4 xj     = 1e-7            kappa  = 0.05            nfs    = .5e10 theta  = 0.36            tpg    = 1               cgbo   = 0 cgso   = 0               cgdo   = 0               delta  = 0.1 is     = 0 )
+.model dmin d (cjo=2300pf vj=.08  m=0.48 fc=0.5 is=1e-20 tt=10e-9)
+.model dmax d (cjo=900pf  vj=.06  m=1.5 fc=0.5   is=1e-16 tt=10e-9)
+.model dbody d (cjo=1550pf vj=.4  m=0.36 fc=0.5 is=1e-15 tt=1.4e-8 n=1 bv=68)
+.model RTEMP RES (tc1=7e-3   tc2=2e-5)
+.ends
+.subckt SUP60N06_18_SI 4 1 2
+m1 3 1 2 2 nmos w=3525000u l=.5u
+r1 4   3 rtemp 5e-3
+cgs  1 2 1360pf
+cgd  1 6 2000pf
+dmin 6 4 dmin
+dmax 6 1 dmax
+dbody 2 4 dbody
+.model  nmos       nmos (  level  = 3               tox    = 8e-8 rs     = 7e-3            rd     = 0               ld     = 0 nsub   = 4e15            vto    = 4.53 uo     = 380             vmax   = 6e5             eta    = 3.0e-4 xj     = 1e-7            kappa  = 0.05            nfs    = .5e10 theta  = 0.15            tpg    = 1               cgbo   = 0 cgso   = 0               cgdo   = 0               delta  = 0.1 is     = 0  )
+.model dmin d (cjo=1900e-12 vj=.08 m=0.58 fc=0.5 is=1e-20 tt=10e-9)
+.model dmax d (cjo=900e-12  vj=.06 m=1.5  fc=0.5 is=1e-16 tt=10e-9)
+.model dbody d (cjo=1350e-12 vj=.5 m=0.36 fc=0.5 is=1e-15 tt=1.4e-8 n=1 bv=68)
+.model RTEMP RES (tc1=12e-3   tc2=2e-5)
+.ends
+.SUBCKT SUP65N06_20p_SI 4 1 2
+M1 3 1 2 2 PMOS W=4010100u L=.5u
+R1 4 3 RTEMP 6.7e-3
+CGS  1 2 3410PF
+CGD  1 6 2550PF
+DMIN 4 6 DMIN
+DMAX 1 6 DMAX
+DBODY 4 2 DBODY
+.MODEL  pmos       pmos (LEVEL  = 3	TOX    = 7E-8 RS     = 4.2e-3	RD     = 0	NSUB   = 1.25E17 uo     = 300	theta  = 1e-6	kp     = .09600e-4 VMAX   = 0	XJ     = 1.7E-6	KAPPA  = 15e-2 ETA    = 0.1E-3	TPG    = -1 IS     = 0	LD     = 0 CGSO   = 0	CGDO   = 0	CGBO   = 0 NFS    = 1.1E12	DELTA  = 0.1)
+.MODEL DMIN D (CJO=4180E-12	VJ=.15	M=0.5	FC=0.5 )
+.MODEL DMAX D (CJO=3000E-12	VJ=.95	M=0.4	FC=0.5 is=.5e-24)
+.MODEL DBODY D (CJO=2450E-12	VJ=.50	M=0.38	FC=0.5 is=1e-10 TT=1.4E-8	N=1	BV=70)
+.MODEL RTEMP RES (TC1=9.5E-3	TC2=5e-6)
+.ENDS
+.SUBCKT V30061_SI 4 1 2
+M1 3 1 2 2 NMOS W=3879420u  L=.5u
+R1 4 3 RTEMP 45e-4
+CGS  1 2 1010e-12
+CGD  1 6 1000e-12
+DMIN 6 4 DMIN
+DMAX 6 1 DMAX
+DBODY 2 4 DBODY
+.MODEL  nmos       nmos (  LEVEL  = 3               TOX    = 5E-8 RS     = 75.5e-4          RD     = 0               NSUB   = 1.995E17 kp     = 1.15e-5           UO     = 400            vto=2.685 XJ     = 2.8E-7           KAPPA  = 0.05          gamma=1.25 ETA    = 3.0E-4          theta  = 0.001            TPG    = 1 IS     = 0                     LD     = 0 CGSO   = 0               CGDO   = 0               CGBO   = 0 NFS    = 2.5E12       DELTA  = 0.1 phi=.15 )
+.MODEL DMIN D (CJO=1330E-12     VJ=.15      M =0.5 FC=0.5 IS=1E-20 )
+.MODEL DMAX D (CJO=1350E-12     VJ=.60      M =0.45 FC=0.5 is=1e-22 )
+.MODEL DBODY D (     CJO=1800E-12    VJ=.8      M =0.36 FC=0.5 IS=1E-15 TT=12E-8 N=1 BV=40)
+.MODEL RTEMP RES (TC1 =16E-3   TC2 =13E-6)
+.ENDS

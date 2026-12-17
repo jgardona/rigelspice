@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/irlz14s.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT irlz14s 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=2.13221 LAMBDA=0.000337854 KP=3.16196 CGSO=3.74462e-06 CGDO=1.66236e-07
+RS 8 3 0.0164197
+D1 3 1 MD
+.MODEL MD D IS=4.82882e-09 RS=0.036912 N=1.5 BV=60 IBV=0.00025 EG=1 XTI=1 TT=0.0001 CJO=3.80841e-10 VJ=4.99997 M=0.552106 FC=0.5
+RDS 3 1 2.4e+06
+RD 9 1 0.037778
+RG 2 7 17.3882
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50 CJO=4.60351e-10 VJ=0.763064 M=0.895168 FC=1e-08
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.400081 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 4.60351e-10
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.400081
+.ENDS irlz14s

@@ -1,0 +1,111 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/simid.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+******************************************************************
+*
+* EPCOS AG
+* Bereich Kondensatoren
+* EMV-Bauelemente
+* D-89520 Heidenheim
+* In den Seewiesen 26
+*
+* Tel. (07321) 326-0	(Zentrale)
+*                 -211	Entwicklung EMV-Bauelemente
+*                 -293	FAX
+* Email wolfgang.sammet@epcos.com
+*
+******************************************************************
+* Bitte lesen Sie die Hinweise in der Datei "Liesmich.txt" .
+* Please read the hints in "Readme.txt" .
+******************************************************************
+*
+*
+* Library SIMID.lib
+* Version 2.00 (Tue Dec 14 09:14:04 MET 1999)
+*
+******************************************************************
+* SPICE-Simulationsdaten für SMD-Induktivitäten
+* SPICE simulation data for SMD chokes
+* 	SIMID 0402, 0603, 0805, 1008, 1210, 1812, 2220
+*	(R) SIMID is a registered trademark of EPCOS AG
+******************************************************************
+*
+* ----
+
+.subckt SIMID_BASE2 A B  PARAMS:  L1a=1.e-12 R1a=1.e-12 R2a=1.e-12 C1a=1.e-12 Rpa=1.e15
+L1a A 2 {L1a}
+R1a 2 3 {R1a}
+R2a 11 B {R2a}
+C1a A B {C1a}
+Rpa A B {Rpa}
+.ENDS
+.subckt SIMID_BASE1A A B PARAMS: R1a=1.e-12 R2a=1.e-12 Rp1a=1.e15 Rp2a=1.e15 L1a=1.e-12 Lp1a=1.e-12 Lp2a=1.e-12 C1a=1.e-12
+R1a 2 100 {R1a}
+R2a A B {R2a}
+Rp1a 101 B {Rp1a}
+Rp2a 110 B {Rp2a}
+L1a A 2 {L1a}
+Lp1a 100 101 {Lp1a}
+Lp2a 100 110 {Lp2a}
+C1a A B {C1a}
+.ENDS
+.subckt SIMID_BASE2A A B PARAMS: R1a=1.e-12 R2a=1.e-12 R3a=1.e-12 R4a=1.e-12 R5a=1.e-12 Rp1a=1.e15 Rp2a=1.e15 L1a=1.e-12 L2a=1.e-12 Lp1a=1.e-12 Lp2a=1.e-12 C1a=1.e-12 C2a=1.e-12
+R1a 2 100 {R1a}
+R2a A 3 {R2a}
+R3a 4 B {R3a}
+R4a 3 B {R4a}
+R5a 3 5 {R5a}
+Rp1a 101 3 {Rp1a}
+Rp2a 110 3 {Rp2a}
+L1a A 2 {L1a}
+L2a 3 4 {L2a}
+Lp1a 100 101 {Lp1a}
+Lp2a 100 110 {Lp2a}
+C1a A 3 {C1a}
+C2a 5 B {C2a}
+.ENDS
+.subckt SIMID_BASE4 A B PARAMS: R1a=1.e-12 R2a=1.e-12 R3a=1.e-12 R4a=1.e-12 R5a=1.e-12 R6a=1.e-12 R7a=1.e-12 R8a=1.e-12 Rp1a=1.e15 Rp2a=1.e15 L1a=1.e-12 L2a=1.e-12 L3a=1.e-12 L4a=1.e-12 Lp1a=1.e-12 Lp2a=1.e-12 C1a=1.e-12 C2a=1.e-12 C3a=1.e-12 C4a=1.e-12
+R1a 2 100 {R1a}
+R2a A 3 {R2a}
+R3a 4 5 {R3a}
+R4a 3 5 {R4a}
+R5a 6 7 {R5a}
+R6a 5 7 {R6a}
+R7a 8 B {R7a}
+R8a 7 B {R8a}
+Rp1a 101 3 {Rp1a}
+Rp2a 110 3 {Rp2a}
+L1a A 2 {L1a}
+L2a 3 4 {L2a}
+L3a 5 6 {L3a}
+L4a 7 8 {L4a}
+Lp1a 100 101 {Lp1a}
+Lp2a 100 110 {Lp2a}
+C1a A 3 {C1a}
+C2a 3 5 {C2a}
+C3a 5 7 {C3a}
+C4a 7 B {C4a}
+.ENDS
+.subckt SIMID_BASE5 A B PARAMS: R1a=1.e-12 R2a=1.e-12 R3a=1.e-12 R4a=1.e-12 R5a=1.e-12 R6a=1.e-12 Rp1a=1.e15 Rp2a=1.e15 L1a=1.e-12 L2a=1.e-12 L3a=1.e-12 Lp1a=1.e-12 Lp2a=1.e-12 C1a=1.e-12 C2a=1.e-12 C3a=1.e-12
+R1a 2 100 {R1a}
+R2a A 3 {R2a}
+R3a 4 5 {R3a}
+R4a 3 5 {R4a}
+R5a 6 B {R5a}
+R6a 5 B {R6a}
+Rp1a 101 3 {Rp1a}
+Rp2a 110 3 {Rp2a}
+L1a A 2 {L1a}
+L2a 3 4 {L2a}
+L3a 5 6 {L3a}
+Lp1a 100 101 {Lp1a}
+Lp2a 100 110 {Lp2a}
+C1a A 3 {C1a}
+C2a 3 5 {C2a}
+C3a 5 B {C3a}
+.ENDS

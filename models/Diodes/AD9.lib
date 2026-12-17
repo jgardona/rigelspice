@@ -1,0 +1,50 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/AD9.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+****************
+*SRC=AD8072jn;AD8072jn;Opamps;AD-"ADxxx";Dual/Triple Video Amp
+*SYM=ADOPAMP
+* AD8072jn SPICE Macro-model       rev B; 6/6/97,SMR,ADI
+* Copyright 1997 by Analog Devices, Inc.
+* This model will give typical performance characteristics
+* for the following parameters;
+*     closed loop gain and phase vs bandwidth
+*     output current and voltage limiting
+*     offset voltage (is static, will not vary with vcm)
+*     ibias (again, is static, will not vary with vcm)
+*     slew rate and step response performance
+*     (slew rate is based on 10-90% of step response)
+*     current on output will be reflected to the supplies
+*     vnoise, referred to the input
+*     inoise, referred to the input
+*     distortion is not characterized
+* Node assignments
+*                non-inverting input
+*                | inverting input
+*                | | positive supply
+*                | | |  negative supply
+*                | | |  |  output
+*                | | |  |  |
+* ----
+
+.SUBCKT AD1580   8 1
+r1 1 2 13.0k
+r2 2 3 21k
+r3 2 4 105k
+r4 3 5 2.73k
+c1 4 6 10e-12
+q1 7 3 8 qn1
+q2 4 5 8 qn2
+q3 8 6 1 qp1
+vic 5 7 0
+f1 1 8 vic 0.8
+g1 6 8 4 3 2e-4
+.model qn1 npn(bf=100 vaf=100)
+.model qn2 npn(bf=100 vaf=100)
+.model qp1 pnp(bf=50k vaf=100)
+.ends ad1580

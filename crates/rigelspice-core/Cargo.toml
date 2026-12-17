@@ -23,6 +23,13 @@ name = "model_library"
 path = "examples/model_library/main.rs"
 test = true
 
+# The generator of the KiCad model library, run by hand (contracts/maintainer-tool.md of feature
+# 036).
+[[example]]
+name = "kicad_library"
+path = "examples/kicad_library/main.rs"
+test = true
+
 [features]
 # End-to-end tests that run a real ngspice from PATH.
 ngspice-tests = []

@@ -1,0 +1,183 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/UCC28C42_TRANS.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PSpice Model Editor - Version 16.0.0
+*
+*$
+*****************************************************************************
+** This product is designed as an aid for customers of Texas Instruments.  **
+** No warranties, either expressed or implied, with respect to this third  **
+** party software (if any) or with respect to its fitness for any          **
+** particular purpose is claimed by Texas Instruments or the author. The   **
+** software (if any) is provided solely on an "as is" basis. The entire    **
+** risk as to its quality and performance is with the customer             **
+*****************************************************************************
+*
+* This model was developed for Texas Instruments Incorporated by:
+*   AEi Systems, LLC
+*   5777 W. Century Blvd., Suite 876
+*   Los Angeles, California  90045
+*
+* This model is subject to change without notice. Neither Texas Instruments Incorporated
+* nor AEi Systems is responsible for updating this model.
+* For more information regarding modeling services, model libraries and simulation
+* products, please call AEi Systems at (310) 216-1144, or contact AEi Systems by email:
+* info@AENG.com. Or visit AEi Systems on the web at http://www.AENG.com.
+*
+*****************************************************************************
+*
+* (C) Copyright 2008 Texas Instruments Incorporated. All rights reserved.
+* Released by: Analog e-Lab Design Center, Texas Instruments Inc.
+* Part: UCC28C42 (can be used for UCC38C42 also)
+* Date: 11/05/2008
+* Model Type: Transient Steady State
+* Simulator: PSpice
+* EVM Order Number: UCC38C44
+* EVM Users Guide: slua274a, Oct 2008
+* Datasheet: slus458d, Rev Jan 2007
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+*****************************************************************************
+* ----
+
+.SUBCKT UCC28C42_STEADY  COMP   FB   CS   RTCT    GND    OUT   VDD   VREF
+STOF1 8 GND RTCT GND SOSC
+GBDISCH RTCT GND Value = { IF ( V(8,GND) < 2.5 & V(13,GND) > 2.5, 8.4M, 0 ) }
+RPULL 8 VREF 100K
+STOF2 VDD 19 VDD GND SUVLO
+RUVLO 19 GND 1MEG
+RSTDBY VDD GND 309K
+ROP 10 GND 2535
+EBREF 13 GND Value = { IF ( V(19,GND) > 6, 5, 0 ) }
+RREG 10 VREF 0.158
+CREF VREF GND 1N
+V3 13 10 0
+GB6 19 GND Value = { IF (V(19,GND) > 4 , IF((I(V3)-I(EMY19))>2, 2, IF((I(V3)-I(EMY19))<0, 0,(I(V3)-I(EMY19)))), 0 ) }
+EB3 21 GND Value = { IF ( V(CS,GND) > V(16,GND), 5, 0 ) }
+R7 CS GND 1MEG
+RDELAY 21 22 1K
+CDELAY 22 GND 200P
+XAMP VREF FB COMP GND 28C4xAMP
+R4 12 11 2MEG
+R6 11 GND 1MEG
+EB2 16 GND Value = { IF ( V(11,GND) > 1, 1, V(11,GND) ) }
+V4 COMP 9 1
+D1 9 12 D2
+EMY19 191 GND VALUE = {V(19,GND)}
+XDRIVE 191 GND 5 OUT FETOUTC4X
+XLATCH 8 VREF 22 GND 6 7 FFLOPC2
+EOut 5 GND Value = { IF ( V(VREF,GND) > 2.5 & V(7,GND) > 2.5 & V(8,GND) > 2.5, 5, 0 ) }
+.MODEL SOSC SW (RON=10000 ROFF=1MEG VT=1.45 VH=0.95)
+.MODEL SUVLO SW (RON=.01 ROFF=10MEG VT=11.75 VH=2.75)
+.MODEL D2 D
+.ENDS UCC28C42_STEADY
+.SUBCKT 28C4xAMP  4     1    9   20
+R1 10 4 100K
+R2 10 20 100K
+R3 6 20 316MEG
+C1 6 20 8.7p
+E1 5 20 6 20 1
+R4 1 20 50MEG
+I2 4 9 1m
+R6 20 3 300
+Q1 20 13 9 QPMOD
+I3 13 20 68U
+D14 3 13 DMOD
+D15 20 6 DCLAMP
+L1 2 3 10U
+C2 3 20 200P
+R9 5 2 5
+C5 2 20 0.02U
+G1 20 6 10 1 100U
+.MODEL QPMOD PNP BF=217.647
+.MODEL DCLAMP D (RS=10 BV=6.8 IBV=.01)
+.MODEL DMOD D
+.ENDS 28C4xAMP
+.SUBCKT FETOUTC4X  Vcc  Gnd In Out
+Rm1 Vcc Out 10MEG
+M1 Vcc 3 Out Out _NMOS
+Rm2 Out Gnd 10MEG
+M2 Gnd 3 Out Out _PMOS
+EB1 2 Out Value= { IF ( V(In,Gnd) > 2 , 5 , -5 ) }
+R1 2 3 75
+C2 3 Gnd 10p
+C3 3 Vcc 10p
+R2 3 Gnd 10Meg
+.MODEL _NMOS NMOS KP=1 NSUB=1E9 RD=10 VTO=3
+.MODEL _PMOS PMOS KP=1 RD=5.5 VTO=-3 NSUB=1E9
+.ENDS FETOUTC4X
+.SUBCKT FFLOPC2 1  2 11 12 5  6
+X1 7 4 2 8 NAND3_0C2
+X2 8 3 10 9 NAND3_0C2
+X3 1 8 10 7 NAND3_1C2
+X4 4 9 1 10 NAND3_0C2
+X5 4 7 6 5 NAND3_1C2
+X6 5 10 3 6 NAND3_0C2
+X7 11 4 INV
+X8 12 3 INV
+.ENDS FFLOPC2
+.SUBCKT NAND3_0C2 1 2 3 4
+E1 5 0 VALUE = { IF ( (V(1)>800M) & (V(2)>800M) & (V(3)>800M), 0, 5 ) }
+R1 5 4 100
+C1 4 0 20P IC=0
+.ENDS NAND3_0C2
+.SUBCKT NAND3_1C2 1 2 3 4
+E1 5 0 VALUE = { IF ( (V(1)>800M) & (V(2)>800M) & (V(3)>800M), 0, 5 ) }
+R1 5 4 100
+C1 4 0 20P IC=3.5
+.ENDS NAND3_1C2
+.SUBCKT INV 1 2
+E1 3 0 VALUE = { IF ( V(1)>800mV, 0, 5 ) }
+R1 3 2 100
+C1 2 0 10P IC=3.5
+.ENDS INV
+.SUBCKT UCC28C42_START  COMP   FB   CS   RTCT    GND    OUT   VDD   VREF
+STOF1 8 GND RTCT GND SOSC
+GBDISCH RTCT GND Value = { IF ( V(8,GND) < 2.5 & V(13,GND) > 2.5, 8.4M, 0 ) }
+RPULL 8 VREF 100K
+STOF2 VDD 19 VDD GND SUVLO
+RUVLO 19 GND 1MEG
+RSTDBY VDD GND 309K
+ROP 10 GND 2535
+EBREF 13 GND Value = { IF ( V(19,GND) > 6, 5, 0 ) }
+RREG 10 VREF 0.158
+CREF VREF GND 1N
+V3 13 10
+GB6 19 GND Value = { IF (V(19,GND) > 7 , IF((I(V3)-I(EMY19))>100e-3, 100e-3, IF((I(V3)-I(EMY19))<0, 0,(I(V3)-I(EMY19)))), 0 ) }
+EB3 21 GND Value = { IF ( V(CS,GND) > V(16,GND), 5, 0 ) }
+R7 CS GND 1MEG
+RDELAY 21 22 1K
+CDELAY 22 GND 200P
+XAMP VREF FB COMP GND 28C4xAMP
+R4 12 11 2MEG
+R6 11 GND 1MEG
+EB2 16 GND Value = { IF ( V(11,GND) > 1, 1, V(11,GND) ) }
+V4 COMP 9 1
+D1 9 12 D2
+EMY19 191 GND VALUE = {V(19,GND)}
+XDRIVE 191 GND 5 OUT FETOUTC4X
+XLATCH 8 VREF 22 GND 6 7 FFLOPC2
+EOut 5 GND Value = { IF ( V(VREF,GND) > 2.5 & V(7,GND) > 2.5 & V(8,GND) > 2.5, 5, 0 ) }
+.MODEL SOSC SW (RON=.01 ROFF=1MEG VT=1.45 VH=0.95)
+.MODEL SUVLO SW (RON=.01 ROFF=10MEG VT=11.75 VH=2.75)
+.MODEL D2 D
+.ENDS UCC28C42_START
+.SUBCKT FLYBACK_UCC28C4x 1   7   5  4  6 PARAMS: L=12u NC=100 NP=1 RB=6.8 F=190k EFF=1 TS=300n
+GB1 1 7 Value={ V(4)*I(VM1)/(EFF*V(1)) }
+EB2 2 7 Value={ IF ( V(5) > 0 , (V(5)*NC/(RB))+(V(1)*TS/L) , 0 ) }
+EB3 3 7 Value={ IF ( V(2)-(1/NP*V(4)/(L*F*(1+(1/NP*V(4)/V(1))))) > 0 , V(2)-(1/NP*V(4)/(L*F*(1+(1/NP*V(4)/V(1))))) , 0 ) }
+GB4 7 8 Value={ L*F*EFF*(V(2)**2-V(3)**2)/(2*V(4)) }
+EB5 6 7 Value={ IF ( L*F*(V(2)-V(3))/V(1) < 1 , L*F*(V(2)-V(3))/V(1) , 1 ) }
+VM1 8 4
+.ENDS FLYBACK_UCC28C4x

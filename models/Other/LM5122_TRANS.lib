@@ -1,0 +1,74 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5122_TRANS.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM5122
+*****************************************************************************
+* (C) Copyright 2013, 2014 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM5122
+* Date: 15SEP2014
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: LM5122EVM-1PH
+* EVM Users Guide: SNVU197 JANUARY 2013
+* Datasheet: SNVS954D-APRIL 2013-REVISED SEPTEMBER 2013
+*
+* Model Version: Final 1.10
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+* Final 1.10
+* Bugfix.
+****************************************************************************
+* ----
+
+.subckt Slope_Generator_U6_H1 1 2 3 4
+H_U6_H1         3 4 VH_U6_H1 1
+VH_U6_H1         1 2 0V
+.ends Slope_Generator_U6_H1
+.subckt RT_SYNC_Oscillator_U9_H1 1 2 3 4
+H_U9_H1         3 4 VH_U9_H1 1
+VH_U9_H1         1 2 0V
+.ends RT_SYNC_Oscillator_U9_H1
+.SUBCKT LDCR 1 2 PARAMS: L=1u DCR=20m
+L1 1 INT1 {L}
+R1 INT1 2 {DCR}
+.ENDS LDCR
+.SUBCKT CESR 1 2 PARAMS: C=10u ESR=2m ESL=1n
+C1 1 INT1 {C}
+R1 INT1 INT2 {ESR}
+L1 INT2 2 {ESL}
+.ENDS CESR
+.SUBCKT CMPZ5240B  1 2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 8
+.MODEL DF D ( IS=14.4p RS=32.0 N=1.10 CJO=71.6p VJ=0.750 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=2.88f RS=13.1 N=3.00 )
+.ENDS

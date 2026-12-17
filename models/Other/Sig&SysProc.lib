@@ -1,0 +1,101 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Sig&SysProc.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Sig&SysProc.lib Kubov V.I. 29.08.2010
+*
+* ------------------ Base ------------------
+* ----
+
+.subckt amp in out
+E1 out 0 in 0 {K}
+.param K=1
+.ends amp
+.subckt ampInv in out
+E1 out 0 in 0 {-K}
+.param K=1
+.ends ampInv
+.subckt sum in1 in2 out
+E1 N001 0 in1 0 1
+E2 out N001 in2 0 1
+.ends sum
+.subckt subtr inP inN out
+E1 N001 0 inN 0 -1
+E2 out N001 inP 0 1
+.ends subtr
+.subckt mul in1 in2 out
+B1 out 0 V=V(in1)*V(in2)
+R1 in1 0 1G
+R2 in2 0 1G
+.ends mul
+.subckt div in1 in2 out
+B1 out 0 V=V(in1)/V(in2)
+R1 in1 0 1G
+R2 in2 0 1G
+.ends div
+.subckt integ in out
+G1 0 out in 0 1
+C1 out 0 {1/K} ic=0
+.param K=1.0
+.ends integ
+.subckt integT in out
+G1 0 out in 0 1
+C1 out 0 {T} ic=0
+.param T=1e-3
+.ends integT
+.subckt deriv in out
+C1 d in 1e-21
+R1 d 0 1
+B1 out 0 V=V(d)*1e21*{K}
+.param K=1.0
+.ends deriv
+.subckt derivT in out
+C1 d in 1e-21
+R1 d 0 1
+B1 out 0 V=V(d)*1e21*{T}
+.param T=1e-3
+.ends derivT
+.subckt sinX in out
+B1 out 0 V=sin(V(in))
+R1 in 0 1G
+.ends sinX
+.subckt cosX in out
+B1 out 0 V=cos(V(in))
+R1 in 0 1G
+.ends cosX
+.subckt expX in out
+B1 out 0 V=exp(V(in))
+R1 in 0 1G
+.ends expX
+.subckt LnX in out
+B1 out 0 V=Ln(V(in))
+R1 in 0 1G
+.ends LnX
+.subckt LogX in out
+B1 out 0 V=Log10(V(in))
+R1 in 0 1G
+.ends LogX
+.subckt powN in out
+B1 out 0 V=pow(V(in),{N})
+R1 in 0 1G
+.param N=2
+.ends powN
+.subckt intK in out
+G1 0 out in 0 1
+C1 out 0 {T/k} ic=0
+.param k=1 T=1e-3
+.ends intK
+.subckt genTime p
+B1 p 0 V=time
+.ends genTime
+.subckt genSinA p
+V1 p 0 SINE(0 {A} {Fr}) AC 1 0
+.param A=1 Fr=1K
+.ends genSin
+.subckt genStep1 p
+V1 p 0 PULSE(0 1 1p 1p 1p) AC 1
+.ends genStep1

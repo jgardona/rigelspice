@@ -1,0 +1,82 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/other.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*-----------------------------------------------------------
+*»Ì¼Ìfq
+*-----------------------------------------------------------
+*@@Xg
+*
+*    vc2  ¤UügÖÇ·éÎ^¤UñHpÌQAub
+*    vc1  ¤UügÖÇ·éÎ^¤UñHpÌub
+*    dp0  _C|[Aei
+*    yag3  21MHz¢¢Á¸RfqªØAei
+*    vr0,vl0,vc0    d³§äÌó®fqiqAkAbj
+*    lq0  PwªÌRC     .ac  @p
+*    lq1  PwªÌRC     .tran  p
+*    6c4  RÉ@gm=5m moh Ê=10 Rp=20K
+*    xtal »U®q
+*    KFT82_43 KFT82_61 KFT50_43 KFT50_61 KFB801 KFB101 `üHgXQü
+*    KFB101-3  `üHgX@Rü
+*    ¼zIyAv@PQOdB@üÍïR 1G
+*
+*-----------------------------------------------------------
+*IyAv@PQOdB@üÍïR 1G
+*-----------------------------------------------------------
+*                + - out
+* ----
+
+.subckt   KFB101-3  ina  inb  inc  outa outb outc params:   T=5  N=1
+L00  ina  5    { 609nH * T*T*N }
+L01  inb  6    { 609nH * T*T*N }
+L02  inc  7    { 609nH * T*T*N }
+K00  L00  L01  L02  0.999
+T0   5    0    outa 0    z0=150    td={ (9*T-3)/300/0.7*N*1n   }
+T1   6    0    outb 0    z0=150    td={ (9*T-3)/300/0.7*N*1n   }
+T2   7    0    outc 0    z0=150    td={ (9*T-3)/300/0.7*N*1n   }
+L10  5    outa .1uH
+L11  6    outb .1uH
+L12  7    outc .1uH
+C00  ina  inb  1pF
+C01  inb  inc  1pF
+C02  ina  inc  1pF
+C10  5    6    1pF
+C11  6    7    1pF
+C12  5    7    1pF
+.ends
+.subckt   sh   clk  in   out
+ein  10   0   value = { v(in) }
+.model  shsw    vswitch(RON=1, ROFF=1G, VON=1, VOFF=0)
+sw1  10   12    clk 0   shsw
+chld 12   0   1p
+eout out  0    value = { v(12) }
+rout    out 0   1G
+.ends
+.subckt   shp  3    1   2
+ein  10   0   value = { v(1) }
+.model  shsw1 vswitch(RON=1, ROFF=1G, VON=0   , VOFF=0.25)
+.model  shsw2 vswitch(RON=1, ROFF=1G, VON=1   , VOFF=0.75)
+sw1  10   12   3   0   shsw2
+chl1 12    0   100p
+sw2  12   22   3   0   shsw1
+chl2 22    0   0.1p
+e2   2     0   value = { v(22) }
+rd  2   0   1G
+.ends
+.subckt   sh4  1    2   3   4   5   6
+x1p 1   2   3   shp
+x2p 1   3   4   shp
+x3p 1   4   5   shp
+x4p 1   5   6   shp
+.ends
+.subckt tc4066b a1  a2  ctl GND
+rpin    ctl GND 100Meg
+rsin    ctl 1   2k
+cin     1   GND 30p
+.model  shsw2 vswitch(RON=2k, ROFF=1G, VON=2   , VOFF=1.75)
+sw1  a1  a2  1  GND shsw2
+.ends

@@ -64,6 +64,26 @@ fn choosing_a_part_of_a_file_is_one_undo_step_and_keeps_wires() {
     assert_eq!(f.app().doc.schematic.wires.len(), 1);
 }
 
+/// Feature 036 (contracts/user-interface.md): the picker opens in the bundled library, then in the
+/// folder of the chosen file.
+#[test]
+fn the_picker_opens_in_the_model_library_then_beside_the_chosen_file() {
+    let (mut f, _) = library_device();
+    let library = rigelspice::platform::model_folder::model_folder();
+    assert_eq!(
+        library,
+        Some(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("models")),
+        "the source tree's models folder is found"
+    );
+    browse(&mut f, "two_parts.lib");
+    browse(&mut f, "two_parts.lib");
+    let starts = f.dialogs.model_start.lock().unwrap().clone();
+    assert_eq!(
+        starts,
+        [library, model("two_parts.lib").parent().map(Into::into)]
+    );
+}
+
 #[test]
 fn cancel_changes_nothing() {
     let (mut f, id) = library_device();

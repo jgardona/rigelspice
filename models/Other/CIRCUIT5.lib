@@ -1,0 +1,14 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/CIRCUIT5.CIR
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT TLINE 1 2 3 4
+T1 1 2 3 4 Z0=50 TD=1.5NS
+T2 2 0 4 0 Z0=100 TD=1NS
+.ENDS TLINE

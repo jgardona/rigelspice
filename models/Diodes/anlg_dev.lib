@@ -1,0 +1,430 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/anlg_dev.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Analog Devices Opamps, Transistor Arrays, Analog Multipliers,
+* Buffer, Switches, Voltage References
+*
+* $Revision:   1.25  $
+* $Author:   RPEREZ  $
+* $Date:   27 Jul 1998 13:34:32  $
+*
+*
+*---------------------------------------------------------------------------
+*
+*  Analog Devices SPICE Macro-model Library    Release K, 1/95
+*
+*  Copyright 1995 by Analog Devices, Inc.
+*
+*  LICENSE STATEMENT
+*
+*  The information on this diskette is protected under the
+*  United States copyright laws.  Analog Devices, Inc. ("ADI")
+*  hereby grants users of these macro-models hereto referred
+*  to as licensee, a nonexclusive, nontransferable license to
+*  use these macro-models as long as the licensee abides by
+*  the terms of this agreement.  Before using the macro-
+*  models, the licensee should read this license.  If the
+*  licensee does not accept these terms, this diskette should
+*  be returned to ADI within 30 days.
+*
+*  The licensee may not sell, loan, rent, lease, or license
+*  the macro-models, in whole, in part, or in modified form,
+*  to anyone outside the licensee's company.  The licensee
+*  may modify these macro-models to suit his specific
+*  applications, and the licensee may make copies of this
+*  diskette or macromodels for use within his company only.
+*
+*  These macro-models are provided "AS IS, WHERE IS, AND WITH
+*  NO WARRANTY OF ANY KIND EITHER EXPRESSED OR IMPLIED,
+*  INCLUDING BUT NOT LIMITED TO ANY IMPLIED WARRANTIES OF
+*  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE."
+*
+*  In no event will ADI be liable for special, collateral,
+*  incidental, or consequential damages in connection with or
+*  arising out of the use of these macro-models.  ADI
+*  reserves the right to make changes to the products and the
+*  macro-models without prior notice.
+*
+*
+* APPLICATIONS INFORMATION
+*
+* The SPICE macro-models on this diskette, as of the above
+* release date, are the most current for Analog Devices
+* products.  As more models are completed, new
+* releases of this diskette will be issued.  With Release
+* K, the ADSpice library now has 446 macromodels, which is
+* an increase of 18 models over Release J.
+*
+* The model library contains many types of models in addition
+* to op amps.  The types of models are:  op amps, instrumentation
+* amplifiers, references, switches, variable gain amplifiers,
+* multipliers, matched transistors, buffers, and a balanced line
+* receiver.
+*
+* All the models have an advanced architecture that allows
+* for multiple poles and zeros to model accurately the AC
+* and transient response of the device.  Unique to ADI, the
+* following models contain noise sources, allowing SPICE
+* analysis of the total noise of a circuit:
+*
+*        AD581                    AD584
+*        AD587                    AD588
+*        AD645                    AD680
+*        AD712                    AD743
+*        AD745                    AD780
+*        AD797                    OP113
+*        OP176                    OP177
+*        OP213                    OP27
+*        OP275                    OP285
+*        OP37                      OP413
+*        OP77                      REF01
+*        REF02                    REF05
+*        REF10                    SSM2017
+*        AD795                    OP284
+*        AD603                    SSM2135
+*
+* This diskette contains macro-model net-lists in a single
+* compressed file.  It does NOT contain actual SPICE
+* simulation software which the user must obtain on their own.
+* All model net-lists conform to the standard SPICE format
+* and can be run on most SPICE based simulators.  An example
+* circuit net-list is included in the file "EXAMPLE.CIR", which
+* can be run to check the model on a specific simulator.
+*
+* For more information on the ADSpice models, please contact
+* the ADI literature department and request the following
+* application notes:
+*
+* AN110, AN117, AN120, AN126, AN132, and AN138
+*
+* Contact:   Analog Devices, Inc.
+*                  Literature Dept.
+* 	      One Technology Way
+* 	      PO Box   9106
+* 	      Norwood, MA 02062      USA
+*
+* Phone:   (800) ANALOGD  (262-5643)
+*
+* MODEL REVISIONS
+*
+* Some of the models have been revised since the last release
+* the diskette.  If a model was revised, the release letter
+* on the first line of the file was changed, and the
+* revisions are documented in the comments at the beginning
+* of the net-list file.
+*
+* In addition, the hyphen from the names of the models
+* has been removed to avoid confusion between the file name
+* and the model name.  This was done for almost all of the
+* models.
+*
+* OPEN-LOOP GAIN AND PHASE
+*
+* A common mistake in simulating an amplifier's open-loop
+* gain and phase performance is to run the model open-loop.
+* Like the actual device, without feedback, even a small
+* amount of offset can cause the circuit to saturate to
+* either supply rail.  Because of the saturation, the model
+* gives a much lower open-loop gain.  Thus, the model needs
+* to be run closed-loop.  Typically, the easiest way to do
+* this is to run the model in an inverting op amp
+* configuration and have SPICE plot the log of the output
+* minus the log of the inverting input.
+*
+* TRANSIENT ANALYSIS
+*
+* One of the most difficult problems in using SPICE is
+* convergence.  As the number of nodes increases, so do the
+* calculations needed for convergence.  If the analysis
+* quits due to non-convergence, then adding the following
+* line to the circuit net-list will help in most cases:
+*
+*         .OPTIONS  ITL4=40
+*
+* This increases the number of iterations from the default
+* of 10 to 40.  The SPICE simulator will then make 40
+* iterations to try to find the next point of the transient
+* solution before going to a smaller time step.
+*
+* NEGATIVE CAPACITANCE
+*
+* Some SPICE simulators do not allow the use of a negative
+* capacitor, which is used in some macro-models to properly
+* shape the frequency response.  Those simulators will
+* issue an error message stating that the negative
+* capacitor is not permissible.  When this problem is
+* encountered, change the sign of the negative capacitor to
+* positive.  Then, change the signs of the two resistors in
+* the same stage to negative.
+*
+* POWER DISSIPATION
+*
+* All models accurately model the supply current of the
+* part including the output current.  To calculate the
+* power dissipation of the circuit, the supply current
+* should be multiplied by the supply voltage.  This may
+* give a different number compared to the total power
+* dissipation printed at the end of all SPICE ".OUT" files.
+* The discrepancy is due to higher than normal internal
+* currents, which are not added to the supply current.
+* The noise models are especially affected by this because
+* of the large currents in the internal stages needed to
+* keep the noise low.  Thus, always use the actual supply
+* currents to calculate the total power dissipation and do
+* not use SPICE's printed power dissipation in the ".OUT"
+* file.
+*
+*
+*  -------------------------------------------------------------------------
+*
+* * OP AMP MODEL TEST CIRCUIT
+* *
+* *  This net-list will test the OP-42 model in a simple
+* *  inverting gain of -1 circuit.  Three different types
+* *  of waveforms will be simulated:  DC, AC and transient.
+* *  This file can be used as direct input to your SPICE
+* *  simulator software.
+* *  To look at the output, enter "TYPE EXAMPLE.OUT"
+* *  An output file generated using PSpice 6.0 is saved
+* *  in the file "COMPARE.OUT" to check your output.
+* *
+* X1   0   2   4   5   3   OP42
+* RIN  1   2   2K
+* RF   3   2   2K
+* VP   4   0   DC 15
+* VN   5   0   DC -15
+* VIN  1   0   DC 0 AC 1 PULSE(-100M 100M 0 5N 5N 1U 2U)
+* .DC VIN -10 10 1
+* .PRINT DC V(3)
+* .AC DEC 10 10K 100MEG
+* .PLOT AC VM(3) VP(3)
+* .TRAN 20N 2U
+* .PLOT TRAN V(3)
+* .INC OP42.CIR
+* .END
+*
+* ----------------------------------------------------------------------------
+*
+*$
+*  AD1580 Spice Macro-model   8/96, Rev A
+*
+*  Copyright 1996 by Analog Devices, Inc.
+*
+* Refer to "README.DOC" file for License Statement.
+* Use of this model indicates your acceptance with
+* the terms and provisions in the License Statement.
+*
+* Node assignments
+*                   zener diode cathode
+*                   | zener diode anode
+*                   | |
+*                   | |
+*                   | |
+*                   | |
+* ----
+
+.SUBCKT AD1580/AD   1 8
+r1 1 2 13.0k
+r2 2 3 21k
+r3 2 4 105k
+r4 3 5 2.73k
+c1 4 6 10e-12
+q1 7 3 8 qn1
+q2 4 5 8 qn2
+q3 8 6 1 qp1
+vic 5 7 0
+f1 1 8 vic 0.8
+g1 6 8 4 3 2e-4
+.model qn1 npn(bf=100 vaf=100)
+.model qn2 npn(bf=100 vaf=100)
+.model qp1 pnp(bf=50k vaf=100)
+.ends
+.SUBCKT AD9621/AD VINP VINN 100 110 VOUT
+C1 5 VOUT 1.5E-12
+C2 VOUT 6 1.5E-12
+CINT 13 0 7.5E-12
+F1 100 5 V1 1
+F2 6 110 V2 1
+G1 100 9 POLY(1) (5,0) 0.392 -0.13
+G2 10 110 POLY(1) (6,0) 0.392 0.13
+GM1 5 7 POLY(1) (1,3) 0.006 0.002
+GM2 8 6 POLY(1) (2,4) 0.006 -0.002
+D1 9 100 D
+D2 110 10 D
+V1 100 8 0
+V2 7 110 0
+V3 6A 0 DC -2.4
+D3 6A 6 D1
+V4 5A 0 DC 2.4
+D4 5 5A D1
+V5 5B 0 DC 3.6
+D5 5B 5 D1
+V6 6B 0 DC -3.6
+D6 6 6B D1
+I1 100 1 .7E-3
+I2 2 110 1.1E-3
+I3 100 3 .7E-3
+I4 4 110 1.1E-3
+Q1 110 VINP 1 100 PA
+Q2 100 VINP 2 110 NA
+Q3 100 VINN 4 110 NA
+Q4 110 VINN 3 100 PA
+Q5 9 9 13 110 NB 1.2
+Q6 10 10 13 100 PB
+Q7 100 9 11 110 NB 2.4
+Q8 110 10 12 100 PB 2
+R1 100  5 300
+R2 6 110 300
+R3 5 0 450
+R4 6 0 450
+R5 11 VOUT 7
+R6 VOUT 12 7
+.MODEL NA NPN IS   = 1.6E-16  BF   = 305 VAF  = 74 IKF  = 2.2E-02  ISE  = 2E-17  NE   = 1.2  BR   = 36 VAR  = 1.7  IKR  = 3.0E-02  ISC  = 1.5E-19 NC   = 1.7  RB   = 90  IRB  = 0  RBM  = 20 RE   = 0.9  RC   = 52  CJE  = 1.2E-13  VJE  =0.8 MJE  = 0.5  TF   = 2.8E-11  XTF  = 5.0  VTF  = 2.7 ITF  = 2.6E-02  PTF  = 0.0  CJC  = 1.7E-13  VJC  = 0.6 MJC  = 0.34  XCJC = 0.138  TR   = 7.1E-11  CJS  = 3.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL NB NPN IS   = 6.4E-16  BF   = 305  VAF  = 74 IKF  = 8.7E-02  ISE  = 8E-17  NE   = 1.2  BR   = 40 VAR  = 1.7  IKR  = 0.12  ISC  = 4.6E-19 NC   = 1.7  RB   = 23 IRB  = 0  RBM  = 5.0 RE   = 0.227  RC   = 9.5  CJE  = 4.8E-13  VJE  = 0.8 MJE  = 0.5  TF   = 2.7E-11  XTF  = 5.1  VTF  = 2.7 ITF  = 0.11  PTF  = 0.0  CJC  = 5.0E-13  VJC  = 0.60 MJC  = 0.34  XCJC = 0.19  TR   = 7.1E-11  CJS  = 6.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL PA PNP IS   = 6.3E-17  BF   = 69  VAF  = 25 IKF  = 9.1E-03  ISE  = 3.2E-16  NE   = 1.4  BR   = 16 VAR  = 1.8  IKR  = 6.7E-02  ISC  = 1.9E-18 NC   = 1.6  RB   = 57  IRB  = 0  RBM  = 15 RE   = 1.3  RC   = 51  CJE  = 8.0E-14  VJE  = 0.82 MJE  = 0.49  TF   = 2.6E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 2.7E-02  PTF  = 0.0  CJC  = 2.4E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.13  TR   = 6.5E-11  CJS  = 6.9E-13 VJS  = 0.60  MJS  = 0.35  XTB  = 2.5 EG   = 1.18 XTI  = 2.0  FC   = 0.90
+.MODEL PB PNP IS   = 3.8E-16  BF   = 69  VAF  = 25 IKF  = 5.5E-02  ISE  = 1.9E-15  NE   = 1.4  BR   = 19 VAR  = 1.8  IKR  = 0.4  ISC  = 1.1E-17 NC   = 1.6  RB   = 9.5  IRB  = 0  RBM  = 2.5 RE   = 0.21  RC   = 15  CJE  = 4.8E-13  VJE  = 0.82 MJE  = 0.49E-01  TF   = 2.4E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 0.16  PTF  = 0.0  CJC  = 9.5E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.19  TR   = 6.5E-11  CJS  = 1.5E-12 VJS  = 0.6  MJS  = 0.35  XTB  = 2.5  EG   = 1.18 XTI  = 2.0  FC   = 0.9
+.MODEL D D (CJO=30E-12 VJ=0.01 M=2 )
+.MODEL D1 D (IS=1E-14 )
+.ENDS
+.SUBCKT AD9622/AD VINP VINN 100 110 VOUT
+C1 5 VOUT 3.5E-12
+C2 VOUT 6 3.5E-12
+CINT 13 0 7.5E-12
+F1 100 5 V1 1
+F2 6 110 V2 1
+G1 100 9 POLY(1) (5,0) 0.392  -0.13
+G2 10 110 POLY(1) (6,0) 0.392 0.13
+GM1 5 7 POLY(1) (1,3) 0.005 0.006
+GM2 8 6 POLY(1) (2,4) 0.005 -0.006
+V1 100 8 0
+V2 7 110 0
+V3 6A 0 DC -2.4
+D3 6A 6 D1
+V4 5A 0 DC 2.4
+D4 5 5A D1
+V5 5B 0 DC 3.6
+D5 5B 5 D1
+V6 6B 0 DC -3.6
+D6 6 6B D1
+I1 100 1 .7E-3
+I2 2 110 1.1E-3
+I3 100 3 .7E-3
+I4 4 110 1.1E-3
+Q1 110 VINP 1 100 PA
+Q2 100 VINP 2 110 NA
+Q3 100 VINN 4 110 NA
+Q4 110 VINN 3 100 PA
+Q5 9 9 13 110 NB 1.2
+Q6 10 10 13 100 PB
+Q7 100 9 11 110 NB 2.4
+Q8 110 10 12 100 PB 2
+R1 100 5 300
+R2 6 110 300
+R3 5 0 450
+R4 6 0 450
+R5 11 VOUT 7
+R6 VOUT 12 7
+.MODEL NA NPN IS   = 1.6E-16  BF   = 305 VAF  = 74 IKF  = 2.2E-02  ISE  = 2E-17  NE   = 1.2  BR   = 36 VAR  = 1.7  IKR  = 3.0E-02  ISC  = 1.5E-19 NC   = 1.7  RB   = 90  IRB  = 0  RBM  = 20 RE   = 0.9  RC   = 52  CJE  = 1.2E-13  VJE  =0.8 MJE  = 0.5  TF   = 2.8E-11  XTF  = 5.0  VTF  = 2.7 ITF  = 2.6E-02  PTF  = 0.0  CJC  = 1.7E-13  VJC  = 0.6 MJC  = 0.34  XCJC = 0.138  TR   = 7.1E-11  CJS  = 3.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL NB NPN IS   = 6.4E-16  BF   = 305  VAF  = 74 IKF  = 8.7E-02  ISE  = 8E-17  NE   = 1.2  BR   = 40 VAR  = 1.7  IKR  = 0.12  ISC  = 4.6E-19 NC   = 1.7  RB   = 23 IRB  = 0  RBM  = 5.0 RE   = 0.227  RC   = 9.5  CJE  = 4.8E-13  VJE  = 0.8 MJE  = 0.5  TF   = 2.7E-11  XTF  = 5.1  VTF  = 2.7 ITF  = 0.11  PTF  = 0.0  CJC  = 5.0E-13  VJC  = 0.60 MJC  = 0.34  XCJC = 0.19  TR   = 7.1E-11  CJS  = 6.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL PA PNP IS   = 6.3E-17  BF   = 69  VAF  = 25 IKF  = 9.1E-03  ISE  = 3.2E-16  NE   = 1.4  BR   = 16 VAR  = 1.8  IKR  = 6.7E-02  ISC  = 1.9E-18 NC   = 1.6  RB   = 57  IRB  = 0  RBM  = 15 RE   = 1.3  RC   = 51  CJE  = 8.0E-14  VJE  = 0.82 MJE  = 0.49  TF   = 2.6E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 2.7E-02  PTF  = 0.0  CJC  = 2.4E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.13  TR   = 6.5E-11  CJS  = 6.9E-13 VJS  = 0.60  MJS  = 0.35  XTB  = 2.5 EG   = 1.18 XTI  = 2.0  FC   = 0.90
+.MODEL PB PNP IS   = 3.8E-16  BF   = 69  VAF  = 25 IKF  = 5.5E-02  ISE  = 1.9E-15  NE   = 1.4  BR   = 19 VAR  = 1.8  IKR  = 0.4  ISC  = 1.1E-17 NC   = 1.6  RB   = 9.5  IRB  = 0  RBM  = 2.5 RE   = 0.21  RC   = 15  CJE  = 4.8E-13  VJE  = 0.82 MJE  = 0.49E-01  TF   = 2.4E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 0.16  PTF  = 0.0  CJC  = 9.5E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.19  TR   = 6.5E-11  CJS  = 1.5E-12 VJS  = 0.6  MJS  = 0.35  XTB  = 2.5  EG   = 1.18 XTI  = 2.0  FC   = 0.9
+.MODEL D D (CJO=30E-12 VJ=0.01 M=2 )
+.MODEL D1 D (IS=1E-14 )
+.ENDS
+.SUBCKT AD9623/AD VINP VINN 100 110 VOUT
+C1   5    VOUT 4.75E-12
+C2   VOUT 6    4.75E-12
+CINT 13 0 4.5E-12
+F1 100 5 V1 1
+F2 6 110 V2 1
+G1 100 9 POLY(1) (5,0) 0.392 -0.13
+G2 10 110 POLY(1) (6,0) 0.392 0.13
+GM1 5 7 POLY(1) (1,3) 0.005 0.015
+GM2 8 6 POLY(1) (2,4) 0.005 -0.015
+V1 100 8 0
+V2 7 110 0
+V3 6A 0 DC -2.4
+D3 6A 6 D1
+V4 5A 0 DC 2.4
+D4 5 5A D1
+V5 5B 0 DC 3.6
+D5 5B 5 D1
+V6 6B 0 DC -3.6
+D6 6 6B D1
+I1 100 1 .7E-3
+I2 2 110 1.1E-3
+I3 100 3 .7E-3
+I4 4 110 1.1E-3
+Q1 110 VINP 1 100 PA
+Q2 100 VINP 2 110 NA
+Q3 100 VINN 4 110 NA
+Q4 110 VINN 3 100 PA
+Q5 9 9 13 110 NB 1.2
+Q6 10 10 13 100 PB
+Q7 100 9 11 110 NB 2.4
+Q8 110 10 12 100 PB 2
+R1   100  5    300
+R2   6    110  300
+R3   5    0    450
+R4   6    0    450
+R5 11 VOUT 7
+R6 VOUT 12 7
+.MODEL NA NPN IS   = 1.6E-16  BF   = 305 VAF  = 74 IKF  = 2.2E-02  ISE  = 2E-17  NE   = 1.2  BR   = 36 VAR  = 1.7  IKR  = 3.0E-02  ISC  = 1.5E-19 NC   = 1.7  RB   = 90  IRB  = 0  RBM  = 20 RE   = 0.9  RC   = 52  CJE  = 1.2E-13  VJE  =0.8 MJE  = 0.5  TF   = 2.8E-11  XTF  = 5.0  VTF  = 2.7 ITF  = 2.6E-02  PTF  = 0.0  CJC  = 1.7E-13  VJC  = 0.6 MJC  = 0.34  XCJC = 0.138  TR   = 7.1E-11  CJS  = 3.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL NB NPN IS   = 6.4E-16  BF   = 305  VAF  = 74 IKF  = 8.7E-02  ISE  = 8E-17  NE   = 1.2  BR   = 40 VAR  = 1.7  IKR  = 0.12  ISC  = 4.6E-19 NC   = 1.7  RB   = 23 IRB  = 0  RBM  = 5.0 RE   = 0.227  RC   = 9.5  CJE  = 4.8E-13  VJE  = 0.8 MJE  = 0.5  TF   = 2.7E-11  XTF  = 5.1  VTF  = 2.7 ITF  = 0.11  PTF  = 0.0  CJC  = 5.0E-13  VJC  = 0.60 MJC  = 0.34  XCJC = 0.19  TR   = 7.1E-11  CJS  = 6.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL PA PNP IS   = 6.3E-17  BF   = 69  VAF  = 25 IKF  = 9.1E-03  ISE  = 3.2E-16  NE   = 1.4  BR   = 16 VAR  = 1.8  IKR  = 6.7E-02  ISC  = 1.9E-18 NC   = 1.6  RB   = 57  IRB  = 0  RBM  = 15 RE   = 1.3  RC   = 51  CJE  = 8.0E-14  VJE  = 0.82 MJE  = 0.49  TF   = 2.6E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 2.7E-02  PTF  = 0.0  CJC  = 2.4E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.13  TR   = 6.5E-11  CJS  = 6.9E-13 VJS  = 0.60  MJS  = 0.35  XTB  = 2.5 EG   = 1.18 XTI  = 2.0  FC   = 0.90
+.MODEL PB PNP IS   = 3.8E-16  BF   = 69  VAF  = 25 IKF  = 5.5E-02  ISE  = 1.9E-15  NE   = 1.4  BR   = 19 VAR  = 1.8  IKR  = 0.4  ISC  = 1.1E-17 NC   = 1.6  RB   = 9.5  IRB  = 0  RBM  = 2.5 RE   = 0.21  RC   = 15  CJE  = 4.8E-13  VJE  = 0.82 MJE  = 0.49E-01  TF   = 2.4E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 0.16  PTF  = 0.0  CJC  = 9.5E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.19  TR   = 6.5E-11  CJS  = 1.5E-12 VJS  = 0.6  MJS  = 0.35  XTB  = 2.5  EG   = 1.18 XTI  = 2.0  FC   = 0.9
+.MODEL D D (CJO=30E-12 VJ=0.01 M=2 )
+.MODEL D1 D (IS=1E-14 )
+.ENDS
+.SUBCKT AD9624/AD VINP VINN 100 110 VOUT
+C1   5    VOUT 4E-12
+C2 VOUT 6 4E-12
+F1 100 5 V1 1
+F2 6 110 V2 1
+G1 100 9 POLY(1) (5,0) 0.392 -0.13
+G2 10 110 POLY(1) (6,0) 0.392 0.13
+GM1 5 7 POLY(1) (1,3) 0.005     0.025
+GM2 8 6 POLY(1) (2,4) 0.005 -0.025
+D1 9 100 D
+D2 110 10 D
+V1 100 8 0
+V2 7 110 0
+V3 6A 0 DC -2.4
+D3 6A 6 D1
+V4 5A 0 DC 2.4
+D4 5 5A D1
+V5 5B 0 DC 3.5
+D5 5B 5 D1
+V6 6B 0 DC -3.5
+D6 6 6B D1
+I1 100 1 .7E-3
+I2 2 110 1.1E-3
+I3 100 3 .7E-3
+I4 4 110 1.1E-3
+Q1 110 VINP 1 100 PA
+Q2 100 VINP 2 110 NA
+Q3 100 VINN 4 110 NA
+Q4 110 VINN 3 100 PA
+Q5 9 9 13 110 NB 1.2
+Q6 10 10 13 100 PB
+Q7 100 9 11 110 NB 2.4
+Q8 110 10 12 100 PB 2
+R1 100 5 300
+R2 6 110 300
+R3 5 0 450
+R4 6 0 450
+R5 11 VOUT 7
+R6 VOUT 12 7
+.MODEL NA NPN IS   = 1.6E-16  BF   = 305 VAF  = 74 IKF  = 2.2E-02  ISE  = 2E-17  NE   = 1.2  BR   = 36 VAR  = 1.7  IKR  = 3.0E-02  ISC  = 1.5E-19 NC   = 1.7  RB   = 90  IRB  = 0  RBM  = 20 RE   = 0.9  RC   = 52  CJE  = 1.2E-13  VJE  =0.8 MJE  = 0.5  TF   = 2.8E-11  XTF  = 5.0  VTF  = 2.7 ITF  = 2.6E-02  PTF  = 0.0  CJC  = 1.7E-13  VJC  = 0.6 MJC  = 0.34  XCJC = 0.138  TR   = 7.1E-11  CJS  = 3.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL NB NPN IS   = 6.4E-16  BF   = 305  VAF  = 74 IKF  = 8.7E-02  ISE  = 8E-17  NE   = 1.2  BR   = 40 VAR  = 1.7  IKR  = 0.12  ISC  = 4.6E-19 NC   = 1.7  RB   = 23 IRB  = 0  RBM  = 5.0 RE   = 0.227  RC   = 9.5  CJE  = 4.8E-13  VJE  = 0.8 MJE  = 0.5  TF   = 2.7E-11  XTF  = 5.1  VTF  = 2.7 ITF  = 0.11  PTF  = 0.0  CJC  = 5.0E-13  VJC  = 0.60 MJC  = 0.34  XCJC = 0.19  TR   = 7.1E-11  CJS  = 6.9E-13 VJS  = 0.5  MJS  = 0.32  XTB  = 1.1  EG   = 1.18 XTI  = 2.0  FC   = 0.82
+.MODEL PA PNP IS   = 6.3E-17  BF   = 69  VAF  = 25 IKF  = 9.1E-03  ISE  = 3.2E-16  NE   = 1.4  BR   = 16 VAR  = 1.8  IKR  = 6.7E-02  ISC  = 1.9E-18 NC   = 1.6  RB   = 57  IRB  = 0  RBM  = 15 RE   = 1.3  RC   = 51  CJE  = 8.0E-14  VJE  = 0.82 MJE  = 0.49  TF   = 2.6E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 2.7E-02  PTF  = 0.0  CJC  = 2.4E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.13  TR   = 6.5E-11  CJS  = 6.9E-13 VJS  = 0.60  MJS  = 0.35  XTB  = 2.5 EG   = 1.18 XTI  = 2.0  FC   = 0.90
+.MODEL PB PNP IS   = 3.8E-16  BF   = 69  VAF  = 25 IKF  = 5.5E-02  ISE  = 1.9E-15  NE   = 1.4  BR   = 19 VAR  = 1.8  IKR  = 0.4  ISC  = 1.1E-17 NC   = 1.6  RB   = 9.5  IRB  = 0  RBM  = 2.5 RE   = 0.21  RC   = 15  CJE  = 4.8E-13  VJE  = 0.82 MJE  = 0.49E-01  TF   = 2.4E-11  XTF  = 9.0  VTF  = 2.7 ITF  = 0.16  PTF  = 0.0  CJC  = 9.5E-13  VJC  = 0.53 MJC  = 0.19  XCJC = 0.19  TR   = 6.5E-11  CJS  = 1.5E-12 VJS  = 0.6  MJS  = 0.35  XTB  = 2.5  EG   = 1.18 XTI  = 2.0  FC   = 0.9
+.MODEL D D (CJO=30E-12 VJ=0.01 M=2 )
+.MODEL D1 D (IS=1E-14 )
+.ENDS
+.model dx_ad8320anad d()

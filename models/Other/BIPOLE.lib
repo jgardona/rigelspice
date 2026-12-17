@@ -1,0 +1,35 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/BIPOLE.CIR
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* file BIPOLE: Schottky TTL edge-triggered register
+*
+*
+* ----
+
+.SUBCKT   NAND3   201   202   203   100   400
+R1    100   301         2.8K
+Q1A   302   301   201   XNPN
+Q1B   302   301   202   XNPN
+Q1C   302   301   203   XNPN
+R2    100   311         900
+Q2    311   302   312   XNPN
+D2Q   302   311         SD
+R3    312   313         500
+R4    312   314         250
+Q3    314   313   0     XNPN
+D3Q   313   314         SD
+R5    100   321         40.0
+Q4    321   311   322   XNPN
+D4Q   311   321         SD
+Q5    321   322   400   XNPN
+R6    322   0           3.5K
+Q6    400   312   0     XNPN
+D6Q   312   400         SD
+.ENDS NAND3
+.MODEL   SD       D(  RS=20   CJO=0.1P   IS=5E-10   EG=0.69  )
+.MODEL   XNPN   NPN(  BF=50     BR=1   RB=70   RC=5   CCS=0.8P TF=0.05E-9   TR=4E-9   IS=1E-14 CJE=0.4P   CJC=0.4P   PC=0.85   VA=40 )

@@ -1,0 +1,38 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/other.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*-----------------------------------------------------------
+*»Ì¼Ìfq
+*-----------------------------------------------------------
+*@@Xg
+*
+*    vc2  ¤UügÖÇ·éÎ^¤UñHpÌQAub
+*    vc1  ¤UügÖÇ·éÎ^¤UñHpÌub
+*    dp0  _C|[Aei
+*    yag3  21MHz¢¢Á¸RfqªØAei
+*    vr0,vl0,vc0    d³§äÌó®fqiqAkAbj
+*    lq0  PwªÌRC     .ac  @p
+*    lq1  PwªÌRC     .tran  p
+*    6c4  RÉ@gm=5m moh Ê=10 Rp=20K
+*    xtal »U®q
+*    KFT82_43 KFT82_61 KFT50_43 KFT50_61 KFB801 KFB101 `üHgXQü
+*    KFB101-3  `üHgX@Rü
+*    ¼zIyAv@PQOdB@üÍïR 1G
+*
+*-----------------------------------------------------------
+*IyAv@PQOdB@üÍïR 1G
+*-----------------------------------------------------------
+*                + - out
+* ----
+
+.subckt DVALI  a    b
+.model	dvali200 D(IS=0.5uA RS=2 BV=200 IBV=0.5uA CJO=18pF Vj=14.865 M=2.341)
+D1   a    1    dvali200
+D2   b    1    dvali200
+C1   a    b    10pF
+.ends

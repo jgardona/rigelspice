@@ -1,0 +1,26 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Core.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*Core
+* ----
+
+.SUBCKT CORELIN   1  2 H B1 Ur=1000 AREA=24u Len=32m
+.param rm=Len/(1.256637061436u*Ur*AREA)
+R 1 2 {rm}
+b1 B1 0 V=V(H)/rm
+b2 H 0 V=V(1,2)/len
+.ENDS CORELIN
+.SUBCKT CORELIN0   1  2 Ur=1000 AREA=24u Len=32m
+R 1 2 {Len/(1.256637061436u*Ur*AREA)}
+.ENDS CORELIN0
+.SUBCKT GAP   1  2 H B1 AREA=24u gap=0.1m
+.param rm=gap/(1.256637061436u*AREA)
+R 1 2 {rm}
+b1 B1 0 V=V(H)/rm
+b2 H 0 V=V(1,2)/gap
+.ENDS GAP

@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LMR36015FB_AB.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.PARAM  vminboot=1.6 dy_shiftup=25n fpwm=1 cramp=3.3p gain_comp2i={ {imaxpk-iminpk}/{vcomp_maxpk-vcomp_min}} rdsls=150m dy_ls_ok=40n vcomp_maxvy={ {pk2vl*imaxvy}/{gain_comp2i}} fsmin_ratio=0.1 ifoldbacksupply=1u osc_gain= {250m-osc_gain_ext} rt={gain_ramp/(cramp*vosc*freq)} rvtoi_ls={rvtoi_hs/pk2vl} imaxneg=-1.2 iclamp=0.0 rdshs=225m vcomp_min=0.19 iminpk=0.48 dy_dr_ls=5n cds_ls={4.8e-10/rdsls} imaxpk=2.4 vcomp_max=1 gain_ramp=0.25 rvtoi_hs= {rsense_hs/gain_comp2i/rdshs} rsense_ls={rsense_hs*rdsls/rdshs} freq=1000k dy_add_ls_on=2n gain_slope2i={1.051/gain_comp2i/vosc} dy_dr_hs=5n fdbkvtoi=35m gain_lowslope2i={2.1/gain_comp2i/vosc} vcomp_maxpk=1 rsense_hs=6k vosc=1.1 pk2vl=2 eagain=10u rvtoi_slope={rvtoi_hs/gain_slope2i} imaxvy=1.8 dy_hs_ok=40n vref=1 dy_shiftdn=5n osc_gain_ext={250m*90k/freq} vcc=5
+.model D_D1 d is=1e-015 tt=1e-011 rs=0.5 n=0.1
+.model D_COMP d is=1e-015 tt=1e-011 rs=0.4 n=1 cjo=1e-012
+.model D_comp_test d is=1e-015 tt=1e-011 rs=0.4 n=1
+.model D_D d is=1e-015 tt=1e-011 rs=0.05 n=0.001

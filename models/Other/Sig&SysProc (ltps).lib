@@ -1,0 +1,21 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Sig&SysProc.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Sig&SysProc.lib Kubov V.I. 29.08.2010
+*
+* ------------------ Base ------------------
+* ----
+
+.subckt sinX in out
+B1 out 0 V=sin(V(in))
+R1 in 0 1G
+.ends sinX
+.subckt sincX in out
+B1 out 0 V=if(abs(V(in))+0.499999,sin(V(in))/V(in),1)
+R1 in 0 1G
+.ends sinX

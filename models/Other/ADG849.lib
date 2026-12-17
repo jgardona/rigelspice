@@ -1,0 +1,45 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/ADG849.cir
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ADG849 MACROMODEL
+* Description: Converter
+* Generic Desc: 1.8V to 5.5V 2:1 Mux/SPDT Switch I.C.
+* Developed by: Y.WONG
+* Revision History: 08/10/2012 - Updated to new header style
+* 1.0 (08/2008)
+* Copyright 2012 by Analog Devices, Inc.
+* Refer to http://www.analog.com/Analog_Root/static/techSupport/designTools/spiceModels/license/spice_general.html for License Statement. Use of this model
+* indicates your acceptance of the terms and provisions in the License Statement.
+*
+* BEGIN Notes:
+*
+* Not Modeled:
+*
+* Parameters modeled include:
+*
+* END Notes
+*
+* Connections
+*      1  = IN
+*      2  = VDD
+*      3  = GND
+*      4  = S1
+*      5  = D
+*      6  = S2
+*****************
+* ----
+
+.SUBCKT ENABLEDELAY 301 302 303
+EENBUFFER 304 302 301 302 1
+RFEN 304 306 11k
+CFEN 306 302 2.0p
+DBREAKEN 306 305 DZ
+RBEN 305 304 10k
+EENBUFFEROUT 303 302 306 302 1
+.MODEL DZ D(IS=1E-14 N=0.04)
+.ENDS

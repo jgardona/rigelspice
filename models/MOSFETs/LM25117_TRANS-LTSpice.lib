@@ -1,0 +1,63 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM25117_TRANS-LTSpice.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM25117
+*****************************************************************************
+* (C) Copyright 2015 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM25117
+* Date: 07JAN2015
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: AN-2103 LM5117
+* EVM Users Guide: SNVA466BMay 2011Revised April 2013
+* Datasheet: SNVS714E APRIL 2011REVISED MARCH 2013
+*
+* Model Version: Final 1.10
+* modified 08/17/2017 for LTspice by eetech00@yahoo.com
+*
+****************************************************************************
+*
+* Updates:
+*
+* Final 1.10
+* Implemented the CM, VCCDIS and Hiccup current limit.
+*
+* Final 1.00
+* Release to Customer.
+*
+****************************************************************************
+* ----
+
+.SUBCKT POWER_N_MOSFET drain gate source
+Cgd g d 7.000000000000002E-11
+M1 d g s s _M1_modX L=1u W=1u
+.MODEL _M1_modX NMOS CGDO=0 CGSO=0 KP=100 RD=0 RS=0 TOX=1E-7 UO=600 VTO= 1.1
+Rds2 source s 0.0115
+Rds1 drain d 0.0115
+RG gate g 1.3
+Cgs g s 3.1E-10
+Dbd source drain Dbt
+.MODEL Dbt D(BV= 27.500000000000004 M=.35 VJ= .9 CJO= 4.900000000000001E-10)
+.ENDS POWER_N_MOSFET

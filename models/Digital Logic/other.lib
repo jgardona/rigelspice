@@ -1,0 +1,36 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/other.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*-----------------------------------------------------------
+*»Ì¼Ìfq
+*-----------------------------------------------------------
+*@@Xg
+*
+*    vc2  ¤UügÖÇ·éÎ^¤UñHpÌQAub
+*    vc1  ¤UügÖÇ·éÎ^¤UñHpÌub
+*    dp0  _C|[Aei
+*    yag3  21MHz¢¢Á¸RfqªØAei
+*    vr0,vl0,vc0    d³§äÌó®fqiqAkAbj
+*    lq0  PwªÌRC     .ac  @p
+*    lq1  PwªÌRC     .tran  p
+*    6c4  RÉ@gm=5m moh Ê=10 Rp=20K
+*    xtal »U®q
+*    KFT82_43 KFT82_61 KFT50_43 KFT50_61 KFB801 KFB101 `üHgXQü
+*    KFB101-3  `üHgX@Rü
+*    ¼zIyAv@PQOdB@üÍïR 1G
+*
+*-----------------------------------------------------------
+*IyAv@PQOdB@üÍïR 1G
+*-----------------------------------------------------------
+*                + - out
+* ----
+
+.subckt inv in out
+rsin    in  0   10meg
+ep0     out 0   value = { 5 - v(in) }
+.ends

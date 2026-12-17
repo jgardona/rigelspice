@@ -1,0 +1,26 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Cordell_Mods
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*
+* Cordell Models - 12/07/2010
+*
+* copyright Cordell Audio December 2010
+*
+* 		BJT Models
+*
+* 2N3904C - created November 22, 2010 copyright Cordell Audio
+* ----
+
+.model 2SJ201C VDMOS(pchan Vto=-1.5 Kp=4.5 Lambda=0.002 Rs=0.04 Rd=0.1 Rds=1e7 Cgdmax=3100p Cgdmin=55p a=0.34 Cgs=1500p Cjo=2800p m=0.68 VJ=2.5 IS=4.0E-06 N=2.4)
+.model 2SK1530C VDMOS(nchan Vto=1.55 Kp=9.0 Lambda=0.002 Rs=0.025 Rd=0.1 Rds=1e7 Cgdmax=1500p Cgdmin=15p a=0.33 Cgs=880p Cjo=1260p m=0.68 VJ=2.5 IS=4.0E-06 N=2.4)
+.model irfp240C VDMOS(nchan Vto=4.0 Kp=4.8 Lambda=0.0032 Rs=0.01 Rd=0.1 Rds=1e7 Cgdmax=2600p Cgdmin=10p a=0.35 Cgs=1250p Cjo=3000p m=0.75 VJ=2.5 IS=4.0E-06 N=2.4)
+.model irfp9240C VDMOS(pchan Vto=-3.76 Kp=9 Lambda=0.004 Rs=0.064 Rd=0.1 Rds=1e7 Cgdmax=1200p Cgdmin=15p a=0.26 Cgs=1130p Cjo=2070p m=0.68 VJ=2.5 IS=4.0E-06 N=2.4)
+.model 2SJ49C VDMOS(pchan Vto=-0.08 Kp=0.6 Lambda=0.1 Rs=0.55 Rd=0.1 Rds=1e7 Cgdmax=215p Cgdmin=10p a=0.25 Cgs=900p Cjo=1200p m=0.7 VJ=2.5 IS=4.0E-06 N=2.4)
+.model 2SJ162C VDMOS(pchan Vto=-0.08 Kp=0.6 Lambda=0.1 Rs=0.55 Rd=0.1 Rds=1e7 Cgdmax=215p Cgdmin=10p a=0.25 Cgs=900p Cjo=1200p m=0.7 VJ=2.5 IS=4.0E-06 N=2.4)
+.model 2SK134C VDMOS(nchan Vto=0.02 Kp=0.85 Lambda=0.02 Rs=0.62 Rd=0.1 Rds=1e7 Cgdmax=100p Cgdmin=5p a=0.25 Cgs=600p Cjo=1080p m=0.7 VJ=2.5 IS=4.0E-06 N=2.4)
+.model 2SK1056C VDMOS(nchan Vto=0.02 Kp=0.85 Lambda=0.02 Rs=0.62 Rd=0.1 Rds=1e7 Cgdmax=100p Cgdmin=5p a=0.25 Cgs=600p Cjo=1080p m=0.7 VJ=2.5 IS=4.0E-06 N=2.4)

@@ -1,0 +1,233 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/EL3.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*****
+*SRC=EL1501E;EL1501E;Line Drivers;Elantec;Differential 2MHz
+*SYM=EL1501E
+*
+* Applications Hint. Pins 4, 5, 6, 7, 14, 15, 16, & 17 must be connected to
+* ground (node 0) for proper operation. Use resistors whose value is 1e-6 ohms.
+*
+* Connections:
+* Vin-, Dr+
+*     |   Vout, Dr+
+*     |      |     V-
+*     |      |     |      Gnd
+*     |      |     |      |     Gnd
+*     |      |     |      |     |      Gnd
+*.    |      |     |      |     |       |        Gnd
+*     |      |     |      |     |       |        |   Vin+, Dr+
+*     |      |     |      |     |       |        |       |     Vout, Rcvr+
+*     |      |     |      |     |       |        |       |         |       Vin-, Rcvr+
+*     |      |     |      |     |       |        |       |         |       |
+*     1      2     3      4     5       6        7       8         9       10
+*
+*    Vin-, Rcvr-
+*        |   Vout, Rcvr-
+*        |         |   Vin+, Dr-
+*        |         |      |      Gnd
+*        |         |      |      |        Gnd
+*        |         |      |      |        |       Gnd
+*        |         |      |      |        |       |     Gnd
+*        |         |      |      |        |       |     |      V+
+*        |         |      |      |        |       |     |      |    Vout, Dr-
+*        |         |      |      |        |       |     |      |        |      Vin-,Dr-
+*        |         |      |      |        |       |     |      |        |          |
+*        11        12     13     14       15      16    17     18       19         20
+* ----
+
+.subckt EL2157E         3    2    7    4    6     1
+i1  7 10 250uA
+i2  7 11 250uA
+r1 10 11 4K
+q1 12  2 10 qp
+q2 13  3 11 qpa
+r2 12  4 100
+r3 13  4 100
+gm 15 4 13 12 4.6m
+r4 15 4 15Meg
+c1 15 4 0.36pF
+e1 17  4 15 4 1.0
+r6 17 25 0.4K
+c3 25  4 1pF
+r7 25 18 0.5K
+c4 18  4 1pF
+i3 20 4 1.0mA
+v1 23 4 1.0v
+q3  7 23 20 qn
+q4  7 18 19 qn
+q5  7 18 21 qn
+q6  4 20 22 qp
+q7  7 23 18 qn
+d1 19 20 da
+d2 18  1 da
+r8 21 6 2
+r9 22 6 2
+r10 18 21 10k
+ips 7 4 3.2mA
+.model qn  npn(is=800e-18 bf=150 tf=0.02nS)
+.model qpa pnp(is=810e-18 bf=50 tf=0.02nS)
+.model qp  pnp(is=800e-18 bf=54 tf=0.02nS)
+.model da d(tt=0nS)
+.ends
+.subckt EL2175E         3    2    7    4    6
+e1  10 0 3 0 1.0
+vis 10 9 0V
+h2   9 12 vxx 1.0
+r1   2 11 130
+l1  11  12 25nH
+iinp 3  0 2.5uA
+iinm 2  0 2uA
+r12  3  0 25Meg
+h1 13  0 vis 600
+r2 13 14 1k
+d1 14  0  dclamp
+d2  0 14  dclamp
+e2 30 0 14 0 0.00166666666
+l3 30 17 0.8uH
+c5 17 0 1.25pF
+r5 17 0 500
+g1 0 18 17 0 1.0
+rol 18 0 30Meg
+cdp 18 0 2.9pF
+q1 4 18 19 qp
+q2 7 18 20 qn
+q3 7 19 21 qn
+q4 4 20 22 qp
+r7 21 6  4
+r8 22 6  4
+ios1 7 19 2mA
+ios2 20 4 2mA
+ips 7 4 8.5ma
+ivos 0 23 2mA
+vxx 23  0 0V
+e4  24 0 3 0 1.0
+e5  25 0 7 0 1.0
+e6  26 0 4 0 -1.0
+r9  24 23 1.35K
+r10 25 23 1.0K
+r11 26 23 1.0K
+.model qn npn(is=5e-15 bf=200 tf=0.1nS)
+.model qp pnp(is=5e-15 bf=200 tf=0.1nS)
+.model dclamp d(is=1e-30 ibv=0.266 bv=2.8 n=4)
+.ends
+.subckt EL2176E         3    2    7    4    6
+e1  10 0 3 0 1.0
+vis 10 9 0V
+h2   9 12 vxx 1.0
+r1   2 11 165
+l1  11  12 25nH
+iinp 3  0 0.5uA
+iinm 2  0 4uA
+r12  3  0 4Meg
+h1 13  0 vis 600
+r2 13 14 1K
+d1 14  0  dclamp
+d2  0 14  dclamp
+e2 30 0 14 0 0.00166666666
+l3 30 17 0.5uH
+c5 17 0 0.69pF
+r5 17 0 300
+g1 0 18 17 0 1.0
+rol 18 0 400K
+cdp 18 0 1.9pF
+q1 4 18 19 qp
+q2 7 18 20 qn
+q3 7 19 21 qn
+q4 4 20 22 qp
+r7 21 6  4
+r8 22 6  4
+ios1 7 19 0.4mA
+ios2 20 4 0.4mA
+ips 7 4 1nA
+ivos 0 23 2mA
+vxx 23  0 0V
+e4  24 0 3 0 1.0
+e5  25 0 7 0 1.0
+e6  26 0 4 0 -1.0
+r9  24 23 0.316K
+r10 25 23 3.2K
+r11 26 23 3.2K
+.model qn npn(is=5e-15 bf=200 tf=0.01nS)
+.model qp pnp(is=5e-15 bf=200 tf=0.01nS)
+.model dclamp d(is=1e-30 ibv=0.266 bv=1.3v n=4)
+.ends
+.subckt EL2186E         3    2    7    4    6
+e1  10 0 3 0 1.0
+vis 10 9 0V
+h2   9 12 vxx 1.0
+r1   2 11 400
+l1  11  12 25nH
+iinp 3  0 1.5uA
+iinm 2  0 3uA
+r12  3  0 2Meg
+h1 13  0 vis 600
+r2 13 14 1K
+d1 14  0  dclamp
+d2  0 14  dclamp
+e2 30 0 14 0 0.00166666666
+l3 30 17 150nH
+c5 17 0 0.8pF
+r5 17 0 165
+g1 0 18 17 0 1.0
+rol 18 0 450K
+cdp 18 0 0.675pF
+q1 4 18 19 qp
+q2 7 18 20 qn
+q3 7 19 21 qn
+q4 4 20 22 qp
+r7 21 6  4
+r8 22 6  4
+ios1 7 19 1mA
+ios2 20 4 1mA
+ips 7 4 0.2mA
+ivos 0 23 0.2mA
+vxx 23  0 0V
+e4  24 0 3 0 1.0
+e5  25 0 7 0 1.0
+e6  26 0 4 0 -1.0
+r9  24 23 316
+r10 25 23 3.2K
+r11 26 23 3.2K
+.model qn npn(is=5e-15 bf=200 tf=0.01nS)
+.model qp pnp(is=5e-15 bf=200 tf=0.01nS)
+.model dclamp d(is=1e-30 ibv=0.266 bv=0.71v n=4)
+.ends
+.subckt EL2244E         3    2    7    4    6
+ie 7 37 1mA
+r6 36 37 800
+r7 38 37 800
+rc1 4 30 850
+rc2 4 39 850
+q1 30 3 36 qp
+q2 39 2 38 qpa
+ediff 33 0 39 30 1.0
+rdiff 33 0 1Meg
+ga 0 34 33 0 1m
+rh 34 0 2Meg
+ch 34 0 1.3pF
+rc 34 40 1K
+cc 40 0 1pF
+ep 41 0 40 0 1
+rpa 41 42 200
+cpa 42 0 1pF
+rpb 42 43 200
+cpb 43 0 1pF
+ios1 7 50 1.0mA
+ios2 51 4 1.0mA
+q3  4 43 50 qp
+q4  7 43 51 qn
+q5  7 50 52 qn
+q6  4 51 53 qp
+ros1 52 6 25
+ros2 6 53 25
+ips 7 4 2.7mA
+.model qn  npn(is=800e-18 bf=200 tf=0.2nS)
+.model qpa pnp(is=864e-18 bf=100 tf=0.2nS)
+.model qp  pnp(is=800e-18 bf=125 tf=0.2nS)
+.ends

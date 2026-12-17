@@ -1,0 +1,258 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Manufacturer/General Semiconductor/General Semiconductor.lb5
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*General Semiconductor devices modeled by Thomatronik
+*December 2002
+*
+****************************************
+* (c)1999 Thomatronik GmbH             *
+*   info@thomatronik.de                *
+*                                      *
+* Author: Arpad Buermen                *
+*   Arpad.Burmen@ieee.org              *
+****************************************
+* ----
+
+.subckt bat54a 1  2  3
+ddio1 3 1 legd
+dgr1 3 1 grd
+ddio2 3 2 legd
+dgr2 3 2 grd
+.model legd d is = 1.47873E-007 n = 1.47352 rs = 1.73521 eg = 0.46214 xti = 4 tnom = 27 cjo = 1.22993E-011 vj = 0.700135 m = 0.517047 fc = 0.5 tt = 7.21348E-009 bv = 33 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 1.9709E-009 n = 0.75561 rs = 4.63881 eg = 0.592266 xti = 4 tnom = 27
+.ends
+.subckt bat85 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 8.62316E-008 n = 1.15214 rs = 1.48252 eg = 0.590979 xti = 2.5 cjo = 1.43602E-011 vj = 0.250022 m = 0.365636 fc = 0.5 tt = 0.1e-9 bv = 33 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 1E-015 n = 1.03925 rs = 0.869 eg = 1.18918 xti = 3.5
+.ends
+.SUBCKT FEP16DT 1 2 3
+D1 1 2 LEGD
+D2 3 2 LEGD
+.MODEL LEGD D ( N=2.19208 IS=4.77901E-006 RS=0.00507912 EG=1.05256 XTI=3.06339 CJO=1.89436E-010 VJ=0.595461 M=0.416973 FC=0.5 TT=8.63206E-008 BV=200 IBV=0.05 KF=0 AF=1 )
+.ENDS
+.subckt mbr10h100 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 1.33794E-007 n = 1.56268 rs = 0.00559469 eg = 1.03421 xti = 3.99998 cjo = 1.07835E-009 vj = 0.639913 m = 0.469475 fc = 0.5 tt = 1.4427E-009 bv = 110 ibv = 8 af = 1 kf = 0
+.model grd d is = 1.34945E-007 n = 1.16898 rs = 0.0346856 eg = 0.765938 xti = 3.91054
+.ends
+.subckt mbr10h100ct 1 2 3
+ddio1 1 2 legd
+dgr1 1 2 grd
+ddio2 3 2 legd
+dgr2 3 2 grd
+.model legd d is = 8.70909E-012 n = 1.14276 rs = 0.00755343 eg = 1.1688 xti = 4 cjo = 7.03566E-010 vj = 0.430248 m = 0.447657 fc = 0.5 tt = 1.4427E-009 bv = 110 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 1.46329E-006 n = 1.50452 rs = 0.0278637 eg = 0.780071 xti = 4
+.ends
+.subckt mbrb1545ct 1 2 3
+ddio1 1 3 legd
+dgr1 1 3 grd
+ddio2 2 3 legd
+dgr2 2 3 grd
+.model legd d is = 1E-015 n = 0.666307 rs = 0.0231544 eg = 0.776686 xti = 3.25063 cjo = 8.81801E-010 vj = 0.411639 m = 0.453203 fc = 0.5 tt = 1.4427E-009 bv = 49.5 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 3.22668E-006 n = 1.16113 rs = 0.0200099 eg = 0.774812 xti = 1.33691
+.ends
+.subckt sb140 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 2.41774E-006 n = 2.5213 rs = 0.0180036 eg = 1.8 xti = 3.9996 cjo = 2.92263E-010 vj = 1.79059 m = 0.67056 fc = 0.5 tt = 1.4427E-009 bv = 44 ibv = 5 af = 1 kf = 0
+.model grd d is = 4.84085E-006 n = 1.00268 rs = 0.0661033 eg = 0.400002 xti = 3
+.ends
+.subckt sb160 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 1.12267E-005 n = 1.70097 rs = 0.054986 eg = 0.453686 xti = 3.95373 cjo = 2.17446E-010 vj = 0.929504 m = 0.523842 fc = 0.5 tt = 1.4427E-009 bv = 66 ibv = 0.95 af = 1 kf = 0
+.model grd d is = 2.24535E-005 n = 3.29614 rs = 0.00882619 eg = 1.8 xti = 3
+.ends
+.subckt sb2h100 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 7.55898E-011 n = 1.42857 rs = 0.0179482 eg = 1.50167 xti = 0.5 cjo = 2.01912E-010 vj = 0.482094 m = 0.430815 fc = 0.5 tt = 1.4427E-009 bv = 110 ibv = 0.2 af = 1 kf = 0
+.model grd d is = 1.35955E-005 n = 1.95241 rs = 0.0738416 eg = 0.745064 xti = 3.99955
+.ends
+.subckt sb2h90 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 3.80612E-015 n = 3.99484 rs = 4.29298 eg = 1.6638 xti = 3.97985 cjo = 2.02063E-010 vj = 0.481172 m = 0.430804 fc = 0.5 tt = 1.4427E-009 bv = 99 ibv = 0.01 af = 1 kf = 0
+.model grd d is = 1.61355E-005 n = 2.29823 rs = 0.0150154 eg = 1.06466 xti = 0.5
+.ends
+.subckt sb3h100 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 3.41542E-008 n = 1.75209 rs = 0.00724936 eg = 1.35816 xti = 0.5 cjo = 3.50706E-010 vj = 0.526428 m = 0.477227 fc = 0.5 tt = 1.4427E-009 bv = 110 ibv = 2.5 af = 1 kf = 0
+.model grd d is = 5.52848E-007 n = 1.52499 rs = 0.0460489 eg = 0.902411 xti = 0.500148
+.ends
+.SUBCKT SBL4040PT 1 2 3
+D1 1 2 LEGD
+D2 3 2 LEGD
+.MODEL LEGD D ( N=1.37716 IS=0.000104271 RS=0.00440842 EG=0.733534 XTI=2.0271 CJO=2.97377E-009 VJ=0.454391 M=0.443073 FC=0.5 TT=1.4427E-009 BV=40 IBV=0.5 KF=0 AF=1 )
+.ENDS
+.SUBCKT SD101A 1 2
+.MODEL SD D ( N=1.70463 IS=1.55043E-007 RS=31.5955 EG=0.69 XTI=2 CJO=2E-012 VJ=0.314625 M=0.188302 FC=0.5 TT=1.4427E-009 BV=60 IBV=0.001 KF=0 AF=1 )
+.MODEL PND D ( N=2.01276 IS=2.08639E-009 RS=0.577781 EG=1.11 XTI=3 )
+D1 1 2 SD
+D2 1 2 PND
+.ENDS
+.SUBCKT SD103A 1 2
+.MODEL SD D ( N=1.08982 IS=1.94544E-007 RS=0.704401 EG=0.69 XTI=2 CJO=5E-011 VJ=0.144129 M=0.431697 FC=0.5 TT=1.4427E-008 BV=40 IBV=0.001 KF=0 AF=1 )
+.MODEL PND D ( N=4.55878 IS=0.000271362 RS=0.047093 EG=1.11 XTI=3 )
+D1 1 2 SD
+D2 1 2 PND
+.ENDS
+.subckt sd103c 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 3.38598E-007 n = 1.19055 rs = 0.525634 eg = 0.687538 xti = 2.0207 cjo = 3.70762E-011 vj = 0.393566 m = 0.466543 fc = 0.5 tt = 1.4427E-008 bv = 22 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 1E-009 n = 1.72045 rs = 0.110509 eg = 1.10627 xti = 3.02707
+.ends
+.subckt ss24 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 3.87073E-013 n = 1.25745 rs = 0.0106321 eg = 1.79997 xti = 4 cjo = 4.82368E-010 vj = 1.09383 m = 0.473141 fc = 0.5 tt = 1.4427E-009 bv = 44 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 3.68741E-005 n = 1.4813 rs = 0.028536 eg = 0.73394 xti = 3.28639
+.ends
+.subckt ss26 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 1E-015 n = 1.16314 rs = 0.00850939 eg = 1.8 xti = 4 cjo = 3.9907E-010 vj = 0.999614 m = 0.485293 fc = 0.5 tt = 1.4427E-009 bv = 66 ibv = 0.1 af = 1 kf = 0
+.model grd d is = 6.46582E-005 n = 1.79066 rs = 0.0204223 eg = 0.755351 xti = 1.38933
+.ends
+.subckt ss34 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 1.34976E-007 n = 1.81354 rs = 0.0108068 eg = 1.71348 xti = 0.538422 cjo = 1.07839E-009 vj = 1.63928 m = 0.608215 fc = 0.5 tt = 1.4427E-009 bv = 44 ibv = 2.0 af = 1 kf = 0
+.model grd d is = 4.26078E-007 n = 0.8305 rs = 0.0288676 eg = 0.650519 xti = 1.4674
+.ends
+.subckt ss36 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 1.83591E-007 n = 1.85181 rs = 0.00755407 eg = 1.47332 xti = 0.526784 cjo = 6.58521E-010 vj = 1.00748 m = 0.547755 fc = 0.5 tt = 1.4427E-009 bv = 66 ibv = 4.0 af = 1 kf = 0
+.model grd d is = 5.67518E-009 n = 0.775515 rs = 0.0452019 eg = 0.692385 xti = 1.42251
+.ends
+.SUBCKT UG30DPT 1 2 3
+D1 1 2 LEGD
+D2 3 2 LEGD
+.MODEL LEGD D ( N=2.66765 IS=2.27318E-005 RS=0.00231942 EG=1.11 XTI=3 CJO=7.82605E-011 VJ=5.63531 M=0.0414631 FC=0.5 TT=4.93261E-008 BV=200 IBV=0.2 KF=0 AF=1 )
+.ENDS
+.SUBCKT 1N4007  1  2
+D1 1 2  D1N4007
+.ENDS
+.model d1n4007 d is = 1.09774E-008 n = 1.78309 rs = 0.0414388 eg = 1.11 xti = 3 cjo = 2.8173E-011 vj = 0.50772 m = 0.318974 fc = 0.5 tt = 9.85376E-006 bv = 1100 ibv = 0.1 af = 1 kf = 0
+.SUBCKT 1N5408  1  2
+D1 1 2  d1n5408
+.ENDS
+.model d1n5408 d is = 2.09772E-006 n = 2.34195 rs = 0.00678049 eg = 1.11 xti = 3 cjo = 5.98716E-011 vj = 0.722862 m = 0.33 fc = 0.5 tt = 6.16576E-006 bv = 1100 ibv = 0.1 af = 1 kf = 0
+.SUBCKT 1N5232B  1  2
+X1 1 2 zd1n5232b
+.ENDS
+.SUBCKT zd1n5232b 1 9
+DF 1 9 DFMOD
+.MODEL DFMOD D N = 1.2435 IS = 5.5207E-014 RS = 1E-005 EG = 1.11 XTI = 3 CJO = 9.11867E-011 VJ = 0.702714 M = 0.336197 FC = 0.5 TT = 1E-008 TNOM = 25
+RL 1 9 681818 RLMOD
+.MODEL RLMOD R TC1 = 0 TC2 = 0 TNOM = 25
+ES 9 90 10 20 1
+DR1 90 31 DREV1 TEMP = 25
+.MODEL DREV1 D IS = 1E-015 N = 6.49776 RS = 10.9033 TNOM = 25
+VR1 31 1 0.00012717
+DR2 90 32 DREV2 TEMP = 25
+.MODEL DREV2 D IS = 1E-015 N = 0.464787 RS = 1.66848 TNOM = 25
+VR2 32 1 3.91244
+VTRIM 20 0 4.31114
+IBVC 0 10 0.001
+RBVC 10 0 5600 RBVCMOD
+.MODEL RBVCMOD R TC1 = 0.00038 TNOM = 25
+.ENDS
+.SUBCKT 1N5242B  1  2
+X1 1 2 zd1n5242b
+.ENDS
+.SUBCKT zd1n5242b 1 9
+DF 1 9 DFMOD
+.MODEL DFMOD D N = 1.63427 IS = 4.58223E-011 RS = 1E-005 EG = 1.11 XTI = 3 CJO = 4.12979E-011 VJ = 0.41419 M = 0.268521 FC = 0.5 TT = 1E-008 TNOM = 25
+RL 1 9 1.03409E+007 RLMOD
+.MODEL RLMOD R TC1 = 0 TC2 = 0 TNOM = 25
+ES 9 90 10 20 1
+DR1 90 31 DREV1 TEMP = 25
+.MODEL DREV1 D IS = 1E-015 N = 0.705303 RS = 0.951722 TNOM = 25
+VR1 31 1 0.0664062
+DR2 90 32 DREV2 TEMP = 25
+.MODEL DREV2 D IS = 1E-015 N = 2.2101 RS = 0.151369 TNOM = 25
+VR2 32 1 0.00467224
+VTRIM 20 0 0.640417
+IBVC 0 10 0.001
+RBVC 10 0 12000 RBVCMOD
+.MODEL RBVCMOD R TC1 = 0.00077 TNOM = 25
+.ENDS
+.SUBCKT 1N5248B  1  2
+X1 1 2 zd1n5248b
+.ENDS
+.SUBCKT zd1n5248b 1 9
+DF 1 9 DFMOD
+.MODEL DFMOD D N = 1.66387 IS = 6.52851E-011 RS = 1.8239E-005 EG = 1.11 XTI = 3 CJO = 2.74871E-011 VJ = 0.64482 M = 0.329238 FC = 0.5 TT = 1E-008 TNOM = 25
+RL 1 9 1.59091E+008 RLMOD
+.MODEL RLMOD R TC1 = 0 TC2 = 0 TNOM = 25
+ES 9 90 10 20 1
+DR1 90 31 DREV1 TEMP = 25
+.MODEL DREV1 D IS = 1E-015 N = 0.767125 RS = 2.14693 TNOM = 25
+VR1 31 1 0.00159967
+DR2 90 32 DREV2 TEMP = 25
+.MODEL DREV2 D IS = 1E-015 N = 2.04881 RS = 0.230118 TNOM = 25
+VR2 32 1 0.0122178
+VTRIM 20 0 0.599555
+IBVC 0 10 0.001
+RBVC 10 0 18000 RBVCMOD
+.MODEL RBVCMOD R TC1 = 0.00085 TNOM = 25
+.ENDS
+.SUBCKT DN5711 1 2
+.MODEL SD D ( N=1.68359 IS=1.50122E-007 RS=31.3769 EG=0.69 XTI=2 CJO=2E-012 VJ=0.393705 M=0.196045 FC=0.5 TT=1.4427E-009 BV=70 IBV=0.001 KF=0 AF=1 )
+.MODEL PND D ( N=1.14222 IS=1.16495E-014 RS=1.06783 EG=1.11 XTI=3 )
+D1 1 2 SD
+D2 1 2 PND
+.ENDS
+.subckt d1n5817 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 1.95868E-005 n = 1.23882 rs = 0.105815 eg = 0.512544 xti = 2.48138 cjo = 2.48678E-010 vj = 0.609887 m = 0.457128 fc = 0.5 tt = 1.4427E-009 bv = 24.2 ibv = 1.5 af = 1 kf = 0
+.model grd d is = 1.99423E-008 n = 2.44723 rs = 0.0571102 eg = 2.8 xti = 3.5
+.ends
+.subckt d1n5822 1 2
+ddio 1 2 legd
+dgr 1 2 grd
+.model legd d is = 2.37487E-007 n = 1.98477 rs = 0.0171579 eg = 1.79999 xti = 3.99991 cjo = 5.47556E-010 vj = 1.64135 m = 0.603662 fc = 0.5 tt = 1.4427E-009 bv = 48.4 ibv = 3.5 af = 1 kf = 0
+.model grd d is = 1.27781E-005 n = 1.2149 rs = 0.0250254 eg = 0.55507 xti = 0.794212
+.ends
+.MODEL US1J D ( N=4.1587 IS=2.78613E-006 RS=0.112241 EG=1.11 XTI=3 CJO=2.92033E-011 VJ=3.46059 M=0.835798 FC=0.5 TT=1.84973E-007 BV=600 IBV=0.1 KF=0 AF=1 )
+.model bym11d100 d is = 2.28832E-005 n = 3.80173 rs = 0.0559245 eg = 1.11 xti = 3 cjo = 2.36383E-011 vj = 1.87695 m = 0.442798 fc = 0.5 tt = 3.69946E-007 bv = 110 ibv = 0.1 af = 1 kf = 0
+.MODEL EGF1D D ( N=2.30239 IS=3.86441E-007 RS=0.0294125 EG=1.20997 XTI=3.07825 CJO=7.36864E-011 VJ=0.0856305 M=0.288789 FC=0.5 TT=1.23315E-007 BV=200 IBV=0.01 KF=0 AF=1 )
+.MODEL EGP10D D ( N=2.30708 IS=4.15009E-007 RS=0.0297609 EG=1.20561 XTI=3.07814 CJO=4.87901E-011 VJ=0.25 M=0.264468 FC=0.5 TT=1.23315E-007 BV=200 IBV=0.01 KF=0 AF=1 )
+.MODEL EGP10G D ( N=2.84496 IS=1.10917E-006 RS=0.044804 EG=1.44517 XTI=3.12357 CJO=2.70007E-011 VJ=0.588783 M=0.246194 FC=0.5 TT=1.23315E-007 BV=400 IBV=0.02 KF=0 AF=1 )
+.MODEL EGP50D D ( N=1.74351 IS=5.95174E-008 RS=0.0104058 EG=1.15143 XTI=3.06295 CJO=2.29062E-010 VJ=0.271102 M=0.303883 FC=0.5 TT=1.23315E-007 BV=200 IBV=0.001 KF=0 AF=1 )
+.MODEL EGP50G D ( N=2.9566 IS=4.19093E-006 RS=0.0114706 EG=1.52586 XTI=3.14952 CJO=1.58733E-010 VJ=1.44534 M=0.454334 FC=0.5 TT=1.23315E-007 BV=400 IBV=0.1 KF=0 AF=1 )
+.MODEL ES1D D ( N=2.98145 IS=2.0135E-005 RS=0.0190575 EG=1.11 XTI=3 CJO=9.05163E-012 VJ=0.0804142 M=0.064307 FC=0.5 TT=3.69946E-008 BV=200 IBV=0.2 KF=0 AF=1 )
+.MODEL ES2B_P D IS=0.0000005588 N=2.03 RS=0.005974 IKF=5.137 XTI=3 EG=1.11 CJO=0.00000000002317 M=0.05708 VJ=0.3905 FC=0.5 ISR=0.0000003548 NR=1.927 BV=100 IBV=0.000001 TT=0.00000002718
+.MODEL ES3D D ( N=2.08026 IS=1.37237E-006 RS=0.0239639 EG=1.11 XTI=3 CJO=9.67929E-011 VJ=0.25 M=0.284092 FC=0.5 TT=4.93261E-008 BV=200 IBV=0.02 KF=0 AF=1 )
+.MODEL ES3G D ( N=2.69389 IS=1.25971E-005 RS=0.00412252 EG=1.11 XTI=3 CJO=4.1276E-011 VJ=0.558001 M=0.164583 FC=0.5 TT=8.63206E-008 BV=400 IBV=0.2 KF=0 AF=1 )
+.model fes16gt d is = 9.18249E-006 n = 2.87442 rs = 0.00352225 eg = 1.29002 xti = 3.87546 tnom = 27 cjo = 3.75068E-010 vj = 0.700001 m = 0.406785 fc = 0.5 tt = 4.93261E-008 bv = 440 ibv = 15 af = 1 kf = 0
+.model mbr0540 d is = 9.11035E-006 n = 1.33753 rs = 0.120933 eg = 0.69 xti = 2 cjo = 1.9378E-010 vj = 0.250053 m = 0.398352 fc = 0.5 tt = 1.4427E-009 bv = 44 ibv = 0.05 af = 1 kf = 0
+.model rgp02d20e d is = 1.14521E-007 n = 4.5 rs = 0.408496 eg = 1.11 xti = 3 cjo = 7.5386E-012 vj = 1.47064 m = 0.299177 fc = 0.5 tt = 7.39891E-007 bv = 2200 ibv = 0.1 af = 1 kf = 0
+.model rgp10m d is = 2.041E-005 n = 4 rs = 0.0484268 eg = 1.47178 xti = 4 cjo = 2.81505E-011 vj = 0.424608 m = 0.330001 fc = 0.5 tt = 1.23315E-006 bv = 1100 ibv = 4.0 af = 1 kf = 0
+.MODEL RS1G D ( N=3.84579 IS=1.61605E-005 RS=0.0419308 EG=1.52509 XTI=3.12933 CJO=2.60624E-011 VJ=0.301597 M=0.370376 FC=0.5 TT=3.69946E-007 BV=400 IBV=0.5 KF=0 AF=1 )
+.MODEL RS1K D ( N=3.84579 IS=1.61605E-005 RS=0.0419308 EG=1.52509 XTI=3.12933 CJO=1.56708E-011 VJ=0.331261 M=0.295263 FC=0.5 TT=1.23315E-006 BV=800 IBV=0.5 KF=0 AF=1 )
+.model s3d d is = 5.1225E-009 n = 1.82445 rs = 0.00929703 eg = 1.11 xti = 3 cjo = 1.7676E-010 vj = 0.250039 m = 0.38477 fc = 0.5 tt = 6.16576E-006 bv = 220 ibv = 0.01 af = 1 kf = 0
+.MODEL SB040 D ( N=3.00905 IS=0.000876513 RS=0.0331322 EG=0.69 XTI=2 CJO=1.10349E-010 VJ=0.664822 M=0.502061 FC=0.5 TT=1.4427E-009 BV=40 IBV=2 KF=0 AF=1 )
+.MODEL SL13 D ( N=1.62722 IS=2.70884E-005 RS=0.022326 EG=0.877137 XTI=2.0278 CJO=4.73821E-010 VJ=0.651969 M=0.516077 FC=0.5 TT=1.4427E-009 BV=30 IBV=0.05 KF=0 AF=1 )
+.MODEL SL23 D ( N=1.26262 IS=1.55836E-005 RS=0.0164204 EG=0.721708 XTI=2.01648 CJO=9.95085E-010 VJ=0.479367 M=0.474828 FC=0.5 TT=1.4427E-009 BV=30 IBV=0.05 KF=0 AF=1 )
+.MODEL SL44 D( N=1.30464 IS=9.39389E-005 RS=0.00887496 EG=0.661056 XTI=3.04726 CJO=3.19877E-009 VJ=4.22076 M=0.85 FC=0.5 TT=1.4427E-009 BV=40 IBV=0.0005 KF=0 AF=1 )
+.model uf4002 d is = 8.03314E-007 n = 2.30554 rs = 0.0375715 eg = 1.11 xti = 3 tnom = 25 cjo = 2.92237E-011 vj = 0.858244 m = 0.338004 fc = 0.5 tt = 1.23315E-007 bv = 110 ibv = 0.01 af = 1 kf = 0
+.MODEL UF4007 D ( N=3.97671 IS=3.28772E-006 RS=0.149734 EG=1.11 XTI=3 CJO=2.92655E-011 VJ=0.851862 M=0.334552 FC=0.5 TT=1.84973E-007 BV=1000 IBV=0.2 KF=0 AF=1 )
+.model uf5406 d is = 1.15563E-005 n = 3.45 rs = 0.0887337 eg = 1.11 xti = 3 cjo = 9.14327E-011 vj = 0.298558 m = 0.347605 fc = 0.5 tt = 1.57227E-007 bv = 660 ibv = 0.3 af = 1 kf = 0
+.MODEL UG06D D ( N=2.87183 IS=4.80626E-006 RS=0.00650087 EG=1.71605 XTI=3.14007 CJO=1.26572E-011 VJ=0.2 M=0.0698141 FC=0.5 TT=3.69946E-008 BV=200 IBV=0.1 KF=0 AF=1 )
+.MODEL UG1D D ( N=2.72192 IS=1.8496E-006 RS=0.00447134 EG=1.62036 XTI=3.12371 CJO=1.12328E-011 VJ=0.5 M=0.176182 FC=0.5 TT=3.69946E-008 BV=200 IBV=0.1 KF=0 AF=1 )
+.MODEL UG8DT D ( N=2.69107 IS=1.23442E-005 RS=0.00430462 EG=1.11 XTI=3 CJO=83.2E-12 VJ=0.75 M=0.333 FC=0.5 TT=4.93261E-008 BV=200 IBV=0.1 KF=0 AF=1 )
+.MODEL US1G D ( N=2.79019 IS=2.71097E-006 RS=0.0145165 EG=1.11 XTI=3 CJO=3.71999E-011 VJ=3.63462 M=0.834381 FC=0.5 TT=1.23315E-007 BV=400 IBV=0.1 KF=0 AF=1 )

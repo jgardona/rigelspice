@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/irf5852.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT irf5852 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=1.19532 LAMBDA=0.0165264 KP=11.1513 CGSO=3.75e-06 CGDO=1.58533e-07
+RS 8 3 0.0001
+D1 3 1 MD
+.MODEL MD D IS=9.50456e-09 RS=0.0521192 N=1.5 BV=20 IBV=0.00025 EG=1.2 XTI=3.22242 TT=0.0001 CJO=3.26084e-11 VJ=5 M=0.3 FC=0.5
+RDS 3 1 1e+06
+RD 9 1 0.04
+RG 2 7 3.62625
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50 CJO=1.52429e-10 VJ=0.5 M=0.9 FC=1e-08
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 4.00453e-10
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ENDS irf5852

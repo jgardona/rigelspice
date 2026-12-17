@@ -1,0 +1,1479 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/OptiMOS3-60V.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*****************************************************************
+* INFINEON Power Transistors                                    *
+* Level-1/3 PSPICE Library for OptiMOS3 60V n-Channel           *
+* Transistors                                                   *
+*                                                               *
+* This file also contains simplified models that are compatible *
+* to standard Spice.                                            *
+*                                                               *
+* Version 301008                                                *
+*                                                               *
+*****************************************************************
+* simulation support:  simulate@infineon.com                    *
+*                                                               *
+* internet          :  www.infineon.com/simulate                *
+*****************************************************************
+*                                                               *
+* The Simulation Model is subject to change without notice. In  *
+* addition, models can be a useful tool in evaluating device    *
+* performance, they cannot reflect the accurate device          *
+* performance under all conditions, nor are they intended to    *
+* replace bread boarding for final verification. Infineon       *
+* therefore does not assume any warranty or liability           *
+* whatsoever arising from their use. Infineon does not assume   *
+* any warranty or liability for the values and functions of the *
+* Simulation Model.                                             *
+* The methods and results of the Simulation Model are to the    *
+* best of our knowledge                                         *
+* correct. However, the user is fully responsible to verify and *
+* validate these results under the operating conditions and in  *
+* the environment of its application. Infineon will not bear    *
+* the responsibility arising out of or in connection with any   *
+* malfunction of the Simulation Models.                         *
+* Models provided by Infineon are not warranted by Infineon as  *
+* completely and comprehensively representing all the           *
+* specifications and operating characteristics of the           *
+* semiconductor products to which these models relate. The      *
+* models describe the characteristics of typical devices. In    *
+* all cases, the current data sheet information for a given     *
+* device is the conclusive design guideline and the only actual *
+* performance specification.                                    *
+*                                                               *
+* This library contains models of the following INFINEON        *
+* OptiMOS3 transistors:                                         *
+*                                                               *
+*   60V NL                             60V LL                   *
+*                                                               *
+*   IPB017N06N3                        IPB016N06L3              *
+*   IPB021N06N3                        IPB019N06L3              *
+*   IPI024N06N3                        IPB034N06L3              *
+*   IPP024N06N3                        IPD031N06L3              *
+*   IPB023N06N3                        IPD035N06L3              *
+*   IPA032N06N3                        IPI037N06L3              *
+*   IPB029N06N3                        IPP037N06L3              *
+*   IPI032N06N3                        IPB049N06L3              *
+*   IPP032N06N3                        IPD048N06L3              *
+*   IPB034N06N3                        IPP052N06L3              *
+*   IPB037N06N3                        IPB081N06L3              *
+*   IPD034N06N3                        IPD079N06L3              *
+*   IPD038N06N3                        IPP084N06L3              *
+*   IPI040N06N3                        IPB230N06L3              *
+*   IPP040N06N3                        IPD220N06L3              *
+*   IPA057N06N3                        IPP230N06L3              *
+*   IPB054N06N3                                                 *
+*   IPD053N06N3                                                 *
+*   IPP057N06N3                                                 *
+*   IPA093N06N3                                                 *
+*   IPB090N06N3                                                 *
+*   IPD088N06N3                                                 *
+*   IPP093N06N3                                                 *
+*   IPP881N06N3                                                 *
+*   IPB260N06N3                                                 *
+*   IPD250N06N3                                                 *
+*   IPP260N06N3                                                 *
+*   BSC031N06NS3                       BSC028N06LS3             *
+*   BSC076N06NS3                       BSC067N06LS3             *
+*   BSZ076N06NS3                       BSZ067N06LS3             *
+*   BSC110N06NS3                       BSC100N06LS3             *
+*   BSZ110N06NS3                       BSZ100N06LS3             *
+*                                                               *
+*****************************************************************
+* thermal nodes of level 3 models:                              *
+*                                                               *
+*  .SUBCKT IPP040N06N3 drain gate source Tj Tcase               *
+*  Tj :    potential=temperature (in °C) at junction (typically *
+*          not connected)                                       *
+*  Tcase : node where the boundary contition - external heat    *
+*          sinks etc - have to be connected (ideal heat sink    *
+*          can be modeled by using a voltage source stating the *
+*          ambient temperature in °C between Tcase and ground.  *
+*                                                               *
+*****************************************************************
+* ----
+
+.SUBCKT IPB017N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   327u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 549.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    0.68m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=10.92n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=33.4p  N=1.06  RS=0.03u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.25m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   4.32n
+.MODEL     DGD    D(M=2.5   CJO=4.32n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    16.68n
+.ENDS  IPB017N06N3_L0
+.SUBCKT IPB021N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   717u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 549.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    0.71m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=10.92n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=33.4p  N=1.06  RS=0.03u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.25m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   4.32n
+.MODEL     DGD    D(M=2.5   CJO=4.32n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    16.68n
+.ENDS  IPB021N06N3_L0
+.SUBCKT IPI024N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   1.8n
+Rs      s1    s2   717u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 549.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.01m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=10.92n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=33.4p  N=1.06  RS=0.03u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.25m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   4.32n
+.MODEL     DGD    D(M=2.5   CJO=4.32n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    16.68n
+.ENDS  IPI024N06N3_L0
+.SUBCKT IPP024N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   1.8n
+Rs      s1    s2   717u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 549.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.01m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=10.92n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=33.4p  N=1.06  RS=0.03u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.25m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   4.32n
+.MODEL     DGD    D(M=2.5   CJO=4.32n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    16.68n
+.ENDS  IPP024N06N3_L0
+.SUBCKT IPB023N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   465u
+Rg     g1    g2     1.4
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 395.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    0.94m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=8n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=24p  N=1.06  RS=0.04u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.35m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.11n
+.MODEL     DGD    D(M=2.5   CJO=3.11n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    12n
+.ENDS  IPB023N06N3_L0
+.SUBCKT IPA032N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   1.8n
+Rs      s1    s2   601u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 330.1  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=6.75n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=20p  N=1.06  RS=0.04u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.42m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.59n
+.MODEL     DGD    D(M=2.5   CJO=2.59n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    10.02n
+.ENDS  IPA032N06N3_L0
+.SUBCKT IPB029N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   601u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 330.1  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.15m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=6.75n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=20p  N=1.06  RS=0.04u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.42m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.59n
+.MODEL     DGD    D(M=2.5   CJO=2.59n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    10.02n
+.ENDS  IPB029N06N3_L0
+.SUBCKT IPI032N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   1.8n
+Rs      s1    s2   601u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 330.1  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=6.75n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=20p  N=1.06  RS=0.04u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.42m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.59n
+.MODEL     DGD    D(M=2.5   CJO=2.59n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    10.02n
+.ENDS  IPI032N06N3_L0
+.SUBCKT IPP032N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   1.8n
+Rs      s1    s2   601u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 330.1  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=6.75n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=20p  N=1.06  RS=0.04u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.42m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.59n
+.MODEL     DGD    D(M=2.5   CJO=2.59n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    10.02n
+.ENDS  IPP032N06N3_L0
+.SUBCKT IPB034N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   560u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.42m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  IPB034N06N3_L0
+.SUBCKT IPB037N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   833u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  IPB037N06N3_L0
+.SUBCKT IPD034N06N3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1.5n
+Rs      s1    s2   659u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  IPD034N06N3_L0
+.SUBCKT IPD038N06N3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1.5n
+Rs      s1    s2   1m
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  IPD038N06N3_L0
+.SUBCKT IPI040N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   833u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.75m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  IPI040N06N3_L0
+.SUBCKT IPP040N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   833u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.75m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  IPP040N06N3_L0
+.SUBCKT BSC031N06NS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   408u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 260.4  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.54m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.05n
+.MODEL     DGD    D(M=2.5   CJO=2.05n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    7.91n
+.ENDS  BSC031N06NS3_L0
+.SUBCKT IPA057N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   953u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 163.2  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    2.58m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.86m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.28n
+.MODEL     DGD    D(M=2.5   CJO=1.28n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    4.96n
+.ENDS  IPA057N06N3_L0
+.SUBCKT IPB054N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   953u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 163.2  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    2.28m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.86m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.28n
+.MODEL     DGD    D(M=2.5   CJO=1.28n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    4.96n
+.ENDS  IPB054N06N3_L0
+.SUBCKT IPD053N06N3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1.5n
+Rs      s1    s2   772u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 163.2  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    2.28m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.86m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.28n
+.MODEL     DGD    D(M=2.5   CJO=1.28n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    4.96n
+.ENDS  IPD053N06N3_L0
+.SUBCKT IPP057N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   953u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 163.2  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    2.58m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.86m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.28n
+.MODEL     DGD    D(M=2.5   CJO=1.28n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    4.96n
+.ENDS  IPP057N06N3_L0
+.SUBCKT BSC076N06NS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   634u
+Rg     g1    g2     1
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 99.1  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    3.72m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.24n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=6p  N=1.06  RS=0.14u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.41m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.78n
+.MODEL     DGD    D(M=2.5   CJO=0.78n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.01n
+.ENDS  BSC076N06NS3_L0
+.SUBCKT BSZ076N06NS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   586u
+Rg     g1    g2     1
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 99.1  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    3.72m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.24n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=6p  N=1.06  RS=0.14u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.41m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.78n
+.MODEL     DGD    D(M=2.5   CJO=0.78n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.01n
+.ENDS  BSZ076N06NS3_L0
+.SUBCKT IPA093N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2.5n
+Rs      s1    s2   1.72m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 94.9  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    4.18m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.47m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.75n
+.MODEL     DGD    D(M=2.5   CJO=0.75n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.88n
+.ENDS  IPA093N06N3_L0
+.SUBCKT IPB090N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2.5n
+Rs      s1    s2   1.72m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 94.9  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    3.88m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.47m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.75n
+.MODEL     DGD    D(M=2.5   CJO=0.75n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.88n
+.ENDS  IPB090N06N3_L0
+.SUBCKT IPD088N06N3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   1.29m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 94.9  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    3.88m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.47m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.75n
+.MODEL     DGD    D(M=2.5   CJO=0.75n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.88n
+.ENDS  IPD088N06N3_L0
+.SUBCKT IPP093N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2.5n
+Rs      s1    s2   1.72m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 94.9  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    4.18m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.47m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.75n
+.MODEL     DGD    D(M=2.5   CJO=0.75n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.88n
+.ENDS  IPP093N06N3_L0
+.SUBCKT IPP881N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2.5n
+Rs      s1    s2   1.72m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 94.9  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    4.18m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.47m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.75n
+.MODEL     DGD    D(M=2.5   CJO=0.75n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.88n
+.ENDS  IPP881N06N3_L0
+.SUBCKT BSC110N06NS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   546u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 65.5  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    5.61m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=1.55n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=4p  N=1.06  RS=0.21u  EG=1.12  TT=30n)
+Rdiode  d1  21    2.14m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.51n
+.MODEL     DGD    D(M=2.5   CJO=0.51n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    1.99n
+.ENDS  BSC110N06NS3_L0
+.SUBCKT BSZ110N06NS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   498u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 65.5  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    5.61m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=1.55n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=4p  N=1.06  RS=0.21u  EG=1.12  TT=30n)
+Rdiode  d1  21    2.14m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.51n
+.MODEL     DGD    D(M=2.5   CJO=0.51n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    1.99n
+.ENDS  BSZ110N06NS3_L0
+.SUBCKT IPB260N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2.5n
+Rs      s1    s2   2.9m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 30  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    12.2m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=0.79n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=1.8p  N=1.06  RS=0.47u  EG=1.12  TT=30n)
+Rdiode  d1  21    4.67m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.24n
+.MODEL     DGD    D(M=2.5   CJO=0.24n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    0.91n
+.ENDS  IPB260N06N3_L0
+.SUBCKT IPD250N06N3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   2.05m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 30  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    12.2m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=0.79n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=1.8p  N=1.06  RS=0.47u  EG=1.12  TT=30n)
+Rdiode  d1  21    4.67m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.24n
+.MODEL     DGD    D(M=2.5   CJO=0.24n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    0.91n
+.ENDS  IPD250N06N3_L0
+.SUBCKT IPP260N06N3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2.5n
+Rs      s1    s2   2.9m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 30  VTO=4.35  THETA=0  VMAX=1.5e5  ETA=0.003  LEVEL=3)
+Rd     d1    d2    12.5m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=0.79n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=1.8p  N=1.06  RS=0.47u  EG=1.12  TT=30n)
+Rdiode  d1  21    4.67m TC=7m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.24n
+.MODEL     DGD    D(M=2.5   CJO=0.24n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    0.91n
+.ENDS  IPP260N06N3_L0
+.SUBCKT IPB016N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   327u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 735.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    0.68m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=10.92n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=33.4p  N=1.06  RS=0.03u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.15m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   6.87n
+.MODEL     DGD    D(M=2.5   CJO=6.87n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    20.85n
+.ENDS  IPB016N06L3_L0
+.SUBCKT IPB019N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   1.8n
+Rs      s1    s2   717u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 735.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    0.71m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=10.92n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=33.4p  N=1.06  RS=0.03u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.15m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   6.87n
+.MODEL     DGD    D(M=2.5   CJO=6.87n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    20.85n
+.ENDS  IPB019N06L3_L0
+.SUBCKT IPB034N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   833u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 348.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.32m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.26n
+.MODEL     DGD    D(M=2.5   CJO=3.26n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    9.91n
+.ENDS  IPB034N06L3_L0
+.SUBCKT IPD031N06L3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1.5n
+Rs      s1    s2   659u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 348.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.32m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.26n
+.MODEL     DGD    D(M=2.5   CJO=3.26n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    9.91n
+.ENDS  IPD031N06L3_L0
+.SUBCKT IPD035N06L3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1.5n
+Rs      s1    s2   889u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 348.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.32m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.26n
+.MODEL     DGD    D(M=2.5   CJO=3.26n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    9.91n
+.ENDS  IPD035N06L3_L0
+.SUBCKT IPI037N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   833u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 348.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    1.75m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.32m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.26n
+.MODEL     DGD    D(M=2.5   CJO=3.26n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    9.91n
+.ENDS  IPI037N06L3_L0
+.SUBCKT IPP037N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   833u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 348.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    1.75m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.32m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.26n
+.MODEL     DGD    D(M=2.5   CJO=3.26n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    9.91n
+.ENDS  IPP037N06L3_L0
+.SUBCKT BSC028N06LS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   408u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 348.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    1.45m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=5.41n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=15.8p  N=1.06  RS=0.05u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.32m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   3.26n
+.MODEL     DGD    D(M=2.5   CJO=3.26n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    9.91n
+.ENDS  BSC028N06LS3_L0
+.SUBCKT IPB049N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   953u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 218.6  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    2.28m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.51m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.04n
+.MODEL     DGD    D(M=2.5   CJO=2.04n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    6.23n
+.ENDS  IPB049N06L3_L0
+.SUBCKT IPD048N06L3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1.5n
+Rs      s1    s2   772u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 218.6  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    2.28m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.51m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.04n
+.MODEL     DGD    D(M=2.5   CJO=2.04n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    6.23n
+.ENDS  IPD048N06L3_L0
+.SUBCKT IPP052N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2n
+Rs      s1    s2   953u
+Rg     g1    g2     1.2
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 218.6  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    2.58m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=3.52n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=9.9p  N=1.06  RS=0.09u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.51m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   2.04n
+.MODEL     DGD    D(M=2.5   CJO=2.04n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    6.23n
+.ENDS  IPP052N06L3_L0
+.SUBCKT BSC067N06LS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   634u
+Rg     g1    g2     1
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 132.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    3.72m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.24n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=6p  N=1.06  RS=0.14u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.85m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.24n
+.MODEL     DGD    D(M=2.5   CJO=1.24n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.8n
+.ENDS  BSC067N06LS3_L0
+.SUBCKT BSZ067N06LS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   586u
+Rg     g1    g2     1
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 132.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    3.72m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.24n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=6p  N=1.06  RS=0.14u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.85m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.24n
+.MODEL     DGD    D(M=2.5   CJO=1.24n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.8n
+.ENDS  BSZ067N06LS3_L0
+.SUBCKT IPB081N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2.5n
+Rs      s1    s2   1.72m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 127.1  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    3.88m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.88m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.19n
+.MODEL     DGD    D(M=2.5   CJO=1.19n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.64n
+.ENDS  IPB081N06L3_L0
+.SUBCKT IPD079N06L3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   1.29m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 127.1  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    3.88m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.88m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.19n
+.MODEL     DGD    D(M=2.5   CJO=1.19n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.64n
+.ENDS  IPD079N06L3_L0
+.SUBCKT IPP084N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2.5n
+Rs      s1    s2   1.72m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 127.1  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    4.18m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=2.16n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=5.8p  N=1.06  RS=0.15u  EG=1.12  TT=30n)
+Rdiode  d1  21    0.88m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   1.19n
+.MODEL     DGD    D(M=2.5   CJO=1.19n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    3.64n
+.ENDS  IPP084N06L3_L0
+.SUBCKT BSC100N06LS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   546u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 87.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    5.61m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=1.55n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=4p  N=1.06  RS=0.21u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.28m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.82n
+.MODEL     DGD    D(M=2.5   CJO=0.82n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.53n
+.ENDS  BSC100N06LS3_L0
+.SUBCKT BSZ100N06LS3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   1n
+Rs      s1    s2   498u
+Rg     g1    g2     1.3
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 87.8  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    5.61m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=1.55n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=4p  N=1.06  RS=0.21u  EG=1.12  TT=30n)
+Rdiode  d1  21    1.28m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.82n
+.MODEL     DGD    D(M=2.5   CJO=0.82n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    2.53n
+.ENDS  BSZ100N06LS3_L0
+.SUBCKT IPB230N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    1n
+Ls     source s1   2.5n
+Rs      s1    s2   2.9m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 40.1  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    12.2m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=0.79n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=1.8p  N=1.06  RS=0.47u  EG=1.12  TT=30n)
+Rdiode  d1  21    2.8m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.37n
+.MODEL     DGD    D(M=2.5   CJO=0.37n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    1.18n
+.ENDS  IPB230N06L3_L0
+.SUBCKT IPD220N06L3_L0  drain  gate  source
+Lg     gate  g1    3n
+Ld     drain d1    1n
+Ls     source s1   2n
+Rs      s1    s2   2.05m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 40.1  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    12.2m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=0.79n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=1.8p  N=1.06  RS=0.47u  EG=1.12  TT=30n)
+Rdiode  d1  21    2.8m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.37n
+.MODEL     DGD    D(M=2.5   CJO=0.37n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    1.18n
+.ENDS  IPD220N06L3_L0
+.SUBCKT IPP230N06L3_L0  drain  gate  source
+Lg     gate  g1    4n
+Ld     drain d1    2.5n
+Ls     source s1   2.5n
+Rs      s1    s2   2.9m
+Rg     g1    g2     0.9
+M1      d2    g2    s2    s2    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS ( KP= 40.1  VTO=2.5  THETA=0  VMAX=1.5e5  ETA=0.002  LEVEL=3)
+Rd     d1    d2    12.5m TC=7m
+Dbd     s2    d2    Dbt
+.MODEL     Dbt    D(BV=72   M=0.3  CJO=0.79n  VJ=0.9V)
+Dbody   s2   21    DBODY
+.MODEL DBODY  D(IS=1.8p  N=1.06  RS=0.47u  EG=1.12  TT=30n)
+Rdiode  d1  21    2.8m TC=9m
+.MODEL   sw    NMOS(VTO=0  KP=10   LEVEL=1)
+Maux      g2   c    a    a   sw
+Maux2     b    d    g2    g2   sw
+Eaux      c    a    d2    g2   1
+Eaux2     d    g2   d2    g2   -1
+Cox       b    d2   0.37n
+.MODEL     DGD    D(M=2.5   CJO=0.37n   VJ=0.7)
+Rpar      b    d2   1Meg
+Dgd       a    d2   DGD
+Rpar2     d2   a    10Meg
+Cgs     g2    s2    1.18n
+.ENDS  IPP230N06L3_L0

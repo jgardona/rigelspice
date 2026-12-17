@@ -1,0 +1,14 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/HPRF.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* ----
+
+.MODEL QDIS NPN BF=100 BR=5 IS=1.65E-18 VAF=20 TF=12P CJE=1.8F VJE=1.01 MJE=.6 PTF=35 XTB=1.818 VTF=6 ITF=.3M IK=.1M XTF=4 NF=1.03 ISE=5F NE=2.5
+.MODEL QPWR NPN BF=75 BR=5 IS=1.65E-18 VAF=30 TF=14P CJE=1.8F VJE=1.01 MJE=.6 PTF=50 XTB=1.818 VTF=6 ITF=.3M IK=.1M XTF=4 NF=1.03 ISE=5F NE=2.5
+.MODEL QMSA NPN BF=90 BR=5 IS=1.65E-18 VAF=20 TF=12P CJE=1.8F VJE=1.01 MJE=.6 PTF=25 XTB=1.818 VTF=6 ITF=.3M IK=.1333M XTF=4 NF=1.03 ISE=5F NE=2.5

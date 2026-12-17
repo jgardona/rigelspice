@@ -1,0 +1,3568 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/siemens.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Infineon Semiconductors (formerly Siemens)
+* Library of EPCOS Varistors(MOV), Inductors, and NTC Thermistors
+*   (formerly Siemens)
+*
+* $Revision:   1.0  $
+* $Author:   HIRASUNA  $
+* $Date:   15 Apr 2000 $
+*
+*---------------------------------------------------------------
+*
+*   All liabilities for device and specifications including quality
+*   and contract conditions must only be derived from there. INFINEON
+*   does not guarantee the correctness of the parameters on the disk.
+*   Especially no guarantee is given for the updating of the
+*   parameters. For all details please ask your regional INFINEON
+*   partner.
+*
+*****************************************************************
+***************************************************************
+* Infineon Technologies Discrete & RF Semiconductors          *
+* SPICE Library Version 4.04                 29.03.1999       *
+*********************************************************************
+* This library contains the following Infineon Technologies Diodes: *
+*                                                                   *
+* BA582      BA592      BA595      BAL74      BAL99      BAR64      *
+* BAR74      BAR99      BAS116     BAS125                BAS16      *
+* BAS21      BAS28      BAS40      BAS70      BAT14-098  BAT15-03W  *
+*            BAT15-098                        BAT18      BAT60A     *
+* BAT62      BAT63      BAT64      BAT65      BAT66      BAT68      *
+* BAT165     BAV70      BAV74      BAV99      BAW100     BAW101     *
+* BAW56      BAW78D     BB515      BB535      BB545      BB639      *
+* BB804      BB814      BB833      BB914      SMBD2835   SMBD2836   *
+* SMBD2837   SMBD2838   SMBD6050   SMBD6100   SMBD7000   SMBD914    *
+*                                                                   *
+*********************************************************************
+*                                                             *
+*                                                             *
+* This library contains the following Infineon Technologies   *
+* RF- and SIEGET(R)25 / 45 -Transistors:                      *
+*                                                             *
+*  BFG19S     |  BFP183     |  BFR92P     |  BFR194  #        *
+*  BFG135A    |  BFP183W    |  BFR92W     |  BFR280           *
+*  BFG193     |  BFP193     |  BFR93A     |  BFR280W          *
+*  BFG194  #  |  BFP193W    |  BFR93AW    |  BFS17            *
+*  BFG196     |  BFP194  #  |  BFR106     |  BF517            *
+*  BFG235     |  BFP196     |  BFR180     |                   *
+*  BFP81      |  BFP196W    |  BFR180W    |  BFS480           *
+*  BFP93A     |  BFP280     |  BFR181     |  BFS481           *
+*  BFP136W    |  BFP280W    |  BFR181W    |  BFS482           *
+*  BFP180     |  BFP405     |  BFR182     |  BFS483           *
+*  BFP180W    |  BFP420     |  BFR182W    |  BFT92  #         *
+*  BFP181     |  BFP450     |  BFR183     |  BFT92W #         *
+*  BFP181W    |  BFP490     |  BFR183W    |  BFT93  #         *
+*  BFP182     |  BFP520     |  BFR193     |                   *
+*  BFP182W    |  BFQ81      |  BFR193W    |  #=PNP,others NPN *
+*             |  BFR35AP    |                                 *
+* Extracted on behalf of SIEMENS Small Signal Semiconductors  *
+* by:                                                         *
+* - Institut fuer Mobil- und Satellitenfunktechnik (IMST)     *
+* - DANALYSE GMBH BERLIN                                      *
+* - SIEMENS Semiconductor Group  HL HF SI CDB                 *
+* (C) 1996, 1998 SIEMENS AG                                   *
+***************************************************************
+***************************************************************
+* Infineon Technologies  Discrete & RF Semiconductors         *
+* SPICE Library Version 5.1                  29.03.1999       *
+*                                                             *
+* This library contains the following Infineon Technologies   *
+* AF-Transistors:                                             *
+*                                                             *
+*  BC327     BC328     BC338     BC338     BC807     BC808    *
+*  BC817     BC818     BC846     BC847     BC848     BC849    *
+*  BC850     BC856     BC857     BC858     BC859     BC860    *
+*  BCP72     BCV61     BCV62     BCW60     BCW61     BCW65    *
+*  BCW66     BCW67     BCW68     BCX58     BCX59     BCX70    *
+*  BCX71     BCX78     BCX79     BDP947    BDP948    BDP949   *
+*  BDP950    BDP951    BDP952    BDP953    BDP954    BDP955   *
+*  BDP956    BF517     BFS17     SMBT5086  SMBT5087  SMBT6428 *
+*  SMBT6429  SMBTA05   SMBTA06   SMBTA20   SMBTA70   SMBTA55  *
+*  SMBTA56                                                    *
+*                                                             *
+*  Extracted by: DAnalyse GmbH, Schkopauer Ring 5, Berlin     *
+*                                                             *
+*                                                             *
+*  BC368     BC369     BC635     BC636     BC637     BC638    *
+*  BC639     BC640     BCP51     BCP52     BCP53     BCP54    *
+*  BCP55     BCP56     BCP68     BCP69     BCX41     BCX42    *
+*  BCX51     BCX52     BCX53     BCX54     BCX55     BCX56    *
+*  BCX68     BCX69     BF420     BF421     BF422     BF423    *
+*  BF603     BF622     BF623     BF720     BF721     BF722    *
+*  BF723     BF799     BFN16     BFN17     BFN18     BFN19    *
+*  BFN21     BFN22     BFN23     BFN24     BFN25     BFN26    *
+*  BFN27     BFN36     BFN37     BFN39     BFP22     BFP23    *
+*  BFP25     BFP26     BSS63     BSS64     BSS79     BSS80    *
+*  BSS81     BSS82     MPSA42    MPSA43    MPSA92    MPSA93   *
+*  PZT2222   PZT2222A  PZT2907   PZT2907A  PZT3904   PZT3906  *
+*  PZT43     PZTA42    PZTA92    PZTA93    SMBT2222A SMBT2907 *
+*  SMBT2907A SMBT3904  SMBT4124  SMBT4126  SMBT4401  SMBT4403 *
+*  SMBTA42   SMBTA43   SMBTA92   SMBTA93   SMT3906   SXT2222A *
+*  SXT2907A  SXT3904   SXT3906   SXTA42    SXTA43    SXTA92   *
+*  SXTA93                                                     *
+*                                                             *
+*  Extracted by: DAZIX Intergraph                             *
+*                                                             *
+***************************************************************
+***************************************************************
+* Infineon Technologies  Discrete & RF Semiconductors         *
+* SPICE Library Version 1.0                 July 1999         *
+*                                                             *
+* This library contains the following Infineon Technologies   *
+* AF-Transistors (Chipdata):                                  *
+*                                                             *
+* BCV61A    BCV61B    BCV61C    BCV62A    BCV62B    BCV62C    *
+***************************************************************
+*
+*********************************************************************
+* Infineon Technologies Discrete & RF Semiconductors                *
+* DIODE SPICE LIBRARY                                               *
+*                  produced by danalyse gmbh   07/1999              *
+*                                                                   *
+* Rev: 99.1                             DAnalyse GmbH Berlin        *
+*                                       Tel. 0049 30 93498230       *
+*                                       Fax. 0049 30 93498231       *
+*                                       email contact@danalyse.de   *
+*                                                                   *
+* Filename: sidi.lib                                                *
+* Version:  5.0                                                     *
+* Date:     July 1999                                               *
+*********************************************************************
+* *All diodes are designed as Makromodells in Subcircuits to        *
+*  increase the model-capability's in SPICE2G6 and to include the   *
+*  AC-parameters of the packages:                                   *
+*  - For the PIN-diodes is a model applied, published from WALSTON. *
+*    Only the BAR63/65 are with a model, consisting of two diodes   *
+*    in parallel.                                                   *
+*  - All diodes have parallel-resistors for a better reverse        *
+*    behaviour. These resistors need a negative and non-linear      *
+*    temperature dependency. In this case the model show's problems *
+*    at higher temperatures. Therefor is no temperature-coefficient *
+*    of the parallel-resistor in the model's and the model's have a *
+*    too low temperature-dependence of the reverse current.         *
+*  - Several diodes have a non-linear rising reverse current. This  *
+*    behaviour is with the parallel-resistor not model-able.        *
+* *The temperature-dependence of the reverse breakdown voltage and  *
+*  the ohmic series resistance (parameter RS) are in SPICE2G6 not   *
+*  adaptable.                                                       *
+* *Several SI-varactor-diodes have a C/U-behaviour, which is not    *
+*  exact model-able (BB439, BB831, BBY53, BBY57). In many other     *
+*  cases is a parameter Vj with a very high value applyed.          *
+* *Several Si-schottky-diodes and two PIN-diodes need a very low    *
+*  parameter Vj(BAR63/65 and BAT14,15,60A,60B,62,63,68). The value  *
+*  is limited to 0.224 for model-use at 85degC. This value can      *
+*  produce simulator-warnings at higher temperatures.               *
+*********************************************************************
+* This library contains the following Infineon Technologies Diodes: *
+*                                                                   *
+*Si-PIN-diodes:                                                     *
+*BA592 BA892                                                        *
+*BA595                                                              *
+*BA597                                                              *
+*BAR63-03w BAR63-02w                                                *
+*BAR64-03w BAR64-02w                                                *
+*BAR65-03w BAR65-02w                                                *
+*                                                                   *
+*Si-schottky-diodes:                                                *
+*BAS40-04w                                                          *
+*BAS70-04w                                                          *
+*BAT14-03w                                                          *
+*BAT15-03w                                                          *
+*BAT165                                                             *
+*BAT60A                                                             *
+*BAT60B                                                             *
+*BAT62-03w BAT62-02w                                                *
+*BAT63-03w BAT63-02w                                                *
+*BAT68-03w                                                          *
+*                                                                   *
+*Si-varactor-diodes:                                                *
+*BB439                                                              *
+*BB535  BB555                                                       *
+*BB545  BB565                                                       *
+*BB639  BB659                                                       *
+*BB639c BB659c                                                      *
+*BB644  BB664                                                       *
+*BB669  BB689                                                       *
+*BB804                                                              *
+*BB814                                                              *
+*BB831                                                              *
+*BB833                                                              *
+*BB835                                                              *
+*BB837  BB857                                                       *
+*BB914                                                              *
+*BBY51-03w BBY51-02w                                                *
+*BBY52-03w BBY52-02w                                                *
+*BBY53-03w BBY53-02w                                                *
+*BBY55-03w BBY55-02w                                                *
+*BBY56-03w BBY56-02w                                                *
+*BBY57-03w BBY57-02w                                                *
+*BBY58-03w BBY58-02w                                                *
+*                                                                   *
+*********************************************************************
+********************************************
+* Infineon Technologies                    *
+* Digital Transistors                      *
+* SPICE Models (2G6 Syntax)                *
+* Edition: 1.1                             *
+* Date:    Oct. 1999                       *
+* Author:  J.P. Schaffer                   *
+********************************************
+* This file contains the following types:  *
+*                                          *
+* Name       R1[kOhm] R2[kOhm] Package     *
+*                                          *
+* BCR103     2.2      2.2      SOT-23      *
+* BCR108     2.2      47.0     SOT-23      *
+* BCR108T    2.2      47.0     SC-75       *
+* BCR108W    2.2      47.0     SOT-323     *
+* BCR112     4.7      4.7      SOT-23      *
+* BCR112W    4.7      4.7      SOT-323     *
+* BCR116     4.7      47.0     SOT-23      *
+* BCR116W    4.7      47.0     SOT-323     *
+* BCR119     4.7      -        SOT-23      *
+* BCR119W    4.7      -        SOT-323     *
+* BCR129     10.0     -        SOT-23      *
+* BCR129T    10.0     -        SC-75       *
+* BCR133     10.0     10.0     SOT-23      *
+* BCR133T    10.0     10.0     SC-75       *
+* BCR133W    10.0     10.0     SOT-323     *
+* BCR135     10.0     47.0     SOT-23      *
+* BCR135T    10.0     47.0     SC-75       *
+* BCR135W    10.0     47.0     SOT-323     *
+* BCR139     22.0     -        SOT-23      *
+* BCR141     22.0     22.0     SOT-23      *
+* BCR141T    22.0     22.0     SC-75       *
+* BCR141W    22.0     22.0     SOT-323     *
+* BCR142     22.0     47.0     SOT-23      *
+* BCR142T    22.0     47.0     SC-75       *
+* BCR142W    22.0     47.0     SOT-323     *
+* BCR146     47.0     22.0     SOT-23      *
+* BCR146W    47.0     22.0     SOT-323     *
+* BCR148     47.0     47.0     SOT-23      *
+* BCR148T    47.0     47.0     SC-75       *
+* BCR148W    47.0     47.0     SOT-323     *
+* BCR153     2.2      2.2      SOT-23      *
+* BCR158     2.2      47.0     SOT-23      *
+* BCR158T    2.2      47.0     SC-75       *
+* BCR158W    2.2      47.0     SOT-323     *
+* BCR162     4.7       4.7     SOT-23      *
+* BCR162T    4.7       4.7     SC-75       *
+* BCR162W    4.7       4.7     SOT-323     *
+* BCR166     4.7      47.0     SOT-23      *
+* BCR166W    4.7      47.0     SOT-323     *
+* BCR169     4.7      -        SOT-23      *
+* BCR169W    4.7      -        SOT-323     *
+* BCR179     10.0     -        SOT-23      *
+* BCR183     10.0     10.0     SOT-23      *
+* BCR183T    10.0     10.0     SC-75       *
+* BCR183W    10.0     10.0     SOT-323     *
+* BCR185     10.0     47.0     SOT-23      *
+* BCR185W    10.0     47.0     SOT-323     *
+* BCR189     22.0     -        SOT-23      *
+* BCR191     22.0     22.0     SOT-23      *
+* BCR191W    22.0     22.0     SOT-323     *
+* BCR192     22.0     47.0     SOT-23      *
+* BCR192T    22.0     47.0     SC-75       *
+* BCR192W    22.0     47.0     SOT-323     *
+* BCR196     47.0     22.0     SOT-23      *
+* BCR196W    47.0     22.0     SOT-323     *
+* BCR198     47.0     47.0     SOT-23      *
+* BCR198T    47.0     47.0     SC-75       *
+* BCR198W    47.0     47.0     SOT-323     *
+* BCR503     2.2      2.2      SOT-23      *
+* BCR505     2.2      10.0     SOT-23      *
+* BCR512     4.7      4.7      SOT-23      *
+* BCR519     4.7      -        SOT-23      *
+* BCR521     1.0      1.0      SOT-23      *
+* BCR523     1.0      10.0     SOT-23      *
+* BCR533     10.0     10.0     SOT-23      *
+* BCR553     2.2      2.2      SOT-23      *
+* BCR555     2.2      10.0     SOT-23      *
+* BCR562     4.7      4.7      SOT-23      *
+* BCR569     4.7      -        SOT-23      *
+* BCR571     1.0      1.0      SOT-23      *
+* BCR573     1.0      10.0     SOT-23      *
+* BCR583     10.0     10.0     SOT-23      *
+********************************************
+**************************************************************
+* Infineon Technologies                                      *
+* Digital Transistor Arrays (including Package Parasitics)   *
+* SPICE Models (2G6 Syntax)                                  *
+* Edition: 1.0                                               *
+* Date:    Oct. 1999                                         *
+* Author:  J.P. Schaffer                                     *
+**************************************************************
+* This file contains the following types:                    *
+*                                                            *
+*            R1[kOhm] R2[kOhm] R1[kOhm] R2[kOhm]             *
+* Name       T1       T1       T2       T2       Package     *
+*                                                            *
+* BCR08PN    2.2      47       2.2      47       SOT-363     *
+* BCR10PN    10       10       10       10       SOT-363     *
+* BCR19PN    4.7      -        4.7      -        SOT-363     *
+* BCR22PN    22       22       22       22       SOT-363     *
+* BCR35PN    10       47       10       47       SOT-363     *
+* BCR39PN    2.2      47       2.2      47       SOT-363     *
+* BCR48PN    2.2      47       2.2      47       SOT-363     *
+* BCR108S    2.2      47.0     2.2      47.0     SOT-363     *
+* BCR108U    2.2      47.0     2.2      47.0     SC-74       *
+* BCR108UPN  2.2      47.0     2.2      47.0     SC-74       *
+* BCR112S    4.7      4.7      4.7      4.7      SOT-363     *
+* BCR112U    4.7      4.7      4.7      4.7      SC-74       *
+* BCR112UPN  4.7      4.7      4.7      4.7      SC-74       *
+* BCR116S    4.7      47.0     4.7      47.0     SOT-363     *
+* BCR116U    4.7      47.0     4.7      47.0     SC-74       *
+* BCR116UPN  4.7      47.0     4.7      47.0     SC-74       *
+* BCR119S    4.7      -        4.7      -        SOT-363     *
+* BCR119U    4.7      -        4.7      -        SC-74       *
+* BCR119UPN  4.7      -        4.7      -        SC-74       *
+* BCR129S    10.0     -        10.0     -        SOT-363     *
+* BCR133S    10.0     10.0     10.0     10.0     SOT-363     *
+* BCR133U    10.0     10.0     10.0     10.0     SC-74       *
+* BCR133UPN  10.0     10.0     10.0     10.0     SC-74       *
+* BCR135S    10.0     47.0     10.0     47.0     SOT-363     *
+* BCR135U    10.0     47.0     10.0     47.0     SC-74       *
+* BCR135UPN  10.0     47.0     10.0     47.0     SC-74       *
+* BCR139U    22.0     -        22.0     -        SC-74       *
+* BCR141S    22.0     22.0     22.0     22.0     SOT-363     *
+* BCR141U    22.0     22.0     22.0     22.0     SC-74       *
+* BCR141UPN  22.0     22.0     22.0     22.0     SC-74       *
+* BCR142U    22.0     47.0     22.0     47.0     SC-74       *
+* BCR142UPN  22.0     47.0     22.0     47.0     SC-74       *
+* BCR146U    47.0     22.0     47.0     22.0     SC-74       *
+* BCR146UPN  47.0     22.0     47.0     22.0     SC-74       *
+* BCR148S    47.0     47.0     47.0     47.0     SOT-363     *
+* BCR148U    47.0     47.0     47.0     47.0     SC-74       *
+* BCR148UPN  47.0     47.0     47.0     47.0     SC-74       *
+* BCR158S    2.2      47.0     2.2      47.0     SOT-363     *
+* BCR158U    2.2      47.0     2.2      47.0     SC-74       *
+* BCR162U    4.7      4.7      4.7      4.7      SC-74       *
+* BCR166U    4.7      47.0     4.7      47.0     SC-74       *
+* BCR169S    4.7      -        4.7      -        SOT-363     *
+* BCR169U    4.7      -        4.7      -        SC-74       *
+* BCR179S    10.0     -        10.0     -        SOT-363     *
+* BCR183S    10.0     10.0     10.0     10.0     SOT-363     *
+* BCR183U    10.0     10.0     10.0     10.0     SC-74       *
+* BCR185S    10.0     47.0     10.0     47.0     SOT-363     *
+* BCR185U    10.0     47.0     10.0     47.0     SC-74       *
+* BCR189U    22.0     -        22.0     -        SC-74       *
+* BCR191S    22.0     22.0     22.0     22.0     SOT-363     *
+* BCR191U    22.0     22.0     22.0     22.0     SC-74       *
+* BCR192U    22.0     47.0     22.0     47.0     SC-74       *
+* BCR198S    47.0     47.0     47.0     47.0     SOT-363     *
+* BCR198U    47.0     47.0     47.0     47.0     SC-74       *
+**************************************************************
+*****************************************************************
+* SIEMENS SIPMOS Small Signal Components                        *
+* SPICE Library Version 1.0                                     *
+*                                                               *
+* Models provided by SIEMENS are not warranted by SIEMENS as    *
+* fully representing all of the specifications and operating    *
+* characteristics of the semiconductor product to which the     *
+* model relates. The models describe the characteristics of a   *
+* typical device.                                               *
+* In all cases, the current data sheet information for a given  *
+* device is the final design guideline and the only actual      *
+* performance specification.                                    *
+* Altough models can be a useful tool in evaluating device      *
+* performance, they cannot model exact device performance under *
+* all conditions, nor are they intended to replace bread-       *
+* boarding for final verification. SIEMENS reserves the right   *
+* to change models without prior notice.                        *
+*                                                               *
+* This library contains the following                           *
+* SIEMENS SIPMOS Transistors:                                   *
+*                                                               *
+*   BS170       BSP319       BSS138                             *
+*   BSP125      BSP88        BSS145      BSS92                  *
+*   BSP149      BSP89        BSS229      BSS98                  *
+*   BSP171      BSS100       BSS295                             *
+*   BSP295      BSS101       BSS296                             *
+*   BSP299      BSS110       BSS297                             *
+*   BSP315      BSS119       BSS84                              *
+*   BSP316      BSS125       BSS87                              *
+*   BSP317      BSS129       BSS88                              *
+*   BSP318      BSS135       BSS89                              *
+*                                                               *
+*---------------------------------------------------------------*
+*****************************************************************
+* SIEMENS SIPMOS Power Transistors                              *
+* SPICE Library Version 1.0                                     *
+*                                                               *
+* Models provided by SIEMENS are not warranted by SIEMENS as    *
+* fully representing all of the specifications and operating    *
+* characteristics of the semiconductor product to which the     *
+* model relates. The model describe the characteristics of a    *
+* typical device.                                               *
+* In all cases, the current data sheet information for a given  *
+* device is the final design guideline and the only actual      *
+* performance specification.                                    *
+* Altough models can be a useful tool in evaluating device      *
+* performance, they cannot model exact device performance under *
+* all conditions, nor are they intended to replace bread-       *
+* boarding for final verification. SIEMENS reserves the right   *
+* to change models without prior notice.                        *
+*                                                               *
+* This library contains the following                           *
+* SIEMENS SIPMOS Transistors:                                   *
+*                                                               *
+*  BUZ342KL    BUZ51       BUZ71LGE    BUZ74A                   *
+*              BUZ91A      BUZ72       BUZ45B                   *
+*  BUZ12       BUZ92       BUZ311      BUZ72GE                  *
+*  BUZ323      BUZ344      BUZ50B      BUZ73AGE                 *
+*  BUZ21       BUZ100      BUZ73       BUZ173                   *
+*  BUZ10       BUZ61A      BUZ345      BUZ11GE                  *
+*  BUZ40B      BUZ76                                            *
+*  BUZ81       BUZ356      BUZ220      BUZ101                   *
+*  BUZ20       BUZ22       BUZ78       BUZ102                   *
+*              BUZ30A      BUZ10M      BUZ342                   *
+*  BUZ358      BUZ325      BUZ305      BUZ104                   *
+*  BUZ80A      BUZ60       BUZ272                               *
+*  BUZ84A      BUZ326      BUZ77A                               *
+*  BUZ171      BUZ11       BUZ341                               *
+*  BUZ41A      BUZ346      BUZ331                               *
+*  BUZ70       BUZ53A      BUZ350                               *
+*  BUZ71L      BUZ271      BUZ310                               *
+*  BUZ10L      BUZ334      BUZ31                                *
+*  BUZ64       BUZ12AL     BUZ90                                *
+*  BUZ71       BUZ73L      BUZ338                               *
+*                                                               *
+*                                                               *
+*---------------------------------------------------------------*
+*
+*****************************************************************
+*
+* EPCOS Models
+*
+*Typelist
+*of the SIOV Metal Oxide Varistors       Date: 19.09.96
+*=========================================================
+*
+*     B32K130
+*     B32K150
+*     B32K230
+*     B32K250
+*     B32K275
+*     B32K320
+*     B32K385
+*     B32K420
+*     B32K440
+*     B32K460
+*     B32K550
+*     B32K680
+*     B32K750
+*     B40K75
+*     B40K130
+*     B40K150
+*     B40K230
+*     B40K250
+*     B40K275
+*     B40K320
+*     B40K385
+*     B40K420
+*     B40K440
+*     B40K460
+*     B40K550
+*     B40K680
+*     B40K750
+*     B60K75
+*     B60K130
+*     B60K150
+*     B60K230
+*     B60K250
+*     B60K275
+*     B60K320
+*     B60K385
+*     B60K420
+*     B60K440
+*     B60K460
+*     B60K550
+*     B60K680
+*     B60K750
+*     B60K1000
+*     B80K130
+*     B80K150
+*     B80K230
+*     B80K250
+*     B80K275
+*     B80K320
+*     B80K385
+*     B80K420
+*     B80K440
+*     B80K460
+*     B80K550
+*     B80K680
+*     B80K750
+*     B80K1100
+*     CU3225K11G2
+*     CU3225K14G2
+*     CU3225K14AUTOG2
+*     CU3225K17G2
+*     CU3225K17AUTOG2
+*     CU3225K20G2
+*     CU3225K25G2
+*     CU3225K30G2
+*     CU3225K30AUTOG2
+*     CU3225K35G2
+*     CU3225K40G2
+*     CU3225K50G2
+*     CU3225K60G2
+*     CU3225K75G2
+*     CU3225K95G2
+*     CU3225K115G2
+*     CU3225K130G2
+*     CU3225K140G2
+*     CU3225K150G2
+*     CU3225K175G2
+*     CU3225K230G2
+*     CU3225K250G2
+*     CU3225K275G2
+*     CU3225K300G2
+*     CU4032K11G2
+*     CU4032K14G2
+*     CU4032K14AUTOG2
+*     CU4032K17G2
+*     CU4032K17AUTOG2
+*     CU4032K20G2
+*     CU4032K25G2
+*     CU4032K30G2
+*     CU4032K30AUTOG2
+*     CU4032K35G2
+*     CU4032K40G2
+*     CU4032K50G2
+*     CU4032K60G2
+*     CU4032K75G2
+*     CU4032K95G2
+*     CU4032K115G2
+*     CU4032K130G2
+*     CU4032K140G2
+*     CU4032K150G2
+*     CU4032K175G2
+*     CU4032K230G2
+*     CU4032K250G2
+*     CU4032K275G2
+*     CU4032K300G2
+*     CN0603M4G
+*     CN0603M6G
+*     CN0603K7G
+*     CN0603L8G
+*     CN0603K11G
+*     CN0603K14G
+*     CN0805M4G
+*     CN0805M6G
+*     CN0805L8G
+*     CN0805K11G
+*     CN0805K14G
+*     CN0805S14BAUTOG
+*     CN0805K17G
+*     CN0805K20G
+*     CN0805K25G
+*     CN1206M4G
+*     CN1206M6G
+*     CN1206L8G
+*     CN1206K11G
+*     CN1206K14G
+*     CN1206S14BAUTOG
+*     CN1206K17G
+*     CN1206K20G
+*     CN1206K25G
+*     CN1206K30G
+*     CN1206K35G
+*     CN1206K40G
+*     CN1206K50G
+*     CN1206K60G
+*     CN1210M4G
+*     CN1210M6G
+*     CN1210L8G
+*     CN1210K11G
+*     CN1210K14G
+*     CN1210S14BAUTOG
+*     CN1210K17G
+*     CN1210K20G
+*     CN1210K25G
+*     CN1210K30G
+*     CN1210K35G
+*     CN1210K40G
+*     CN1210K50G
+*     CN1210K60G
+*     CN1812M4G
+*     CN1812M6G
+*     CN1812L8G
+*     CN1812K11G
+*     CN1812K14G
+*     CN1812S14BAUTOG
+*     CN1812K17G
+*     CN1812K20G
+*     CN1812K25G
+*     CN1812K30G
+*     CN1812K35G
+*     CN1812K40G
+*     CN1812K50G
+*     CN1812K60G
+*     CN1812S60AG
+*     CN1812S95AG2
+*     CN2220M4G
+*     CN2220M6G
+*     CN2220L8G
+*     CN2220K11G
+*     CN2220K14G
+*     CN2220S14BAUTOG
+*     CN2220S14BAUTOE2G2
+*     CN2220K17G
+*     CN2220K20G
+*     CN2220K25G
+*     CN2220K30G
+*     CN2220K30AUTOG
+*     CN2220K35G
+*     CN2220K40G
+*     CN2220K50G
+*     CN2220K60G
+*     LS40K130QP
+*     LS40K150QP
+*     LS40K230QP
+*     LS40K250QP
+*     LS40K275QP
+*     LS40K320QP
+*     LS40K385QP
+*     LS40K420QP
+*     LS40K440QP
+*     LS40K460QP
+*     LS40K550QP
+*     LS40K680QP
+*     LS40K750QP
+*     PD80K1100
+*     S05K11
+*     S05K14
+*     S05K14AUTOD1
+*     S05K17
+*     S05K20
+*     S05K25
+*     S05K30
+*     S05K35
+*     S05K40
+*     S05K50
+*     S05K60
+*     S05K75
+*     S05K95
+*     S05K115
+*     S05K130
+*     S05K140
+*     S05K150
+*     S05K175
+*     S05K230
+*     S05K250
+*     S05K275
+*     S05K300
+*     S05K385
+*     S05K420
+*     S05K440
+*     S05K460
+*     S07K11
+*     S07K14
+*     S07K14AUTOD1
+*     S07K17
+*     S07K20
+*     S07K25
+*     S07K30
+*     S07K35
+*     S07K40
+*     S07K50
+*     S07K60
+*     S07S60AGS2
+*     S07K75
+*     S07K95
+*     S07S95AGS2
+*     S07K115
+*     S07K130
+*     S07K140
+*     S07K150
+*     S07K175
+*     S07K230
+*     S07K250
+*     S07K275
+*     S07K300
+*     S07K385
+*     S07K420
+*     S07K440
+*     S07K460
+*     S10K11
+*     S10K14
+*     S10K14AUTO
+*     S10K14AUTOD1
+*     S10K17
+*     S10K17AUTO
+*     S10K20
+*     S10K25
+*     S10K30
+*     S10K35
+*     S10K40
+*     S10K50
+*     S10K60
+*     S10K75
+*     S10K95
+*     S10K115
+*     S10K130
+*     S10K140
+*     S10K150
+*     S10K175
+*     S10K230
+*     S10K250
+*     S10K275
+*     S10K300
+*     S10K320
+*     S10K385
+*     S10K420
+*     S10K440
+*     S10K460
+*     S10K510
+*     S10K550
+*     S10K625
+*     S10K680
+*     S14K11
+*     S14K14
+*     S14K14AUTO
+*     S14K14AUTOD1
+*     S14K17
+*     S14K17AUTO
+*     S14K20
+*     S14K25
+*     S14K30
+*     S14K30AUTO
+*     S14K35
+*     S14K40
+*     S14K50
+*     S14K60
+*     S14K75
+*     S14K95
+*     S14K115
+*     S14K130
+*     S14K140
+*     S14K150
+*     S14K175
+*     S14K230
+*     S14K250
+*     S14K275
+*     S14K300
+*     S14K320
+*     S14K385
+*     S14K420
+*     S14K440
+*     S14K460
+*     S14K510
+*     S14K550
+*     S14K625
+*     S14K680
+*     S14K1000
+*     S18K130
+*     S18K140
+*     S18K150
+*     S18K175
+*     S18K230
+*     S18K250
+*     S18K275
+*     S18K300
+*     S18K320
+*     S18K385
+*     S18K420
+*     S18K440
+*     S18K460
+*     S20K11
+*     S20K14
+*     S20K14AUTO
+*     S20K17
+*     S20K17AUTO
+*     S20K20
+*     S20K25
+*     S20K25AUTO
+*     S20K30
+*     S20K30AUTO
+*     S20K35
+*     S20K40
+*     S20K50
+*     S20K60
+*     S20K75
+*     S20K95
+*     S20K115
+*     S20K130
+*     S20K140
+*     S20K150
+*     S20K175
+*     S20K230
+*     S20K250
+*     S20K275
+*     S20K300
+*     S20K320
+*     S20K385
+*     S20K420
+*     S20K440
+*     S20K460
+*     S20K510
+*     S20K550
+*     S20K625
+*     S20K680
+*     S20K1000
+*     SR1210M4S
+*     SR1210M6S
+*     SR1210L8S
+*     SR1210S14BAUTO
+*     SR1S14BM105Z
+*     SR1S14BM155Z
+*     SR1S14BM474X
+*     SR1K20M105Z
+*     SR1K20M155Z
+*     SR1K20M474X
+*     SR2220M4S
+*     SR2220M6S
+*     SR2220L8S
+*     SR2S14BM105Z
+*     SR2S14BM155Z
+*     SR2S14BM474X
+*     SR2220S14BAUTOS
+*     SR2K20M105Z
+*     SR2K20M155Z
+*     SR2K20M474X
+*
+* SPICE-Library for pspice
+* for EPCOS AG : SIMID.lib
+* Version 2.00
+* assembled on (Tue Dec 14 09:23:05 MET 1999)
+*
+* This SPICE library contains all models for SMD
+* inductances of EPCOS SIMID series from EIA sizes
+* 0402 to 2220.
+*
+* You will get good results regarding the imaginary
+* part of the impedance for all parts. For some parts
+* the accuracy of the real part (e.g. Q-factor) is
+* reduced due to limitations in the model.
+*
+* For most applications the accuracy will be sufficient.
+*
+* We are already working to improve our models and try
+* to make them available for our customers as soon as
+* possible.
+*
+* Library listing of all parts
+* (sorted by part numbers) :
+*
+* B82412-A1102-K SIMID 1210-01 (1 uH +-10%)
+* B82412-A1103-K SIMID 1210-01 (10 uH +-10%)
+* B82412-A1152-K SIMID 1210-01 (1.5 uH +-10%)
+* B82412-A1182-K SIMID 1210-01 (1.8 uH +-10%)
+* B82412-A1222-K SIMID 1210-01 (2.2 uH +-10%)
+* B82412-A1272-K SIMID 1210-01 (2.7 uH +-10%)
+* B82412-A1332-K SIMID 1210-01 (3.3 uH +-10%)
+* B82412-A1392-K SIMID 1210-01 (3.9 uH +-10%)
+* B82412-A1472-K SIMID 1210-01 (4.7 uH +-10%)
+* B82412-A1562-K SIMID 1210-01 (5.6 uH +-10%)
+* B82412-A1682-K SIMID 1210-01 (6.8 uH +-10%)
+* B82412-A1822-K SIMID 1210-01 (8.2 uH +-10%)
+* B82412-A3100-M SIMID 1210-01 (10 nH +-20%)
+* B82412-A3101-K SIMID 1210-01 (100 nH +-10%)
+* B82412-A3120-M SIMID 1210-01 (12 nH +-20%)
+* B82412-A3121-K SIMID 1210-01 (120 nH +-10%)
+* B82412-A3150-M SIMID 1210-01 (15 nH +-20%)
+* B82412-A3151-K SIMID 1210-01 (150 nH +-10%)
+* B82412-A3180-M SIMID 1210-01 (18 nH +-20%)
+* B82412-A3181-K SIMID 1210-01 (180 nH +-10%)
+* B82412-A3220-K SIMID 1210-01 (22 nH +-10%)
+* B82412-A3221-K SIMID 1210-01 (220 nH +-10%)
+* B82412-A3270-K SIMID 1210-01 (27 nH +-10%)
+* B82412-A3271-K SIMID 1210-01 (270 nH +-10%)
+* B82412-A3330-K SIMID 1210-01 (33 nH +-10%)
+* B82412-A3331-K SIMID 1210-01 (330 nH +-10%)
+* B82412-A3390-K SIMID 1210-01 (39 nH +-10%)
+* B82412-A3391-K SIMID 1210-01 (390 nH +-10%)
+* B82412-A3470-K SIMID 1210-01 (47 nH +-10%)
+* B82412-A3471-K SIMID 1210-01 (470 nH +-10%)
+* B82412-A3560-K SIMID 1210-01 (56 nH +-10%)
+* B82412-A3561-K SIMID 1210-01 (560 nH +-10%)
+* B82412-A3680-K SIMID 1210-01 (68 nH +-10%)
+* B82412-A3681-K SIMID 1210-01 (680 nH +-10%)
+* B82412-A3820-K SIMID 1210-01 (82 nH +-10%)
+* B82412-A3821-K SIMID 1210-01 (820 nH +-10%)
+* B82422-A1102-J100 SIMID 1210-100 (1 uH +-5%)
+* B82422-A1102-K SIMID 1210-A (1 uH +-10%)
+* B82422-A1103-J SIMID 1210-A (10 uH +-5%)
+* B82422-A1103-J100 SIMID 1210-100 (10 uH +-5%)
+* B82422-A1104-J SIMID 1210-A (100 uH +-5%)
+* B82422-A1104-K100 SIMID 1210-100 (100 uH +-10%)
+* B82422-A1122-J100 SIMID 1210-100 (1.2 uH +-5%)
+* B82422-A1122-K SIMID 1210-A (1.2 uH +-10%)
+* B82422-A1123-J SIMID 1210-A (12 uH +-5%)
+* B82422-A1123-J100 SIMID 1210-100 (12 uH +-5%)
+* B82422-A1152-J100 SIMID 1210-100 (1.5 uH +-5%)
+* B82422-A1152-K SIMID 1210-A (1.5 uH +-10%)
+* B82422-A1153-J SIMID 1210-A (15 uH +-5%)
+* B82422-A1153-J100 SIMID 1210-100 (15 uH +-5%)
+* B82422-A1182-J100 SIMID 1210-100 (1.8 uH +-5%)
+* B82422-A1182-K SIMID 1210-A (1.8 uH +-10%)
+* B82422-A1183-J SIMID 1210-A (18 uH +-5%)
+* B82422-A1183-J100 SIMID 1210-100 (18 uH +-5%)
+* B82422-A1222-J100 SIMID 1210-100 (2.2 uH +-5%)
+* B82422-A1222-K SIMID 1210-A (2.2 uH +-10%)
+* B82422-A1223-J SIMID 1210-A (22 uH +-5%)
+* B82422-A1223-J100 SIMID 1210-100 (22 uH +-5%)
+* B82422-A1272-J100 SIMID 1210-100 (2.7 uH +-5%)
+* B82422-A1272-K SIMID 1210-A (2.7 uH +-10%)
+* B82422-A1273-J SIMID 1210-A (27 uH +-5%)
+* B82422-A1273-K100 SIMID 1210-100 (27 uH +-10%)
+* B82422-A1332-J100 SIMID 1210-100 (3.3 uH +-5%)
+* B82422-A1332-K SIMID 1210-A (3.3 uH +-10%)
+* B82422-A1333-J SIMID 1210-A (33 uH +-5%)
+* B82422-A1333-J100 SIMID 1210-100 (33 uH +-5%)
+* B82422-A1333-K100 SIMID 1210-100 (33 uH +-10%)
+* B82422-A1392-J100 SIMID 1210-100 (3.9 uH +-5%)
+* B82422-A1392-K SIMID 1210-A (3.9 uH +-10%)
+* B82422-A1393-J SIMID 1210-A (39 uH +-5%)
+* B82422-A1393-K100 SIMID 1210-100 (39 uH +-10%)
+* B82422-A1472-J100 SIMID 1210-100 (4.7 uH +-5%)
+* B82422-A1472-K SIMID 1210-A (4.7 uH +-10%)
+* B82422-A1473-J SIMID 1210-A (47 uH +-5%)
+* B82422-A1473-K100 SIMID 1210-100 (47 uH +-10%)
+* B82422-A1562-J100 SIMID 1210-100 (5.6 uH +-5%)
+* B82422-A1562-K SIMID 1210-A (5.6 uH +-10%)
+* B82422-A1563-J SIMID 1210-A (56 uH +-5%)
+* B82422-A1563-K100 SIMID 1210-100 (56 uH +-10%)
+* B82422-A1682-J100 SIMID 1210-100 (6.8 uH +-5%)
+* B82422-A1682-K SIMID 1210-A (6.8 uH +-10%)
+* B82422-A1683-K SIMID 1210-A (68 uH +-10%)
+* B82422-A1683-K100 SIMID 1210-100 (68 uH +-10%)
+* B82422-A1822-J100 SIMID 1210-100 (8.2 uH +-5%)
+* B82422-A1822-K SIMID 1210-A (8.2 uH +-10%)
+* B82422-A1823-J SIMID 1210-A (82 uH +-5%)
+* B82422-A1823-K100 SIMID 1210-100 (82 uH +-10%)
+* B82422-A3100-J100 SIMID 1210-100 (10 nH +-5%)
+* B82422-A3101-J100 SIMID 1210-100 (100 nH +-5%)
+* B82422-A3101-K SIMID 1210-A (100 nH +-10%)
+* B82422-A3120-J100 SIMID 1210-100 (12 nH +-5%)
+* B82422-A3121-K SIMID 1210-A (120 nH +-10%)
+* B82422-A3121-K100 SIMID 1210-100 (120 nH +-10%)
+* B82422-A3150-J100 SIMID 1210-100 (15 nH +-5%)
+* B82422-A3150-K SIMID 1210-A (15 nH +-10%)
+* B82422-A3151-J100 SIMID 1210-100 (150 nH +-5%)
+* B82422-A3151-K SIMID 1210-A (150 nH +-10%)
+* B82422-A3180-J100 SIMID 1210-100 (18 nH +-5%)
+* B82422-A3181-K SIMID 1210-A (180 nH +-10%)
+* B82422-A3181-K100 SIMID 1210-100 (180 nH +-10%)
+* B82422-A3220-J100 SIMID 1210-100 (22 nH +-5%)
+* B82422-A3220-K SIMID 1210-A (22 nH +-10%)
+* B82422-A3221-J100 SIMID 1210-100 (220 nH +-5%)
+* B82422-A3221-K SIMID 1210-A (220 nH +-10%)
+* B82422-A3270-J100 SIMID 1210-100 (27 nH +-5%)
+* B82422-A3270-K SIMID 1210-A (27 nH +-10%)
+* B82422-A3271-J100 SIMID 1210-100 (270 nH +-5%)
+* B82422-A3271-K SIMID 1210-A (270 nH +-10%)
+* B82422-A3330-J100 SIMID 1210-100 (33 nH +-5%)
+* B82422-A3330-K SIMID 1210-A (33 nH +-10%)
+* B82422-A3331-J100 SIMID 1210-100 (330 nH +-5%)
+* B82422-A3331-K SIMID 1210-A (330 nH +-10%)
+* B82422-A3390-J100 SIMID 1210-100 (39 nH +-5%)
+* B82422-A3390-K SIMID 1210-A (39 nH +-10%)
+* B82422-A3391-K SIMID 1210-A (390 nH +-10%)
+* B82422-A3391-K100 SIMID 1210-100 (390 nH +-10%)
+* B82422-A3470-J100 SIMID 1210-100 (47 nH +-5%)
+* B82422-A3470-K SIMID 1210-A (47 nH +-10%)
+* B82422-A3471-J100 SIMID 1210-100 (470 nH +-5%)
+* B82422-A3471-K SIMID 1210-A (470 nH +-10%)
+* B82422-A3560-J100 SIMID 1210-100 (56 nH +-5%)
+* B82422-A3560-K SIMID 1210-A (56 nH +-10%)
+* B82422-A3561-K SIMID 1210-A (560 nH +-10%)
+* B82422-A3561-K100 SIMID 1210-100 (560 nH +-10%)
+* B82422-A3680-K SIMID 1210-A (68 nH +-10%)
+* B82422-A3680-K100 SIMID 1210-100 (68 nH +-10%)
+* B82422-A3681-K SIMID 1210-A (680 nH +-10%)
+* B82422-A3681-K100 SIMID 1210-100 (680 nH +-10%)
+* B82422-A3820-K SIMID 1210-A (82 nH +-10%)
+* B82422-A3820-K100 SIMID 1210-100 (82 nH +-10%)
+* B82422-A3821-K SIMID 1210-A (820 nH +-10%)
+* B82422-A3821-K100 SIMID 1210-100 (820 nH +-10%)
+* B82422-A3829-J100 SIMID 1210-100 (8.2 nH +-5%)
+* B82422-H1102-K100 SIMID 1210-H-100 (1 uH +-10%)
+* B82422-H1103-K100 SIMID 1210-H-100 (10 uH +-10%)
+* B82422-H1104-K100 SIMID 1210-H-100 (100 uH +-10%)
+* B82422-H1122-K100 SIMID 1210-H-100 (1.2 uH +-10%)
+* B82422-H1123-K100 SIMID 1210-H-100 (12 uH +-10%)
+* B82422-H1152-K100 SIMID 1210-H-100 (1.5 uH +-10%)
+* B82422-H1153-K100 SIMID 1210-H-100 (15 uH +-10%)
+* B82422-H1154-K100 SIMID 1210-H-100 (150 uH +-10%)
+* B82422-H1222-K100 SIMID 1210-H-100 (2.2 uH +-10%)
+* B82422-H1223-K100 SIMID 1210-H-100 (22 uH +-10%)
+* B82422-H1224-K100 SIMID 1210-H-100 (220 uH +-10%)
+* B82422-H1332-K100 SIMID 1210-H-100 (3.3 uH +-10%)
+* B82422-H1333-K100 SIMID 1210-H-100 (33 uH +-10%)
+* B82422-H1334-K100 SIMID 1210-H-100 (330 uH +-10%)
+* B82422-H1393-K100 SIMID 1210-H-100 (39 uH +-10%)
+* B82422-H1472-K100 SIMID 1210-H-100 (4.7 uH +-10%)
+* B82422-H1473-K100 SIMID 1210-H-100 (47 uH +-10%)
+* B82422-H1682-K100 SIMID 1210-H-100 (6.8 uH +-10%)
+* B82422-H1683-K100 SIMID 1210-H-100 (68 uH +-10%)
+* B82422-H1822-K100 SIMID 1210-H-100 (8.2 uH +-10%)
+* B82422-T1102-K SIMID 1210-T (1 uH +-10%)
+* B82422-T1103-J SIMID 1210-T (10 uH +-5%)
+* B82422-T1104-J SIMID 1210-T (100 uH +-5%)
+* B82422-T1121-K SIMID 1210-T (120 nH +-10%)
+* B82422-T1122-K SIMID 1210-T (1.2 uH +-10%)
+* B82422-T1123-J SIMID 1210-T (12 uH +-5%)
+* B82422-T1124-J SIMID 1210-T (120 uH +-5%)
+* B82422-T1151-K SIMID 1210-T (150 nH +-10%)
+* B82422-T1152-K SIMID 1210-T (1.5 uH +-10%)
+* B82422-T1153-J SIMID 1210-T (15 uH +-5%)
+* B82422-T1154-J SIMID 1210-T (150 uH +-5%)
+* B82422-T1181-K SIMID 1210-T (180 nH +-10%)
+* B82422-T1182-K SIMID 1210-T (1.8 uH +-10%)
+* B82422-T1183-J SIMID 1210-T (18 uH +-5%)
+* B82422-T1184-J SIMID 1210-T (180 uH +-5%)
+* B82422-T1221-K SIMID 1210-T (220 nH +-10%)
+* B82422-T1222-K SIMID 1210-T (2.2 uH +-10%)
+* 82422-T1223-J SIMID 1210-T (22 uH +-5%)
+* B82422-T1224-K SIMID 1210-T (220 uH +-10%)
+* B82422-T1271-K SIMID 1210-T (270 nH +-10%)
+* B82422-T1272-K SIMID 1210-T (2.7 uH +-10%)
+* B82422-T1273-J SIMID 1210-T (27 uH +-5%)
+* B82422-T1331-K SIMID 1210-T (330 nH +-10%)
+* B82422-T1332-J SIMID 1210-T (3.3 uH +-5%)
+* B82422-T1333-J SIMID 1210-T (33 uH +-5%)
+* B82422-T1391-K SIMID 1210-T (390 nH +-10%)
+* B82422-T1392-J SIMID 1210-T (3.9 uH +-5%)
+* B82422-T1393-J SIMID 1210-T (39 uH +-5%)
+* B82422-T1471-K SIMID 1210-T (470 nH +-10%)
+* B82422-T1472-J SIMID 1210-T (4.7 uH +-5%)
+* B82422-T1473-J SIMID 1210-T (47 uH +-5%)
+* B82422-T1561-K SIMID 1210-T (560 nH +-10%)
+* B82422-T1562-J SIMID 1210-T (5.6 uH +-5%)
+* B82422-T1563-J SIMID 1210-T (56 uH +-5%)
+* B82422-T1681-K SIMID 1210-T (680 nH +-10%)
+* B82422-T1682-J SIMID 1210-T (6.8 uH +-5%)
+* B82422-T1683-J SIMID 1210-T (68 uH +-5%)
+* B82422-T1821-K SIMID 1210-T (820 nH +-10%)
+* B82422-T1822-J SIMID 1210-T (8.2 uH +-5%)
+* B82422-T1823-J SIMID 1210-T (82 uH +-5%)
+* B82422-T3100-K SIMID 1210-T (10 nH +-10%)
+* B82422-T3101-K SIMID 1210-T (100 nH +-10%)
+* B82422-T3120-K SIMID 1210-T (12 nH +-10%)
+* B82422-T3150-K SIMID 1210-T (15 nH +-10%)
+* B82422-T3180-K SIMID 1210-T (18 nH +-10%)
+* B82422-T3220-K SIMID 1210-T (22 nH +-10%)
+* B82422-T3270-K SIMID 1210-T (27 nH +-10%)
+* B82422-T3330-K SIMID 1210-T (33 nH +-10%)
+* B82422-T3390-K SIMID 1210-T (39 nH +-10%)
+* B82422-T3470-K SIMID 1210-T (47 nH +-10%)
+* B82422-T3560-K SIMID 1210-T (56 nH +-10%)
+* B82422-T3680-K SIMID 1210-T (68 nH +-10%)
+* B82422-T3820-K SIMID 1210-T (82 nH +-10%)
+* B82432-A1102-K SIMID 1812-A (1 uH +-10%)
+* B82432-A1103-K SIMID 1812-A (10 uH +-10%)
+* B82432-A1104-K SIMID 1812-A (100 uH +-10%)
+* B82432-A1105-J SIMID 1812-A (1 mH +-5%)
+* B82432-A1122-K SIMID 1812-A (1.2 uH +-10%)
+* B82432-A1123-K SIMID 1812-A (12 uH +-10%)
+* B82432-A1124-K SIMID 1812-A (120 uH +-10%)
+* B82432-A1152-K SIMID 1812-A (1.5 uH +-10%)
+* B82432-A1153-K SIMID 1812-A (15 uH +-10%)
+* B82432-A1154-K SIMID 1812-A (150 uH +-10%)
+* B82432-A1182-K SIMID 1812-A (1.8 uH +-10%)
+* B82432-A1183-K SIMID 1812-A (18 uH +-10%)
+* B82432-A1184-K SIMID 1812-A (180 uH +-10%)
+* B82432-A1222-K SIMID 1812-A (2.2 uH +-10%)
+* B82432-A1223-K SIMID 1812-A (22 uH +-10%)
+* B82432-A1224-K SIMID 1812-A (220 uH +-10%)
+* B82432-A1272-K SIMID 1812-A (2.7 uH +-10%)
+* B82432-A1273-K SIMID 1812-A (27 uH +-10%)
+* B82432-A1274-K SIMID 1812-A (270 uH +-10%)
+* B82432-A1332-K SIMID 1812-A (3.3 uH +-10%)
+* B82432-A1333-K SIMID 1812-A (33 uH +-10%)
+* B82432-A1334-J SIMID 1812-A (330 uH +-5%)
+* B82432-A1392-K SIMID 1812-A (3.9 uH +-10%)
+* B82432-A1393-K SIMID 1812-A (39 uH +-10%)
+* B82432-A1394-J SIMID 1812-A (390 uH +-5%)
+* B82432-A1472-K SIMID 1812-A (4.7 uH +-10%)
+* B82432-A1473-K SIMID 1812-A (47 uH +-10%)
+* B82432-A1474-K SIMID 1812-A (470 uH +-10%)
+* B82432-A1562-K SIMID 1812-A (5.6 uH +-10%)
+* B82432-A1563-K SIMID 1812-A (56 uH +-10%)
+* B82432-A1564-K SIMID 1812-A (560 uH +-10%)
+* B82432-A1682-K SIMID 1812-A (6.8 uH +-10%)
+* B82432-A1683-K SIMID 1812-A (68 uH +-10%)
+* B82432-A1684-K SIMID 1812-A (680 uH +-10%)
+* B82432-A1822-K SIMID 1812-A (8.2 uH +-10%)
+* B82432-A1823-K SIMID 1812-A (82 uH +-10%)
+* B82432-A1824-K SIMID 1812-A (820 uH +-10%)
+* B82432-H1102-K SIMID 1812-H (1 uH +-10%)
+* B82432-H1103-K SIMID 1812-H (10 uH +-10%)
+* B82432-H1104-K SIMID 1812-H (100 uH +-10%)
+* B82432-H1105-J SIMID 1812-H (1 mH +-5%)
+* B82432-H1122-K SIMID 1812-H (1.2 uH +-10%)
+* B82432-H1123-K SIMID 1812-H (12 uH +-10%)
+* B82432-H1124-K SIMID 1812-H (120 uH +-10%)
+* B82432-H1152-K SIMID 1812-H (1.5 uH +-10%)
+* B82432-H1153-K SIMID 1812-H (15 uH +-10%)
+* B82432-H1154-K SIMID 1812-H (150 uH +-10%)
+* B82432-H1182-K SIMID 1812-H (1.8 uH +-10%)
+* B82432-H1183-K SIMID 1812-H (18 uH +-10%)
+* B82432-H1184-K SIMID 1812-H (180 uH +-10%)
+* B82432-H1222-K SIMID 1812-H (2.2 uH +-10%)
+* B82432-H1223-K SIMID 1812-H (22 uH +-10%)
+* B82432-H1224-K SIMID 1812-H (220 uH +-10%)
+* B82432-H1272-K SIMID 1812-H (2.7 uH +-10%)
+* B82432-H1273-K SIMID 1812-H (27 uH +-10%)
+* B82432-H1274-K SIMID 1812-H (270 uH +-10%)
+* B82432-H1332-K SIMID 1812-H (3.3 uH +-10%)
+* B82432-H1333-K SIMID 1812-H (33 uH +-10%)
+* B82432-H1334-K SIMID 1812-H (330 uH +-10%)
+* B82432-H1392-K SIMID 1812-H (3.9 uH +-10%)
+* B82432-H1393-K SIMID 1812-H (39 uH +-10%)
+* B82432-H1394-J SIMID 1812-H (390 uH +-5%)
+* B82432-H1472-K SIMID 1812-H (4.7 uH +-10%)
+* B82432-H1473-K SIMID 1812-H (47 uH +-10%)
+* B82432-H1474-K SIMID 1812-H (470 uH +-10%)
+* B82432-H1562-K SIMID 1812-H (5.6 uH +-10%)
+* B82432-H1563-K SIMID 1812-H (56 uH +-10%)
+* B82432-H1564-K SIMID 1812-H (560 uH +-10%)
+* B82432-H1682-K SIMID 1812-H (6.8 uH +-10%)
+* B82432-H1683-K SIMID 1812-H (68 uH +-10%)
+* B82432-H1684-K SIMID 1812-H (680 uH +-10%)
+* B82432-H1822-K SIMID 1812-H (8.2 uH +-10%)
+* B82432-H1823-K SIMID 1812-H (82 uH +-10%)
+* B82432-H1824-K SIMID 1812-H (820 uH +-10%)
+* B82442-A1103-K SIMID 2220-A (10 uH +-10%)
+* B82442-A1104-K SIMID 2220-A (100 uH +-10%)
+* B82442-A1105-J SIMID 2220-A (1 mH +-5%)
+* B82442-A1106-J SIMID 2220-A (10 mH +-5%)
+* B82442-A1122-K SIMID 2220-A (1.2 uH +-10%)
+* B82442-A1123-K SIMID 2220-A (12 uH +-10%)
+* B82442-A1124-K SIMID 2220-A (120 uH +-10%)
+* B82442-A1125-J SIMID 2220-A (1.2 mH +-5%)
+* B82442-A1152-K SIMID 2220-A (1.5 uH +-10%)
+* B82442-A1153-K SIMID 2220-A (15 uH +-10%)
+* B82442-A1154-K SIMID 2220-A (150 uH +-10%)
+* B82442-A1155-J SIMID 2220-A (1.5 mH +-5%)
+* B82442-A1182-K SIMID 2220-A (1.8 uH +-10%)
+* B82442-A1184-K SIMID 2220-A (180 uH +-10%)
+* B82442-A1185-J SIMID 2220-A (1.8 mH +-5%)
+* B82442-A1222-K SIMID 2220-A (2.2 uH +-10%)
+* B82442-A1223-K SIMID 2220-A (22 uH +-10%)
+* B82442-A1225-J SIMID 2220-A (2.2 mH +-5%)
+* B82442-A1273-K SIMID 2220-A (27 uH +-10%)
+* B82442-A1274-K SIMID 2220-A (270 uH +-10%)
+* B82442-A1275-J SIMID 2220-A (2.7 mH +-5%)
+* B82442-A1332-K SIMID 2220-A (3.3 uH +-10%)
+* B82442-A1333-K SIMID 2220-A (33 uH +-10%)
+* B82442-A1334-K SIMID 2220-A (330 uH +-10%)
+* B82442-A1335-J SIMID 2220-A (3.3 mH +-5%)
+* B82442-A1393-K SIMID 2220-A (39 uH +-10%)
+* B82442-A1394-K SIMID 2220-A (390 uH +-10%)
+* B82442-A1395-J SIMID 2220-A (3.9 mH +-5%)
+* B82442-A1472-K SIMID 2220-A (4.7 uH +-10%)
+* B82442-A1473-K SIMID 2220-A (47 uH +-10%)
+* B82442-A1474-K SIMID 2220-A (470 uH +-10%)
+* B82442-A1475-J SIMID 2220-A (4.7 mH +-5%)
+* B82442-A1562-K SIMID 2220-A (5.6 uH +-10%)
+* B82442-A1563-K SIMID 2220-A (56 uH +-10%)
+* B82442-A1564-K SIMID 2220-A (560 uH +-10%)
+* B82442-A1565-J SIMID 2220-A (5.6 mH +-5%)
+* B82442-A1682-K SIMID 2220-A (6.8 uH +-10%)
+* B82442-A1683-K SIMID 2220-A (68 uH +-10%)
+* B82442-A1684-J SIMID 2220-A (680 uH +-5%)
+* B82442-A1685-J SIMID 2220-A (6.8 mH +-5%)
+* B82442-A1823-K SIMID 2220-A (82 uH +-10%)
+* B82442-A1824-J SIMID 2220-A (820 uH +-5%)
+* B82442-A1825-J SIMID 2220-A (8.2 mH +-5%)
+* B82442-H1103-K SIMID 2220-H (10 uH +-10%)
+* B82442-H1104-K SIMID 2220-H (100 uH +-10%)
+* B82442-H1105-J SIMID 2220-H (1 mH +-5%)
+* B82442-H1106-J SIMID 2220-H (10 mH +-5%)
+* B82442-H1122-K SIMID 2220-H (1.2 uH +-10%)
+* B82442-H1123-K SIMID 2220-H (12 uH +-10%)
+* B82442-H1124-K SIMID 2220-H (120 uH +-10%)
+* B82442-H1125-J SIMID 2220-H (1.2 mH +-5%)
+* B82442-H1152-K SIMID 2220-H (1.5 uH +-10%)
+* B82442-H1153-K SIMID 2220-H (15 uH +-10%)
+* B82442-H1154-K SIMID 2220-H (150 uH +-10%)
+* B82442-H1155-J SIMID 2220-H (1.5 mH +-5%)
+* B82442-H1182-K SIMID 2220-H (1.8 uH +-10%)
+* B82442-H1183-K SIMID 2220-H (18 uH +-10%)
+* B82442-H1184-K SIMID 2220-H (180 uH +-10%)
+* B82442-H1185-J SIMID 2220-H (1.8 mH +-5%)
+* B82442-H1223-K SIMID 2220-H (22 uH +-10%)
+* B82442-H1224-K SIMID 2220-H (220 uH +-10%)
+* B82442-H1225-J SIMID 2220-H (2.2 mH +-5%)
+* B82442-H1272-K SIMID 2220-H (2.7 uH +-10%)
+* B82442-H1273-K SIMID 2220-H (27 uH +-10%)
+* B82442-H1274-K SIMID 2220-H (270 uH +-10%)
+* B82442-H1275-J SIMID 2220-H (2.7 mH +-5%)
+* B82442-H1332-K SIMID 2220-H (3.3 uH +-10%)
+* B82442-H1333-K SIMID 2220-H (33 uH +-10%)
+* B82442-H1334-K SIMID 2220-H (330 uH +-10%)
+* B82442-H1335-J SIMID 2220-H (3.3 mH +-5%)
+* B82442-H1392-K SIMID 2220-H (3.9 uH +-10%)
+* B82442-H1393-K SIMID 2220-H (39 uH +-10%)
+* B82442-H1394-K SIMID 2220-H (390 uH +-10%)
+* B82442-H1395-J SIMID 2220-H (3.9 mH +-5%)
+* B82442-H1472-K SIMID 2220-H (4.7 uH +-10%)
+* B82442-H1473-K SIMID 2220-H (47 uH +-10%)
+* B82442-H1474-K SIMID 2220-H (470 uH +-10%)
+* B82442-H1475-J SIMID 2220-H (4.7 mH +-5%)
+* B82442-H1562-K SIMID 2220-H (5.6 uH +-10%)
+* B82442-H1563-K SIMID 2220-H (56 uH +-10%)
+* B82442-H1564-K SIMID 2220-H (560 uH +-10%)
+* B82442-H1565-J SIMID 2220-H (5.6 mH +-5%)
+* B82442-H1682-K SIMID 2220-H (6.8 uH +-10%)
+* B82442-H1683-K SIMID 2220-H (68 uH +-10%)
+* B82442-H1684-K SIMID 2220-H (680 uH +-10%)
+* B82442-H1685-K SIMID 2220-H (6.8 mH +-10%)
+* B82442-H1822-K SIMID 2220-H (8.2 uH +-10%)
+* B82442-H1823-K SIMID 2220-H (82 uH +-10%)
+* B82442-H1824-K SIMID 2220-H (820 uH +-10%)
+* B82442-H1825-K SIMID 2220-H (8.2 mH +-10%)
+* B82494-A1102-K SIMID 1008 (1 uH +-10%)
+* B82494-A1103-K SIMID 1008 (10 uH +-10%)
+* B82494-A1104-K SIMID 1008 (100 uH +-10%)
+* B82494-A1122-K SIMID 1008 (1.2 uH +-10%)
+* B82494-A1123-K SIMID 1008 (12 uH +-10%)
+* B82494-A1152-K SIMID 1008 (1.5 uH +-10%)
+* B82494-A1153-K SIMID 1008 (15 uH +-10%)
+* B82494-A1182-K SIMID 1008 (1.8 uH +-10%)
+* B82494-A1183-K SIMID 1008 (18 uH +-10%)
+* B82494-A1221-K SIMID 1008 (220 nH +-10%)
+* B82494-A1222-K SIMID 1008 (2.2 uH +-10%)
+* B82494-A1223-K SIMID 1008 (22 uH +-10%)
+* B82494-A1271-K SIMID 1008 (270 nH +-10%)
+* B82494-A1272-K SIMID 1008 (2.7 uH +-10%)
+* B82494-A1273-K SIMID 1008 (27 uH +-10%)
+* B82494-A1331-K SIMID 1008 (330 nH +-10%)
+* B82494-A1332-K SIMID 1008 (3.3 uH +-10%)
+* B82494-A1333-K SIMID 1008 (33 uH +-10%)
+* B82494-A1391-K SIMID 1008 (390 nH +-10%)
+* B82494-A1392-K SIMID 1008 (3.9 uH +-10%)
+* B82494-A1393-K SIMID 1008 (39 uH +-10%)
+* B82494-A1471-K SIMID 1008 (470 nH +-10%)
+* B82494-A1472-K SIMID 1008 (4.7 uH +-10%)
+* B82494-A1473-K SIMID 1008 (47 uH +-10%)
+* B82494-A1561-K SIMID 1008 (560 nH +-10%)
+* B82494-A1562-K SIMID 1008 (5.6 uH +-10%)
+* B82494-A1563-K SIMID 1008 (56 uH +-10%)
+* B82494-A1681-K SIMID 1008 (680 nH +-10%)
+* B82494-A1682-K SIMID 1008 (6.8 uH +-10%)
+* B82494-A1683-K SIMID 1008 (68 uH +-10%)
+* B82494-A1821-K SIMID 1008 (820 nH +-10%)
+* B82494-A1822-K SIMID 1008 (8.2 uH +-10%)
+* B82494-A1823-K SIMID 1008 (82 uH +-10%)
+* B82496-A3100-J SIMID 0603-A (10 nH +-5%)
+* B82496-A3101-J SIMID 0603-A (100 nH +-5%)
+* B82496-A3109-A SIMID 0603-A (1 nH )
+* B82496-A3120-J SIMID 0603-A (12 nH +-5%)
+* B82496-A3121-J SIMID 0603-A (120 nH +-5%)
+* B82496-A3129-A SIMID 0603-A (1.2 nH )
+* B82496-A3150-J SIMID 0603-A (15 nH +-5%)
+* B82496-A3151-J SIMID 0603-A (150 nH +-5%)
+* B82496-A3159-A SIMID 0603-A (1.5 nH )
+* B82496-A3180-J SIMID 0603-A (18 nH +-5%)
+* B82496-A3181-J SIMID 0603-A (180 nH +-5%)
+* B82496-A3189-A SIMID 0603-A (1.8 nH )
+* B82496-A3220-J SIMID 0603-A (22 nH +-5%)
+* B82496-A3221-J SIMID 0603-A (220 nH +-5%)
+* B82496-A3229-A SIMID 0603-A (2.2 nH )
+* B82496-A3270-J SIMID 0603-A (27 nH +-5%)
+* B82496-A3279-A SIMID 0603-A (2.7 nH )
+* B82496-A3330-J SIMID 0603-A (33 nH +-5%)
+* B82496-A3339-A SIMID 0603-A (3.3 nH )
+* B82496-A3390-J SIMID 0603-A (39 nH +-5%)
+* B82496-A3399-J SIMID 0603-A (3.9 nH +-5%)
+* B82496-A3470-J SIMID 0603-A (47 nH +-5%)
+* B82496-A3479-J SIMID 0603-A (4.7 nH +-5%)
+* B82496-A3560-J SIMID 0603-A (56 nH +-5%)
+* B82496-A3569-J SIMID 0603-A (5.6 nH +-5%)
+* B82496-A3680-J SIMID 0603-A (68 nH +-5%)
+* B82496-A3689-J SIMID 0603-A (6.8 nH +-5%)
+* B82496-A3820-J SIMID 0603-A (82 nH +-5%)
+* B82496-A3829-J SIMID 0603-A (8.2 nH +-5%)
+* B82496-C3100-J SIMID 0603-C (10 nH +-5%)
+* B82496-C3101-J SIMID 0603-C (100 nH +-5%)
+* B82496-C3109-A SIMID 0603-C (1 nH )
+* B82496-C3120-J SIMID 0603-C (12 nH +-5%)
+* B82496-C3121-J SIMID 0603-C (120 nH +-5%)
+* B82496-C3129-A SIMID 0603-C (1.2 nH )
+* B82496-C3150-J SIMID 0603-C (15 nH +-5%)
+* B82496-C3151-J SIMID 0603-C (150 nH +-5%)
+* B82496-C3159-A SIMID 0603-C (1.5 nH )
+* B82496-C3180-J SIMID 0603-C (18 nH +-5%)
+* B82496-C3181-J SIMID 0603-C (180 nH +-5%)
+* B82496-C3189-A SIMID 0603-C (1.8 nH )
+* B82496-C3220-J SIMID 0603-C (22 nH +-5%)
+* B82496-C3221-J SIMID 0603-C (220 nH +-5%)
+* B82496-C3270-J SIMID 0603-C (27 nH +-5%)
+* B82496-C3279-A SIMID 0603-C (2.7 nH )
+* B82496-C3330-J SIMID 0603-C (33 nH +-5%)
+* B82496-C3339-A SIMID 0603-C (3.3 nH )
+* B82496-C3390-J SIMID 0603-C (39 nH +-5%)
+* B82496-C3399-J SIMID 0603-C (3.9 nH +-5%)
+* B82496-C3470-J SIMID 0603-C (47 nH +-5%)
+* B82496-C3479-J SIMID 0603-C (4.7 nH +-5%)
+* B82496-C3560-J SIMID 0603-C (56 nH +-5%)
+* B82496-C3569-J SIMID 0603-C (5.6 nH +-5%)
+* B82496-C3680-J SIMID 0603-C (68 nH +-5%)
+* B82496-C3689-J SIMID 0603-C (6.8 nH +-5%)
+* B82496-C3820-J SIMID 0603-C (82 nH +-5%)
+* B82496-C3829-J SIMID 0603-C (8.2 nH +-5%)
+* B82498-A3100-K SIMID 0805-A (10 nH +-10%)
+* B82498-A3101-K SIMID 0805-A (100 nH +-10%)
+* B82498-A3102-K SIMID 0805-A (1 uH +-10%)
+* B82498-A3120-K SIMID 0805-A (12 nH +-10%)
+* B82498-A3121-K SIMID 0805-A (120 nH +-10%)
+* B82498-A3150-K SIMID 0805-A (15 nH +-10%)
+* B82498-A3151-K SIMID 0805-A (150 nH +-10%)
+* B82498-A3180-K SIMID 0805-A (18 nH +-10%)
+* B82498-A3181-K SIMID 0805-A (180 nH +-10%)
+* B82498-A3220-K SIMID 0805-A (22 nH +-10%)
+* B82498-A3221-K SIMID 0805-A (220 nH +-10%)
+* B82498-A3270-K SIMID 0805-A (27 nH +-10%)
+* B82498-A3271-K SIMID 0805-A (270 nH +-10%)
+* B82498-A3279-K SIMID 0805-A (2.7 nH +-10%)
+* B82498-A3330-K SIMID 0805-A (33 nH +-10%)
+* B82498-A3331-K SIMID 0805-A (330 nH +-10%)
+* B82498-A3390-K SIMID 0805-A (39 nH +-10%)
+* B82498-A3391-K SIMID 0805-A (390 nH +-10%)
+* B82498-A3470-K SIMID 0805-A (47 nH +-10%)
+* B82498-A3471-K SIMID 0805-A (470 nH +-10%)
+* B82498-A3479-K SIMID 0805-A (4.7 nH +-10%)
+* B82498-A3560-K SIMID 0805-A (56 nH +-10%)
+* B82498-A3561-K SIMID 0805-A (560 nH +-10%)
+* B82498-A3569-K SIMID 0805-A (5.6 nH +-10%)
+* B82498-A3680-K SIMID 0805-A (68 nH +-10%)
+* B82498-A3681-K SIMID 0805-A (680 nH +-10%)
+* B82498-A3689-K SIMID 0805-A (6.8 nH +-10%)
+* B82498-A3820-K SIMID 0805-A (82 nH +-10%)
+* B82498-A3821-K SIMID 0805-A (820 nH +-10%)
+* B82498-A3829-K SIMID 0805-A (8.2 nH +-10%)
+* B82498-B1102-K SIMID 0805-B (1 uH +-10%)
+* B82498-B1122-K SIMID 0805-B (1.2 uH +-10%)
+* B82498-B1152-K SIMID 0805-B (1.5 uH +-10%)
+* B82498-B1182-K SIMID 0805-B (1.8 uH +-10%)
+* B82498-B1222-K SIMID 0805-B (2.2 uH +-10%)
+* B82498-B1272-K SIMID 0805-B (2.7 uH +-10%)
+* B82498-B1332-K SIMID 0805-B (3.3 uH +-10%)
+* B82498-B1392-K SIMID 0805-B (3.9 uH +-10%)
+* B82498-B1472-K SIMID 0805-B (4.7 uH +-10%)
+* B82498-B1681-K SIMID 0805-B (680 nH +-10%)
+* B82498-B1821-K SIMID 0805-B (820 nH +-10%)
+* B82498-B3100-K SIMID 0805-B (10 nH +-10%)
+* B82498-B3101-K SIMID 0805-B (100 nH +-10%)
+* B82498-B3120-K SIMID 0805-B (12 nH +-10%)
+* B82498-B3121-K SIMID 0805-B (120 nH +-10%)
+* B82498-B3150-K SIMID 0805-B (15 nH +-10%)
+* B82498-B3151-K SIMID 0805-B (150 nH +-10%)
+* B82498-B3180-K SIMID 0805-B (18 nH +-10%)
+* B82498-B3181-K SIMID 0805-B (180 nH +-10%)
+* B82498-B3220-K SIMID 0805-B (22 nH +-10%)
+* B82498-B3270-K SIMID 0805-B (27 nH +-10%)
+* B82498-B3271-K SIMID 0805-B (270 nH +-10%)
+* B82498-B3279-M SIMID 0805-B (2.7 nH +-20%)
+* B82498-B3330-K SIMID 0805-B (33 nH +-10%)
+* B82498-B3331-K SIMID 0805-B (330 nH +-10%)
+* B82498-B3390-K SIMID 0805-B (39 nH +-10%)
+* B82498-B3391-K SIMID 0805-B (390 nH +-10%)
+* B82498-B3470-K SIMID 0805-B (47 nH +-10%)
+* B82498-B3471-K SIMID 0805-B (470 nH +-10%)
+* B82498-B3479-K SIMID 0805-B (4.7 nH +-10%)
+* B82498-B3560-K SIMID 0805-B (56 nH +-10%)
+* B82498-B3561-K SIMID 0805-B (560 nH +-10%)
+* B82498-B3569-M SIMID 0805-B (5.6 nH +-20%)
+* B82498-B3680-K SIMID 0805-B (68 nH +-10%)
+* B82498-B3689-K SIMID 0805-B (6.8 nH +-10%)
+* B82498-B3820-K SIMID 0805-B (82 nH +-10%)
+* B82498-B3820-K SIMID 0805-B (82 nH +-10%)
+* B82498-B3829-M SIMID 0805-B (8.2 nH +-20%)
+* B82499-A3100-J SIMID 0402-A (10 nH +-5%)
+* B82499-A3101-J SIMID 0402-A (100 nH +-5%)
+* B82499-A3109-A SIMID 0402-A (1 nH )
+* B82499-A3120-J SIMID 0402-A (12 nH +-5%)
+* B82499-A3129-A SIMID 0402-A (1.2 nH )
+* B82499-A3150-J SIMID 0402-A (15 nH +-5%)
+* B82499-A3159-A SIMID 0402-A (1.5 nH )
+* B82499-A3180-J SIMID 0402-A (18 nH +-5%)
+* B82499-A3189-A SIMID 0402-A (1.8 nH )
+* B82499-A3220-J SIMID 0402-A (22 nH +-5%)
+* B82499-A3229-A SIMID 0402-A (2.2 nH )
+* B82499-A3270-J SIMID 0402-A (27 nH +-5%)
+* B82499-A3279-A SIMID 0402-A (2.7 nH )
+* B82499-A3330-J SIMID 0402-A (33 nH +-5%)
+* B82499-A3339-A SIMID 0402-A (3.3 nH )
+* B82499-A3390-J SIMID 0402-A (39 nH +-5%)
+* B82499-A3399-A SIMID 0402-A (3.9 nH )
+* B82499-A3470-J SIMID 0402-A (47 nH +-5%)
+* B82499-A3479-A SIMID 0402-A (4.7 nH )
+* B82499-A3560-J SIMID 0402-A (56 nH +-5%)
+* B82499-A3569-A SIMID 0402-A (5.6 nH )
+* B82499-A3680-J SIMID 0402-A (68 nH +-5%)
+* B82499-A3689-J SIMID 0402-A (6.8 nH +-5%)
+* B82499-A3820-J SIMID 0402-A (82 nH +-5%)
+* B82499-A3829-J SIMID 0402-A (8.2 nH +-5%)
+*
+*
+*
+* Typelist of the NTC Thermistors				Date: 01.03.1998
+*
+* Type	Resistance
+* C619	4,7 k
+* C619	10 k
+* C619	22 k
+* C619	47 k
+* C620	2,2 k
+* C620	4,7 k
+* C620	10 k
+* C620	22 k
+* C620	47 k
+* C620	100 k
+* C620	220 k
+* C621	2,2 k
+* C621	3,3 k
+* C621	4,7 k
+* C621	10 k
+* C621	15 k
+* C621	22 k
+* C621	33 k
+* C621	47 k
+* C621	68 k
+* C621	100 k
+* C621	150 k
+* C621	220 k
+* C621	330 k
+* C621	470 k
+* C621	680 k
+* K150	127,9
+* K220	2, 5 k
+* M820	560,2
+* M820	843,2
+* M820	2052,6
+* M85		4,7 k
+* M85		10 k
+* M85		47 k
+* M85		100,0 k
+* K153	4,7
+* K153	10
+* K164	15
+* K164	22
+* K164	33
+* K164	47
+* K164	68
+* K164	100
+* K164	150
+* K164	220
+* K164	330
+* K164	470
+* K164	680
+* K164	1 k
+* K164	1,5 k
+* K164	2,2 k
+* K164	3,3 k
+* K164	4,7 k
+* K164	6,8 k
+* K164	10 k
+* K164	15 k
+* K164	22 k
+* K164	33 k
+* K164	47 k
+* K164	68 k
+* K164	100 k
+* K164	150 k
+* K164	220 k
+* K164	330k
+* K164	470 k
+* M1891	1 k
+* M1891	10 k
+* M1891	47 k
+* M1891	100 k
+* M891	1 k
+* M891	1,5 k
+* M891	2,2 k
+* M891	3,3 k
+* M891	4,7 k
+* M891	6,8 k
+* M891	10 k
+* M891	15 k
+* M891	22 k
+* M891	33 k
+* M891	47 k
+* M891	68 k
+* M891	100 k
+* M891	150 k
+* M891	220 k
+* M891	330 k
+* M891	470 k
+* S891	2,2 k
+* S891	10 k
+* S891	20 k
+* S891	100 k
+* S861	3 k
+* S861	5 k
+* S861	10 k
+* S861	30 k
+* S861 (C1)	5 k
+* S867	3 k
+* S867	5 k
+* S867	10 k
+* S867	30 k
+* S863	3 k
+* S863	5 k
+* S863	10 k
+* S863	30 k
+* S869	3 k
+* S869	5 k
+* S869	10 k
+* S869	30 k
+* K45		1 k
+* K45		2,2 k
+* K45		4,7 k
+* K45		6,8 k
+* K45		10,0 k
+* K45		33 k
+* K45		47 k
+* K45		68 k
+* K45		100 k
+* K45		150 k
+* M703	10 k
+* K276	11982
+* K277	883,1
+* K227	32,762
+* M831	886,2
+* M2020	5000
+* M912	2,758
+* S153	4,7
+* S153	10
+* S153	15
+* S153	33
+* S234	1
+* S234	2,2
+* S234	2,5
+* S234	4,7
+* S234	5
+* S234	7
+* S234	10
+* S234	15
+* S234	22
+* S234	33
+* S234	40
+* S234	60
+* S235	5
+* S235	6
+* S235	8
+* S235	10
+* S236	2,5
+* S236	5
+* S236	10
+* S236	12
+* S236	16
+* S236	20
+* S236	25
+* S236	50
+* S236	80
+* S237	1
+* S237	2,2
+* S237	2,5
+* S237	4,7
+* S237	5
+* S237	7
+* S237	10
+* S237	15
+* S237	22
+* S237	33
+* S238	2,5
+* S238	3
+* S238	4,7
+* S238	5
+* S238	8
+* S238	10
+* S238	15
+* S238	22
+* S364	1
+* S364	2
+* S364	2,5
+* S364	4
+* S364	5
+* S364	10
+* S464	1
+*
+*
+* EPCOS License warranty and liability agreement
+*
+* License agreement
+* The information and applications connected with this program are
+* subject to the copyright of EPCOS. The user of the program is granted
+* the non-exclusive and non-transferable right to use the software on
+* his computer. It may not, however, be further sold, copied or
+* transferred to another computer without an additional license.
+* Furthermore, it is not permitted to loan, lease or modify the software
+* and the associated documentation in whole or in part, or to integrate
+* it in whole or in part into other applications. The software may,
+* however, be installed on a system or computer to which several users
+* have electronic access.
+*
+* Warranty and liability agreement
+* In the event of any material defects, the user has a right of
+* replacement, and if this is also defective to cancellation or reduction
+* of the purchase price. EPCOS has taken all necessary steps to keep the
+* software and the information correct and free of errors. Damage claims
+* by the user, for whatever legal reason, especially all claims due to
+* damage caused by business interruption, loss of business profits, or
+* loss of information and data, are excluded. This does not apply in
+* cases where liability is obligatory in the event of damage to objects
+* of private use according to the product liability law or in cases of
+* intent, gross negligence or lack of the warranted qualities. This
+* agreement is subject to German law.
+*
+* For questions on technology, prices and delivery please contact our
+* Sales Offices or Representatives. Due to technical requirements
+* components may contain dangerous substances. For information on the
+* type in question please also contact one of our Sales Offices.
+*
+*
+*
+*
+*
+* VARISTOR MODEL
+* ==============
+*
+* The varistor model basically consists of 4 elements:
+*
+*             O
+*             |            The resistance R_SERIES is required for
+*             |            mathematical reasons and has the
+*             |            constant value of R_SERIES = 100 nOHM.
+*           +-+-+
+*           |   |
+*           |   |
+*  R_SERIES |   |          In accordance with the equivalent circuit the
+*           |   |          elements L_SERIES and C_PAR represent
+*           |   |          the lead inductance L and the parallel capacitance C.
+*           +-+-+          The values of L and C differ from type to type and
+*             |            are defined as parameters in file SIOV.LIB.
+*             |
+*             |
+*             |
+*           +-+-+
+*           |XXX|          The "resistance" R_VAR describes the non-linear
+*           |XXX|          characteristic of the varistor and takes into
+*  L_SERIES |XXX|          account the elements R_V, R_Z and R_B of the
+*           |XXX|          equivalent circuit. The voltage-current dependence
+*           |XXX|          is simulated by a current-controlled voltage source
+*           +-+-+          and is described by the following approximation.
+*             |
+*             |
+*    +--------+--------+
+*    |                 |
+*    |                 |             log(u) = P1 + P2 + P3 + P4
+*  +-+-+               |
+*    |                 |                 P1 = b1
+*  |\  |            ---+---
+*  | \ | R_VAR               C_PAR       P2 = b2 * log(i)
+*  |  \|            ---+---
+*  |   \               |                 P3 = b3 * exp(-log(i))
+*  +-+-+\ U            |
+*    |  |              |                 P4 = b4 * exp(log(i))
+*    |                 |
+*    +--------+--------+   b1, b2, b3 and be are parameters of the
+*             |            characteristic defined in file SIOV.LIB.
+*             |
+*             |
+*             |
+*             O
+*
+*$
+*****************************************************************
+* SPICE2G6 MODEL OF THE DIODE BAS16 (SOT-23)                    *
+* REV: 98.1                  DANALYSE GMBH BERLIN (27.07.1998)  *
+*****************************************************************
+* ----
+
+.SUBCKT BS170/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 1117M
+D170 76 95 DREV
+.MODEL DREV D CJO=0.025N RS=50M TT=30N IS=300P BV=60
+M170 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.235 KP=0.158
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.09N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.287N M=0.539 VJ=0.985
+CGS 76 11 0.03N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.7 KP=0.135
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP125/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 593M
+D125 76 95 DREV
+.MODEL DREV D CJO=0.025N RS=20M TT=80N IS=300P BV=600
+M125 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.972 KP=0.185
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=1
+M3 86 11 8 8 MSW
+COX 11 8 0.012N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.012N M=0.409 VJ=0.981
+CGS 76 11 0.085N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-18.35 KP=0.00175
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP171/SIE 1 2 3
+LS 5 2 7N
+LD 102 3 5N
+RG 4 95 33.1
+RS 5 76 92M
+D171 102 76 DREV
+.MODEL DREV D CJO=1N RS=20M TT=100N IS=300P BV=60
+M171 117 95 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-1.582 KP=0.858
+M2 11 117 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=.3
+M3 117 11 8 8 MSW
+COX 11 8 0.5N
+DGD 117 8 DCGD
+.MODEL DCGD D CJO=758P M=0.635 VJ=1.015
+CGS 76 95 0.6N
+V8 11 95 -14
+RH 117 102 10M
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP295/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 130M
+D295 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=50M TT=30N IS=300P BV=50
+M295 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.38 KP=1.27
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.8N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.287N M=0.539 VJ=0.985
+CGS 76 11 0.26N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-15.51 KP=1.7
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP299/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 96 8.9
+RS 5 76 0.383
+D299 76 97 DREV
+.MODEL DREV D CJO=0.13N RS=20M TT=150N IS=300P BV=500
+M299 99 96 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.946 KP=0.973
+M2 96 99 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 99 96 8 8 MSW
+COX 96 8 0.6N
+DGD 8 99 DCGD
+.MODEL DCGD D CJO=0.098N M=0.57 VJ=1.032
+CGS 76 96 0.32N
+MRDR 99 99 97 99 MVRD
+.MODEL MVRD NMOS VTO=-27.83 KP=0.0138
+LG 95 1 7N
+.ENDS
+.SUBCKT BSP315/SIE 1 2 3
+LS 5 2 7N
+LD 102 3 5N
+RG 4 95 5.5M
+RS 5 76 252M
+D315 102 76 DREV
+.MODEL DREV D CJO=300P RS=20M TT=100N IS=300P BV=50
+M315 102 95 76 76 MBUZ
+.MODEL MBUZ PMOS  VTO=-1.246 KP=0.37
+M2 11 102 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 102 11 8 8 MSW
+COX 11 8 180P
+DGD 102 8 DCGD
+.MODEL DCGD D CJO=527P M=0.605 VJ=0.913
+CGS 76 95 215P
+VGC 11 95 -20
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP316/SIE 1 2 3
+LS 5 2 7N
+LD 117 3 5N
+RG 4 95 18.4
+RS 5 76 485M
+D316 117 76 DREV
+.MODEL DREV D CJO=250P RS=20M TT=100N IS=300P BV=100
+M316 116 95 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-1.415 KP=0.413
+M2 11 116 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=.5
+M3 116 11 8 8 MSW
+COX 11 8 0.15N
+DGD 116 8 DCGD
+.MODEL DCGD D CJO=405P M=0.725 VJ=1.021
+CGS 76 95 0.31N
+R15 116 117 280M
+V8 11 95 -12
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP317/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 95 5.5M
+RS 5 76 322M
+D317 86 76 DREV
+.MODEL DREV D CJO=100P RS=20M TT=60N IS=300P BV=200
+M317 102 95 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-1.419 KP=0.321
+M2 11 102 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=.5
+M3 102 11 8 8 MSW
+COX 11 8 340P
+DGD 102 8 DCGD
+.MODEL DCGD D CJO=98P M=0.477 VJ=0.971
+CGS 76 95 225P
+VGC 11 95 -13
+MHELP 86 102 102 102 MVRD
+.MODEL MVRD PMOS VTO=57.7 KP=7M
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP318/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 8.2
+RS 5 76 0.066
+D318 76 97 DREV
+.MODEL DREV D CJO=0.55N RS=20M TT=150N IS=300P BV=60
+M318 98 99 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=2.286 KP=14.9
+M2 87 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 87 8 8 MSW
+COX 87 8 0.6N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=343P M=0.505 VJ=1.032
+CGS 76 99 0.55N
+VGC 87 99 2
+RD 98 97 0.045
+LG 95 1 7N
+.ENDS
+.SUBCKT BSP319/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 15.5
+RS 5 76 0.051
+D318 76 97 DREV
+.MODEL DREV D CJO=0.65N RS=20M TT=150N IS=300P BV=50
+M319 98 99 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.851 KP=31.25
+M2 87 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 87 8 8 MSW
+COX 87 8 0.55N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=435P M=0.433 VJ=1.004
+CGS 76 99 0.8N
+VGC 87 99 4
+RD 98 97 0.005
+LG 95 1 7N
+.ENDS
+.SUBCKT BSP88/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 183M
+D88 76 95 DREV
+.MODEL DREV D CJO=0.05N RS=20M TT=20N IS=300P BV=240
+M88 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=0.849 KP=0.149
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.025N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.025N M=0.454 VJ=0.974
+CGS 76 11 0.08N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-8.953 KP=0.0305
+LG 4 1 7N
+.ENDS
+.SUBCKT BSP89/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 249M
+DSP89 76 95 DREV
+.MODEL DREV D CJO=0.025N RS=20M TT=30N IS=300P BV=240
+MSP89 86 11 76 98 MBUZ
+.MODEL MBUZ NMOS VTO=1.487 KP=0.225
+M2 96 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 96 8 8 MSW
+COX 96 8 0.2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.04N M=0.495 VJ=0.98
+CGS 76 11 0.1N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-11.76 KP=0.039
+VGC 96 11 -3
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS100/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 1 76 5.5M
+RS 5 100 796M
+D100 100 95 DREV
+.MODEL DREV D CJO=0.025N RS=20M TT=50N IS=300P BV=100
+M100 86 11 100 100 MBUZ
+.MODEL MBUZ NMOS VTO=1.162 KP=0.157
+M2 99 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 99 8 8 MSW
+COX 99 8 0.025N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.013N M=0.506 VJ=0.997
+CGS 100 11 0.03N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-5.72 KP=0.07
+V7 99 11 4.5
+LG 76 11 7N
+.ENDS
+.SUBCKT BSS101/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 213M
+D101 76 95 DREV
+.MODEL DREV D CJO=0.017N RS=20M TT=20N IS=300P BV=240
+M101 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.448 KP=0.104
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.09N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.012N M=0.383 VJ=0.948
+CGS 76 11 0.055N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-9.707 KP=.015
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS110/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 76 3246M
+D110 86 76 DREV
+.MODEL DREV D CJO=0.035N RS=20M TT=60N IS=300P BV=50
+M110 86 11 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-1.462 KP=0.04
+M2 11 86 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.183N
+DGD 86 8 DCGD
+.MODEL DCGD D CJO=0.183N M=0.439 VJ=1.097
+CGS 76 11 0.02N
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS119/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 59
+RS 5 76 1.045
+D119 76 97 DREV
+.MODEL DREV D CJO=0.025N RS=20M TT=30N IS=300P BV=100
+M119 98 99 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.999 KP=0.134
+M2 87 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 87 8 8 MSW
+COX 87 8 0.025N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=22.4P M=0.688 VJ=1.082
+CGS 76 99 0.039N
+VGC 87 99 2
+MHELP 98 98 97 98 MVRD
+.MODEL MVRD NMOS VTO=-4.859 KP=0.073
+LG 95 1 7N
+.ENDS
+.SUBCKT BSS125/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 160M
+D125 76 95 DREV
+.MODEL DREV D CJO=0.02N RS=50M TT=150N IS=300P BV=600
+M125 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=2.012 KP=0.168
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 86 11 8 8 MSW
+COX 11 8 0.1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.011N M=0.371 VJ=0.969
+CGS 76 11 0.095N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-17.18 KP=0.00215
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS138/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 871M
+D138 76 95 DREV
+.MODEL DREV D CJO=0.06N RS=20M TT=15N IS=300P BV=50
+M138 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=1.281 KP=0.186
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.08N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.062N M=0.791 VJ=1.174
+CGS 76 11 0.03N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-48.9 KP=.045
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS145/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 96 385M
+D145 96 95 DREV
+.MODEL DREV D CJO=0.04N RS=20M TT=70N IS=300P BV=65
+M145 86 11 96 96 MBUZ
+.MODEL MBUZ NMOS VTO=1.93 KP=0.145
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.044N M=0.857 VJ=1.077
+CGS 96 11 0.059N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-70.541 KP=0.034
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS295/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 1 76 5.5M
+RS 5 100 137M
+D295 100 95 DREV
+.MODEL DREV D CJO=0.25N RS=20M TT=300N IS=300P BV=50
+M295 86 11 100 100 MBUZ
+.MODEL MBUZ NMOS VTO=1.174 KP=0.924
+M2 99 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 99 8 8 MSW
+COX 99 8 0.55N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.167N M=0.522 VJ=0.996
+CGS 100 11 0.33N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-7.196 KP=5
+V7 99 11 3.5
+LG 76 11 7N
+.ENDS
+.SUBCKT BSS296/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 18.4
+RS 5 76 0.163
+D296 76 97 DREV
+.MODEL DREV D CJO=0.3N RS=20M TT=150N IS=300P BV=100
+M296 98 99 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.28 KP=0.82
+M2 87 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 87 8 8 MSW
+COX 87 8 0.15N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=83.8P M=0.518 VJ=0.994
+CGS 76 99 0.37N
+VGC 87 99 4
+MHELP 98 98 97 98 MVRD
+.MODEL MVRD NMOS VTO=-8.21 KP=0.29
+LG 95 1 7N
+.ENDS
+.SUBCKT BSS297/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 20.8
+RS 5 76 0.092
+D297 76 97 DREV
+.MODEL DREV D CJO=0.22N RS=20M TT=150N IS=300P BV=200
+M297 98 99 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.47 KP=0.998
+M2 87 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 87 8 8 MSW
+COX 87 8 0.12N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=65.74P M=0.533 VJ=0.989
+CGS 76 99 0.32N
+VGC 87 99 4
+MHELP 98 98 97 98 MVRD
+.MODEL MVRD NMOS VTO=-9.5 KP=0.11
+LG 95 1 7N
+.ENDS
+.SUBCKT BSS84/SIE 1 2 3
+LS 5 2 7N
+LD 87 3 5N
+RG 4 11 5.5M
+RS 5 76 3759M
+D84 87 76 DREV
+.MODEL DREV D CJO=0.04N RS=20M TT=45N IS=300P BV=50
+M84 87 11 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-1.585 KP=0.041
+M2 11 87 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 87 11 8 8 MSW
+COX 11 8 0.1N
+DGD 87 8 DCGD
+.MODEL DCGD D CJO=0.183N M=0.439 VJ=1.097
+CGS 76 11 0.021N
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS87/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 193M
+D87 76 95 DREV
+.MODEL DREV D CJO=0.03N RS=20M TT=30N IS=300P BV=240
+M87 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.475 KP=0.212
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.032N M=0.448 VJ=0.974
+CGS 76 11 0.1N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-11.44 KP=0.026
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS88/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 1 76 5.5M
+RS 5 100 242M
+D88 100 95 DREV
+.MODEL DREV D CJO=0.05N RS=20M TT=20N IS=300P BV=240
+M88 86 11 100 100 MBUZ
+.MODEL MBUZ NMOS VTO=0.782 KP=0.195
+M2 99 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 99 8 8 MSW
+COX 99 8 0.06N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.25N M=0.44 VJ=0.968
+CGS 100 11 0.08N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-8.481 KP=0.037
+V7 99 11 5.5
+LG 76 11 7N
+.ENDS
+.SUBCKT BSS89/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 164M
+DSS89 76 95 DREV
+.MODEL DREV D CJO=0.04N RS=20M TT=30N IS=300P BV=240
+MSS89 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.651 KP=0.227
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.035N M=0.493 VJ=0.983
+CGS 76 11 0.1N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.86 KP=0.032
+LG 4 1 7N
+.ENDS
+.SUBCKT BSS92/SIE  1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 5.5M
+RS 5 76 1084M
+D92 97 76 DREV
+.MODEL DREV D CJO=0.03N RS=20M TT=35N IS=300P BV=240
+M92 98 99 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-1.721 KP=0.071
+M2 87 98 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 98 87 8 8 MSW
+COX 87 8 0.2N
+DGD 98 8 DCGD
+.MODEL DCGD D CJO=59P M=0.542 VJ=0.979
+CGS 76 99 0.085N
+VGC 87 99 -20
+MHELP 98 98 97 98 MVRD
+.MODEL MVRD PMOS VTO=31.5 KP=0.006
+LG 95 1 7N
+.ENDS
+.SUBCKT BSS98/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 663M
+D98 76 95 DREV
+.MODEL DREV D CJO=0.03N RS=20M TT=2.2N IS=300P BV=50
+M98 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=1.099 KP=0.15
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.062N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.062N M=0.791 VJ=1.174
+CGS 76 11 0.03N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-48.9 KP=.2
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ342KL/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 96 7.4
+RS 5 76 0.01
+D342 76 97 DREV
+.MODEL DREV D CJO=6N RS=20M TT=150N IS=300P BV=50
+M342 98 96 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.883 KP=17.8
+M2 96 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 96 8 8 MSW
+COX 96 8 15N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=3.6N M=0.548 VJ=1.027
+CGS 76 96 8N
+RD 98 97 0.0038
+LG 95 1 7N
+.ENDS
+.SUBCKT BUZ12/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 76 24M
+D12 76 86 DREV
+.MODEL DREV D CJO=2N RS=20M TT=1.8N IS=300P BV=50
+M12 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.516 KP=39.13
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 4N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=1.9N M=0.556 VJ=1.131
+CGS 76 11 1.77N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ323/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 18M
+D323 76 95 DREV
+.MODEL DREV D CJO=0.7N RS=20M TT=40N IS=300P BV=400
+M323 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.398 KP=16.36
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.649N M=0.555 VJ=1.006
+CGS 76 11 2N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-13.58 KP=0.314
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ21/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 52M
+D21 76 95 DREV
+.MODEL DREV D CJO=1.2N RS=20M TT=50N IS=300P BV=100
+M21 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.644 KP=21.65
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2.8N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=1.092N M=0.571 VJ=1.058
+CGS 76 11 1.2N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.52 KP=12.5
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ10/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 51M
+D10 76 95 DREV
+.MODEL DREV D CJO=0.65N RS=20M TT=2.2N IS=300P BV=50
+M10 95 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.287 KP=19.15
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 0.5N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=0.5N M=0.513 VJ=1.098
+CGS 76 11 0.7N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ40B/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 20M
+D40B 76 95 DREV
+.MODEL DREV D CJO=0.5N RS=20M TT=400N IS=300P BV=500
+M40B 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.813 KP=5.282
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.05N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.421N M=0.579 VJ=1.038
+CGS 76 11 1.8N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-15.87 KP=0.112
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ81/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 23M
+D81 76 95 DREV
+.MODEL DREV D CJO=0.4N RS=20M TT=625N IS=300P BV=800
+M81 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.463 KP=3.263
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.265N M=0.495 VJ=0.975
+CGS 76 11 1N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-24.99 KP=.022
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ20/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 77M
+D20 76 95 DREV
+.MODEL DREV D CJO=0.35N RS=20M TT=100N IS=300P BV=100
+M20 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.515 KP=7.547
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.560N M=0.556 VJ=1.056
+CGS 76 11 0.46N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.71 KP=4
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ358/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 64M
+D358 76 95 DREV
+.MODEL DREV D CJO=0.27N RS=20M TT=800N IS=300P BV=1000
+M358 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.587 KP=15.84
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.75N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.553N M=0.541 VJ=1.016
+CGS 76 11 2N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-41.34 KP=0.016
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ80A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 3.9
+RS 5 76 51M
+D80A 76 95 DREV
+.MODEL DREV D CJO=0.45N RS=20M TT=1000N IS=300P BV=800
+M80A 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.525 KP=2.996
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 86 11 8 8 MSW
+COX 11 8 2.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.171N M=0.545 VJ=1.022
+CGS 76 11 1.55N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-26.5 KP=0.014
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ84A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 17M
+D84A 76 95 DREV
+.MODEL DREV D CJO=0.35N RS=20M TT=700N IS=300P BV=800
+M84A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.736 KP=5.583
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.668N M=0.556 VJ=1.019
+CGS 76 11 1.76N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-33.83 KP=0.029
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ171/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 76 128M
+D171 86 76 DREV
+.MODEL DREV D CJO=1.5N RS=20M TT=29N IS=300P BV=50
+M171 86 11 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-3.245 KP=0.973
+M2 11 86 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.313N
+DGD 86 8 DCGD
+.MODEL DCGD D CJO=1.313N M=0.521 VJ=0.7
+CGS 76 11 0.85N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ41A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 31M
+D41A 76 95 DREV
+.MODEL DREV D CJO=0.28N RS=20M TT=500N IS=300P BV=500
+M41A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.277 KP=7.765
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.6N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.209N M=0.564 VJ=1.035
+CGS 76 11 0.79N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-17.57 KP=0.055
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ70/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 136M
+D70 76 95 DREV
+.MODEL DREV D CJO=0.4N RS=20M TT=8.3N IS=300P BV=60
+M70 95 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.68 KP=13.67
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 0.7N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=0.213N M=0.45 VJ=1.03
+CGS 76 11 0.35N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ71L/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 76 64M
+D71L 76 86 DREV
+.MODEL DREV D CJO=0.55N RS=20M TT=10.7N IS=300P BV=50
+M71L 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=2.057 KP=26.47
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=1
+M3 86 11 8 8 MSW
+COX 11 8 0.15N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.373N M=0.484 VJ=1.048
+CGS 76 11 0.55N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ10L/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 76 70M
+D10L 76 86 DREV
+.MODEL DREV D CJO=7N RS=20M TT=4N IS=300P BV=50
+M10L 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=2.562 KP=1415
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 8N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.491N M=0.502 VJ=1.047
+CGS 76 11 1.5N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ64/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 30M
+D64 76 95 DREV
+.MODEL DREV D CJO=0.8N RS=20M TT=100N IS=300P BV=400
+M64 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.737 KP=13.14
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.775N M=0.609 VJ=1.045
+CGS 76 11 1.8N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-14.1 KP=0.27
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ71/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 90M
+D71 76 95 DREV
+.MODEL DREV D CJO=0.48N RS=20M TT=7.1N IS=300P BV=50
+M71 95 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.354 KP=20.7
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 0.9N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=0.340N M=0.480 VJ=1.099
+CGS 76 11 0.4N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ51/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 9.8
+RS 5 76 1M
+D51 76 95 DREV
+.MODEL DREV D CJO=0.3N RS=20M TT=300N IS=300P BV=1000
+M51 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.994 KP=1.859
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.3
+M3 86 11 8 8 MSW
+COX 11 8 0.8N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.268N M=0.537 VJ=1.014
+CGS 76 11 1N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-40.65 KP=0.0075
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ91A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 18M
+D91A 76 95 DREV
+.MODEL DREV D CJO=0.6N RS=50M TT=500N IS=300P BV=600
+M91A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.725 KP=6.555
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.5N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.458N M=0.579 VJ=1.035
+CGS 76 11 1.48N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-21.84 KP=0.069
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ92/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 41M
+D92 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=20M TT=500N IS=300P BV=600
+M92 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.875 KP=2.349
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.5N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.168N M=0.567 VJ=1.038
+CGS 76 11 0.6N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-19.91 KP=0.027
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ344/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 22M
+D344 76 95 DREV
+.MODEL DREV D CJO=3N RS=20M TT=100N IS=300P BV=100
+M344 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.36 KP=44.73
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 6N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=2.9N M=0.575 VJ=1.017
+CGS 76 11 11N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-55.64 KP=3
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ100/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 95 14M
+D100 95 86 DREV
+.MODEL DREV D CJO=3N RS=20M TT=200N IS=300P BV=50
+M100 76 11 95 95 MBUZ
+.MODEL MBUZ NMOS VTO=3.85 KP=30.02
+M2 11 76 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 76 11 8 8 MSW
+COX 11 8 5N
+DGD 8 76 DCGD
+.MODEL DCGD D CJO=1.389N M=0.511 VJ=1.055
+CGS 95 11 3.03N
+MRDR 76 76 86 76 MVRD
+.MODEL MVRD NMOS VTO=-84.79 KP=5.5
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ61A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 3M
+D61A 76 95 DREV
+.MODEL DREV D CJO=0.4N RS=20M TT=400N IS=300P BV=400
+M61A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.748 KP=5.122
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.505N M=0.537 VJ=0.988
+CGS 76 11 1.49N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-14.22 KP=0.20
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ76/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 98M
+D76 76 95 DREV
+.MODEL DREV D CJO=0.12N RS=20M TT=800N IS=300P BV=400
+M76 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.51 KP=2.422
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 .33N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.136N M=0.497 VJ=0.982
+CGS 76 11 0.48N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-14.63 KP=0.06
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ356/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 53M
+D356 76 95 DREV
+.MODEL DREV D CJO=0.55N RS=20M TT=300N IS=300P BV=800
+M356 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.24 KP=6.863
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.365N M=0.48 VJ=0.96
+CGS 76 11 4.3N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-25.73 KP=0.044
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ22/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 34M
+D22 76 95 DREV
+.MODEL DREV D CJO=0.7N RS=20M TT=10N IS=300P BV=100
+M22 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.76 KP=16.39
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2.2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=1.264N M=0.52 VJ=0.991
+CGS 76 11 1.27N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-16.44 KP=4.5
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ30A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 36M
+D30A 76 95 DREV
+.MODEL DREV D CJO=0.6N RS=20M TT=60N IS=300P BV=200
+M30A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.316 KP=29.38
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.7N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.860N M=0.527 VJ=0.983
+CGS 76 11 1.29N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-12.08 KP=1.4
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ325/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 24M
+D325 76 95 DREV
+.MODEL DREV D CJO=0.5N RS=20M TT=400N IS=300P BV=400
+M30A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.232 KP=13.57
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.628N M=0.533 VJ=0.981
+CGS 76 11 1.71N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-15.38 KP=0.25
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ60/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 19M
+D60 76 95 DREV
+.MODEL DREV D CJO=.25N RS=20M TT=900N IS=300P BV=400
+M60 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.711 KP=3.721
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 .6N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.275N M=0.515 VJ=0.981
+CGS 76 11 0.76N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-15.02 KP=0.107
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ326/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 24M
+D326 76 95 DREV
+.MODEL DREV D CJO=0.45N RS=20M TT=480N IS=300P BV=400
+M326 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.329 KP=13.21
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.507N M=0.497 VJ=0.982
+CGS 76 11 1.19N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-15.31 KP=0.23
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ11/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 76 22M
+D11 76 86 DREV
+.MODEL DREV D CJO=1.5N RS=20M TT=4.2N IS=300P BV=50
+M11 95 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.315 KP=24.41
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 3N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=1.03N M=0.537 VJ=1.135
+CGS 76 11 1.22N
+M347 86 95 95 95 MVRD
+.MODEL MVRD NMOS VTO=-15.6 KP=10.5
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ346/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 10M
+D346 76 95 DREV
+.MODEL DREV D CJO=5.2N RS=20M TT=5.2N IS=300P BV=50
+M346 95 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.188 KP=86.71
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 13N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=3.25N M=0.61 VJ=1.054
+CGS 76 11 4N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ53A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 30M
+D53A 76 95 DREV
+.MODEL DREV D CJO=0.22N RS=20M TT=2000N IS=300P BV=1000
+M53A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.294 KP=2.402
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.45N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.124N M=0.443 VJ=0.968
+CGS 76 11 1.46N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-36.62 KP=0.007
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ271/SIE 1 2 3
+LS 5 2 7N
+LD 87 3 5N
+RG 4 11 5.5M
+RS 5 76 58M
+D271 87 76 DREV
+.MODEL DREV D CJO=2N RS=20M TT=200N IS=300P BV=50
+M271 87 11 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-3.1 KP=1.956
+M2 11 87 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 87 11 8 8 MSW
+COX 11 8 4.3N
+DGD 87 8 DCGD
+.MODEL DCGD D CJO=4.659N M=0.855 VJ=1.046
+CGS 76 11 2N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ334/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 3M
+D334 76 95 DREV
+.MODEL DREV D CJO=1.2N RS=20M TT=500N IS=300P BV=600
+M334 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.748 KP=6.535
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 5N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.826N M=0.604 VJ=1.014
+CGS 76 11 3.02N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-23.94 KP=.098
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ12AL/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 7.4
+RS 5 76 13M
+D12AL 76 95 DREV
+.MODEL DREV D CJO=2.5N RS=20M TT=20N IS=300P BV=50
+M12AL 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=1.913 KP=73.81
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 86 11 8 8 MSW
+COX 11 8 6N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=1.64N M=0.564 VJ=1.036
+CGS 76 11 2.1N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-28.82 KP=6
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ73L/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 6.3
+RS 5 76 42M
+D73L 76 95 DREV
+.MODEL DREV D CJO=0.3N RS=20M TT=100N IS=300P BV=200
+M73L 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=1.941 KP=10.94
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 86 11 8 8 MSW
+COX 11 8 2.5N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.371N M=0.57 VJ=1.036
+CGS 76 11 0.6N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.66 KP=.465
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ71LGE/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 9.3
+RS 5 76 34M
+D71L 76 95 DREV
+.MODEL DREV D CJO=0.55N RS=20M TT=30N IS=300P BV=50
+M71L 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=1.918 KP=15.59
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 86 11 8 8 MSW
+COX 11 8 2.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.411N M=0.507 VJ=1.042
+CGS 76 11 0.55N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-30.7 KP=1.1
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ72/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 96M
+D72 76 95 DREV
+.MODEL DREV D CJO=0.3N RS=20M TT=50N IS=300P BV=100
+M72 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.716 KP=4.828
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.423N M=0.568 VJ=1.053
+CGS 76 11 0.36N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-11.58 KP=1.3
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ311/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 91M
+D311 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=20M TT=2000N IS=300P BV=1000
+M311 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.098 KP=3.683
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.35N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.115N M=0.438 VJ=0.968
+CGS 76 11 1.5N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-65.26 KP=0.0034
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ50B/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 107M
+D50B 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=20M TT=2000N IS=300P BV=1000
+M50B 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.342 KP=4.093
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 86 11 8 8 MSW
+COX 11 8 0.4N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.123N M=0.451 VJ=0.969
+CGS 76 11 1.5N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-35.45 KP=0.0075
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ73/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 75M
+D73 76 95 DREV
+.MODEL DREV D CJO=0.28N RS=20M TT=200N IS=300P BV=200
+M73 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.308 KP=8.528
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.5N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.348N M=0.544 VJ=1.056
+CGS 76 11 0.47N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-9.182 KP=0.59
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ345/SIE 1 2 3
+LS 5 2 7N
+LD 87 3 5N
+RG 4 11 5.5M
+RS 5 76 36M
+D345 76 87 DREV
+.MODEL DREV D CJO=1.2N RS=20M TT=4.5N IS=300P BV=100
+M345 87 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.618 KP=31.3
+M2 11 87 8 8 MSW
+.MODEL MSW NMOS VTO=0.0005 KP=10
+M3 87 11 8 8 MSW IC=300,0,0
+COX 11 8 5.5N
+DGD 8 87 DCGD
+.MODEL DCGD D CJO=2.13N M=0.614 VJ=1.146
+CGS 76 11 1.6N
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ220/SIE 1 2 3
+LS 5 2 7N
+LD 71 3 5N
+RG 4 11 5.5M
+RS 5 76 43M
+D220 76 71 DREV
+.MODEL DREV D CJO=580P RS=20M TT=121N IS=300P BV=900
+M220 87 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.517 KP=4.781
+M2 11 87 8 8 MSW
+.MODEL MSW NMOS VTO=0.0005 KP=5
+M3 87 11 8 8 MSW
+COX 11 8 3.8N
+DGD 8 87 DCGD
+.MODEL DCGD D CJO=580P M=0.62 VJ=1.131
+CGS 76 11 4.1N
+MDR 71 87 87 87 MVARD
+.MODEL MVARD NMOS VTO=-27.07 KP=.038
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ78/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 9.8
+RS 5 76 155M
+D78 76 95 DREV
+.MODEL DREV D CJO=0.1N RS=20M TT=500N IS=300P BV=800
+M78 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.649 KP=2.584
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.4
+M3 86 11 8 8 MSW
+COX 11 8 1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.123N M=0.54 VJ=1.02
+CGS 76 11 0.34N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-28.66 KP=0.007
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ10M/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 96 17.9
+RS 5 76 0.018
+D10M 76 97 DREV
+.MODEL DREV D CJO=0.7N RS=20M TT=150N IS=300P BV=50
+M10M 98 96 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.864 KP=8.138
+M2 96 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 98 96 8 8 MSW
+COX 96 8 2N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=0.371N M=0.467 VJ=1.029
+CGS 76 96 0.7N
+RD 98 97 0.025
+LG 95 1 7N
+.ENDS
+.SUBCKT BUZ305/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 96 5.8
+RS 5 76 0.044
+D305 76 97 DREV
+.MODEL DREV D CJO=0.75N RS=20M TT=150N IS=300P BV=800
+M305 99 96 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.617 KP=10.163
+M2 96 99 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.5
+M3 99 96 8 8 MSW
+COX 96 8 4N
+DGD 8 99 DCGD
+.MODEL DCGD D CJO=0.735N M=0.549 VJ=0.996
+CGS 76 96 2.1N
+MRDR 99 99 97 99 MVRD
+.MODEL MVRD NMOS VTO=-53.44 KP=0.022
+LG 95 1 7N
+.ENDS
+.SUBCKT BUZ272/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 95 9.6
+RS 5 76 56M
+D272 86 76 DREV
+.MODEL DREV D CJO=1.7N RS=20M TT=180N IS=300P BV=100
+M272 102 95 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-3.149 KP=1.761
+M2 11 102 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=.5
+M3 102 11 8 8 MSW
+COX 11 8 700P
+DGD 102 8 DCGD
+.MODEL DCGD D CJO=692P M=0.659 VJ=1.029
+CGS 76 95 2N
+VGC 11 95 -10
+MHELP 86 102 102 102 MVRD
+.MODEL MVRD PMOS VTO=13 KP=0.8
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ77A/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 99 6.8
+RS 5 76 0.029
+D77A 76 97 DREV
+.MODEL DREV D CJO=0.25N RS=20M TT=800N IS=300P BV=600
+M77A 98 99 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.909 KP=1.283
+M2 87 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.4
+M3 98 87 8 8 MSW
+COX 87 8 0.17N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=116.75P M=0.553 VJ=1.017
+CGS 76 99 0.34N
+VGC 87 99 3
+MHELP 98 98 97 98 MVRD
+.MODEL MVRD NMOS VTO=-21.01 KP=0.018
+LG 95 1 7N
+.ENDS
+.SUBCKT BUZ341/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 14M
+D341 76 95 DREV
+.MODEL DREV D CJO=0.9N RS=20M TT=30N IS=300P BV=200
+M341 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.248 KP=26.86
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2.7N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=1.547N M=0.522 VJ=0.977
+CGS 76 11 2.5N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.85 KP=2.5
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ331/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 24M
+D331 76 95 DREV
+.MODEL DREV D CJO=0.4 RS=20M TT=600N IS=300P BV=500
+M331 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.089 KP=9.144
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.353N M=0.498 VJ=0.983
+CGS 76 11 1.24N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-17.9 KP=0.104
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ350/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 23M
+D350 76 95 DREV
+.MODEL DREV D CJO=.8N RS=20M TT=270N IS=300P BV=200
+M350 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.366 KP=23.29
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=1.103N M=0.53 VJ=0.984
+CGS 76 11 1.6N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.24 KP=1.65
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ310/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 31M
+D310 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=20M TT=2000N IS=300P BV=1000 
+M310 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.118 KP=2.132
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.35N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.649N M=0.555 VJ=1.006
+CGS 76 11 1.5N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-33.31 KP=0.007
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ31/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 28M
+D31 76 95 DREV
+.MODEL DREV D CJO=0.33N RS=20M TT=100N IS=300P BV=200
+M31 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.048 KP=13.97
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.626N M=0.523 VJ=0.985
+CGS 76 11 0.81N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-9.935 KP=1.08
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ90/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 20M
+D90 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=20M TT=750N IS=300P BV=600
+M90 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.227 KP=4.485
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.5N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.197N M=0.48 VJ=0.977
+CGS 76 11 0.7N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-24.69 KP=0.031
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ338/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 14M
+D338 76 95 DREV
+.MODEL DREV D CJO=0.65N RS=20M TT=500N IS=300P BV=500
+M338 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.53 KP=15.731
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.867N M=0.578 VJ=1.016
+CGS 76 11 2.5N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-19.18 KP=0.175
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ74A/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 76M
+D74A 76 95 DREV
+.MODEL DREV D CJO=0.15N RS=20M TT=500N IS=300P BV=500
+M74A 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.835 KP=1.768
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 0.38N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.136N M=0.534 VJ=1.014
+CGS 76 11 0.47N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-18.14 KP=0.032
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ45B/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 53M
+D45B 76 95 DREV
+.MODEL DREV D CJO=0.8N RS=20M TT=120N IS=300P BV=500
+M45B 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.268 KP=9.404
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2.3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.753N M=0.575 VJ=1.046
+CGS 76 11 4.15N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-18.48 KP=0.149
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ72GE/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 96M
+D72 76 95 DREV
+.MODEL DREV D CJO=0.3N RS=20M TT=50N IS=300P BV=100
+M72 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.716 KP=4.828
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.423N M=0.568 VJ=1.053
+CGS 76 11 0.36N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-11.58 KP=1.3
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ73AGE/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 60M
+D73A 76 95 DREV
+.MODEL DREV D CJO=0.2N RS=20M TT=100N IS=300P BV=200
+M73 86 11 76 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.618 KP=3.398
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 1.2N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.279N M=0.60 VJ=0.965
+CGS 76 11 0.36N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-10.05 KP=.33
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ173/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 95 5.5M
+RS 5 76 129M
+D173 86 76 DREV
+.MODEL DREV D CJO=550P RS=20M TT=180N IS=300P BV=200
+M173 102 95 76 76 MBUZ
+.MODEL MBUZ PMOS VTO=-3.419 KP=0.986
+M2 11 102 8 8 MSW
+.MODEL MSW PMOS VTO=-0.001 KP=5
+M3 102 11 8 8 MSW
+COX 11 8 300P
+DGD 102 8 DCGD
+.MODEL DCGD D CJO=204P M=0.533 VJ=1.01
+CGS 76 95 800P
+VGC 11 95 -9
+MHELP 86 102 102 102 MVRD
+.MODEL MVRD PMOS VTO=14.79 KP=0.08
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ11GE/SIE 1 2 3
+LS 5 2 7N
+LD 95 3 5N
+RG 4 11 5.5M
+RS 5 76 16M
+D11 76 95 DREV
+.MODEL DREV D CJO=1.35N RS=20M TT=100N IS=300P BV=50
+M11 86 11 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.38 KP=15.04
+M2 11 86 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 86 11 8 8 MSW
+COX 11 8 3N
+DGD 8 86 DCGD
+.MODEL DCGD D CJO=0.936N M=0.544 VJ=1.099
+CGS 76 11 1.05N
+MRDR 86 86 95 86 MVRD
+.MODEL MVRD NMOS VTO=-13.86 KP=8.8
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ101/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 96 4.987M
+D101 96 86 DREV
+.MODEL DREV D CJO=0.70294N RS=20M TT=30N IS=300P BV=50
+M101 95 11 96 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.394 KP=7.926
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 0.99N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=0.9904N M=0.5 VJ=1
+CGS 96 11 0.62085N
+MHELP 95 95 86 95 MVRD
+.MODEL MVRD NMOS VTO=-2.6 KP=17.1
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ102/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 96 13.21M
+D102 96 86 DREV
+.MODEL DREV D CJO=2.06393N RS=20M TT=30N IS=300P BV=50
+M102 95 11 96 96 MBUZ
+.MODEL MBUZ NMOS VTO=3.123 KP=21.57
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 4.096N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=2.5964N M=0.5 VJ=1
+CGS 96 11 1.53485N
+MHELP 95 95 86 95 MVRD
+.MODEL MVRD NMOS VTO=-7.776 KP=13
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ342/SIE 1 2 3
+LS 5 2 7N
+LD 86 3 5N
+RG 4 11 5.5M
+RS 5 96 12.74M
+D342 96 86 DREV
+.MODEL DREV D CJO=7.49393N RS=20M TT=85N IS=300P BV=50
+M342 95 11 96 96 MBUZ
+.MODEL MBUZ NMOS VTO=4.137 KP=69.74
+M2 11 95 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=5
+M3 95 11 8 8 MSW
+COX 11 8 163.09N
+DGD 8 95 DCGD
+.MODEL DCGD D CJO=11.6664N M=0.5 VJ=1
+CGS 96 11 7.23985N
+MHELP 95 95 86 95 MVRD
+.MODEL MVRD NMOS VTO=-11.8 KP=24
+LG 4 1 7N
+.ENDS
+.SUBCKT BUZ104/SIE 1 2 3
+LS 5 2 7N
+LD 97 3 5N
+RG 95 96 7.4
+RS 5 76 0.063
+D104 76 97 DREV
+.MODEL DREV D CJO=0.37N RS=20M TT=150N IS=300P BV=50
+M104 98 96 76 76 MBUZ
+.MODEL MBUZ NMOS VTO=3.5 KP=8.56
+M2 96 98 8 8 MSW
+.MODEL MSW NMOS VTO=0.001 KP=.1
+M3 98 96 8 8 MSW
+COX 96 8 0.83N
+DGD 8 98 DCGD
+.MODEL DCGD D CJO=0.5N M=0.548 VJ=1.027
+CGS 76 96 .36N
+RD 98 97 0.004
+LG 95 1 7N
+.ENDS

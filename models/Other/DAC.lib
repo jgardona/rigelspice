@@ -1,0 +1,16 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/DAC.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*********
+*SRC=DAC8;DAC8;DACs;Generic;8 bit D-to-A Converter
+*SYM=dac8
+* ----
+
+.SUBCKT DAC1 Vin Vref Vout Din
+B2 Vout 0 V=2 * v(vin) + ( (V(Din) > .6) ? v(Vref) : - v(vref))
+.ENDS

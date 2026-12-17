@@ -1,0 +1,60 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/fairch.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*BSS138 ELECTRICAL MODEL (SOT-23 Single N-Ch DMOS)
+*-----------------------
+* ----
+
+.SUBCKT  FQB60N03L_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.88*{-0.00052*TEMP+1.0013}} KP={54*{-0.0002*TEMP+1.005}} THETA=0.08  VMAX=8.6E4  LEVEL=3)
+Cgs     1    3    940p
+Rd      20   4    3.0m    TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}} M=0.5    CJO=415p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=1.8E-12   N=1.00   RS=6.6m   EG=1.16   TT=35n)
+Ra      4    2    4.3m    TC=0.006
+Rs      3    5    0.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1215p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.45  CJO=1215p   VJ=0.60)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQB60N03L_FC
+.SUBCKT  FQP60N03L_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.88*{-0.00052*TEMP+1.0013}} KP={54*{-0.0002*TEMP+1.005}} THETA=0.08  VMAX=8.6E4  LEVEL=3)
+Cgs     1    3    940p
+Rd      20   4    3.0m    TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}} M=0.5    CJO=415p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=1.8E-12   N=1.00   RS=6.6m   EG=1.16   TT=35n)
+Ra      4    2    4.3m    TC=0.006
+Rs      3    5    0.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1215p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.45  CJO=1215p   VJ=0.60)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQP60N03L_FC

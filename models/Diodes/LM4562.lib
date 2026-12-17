@@ -1,0 +1,55 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM4562.txt
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* LM4562
+*****************************************************************************
+* (C) Copyright 2012 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer.
+*****************************************************************************
+*
+** Released by: WEBENCH(R) Design Center, Texas Instruments Inc.
+* Part: LM4562
+* Date: 4/10/2012
+* Model Type: All In One
+* Simulator: Pspice
+* Simulator Version:  16.2
+* EVM Order Number: N/A
+* EVM Users Guide: N/A
+* Datasheet: SNAS326I - January 26, 2010
+*
+* Model Version: 1.1
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Version 1.0 : Release to Web
+* Version 1.1 : a. Adjust Input Bias Current
+*               b. Adjust input current white noise
+*               c. Adjust common mode input range
+*
+*****************************************************************************
+* Notes:
+* The following are the model parameters being modeled:
+* Voltage Noise, Current Noise, PSRR, CMRR, Aol, GBW, Slew Rate,
+* Output Voltage Swing, Ishort Circuit, Commond Mode Input Range,
+* Input bias current, input bias offset, voltage offset and quiescent
+* current
+*****************************************************************************
+* ----
+
+.SUBCKT IDEAL_DIODE  A C PARAMS: EMCO = 0.01 BRKV = 60 IBRKV = 1M
+D1 A C IDIODE
+.MODEL IDIODE D(N = {EMCO} BV = {BRKV} IBV = {IBRKV})
+.ENDS

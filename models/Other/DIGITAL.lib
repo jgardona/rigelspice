@@ -1,0 +1,41 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/DIGITAL.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1992-1997
+* All Rights Reserved
+**********
+**********
+* SRC=BUF;BUF;Digital;Generic;Buffer
+* ----
+
+.SUBCKT BUF 1 2
+B1 3 0 V= V(1)
+RD 3 2 1
+CD 2 0 .87NF
+.ENDS
+.SUBCKT LIMITER 1 2 3
+RIN1 1 0 1E6
+RIN2 2 0 1E6
+G1 0 4 1 2 1
+D1 4 0 D
+D2 0 4 D
+.MODEL D D
+C1 4 0 1PF
+R1 4 0 1E6
+E1 3 0 POLY(1) 4 0 5.000000E-1 , 1.974630E0 , 5.437732E-13 , -6.223602E0 , -2.036383E-12 , 1.202848E1 , 2.807085E-12 , -1.133887E1 , -1.277173E-12 , 4.059541E0 ,
+.ENDS
+.SUBCKT IOR 1 2 3
+RIN1 1 0 1E6
+RIN2 2 0 1E6
+V1 1 4 .5
+V2 2 5 .5
+R4 4 0 1MEG
+R5 5 0 1MEG
+E1 3 0 POLY(2) 4 0 5 0 .5 0 0 0 2
+.ENDS

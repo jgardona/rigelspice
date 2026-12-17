@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5114B.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.MODEL DIODE D RS=.5 CJO=100.00E-15 M=.3333 VJ=.75 ISR=100.00E-12 BV=100 IBV=100.00E-6 TT=5.0000E-9

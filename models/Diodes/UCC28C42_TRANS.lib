@@ -1,0 +1,66 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/UCC28C42_TRANS.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PSpice Model Editor - Version 16.0.0
+*
+*$
+*****************************************************************************
+** This product is designed as an aid for customers of Texas Instruments.  **
+** No warranties, either expressed or implied, with respect to this third  **
+** party software (if any) or with respect to its fitness for any          **
+** particular purpose is claimed by Texas Instruments or the author. The   **
+** software (if any) is provided solely on an "as is" basis. The entire    **
+** risk as to its quality and performance is with the customer             **
+*****************************************************************************
+*
+* This model was developed for Texas Instruments Incorporated by:
+*   AEi Systems, LLC
+*   5777 W. Century Blvd., Suite 876
+*   Los Angeles, California  90045
+*
+* This model is subject to change without notice. Neither Texas Instruments Incorporated
+* nor AEi Systems is responsible for updating this model.
+* For more information regarding modeling services, model libraries and simulation
+* products, please call AEi Systems at (310) 216-1144, or contact AEi Systems by email:
+* info@AENG.com. Or visit AEi Systems on the web at http://www.AENG.com.
+*
+*****************************************************************************
+*
+* (C) Copyright 2008 Texas Instruments Incorporated. All rights reserved.
+* Released by: Analog e-Lab Design Center, Texas Instruments Inc.
+* Part: UCC28C42 (can be used for UCC38C42 also)
+* Date: 11/05/2008
+* Model Type: Transient Steady State
+* Simulator: PSpice
+* EVM Order Number: UCC38C44
+* EVM Users Guide: slua274a, Oct 2008
+* Datasheet: slus458d, Rev Jan 2007
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+*****************************************************************************
+* ----
+
+.SUBCKT DI_SMAZ16  1   2
+D1 1 2 DF
+DZ 3 1 DR
+VZ 2 3 14.9
+.MODEL DF D ( IS=25.7p RS=0.756 N=1.10 CJO=377p VJ=1.00 M=0.330 TT=50.1n )
+.MODEL DR D ( IS=5.15f RS=0.460 N=1.49 )
+.ENDS DI_SMAZ16
+.model D1N4148  D(Is=2.682n N=1.836 Rs=.5664 Ikf=44.17m Xti=3 Eg=1.11 Cjo=4p M=.3333 Vj=.5 Fc=.5 Isr=1.565n Nr=2 Bv=100 Ibv=100u Tt=11.54n)
+.MODEL SSR8045 D IS=9.3983E-6 N=1.9085 RS=4.8543E-3 CJO=2.8578E-9 M=.3333 VJ=.75 ISR=175.46E-6 BV=44.928 IBV=12.938E-3 TT=1.4427E-12
+.MODEL DI_S1K D ( IS=7.31e-018 RS=42.0m BV=800 IBV=5.00u CJO=42.4p M=0.333 N=0.775 TT=4.32u)
+.MODEL ES3B D (IS=7.27p RS=22.4m BV=100 IBV=10.0u CJO=83.2p  M=0.333 N=0.700 TT=36.0n )
+.model MUR160	D(Is=1.043p Rs=74.44m Ikf=2.705m N=1 Xti=2 Eg=1.11 Cjo=28.43p M=.6225 Vj=.75 Fc=.5 Isr=7.011n Nr=2 Tt=123.3n)
+.model MBR140P	D(Is=2.835u Rs=47.12m Ikf=.3227 N=1 Xti=0 Eg=1.11 Cjo=302.5p M=.7206 Vj=.75 Fc=.5 Isr=16.98u Nr=2)

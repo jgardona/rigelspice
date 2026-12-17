@@ -1,0 +1,39 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/HEF4000.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* HEF4000.lib
+* Transistor output in the model.
+*
+* Developer Bordodynov Alexander
+*
+* M - number of parallel gates
+*
+* HEF4000B
+* HEF4000B_INV
+* HEF4069UB
+* HEF4001B
+* HEF4071B
+* HEF4011B
+* HEF4081B
+* HEF4030B
+* HEF4070B
+* HEF4049B
+* HEF4050B
+* HEF40106B
+* HEF4093B
+* HEF4013B
+* ----
+
+.subckt hef4007n d g s p
+M d g s p hef4007_n w=50u l=6u ad=450p as=500p
+.ends
+.model hef4007_n NMOS LEVEL = 3 KP    = 42u VTO   = 1.5 TOX   = 55n NSUB  = 3.3E16 GAMMA = 2 PHI   = 0.65 VMAX  = 150E3 RS    = 40 RD    = 40 XJ    = 1.5u LD    = 1.2u Theta=0.1 ETA   = 4
+.subckt hef4007p d g s p
+M d g s p hef4007_p w=110u l=6u ad=1.2n as=1.5n
+.ends
+.model hef4007_p PMOS LEVEL = 3 KP    = 25u VTO   = -1.6 TOX   = 55n NSUB  = 2.8E15 GAMMA = 1. PHI   = 0.65 VMAX  = 970E3 RS    = 80 RD    = 80 XJ    = 1.25u LD    = 1u Theta=0.15 ETA   =7

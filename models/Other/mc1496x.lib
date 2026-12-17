@@ -1,0 +1,41 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/mc1496x.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*MC1496 MCE 1-31-96
+*Balanced Modulator/Demodulator
+*Motorola/MCE Balanced Modulator/Demod pkg:DIP14 pkg:SO-14
+*Connections:
+*					Gain Adjust
+*					|	+Carrier Input
+*					|	|	-Carrier Input
+*					|	|	|	+Signal Input
+*					|	|	|	|	-Signal Input
+*					|	|	|	|	|	VEE
+*					|	|	|	|	|	|	Bias
+*					|	|	|	|	|	|	|	-Output
+*					|	|	|	|	|	|	|	|	+Output
+*					|	|	|	|	|	|	|	|	|	Gain Adjust
+*					|	|	|	|	|	|	|	|	|	|
+* ----
+
+.SUBCKT M_1496 3  11 10 9  8  7  6  4  5  2
+Q1 3 6 14 QNPN
+Q2 15 9 3 QNPN
+Q3 4 11 15 QNPN
+Q4 5 11 16 QNPN
+Q5 5 10 15 QNPN
+Q6 16 8 2 QNPN
+Q7 2 6 13 QNPN
+Q8 4 10 16 QNPN
+D1 6 12 DDIODE
+R1 7 12 500
+R2 7 13 500
+R3 7 14 500
+.MODEL QNPN  NPN()
+.MODEL DDIODE  D()
+.ENDS M_1496

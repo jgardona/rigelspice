@@ -1,0 +1,45 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5112.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PSpice Model Editor - Version 16.2.0
+*$
+* LM5112
+*****************************************************************************
+*  (C) Copyright 2013 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM5112
+* Date: 16FEB2013
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number:
+* EVM Users Guide:
+* Datasheet: SNVS234B-SEPTEMBER 2004-REVISED APRIL 2006
+*
+* Model Version: Final 1.00
+*
+*****************************************************************************
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*****************************************************************************
+* ----
+
+.SUBCKT LS_BASIC_GEN ND+ ND- LS+ LS-
+E1 LS+ LS- VALUE={ V(ND+, ND-) }
+.ENDS LS_BASIC_GEN

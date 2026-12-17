@@ -1,0 +1,91 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Digital Logic/54fxx.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*********************************************************
+*  	 ADVANCED FAST TTL (F) DIGITAL LIBRARY BASED        *
+*            ON THE MOTOROLA DATA HANDBOOK		        *
+*									                    *
+*DEVELOPPED FOR INTUSOFT BY JEAN-CLAUDE MBOLI		    *
+*Phone:(33) 4 76 44 43 30	    Fax:(33) 4 76 44 43 52  *
+*e-mail:101736.631@compuserve.com				        *
+*									                    *
+*				February 1997			                *
+*				  					                    *
+*********************************************************
+**********************
+*SRC=MC54F00;MC54F00;TTL;54Fxx;2 input NAND gate
+*SYM=NAND2
+*MC54F00 QUAD 2-INPUT NAND GATE
+***
+* ----
+
+.subckt MC54F00 in1 in2 out
+anand [in1 in2] out ls_nand
+.model ls_nand d_nand(rise_delay=4.5n fall_delay=4n)
+.ends
+.subckt MC54F02 in1 in2 out
+anor [in1 in2] out ls_nor
+.model ls_nor d_nor(rise_delay=4.5n fall_delay=4n)
+.ends
+.subckt MC54F04 in out
+ainv in out ls_inv
+.model ls_inv d_inverter(rise_delay=4.5n fall_delay=4n)
+.ends
+.subckt MC54F08 in1 in2 out
+aand [in1 in2] out ls_and
+.model ls_and d_and(rise_delay=5n fall_delay=4.8n)
+.ends
+.subckt MC54F10 in1 in2 in3 out
+anand [in1 in2 in3] out ls_nand
+.model ls_nand d_nand(rise_delay=4.5n fall_delay=4n)
+.ends
+.subckt MC54F11 in1 in2 in3 out
+aand [in1 in2 in3] out ls_and
+.model ls_and d_and(rise_delay=5n fall_delay=4.8n)
+.ends
+.subckt MC54F20 in1 in2 in3 in4 out
+anand [in1 in2 in3 in4] out ls_nand
+.model ls_nand d_nand(rise_delay=4.5n fall_delay=4n)
+.ends
+.subckt MC54F32 in1 in2 out
+aor [in1 in2] out ls_or
+.model ls_or d_or(rise_delay=5.3n fall_delay=5n)
+.ends
+.subckt MC54F74 clrbar d clk prebar q qbar
+adff d clk prebar clrbar q qbar ls_dff
+.model ls_dff d_dff(clk_delay=1p rise_delay=6.2n fall_delay=7.5n ic=1)
+.ends
+.subckt MC54F86 in1 in2 out
+axor [in1 in2] out ls_xor
+.model ls_xor d_xor(rise_delay=4.8n fall_delay=5n)
+.ends
+.subckt MC54F109 clk prebar clrbar j kbar q qbar
+ajk j k clk pre clr q qbar ls_jkff
+ainv1 prebar pre ls_inv
+ainv2 clrbar clr ls_inv
+ainv3 kbar k ls_inv
+.model ls_jkff d_jkff(clk_delay=1p set_delay=1p reset_delay=1p rise_delay=6.4n fall_delay=7.5n)
+.model ls_inv d_inverter
+.ends
+.subckt MC54F139 a b gb y0 y1 y2 y3
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 gb en invmod
+anand0 [ab bb en] iy0 nand
+anand1 [a bb en] iy1 nand
+anand2 [ab b en] iy2 nand
+anand3 [a b en] iy3 nand
+abuf0 iy0 y0 buf
+abuf1 iy1 y1 buf
+abuf2 iy2 y2 buf
+abuf3 iy3 y3 buf
+.model inv d_inverter
+.model buf d_buffer
+.model invmod d_inverter(rise_delay=6n fall_delay=5.3n)
+.model nand d_nand(rise_delay=7.3n fall_delay=6.5n)
+.ends

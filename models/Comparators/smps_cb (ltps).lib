@@ -1,0 +1,73 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/smps_cb.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ---------------------------------------------------------- *
+* Micro-Cap generic models library for PWM controllers working in
+* These models require Micro-Cap Version 6.05 or higher
+* Voltage Mode (PWMVM) or Current Mode (PWMCM)
+* Models developped by Christophe BASSO, Toulouse (FRANCE)
+* Please report any bugs or non-convergence problems to:
+* CBASSO@WANADOO.FR
+* ---------------------------------------------------------- *
+******
+***** Subcircuit List ******
+* Switched Models
+* PWMCM
+* PWMVM
+* PUSH_CM
+* PUSH_VM
+* HALF_CM
+* HALF_VM
+* FULL_CM
+* FULL_VM
+* 2SWITCHCM
+* 608PWM  unused in sample circuits
+* MOC8101 used in A_FLYBACK
+* TL431   used in A_FLYBACK
+*
+* Averaged Models
+* PWMCCM
+* PWMDCM
+* BOOSTDCM
+* BOOSTCCM
+* BUCKCCM
+* BUCKDCM
+* FLYBACKCCM
+* FLYBACKDCM
+* FWDDCM
+* FWDCCM
+* FLYBACKVM
+* FLYBACKCM
+* DEADTIME
+* DEADSYNC
+* DEADDRV
+* BUCKVM
+* BUCKCM
+* FORWARDVM
+* FORWARDCM
+* BOOSTVM
+* BOOSTCM
+* SEPICVM
+* SEPICCM
+* SIM_VM
+* SERPA
+* SERIPA
+* AMPSIMP
+* 308PWMX7
+* ----
+
+.SUBCKT COMP 1 2 3
+E_B1 4 0 VALUE = { IF ( V(1) > V(2), 5V, 0 ) }
+RD 4 3 100
+CD 3 0 10P
+.ENDS COMP
+.SUBCKT COMP2 1 2 3
+E1 4 0 VALUE={IF(V(1) > V(2) , 5 , 0)}
+RD 4 3 100
+CD 3 0 10P
+.ENDS COMP2

@@ -1,0 +1,197 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Laser.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PART NUMBER: SL0323V
+*  MANUFACTURER: SONY
+*PO=1.1mW,VRLD=2V.VRPD=15V
+*All Rights Reserved Copyright (C) Bee Technologies Inc. 2005
+* LD - Laser diode cathode
+*  C - Common pin
+*  PD - Photodiode anode
+* ----
+
+.SUBCKT STH51001 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(5.15E-03*I(Vid)-7.79046E-07), (1.00E-01*I(Vid)-0.000999815))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (2m,825u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STH51004 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(9.99E-03*I(Vid)+5.57774E-08), (2.00E-01*I(Vid)-0.002000479))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STH51005 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(9.99E-03*I(Vid)+5.57774E-08), (2.00E-01*I(Vid)-0.002000479))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STH51007 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(1.26E-02*I(Vid)-2.58847E-07), (2.00E-01*I(Vid)-0.001999509))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (1m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STH81001 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(1.19E-02*I(Vid)-9.39505E-06), (3.00E-01*I(Vid)-0.003001154))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (2m,825u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stl51004 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(2.18E-03*I(Vid)-1.84531E-06), (4.01E-02*I(Vid)-0.000400909))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.2m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stl51005 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(2.18E-03*I(Vid)-1.84531E-06), (4.01E-02*I(Vid)-0.000400909))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.2m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stl51007 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(2.18E-03*I(Vid)-1.84531E-06), (4.01E-02*I(Vid)-0.000400909))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.2m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STL51704 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(2.18E-03*I(Vid)-1.84531E-06), (4.01E-02*I(Vid)-0.000400909))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.2m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STL51705 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(2.18E-03*I(Vid)-1.84531E-06), (4.01E-02*I(Vid)-0.000400909))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.2m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stl81007 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<20m,(1.00E-03*I(Vid)+0), (2.00E-02*I(Vid)-0.000401398))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.2m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stm51004 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(4.00E-03*I(Vid)-1.40469E-08), (6.00E-02*I(Vid)-0.000599941))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stm51005 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<10m,(4.00E-03*I(Vid)-1.40469E-08), (6.00E-02*I(Vid)-0.000599941))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stm81004 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<20m,(2.00E-03*I(Vid)+0), (3.00E-02*I(Vid)-0.00059974))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stm81005 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<20m,(2.00E-03*I(Vid)+0), (3.00E-02*I(Vid)-0.00059974))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT STM81007 PDC PDA LDC OP
+Dld 0 I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<20m,(2.00E-03*I(Vid)+0), (3.00E-02*I(Vid)-0.00059974))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (0.5m,550u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=300.25E-9 N=3.5824 RS=3.10024 IKF=7.8269 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stm91004 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<15m,(0.00998417169741874*I(Vid)-9.98E-05), (8.00E-02*I(Vid)-1.20E-03))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (1m,900u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=53.869E-10 N=8.9831 RS=4.0 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends
+.SUBCKT stm91005 PDC PDA LDC LDA OP
+Dld LDA I dlaser
+Vid I LDC
+Eop op 0 TABLE {if(I(Vid)<15m,(0.00998417169741874*I(Vid)-9.98E-05), (8.00E-02*I(Vid)-1.20E-03))}(0,0)(100,100)
+Rdummy op 0 1k
+Gopd PDC PDA TABLE {V(op)} (0,0) (1m,900u)
+Dpd PDA PDC pdetec
+.model dlaser D  IS=53.869E-10 N=8.9831 RS=4.0 ISR=100.00E-12 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=10 IBV=10u ISR=4.0E-10
+.ends

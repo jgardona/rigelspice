@@ -1,0 +1,204 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM25037_TRANS_LT.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM25037
+*****************************************************************************
+* (C) Copyright 2016 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose. The model is
+** provided solely on an "as is" basis. The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM25037
+* Date: 10NOV2016
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number:LM25037 Evaluation Board
+* EVM Users Guide: SNVA352C–July 2008–Revised May 2013
+* Datasheet: SNVS572C -January 8, 2010
+*
+* Model Version: Final 1.20
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+* Final 1.10
+* Bugfix in the Error Amplifier
+*
+* Final 1.20
+* Digital spice implemenation were modified to make the model
+* compatible to other spice simulators.
+*
+*****************************************************************************
+*
+* Model Usage Notes:
+*
+* 1. The following features have been modeled
+* a. Switching Characteristics and variation with VIN
+* b. Line UVLO, Soft-Start
+* c. Current limit, Hiccup
+* 2. Temperature effects are not modeled.
+* 3. Ground node has been tied to 0V internally. This model can not be used for inverting topologies.
+*
+*****************************************************************************
+* ----
+
+.subckt TON_FSW_U4_S1 1 2 3 4
+S_U4_S1 3 4 1 2 _U4_S1
+RS_U4_S1 1 2 1G
+.MODEL _U4_S1 VSWITCH Roff=1m Ron=1e9 Voff=0.9V Von=0.1V
+.ends TON_FSW_U4_S1
+.SUBCKT INV I0 O PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(I0)>{VTHRESH},{VSS},{VDD})
+RINT YINT O 1
+CINT O 0 1n
+.ENDS
+.SUBCKT TFFRSH CLK D R S Q QB PARAMS: VDD=5 VSS=0 VTHRESH=1.5
+X1 CLK CLKdel INV_DELAY_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH} DELAY = 0
+X2 CLK CLKdel CLKint AND2 PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+BGQ 0 Qint I=IF(V(S)>{VTHRESH},5,IF(V(R)>{VTHRESH},-5,IF(V(CLKint)>{VTHRESH},IF(V(D)>{VTHRESH},5,-5),0)))
+CQint Qint 0 1n IC ={VSS}
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS}
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_DELAY_BASIC_GEN PARAMS: VDD=5 VSS=0 VTHRESH=1.5 DELAY =0
+RQq Qqqd1 Q 1
+BEQb Qbr 0 V=IF(V(Q)>{VTHRESH},{VSS},{VDD})
+RQb Qbr Qb 1
+Cdummy1 Q 0 1nF
+Cdummy2 QB 0 1nF
+.MODEL D_D1 D( IS=1e-15 TT=10p Rs=0.05 N=.1 )
+.ENDS
+.SUBCKT AND2 I0 I1 O PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(I0)>{VTHRESH}&V(I1)>{VTHRESH},{VDD},{VSS})
+RINT YINT O 1n
+CINT O 0 1n
+.ENDS
+.SUBCKT INV_DELAY_BASIC_GEN A Y PARAMS: VDD=1 VSS=0 VTHRESH=0.5 DELAY = 10n
+BE_ABMGATE1 YINT1 0 V=IF(V(A)>{VTHRESH},{VDD},{VSS})
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.443}
+BE_ABMGATE2 YINT3 0 V=IF(V(YINT2)>{VTHRESH},{VSS},{VDD})
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS INV_DELAY_BASIC_GEN
+.subckt d_d1 1 2
+d1 1 2 dd1
+.model dd1 d is=1e-015 tt=1e-011 rs=0.05 n=0.001
+.ends d_d1
+.SUBCKT BUF_DELAY_BASIC_GEN A Y PARAMS: VDD=5 VSS=0 VTHRESH=1.5 DELAY = 10n
+BE_ABMGATE1 YINT1 0 V=IF(V(A)>{VTHRESH},{VDD},{VSS})
+RINT YINT1 YINT2 1
+CINT YINT2 0 {DELAY*1.443}
+BE_ABMGATE2 YINT3 0 V=IF(V(YINT2)>{VTHRESH},{VDD},{VSS})
+RINT2 YINT3 Y 1
+CINT2 Y 0 1n
+.ENDS BUF_DELAY_BASIC_GEN
+.SUBCKT TFFS T clk Q QB
+X_U2 T N13476 INV PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+X_U3 QB T N13827 AND2 PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+X_U1 Q QB clk N13749 0 0 dffsr_shpbasic_gen PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+X_U5 N13827 N13867 N13749 OR2 PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+X_U4 N13476 Q N13867 AND2 PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+.ENDS
+.subckt dffsr_shpbasic_gen q qb clk d r s params: vdd=5 vss=0 vthresh=2.5
+x1 clk clkdel inv_delay_basic_gen params: vdd={vdd} vss={vss} vthresh= {vthresh} delay = 0
+x2 clk clkdel clkint and2 params: vdd={vdd} vss={vss} vthresh= {vthresh}
+Bgq 0 qint I=if(v(s)>{vthresh},5,if(v(r)>{vthresh},-5,if(v(clkint)>{vthresh},if(v(d)>{vthresh},5,-5),0)))
+cqint qint 0 1n IC={vss}
+rqint qint 0 1000meg
+d_d10 qint my5 d_d1
+v1 my5 0 {vdd}
+d_d11 myvss qint d_d1
+v2 myvss 0 {vss}
+eq qqq 0 qint 0 1
+x3 qqq qqqd1 buf_delay_basic_gen params: vdd=5 vss=0 vthresh=2.5 delay = 0
+rqq qqqd1 q 1
+Beqb qbr 0 V=if(v(q)>{vthresh},{vss},{vdd})
+rqb qbr qb 1
+cdummy1 q 0 1nf
+cdummy2 qb 0 1nf
+.model d_d1 d is=1e-015 tt=1e-011 rs=0.05 n=0.1
+.ends dffsr_shpbasic_gen
+.SUBCKT OR2 A B Y PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(A)>{VTHRESH}|V(B)>{VTHRESH},{VDD},{VSS})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS
+.SUBCKT AND3 A B C Y PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(A)>{VTHRESH}&V(B)>{VTHRESH}&V(C)>{VTHRESH},{VDD},{VSS})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS
+.SUBCKT OR3 A B C Y PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(A)>{VTHRESH}|V(B)>{VTHRESH}|V(C)>{VTHRESH},{VDD},{VSS})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS
+.SUBCKT BUF A Y PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(A)>{VTHRESH},{VDD},{VSS})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS
+.SUBCKT NOR2 A B Y PARAMS: VDD=5 VSS=0 VTHRESH=2.5
+BE_ABMGATE YINT 0 V=IF(V(A)>{VTHRESH}|V(B)>{VTHRESH},{VSS},{VDD})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS
+.SUBCKT DELAYAB A B PARAMS: DELAY = 10n
+C_C2 0 N466082 {DELAY*1.443}
+X_D5 N466082 N465791 D_D1
+BE_ABM1 N465791 0 V=IF(V(N465945)>2.5,5,0)
+X_D4 A N465945 D_D1
+R_R1 A N465945 1
+BE_ABM2 B 0 V=IF(V(N466082)>2.5,5,0)
+C_C1 0 N465945 {DELAY*1.443}
+R_R2 N465791 N466082 1
+.ENDS
+.SUBCKT SRLATCHSHP D CLK R S Q QB PARAMS: VDD=3.5 VSS=0 VTHRESH=1.75
+X2 CLK CLK CLKint AND2_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH}
+BGQ 0 Qint I=IF(V(S)>{VTHRESH},5,IF(V(R)>{VTHRESH},-5,IF(V(CLKint)>{VTHRESH},IF(V(D)>{VTHRESH},5,-5),0)))
+CQint Qint 0 1n IC={VSS}
+RQint Qint 0 1000MEG
+D_D10 Qint MY5 D_D1
+V1 MY5 0 {VDD}
+D_D11 MYVSS Qint D_D1
+V2 MYVSS 0 {VSS}
+EQ Qqq 0 Qint 0 1
+X3 Qqq Qqqd1 BUF_DELAY_BASIC_GEN PARAMS: VDD={VDD} VSS={VSS} VTHRESH={VTHRESH} DELAY = 20n
+RQq Qqqd1 Q 1
+BEQb Qbr 0 V=IF(V(Q)>{VTHRESH},{VSS},{VDD})
+RQb Qbr Qb 1
+Cdummy1 Q 0 1nF
+Cdummy2 QB 0 1nF
+.MODEL D_D1 D( IS=1e-15 TT=10p Rs=0.05 N=.1 )
+.ENDS
+.SUBCKT AND2_BASIC_GEN A B Y PARAMS: VDD=5 VSS=0 VTHRESH=1.5
+BE_ABMGATE YINT 0 V=IF(V(A)>{VTHRESH}&V(B)>{VTHRESH},{VDD},{VSS})
+RINT YINT Y 1
+CINT Y 0 1n
+.ENDS AND2_BASIC_GEN

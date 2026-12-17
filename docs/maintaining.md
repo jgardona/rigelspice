@@ -77,6 +77,31 @@ tests state the number of parts and the corrected values. The rules are in
 [specs/010-qucs-component-library/](../specs/010-qucs-component-library/research.md); a part with
 unclear terms needs the maintainer's approval, recorded in that feature's plan.
 
+## Generating the KiCad model library
+
+The folder `models/` holds the parts of the
+[KiCad SPICE Library](https://github.com/kicad-spice-library/KiCad-Spice-Library) that run in
+ngspice 47, sorted by category, with `README.md` and `REPORT.csv`. It is generated; do not edit it.
+To generate it again, clone the KiCad SPICE Library beside the Rust root folder
+(`../../KiCad-Spice-Library` from this repository) and have ngspice 47 on `PATH`:
+
+```sh
+cargo run --release -p rigelspice-core --example kicad_library -- \
+    --source ../../KiCad-Spice-Library
+cargo run --release -p rigelspice-core --example kicad_library -- --check
+```
+
+The first command checks every part of the source in ngspice, tries the recorded corrections and
+the library compatibility modes, and replaces `models/` only when it completes. The second checks
+every bundled part and file again and fails on the first problem it lists. A second generation
+changes nothing but the date in `models/README.md`.
+
+Review the differences, read a sample of `REPORT.csv` for each category rule, then run
+`cargo test --all-features`. To leave out a file or part, for example when its owner objects, add it
+to `crates/rigelspice-core/examples/kicad_library/excluded.txt` with the reason, and generate
+again. The rules are in
+[specs/036-kicad-model-library/](../specs/036-kicad-model-library/research.md).
+
 ## What the tests catch
 
 `cargo test` fails when:

@@ -1,0 +1,43 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/74hct.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*  74hct.lib
+*
+*  74HCTxxx Model libraray for LTSPICE from www.linear.com/software
+*
+*
+*  Based on revision 0.56 08/21/2003 of 74HCxxx library
+*  Revision 0.57 02/04/2005
+*  Revision 0.58 10/23/2009 74HCT373 typo corrected
+*  Revision 0.59 11/13/2009 74HCT533 added
+*  Revision 0.60 30/05/2010 74HCT244 added
+*
+*
+*  All parts have been divided into three sections.
+*
+*  >--| FILTER/LEVEL |----| 1V-LOGIC Axx |----| OUTPUT LEVEL |-->
+*
+*  Delays are given for Vcc = 2V/4.5V/6V (HC)  and 4.5V(HCT) from the
+*  Philips data sheets. http://www.philipslogic.com
+*
+*  Used delay:  Td = (Tpd-Tr/2)*(4.5-0.5)/(Vcc-0.5)
+*  The gate delay has to be set to tpd minus 3ns for the input filter
+*  and another minus 3ns for Trise/2
+*    td1 = tpd  - 3ns - 3ns
+*
+*       HC           HCT
+* txx  t2/t4.5/t6    t4.5
+*
+*
+* 2-input NAND gate
+* tpd 25n/9n/7n   12n
+* tr 19n/7n/6n     7n
+* ----
+
+.MODEL DIO1 D(Is=1e-12 Rs=100)
+.MODEL DIO2 D(Is=1e-12 Rs=10)

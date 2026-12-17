@@ -1,0 +1,63 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Ota_BurrBrown.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT OPA2662X1/BB     2  10 11 1  8  16 9  5  EN
+I1  20  21  1E-6
+Q1  20  20 1   PIJ
+Q2  21  20 1   PIJ
+Q4  20  21 22  NIJ 9
+Q3  21  21 8   NIJ
+R4   5  22    60
+R5  22   8  50E3
+C4   5   0    2pF
+Q40  20  40  1  PIJ
+R40  40   1   10k
+G1    0  40  VALUE={-20uA*((-1*V(EN,0))+5V)}
+Q45  21  45  8  NIJ
+R45  45   8   10k
+G2    0  45  VALUE={20uA*((-1*V(EN,0))+5V)}
+Q73  6  6  3 NIJ
+Q12 20 20  1 PIJ
+Q7   3  3 76 NIJ
+Q6   4  4 76 PIJ
+Q5   6 20  1 PIJ 2.3
+Q8  21  2  3 PIJ
+Q9  20  2  4 NIJ
+Q74 23 23  4 PIJ
+Q10 23 21  8 NIJ 2.3
+Q11 21 21  8 NIJ
+CB  2  0  1pF
+Q17 24 24 41  PIJ  4
+R17 16 41     15
+R18 16 32     3.5
+Q18 33 24 32  PIJ  18
+Q13 24 13 26  NIJ  1.5
+Q14 25 14 27  PIJ  1.5
+Q15 25 25 42  NIJ  4
+R15  9 42     15
+R16  9 31     3.5
+Q16 33 25 31  NIJ  18
+Q19 26 30 27  NIJ
+Q20 27 30 26  PIJ
+Q21 24 26 10  NIJ  3
+Q22 25 27 10  PIJ  3
+C12  24  0   10pF
+C16  25  0   10pF
+C13  13  0   3pF
+R13  13  6   220
+C14  23  0   3pF
+R14  23  14  220
+RC   33  34  0.05
+LC   34  11  1E-9
+CC   11  0   6.5pF
+CE   10  0   1.7pF
+.MODEL NIJ NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.ENDS

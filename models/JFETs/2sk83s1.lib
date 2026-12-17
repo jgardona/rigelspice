@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Transistor/FET/2sk83s1.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.model J2SK83S1 NJF(beta=4.0m vto=-1.0 cgd=0.1p cgs=4.0p rd=10 rs=10, lambda=0.01)

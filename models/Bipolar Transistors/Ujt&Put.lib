@@ -1,0 +1,47 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Ujt&Put.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*Recopiled by Robertugo_2005
+*Default N-Channel Unijunction Transistor
+* ----
+
+.SUBCKT TUJT 1 2 3
+DE 1 4 EMITTER
+VE 4 5 DC 0
+HVE 6 0 VE 1K
+RVE 0 6 1MEG
+BBB 5 7 I=0.00028*V(5,7)+0.00575*V(5,7)*V(6)
+CBB 5 7 35P
+RB1 7 2 RMOD 38.15
+RB2 3 5 RMOD 2.518K
+.MODEL RMOD R TC1=.01
+.MODEL EMITTER D (IS=21.3P N=1.8)
+.ENDS
+.SUBCKT XUJT 1 2 3
+DE 1 4 EMITTER
+VE 4 5 DC 0
+HVE 6 0 VE 1K
+RVE 0 6 1MEG
+BBB 5 7 I=0.00028*V(5,7)+0.00575*V(5,7)*V(6)
+CBB 5 7 35P
+RB1 7 2 38.15
+RB2 3 5 2.518K
+.MODEL EMITTER D (IS=21.3P N=1.8)
+.ENDS XUJT
+.SUBCKT XPUT 1 2 3
+Q1 2 4 3 NMOD
+Q2 4 2 1 PMOD
+.MODEL NMOD NPN()
+.MODEL PMOD PNP()
+.ENDS
+.SUBCKT 2N6702 1 2 3
+Q1 2 4 3 NMOD
+Q2 4 2 1 PMOD
+.MODEL NMOD NPN(IS=5E-15 VAF=100 IKF=0.005 ISE=1.85E-12 NE=1.45 RB=10 RE=0.5 RC=0.5 CJE=3.5E-11 VJE=0.75 CJC=1.1E-11 VJC=0.75 TR=4.76E-8 VJS=0.75 )
+.MODEL PMOD PNP(IS=2E-15 VAF=100 IKF=0.005 ISE=1.9E-12 RB=10 RE=0.5 RC=0.5 CJE=3.5E-11 VJE=0.75 TF=1.6E-8 CJC=1.1E-11 VJC=0.75 TR=5.1E-8 VJS=0.75 )
+.ENDS

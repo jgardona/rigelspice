@@ -1,6 +1,6 @@
 //! Native file dialogs behind a trait, so tests can inject a fake.
 
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// What is exported from the plot pane.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -34,8 +34,8 @@ pub trait FileDialogs {
     fn pick_export(&mut self, suggested: &str, kind: ExportKind) -> Option<PathBuf>;
     /// Asks for a picture to embed in an image painting.
     fn pick_image(&mut self) -> Option<PathBuf>;
-    /// Asks for a model or netlist file of a file component.
-    fn pick_model_file(&mut self) -> Option<PathBuf>;
+    /// Asks for a model or netlist file of a file component, starting in `start` when given.
+    fn pick_model_file(&mut self, start: Option<&Path>) -> Option<PathBuf>;
     /// Asks for a symbol file to open (`*.rsym` only).
     fn pick_symbol(&mut self) -> Option<PathBuf>;
     /// Asks where to save a symbol, suggesting `suggested` as the file name.
@@ -60,8 +60,13 @@ impl FileDialogs for RfdDialogs {
             .save_file()
     }
 
-    fn pick_model_file(&mut self) -> Option<PathBuf> {
-        rfd::FileDialog::new()
+    fn pick_model_file(&mut self, start: Option<&Path>) -> Option<PathBuf> {
+        let dialog = rfd::FileDialog::new();
+        let dialog = match start {
+            Some(folder) => dialog.set_directory(folder),
+            None => dialog,
+        };
+        dialog
             .add_filter(
                 "SPICE models and netlists",
                 &["lib", "cir", "sub", "mod", "sp", "spice", "net", "txt"],

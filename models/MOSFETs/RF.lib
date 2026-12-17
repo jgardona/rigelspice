@@ -1,0 +1,33 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/RF.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+**** Copyright Intusoft 1990-1997 ****
+*    All Rights Reserved
+*    RF Device Library Version 3.0
+*    7/29/93
+**********
+*SRC=MRF873;MRF873;BJTs NPN;RF;15W 870MegHz
+*SYM=RFNBJT
+* MOTOROLA MRF873  15W 870MEGHZ
+* ----
+
+.SUBCKT MRF136 1 2 3
+LD 1 9 0.010E-9
+LG 2 7 1.009E-9
+LS 3 8 0.921E-9
+CC 4 3 13.95E-12
+CF 7 9 0.123E-12
+RD 4 9 0.08
+RG 6 7 0.67
+RS 5 8 0.70
+DB 5 4 DDB
+M1 4 6 5 5 N99 W=1.6 L=0.625
+.MODEL N99 NMOS ( KP=0.13E+00  LAMBDA=0.50E-01  PB=0.75  VTO=0.242E+01 PHI=0.65  MJ=0.5  IS=0.375E-15  CGDO=3.12E-12  CGSO=35.64E-12 )
+.MODEL DDB D ( IS=0.250E-15 CJO=106.5E-12 M=0.5 VJ=0.75 TT=10E-9 )
+.ENDS

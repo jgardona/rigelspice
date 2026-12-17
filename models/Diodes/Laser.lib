@@ -1,0 +1,37 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Laser.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PART NUMBER: SL0323V
+*  MANUFACTURER: SONY
+*PO=1.1mW,VRLD=2V.VRPD=15V
+*All Rights Reserved Copyright (C) Bee Technologies Inc. 2005
+* LD - Laser diode cathode
+*  C - Common pin
+*  PD - Photodiode anode
+* ----
+
+.SUBCKT SLD1121VS LD C PD op
+Dld C I dlaser
+Vid I LD
+Eop op 0 TABLE {I(Vid)} (0,0) (37m,0.3m) (40m,0.5m) (47m,5m) (100m,40m)
+Rdummy op 0 1k
+Gopd C PD TABLE {V(op)} (0,0) (30m,1.5m)
+Dpd PD C pdetec
+.model dlaser D IS=5E-37 N=1 RS=2 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=15 IBV=10u
+.ends
+.SUBCKT SLD1132VS LD C PD op
+Dld C I dlaser
+Vid I LD
+Eop op 0 TABLE {4.00E-01*I(Vid)-0.021998825}  (0,0) (100,100)
+Rdummy op 0 1k
+Gopd C PD TABLE {2.50E-02*V(op)-2.35094E-09} (0,0) (100,100)
+Dpd PD C pdetec
+.model dlaser D IS=5E-37 N=1 RS=2 BV=2 IBV=10u
+.model pdetec D CJO=5p BV=15 IBV=10u
+.ends

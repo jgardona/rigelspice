@@ -1,0 +1,4 @@
+# The generated model library (feature 036): plain text with LF line ends, kept out of diffs and
+# of the repository's language statistics.
+models/** text eol=lf
+models/** -diff linguist-vendored

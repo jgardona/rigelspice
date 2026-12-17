@@ -1,0 +1,1124 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/ns_models.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of National Semiconductor Op Amp Models
+*
+* $Revision:   1.2  $
+* $Author:   hirasuna  $
+* $Date:   20 Jul 2001 09:40:58  $
+*
+*****************************************************************************
+*
+*//////////////////////////////////////////////////////////////////////
+* (C) National Semiconductor, Inc.
+* Models developed and under copyright by:
+* National Semiconductor, Inc.
+*
+*/////////////////////////////////////////////////////////////////////
+* Legal Notice: This material is intended for free software support.
+* The file may be copied, and distributed; however, reselling the
+*  material is illegal
+*
+*////////////////////////////////////////////////////////////////////
+* For ordering or technical information on these models, contact:
+* National Semiconductor's Customer Response Center
+*                 7:00 A.M.--7:00 P.M.  U.S. Central Time
+*                                (800) 272-9959
+* For Applications support, contact the Internet address:
+*  amps-apps@galaxy.nsc.com
+*///////////////////////////////////////////////////////////////////
+*
+* NATIONAL SEMICONDUCTOR CORPORATION
+* 2900 Semiconductor Drive
+* Santa Clara, California 95052
+*
+* AMPLIFIER PRODUCTS
+* Applications Engineering
+*
+* SPICE OP-AMP MACROMODELS, Version 4.30
+* 18 APRIL 1996
+************************************************************************
+* Revision History:
+* 4.30    16-APR-96  D. SMITH  	     Models added:LM6172.
+*		                     Models modified for VOS limit:LMC6482A,
+*                                     LMC6484A,LMC6492A,LMC6492B,LMC6494A,
+*			             LMC6494B.
+*                                     Models removed:LMC6482,LMC6484,LMC6492,
+*                                     LMC6494,LF400,LM607,LM627,LM637,LM6685
+* 4.20    06-Nov-95  D. Smith         Models added:LM6310,LM6311,LM6317
+* 4.10    03-Oct-95  D. Stolitzka     No models added
+* 4.00    18-Jul-95  D. Stolitzka     LMC6762A/B, LMC6772A/B
+* 3.30    08-Feb-95  D. Stolitzka     Models added:LM111,LMC7211A/B
+* 3.20    16-Sep-94  D. Stolitzka     Models added:LM6685, begin history
+* 2.61    15-Mar-93  D. Stolitzka/HG  Corrected multipole interaction
+* 3.00    06-Dec-93  D. Stolitzka/HG  Models added:LM4250C,LMC6001/A
+* 2.60     4-Mar-93  D. Stolitzka/HG  Models added:LF441/A, LF442/A, LF444/A,
+*				     LM13600/13700,LMC and LPC,New Header
+* 2.59    15-Feb-93  D. Stolitzka     Corrected RIN for gm=1E12.
+* 2.50    06-Mar-92  D. Hindi         Models added, begin history.
+*************************************************************************
+* For further information on the models or products, contact National
+* Semiconductor's Customer Response Center:
+*                 7:00 A.M.--7:00 P.M.  U.S. Central Time
+*                            (800) 272-9959
+*
+***********************************************************************
+* Below is a table of the devices included in this revision:
+*
+* Sub-circuit name       Filename         Devices modeled
+* ------------------------------------------------------
+* LM111/NS               LM111.MOD             LM111
+* LM118/NS               LM118.MOD             LM118
+* LM124/NS               LM124.MOD             LM124
+* LF155/NS               LF155.MOD             LF155
+* LF156/NS               LF156.MOD             LF156
+* LF157/NS               LF157.MOD             LF157
+* LM158/NS               LM158.MOD             LM158
+* LM218/NS               LM218.MOD             LM218
+* LM224/NS               LM224.MOD             LM224
+* LF255/NS               LF255.MOD             LF255
+* LF256/NS               LF256.MOD             LF256
+* LF257/NS               LF257.MOD             LF257
+* LM258/NS               LM258.MOD             LM258
+* LM318/NS               LM318.MOD             LM318
+* LM324/NS               LM324.MOD             LM324
+* LF351/NS               LF351.MOD             LF351
+* LF353/NS               LF353.MOD             LF353
+* LF355/NS               LF355.MOD             LF355
+* LF356/NS               LF356.MOD             LF356
+* LF357/NS               LF357.MOD             LF357
+* LM358/NS               LM358.MOD             LM358
+* LM359/NS               LM359.MOD             LM359
+* LF411/NS               LF411.MOD             LF411
+* LF412/NS               LF412.MOD             LF412
+* LF441B/NS              LF441B.MOD            LF441
+* LF441A/NS              LF441A.MOD            LF441A
+* LF442B/NS              LF442B.MOD            LF442
+* LF442A/NS              LF442A.MOD            LF442A
+* LF444B/NS              LF444B.MOD            LF444
+* LF444A/NS              LF444A.MOD            LF444A
+* LF451/NS               LF451.MOD             LF451
+* LF453/NS               LF453.MOD             LF453
+* LM6132A/NS             LM6132A.MOD           LM6132A
+* LM6132B/NS             LM6132B.MOD           LM6132B
+* LM6152A/NS             LM6152A.MOD           LM6152A
+* LM6152B/NS             LM6152B.MOD           LM6152B
+* LM7171A/NS             LM7171A.MOD           LM7171A
+* LM7171B/NS             LM7171B.MOD           LM7171B
+* LM7121/NS              LM7121.MOD            LM7121
+* LM6171A/NS             LM6171A.MOD           LM6171A
+* LM6171B/NS             LM6171B.MOD           LM6171B
+* LM6172/NS              LM6172.MOD            LM6172
+* LM6310/NS              LM6310.MOD            LM6310
+* LM6311/NS              LM6311.MOD            LM6311
+* LM6317/NS              LM6317.MOD            LM6317
+* LMC660B/NS             LMC660B.MOD           LMC660
+* LMC660A/NS             LMC660A.MOD           LMC660A
+* LPC660B/NS             LPC660B.MOD           LPC660B
+* LPC660A/NS             LPC660A.MOD           LPC660A
+* LPC661B/NS             LPC661B.MOD           LPC661B
+* LPC661A/NS             LPC661A.MOD           LMC661A
+* LMC662B/NS             LMC662B.MOD           LMC662
+* LMC662A/NS             LMC662A.MOD           LMC662A
+* LPC662B/NS             LPC662B.MOD           LPC662B
+* LPC662A/NS             LPC662A.MOD           LPC662A
+* LM741/NS               LM741.MOD             LM741
+* LM2902/NS              LM2902.MOD            LM2902
+* LM2904/NS              LM2904.MOD            LM2904
+* LM4250/NS              LM4250.MOD            LM4250
+* LMC6001B/NS            LMC6001B.MOD          LMC6001B
+* LMC6001A/NS            LMC6001A.MOD          LMC6001A
+* LMC6022/NS             LMC6022.MOD           LMC6022
+* LMC6024/NS             LMC6024.MOD           LMC6024
+* LMC6032/NS             LMC6032.MOD           LMC6032
+* LMC6034/NS             LMC6034.MOD           LMC6034
+* LMC6041B/NS            LMC6041B.MOD          LMC6041
+* LMC6041A/NS            LMC6041A.MOD          LMC6041A
+* LMC6042B/NS            LMC6042B.MOD          LMC6042
+* LMC6042A/NS            LMC6042A.MOD          LMC6042A
+* LMC6044B/NS            LMC6044B.MOD          LMC6044
+* LMC6044A/NS            LMC6044A.MOD          LMC6044A
+* LMC6061B/NS            LMC6061B.MOD          LMC6061
+* LMC6061A/NS            LMC6061A.MOD          LMC6061A
+* LMC6062B/NS            LMC6062B.MOD          LMC6062
+* LMC6062A/NS            LMC6062A.MOD          LMC6062A
+* LMC6064B/NS            LMC6064B.MOD          LMC6064
+* LMC6064A/NS            LMC6064A.MOD          LMC6064A
+* LMC6081B/NS            LMC6081B.MOD          LMC6081
+* LMC6081A/NS            LMC6081A.MOD          LMC6081A
+* LMC6082B/NS            LMC6082B.MOD          LMC6082
+* LMC6082A/NS            LMC6082A.MOD          LMC6082A
+* LMC6084B/NS            LMC6084B.MOD          LMC6084
+* LMC6084A/NS            LMC6084A.MOD          LMC6084A
+* LMC6462A/NS            LMC6462A.MOD          LMC6462A
+* LMC6462B/NS            LMC6462B.MOD          LMC6462B
+* LMC6464A/NS            LMC6464A.MOD          LMC6464A
+* LMC6464B/NS            LMC6464B.MOD          LMC6464B
+* LMC6482A/NS            LMC6482A.MOD          LMC6482A
+* LMC6484A/NS            LMC6484A.MOD          LMC6484A
+* LMC6492A/NS            LMC6492A.MOD          LMC6492A
+* LMC6492B/NS            LMC6492B.MOD          LMC6492B
+* LMC6494A/NS            LMC6494A.MOD          LMC6494A
+* LMC6494B/NS            LMC6494B.MOD          LMC6494B
+* LMC6572A/NS            LMC6572A.MOD          LMC6572A
+* LMC6572B/NS            LMC6572B.MOD          LMC6572B
+* LMC6574A/NS            LMC6574A.MOD          LMC6574A
+* LMC6574B/NS            LMC6574B.MOD          LMC6574B
+* LMC6582A/NS            LMC6582A.MOD          LMC6582A
+* LMC6582B/NS            LMC6582B.MOD          LMC6582B
+* LMC6584A/NS            LMC6584A.MOD          LMC6584A
+* LMC6584B/NS            LMC6584B.MOD          LMC6584B
+* LMC6681A/NS            LMC6681A.MOD          LMC6681A
+* LMC6681B/NS            LMC6681B.MOD          LMC6681B
+* LMC6682A/NS            LMC6682A.MOD          LMC6682A
+* LMC6682B/NS            LMC6682B.MOD          LMC6682A
+* LMC6684A/NS            LMC6684A.MOD          LMC6684A
+* LMC6684B/NS            LMC6684B.MOD          LMC6684B
+* LMC6762A/NS            LMC6762A.MOD          LMC6762A
+* LMC6762B/NS            LMC6762B.MOD          LMC6762B
+* LMC6772A/NS            LMC6772A.MOD          LMC6772A
+* LMC6772B/NS            LMC6772B.MOD          LMC6772B
+* LMC7101A/NS            LMC7101A.MOD          LMC7101A
+* LMC7101B/NS            LMC7101B.MOD          LMC7101B
+* LMC7111A/NS            LMC7111A.MOD          LMC7111A
+* LMC7111B/NS            LMC7111B.MOD          LMC7111B
+* LMC7211A/NS            LMC7211A.MOD          LMC7211A
+* LMC7211B/NS            LMC7211B.MOD          LMC7211B
+* LMC7221A/NS            LMC7221A.MOD          LMC7221A
+* LMC7221B/NS            LMC7221B.MOD          LMC7221B
+* LM6118/NS              LM6118.MOD            LM6118
+* LM6121/NS              LM6121.MOD            LM6121,LM6221,LM6321
+* LM6142A/NS             LM6142A.MOD           LM6142A
+* LM6142B/NS             LM6142B.MOD           LM6142B
+* LM6161/NS              LM6161.MOD            LM6161
+* LM6162/NS              LM6162.MOD            LM6162
+* LM6164/NS              LM6164.MOD            LM6164
+* LM6165/NS              LM6165.MOD            LM6165
+* LM6181/NS              LM6181.MOD            LM6181
+* LM6218/NS              LM6218.MOD            LM6218
+* LM6261/NS              LM6261.MOD            LM6261
+* LM6262/NS              LM6262.MOD            LM6262
+* LM6264/NS              LM6264.MOD            LM6264
+* LM6265/NS              LM6265.MOD            LM6265
+* LM6361/NS              LM6361.MOD            LM6361
+* LM6362/NS              LM6362.MOD            LM6362
+* LM6364/NS              LM6364.MOD            LM6364
+* LM6365/NS              LM6365.MOD            LM6365
+* LM7131A/NS             LM7131A.MOD           LM7131A
+* LM7131B/NS             LM7131B.MOD           LM7131B
+* LM13600/NS             LM13600.MOD           LM13600
+* LM13700/NS             LM13700.MOD           LM13700
+*
+*
+*
+*
+*
+*
+*
+*
+*
+* The connections shown below apply for all macro-model subcircuits except the
+* LMC668X family, the LM359,LM6310,LM6311, and LM6317.  The LMC668X family of
+* macromodels has one extra pin for the power-down option.  Please refer to
+* the LM359 macromodel for the macromodel pinouts.
+*
+* sub-circuit command
+* |       device name
+* |       |         non-inverting input
+* |       |         |   inverting input
+* |       |         |   |   positive power supply
+* |       |         |   |   |   negative power supply
+* |       |         |   |   |   |   output
+* |       |         |   |   |   |   |
+* |       |         |   |   |   |   |
+* .SUBCKT LXXXX/NS  1   2  99  50  28
+*
+* The models were designed to provide a valuable tool for designers
+* which closely mimic the response of the real device while providing
+* a significant increase in simulation speed over a discrete model.
+* Here is a list of the parameters modeled and not modeled.
+*
+* 		 Modeled
+* -----------------------------------------
+* Non-linear input transfer characteristics
+* Input resistance
+* Input offset voltage
+* Input offset current
+* Input bias current
+* Open loop gain
+* Gain-Bandwidth product
+* Poles and zeros in the frequency response
+* Frequency dependent CMMR
+* Slew rate
+* Maximum output voltage swing
+* Output short circuit current
+* Output impedance
+* Quiescent and dynamic supply current
+*
+*    Not modeled as part of this release
+* ------------------------------------------
+* Asymmetrical slew rates
+* Power supply rejection ratio
+* Noise
+* Temperature effects
+*
+* /// END OF README.TXT FILE ///
+*
+* 18 APRIL 1996
+* National Semiconductor Corporation
+* Amplifier Products SPICE Macromodels
+*
+* What's New in Version 4.30
+*
+* Organization and Useful Information:
+*
+* Revision history appears in the readme file header.
+*
+* All models exist as seperate files with the extention .MOD and may
+* be downloaded seperately. Filename Example: LM6172.MOD
+*
+* IMPORTANT USER INFORMATION!  Please READ the following:
+*
+* SET this option,
+*
+* 	GMIN=1E-16
+*
+* when using models from the NSC CMOS amplifiers.  These devices have
+* input bias currents that are 1000x smaller than the default node leakage
+* resistance (GMIN=1E-12) used in most SPICE simulators.
+*
+*
+* New macromodels of amplifier products:
+* LM6172 Dual High Speed, Low Power, Low Distortion, Voltage Feedback Amplifier
+*
+* Models modified for VOS limit:
+* LMC6482A,LMC6484A,LMC6492A,LMC6492B,LMC6494A,LMC6494B.
+*
+* Models removed:LMC6482,LMC6484,LMC6492,LMC6494,LF400,LM607,LM627,LM637,LM6685.
+*
+*
+* (*1 Represents a model contained in our last library that has new,
+* significant improvements.)
+*
+* // end-of-file:  WHATSNEW.TXT //
+*$
+* ///////////////////////////////////////////////////////////////////
+* User Notes:
+*
+* 1. Input resistance (Rin) for these JFET op amps is 1TOhm.  Rin is
+*    modeled by assuming the option GMIN=1TOhm.  If a different (non-
+*    default) GMIN value is needed, users may recalculate as follows:
+*    Rin=(R1||GMIN+R2||GMIN), where R1=R2,
+*    to maintain a consistent Rin model.
+*
+*//////////////////////////////////////////////////////////
+*LF155 Monolithic JFET-Input OP-AMP MACRO-MODEL
+*//////////////////////////////////////////////////////////
+*
+* connections:    non-inverting input
+*                 |   inverting input
+*                 |   |   positive power supply
+*                 |   |   |   negative power supply
+*                 |   |   |   |   output
+*                 |   |   |   |   |
+*                 |   |   |   |   |
+* ----
+
+.SUBCKT LM6121/NS   2 6 7 8
+CIN 2  0  3.5P
+C1  16 0  381P
+C2  24 27 1.723P
+C3  24 0  .5743P
+C4  28 0  10P
+D1  16 19 DX
+D2  20 31 DX
+D3  16 20 DX
+D4  17 16 DX
+D5  18 16 DX
+D6  32 18 DX
+D7  0  33 DX
+D8  34 0  DX
+D9  8  7  DX
+D10 8  36 DX
+D11 36 7  DX
+D12 7  37 DX
+D13 37 6  DX
+D14 7  6  DX
+E1  25 0  POLY(1) 6 8 .9326 2.25E-3
+E2  12 0  POLY(1) 6 8 3.516E-1 5.39E-2 -1.692E-3 2.065E-5
+E3  21 0  POLY(1) 28 0 9.1839E-1 2.5364E-4 -2.0965E-7 5.7624E-11
+E4  23 0  POLY(2) 24 0 25 0 0 0 0 0 1
+E5  31 0  6       0  1.0
+E6  0  32 0       8  1.0
+F1  20 31 POLY(2) VC VSR 0 1 -472M
+F2  32 18 POLY(2) VC VSR 0 -1 -472M
+F3  0  13 POLY(1) VL 1E-9 0 1
+F4  0  30 POLY(2) VS VR 0 0 0 0 1
+F5  6  0  VSP     1.0
+F6  0  8  VSN     1.0
+F7  35 0  POLY(2) VL VRI 0 1 -1
+F8  8  36 POLY(2) VL VRI -350M -1 1
+F9  37 6  POLY(2) VL VRI -350M 1 -1
+G1  11 0  POLY(3) 10 24 12 0 21 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1
+G2  26 0  POLY(1) 28 0 6.6474E-1 1.1761E-3 -1.2316E-6 4.407E-10
+G3  24 0  16      0  1M
+G4  13 0  POLY(1) 13 0 0 0 1
+G5  15 0  POLY(2) 15 0 13 0 0 0 0 0 1
+G6  0  14 POLY(1) 7 0 2.5E-6 0 1
+G7  14 0  POLY(1) 14 0 0 0 1
+G8  15 0  14      0  -1.0
+G9  28 0  15      0  -1U
+G10 29 0  POLY(1) 6 8 -1.4626E-1 4.2552E-2 4.0888E-5 -6.2241E-6
+H1  27 0  POLY(2) VL VRI 0 -15 15
+IB  2  8  1U
+IQ  6  8  12.65MA
+RIN 10 0  5E6
+R1  11 0  1K
+R2  12 0  1E6
+R3  25 0  1E6
+R4  13 0  1T
+R5  15 0  1T
+R6  21 0  1E6
+R7  6  8  11.2K
+R8  24 0  1K
+R9  23 22 4.7
+R10 27 0  1E6
+R11 14 0  1T
+R13 28 0  1E6
+R14 7  38 1K
+VC  11 16 0V
+VL  22 7  0V
+VOS 2  10 15M
+VR  0  26 0V
+VRI 38 0  0V
+VS  0  29 0V
+VSN 35 34 0V
+VSP 33 35 0V
+VSR 30 0  0V
+V1  31 19 2.135V
+V2  17 32 2.135V
+.MODEL DX D(IS=5E-14 TT=1E-10 CJO=1E-12)
+.ENDS
+.SUBCKT LM8261/NS 3 2 7 4 6
+V5 8 34 0.7E-3
+Q6 5 8 11 Q6M
+R2 12 38 100.0E3
+D1 46 31 D1M
+E1 16 0 17 0 1.0
+V6 31 12 0.75
+V7 34 51 4.0E-3
+R3 2 36 500.0
+R4 51 3 500.0
+M1 20 12 46 46 MWPM
+I1 7 46 100.0E-6
+I2 41 4 50.0E-6
+I3 7 44 50.0E-6
+R5 29 27 500.0
+E2 38 16 43 9 1.0
+RE2 43 0 1.0E12
+V4 7 43 2.0
+R7 7 9 10.0E6
+R20 9 4 10.0E6
+Q7 26 36 37 Q6M
+R14 7 26 300.0
+R15 7 5 300.0
+R6 29 33 500.0
+Q3 23 23 8 QQN
+R18 37 42 500.0
+Q9 42 18 4 QQN
+R19 11 42 500.0
+Q1 13 13 7 QQP
+Q2 21 21 4 QQN
+R16 28 4 300.0
+R17 45 4 300.0
+C4 19 6 8.0E-12
+R8 17 19 220.0
+R10 7 22 12.0
+Q4 36 36 23 QQN
+R11 4 15 12.0
+Q5 8 8 49 QQN
+R12 24 15 100.0
+I5 32 7 4.0E-6
+Q28 14 35 28 QQN
+R13 25 22 100.0
+Q8 49 49 36 QQN
+R9 46 30 1.0
+Q29 17 35 45 Q29M
+Q30 50 20 4 QQN
+Q31 20 20 4 QQN
+Q32 6 50 15 Q32M
+Q33 50 24 4 QQN
+I6 4 35 4.0E-6
+Q34 44 44 21 QQN
+I7 39 7 2.0E-6
+V10 7 40 1.4
+Q35 7 44 50 QQN
+Q36 6 30 22 Q36M
+Q37 12 25 7 QQP
+Q38 41 41 13 QQP
+Q40 50 41 46 QQP
+Q41 14 32 26 QQP
+Q42 17 32 5 Q42M
+Q43 29 39 7 QQP
+Q44 45 34 27 Q44M
+Q45 28 36 33 Q45M
+Q46 18 40 29 QQP
+Q47 18 18 4 QQN
+.MODEL QQN NPN
+.MODEL QQP PNP
+.MODEL Q44M PNP BF=85.0
+.MODEL Q45M PNP BF=85.0
+.MODEL Q6M NPN BF=200.0
+.MODEL Q29M NPN VAF=150.0
+.MODEL Q42M PNP VAF=150.0
+.MODEL Q32M NPN BF=600.0 VAF=125.0
+.MODEL Q36M PNP BF=165.0 VAF=100.0
+.MODEL MWPM PMOS KP=1.0E-3 VTO=-0.6
+.MODEL D1M D IS=7.0E-14 M=0.45 N=2 TT=6.0E-9
+.ENDS
+.SUBCKT LM8272/NS 3 2 7 4 6
+RIQ 4 7 140E3
+CBA 14 17 0.01E-12
+V5 8 34 0.7E-3
+Q6 5 8 11 Q6M
+R2 12 38 100.0E3
+D1 46 31 D1M
+E1 16 0 17 0 1.0
+V6 31 12 0.75
+V7 34 51 1.2E-3
+R3 2 36 500.0
+R4 51 3 500.0
+M1 20 12 46 46 MWPM
+I1 7 46 100.0E-6
+I2 41 4 50.0E-6
+I3 7 44 50.0E-6
+R5 29 27 500.0
+E2 38 16 43 9 1.0
+RE2 43 0 1.0E12
+V4 7 43 2.0
+R7 7 9 10.0E6
+R20 9 4 10.0E6
+Q7 26 36 37 Q6M
+R14 7 26 300.0
+R15 7 5 300.0
+R6 29 33 500.0
+Q3 23 23 8 QQN
+R18 37 42 500.0
+Q9 42 18 4 QQN
+R19 11 42 500.0
+Q1 13 13 7 QQP
+Q2 21 21 4 QQN
+R16 28 4 300.0
+R17 45 4 300.0
+C4 19 6 8.0E-12
+R8 17 19 330.0
+R10 7 22 6.7
+Q4 36 36 23 QQN
+R11 4 15 5.8
+Q5 8 8 49 QQN
+R12 24 15 100.0
+I5 32 7 4.0E-6
+Q28 14 35 28 QQN
+R13 25 22 100.0
+Q8 49 49 36 QQN
+R9 46 30 1.0
+Q29 17 35 45 Q29M
+Q30 50 20 4 QQN
+Q31 20 20 4 QQN
+Q32 6 50 15 Q32M
+Q33 50 24 4 QQN
+I6 4 35 4.0E-6
+Q34 44 44 21 QQN
+I7 39 7 2.0E-6
+V10 7 40 1.4
+Q35 7 44 50 QQN
+Q36 6 30 22 Q36M
+Q37 12 25 7 QQP
+Q38 41 41 13 QQP
+Q40 50 41 46 QQP
+Q41 14 32 26 QQP
+Q42 17 32 5 Q42M
+Q43 29 39 7 QQP
+Q44 45 34 27 Q44M
+Q45 28 36 33 Q45M
+Q46 18 40 29 QQP
+Q47 18 18 4 QQN
+.MODEL QQN NPN
+.MODEL QQP PNP
+.MODEL Q44M PNP BF=85.0
+.MODEL Q45M PNP BF=85.0
+.MODEL Q6M NPN BF=200.0
+.MODEL Q29M NPN VAF=150.0
+.MODEL Q42M PNP VAF=150.0
+.MODEL Q32M NPN BF=1000.0 VAF=125.0
+.MODEL Q36M PNP BF=165.0 VAF=100.0 RC=10
+.MODEL MWPM PMOS KP=1.0E-3 VTO=-0.6
+.MODEL D1M D IS=7.0E-14 M=0.45 N=2 TT=6.0E-9
+.ENDS
+.SUBCKT lmc8101/NS 3 2 6 4 5
+EOX 120 10 31 32 2.0
+RCX 120 121 1K
+RDX 121 10 1K
+RBX 120 122 1K
+GOS 10 57 122 121 1.0
+RVOS 31 32 1K
+RINB 2 18 1000
+RINA 3 19 1000
+DIN1 5 18 DMOD2
+DIN2 18 4 DMOD2
+DIN3 5 19 DMOD2
+DIN4 19 4 DMOD2
+EXX 10 5 17 5 1.0
+EEE 10 50 17 5 1.0
+ECC 40 10 4 17 1.0
+RAA 4 17 100MEG
+RBB 17 5 100MEG
+ISET 10 24 1e-3
+DA1 24 23 DMOD1
+RBAL 23 22 1000
+ESUPP 22 21 4 5 1.0
+VOFF 21 10 -1.25
+DA2 24 25 DMOD1
+VSENS1 25 26 DC 0
+RSET 26 10 1K
+CSET 26 10 1e-10
+FSET 10 31 VSENS1 1.0
+R001 34 10 1K
+FTEMP 10 27 VSENS1 1.0
+DTA 27 10 DMOD2
+DTB 28 29 DMOD2
+VTEMP 29 10 DC 0
+ECMR 38 10 11 10 1.0
+VCMX 38 39 DC 0
+RCM2 41 10 1MEG
+EPSR 42 10 4 10 1.0
+CDC1 43 42 10U
+VPSX 43 44 DC 0
+RPSR2 45 10 1MEG
+FCXX 57 10 VCXX 100
+DCX1 98 97 DMOD1
+DCX2 95 94 DMOD1
+RCX1 99 98 100
+RCX2 94 99 100
+VCXX 99 96 DC 0
+ECMX 96 10 11 10 1.0
+DLIM1 52 57 DMOD1
+DLIM2 57 51 DMOD1
+ELIMP 51 10 26 10 99.3
+GDM 10 57 3 2 1
+C1 58 59 1e-10
+DCLMP2 59 40 DMOD1
+DCLMP1 50 59 DMOD1
+RO2 59 10 1K
+GO3 10 71 59 10 1
+RO3 71 10 1
+DDN1 73 74 DMOD1
+DDN2 73 710 DMOD1
+DDP1 75 72 DMOD1
+DDP2 71 720 DMOD1
+RDN2 710 71 100
+RDP 720 72 100
+VOOP 40 76 DC 0
+VOON 77 50 DC 0
+QNO 76 73 78 NPN1
+QNP 77 72 79 PNP1
+RNO 78 81 1
+RPO 79 81 1
+VOX 86 6 DC 0
+RNT 76 81 100MEG
+RPT 81 77 1MEG
+FX 10 93 VOX 1.0
+DFX1 93 91 DMOD1
+VFX1 91 10 DC 0
+DFX2 92 93 DMOD1
+VFX2 10 92 DC 0
+FPX 4 10 VFX1 1.0
+FNX 10 5 VFX2 1.0
+RAX 122 10 MRAX 1.000400e+03
+.MODEL MRAX RES (TC1=8e-06)
+FIN1 18 5 VTEMP 0.75
+FIN2 19 5 VTEMP 1.25
+CIN1 2 10 1e-11
+CIN2 3 10 1e-11
+RD1 18 11 5e+08
+RD2 19 11 5e+08
+RCM 11 10 9.75e+09
+FCMR 10 57 VCMX 31.6228
+FPSR 10 57 VPSX 158.866
+RSLOPE 4 5 18000
+GPWR 4 5 26 10 0.00055
+ETEMP 27 28 32 33 0.535282
+RIB 32 33 MRIB 1K
+.MODEL MRIB RES (TC1=0.00211754)
+RISC 33 34 MRISC 1K
+.MODEL MRISC RES (TC1=-0.001)
+RCM1 39 41 316.228
+CCM 41 10 3.1831e-10
+RPSR1 44 45 794.328
+CPSR 45 10 3.97887e-10
+ELIMN 10 52 26 10 99.3
+RDM 57 10 962.625
+C2 57 10 8.993e-11
+ECMP 40 97 26 10 0.2
+ECMN 95 50 26 10 0.2
+G2 58 10 57 10 1.2e-06
+R2 58 10 865.689
+GO2 59 10 58 10 120
+EPOS 40 74 26 10 0
+ENEG 75 50 26 10 0
+GSOURCE 74 73 33 34 0.0005
+GSINK 72 75 33 34 0.0009
+ROO 81 86 11.5
+.MODEL DMOD1 D
+.MODEL DMOD2 D  (IS=1e-17)
+.MODEL NPN1 NPN (BF=100 IS=1e-12)
+.MODEL PNP1 PNP (BF=100 IS=1e-12)
+.ENDS
+.SUBCKT LMH6642/NS 2 3 7 4 6
+E1 39 0 14 0 16
+C8 45 0 1E-12
+C9 2 0 1E-12
+RC1 42 0 1E12
+I1 7 46 175E-6
+I2 5 4 50E-6
+D2 18 0 DVM
+I3 7 12 50E-6
+C1 13 92 8E-12
+D7 23 0 DVM
+R1 14 13 100
+I4 0 18 1.068E-4
+R2 7 15 1
+R3 4 16 1
+R4 17 98 100
+R5 19 97 100
+R6 46 8 1
+R7 7 21 500
+R8 7 22 500
+R9 24 4 500
+R10 25 4 500
+I8 0 23 1.068E-4
+I5 26 7 20E-6
+I6 4 27 20E-6
+I7 28 29 13E-6
+CC2 14 30 0.0085E-12
+E3 3 45 23 18 7.8
+D8 37 0 DIM
+Q1 30 27 24 Q2M
+Q2 14 27 25 Q2M
+Q3 34 9 4 Q1M
+Q4 9 9 4 Q1M
+Q5 92 34 16 Q5M
+Q8 34 17 4 Q1M
+D9 40 0 DIM
+I9 0 37 1.068E-4
+Q26 12 12 31 Q1M
+Q27 7 12 34 Q1M
+Q28 92 8 15 Q28M
+Q29 20 19 7 Q29M
+Q30 5 5 32 Q29M
+Q31 34 5 46 Q29M
+Q32 30 26 21 Q33M
+Q33 14 26 22 Q33M
+Q34 33 28 29 Q29M
+Q35 25 35 36 Q35M
+Q36 24 2 38 Q35M
+R11 33 36 135
+R12 33 38 135
+Q37 32 32 7 Q29M
+Q38 31 31 4 Q1M
+R13 20 41 100E3
+M1 9 20 46 46 WPM
+I10 0 40 1.068E-4
+E2 41 39 42 43 1
+V3 7 42 2
+R14 7 43 10E6
+R15 43 4 10E6
+D1 46 44 D1M
+V4 44 20 0.75
+V6 35 45 1E-3
+IQA 7 4 -1.00E-3
+G3 2 45 40 37 2.3E-4
+D3 35 7 D3M
+D4 2 7 D3M
+D5 4 35 D3M
+D6 4 2 D3M
+V7 7 29 0.2
+G1 0 48 7 0 1
+R17 49 48 1
+L2 0 49 10E-6
+R20 0 49 10
+G2 22 21 48 0 7.8E-7
+G9 0 57 4 0 1
+R21 74 57 1
+L5 0 74 12E-6
+R22 0 74 120
+G10 21 22 57 0 -7.8E-7
+R34 81 82 1
+L6 82 0 20E-6
+R35 82 0 100
+G11 21 22 81 0 2.6E-8
+G12 0 81 33 0 1
+R48 92 6 3
+E5 97 7 7 15 -6.7
+E6 98 4 16 4 4.85
+.MODEL Q1M NPN
+.MODEL Q2M NPN (VAF=150)
+.MODEL Q5M NPN (BF=1000 VAF=125)
+.MODEL Q28M PNP (BF=165 VAF=100)
+.MODEL Q29M PNP
+.MODEL Q33M PNP (VAF=150)
+.MODEL Q35M PNP (BF=406 KF=3E-17)
+.MODEL WPM PMOS (KP=1E-3 VTO=-0.6)
+.MODEL DVM D (IS=1E-16 KF=2.7E-15)
+.MODEL DIM D (IS=1E-16 KF=4.5E-15)
+.MODEL D1M D (IS=7E-14 M=0.45 N=2 TT=6E-09)
+.MODEL D3M D (IS=3E-14)
+.ENDS
+.SUBCKT LMV711/NS 8 42 1 24 25 30
+C5 0 29 10.0E-12
+E4 21 15 8 15 0.5
+R1 1 11 4.8E3
+C6 42 0 10.0E-12
+R2 1 12 4.8E3
+R3 9 24 4.8E3
+R4 10 24 4.8E3
+G1 15 16 11 12 145.0E-6
+G2 15 16 9 10 145.0E-6
+R5 1 17 10.0E6
+R6 17 24 10.0E6
+E1 15 0 17 0 1.0
+R7 16 15 50.7E6
+V3 1 20 1.37
+V4 18 24 1.37
+I2 22 23 10.0E-6
+I3 26 13 10.0E-6
+C1 16 25 2.5E-12
+E2 31 24 16 15 1.0
+E3 1 47 15 16 1.0
+R11 36 24 15.5
+R12 1 35 20.0
+R13 32 35 1.0E3
+E5 28 21 42 15 0.5
+R9 28 27 1.0E6
+C2 28 27 0.75E-12
+R10 27 15 10.0E3
+E6 8 29 27 15 1.0E-3
+C7 29 42 4.0E-12
+C8 11 12 1.5E-12
+R14 33 36 1.0E3
+C9 9 10 1.5E-12
+D9 13 26 D1M
+E7 23 36 48 22 100.0
+VIQ 69 0 8.0
+G6 1 24 68 24 100.0E-6
+RIQ 68 69 100.0E6
+R16 22 36 1.0E3
+E8 26 35 19 13 100.0
+R17 35 13 1.0E3
+R22 30 40 400.0
+G3 1 3 6 24 1.0E-6
+V8 43 24 21.65
+R15 43 6 1.0E6
+C3 40 24 10.0E-12
+R18 47 19 1.0E3
+R19 31 48 1.0E3
+G4 38 13 4 24 1.0E-6
+V14 50 24 132.0
+R20 50 4 1.0E6
+G5 22 37 51 24 1.0E-6
+V15 54 24 132.0
+R21 54 51 1.0E6
+V16 41 24 1.3
+V17 1 7 1.37
+V18 14 42 300.0E-6
+V19 42 44 200.0E-6
+D1 16 20 D1M
+D2 18 16 D1M
+D3 2 1 D1M
+D4 8 1 D1M
+D5 24 8 D1M
+D6 24 44 D1M
+D7 14 1 D1M
+D8 23 22 D1M
+Q1 16 32 1 NBJT
+Q2 16 33 24 PBJT
+MIQ 68 39 24 24 M10M L=6U W=6U
+M1 34 53 1 1 M1M L=6U W=100U
+M5 11 29 5 24 M2M L=6U W=25U
+M6 12 14 5 24 M2M L=6U W=25U
+M7 9 29 2 2 M1M L=6U W=25U
+M8 10 42 2 2 M1M L=6U W=25U
+M9 25 38 35 35 M9M L=1.5U W=500U
+M10 25 37 36 36 NOX L=1.5U W=500U
+M13 37 37 22 22 NOX L=1.5U W=500U
+M14 38 38 13 13 M9M L=1.5U W=500U
+M15 37 39 24 24 M3M L=6U W=6U
+M16 38 40 1 1 M4M L=6U W=6U
+M17 39 40 1 1 M4M L=6U W=0.6U
+M18 39 40 24 24 M3M L=6U W=0.6U
+M19 6 39 24 24 M3M L=6U W=6U
+M20 25 39 24 24 M7M L=1.5U W=500U
+M21 19 40 1 1 M4M L=6U W=6U
+M22 48 39 24 24 M3M L=6U W=6U
+M23 4 39 24 24 M3M L=6U W=6U
+M24 51 39 24 24 M3M L=6U W=6U
+M25 2 7 34 1 M1M L=6U W=100U
+M26 3 3 24 24 M2M L=6U W=100U
+M27 53 41 5 5 M2M L=6U W=100U
+M28 5 3 24 24 M2M L=6U W=100U
+M30 53 53 1 1 M1M L=6U W=100U
+.MODEL D1M D CJO=0.1E-12
+.MODEL NBJT PNP
+.MODEL PBJT NPN
+.MODEL M9M PMOS CBD=0.2E-12 CBS=0.2E-12 CGBO=50E-9 CGDO=50E-12 CGSO=50E-12 KP=200U LAMBDA=0.07 RD=1.0 RS=1.0 VTO=-0.75
+.MODEL NOX NMOS CBD=0.2E-12 CBS=0.2E-12 CGBO=50E-9 CGDO=50e-12 CGSO=50e-12 KP=200u LAMBDA=0.07 RD=1.0 RS=1.0 VTO=0.75
+.MODEL M1M PMOS KP=200U RD=1.0 RS=1.0 VTO=-0.75
+.MODEL M2M NMOS KP=200U RD=1.0 RS=1.0 VTO=0.75
+.MODEL M3M NMOS CBD=0.2E-12 CBS=0.2E-12 CGBO=10E-9 CGDO=5E-9 CGSO=5E-9 KP=200U RD=1.0 RS=1.0 VTO=0.75
+.MODEL M4M PMOS CBD=0.2E-12 CBS=0.2E-12 CGBO=10E-9 CGDO=5E-9 CGSO=5E-9 KP=200U RD=1.0 RS=1.0 VTO=-0.75
+.MODEL M10M NMOS CBD=0.2E-12 CBS=0.2E-12 CGBO=10E-9 CGDO=5E-9 CGSO=5E-9 KP=200U IS=1E-16 RS=1.0 VTO=0.75
+.MODEL M7M NMOS CBD=0.2E-12 CBS=0.2E-12 CGBO=50E-9 CGDO=50E-12 CGSO=50E-12 KP=200U RD=1.0 RS=1.0 VTO=1.75
+.ENDS
+.SUBCKT lmv721/NS 3 2 6 4 5
+EOX 120 10 31 32 2.0
+RCX 120 121 1K
+RDX 121 10 1K
+RBX 120 122 1K
+GOS 10 57 122 121 1.0
+RVOS 31 32 1K
+RINB 2 18 1000
+RINA 3 19 1000
+DIN1 5 18 DMOD2
+DIN2 18 4 DMOD2
+DIN3 5 19 DMOD2
+DIN4 19 4 DMOD2
+EXX 10 5 17 5 1.0
+EEE 10 50 17 5 1.0
+ECC 40 10 4 17 1.0
+RAA 4 17 100MEG
+RBB 17 5 100MEG
+ISET 10 24 1e-3
+DA1 24 23 DMOD1
+RBAL 23 22 1000
+ESUPP 22 21 4 5 1.0
+VOFF 21 10 -0.75
+DA2 24 25 DMOD1
+VSENS1 25 26 DC 0
+RSET 26 10 1K
+CSET 26 10 1e-10
+FSET 10 31 VSENS1 1.0
+R001 34 10 1K
+FTEMP 10 27 VSENS1 1.0
+DTA 27 10 DMOD2
+DTB 28 29 DMOD2
+VTEMP 29 10 DC 0
+ECMR 38 10 11 10 1.0
+VCMX 38 39 DC 0
+RCM2 41 10 1MEG
+EPSR 42 10 4 10 1.0
+CDC1 43 42 10U
+VPSX 43 44 DC 0
+RPSR2 45 10 1MEG
+FCXX 57 10 VCXX 100
+DCX1 98 97 DMOD1
+DCX2 95 94 DMOD1
+RCX1 99 98 100
+RCX2 94 99 100
+VCXX 99 96 DC 0
+ECMX 96 10 11 10 1.0
+DLIM1 52 57 DMOD1
+DLIM2 57 51 DMOD1
+ELIMP 51 10 26 10 99.3
+GDM 10 57 3 2 1
+C1 58 59 1e-10
+DCLMP2 59 40 DMOD1
+DCLMP1 50 59 DMOD1
+RO2 59 10 1K
+GO3 10 71 59 10 1
+RO3 71 10 1
+DDN1 73 74 DMOD1
+DDN2 73 710 DMOD1
+DDP1 75 72 DMOD1
+DDP2 71 720 DMOD1
+RDN2 710 71 100
+RDP 720 72 100
+VOOP 40 76 DC 0
+VOON 77 50 DC 0
+QNO 76 73 78 NPN1
+QNP 77 72 79 PNP1
+RNO 78 81 1
+RPO 79 81 1
+VOX 86 6 DC 0
+RNT 76 81 100MEG
+RPT 81 77 1MEG
+FX 10 93 VOX 1.0
+DFX1 93 91 DMOD1
+VFX1 91 10 DC 0
+DFX2 92 93 DMOD1
+VFX2 10 92 DC 0
+FPX 4 10 VFX1 1.0
+FNX 10 5 VFX2 1.0
+RAX 122 10 MRAX 1.000020e+03
+.MODEL MRAX RES (TC1=1.2e-06)
+FIN1 18 5 VTEMP 0.951923
+FIN2 19 5 VTEMP 1.04808
+CIN1 2 10 1e-12
+CIN2 3 10 1e-12
+RD1 18 11 5e+07
+RD2 19 11 5e+07
+RCM 11 10 9.75e+08
+FCMR 10 57 VCMX 0.316228
+FPSR 10 57 VPSX 200
+RSLOPE 4 5 40000
+GPWR 4 5 26 10 0.000905
+ETEMP 27 28 32 33 0.213222
+RIB 32 33 MRIB 1K
+.MODEL MRIB RES (TC1=0.0033557)
+RISC 33 34 MRISC 1K
+.MODEL MRISC RES (TC1=0)
+RCM1 39 41 3.16228
+CCM 41 10 3.1831e-09
+RPSR1 44 45 316.228
+CPSR 45 10 5.30516e-11
+ELIMN 10 52 26 10 99.3
+RDM 57 10 1261.59
+C2 57 10 4.31473e-12
+ECMP 40 97 26 10 0.2
+ECMN 95 50 26 10 0.2
+G2 58 10 57 10 5.3e-06
+R2 58 10 149.557
+GO2 59 10 58 10 80
+EPOS 40 74 26 10 -0.1
+ENEG 75 50 26 10 -0.15
+GSOURCE 74 73 33 34 0.00053
+GSINK 72 75 33 34 0.00024
+ROO 81 86 2.5
+.MODEL DMOD1 D
+.MODEL DMOD2 D  (IS=1e-17)
+.MODEL NPN1 NPN (BF=100 IS=1e-15)
+.MODEL PNP1 PNP (BF=100 IS=1e-15)
+.ENDS
+.SUBCKT lmv921/NS 3 2 6 4 5
+EOX 120 10 31 32 2.0
+RCX 120 121 1K
+RDX 121 10 1K
+RBX 120 122 1K
+GOS 10 57 122 121 1.0
+RVOS 31 32 1K
+RINB 2 18 1000
+RINA 3 19 1000
+DIN1 5 18 DMOD2
+DIN2 18 4 DMOD2
+DIN3 5 19 DMOD2
+DIN4 19 4 DMOD2
+EXX 10 5 17 5 1.0
+EEE 10 50 17 5 1.0
+ECC 40 10 4 17 1.0
+RAA 4 17 100MEG
+RBB 17 5 100MEG
+ISET 10 24 1e-3
+DA1 24 23 DMOD1
+RBAL 23 22 1000
+ESUPP 22 21 4 5 1.0
+VOFF 21 10 -0.7
+DA2 24 25 DMOD1
+VSENS1 25 26 DC 0
+RSET 26 10 1K
+CSET 26 10 1e-10
+FSET 10 31 VSENS1 1.0
+R001 34 10 1K
+FTEMP 10 27 VSENS1 1.0
+DTA 27 10 DMOD2
+DTB 28 29 DMOD2
+VTEMP 29 10 DC 0
+ECMR 38 10 11 10 1.0
+VCMX 38 39 DC 0
+RCM2 41 10 1MEG
+EPSR 42 10 4 10 1.0
+CDC1 43 42 10U
+VPSX 43 44 DC 0
+RPSR2 45 10 1MEG
+FCXX 57 10 VCXX 100
+DCX1 98 97 DMOD1
+DCX2 95 94 DMOD1
+RCX1 99 98 100
+RCX2 94 99 100
+VCXX 99 96 DC 0
+ECMX 96 10 11 10 1.0
+DLIM1 52 57 DMOD1
+DLIM2 57 51 DMOD1
+ELIMP 51 10 26 10 99.3
+GDM 10 57 3 2 1
+C1 58 59 1e-10
+DCLMP2 59 40 DMOD1
+DCLMP1 50 59 DMOD1
+RO2 59 10 1K
+GO3 10 71 59 10 1
+RO3 71 10 1
+DDN1 73 74 DMOD1
+DDN2 73 710 DMOD1
+DDP1 75 72 DMOD1
+DDP2 71 720 DMOD1
+RDN2 710 71 100
+RDP 720 72 100
+VOOP 40 76 DC 0
+VOON 77 50 DC 0
+QNO 76 73 78 NPN1
+QNP 77 72 79 PNP1
+RNO 78 81 1
+RPO 79 81 1
+VOX 86 6 DC 0
+RNT 76 81 100MEG
+RPT 81 77 1MEG
+FX 10 93 VOX 1.0
+DFX1 93 91 DMOD1
+VFX1 91 10 DC 0
+DFX2 92 93 DMOD1
+VFX2 10 92 DC 0
+FPX 4 10 VFX1 1.0
+FNX 10 5 VFX2 1.0
+RAX 122 10 MRAX 9.970000e+02
+.MODEL MRAX RES (TC1=2e-06)
+FIN1 18 5 VTEMP 0.909091
+FIN2 19 5 VTEMP 1.09091
+CIN1 2 10 1e-12
+CIN2 3 10 1e-12
+RD1 18 11 5e+07
+RD2 19 11 5e+07
+RCM 11 10 9.75e+08
+FCMR 10 57 VCMX 56.2341
+FPSR 10 57 VPSX 200
+RSLOPE 4 5 400000
+GPWR 4 5 26 10 0.00014
+ETEMP 27 28 32 33 0.294917
+RIB 32 33 MRIB 1K
+.MODEL MRIB RES (TC1=0.0033557)
+RISC 33 34 MRISC 1K
+.MODEL MRISC RES (TC1=0)
+RCM1 39 41 562.341
+CCM 41 10 7.95775e-11
+RPSR1 44 45 1000
+CPSR 45 10 7.95775e-10
+ELIMN 10 52 26 10 99.3
+RDM 57 10 1444.32
+C2 57 10 4.65699e-11
+ECMP 40 97 26 10 0.1
+ECMN 95 50 26 10 0.2
+G2 58 10 57 10 4.8e-07
+R2 58 10 1442.43
+GO2 59 10 58 10 100
+EPOS 40 74 26 10 0
+ENEG 75 50 26 10 0
+GSOURCE 74 73 POLY(2) 33 34 4 5 0 0 0 0 2e-4
+GSINK 72 75 POLY(2) 33 34 4 5 0 0 0 0 1.5e-4
+ROO 81 86 2.5
+.MODEL DMOD1 D
+.MODEL DMOD2 D  (IS=1e-17)
+.MODEL NPN1 NPN (BF=100 IS=1e-14)
+.MODEL PNP1 PNP (BF=100 IS=1e-14)
+.ENDS

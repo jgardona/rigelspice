@@ -1,0 +1,14 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Cvar.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*
+* ----
+
+.SUBCKT Cvar 1 2  PARAMS: Ct=100p SET=0.5
+Cv 1 2 {Ct*SET}
+.ENDS

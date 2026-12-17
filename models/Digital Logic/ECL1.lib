@@ -1,0 +1,126 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ECL1.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*   H124,125,350-352 Translator I/O Modelelling Kit - Netlist  *
+*   Schematics                                                 *
+*                                                              *
+*     The purpose of this document is to provide the netlists  *
+* for the various schematics of the H124,125,350-352 Translator*
+* I/O Modelling Kit Application Note.  This information will   *
+* save design engineers who have no schematic capture tools    *
+* at their disposal the task of producing the SPICE netlists   *
+* for the schematics. To use these netlists it will require    *
+* a copy of the H124,125,350-352 I/o Spice Modelling Kit       *
+* application note.This note is needed to identify appropriate *
+* input and output models for a specific device as well as the *
+* appropriate package model and ESD structure.  In addition a  *
+* copy of this note will help visualize the netlists and ease  *
+* the building of the simulation circuits.                     *
+**************
+*                   Netlist Organization                       *
+*                                                              *
+*     The netlists are organized as a group of subcircuits so  *
+* that the user can simply build a simulation netlist by       *
+* calling the appropriate subcircuit models.  In this way any  *
+* problems associated with commonality in node numbering       *
+* or component naming due to the use of multiple copies of a   *
+* schematic will be eliminated.                                *
+*     There are a group of GLOBAL nodes for the schematics,    *
+* they are as follows:                                         *
+*                                                              *
+*                EVCC = Node (110)                             *
+*                VEE = Node (200)                              *
+*                VBB = Node (300)                              *
+*                VBB' = Node (310)                             *
+*                VBB''= Node (320)                             *
+*                VCS = Node (400)                              *
+*                TVCCI = Node (100)                            *
+*                TVCCO = Node (500)                            *
+*                EVCCO = Node (510)                            *
+*                GNDI = Node (710)                             *
+*                GNDO = Node (700)                             *
+*                                                              *
+* A detailed discussion on these nodes can be found in the     *
+* application note.                                            *
+**************
+*     All of the subcircuits are labeled as to what they rep-  *
+* represent (ie. H124 I/O gate) and are cross referenced       *
+* to the figure numbers in the application note.  In           *
+* addition all of the subcircuits list the node numbers for    *
+* the specified inputs and outputs for the cell.  This will    *
+* ease the task of interconnecting the simulation netlist.     *
+* The component labels used in the netlists are identical to   *
+* those on the schematics in the application note.  With the   *
+* simplicity of the models this should allow the user to trace *
+* the netlists back to the schematics.                         *
+*   The user may notice that there are four terminals on       *
+* the transistor models.  The fourth terminal represents the   *
+* the connection to the substrate and is always biased to the  *
+* most negative voltage in the schematic.                      *
+*                                                              *
+**********
+*                                                              *
+*                     Subcircuit Netlists                      *
+*                                                              *
+*                                                              *
+*                                                              *
+*               H124 I/O Gate  (Figure 1)                      *
+*                                                              *
+*IN =Node(901) OUT =Node(911) INB =Node(902) OUTB =Node(912)   *
+*                                                              *
+**********
+*SRC=H124IO;H124IO;ECL;MECL10KH;Translator I/O
+*SYM=H124IO
+* ----
+
+.MODEL TPNP2 PNP IS=7.69E-17 BF=5 BR=1 RB=164 RC=56 CJE=.086E-12 CJC=1.4E-12
+.SUBCKT TTLIN 100 710 898 911 912
+Q1 710 901 911 TPNP2
+Q2 1 1 2 0 T2X8A
+Q3 2 2 710 0 T2X8A
+R1_R1A 100 3 2000 RMOD
+.MODEL RMOD R TC1= 431.6U TC2= 8.97U
+R1_R1B 3 911 2000 RMOD
+DR1_D1 3 100 RES_DIODE
+R2_R1A 100 4 2000 RMOD
+R2_R2B 4 912 2000 RMOD
+DR2_D1 4 100 RES_DIODE
+XDS1 911 912 FPS102
+XDS2 912 1 FPS102
+XESD 901 710 FPS009EX
+XPKG 898 901 PKG28
+.ENDS
+.SUBCKT FPS102 1 2
+D1 0 3 DSUBS102
+DS1 1 3 WS102
+REXT 3 2 39.1 RMOD
+.MODEL RMOD R TC1= .445M TC2= 2.78U
+.ENDS
+.SUBCKT PKG28 84  81
+CPKG 82 0 1.5PF
+RPKG1 84 82 750
+RPKG2 82 83 750
+RPKG3 83 81 .2
+LPKG1 84 82 3.5NH
+LPKG2 82 83 3.5NH
+.ENDS
+.MODEL T2X8A NPN IS=25.32E-18  BF=113    BR=1.383  RE=1.50     IKF=.0273  VAF=46 ISE=478E-18   RB=222    RBM=111   IRB=1.7E-3  IKR=.3655  VAR=3.581 ISC=80E-18    EG=1.11   RC=22.67  NC=1.045    NR=.9972 CJE=79.6E-15  VJE=1.037 MJE=.572  NF=1.000    XTI=4.7 CJC=88.7E-15  VJC=.75   MJC=.266  NE=2.000    XTB=1.15 CJS=130.9E-15 VJS=.5815 MJS=.5273 TR=8.515E-9 PTF=50 TF=34.62E-12  XTF=2.599 VTF=1.578 ITF=.016    XCJC=.085  FC=.8
+.SUBCKT FPS009EX 1 2
+Q1 3 2 2 0 PN009E
+R1 1 3 4.97 RMOD
+.MODEL RMOD R TC1= .445M TC2= 2.78U
+D1 0 3 DSUB009E
+DS1 2 3 GR009E
+.ENDS
+.MODEL DSUB009E D   (CJO=106FF VJ=.51 M=.24)
+.MODEL PN009E NPN   (IS=3.92E-16 BF=113 NF=1.008 VAF=30 IKF=10A ISE=0 NE=1 BR=5 NR=1 XCJC=.1 VAR=100 IKR=.3MA ISC=4.25E-15 NC=1 RB=185 RBM=39 RE=0 RC=3.9 CJE=1.37PF VJE=.9 MJE=.4 CJC=609FF VJC=.53 MJC=.37 TF=40P XTF=0 VTF=100 ITF=1.64MA PTF=0 TR=200P XTB=1.51 EG=1.115 XTI=5 FC=0.5 )
+.MODEL GR009E D     (IS=5.4E-13 RS=9.57 N=1.044 TT=10PS CJO=683FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL WS102 D    (IS=4.64E-13 RS=46 N=1.044 TT=10PS CJO=62.2FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS102 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=85FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.MODEL RES_DIODE D (IS=1E-16 TT=1NS VJ=.759V M=.333 CJO=50FF )

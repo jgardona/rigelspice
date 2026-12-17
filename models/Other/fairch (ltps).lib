@@ -1,0 +1,3651 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/fairch.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*BSS138 ELECTRICAL MODEL (SOT-23 Single N-Ch DMOS)
+*-----------------------
+* ----
+
+.SUBCKT  BSS138_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.3*{-0.002*TEMP+1.05}}  KP={-0.0014*TEMP+0.685} THETA=0.086  VMAX=2.2E5  LEVEL=3)
+Cgs     1    3    40p
+Rd     20    4    0.2 TC=0.0065
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={50*{0.00084*TEMP+0.979}}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    0.3 TC=0.0065
+Rs      3    5    10m
+Ls      5    30   .5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    68p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.3   CJO=68p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS BSS138_FC
+.SUBCKT FDP5680_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.296E-3*{TEMP-27}+1.625}} KP={-.306*{TEMP-27}+90.3} THETA=0.066667 VMAX=1E5 LEVEL=3)
+Cgs 1 3 1806p
+Rd 20 4  3.5E-3 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+.027*{TEMP-27}} M=5.18E-1 VJ=9.52E-1 CJO=734p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.07E-11 N=1.16098 RS=0.000223 TT=100n)
+Ra 4 2 3.5E-3 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1092p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.41E-1 VJ=1.92E-2 CJO=1092p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDP5680_FC
+.SUBCKT FDP5690_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.04E-3*{TEMP-27}+1.55}} KP={-0.0969*{TEMP-27}+49.5} THETA=0.066667 VMAX=1.75E5 LEVEL=3)
+Cgs 1 3 1050p
+Rd 20 4  7E-4 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+5.7E-2*{TEMP-27}} M=4.99E-1 VJ=7.5E-1 CJO=502p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.24E-11 N=1.175226 RS=0.00034 TT=100n)
+Ra 4 2 7E-4 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 940p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=5.5E-1 VJ=6.28E-2 CJO=940p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDP5690_FC
+.SUBCKT FDP6030BL_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-.00237*{TEMP-27}+1.1411}} KP={-.15*{TEMP-27}+55.4} THETA=.1 VMAX=1.5E5 LEVEL=3)
+Cgs 1 3 1108p
+Rd 20 4 5.28m TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={29.4+2.3E-2*{TEMP-25}} M=.442 VJ=.919 CJO=502p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=4.07E-11 N=1.17736 RS=.007655 TT=100n)
+Ra 4 2 5.28m TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 814.143p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=.275 VJ=8.07E-3 CJO=814.143p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDP6030BL_FC
+.SUBCKT  FDP6030L_FC 20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={2.1*{-0.0025*TEMP+1.0625}}  KP={-0.08*TEMP+37}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    1300p
+Rd     20    4    2m TC=0.0052
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.001232*TEMP+0.9692}}   M=0.377  CJO=1083p   VJ=1.22)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=37.9m   TT=55n)
+Ra      4    2    2m TC=0.0052
+Rs      3    5    0.2m
+Ls      5    30   5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1900p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1200p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDP6030L_FC
+.SUBCKT  FDP6670AL_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.7*{-0.003336*TEMP+1.0834}}  KP={-0.3*TEMP+100} THETA=0.086 VMAX=6E5  LEVEL=3)
+Cgs     1    3    3300p
+Rd     20    4    1.2m TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0007328*TEMP+0.98168}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    1.2m TC=0.004
+Rs      3    5    0.1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2900p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=2900p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDP6670AL_FC
+.SUBCKT  FDB7030BL_FC 20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.7*{-0.003336*TEMP+1.0834}}  KP={-0.04*TEMP+65} THETA=0.086  VMAX=3E5  LEVEL=3)
+Cgs     1    3    2500p
+Rd     20    4    2m TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0007328*TEMP+0.98168}}   M=0.377  CJO=1083p   VJ=1.22)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=37.9m   TT=55n)
+Ra      4    2    2m TC=0.004
+Rs      3    5    0.2m
+Ls      5    30   5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1300p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=1300p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDB7030BL_FC
+.SUBCKT  FDP7030L_FC 20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO=2  KP=65	THETA=0.086  VMAX=1.4E5  LEVEL=3)
+Cgs     1    3    1800p
+Rd     20    4    1.5m TC=0.0044
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00144*TEMP+0.964}}   M=0.377  CJO=1083p   VJ=1.22)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=37.9m   TT=55n)
+Ra      4    2    1.5m TC=0.0044
+Rs      3    5    0.2m
+Ls      5    30   5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    4000p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=4000p   VJ=0.193)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDP7030L_FC
+.SUBCKT FDC5612_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.55E-3*{TEMP-27}+1.45}} KP={-1.2E-1*{TEMP-27}+31.8} THETA=0.066667 VMAX=1.45E5 LEVEL=3)
+Cgs 1 3 636p
+Rd 20 4  1.8E-2 TC=.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+5.8E-2*{TEMP-25}} M=4.95E-1 VJ=9.3E-1 CJO=278p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=2.88E-11 N=1.199973 RS=6.20E-04 TT=100n)
+Ra 4 2 1.8E-2 TC=.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 VMAX=0 LEVEL=1)
+Cgdmax 7 4 459p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.52E-1 VJ=1.56E-2 CJO=459p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDC5612_FC
+.SUBCKT  FDC6303N_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+2.5}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    .12 TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .12 TC=0.004
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    140p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=140p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6303N_FC
+.SUBCKT FDC6305N_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-1.47E-3*{TEMP-27}+.6446}} KP={-.04*{TEMP-27}+14.74} THETA=.166667 VMAX=3.5E5 LEVEL=3)
+Cgs 1 3 278p
+Rd 20 4 2.06E-2 TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={19.7+1.4E-2*{TEMP-25}} M=.291 VJ=.292 CJO=110p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=6.1E-10 N=1.28942 RS=.042224 TT=100n)
+Ra 4 2 2.06E-2 TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 339p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=.342 VJ=1.65E-2 CJO=339p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDC6305N_FC
+.SUBCKT  FDC6321CN_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+2.5}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    .12 TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .12 TC=0.004
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    140p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=140p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6321CN_FC
+.SUBCKT  FDC6321CP_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.8225} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    130p
+Rd     20    4    0.25 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.25 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    110p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=110p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6321CP_FC
+.SUBCKT  FDC6322CN_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6322CN_FC
+.SUBCKT  FDC6322CP_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.8225} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    130p
+Rd     20    4    0.25 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.25 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    110p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=110p   VJ=0.120)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6322CP_FC
+.SUBCKT  FDC6323LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDC6323LQ1_FC
+.SUBCKT  FDC6323LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*{-0.00272*TEMP+1.068}}  KP={-0.012*TEMP+5} THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    450p
+Rd     20    4    50m TC=0.0044
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.000384*TEMP+0.9904}}   M=0.3  CJO=450p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    50m TC=0.0044
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    710p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=510p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6323LQ2_FC
+.SUBCKT  FDC6324LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDC6324LQ1_FC
+.SUBCKT  FDC6324LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-2.1*{-0.00216*TEMP+1.054}}  KP={-0.005*TEMP+3.825} THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    280p
+Rd     20    4    10m TC=0.00184
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.006*TEMP+0.85}}   M=0.3  CJO=200p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    65m TC=0.00184
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    360p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=360p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6324LQ2_FC
+.SUBCKT  FDC6325LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDC6325LQ1_FC
+.SUBCKT  FDC6325LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.7*{-0.0032*TEMP+1.08}}  KP={-0.0023*TEMP+6.8}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    20m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.0014*TEMP+0.965}}   M=0.3  CJO=450p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    35m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    850p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=850p   VJ=0.1)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6325LQ2_FC
+.SUBCKT  FDC6326LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={27*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDC6326LQ1_FC
+.SUBCKT  FDC6326LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.9*{-0.002*TEMP+1.05}}  KP={-0.0056*TEMP+4.2}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    280p
+Rd     20    4    20m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.000936*TEMP+0.9766}}   M=0.3  CJO=450p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    35m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    300p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=500p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6326LQ2_FC
+.SUBCKT  FDC6329LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDC6329LQ1_FC
+.SUBCKT  FDC6329LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.002904*TEMP+1.0726}}  KP={-0.014*TEMP+11.75}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    630p
+Rd     20    4    12m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00075*TEMP+0.98125}}   M=0.3  CJO=450p   VJ={0.7*{-0.0022*TEMP+0.755}})
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=50n)
+Ra      4    2    12m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    680p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.62   CJO=680p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC6329LQ2_FC
+.SUBCKT  FDC633N_FC  20  10  30
+Rg     10    1    0.1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.75*{-0.0036*TEMP+1.09}}  KP={-0.02*TEMP+20} THETA=0.088 VMAX=5E5  LEVEL=3)
+Cgs     1    3    1100p
+Rd     20    4    7m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0014*TEMP+0.965}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    7m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    900p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=900p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC633N_FC
+.SUBCKT  FDC634P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.6*{-0.0035*TEMP+1.088}}  KP={-0.012*TEMP+11}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    700p
+Rd     20    4    20m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00144*TEMP+0.964}}   M=0.3  CJO=450p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    15m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1300p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=800p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC634P_FC
+.SUBCKT  FDC638P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*{-0.003336*TEMP+1.0834}}  KP={-0.016*TEMP+15}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    700p
+Rd     20    4    11m TC=0.00368
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.0009*TEMP+0.9775}}   M=0.3  CJO=450p   VJ=0.7)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=50n)
+Ra      4    2    11m TC=0.00368
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1400p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7   CJO=1400p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC638P_FC
+.SUBCKT  FDC654P_FC   20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.7*{-0.00264*TEMP+1.066}}  KP={-0.01*TEMP+5} THETA=0.086 VMAX=5E5 LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    14m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.0007664*TEMP+0.98084}}   M=0.25  CJO=310p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=90m   TT=29n)
+Ra      4    2    14m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    530p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=530p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDC654P_FC
+.SUBCKT FDD5670_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.29E-3*{TEMP-27}+1.525}} KP={-0.44*{TEMP-27}+144} THETA=0.066667 VMAX=0.7E5 LEVEL=3)
+Cgs 1 3 2884p
+Rd 20 4 5E-4 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+5.8E-2*{TEMP-27}} M=6.21E-1 VJ=1.42E+1 CJO=816p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=1.82E-12 N=1.010376 RS=0.000233 TT=100n)
+Ra 4 2 5E-4 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1635p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.58E-1 VJ=3.03E-2 CJO=1635p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDD5670_FC
+.SUBCKT FDD5680_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.296E-3*{TEMP-27}+1.625}} KP={-.306*{TEMP-27}+90.3} THETA=0.066667 VMAX=1E5 LEVEL=3)
+Cgs 1 3 1806p
+Rd 20 4  4.5E-3 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+.027*{TEMP-27}} M=5.18E-1 VJ=9.52E-1 CJO=734p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.07E-11 N=1.16098 RS=0.000223 TT=100n)
+Ra 4 2 4.5E-3 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1092p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.41E-1 VJ=1.92E-2 CJO=1092p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDD5680_FC
+.SUBCKT FDD5690_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.04E-3*{TEMP-27}+1.55}} KP={-0.0969*{TEMP-27}+49.5} THETA=0.066667 VMAX=1.75E5 LEVEL=3)
+Cgs 1 3 1050p
+Rd 20 4  7E-4 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D (BV={60+5.7E-2*{TEMP-27}} M=4.99E-1 VJ=7.5E-1 CJO=502p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.24E-11 N=1.175226 RS=0.00034 TT=100n)
+Ra 4 2 7E-4 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 940p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=5.5E-1 VJ=6.28E-2 CJO=940p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDD5690_FC
+.SUBCKT FDG311N_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-4.5E-4*{TEMP-27}+.544}} KP={-.025*{TEMP-27}+13.74} THETA=.166667 VMAX=2.7E5 LEVEL=3)
+Cgs 1 3 278p
+Rd 20 4 2.60E-2 TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={20+2.0E-2*{TEMP-25}} M=2.9E-1 VJ=2.89E-1 CJO=110p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=6.1E-10 N=1.28942 RS=.0019 TT=100n)
+Ra 4 2 2.60E-2 TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 341.41p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=3.42E-1 VJ=1.63E-2 CJO=341.41p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDG311N_FC
+.SUBCKT  FDG314P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+1.2} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    140p
+Rd     20    4    0.27 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=0.7)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1.5   RS=12.7m   TT=25n)
+Ra      4    2    0.27 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    100p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=100p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG314P_FC
+.SUBCKT  FDG6303N_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+2.5}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    .12 TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .12 TC=0.004
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    140p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=140p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6303N_FC
+.SUBCKT  FDG6304P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+1.1} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    140p
+Rd     20    4    0.28 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=0.7)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1.5   RS=12.7m   TT=25n)
+Ra      4    2    0.28 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    100p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=100p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6304P_FC
+.SUBCKT  FDG6320CN_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.1)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDG6320CN_FC
+.SUBCKT  FDG6320CP_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.15} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    28p
+Rd     20    4    2.2 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    2.2 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    20p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=20p   VJ=0.2)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6320CP_FC
+.SUBCKT  FDG6321CN_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+2.5}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    .12 TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .12 TC=0.004
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    140p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=140p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6321CN_FC
+.SUBCKT  FDG6321CP_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.8225} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    130p
+Rd     20    4    0.25 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.25 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    110p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=110p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6321CP_FC
+.SUBCKT  FDG6322CN_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDG6322CN_FC
+.SUBCKT  FDG6322CP_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.8225} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    130p
+Rd     20    4    0.25 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.25 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    110p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=110p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6322CP_FC
+.SUBCKT  FDG6323LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDG6323LQ1_FC
+.SUBCKT  FDG6323LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.0012*TEMP+1.03}}  KP={-0.0006*TEMP+2} THETA=0.096  VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    250p
+Rd     20    4    0.13 TC=0.006
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*{0.00096*TEMP+0.976}}   M=0.35  CJO=100p   VJ=0.7)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.13 TC=0.006
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    110p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=110p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6323LQ2_FC
+.SUBCKT  FDG6324LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDG6324LQ1_FC
+.SUBCKT  FDG6324LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.5*{-0.0012*TEMP+1.03}}  KP={-0.0006*TEMP+1.6} THETA=0.086  VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    110p
+Rd     20    4    0.16 TC=0.006
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00096*TEMP+0.976}}   M=0.35  CJO=100p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.16 TC=0.006
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    80p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=80p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDG6324LQ2_FC
+.SUBCKT  FDN335N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*{-0.003288*TEMP+1.0822}}  KP={-0.02*TEMP+9} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    350p
+Rd     20    4    16m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.0013664*TEMP+0.96584}}   M=0.3  CJO=250p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    16m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    160p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=160p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDN335N_FC
+.SUBCKT  FDN337N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.8*{-0.003288*TEMP+1.0822}}  KP={-0.02*TEMP+12} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    650p
+Rd     20    4    10m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.0013664*TEMP+0.96584}}   M=0.3  CJO=250p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    10m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    620p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7   CJO=620p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDN337N_FC
+.SUBCKT  FDN338P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.7*{-0.0032*TEMP+1.08}}  KP={-0.0023*TEMP+6.8}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    20m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.0014*TEMP+0.965}}   M=0.3  CJO=450p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    35m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    850p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=850p   VJ=0.1)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDN338P_FC
+.SUBCKT FDN339AN_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-1.02E-3*{TEMP-27}+0.60}} KP={-0.08163*{TEMP-27}+33} THETA=.166667 VMAX=7.5E5 LEVEL=3)
+Cgs 1 3 644p
+Rd 20 4  6.97E-3 TC=.003
+Dds 3 4 DDS
+.MODEL DDS D(BV={20+1.4E-2*{TEMP-27}} M=4.38E-1 VJ=9.64E-1 CJO=258p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=2.7E-11 N=2.115781 RS=0.0007 TT=100n)
+Ra 4 2 6.97E-3 TC=.003
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 644p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=2.05E-1 VJ=1.25E-2 CJO=644p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDN339AN_FC
+.SUBCKT  FDN340P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.002904*TEMP+1.0726}}  KP={-0.014*TEMP+11.75}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    630p
+Rd     20    4    12m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00075*TEMP+0.98125}}   M=0.3  CJO=450p   VJ={0.7*{-0.0022*TEMP+0.755}})
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=50n)
+Ra      4    2    12m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    680p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.62   CJO=680p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDN340P_FC
+.SUBCKT  FDN358P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.9*{-0.002*TEMP+1.05}}  KP={-0.0056*TEMP+4.2}  THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    280p
+Rd     20    4    20m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.000936*TEMP+0.9766}}   M=0.3  CJO=450p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    35m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    300p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=500p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDN358P_FC
+.SUBCKT  FDN359AN_FC  20  10  30
+Rg     10    1    0.1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.7*{-0.00272*TEMP+1.068}}  KP={-0.04*TEMP+11.5} THETA=0.088 VMAX=5E5  LEVEL=3)
+Cgs     1    3    700p
+Rd     20    4    8m TC=0.0032
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0006664*TEMP+0.98334}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    8m TC=0.0032
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    200p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=200p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDN359AN_FC
+.SUBCKT FDN5630_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2E-3*{TEMP-27}+1.45}} KP={-0.035*{TEMP-27}+14} THETA=0.066667 VMAX=2.5E5 LEVEL=3)
+Cgs 1 3 391p
+Rd 20 4  1.4E-2 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+6.3E-2*{TEMP-25}} M=3.60E-1 VJ=2.52 CJO=162p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=1.39E-10 N=1.5859 RS=0.000112 TT=100n)
+Ra 4 2 1.4E-2 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 254p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=4.5E-1 VJ=3.52E-2 CJO=254p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDN5630_FC
+.SUBCKT  FDP7030BL_FC 20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.7*{-0.003336*TEMP+1.0834}}  KP={-0.04*TEMP+65} THETA=0.086  VMAX=3E5  LEVEL=3)
+Cgs     1    3    2500p
+Rd     20    4    2m TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0007328*TEMP+0.98168}}   M=0.377  CJO=1083p   VJ=1.22)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=37.9m   TT=55n)
+Ra      4    2    2m TC=0.004
+Rs      3    5    0.2m
+Ls      5    30   5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1300p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=1300p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDP7030BL_FC
+.SUBCKT FDR8305N_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-6.83E-4*{TEMP-27}+.567}} KP={-.08*{TEMP-27}+72.74} THETA=.166667 VMAX=1.5E5 LEVEL=3)
+Cgs 1 3 1458p
+Rd 20 4 5.89m TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={19.4+2.4E-2*{TEMP-25}} M=.403 VJ=.761 CJO=552.09p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=5.47E-10 N=1.142769 RS=.0159 TT=100n)
+Ra 4 2 5.89m TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1547p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=.265 VJ=4.66E-3 CJO=1547p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDR8305N_FC
+.SUBCKT  FDR8321LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDR8321LQ1_FC
+.SUBCKT FDR8321LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.0032*TEMP+1.08}}  KP={-0.02*TEMP+14.5} THETA=0.086  VMAX=4E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd     20    4    18m TC=0.0044
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00064*TEMP+0.984}}   M=0.3  CJO=600p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    18m TC=0.0044
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2000p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=2000p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDR8321LQ2_FC
+.SUBCKT  FDR838P_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.00336*TEMP+1.084}}  KP={-0.04*TEMP+54} THETA=0.096  VMAX=2.0E5  LEVEL=3)
+Cgs     1    3    2800p
+Rd     20    4    3m TC=0.00416
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.000624*TEMP+0.9844}}   M=0.35  CJO=2600p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=0.9   RS=12.7m   TT=25n)
+Ra      4    2    3m TC=0.00416
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2700p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=2700p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDR838P_FC
+.SUBCKT  FDR8521LQ1_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+Dzener     30	10    Dzener
+.MODEL     Dzener    D(BV=8V)
+.ENDS FDR8521LQ1_FC
+.SUBCKT  FDR8521LQ2_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.8*{-0.0024*TEMP+1.06}}  KP={-0.02*TEMP+6.5} THETA=0.086  VMAX=4E5  LEVEL=3)
+Cgs     1    3    900p
+Rd     20    4    15m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00064*TEMP+0.984}}   M=0.3  CJO=750p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    15m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    900p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=900p   VJ=0.18)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDR8521LQ2_FC
+.SUBCKT FDS3570_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.55E-3*{TEMP-27}+1.5}} KP={-.45*{TEMP-27}+136.4} THETA=.066667 VMAX=.9E5 LEVEL=3)
+Cgs 1 3 2.72n
+Rd 20 4 6.21m TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={85.26*{9E-4*TEMP+0.978}} M=.489547 VJ=.5 CJO=983p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.96E-11 N=1.473 RS=40m TT=100n)
+Ra 4 2 6.21m TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 2022p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=.30 VJ=.0275 CJO=2022p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS3570_FC
+.SUBCKT FDS3580_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.15E-3*{TEMP-27}+1.586}} KP={-.25*{TEMP-27}+84.84} THETA=.066667 VMAX=1.5E5 LEVEL=3)
+Cgs 1 3 1.7n
+Rd 20 4 9.44m TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={86.344*{9.25E-4*TEMP+0.978}} M=.5369 VJ=.8 CJO=598p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=30.733E-12 N=1.161 RS=1.08m TT=100n)
+Ra 4 2 9.44m TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1406p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=.25311 VJ=.01 CJO=1406p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS3580_FC
+.SUBCKT FDS3690_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.55E-3*{TEMP-27}+1.5}} KP={-.35*{TEMP-27}+75.46} THETA=.066667 VMAX=1.5E5 LEVEL=3)
+Cgs 1 3 1511p
+Rd 20 4 2.06E-2 TC=.008
+Dds 3 4 DDS
+.MODEL DDS D(BV={111.36*{7.2E-4*TEMP+0.978}} M=.4495 VJ=.3 CJO=373.2p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=1.41E-9 N=1.41277 RS=.1 TT=100n)
+Ra 4 2 2.06E-2 TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 918.45p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+.MODEL DGD D(M=.461 VJ=.06 CJO=918.45p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS3690_FC
+.SUBCKT  FDS4435_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.8*{-0.002472*TEMP+1.0618}}  KP={-0.06*TEMP+34.5} THETA=0.086  VMAX=5.0E5  LEVEL=3)
+Cgs     1    3    1400p
+Rd     20    4    4.5m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.000864*TEMP+0.9784}}   M=0.35  CJO=1000p   VJ=0.8*{-0.0022*TEMP+0.855})
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    4.5m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1650p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1650p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS4435_FC
+.SUBCKT FDS5670_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.29E-3*{TEMP-27}+1.525}} KP={-0.44*{TEMP-27}+144} THETA=0.066667 VMAX=0.7E5 LEVEL=3)
+Cgs 1 3 2884p
+Rd 20 4  4E-4 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+5.8E-2*{TEMP-25}} M=6.21E-1 VJ=1.42E+1 CJO=816p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=1.82E-12 N=1.010376 RS=0.000233 TT=100n)
+Ra 4 2 4E-4 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1635p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.58E-1 VJ=3.03E-2 CJO=1635p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS5670_FC
+.SUBCKT FDS5680_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.296E-3*{TEMP-27}+1.625}} KP={-.306*{TEMP-27}+90.3} THETA=0.066667 VMAX=1.4E5 LEVEL=3)
+Cgs 1 3 1806p
+Rd 20 4  4.5E-3 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+.027*{TEMP-27}} M=5.18E-1 VJ=9.52E-1 CJO=734p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.07E-11 N=1.16098 RS=0.000223 TT=100n)
+Ra 4 2 4.5E-3 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1092p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=3.41E-1 VJ=1.92E-2 CJO=1092p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS5680_FC
+.SUBCKT FDS5690_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-2.04E-3*{TEMP-27}+1.55}} KP={-0.0969*{TEMP-27}+49.5} THETA=0.066667 VMAX=1.75E5 LEVEL=3)
+Cgs 1 3 1050p
+Rd 20 4 9.5E-4 TC=0.006
+Dds 3 4 DDS
+.MODEL DDS D(BV={60+5.7E-2*{TEMP-27}} M=4.99E-1 VJ=7.5E-1 CJO=502p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=3.24E-11 N=1.175226 RS=0.00034 TT=100n)
+Ra 4 2 9.5E-4 TC=0.006
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 940p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=5.5E-1 VJ=6.28E-2 CJO=940p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS5690_FC
+.SUBCKT  FDS6375_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1*{-0.00296*TEMP+1}}  KP={-0.03*TEMP+37} THETA=0.1072  VMAX=5E5  LEVEL=3)
+Cgs     1    3    2000p
+Rd     20    4    4m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00115*TEMP+0.97125}}   M=0.35  CJO=1200p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    4m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1850p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65  CJO=1850p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6375_FC
+.SUBCKT  FDS6612A_FC  20  10  30
+Rg     10    1    0.1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.9*{-0.00272*TEMP+1.068}}  KP={-0.05714*TEMP+28} THETA=0.088 VMAX=5E5  LEVEL=3)
+Cgs     1    3    750p
+Rd     20    4    5m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.000864*TEMP+0.9784}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    5m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    500p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1000p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6612A_FC
+.SUBCKT  FDS6614A_FC  20  10  30
+Rg     10    1    0.1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.0025*TEMP+1.0625}}  KP={-0.111*TEMP+34} THETA=0.088 VMAX=5E5  LEVEL=3)
+Cgs     1    3    900p
+Rd     20    4    4m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0008*TEMP+0.98}}   M=0.3  CJO=800p   VJ=0.6)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    4m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    850p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=850p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6614A_FC
+.SUBCKT  FDS6670A_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.9*{-0.002816*TEMP+1.0704}}  KP={-0.1667*TEMP+70} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    4000p
+Rd     20    4    1m TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0006664*TEMP+0.98334}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    1m TC=0.004
+Rs      3    5    0.5m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    3000p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=3000p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6670A_FC
+.SUBCKT  FDS6680_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={2.5*{-0.00384*TEMP+1.096}}  KP={-0.05*TEMP+43} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    1700p
+Rd     20    4    1m TC=0.00376
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00088*TEMP+0.978}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    2m TC=0.00376
+Rs      3    5    0.5m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1300p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1300p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6680_FC
+.SUBCKT  FDS6680A_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={2*{-0.00384*TEMP+1.096}}  KP={-0.05*TEMP+57} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    1800p
+Rd     20    4    2m TC=0.00376
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00088*TEMP+0.978}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    2m TC=0.00376
+Rs      3    5    0.5m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2300p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=2300p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6680A_FC
+.SUBCKT  FDS6690A_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={2*{-0.00384*TEMP+1.096}}  KP={-0.05*TEMP+58} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    1500p
+Rd     20    4    3m TC=0.00376
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00088*TEMP+0.978}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    3m TC=0.00376
+Rs      3    5    0.5m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1050p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1050p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6690A_FC
+.SUBCKT FDS6890A_FC 20 10 30
+Rg 10 1 1
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS NMOS(VTO={2*{-1.7858E-3*{TEMP-27}+0.53}} KP={-4.398E-1*{TEMP-27}+93.1} THETA=0.166667 VMAX=1.8E5 LEVEL=3)
+Cgs 1 3 1860p
+Rd 20 4  5E-3 TC=.003
+Dds 3 4 DDS
+.MODEL DDS D(BV={20+1.4E-2*{TEMP-25}} M=4.18E-1 VJ=8.22E-1 CJO=796p)
+Dbody 3 20 DBODY
+.MODEL DBODY D(IS=7.48E-10 N=1.148878 RS=7.48E-10 TT=100n)
+Ra 4 2 5E-3 TC=.003
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER NMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 3095p
+Rcgd 7 4 10meg
+Dgd 6 4 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=5.2E-1 VJ=4.85E-3 CJO=3095p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDS6890A_FC
+.SUBCKT  FDS6912A_FC  20  10  30
+Rg     10    1    0.1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.9*{-0.00272*TEMP+1.068}}  KP={-0.05714*TEMP+28} THETA=0.088 VMAX=5E5  LEVEL=3)
+Cgs     1    3    750p
+Rd     20    4    5m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.000864*TEMP+0.9784}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    5m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    500p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1000p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6912A_FC
+.SUBCKT  FDS6930A_FC  20  10  30
+Rg     10    1    0.1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.7*{-0.00272*TEMP+1.068}}  KP={-0.04*TEMP+12} THETA=0.088 VMAX=5E5  LEVEL=3)
+Cgs     1    3    700p
+Rd     20    4    7m TC=0.0032
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0006664*TEMP+0.98334}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    7m TC=0.0032
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    200p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=200p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6930A_FC
+.SUBCKT  FDS6961A_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.00272*TEMP+1.068}}  KP={-0.01*TEMP+5} THETA=0.086  VMAX=5E5  LEVEL=3)
+Cgs     1    3    210p
+Rd     20    4    22m TC=0.00368
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00084*TEMP+0.979}}   M=0.3  CJO=200p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    22m TC=0.00368
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    160p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=160p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6961A_FC
+.SUBCKT  FDS6990A_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={2*{-0.00384*TEMP+1.096}}  KP={-0.05*TEMP+58} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    1500p
+Rd     20    4    3m TC=0.00376
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00088*TEMP+0.978}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    3m TC=0.00376
+Rs      3    5    0.5m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1050p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1050p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS6990A_FC
+.SUBCKT  FDS8433A_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.6*{-0.00296*TEMP+1}}  KP={-0.03*TEMP+19} THETA=0.1072  VMAX=5E5  LEVEL=3)
+Cgs     1    3    1600p
+Rd     20    4    15m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00115*TEMP+0.97125}}   M=0.35  CJO=1200p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    12m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1800p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65  CJO=1800p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS8433A_FC
+.SUBCKT  FDS8934A_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.6*{-0.00296*TEMP+1}}  KP={-0.03*TEMP+19} THETA=0.1072  VMAX=5E5  LEVEL=3)
+Cgs     1    3    1600p
+Rd     20    4    15m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00115*TEMP+0.97125}}   M=0.35  CJO=1200p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    12m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2000p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6  CJO=2000p   VJ=0.13)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDS8934A_FC
+.SUBCKT FDT434P_FC 20 10 30
+Rg 10 1 3
+M1 2 1 3 3 DMOS L=1u W=1u
+.MODEL DMOS PMOS(VTO={2*{6.12E-4*{TEMP-27}-.45}} KP={-.03488*{TEMP-27}+18.6} THETA=.2 VMAX=6.5E5 LEVEL=3)
+Cgs 1 3 1240p
+Rd 20 4 3.29E-3 TC=.008
+Dds 4 3 DDS
+.MODEL DDS D(BV={-.028*{TEMP-27}+20} M=6.62E-1 VJ=2.44 CJO=500p)
+Dbody 20 3 DBODY
+.MODEL DBODY D(IS=1.24E-7 N=1.666737 RS=.0164 TT=25n)
+Ra 4 2 3.29E-3 TC=.008
+Rs 3 5 0.5m
+Ls 5 30 0.5n
+M2 1 8 6 6 INTER
+E2 8 6 4 1 2
+.MODEL INTER PMOS(VTO=0 KP=10 LEVEL=1)
+Cgdmax 7 4 1003.265p
+Rcgd 7 4 10meg
+Dgd 4 6 DGD
+Rdgd 4 6 10meg
+.MODEL DGD D(M=2.35E-1 VJ=5.39E-4 CJO=1003.265p)
+M3 7 9 1 1 INTER
+E3 9 1 4 1 -2
+.ENDS FDT434P_FC
+.SUBCKT  FDV301N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+0.32}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    90p
+Rd     20    4    .7 TC=0.006
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .7 TC=0.006
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    25p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.53   CJO=25p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDV301N_FC
+.SUBCKT  FDV302P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.15} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    28p
+Rd     20    4    2.2 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    2.2 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    20p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=20p   VJ=0.2)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDV302P_FC
+.SUBCKT  FDV303N_FC 20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.9*(-0.00232*TEMP+1.058)}  KP={-0.0005*TEMP+2.5}  THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    .12 TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={25*(0.001*TEMP+0.975)}   M=0.36  CJO=23p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    .12 TC=0.004
+Rs      3    5    10m
+Ls      5    30   .7n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    140p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=140p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDV303N_FC
+.SUBCKT  FDV304P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.8*(-0.00232*TEMP+1.058)}  KP={-0.0009*TEMP+0.8225} THETA=0.096 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    130p
+Rd     20    4    0.25 TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={25*(0.00088*TEMP+0.978)}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    0.25 TC=0.004
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    110p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=110p   VJ=0.120)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FDV304P_FC
+.SUBCKT  FQA19N20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.53*{-0.00093*TEMP+1.02325}}  KP={14.5*{-0.00055*TEMP+1.01375}} THETA=0.04  VMAX=1.1E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd      20   4    12m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.0008*TEMP+0.98}} M=0.64  CJO=190p  VJ=0.58)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=3.5E-13   N=1.0   RS=16.3m   EG=1.1  TT=140n)
+Ra      4    2    43m     TC=0.01
+Rs      3    5    2.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0   KP=10   LEVEL=1)
+Cgdmax  7    4    1080p
+Rcgd    7    4    10Meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.58  CJO=1080p   VJ=0.38)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQA19N20_FC
+.SUBCKT  FQA24N50_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.5*{-0.00102*TEMP+1.0255}} KP={28.5*{-0.00028*TEMP+1.007}} THETA=0.0  VMAX=1.01E5  LEVEL=3)
+Cgs     1    3    3445p
+Rd      20   4    125m       TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={500*{0.00104*TEMP+0.974}} M=0.46    CJO=465p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=1.5E-11   N=1.0   RS=5.6m   EG=1.17   TT=400n)
+Ra      4    2    15.6m      TC=0.01
+Rs      3    5    2.8m       TC=0.008
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    3900p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.62  CJO=3900p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQA24N50_FC
+.SUBCKT  FQA28N50_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.5*{-0.00102*TEMP+1.0255}} KP={28.5*{-0.00062*TEMP+1.0155}} THETA=0.0  VMAX=9.8E4  LEVEL=3)
+Cgs     1    3    4240p
+Rd      20   4    100m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={500*{0.00104*TEMP+0.974}} M=0.45    CJO=580p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=1.5E-11    N=1.0     RS=2.8m   EG=1.06   TT=440n)
+Ra      4    2    12.6m     TC=0.01
+Rs      3    5    1.5m      TC=0.0082
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    3350p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.64   CJO=3350p   VJ=0.34)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQA28N50_FC
+.SUBCKT  FQA33N10_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.66*{-0.00088*TEMP+1.022}} KP={23*{-0.00015*TEMP+1.00375}} THETA=0.056  VMAX=1.13E5  LEVEL=3)
+Cgs     1    3    1088p
+Rd      20   4    18m       TC=0.00933
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={100*{0.00104*TEMP+0.974}} M=0.5     CJO=258p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=2.5E-12    N=1.0    RS=1.2m    EG=1.17   TT=70n)
+Ra      4    2    13.3m     TC=0.00933
+Rs      3    5    2.6m
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1893p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.73  CJO=1893p   VJ=0.55)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQA33N10_FC
+.SUBCKT  FQAF19N20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.53*{-0.00093*TEMP+1.02325}}  KP={14.5*{-0.00055*TEMP+1.01375}} THETA=0.04  VMAX=1.1E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd      20   4    12m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.0008*TEMP+0.98}} M=0.64  CJO=190p  VJ=0.58)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=3.5E-13   N=1.0   RS=16.3m   EG=1.1  TT=140n)
+Ra      4    2    43m     TC=0.01
+Rs      3    5    2.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0   KP=10   LEVEL=1)
+Cgdmax  7    4    1080p
+Rcgd    7    4    10Meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.58  CJO=1080p   VJ=0.38)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQAF19N20_FC
+.SUBCKT  FQB10N20_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.35*{-0.00075*TEMP+1.01875}} KP={5.7*{-0.001*TEMP+1.025}} THETA=0.04  VMAX=1.32E5  LEVEL=3)
+Cgs     1    3    497p
+Rd      20   4    180m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.00088*TEMP+0.978}} M=0.5    CJO=82p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=4.0E-13   N=1.00   RS=16.0m   EG=1.17   TT=130n)
+Ra      4    2    41.6m     TC=0.01
+Rs      3    5    4.1m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    529p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7  CJO=529p   VJ=0.5)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQB10N20_FC
+.SUBCKT  FQB19N20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.53*{-0.00093*TEMP+1.02325}}  KP={14.5*{-0.00055*TEMP+1.01375}} THETA=0.04  VMAX=1.1E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd      20   4    12m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.0008*TEMP+0.98}} M=0.64  CJO=190p  VJ=0.58)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=3.5E-13   N=1.0   RS=16.3m   EG=1.1  TT=140n)
+Ra      4    2    43m     TC=0.01
+Rs      3    5    2.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0   KP=10   LEVEL=1)
+Cgdmax  7    4    1080p
+Rcgd    7    4    10Meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.58  CJO=1080p   VJ=0.38)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQB19N20_FC
+.SUBCKT  FQB33N10_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.66*{-0.00088*TEMP+1.022}} KP={23*{-0.00015*TEMP+1.00375}} THETA=0.056  VMAX=1.13E5  LEVEL=3)
+Cgs     1    3    1088p
+Rd      20   4    18m       TC=0.00933
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={100*{0.00104*TEMP+0.974}} M=0.5     CJO=258p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=2.5E-12    N=1.0    RS=1.2m    EG=1.17   TT=70n)
+Ra      4    2    13.3m     TC=0.00933
+Rs      3    5    2.6m
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1893p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.73  CJO=1893p   VJ=0.55)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQB33N10_FC
+.SUBCKT  FQB7P20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.9*{-0.00088*TEMP+1.022}} KP={4.4*{-0.00012*TEMP+1.003}} THETA=0.04    VMAX=1.52E5   LEVEL=3)
+Cgs 1   3   680P
+Rd  20  4   236m   TC=0.00083
+Dds 4   3   DDS
+.MODEL DDS D(BV={200*{0.0008*TEMP+0.98}}  M=0.5      CJO=115p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=1.2E-13    N=1.05     RS=96.3m    EG=1.17    TT=180n)
+Ra 4    2   110m   TC=0.00083
+Rs 3    5   11m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    925P
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.74   CJO=925P    VJ=0.62)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQB7P20_FC
+.SUBCKT  FQD10N20_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.35*{-0.00075*TEMP+1.01875}} KP={5.7*{-0.001*TEMP+1.025}} THETA=0.04  VMAX=1.32E5  LEVEL=3)
+Cgs     1    3    497p
+Rd      20   4    180m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.00088*TEMP+0.978}} M=0.5    CJO=82p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=4.0E-13   N=1.00   RS=16.0m   EG=1.17   TT=130n)
+Ra      4    2    41.6m     TC=0.01
+Rs      3    5    4.1m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    529p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7  CJO=529p   VJ=0.5)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQD10N20_FC
+.SUBCKT  FQD20N06_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.78*{-0.00078*TEMP+1.0195}}  KP={14.5*{-0.00077*TEMP+1.01925}} THETA=0.056    VMAX=7.8E4    LEVEL=3)
+Cgs     1    3    425p
+Rd     20    4    17.5m TC=0.0087
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={60*{0.001*TEMP+0.975}}   M=0.5      CJO=145p     VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL DBODY  D(IS=3.0E-12   N=1.02    RS=7.5m   EG=1.17    TT=43n)
+Ra      4    2    15m TC=0.0087
+Rs      3    5    1.0m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    413p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.56   CJO=413p   VJ=0.48)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQD20N06_FC
+.SUBCKT  FQD7P20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.9*{-0.00088*TEMP+1.022}} KP={4.4*{-0.00012*TEMP+1.003}} THETA=0.04    VMAX=1.52E5   LEVEL=3)
+Cgs 1   3   680P
+Rd  20  4   236m   TC=0.00083
+Dds 4   3   DDS
+.MODEL DDS D(BV={200*{0.0008*TEMP+0.98}}  M=0.5      CJO=115p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=1.2E-13    N=1.05     RS=96.3m    EG=1.17    TT=180n)
+Ra 4    2   110m   TC=0.00083
+Rs 3    5   11m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    925P
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.74   CJO=925P    VJ=0.62)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQD7P20_FC
+.SUBCKT  FQI10N20_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.35*{-0.00075*TEMP+1.01875}} KP={5.7*{-0.001*TEMP+1.025}} THETA=0.04  VMAX=1.32E5  LEVEL=3)
+Cgs     1    3    497p
+Rd      20   4    180m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.00088*TEMP+0.978}} M=0.5    CJO=82p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=4.0E-13   N=1.00   RS=16.0m   EG=1.17   TT=130n)
+Ra      4    2    41.6m     TC=0.01
+Rs      3    5    4.1m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    529p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7  CJO=529p   VJ=0.5)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQI10N20_FC
+.SUBCKT  FQI7P20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.9*{-0.00088*TEMP+1.022}} KP={4.4*{-0.00012*TEMP+1.003}} THETA=0.04    VMAX=1.52E5   LEVEL=3)
+Cgs 1   3   680P
+Rd  20  4   236m   TC=0.00083
+Dds 4   3   DDS
+.MODEL DDS D(BV={200*{0.0008*TEMP+0.98}}  M=0.5      CJO=115p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=1.2E-13    N=1.05     RS=96.3m    EG=1.17    TT=180n)
+Ra 4    2   110m   TC=0.00083
+Rs 3    5   11m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    925P
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.74   CJO=925P    VJ=0.62)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQI7P20_FC
+.SUBCKT  FQP10N20_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.35*{-0.00075*TEMP+1.01875}} KP={5.7*{-0.001*TEMP+1.025}} THETA=0.04  VMAX=1.32E5  LEVEL=3)
+Cgs     1    3    497p
+Rd      20   4    180m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.00088*TEMP+0.978}} M=0.5    CJO=82p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=4.0E-13   N=1.00   RS=16.0m   EG=1.17   TT=130n)
+Ra      4    2    41.6m     TC=0.01
+Rs      3    5    4.1m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    529p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7  CJO=529p   VJ=0.5)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQP10N20_FC
+.SUBCKT  FQP19N20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.53*{-0.00093*TEMP+1.02325}}  KP={14.5*{-0.00055*TEMP+1.01375}} THETA=0.04  VMAX=1.1E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd      20   4    12m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.0008*TEMP+0.98}} M=0.64  CJO=190p  VJ=0.58)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=3.5E-13   N=1.0   RS=16.3m   EG=1.1  TT=140n)
+Ra      4    2    43m     TC=0.01
+Rs      3    5    2.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0   KP=10   LEVEL=1)
+Cgdmax  7    4    1080p
+Rcgd    7    4    10Meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.58  CJO=1080p   VJ=0.38)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQP19N20_FC
+.SUBCKT  FQP20N06_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.78*{-0.00078*TEMP+1.0195}}  KP={14.5*{-0.00077*TEMP+1.01925}} THETA=0.056    VMAX=7.8E4    LEVEL=3)
+Cgs     1    3    425p
+Rd     20    4    17.5m TC=0.0087
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={60*{0.001*TEMP+0.975}}   M=0.5      CJO=145p     VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL DBODY  D(IS=3.0E-12   N=1.02    RS=7.5m   EG=1.17    TT=43n)
+Ra      4    2    15m TC=0.0087
+Rs      3    5    1.0m
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    413p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.56   CJO=413p   VJ=0.48)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQP20N06_FC
+.SUBCKT  FQP33N10_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.66*{-0.00088*TEMP+1.022}} KP={23*{-0.00015*TEMP+1.00375}} THETA=0.056  VMAX=1.13E5  LEVEL=3)
+Cgs     1    3    1088p
+Rd      20   4    18m       TC=0.00933
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={100*{0.00104*TEMP+0.974}} M=0.5     CJO=258p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=2.5E-12    N=1.0    RS=1.2m    EG=1.17   TT=70n)
+Ra      4    2    13.3m     TC=0.00933
+Rs      3    5    2.6m
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1893p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.73  CJO=1893p   VJ=0.55)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQP33N10_FC
+.SUBCKT  FQP50N06_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.9*{-0.00072*TEMP+1.018}}  KP={47*{-0.00025*TEMP+1.00625}} THETA=0.056    VMAX=7.5E4   LEVEL=3)
+Cgs     1    3    1250p
+Rd     20    4    5.6m TC=0.0067
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={60*{0.00096*TEMP+0.976}}   M=0.5  CJO=375p VJ=0.8*{0.0022*TEMP+1.055})
+Dbody   3   20    DBODY
+.MODEL DBODY  D(IS=1.0E-13   N=0.98   RS=6.5m   EG=1.17    TT=52n)
+Ra      4    2    5.2m TC=0.0067
+Rs      3    5    0.2m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1280p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.67   CJO=1280p   VJ=0.8)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQP50N06_FC
+.SUBCKT  FQP7P20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.9*{-0.00088*TEMP+1.022}} KP={4.4*{-0.00012*TEMP+1.003}} THETA=0.04    VMAX=1.52E5   LEVEL=3)
+Cgs 1   3   680P
+Rd  20  4   236m   TC=0.00083
+Dds 4   3   DDS
+.MODEL DDS D(BV={200*{0.0008*TEMP+0.98}}  M=0.5      CJO=115p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=1.2E-13    N=1.05     RS=96.3m    EG=1.17    TT=180n)
+Ra 4    2   110m   TC=0.00083
+Rs 3    5   11m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    925P
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.74   CJO=925P    VJ=0.62)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQP7P20_FC
+.SUBCKT  FQPF10N20_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.35*{-0.00075*TEMP+1.01875}} KP={5.7*{-0.001*TEMP+1.025}} THETA=0.04  VMAX=1.32E5  LEVEL=3)
+Cgs     1    3    497p
+Rd      20   4    180m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.00088*TEMP+0.978}} M=0.5    CJO=82p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=4.0E-13   N=1.00   RS=16.0m   EG=1.17   TT=130n)
+Ra      4    2    41.6m     TC=0.01
+Rs      3    5    4.1m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    529p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7  CJO=529p   VJ=0.5)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQPF10N20_FC
+.SUBCKT  FQPF19N20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.53*{-0.00093*TEMP+1.02325}}  KP={14.5*{-0.00055*TEMP+1.01375}} THETA=0.04  VMAX=1.1E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd      20   4    12m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.0008*TEMP+0.98}} M=0.64  CJO=190p  VJ=0.58)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=3.5E-13   N=1.0   RS=16.3m   EG=1.1  TT=140n)
+Ra      4    2    43m     TC=0.01
+Rs      3    5    2.3m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0   KP=10   LEVEL=1)
+Cgdmax  7    4    1080p
+Rcgd    7    4    10Meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.58  CJO=1080p   VJ=0.38)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQPF19N20_FC
+.SUBCKT  FQPF50N06_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.9*{-0.00072*TEMP+1.018}}  KP={47*{-0.00025*TEMP+1.00625}} THETA=0.056   VMAX=7.5E4    LEVEL=3)
+Cgs     1    3    1250p
+Rd     20    4    5.6m TC=0.0067
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={60*{0.00096*TEMP+0.976}}   M=0.5  CJO=375p VJ=0.8*{0.0022*TEMP+1.055})
+Dbody   3   20    DBODY
+.MODEL DBODY  D(IS=1.0E-13   N=0.98   RS=6.5m   EG=1.17   TT=52n)
+Ra      4    2    5.2m TC=0.0067
+Rs      3    5    0.2m
+Ls      5    30   1.0n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1280p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.67   CJO=1280p   VJ=0.8)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQPF50N06_FC
+.SUBCKT  FQPF7P20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.9*{-0.00088*TEMP+1.022}} KP={4.4*{-0.00012*TEMP+1.003}} THETA=0.04    VMAX=1.52E5   LEVEL=3)
+Cgs 1   3   680P
+Rd  20  4   236m   TC=0.00083
+Dds 4   3   DDS
+.MODEL DDS D(BV={200*{0.0008*TEMP+0.98}}  M=0.5      CJO=115p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=1.2E-13    N=1.05     RS=96.3m    EG=1.17    TT=180n)
+Ra 4    2   110m   TC=0.00083
+Rs 3    5   11m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    925P
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.74   CJO=925P    VJ=0.62)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQPF7P20_FC
+.SUBCKT  FQPF85N06_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.9*{-0.00071*TEMP+1.01775}}  KP={88*{-0.00001*TEMP+1.00025}} THETA=0.056   VMAX=1.0E5  LEVEL=3)
+Cgs     1    3    3270p
+Rd     20    4    2.5m TC=0.0067
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={60*{0.0008*TEMP+0.98}}   M=0.5  CJO=1085p VJ=0.8*{0.0022*TEMP+1.055})
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=4.0E-13    N=1.0   RS=3.5m   EG=1.17    TT=70n)
+Ra      4    2    2.3m TC=0.0067
+Rs      3    5    0.1m
+Ls      5    30   0.55n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    3320p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.67   CJO=3320p   VJ=0.8)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQPF85N06_FC
+.SUBCKT  FQU10N20_FC  20  10  30
+Rg      10   1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={4.35*{-0.00075*TEMP+1.01875}} KP={5.7*{-0.001*TEMP+1.025}} THETA=0.04  VMAX=1.32E5  LEVEL=3)
+Cgs     1    3    497p
+Rd      20   4    180m      TC=0.01
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={200*{0.00088*TEMP+0.978}} M=0.5    CJO=82p   VJ=0.8)
+Dbody   3    20   DBODY
+.MODEL DBODY  D(IS=4.0E-13   N=1.00   RS=16.0m   EG=1.17   TT=130n)
+Ra      4    2    41.6m     TC=0.01
+Rs      3    5    4.1m
+Ls      5    30   1.97n
+M2      1    8    6    6   INTER
+E2      8    6    4    1    2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    529p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.7  CJO=529p   VJ=0.5)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQU10N20_FC
+.SUBCKT  FQU17P06_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.5*{-0.00034*TEMP+1.0085}} KP={9.3*{-0.000014*TEMP+1.00035}} THETA=0.056    VMAX=1.95E5   LEVEL=3)
+Cgs 1   3   610P
+Rd  20  4   42m     TC=0.0042
+Dds 4   3   DDS
+.MODEL DDS D(BV={60*{0.0008*TEMP+0.98}}  M=0.5      CJO=235p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=9.5E-13     N=1.0     RS=23.3m    EG=1.17    TT=92n)
+Ra 4    2   31.3m   TC=0.0042
+Rs 3    5   3.2m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    950p
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.50   CJO=950p    VJ=0.52)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQU17P06_FC
+.SUBCKT  FQU20N06_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={3.78*{-0.00078*TEMP+1.0195}}  KP={14.5*{-0.00077*TEMP+1.01925}} THETA=0.056    VMAX=7.8E4    LEVEL=3)
+Cgs     1    3    425p
+Rd     20    4    17.5m TC=0.0087
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={60*{0.001*TEMP+0.975}}   M=0.5      CJO=145p      VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL DBODY  D(IS=3.0E-12   N=1.02    RS=7.5m   EG=1.17    TT=43n)
+Ra      4    2    15m TC=0.0087
+Rs      3    5    1.0m
+Ls      5    30   2.6n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    413p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.56   CJO=413p   VJ=0.48)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS FQU20N06_FC
+.SUBCKT  FQU7P20_FC   20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-3.9*{-0.00088*TEMP+1.022}} KP={4.4*{-0.00012*TEMP+1.003}} THETA=0.04    VMAX=1.52E5   LEVEL=3)
+Cgs 1   3   680P
+Rd  20  4   236m   TC=0.00083
+Dds 4   3   DDS
+.MODEL DDS D(BV={200*{0.0008*TEMP+0.98}}  M=0.5      CJO=115p   VJ=0.8)
+Dbody   20  3   DBODY
+.MODEL DBODY D(IS=1.2E-13    N=1.05     RS=96.3m    EG=1.17    TT=180n)
+Ra 4    2   110m   TC=0.00083
+Rs 3    5   11m
+Ls 5    30  1.0n
+M2 1    8   6    6   INTER
+E2 8    6   4    1   2
+.MODEL INTER PMOS (VTO=0   KP=10   LEVEL=1)
+Cgdmax  7  4    925P
+Rcgd    7  4    10meg
+Dgd     4  6    DGD
+Rdgd    4  6    10meg
+.MODEL DGD D(M=0.74   CJO=925P    VJ=0.62)
+M3      7  9  1  1  INTER
+E3      9  1  4  1  -2
+.ENDS FQU7P20_FC
+.SUBCKT  NDP6020P_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.75*{-0.0028*TEMP+1.07}}  KP={-0.02*TEMP+17} THETA=0.096  VMAX=5E5  LEVEL=3)
+Cgs     1    3    1500p
+Rd     20    4    10m TC=0.0044
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00052*TEMP+0.987}}   M=0.35  CJO=1200p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    10m TC=0.0044
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2600p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6  CJO=2600p   VJ=0.4)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDP6020P_FC
+.SUBCKT  NDP603AL_FC 20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.00336*TEMP+1.084}}  KP={-0.03*TEMP+18.75} THETA=0.086  VMAX=1.4E5  LEVEL=3)
+Cgs     1    3    800p
+Rd     20    4    2m TC=0.00424
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00068*TEMP+0.983}}   M=0.377  CJO=1083p   VJ=1.22)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=37.9m   TT=55n)
+Ra      4    2    7m TC=0.00424
+Rs      3    5    1m
+Ls      5    30   5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1700p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1700p   VJ=0.193)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDP603AL_FC
+.SUBCKT  NDB603AL_FC 20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.00336*TEMP+1.084}}  KP={-0.03*TEMP+18.75} THETA=0.086  VMAX=1.4E5  LEVEL=3)
+Cgs     1    3    800p
+Rd     20    4    2m TC=0.00424
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00068*TEMP+0.983}}   M=0.377  CJO=1083p   VJ=1.22)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=37.9m   TT=55n)
+Ra      4    2    7m TC=0.00424
+Rs      3    5    1m
+Ls      5    30   5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1700p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=1700p   VJ=0.193)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDB603AL_FC
+.SUBCKT  NDC631N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.75*{-0.00352*TEMP+1.088}}  KP={-0.03*TEMP+16.75} THETA=0.086 VMAX=4E5  LEVEL=3)
+Cgs     1    3    800p
+Rd     20    4    8m TC=0.0056
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.00088*TEMP+0.978}}   M=0.3  CJO=800p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    22m TC=0.0056
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1000p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=900p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDC631N_FC
+.SUBCKT  NDC651N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.00264*TEMP+1.066}}  KP={-0.013*TEMP+7.425} THETA=0.056 VMAX=4E5  LEVEL=3)
+Cgs     1    3    300p
+Rd     20    4    4m TC=0.00432
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00108*TEMP+0.973}}   M=0.3  CJO=300p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    10m TC=0.00432
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    550p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=550p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDC651N_FC
+.SUBCKT  NDC652P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.85*{-0.00216*TEMP+1.054}}  KP={-0.007*TEMP+4.375} THETA=0.056  VMAX=4E5  LEVEL=3)
+Cgs     1    3    380p
+Rd     20    4    10m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}}   M=0.3  CJO=380p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    30m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    500p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=900p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDC652P_FC
+.SUBCKT  NDC7002N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={2.1*{-0.00192*TEMP+1.048}} KP={-0.0009*TEMP+0.385} THETA=0.056 VMAX=4E5  LEVEL=3)
+Cgs     1    3    40p
+Rd     20    4    92m TC=0.00704
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={50*{0.00096*TEMP+0.976}}   M=0.3  CJO=40p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    130m TC=0.00704
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    45p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=45p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDC7002N_FC
+.SUBCKT  NDC7003P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-2.7*{-0.0014*TEMP+1.035}}  KP={-0.0006*TEMP+0.23} THETA=0.056  VMAX=4E5  LEVEL=3)
+Cgs     1    3    40p
+Rd     20    4    680m TC=0.00544
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={50*{0.00088*TEMP+0.978}}   M=0.3  CJO=40p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    1050m TC=0.00544
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    75p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=75p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDC7003P_FC
+.SUBCKT  NDH8304P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.0032*TEMP+1.08}}  KP={-0.02*TEMP+14.5} THETA=0.086  VMAX=4E5  LEVEL=3)
+Cgs     1    3    1200p
+Rd     20    4    18m TC=0.0044
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00064*TEMP+0.984}}   M=0.3  CJO=600p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    18m TC=0.0044
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2000p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.65   CJO=2000p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDH8304P_FC
+.SUBCKT  NDH832P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.9*{-0.00296*TEMP+1.074}}  KP={-0.02*TEMP+14.5} THETA=0.086  VMAX=4E5  LEVEL=3)
+Cgs     1    3    600p
+Rd     20    4    4m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.000624*TEMP+0.9844}}   M=0.3  CJO=600p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    8m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2500p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=2200p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDH832P_FC
+.SUBCKT  NDM3000Q1_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.7*{-0.00216*TEMP+1.054}} KP={-0.005*TEMP+4.525} THETA=0.086  VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    60m TC=0.0036
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00064*TEMP+0.984}}   M=0.25  CJO=310p   VJ=0.51)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=90m   TT=29n)
+Ra      4    2    59m TC=0.0036
+Rs      3    5    2m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1100p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.31   CJO=600p   VJ=0.18)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDM3000Q1_FC
+.SUBCKT  NDM3000Q2_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.5*{-0.00248*TEMP+1.062}}  KP={-0.014*TEMP+7.55} THETA=0.086  VMAX=5E5  LEVEL=3)
+Cgs     1    3    359p
+Rd     20    4    10m TC=0.0036
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.0008*TEMP+0.98}}   M=0.35  CJO=290p   VJ=0.9)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=70n)
+Ra      4    2    21m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1050p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.325   CJO=1050p   VJ=0.039)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDM3000Q2_FC
+.SUBCKT  NDM3000Q3_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.7*{-0.00216*TEMP+1.054}}  KP={-0.005*TEMP+4.525} THETA=0.086  VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    60m TC=0.0036
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00064*TEMP+0.984}}   M=0.25  CJO=310p   VJ=0.51)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=90m   TT=29n)
+Ra      4    2    59m TC=0.0036
+Rs      3    5    2m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1100p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.31   CJO=600p   VJ=0.18)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDM3000Q3_FC
+.SUBCKT  NDM3000Q4_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.5*{-0.00248*TEMP+1.062}}  KP={-0.0014*TEMP+7.55} THETA=0.086  VMAX=5E5  LEVEL=3)
+Cgs     1    3    359p
+Rd     20    4    10m TC=0.0036
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.0008*TEMP+0.98}}   M=0.35  CJO=290p   VJ=0.9)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=70n)
+Ra      4    2    21m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1050p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.325   CJO=1050p   VJ=0.039)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDM3000Q4_FC
+.SUBCKT  NDM3000Q5_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.7*{-0.00216*TEMP+1.054}}  KP={-0.005*TEMP+4.525} THETA=0.086 VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    60m TC=0.0036
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00064*TEMP+0.984}}   M=0.25  CJO=310p   VJ=0.51)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=90m   TT=29n)
+Ra      4    2    59m TC=0.0036
+Rs      3    5    2m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1100p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.31   CJO=600p   VJ=0.18)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDM3000Q5_FC
+.SUBCKT  NDM3000Q6_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.5*{-0.00248*TEMP+1.062}}  KP={-0.014*TEMP+7.55} THETA=0.086  VMAX=5E5  LEVEL=3)
+Cgs     1    3    359p
+Rd     20    4    10m TC=0.0036
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.0008*TEMP+0.98}}   M=0.35  CJO=290p   VJ=0.9)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=70n)
+Ra      4    2    21m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1050p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.325   CJO=1050p   VJ=0.039)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDM3000Q6_FC
+.SUBCKT  NDS0605_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.9*{-0.0012*TEMP+1.03}}  KP={-0.0006*TEMP+0.315} THETA=0.086 VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    40p
+Rd     20    4    1.4 TC=0.0064
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={60*{0.00096*TEMP+0.976}}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    1.2 TC=0.0064
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    85p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=85p   VJ=0.120)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS0605_FC
+.SUBCKT  NDS0610_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-1.9*{-0.0012*TEMP+1.03}}  KP={-0.0006*TEMP+0.315} THETA=0.086  VMAX=3.8E5  LEVEL=3)
+Cgs     1    3    40p
+Rd     20    4    1.4 TC=0.0064
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={60*{0.00096*TEMP+0.976}}   M=0.35  CJO=100p   VJ=1.0)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    1.2 TC=0.0064
+Rs      3    5    10m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    85p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=85p   VJ=0.120)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS0610_FC
+.SUBCKT  NDS331N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.8*{-0.0032*TEMP+1.08}}  KP={-0.011*TEMP+6} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    150p
+Rd     20    4    20m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.0008*TEMP+0.98}}   M=0.3  CJO=200p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    25m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    550p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=300p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS331N_FC
+.SUBCKT  NDS332P_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-0.65*{-0.00148*TEMP+1.037}}  KP={-0.006*TEMP+3.25} THETA=0.096  VMAX=4E5  LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    80m TC=0.00416
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={20*{0.00068*TEMP+0.983}}   M=0.3  CJO=200p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    80m TC=0.00416
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    550p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.6   CJO=300p   VJ=0.35)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS332P_FC
+.SUBCKT  NDS335N_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={0.65*{-0.0032*TEMP+1.08}}  KP={-0.018*TEMP+8.65} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    250p
+Rd     20    4    10m TC=0.0048
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={20*{0.00084*TEMP+0.979}}   M=0.3  CJO=250p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    25m TC=0.0048
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    980p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=450p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS335N_FC
+.SUBCKT  NDS351AN_FC  20  10  30
+Rg     10    1    1
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.7*{-0.00192*TEMP+1.048}}  KP={-0.007*TEMP+2.5} THETA=0.096 VMAX=4E5  LEVEL=3)
+Cgs     1    3    180p
+Rd     20    4    10m TC=0.004
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.00104*TEMP+0.974}}   M=0.3  CJO=200p   VJ=0.8)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=100n)
+Ra      4    2    20m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.5n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    180p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=180p   VJ=0.15)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS351AN_FC
+.SUBCKT  NDS9400A_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.8*{-0.00216*TEMP+1.054}}  KP={-0.005*TEMP+4.525} THETA=0.086 VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    30m TC=0.0036
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}}   M=0.3  CJO=300p   VJ=0.9)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=29n)
+Ra      4    2    30m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    600p
+Rcgd    7    4    20meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=600p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9400A_FC
+.SUBCKT  NDS9407_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS PMOS (VTO={-2.65*{-0.00168*TEMP+1.042}}  KP={-0.014*TEMP+11.85} THETA=0.086  VMAX=2.0E5  LEVEL=3)
+Cgs     1    3    1300p
+Rd     20    4    23m TC=0.0056
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={60*{0.00088*TEMP+0.978}}   M=0.35  CJO=800p   VJ=0.8)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1E-12   N=1   RS=12.7m   TT=25n)
+Ra      4    2    38m TC=0.0056
+Rs      3    5    8m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    2200p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.55   CJO=1800p   VJ=0.120)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9407_FC
+.SUBCKT  NDS9948_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-2.8*{-0.00156*TEMP+1.039}}  KP={-0.006*TEMP+4.45} THETA=0.086 VMAX=5E5 LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    60m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={60*{0.00092*TEMP+0.977}}   M=0.3  CJO=300p   VJ=0.9)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-14   N=1   RS=40m   TT=29n)
+Ra      4    2    80m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    950p
+Rcgd    7    4    20meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=950p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9948_FC
+.SUBCKT  NDS9952AP_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.8*{-0.00216*TEMP+1.054}}  KP={-0.006*TEMP+4.65} THETA=0.086 VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    30m TC=0.0036
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}}   M=0.3  CJO=300p   VJ=0.9)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=29n)
+Ra      4    2    30m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    600p
+Rcgd    7    4    20meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=600p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9952AP_FC
+.SUBCKT  NDS9952AN_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.00248*TEMP+1.062}}  KP={-0.014*TEMP+7.55} THETA=0.086  VMAX=5E5  LEVEL=3)
+Cgs     1    3    350p
+Rd     20    4    10m TC=0.0036
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0008*TEMP+0.98}}   M=0.35  CJO=290p   VJ=0.9)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=70n)
+Ra      4    2    10m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    500p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.325   CJO=500p   VJ=0.039)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9952AN_FC
+.SUBCKT  NDS9953A_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.8*{-0.00216*TEMP+1.054}}  KP={-0.006*TEMP+4.65} THETA=0.086 VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    400p
+Rd     20    4    30m TC=0.0036
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}}   M=0.3  CJO=300p   VJ=0.9)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=29n)
+Ra      4    2    30m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    600p
+Rcgd    7    4    20meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=600p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9953A_FC
+.SUBCKT  NDS9956A_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL DMOS NMOS (VTO={1.8*{-0.00248*TEMP+1.062}}  KP={-0.014*TEMP+7.55} THETA=0.086  VMAX=5E5  LEVEL=3)
+Cgs     1    3    350p
+Rd     20    4    10m TC=0.0036
+Dds     3    4    DDS
+.MODEL     DDS    D(BV={30*{0.0008*TEMP+0.98}}   M=0.35  CJO=290p   VJ=0.9)
+Dbody   3   20    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=70n)
+Ra      4    2    10m TC=0.0036
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL   INTER    NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    500p
+Rcgd    7    4    10meg
+Dgd     6    4    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.325   CJO=500p   VJ=0.039)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDS9956A_FC
+.SUBCKT  NDT014_FC  20  10  30
+Rg  10  1  3
+M1   2  1  3   3   DMOS    L=1u   W=1u
+.MODEL  DMOS  NMOS(VTO={3.1*{-0.00184*TEMP+1.046}}  KP={-0.007*TEMP+3.175} THETA=0.056 VMAX=1.9E5  LEVEL=3)
+Cgs   1  3   150p
+Rd   20  4    20m TC=0.00648
+Dds   3  4   DDS
+.MODEL   DDS   D(BV={60*{0.00072*TEMP+0.982}}   M=0.34  CJO=312p   VJ=0.8)
+Dbody   3   20   DBODY
+.MODEL   DBODY   D(IS=1.4E-13   N=1   RS=116m   TT=52n)
+Ra    4    2    45m TC=0.00648
+Rs    3    5    10m
+Ls    5    30   5n
+M2    1    8   6   6   INTER
+E2    8    6   4   1   2
+.MODEL   INTER   NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax   7   4    200p
+Rcgd     7   4    10meg
+Dgd      6   4    DGD
+Rdgd     4   6    10meg
+.MODEL    DGD   D(M=0.54  CJO=200p   VJ=0.214)
+M3     7   9   1   1   INTER
+E3     9   1   4   1   -2
+.ENDS NDT014_FC
+.SUBCKT  NDT014L_FC  20  10  30
+Rg  10  1  3
+M1   2  1  3   3   DMOS    L=1u   W=1u
+.MODEL  DMOS  NMOS(VTO={1.5*{-0.0022*TEMP+1.055}}   KP={-0.01*TEMP+5.45} THETA=0.086  VMAX=2.2E5  LEVEL=3)
+Cgs   1  3   200p
+Rd   20  4    20m TC=0.0054
+Dds   3  4   DDS
+.MODEL   DDS   D(BV={60*{0.00072*TEMP+0.982}}   M=0.34  CJO=312p   VJ=0.8)
+Dbody   3   20   DBODY
+.MODEL   DBODY   D(IS=1.4E-13   N=1   RS=116m   TT=52n)
+Ra    4    2    50m TC=0.0054
+Rs    3    5    10m
+Ls    5    30   5n
+M2    1    8   6   6   INTER
+E2    8    6   4   1   2
+.MODEL   INTER   NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax   7   4    500p
+Rcgd     7   4    10meg
+Dgd      6   4    DGD
+Rdgd     4   6    10meg
+.MODEL    DGD   D(M=0.54  CJO=500p   VJ=0.214)
+M3     7   9   1   1   INTER
+E3     9   1   4   1   -2
+.ENDS NDT014L_FC
+.SUBCKT  NDT2955_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-2.6*{-0.00156*TEMP+1.039}}  KP={-0.007*TEMP+4.475} THETA=0.086 VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    480p
+Rd     20    4    70m TC=0.004
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={60*{0.00096*TEMP+0.976}}   M=0.3  CJO=300p   VJ=0.9)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=40m   TT=29n)
+Ra      4    2    80m TC=0.004
+Rs      3    5    1m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    880p
+Rcgd    7    4    20meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.5   CJO=880p   VJ=0.12)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDT2955_FC
+.SUBCKT  NDT410EL_FC  20  10  30
+Rg  10  1  3
+M1   2  1  3   3   DMOS    L=1u   W=1u
+.MODEL  DMOS  NMOS(VTO={1.5*{-0.00336*TEMP+1.084}}  KP={-0.01*TEMP+5.45} THETA=0.086  VMAX=2.2E5  LEVEL=3)
+Cgs   1  3   500p
+Rd   20  4    80m TC=0.0092
+Dds   3  4   DDS
+.MODEL   DDS   D(BV={100*{0.0008*TEMP+0.98}}   M=0.36  CJO=303p   VJ=1.18)
+Dbody   3   20   DBODY
+.MODEL   DBODY   D(IS=1.4E-13   N=1   RS=119m   TT=53n)
+Ra    4    2    80m TC=0.0092
+Rs    3    5    2m
+Ls    5    30   5n
+M2    1    8   6   6   INTER
+E2    8    6   4   1   2
+.MODEL   INTER   NMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax   7   4    1300p
+Rcgd     7   4    10meg
+Dgd      6   4    DGD
+Rdgd     4   6    10meg
+.MODEL    DGD   D(M=0.51  CJO=500p   VJ=0.047)
+M3     7   9   1   1   INTER
+E3     9   1   4   1   -2
+.ENDS NDT410EL_FC
+.SUBCKT  NDT452P_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.7*{-0.00248*TEMP+1.062}}  KP={-0.013*TEMP+8.825} THETA=0.086  VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    200p
+Rd     20    4    55m TC=0.00344
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}}   M=0.25  CJO=310p   VJ=0.51)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=90m   TT=29n)
+Ra      4    2    55m TC=0.00344
+Rs      3    5    2m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1100p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.31   CJO=600p   VJ=0.18)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDT452P_FC
+.SUBCKT  NDT454P_FC  20  10  30
+Rg     10    1    3
+M1      2    1    3    3    DMOS    L=1u   W=1u
+.MODEL  DMOS PMOS (VTO={-1.95*{-0.0026*TEMP+1.065}}  KP={-0.02*TEMP+14.5} THETA=0.086  VMAX=5E5 TOX=4.25E-8 LEVEL=3)
+Cgs     1    3    300p
+Rd     20    4    15m TC=0.00424
+Dds     4    3    DDS
+.MODEL     DDS    D(BV={30*{0.00064*TEMP+0.984}}   M=0.25  CJO=310p   VJ=0.51)
+Dbody   20   3    DBODY
+.MODEL   DBODY    D(IS=1.4E-13   N=1   RS=90m   TT=29n)
+Ra      4    2    10m TC=0.00424
+Rs      3    5    2m
+Ls      5    30   0.9n
+M2      1    8    6    6   INTER
+E2      8    6    4    1   2
+.MODEL  INTER     PMOS(VTO=0  KP=10   LEVEL=1)
+Cgdmax  7    4    1700p
+Rcgd    7    4    10meg
+Dgd     4    6    DGD
+Rdgd    4    6    10meg
+.MODEL     DGD    D(M=0.31   CJO=1700p   VJ=0.18)
+M3      7    9    1    1   INTER
+E3      9    1    4    1   -2
+.ENDS NDT454P_FC

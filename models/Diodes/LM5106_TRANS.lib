@@ -1,0 +1,56 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5106_TRANS.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PSpice Model Editor - Version 16.2.0
+*LM5106
+*****************************************************************************
+*  (C) Copyright 2017, 2014 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer.
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center,Texas Instruments Inc.
+* Part: LM5106
+* Date: 03MAR2017
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number:
+* EVM Users Guide:
+* Datasheet: SNVS424B-JANUARY 2006-REVISED OCTOBER 2009
+*
+*
+* Model Version: Final 1.2
+*
+*****************************************************************************
+*
+* Updates:
+* Final 1.20
+*<Made this change to the model>
+*       1. Internal boot diode has been removed.
+*
+*
+* Final 1.10
+*<Made this change to the model>
+*       1. Added VSS as internal reference to IN,EN and VDD as per datasheet
+*
+* Final 1.00
+* Release to Web
+*
+*****************************************************************************
+* ----
+
+.SUBCKT D_D1 1 2
+D1 1 2 DD1
+.MODEL DD1 D( IS=1e-15 TT=10p Rs=0.05 N=0.1  )
+.ENDS D_D1

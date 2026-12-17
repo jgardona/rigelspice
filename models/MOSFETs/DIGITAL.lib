@@ -1,0 +1,18 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/DIGITAL.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1992-1997
+* All Rights Reserved
+**********
+**********
+* SRC=BUF;BUF;Digital;Generic;Buffer
+* ----
+
+.MODEL CD4011BN NMOS (LEVEL=1 VTO=3.5 KP=2.9M GAMMA=3.97U PHI=.75 LAMBDA=1.87M RD=20.2 RS=184.1 IS=31.2F PB=.8 MJ=.46 CBD=21.2P CBS=25.4P CGSO=31.2N CGDO=26N CGBO=42.8N)
+.MODEL CD4011BP PMOS (LEVEL=1 VTO=-3.0 KP=2M GAMMA=3.97U PHI=.75 LAMBDA=1.87M RD=28.2 RS=145.2 IS=31.2F PB=.8 MJ=.46 CBD=15.9P CBS=19P CGSO=23.4N CGDO=19.5N CGBO=32.1N)

@@ -1,0 +1,45 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/vishay.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.subckt schottkya_SI 7 5
+r1 6 5  rtemp .023
+d1 7 6  sdiode
+.model sdiode d ( cjo=500e-12 vj=0.38 xti=2 rs=0 fc=0.5 is=2.4e-6 ik=0.85 eg=0.69 n=1 bv=32)
+.model rtemp r (tc1=0.15e-2   tc2=30e-6)
+.ends schottky_SI
+.subckt schottkyb_SI 7 5
+r1 6 5  rtemp 0.036
+d1 7 6  sdiode
+.model sdiode d (cjo=300e-12 vj=0.38 xti=2 rs=0 fc=0.5 is=1.4e-6 ik=0.85 eg=0.69 n=1 bv=32)
+.model rtemp r (tc1=0.31e-2   tc2=30e-6)
+.ends schottky_SI
+.subckt schottkyc_SI 7 5
+r1 6 5  rtemp .023
+d1 7 6  sdiode
+.model sdiode d ( cjo=500e-12 vj=0.38 xti=2 rs=0 fc=0.5 is=2.4e-6 ik=0.85 eg=0.69 n=1 bv=32)
+.model rtemp r (tc1=0.15e-2   tc2=30e-6)
+.ends schottky_SI
+.SUBCKT SI6923DQ_SI 4 1 2
+M1  3 1 2 2 PMOS W=828290u   L=.5u
+M2  2 1 2 4 NMOS W=828290u  L=0.7u
+R1 4 3 RTEMP 13e-3
+CGS  1 2 1350e-12
+DBODY 4 2 DBODY
+.MODEL  PMOS    PMOS(LEVEL = 3  TOX     = 3E-8 RS   = 12e-3  RD   = 0     NSUB   = 1.1E16 KP   = 1.46e-5  UO   = 300 VMAX  = 0     XJ   = .5E-6   KAPPA  = 3.5e-3 ETA   = 1.0E-4        TPG   = -1 IS  = 0     LD  = 0 CGSO  = 0     CGDO  = 0     CGBO  = 0 NFS   = .8E12 DELTA   = 0.1)
+.MODEL  NMOS       NMOS (  LEVEL  = 3               TOX    = 3E-8 NSUB  = 6E16   NFS   =  1E11  TPG  = -1)
+.MODEL DBODY D (CJO=500e-12 VJ=.65    M=0.35 FC=0.5 IS=1E-15 TT=17.4E-8 N=1 BV=40 rs=2.7e-5)
+.MODEL RTEMP RES (TC1=6.2E-3   TC2=1.5E-6)
+.ENDS
+.SUBCKT SI6923SCHOT_SI 7 5
+R1 6 5  RTEMP .036
+D1 7  6  SDIODE
+.MODEL SDIODE D ( CJO=300E-12 VJ=.38 XTI=2 RS=0 FC=0.5 IS=1.4E-6 IKF=0.85 EG=0.69 N=1.1 BV=22)
+.MODEL RTEMP RES (TC1=.31E-2   TC2=30E-6)
+.ENDS

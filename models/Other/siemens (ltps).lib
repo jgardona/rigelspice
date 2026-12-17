@@ -1,0 +1,1693 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/siemens.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Infineon Semiconductors (formerly Siemens)
+* Library of EPCOS Varistors(MOV), Inductors, and NTC Thermistors
+*   (formerly Siemens)
+*
+* $Revision:   1.0  $
+* $Author:   HIRASUNA  $
+* $Date:   15 Apr 2000 $
+*
+*---------------------------------------------------------------
+*
+*   All liabilities for device and specifications including quality
+*   and contract conditions must only be derived from there. INFINEON
+*   does not guarantee the correctness of the parameters on the disk.
+*   Especially no guarantee is given for the updating of the
+*   parameters. For all details please ask your regional INFINEON
+*   partner.
+*
+*****************************************************************
+***************************************************************
+* Infineon Technologies Discrete & RF Semiconductors          *
+* SPICE Library Version 4.04                 29.03.1999       *
+*********************************************************************
+* This library contains the following Infineon Technologies Diodes: *
+*                                                                   *
+* BA582      BA592      BA595      BAL74      BAL99      BAR64      *
+* BAR74      BAR99      BAS116     BAS125                BAS16      *
+* BAS21      BAS28      BAS40      BAS70      BAT14-098  BAT15-03W  *
+*            BAT15-098                        BAT18      BAT60A     *
+* BAT62      BAT63      BAT64      BAT65      BAT66      BAT68      *
+* BAT165     BAV70      BAV74      BAV99      BAW100     BAW101     *
+* BAW56      BAW78D     BB515      BB535      BB545      BB639      *
+* BB804      BB814      BB833      BB914      SMBD2835   SMBD2836   *
+* SMBD2837   SMBD2838   SMBD6050   SMBD6100   SMBD7000   SMBD914    *
+*                                                                   *
+*********************************************************************
+*                                                             *
+*                                                             *
+* This library contains the following Infineon Technologies   *
+* RF- and SIEGET(R)25 / 45 -Transistors:                      *
+*                                                             *
+*  BFG19S     |  BFP183     |  BFR92P     |  BFR194  #        *
+*  BFG135A    |  BFP183W    |  BFR92W     |  BFR280           *
+*  BFG193     |  BFP193     |  BFR93A     |  BFR280W          *
+*  BFG194  #  |  BFP193W    |  BFR93AW    |  BFS17            *
+*  BFG196     |  BFP194  #  |  BFR106     |  BF517            *
+*  BFG235     |  BFP196     |  BFR180     |                   *
+*  BFP81      |  BFP196W    |  BFR180W    |  BFS480           *
+*  BFP93A     |  BFP280     |  BFR181     |  BFS481           *
+*  BFP136W    |  BFP280W    |  BFR181W    |  BFS482           *
+*  BFP180     |  BFP405     |  BFR182     |  BFS483           *
+*  BFP180W    |  BFP420     |  BFR182W    |  BFT92  #         *
+*  BFP181     |  BFP450     |  BFR183     |  BFT92W #         *
+*  BFP181W    |  BFP490     |  BFR183W    |  BFT93  #         *
+*  BFP182     |  BFP520     |  BFR193     |                   *
+*  BFP182W    |  BFQ81      |  BFR193W    |  #=PNP,others NPN *
+*             |  BFR35AP    |                                 *
+* Extracted on behalf of SIEMENS Small Signal Semiconductors  *
+* by:                                                         *
+* - Institut fuer Mobil- und Satellitenfunktechnik (IMST)     *
+* - DANALYSE GMBH BERLIN                                      *
+* - SIEMENS Semiconductor Group  HL HF SI CDB                 *
+* (C) 1996, 1998 SIEMENS AG                                   *
+***************************************************************
+***************************************************************
+* Infineon Technologies  Discrete & RF Semiconductors         *
+* SPICE Library Version 5.1                  29.03.1999       *
+*                                                             *
+* This library contains the following Infineon Technologies   *
+* AF-Transistors:                                             *
+*                                                             *
+*  BC327     BC328     BC338     BC338     BC807     BC808    *
+*  BC817     BC818     BC846     BC847     BC848     BC849    *
+*  BC850     BC856     BC857     BC858     BC859     BC860    *
+*  BCP72     BCV61     BCV62     BCW60     BCW61     BCW65    *
+*  BCW66     BCW67     BCW68     BCX58     BCX59     BCX70    *
+*  BCX71     BCX78     BCX79     BDP947    BDP948    BDP949   *
+*  BDP950    BDP951    BDP952    BDP953    BDP954    BDP955   *
+*  BDP956    BF517     BFS17     SMBT5086  SMBT5087  SMBT6428 *
+*  SMBT6429  SMBTA05   SMBTA06   SMBTA20   SMBTA70   SMBTA55  *
+*  SMBTA56                                                    *
+*                                                             *
+*  Extracted by: DAnalyse GmbH, Schkopauer Ring 5, Berlin     *
+*                                                             *
+*                                                             *
+*  BC368     BC369     BC635     BC636     BC637     BC638    *
+*  BC639     BC640     BCP51     BCP52     BCP53     BCP54    *
+*  BCP55     BCP56     BCP68     BCP69     BCX41     BCX42    *
+*  BCX51     BCX52     BCX53     BCX54     BCX55     BCX56    *
+*  BCX68     BCX69     BF420     BF421     BF422     BF423    *
+*  BF603     BF622     BF623     BF720     BF721     BF722    *
+*  BF723     BF799     BFN16     BFN17     BFN18     BFN19    *
+*  BFN21     BFN22     BFN23     BFN24     BFN25     BFN26    *
+*  BFN27     BFN36     BFN37     BFN39     BFP22     BFP23    *
+*  BFP25     BFP26     BSS63     BSS64     BSS79     BSS80    *
+*  BSS81     BSS82     MPSA42    MPSA43    MPSA92    MPSA93   *
+*  PZT2222   PZT2222A  PZT2907   PZT2907A  PZT3904   PZT3906  *
+*  PZT43     PZTA42    PZTA92    PZTA93    SMBT2222A SMBT2907 *
+*  SMBT2907A SMBT3904  SMBT4124  SMBT4126  SMBT4401  SMBT4403 *
+*  SMBTA42   SMBTA43   SMBTA92   SMBTA93   SMT3906   SXT2222A *
+*  SXT2907A  SXT3904   SXT3906   SXTA42    SXTA43    SXTA92   *
+*  SXTA93                                                     *
+*                                                             *
+*  Extracted by: DAZIX Intergraph                             *
+*                                                             *
+***************************************************************
+***************************************************************
+* Infineon Technologies  Discrete & RF Semiconductors         *
+* SPICE Library Version 1.0                 July 1999         *
+*                                                             *
+* This library contains the following Infineon Technologies   *
+* AF-Transistors (Chipdata):                                  *
+*                                                             *
+* BCV61A    BCV61B    BCV61C    BCV62A    BCV62B    BCV62C    *
+***************************************************************
+*
+*********************************************************************
+* Infineon Technologies Discrete & RF Semiconductors                *
+* DIODE SPICE LIBRARY                                               *
+*                  produced by danalyse gmbh   07/1999              *
+*                                                                   *
+* Rev: 99.1                             DAnalyse GmbH Berlin        *
+*                                       Tel. 0049 30 93498230       *
+*                                       Fax. 0049 30 93498231       *
+*                                       email contact@danalyse.de   *
+*                                                                   *
+* Filename: sidi.lib                                                *
+* Version:  5.0                                                     *
+* Date:     July 1999                                               *
+*********************************************************************
+* *All diodes are designed as Makromodells in Subcircuits to        *
+*  increase the model-capability's in SPICE2G6 and to include the   *
+*  AC-parameters of the packages:                                   *
+*  - For the PIN-diodes is a model applied, published from WALSTON. *
+*    Only the BAR63/65 are with a model, consisting of two diodes   *
+*    in parallel.                                                   *
+*  - All diodes have parallel-resistors for a better reverse        *
+*    behaviour. These resistors need a negative and non-linear      *
+*    temperature dependency. In this case the model show's problems *
+*    at higher temperatures. Therefor is no temperature-coefficient *
+*    of the parallel-resistor in the model's and the model's have a *
+*    too low temperature-dependence of the reverse current.         *
+*  - Several diodes have a non-linear rising reverse current. This  *
+*    behaviour is with the parallel-resistor not model-able.        *
+* *The temperature-dependence of the reverse breakdown voltage and  *
+*  the ohmic series resistance (parameter RS) are in SPICE2G6 not   *
+*  adaptable.                                                       *
+* *Several SI-varactor-diodes have a C/U-behaviour, which is not    *
+*  exact model-able (BB439, BB831, BBY53, BBY57). In many other     *
+*  cases is a parameter Vj with a very high value applyed.          *
+* *Several Si-schottky-diodes and two PIN-diodes need a very low    *
+*  parameter Vj(BAR63/65 and BAT14,15,60A,60B,62,63,68). The value  *
+*  is limited to 0.224 for model-use at 85degC. This value can      *
+*  produce simulator-warnings at higher temperatures.               *
+*********************************************************************
+* This library contains the following Infineon Technologies Diodes: *
+*                                                                   *
+*Si-PIN-diodes:                                                     *
+*BA592 BA892                                                        *
+*BA595                                                              *
+*BA597                                                              *
+*BAR63-03w BAR63-02w                                                *
+*BAR64-03w BAR64-02w                                                *
+*BAR65-03w BAR65-02w                                                *
+*                                                                   *
+*Si-schottky-diodes:                                                *
+*BAS40-04w                                                          *
+*BAS70-04w                                                          *
+*BAT14-03w                                                          *
+*BAT15-03w                                                          *
+*BAT165                                                             *
+*BAT60A                                                             *
+*BAT60B                                                             *
+*BAT62-03w BAT62-02w                                                *
+*BAT63-03w BAT63-02w                                                *
+*BAT68-03w                                                          *
+*                                                                   *
+*Si-varactor-diodes:                                                *
+*BB439                                                              *
+*BB535  BB555                                                       *
+*BB545  BB565                                                       *
+*BB639  BB659                                                       *
+*BB639c BB659c                                                      *
+*BB644  BB664                                                       *
+*BB669  BB689                                                       *
+*BB804                                                              *
+*BB814                                                              *
+*BB831                                                              *
+*BB833                                                              *
+*BB835                                                              *
+*BB837  BB857                                                       *
+*BB914                                                              *
+*BBY51-03w BBY51-02w                                                *
+*BBY52-03w BBY52-02w                                                *
+*BBY53-03w BBY53-02w                                                *
+*BBY55-03w BBY55-02w                                                *
+*BBY56-03w BBY56-02w                                                *
+*BBY57-03w BBY57-02w                                                *
+*BBY58-03w BBY58-02w                                                *
+*                                                                   *
+*********************************************************************
+********************************************
+* Infineon Technologies                    *
+* Digital Transistors                      *
+* SPICE Models (2G6 Syntax)                *
+* Edition: 1.1                             *
+* Date:    Oct. 1999                       *
+* Author:  J.P. Schaffer                   *
+********************************************
+* This file contains the following types:  *
+*                                          *
+* Name       R1[kOhm] R2[kOhm] Package     *
+*                                          *
+* BCR103     2.2      2.2      SOT-23      *
+* BCR108     2.2      47.0     SOT-23      *
+* BCR108T    2.2      47.0     SC-75       *
+* BCR108W    2.2      47.0     SOT-323     *
+* BCR112     4.7      4.7      SOT-23      *
+* BCR112W    4.7      4.7      SOT-323     *
+* BCR116     4.7      47.0     SOT-23      *
+* BCR116W    4.7      47.0     SOT-323     *
+* BCR119     4.7      -        SOT-23      *
+* BCR119W    4.7      -        SOT-323     *
+* BCR129     10.0     -        SOT-23      *
+* BCR129T    10.0     -        SC-75       *
+* BCR133     10.0     10.0     SOT-23      *
+* BCR133T    10.0     10.0     SC-75       *
+* BCR133W    10.0     10.0     SOT-323     *
+* BCR135     10.0     47.0     SOT-23      *
+* BCR135T    10.0     47.0     SC-75       *
+* BCR135W    10.0     47.0     SOT-323     *
+* BCR139     22.0     -        SOT-23      *
+* BCR141     22.0     22.0     SOT-23      *
+* BCR141T    22.0     22.0     SC-75       *
+* BCR141W    22.0     22.0     SOT-323     *
+* BCR142     22.0     47.0     SOT-23      *
+* BCR142T    22.0     47.0     SC-75       *
+* BCR142W    22.0     47.0     SOT-323     *
+* BCR146     47.0     22.0     SOT-23      *
+* BCR146W    47.0     22.0     SOT-323     *
+* BCR148     47.0     47.0     SOT-23      *
+* BCR148T    47.0     47.0     SC-75       *
+* BCR148W    47.0     47.0     SOT-323     *
+* BCR153     2.2      2.2      SOT-23      *
+* BCR158     2.2      47.0     SOT-23      *
+* BCR158T    2.2      47.0     SC-75       *
+* BCR158W    2.2      47.0     SOT-323     *
+* BCR162     4.7       4.7     SOT-23      *
+* BCR162T    4.7       4.7     SC-75       *
+* BCR162W    4.7       4.7     SOT-323     *
+* BCR166     4.7      47.0     SOT-23      *
+* BCR166W    4.7      47.0     SOT-323     *
+* BCR169     4.7      -        SOT-23      *
+* BCR169W    4.7      -        SOT-323     *
+* BCR179     10.0     -        SOT-23      *
+* BCR183     10.0     10.0     SOT-23      *
+* BCR183T    10.0     10.0     SC-75       *
+* BCR183W    10.0     10.0     SOT-323     *
+* BCR185     10.0     47.0     SOT-23      *
+* BCR185W    10.0     47.0     SOT-323     *
+* BCR189     22.0     -        SOT-23      *
+* BCR191     22.0     22.0     SOT-23      *
+* BCR191W    22.0     22.0     SOT-323     *
+* BCR192     22.0     47.0     SOT-23      *
+* BCR192T    22.0     47.0     SC-75       *
+* BCR192W    22.0     47.0     SOT-323     *
+* BCR196     47.0     22.0     SOT-23      *
+* BCR196W    47.0     22.0     SOT-323     *
+* BCR198     47.0     47.0     SOT-23      *
+* BCR198T    47.0     47.0     SC-75       *
+* BCR198W    47.0     47.0     SOT-323     *
+* BCR503     2.2      2.2      SOT-23      *
+* BCR505     2.2      10.0     SOT-23      *
+* BCR512     4.7      4.7      SOT-23      *
+* BCR519     4.7      -        SOT-23      *
+* BCR521     1.0      1.0      SOT-23      *
+* BCR523     1.0      10.0     SOT-23      *
+* BCR533     10.0     10.0     SOT-23      *
+* BCR553     2.2      2.2      SOT-23      *
+* BCR555     2.2      10.0     SOT-23      *
+* BCR562     4.7      4.7      SOT-23      *
+* BCR569     4.7      -        SOT-23      *
+* BCR571     1.0      1.0      SOT-23      *
+* BCR573     1.0      10.0     SOT-23      *
+* BCR583     10.0     10.0     SOT-23      *
+********************************************
+**************************************************************
+* Infineon Technologies                                      *
+* Digital Transistor Arrays (including Package Parasitics)   *
+* SPICE Models (2G6 Syntax)                                  *
+* Edition: 1.0                                               *
+* Date:    Oct. 1999                                         *
+* Author:  J.P. Schaffer                                     *
+**************************************************************
+* This file contains the following types:                    *
+*                                                            *
+*            R1[kOhm] R2[kOhm] R1[kOhm] R2[kOhm]             *
+* Name       T1       T1       T2       T2       Package     *
+*                                                            *
+* BCR08PN    2.2      47       2.2      47       SOT-363     *
+* BCR10PN    10       10       10       10       SOT-363     *
+* BCR19PN    4.7      -        4.7      -        SOT-363     *
+* BCR22PN    22       22       22       22       SOT-363     *
+* BCR35PN    10       47       10       47       SOT-363     *
+* BCR39PN    2.2      47       2.2      47       SOT-363     *
+* BCR48PN    2.2      47       2.2      47       SOT-363     *
+* BCR108S    2.2      47.0     2.2      47.0     SOT-363     *
+* BCR108U    2.2      47.0     2.2      47.0     SC-74       *
+* BCR108UPN  2.2      47.0     2.2      47.0     SC-74       *
+* BCR112S    4.7      4.7      4.7      4.7      SOT-363     *
+* BCR112U    4.7      4.7      4.7      4.7      SC-74       *
+* BCR112UPN  4.7      4.7      4.7      4.7      SC-74       *
+* BCR116S    4.7      47.0     4.7      47.0     SOT-363     *
+* BCR116U    4.7      47.0     4.7      47.0     SC-74       *
+* BCR116UPN  4.7      47.0     4.7      47.0     SC-74       *
+* BCR119S    4.7      -        4.7      -        SOT-363     *
+* BCR119U    4.7      -        4.7      -        SC-74       *
+* BCR119UPN  4.7      -        4.7      -        SC-74       *
+* BCR129S    10.0     -        10.0     -        SOT-363     *
+* BCR133S    10.0     10.0     10.0     10.0     SOT-363     *
+* BCR133U    10.0     10.0     10.0     10.0     SC-74       *
+* BCR133UPN  10.0     10.0     10.0     10.0     SC-74       *
+* BCR135S    10.0     47.0     10.0     47.0     SOT-363     *
+* BCR135U    10.0     47.0     10.0     47.0     SC-74       *
+* BCR135UPN  10.0     47.0     10.0     47.0     SC-74       *
+* BCR139U    22.0     -        22.0     -        SC-74       *
+* BCR141S    22.0     22.0     22.0     22.0     SOT-363     *
+* BCR141U    22.0     22.0     22.0     22.0     SC-74       *
+* BCR141UPN  22.0     22.0     22.0     22.0     SC-74       *
+* BCR142U    22.0     47.0     22.0     47.0     SC-74       *
+* BCR142UPN  22.0     47.0     22.0     47.0     SC-74       *
+* BCR146U    47.0     22.0     47.0     22.0     SC-74       *
+* BCR146UPN  47.0     22.0     47.0     22.0     SC-74       *
+* BCR148S    47.0     47.0     47.0     47.0     SOT-363     *
+* BCR148U    47.0     47.0     47.0     47.0     SC-74       *
+* BCR148UPN  47.0     47.0     47.0     47.0     SC-74       *
+* BCR158S    2.2      47.0     2.2      47.0     SOT-363     *
+* BCR158U    2.2      47.0     2.2      47.0     SC-74       *
+* BCR162U    4.7      4.7      4.7      4.7      SC-74       *
+* BCR166U    4.7      47.0     4.7      47.0     SC-74       *
+* BCR169S    4.7      -        4.7      -        SOT-363     *
+* BCR169U    4.7      -        4.7      -        SC-74       *
+* BCR179S    10.0     -        10.0     -        SOT-363     *
+* BCR183S    10.0     10.0     10.0     10.0     SOT-363     *
+* BCR183U    10.0     10.0     10.0     10.0     SC-74       *
+* BCR185S    10.0     47.0     10.0     47.0     SOT-363     *
+* BCR185U    10.0     47.0     10.0     47.0     SC-74       *
+* BCR189U    22.0     -        22.0     -        SC-74       *
+* BCR191S    22.0     22.0     22.0     22.0     SOT-363     *
+* BCR191U    22.0     22.0     22.0     22.0     SC-74       *
+* BCR192U    22.0     47.0     22.0     47.0     SC-74       *
+* BCR198S    47.0     47.0     47.0     47.0     SOT-363     *
+* BCR198U    47.0     47.0     47.0     47.0     SC-74       *
+**************************************************************
+*****************************************************************
+* SIEMENS SIPMOS Small Signal Components                        *
+* SPICE Library Version 1.0                                     *
+*                                                               *
+* Models provided by SIEMENS are not warranted by SIEMENS as    *
+* fully representing all of the specifications and operating    *
+* characteristics of the semiconductor product to which the     *
+* model relates. The models describe the characteristics of a   *
+* typical device.                                               *
+* In all cases, the current data sheet information for a given  *
+* device is the final design guideline and the only actual      *
+* performance specification.                                    *
+* Altough models can be a useful tool in evaluating device      *
+* performance, they cannot model exact device performance under *
+* all conditions, nor are they intended to replace bread-       *
+* boarding for final verification. SIEMENS reserves the right   *
+* to change models without prior notice.                        *
+*                                                               *
+* This library contains the following                           *
+* SIEMENS SIPMOS Transistors:                                   *
+*                                                               *
+*   BS170       BSP319       BSS138                             *
+*   BSP125      BSP88        BSS145      BSS92                  *
+*   BSP149      BSP89        BSS229      BSS98                  *
+*   BSP171      BSS100       BSS295                             *
+*   BSP295      BSS101       BSS296                             *
+*   BSP299      BSS110       BSS297                             *
+*   BSP315      BSS119       BSS84                              *
+*   BSP316      BSS125       BSS87                              *
+*   BSP317      BSS129       BSS88                              *
+*   BSP318      BSS135       BSS89                              *
+*                                                               *
+*---------------------------------------------------------------*
+*****************************************************************
+* SIEMENS SIPMOS Power Transistors                              *
+* SPICE Library Version 1.0                                     *
+*                                                               *
+* Models provided by SIEMENS are not warranted by SIEMENS as    *
+* fully representing all of the specifications and operating    *
+* characteristics of the semiconductor product to which the     *
+* model relates. The model describe the characteristics of a    *
+* typical device.                                               *
+* In all cases, the current data sheet information for a given  *
+* device is the final design guideline and the only actual      *
+* performance specification.                                    *
+* Altough models can be a useful tool in evaluating device      *
+* performance, they cannot model exact device performance under *
+* all conditions, nor are they intended to replace bread-       *
+* boarding for final verification. SIEMENS reserves the right   *
+* to change models without prior notice.                        *
+*                                                               *
+* This library contains the following                           *
+* SIEMENS SIPMOS Transistors:                                   *
+*                                                               *
+*  BUZ342KL    BUZ51       BUZ71LGE    BUZ74A                   *
+*              BUZ91A      BUZ72       BUZ45B                   *
+*  BUZ12       BUZ92       BUZ311      BUZ72GE                  *
+*  BUZ323      BUZ344      BUZ50B      BUZ73AGE                 *
+*  BUZ21       BUZ100      BUZ73       BUZ173                   *
+*  BUZ10       BUZ61A      BUZ345      BUZ11GE                  *
+*  BUZ40B      BUZ76                                            *
+*  BUZ81       BUZ356      BUZ220      BUZ101                   *
+*  BUZ20       BUZ22       BUZ78       BUZ102                   *
+*              BUZ30A      BUZ10M      BUZ342                   *
+*  BUZ358      BUZ325      BUZ305      BUZ104                   *
+*  BUZ80A      BUZ60       BUZ272                               *
+*  BUZ84A      BUZ326      BUZ77A                               *
+*  BUZ171      BUZ11       BUZ341                               *
+*  BUZ41A      BUZ346      BUZ331                               *
+*  BUZ70       BUZ53A      BUZ350                               *
+*  BUZ71L      BUZ271      BUZ310                               *
+*  BUZ10L      BUZ334      BUZ31                                *
+*  BUZ64       BUZ12AL     BUZ90                                *
+*  BUZ71       BUZ73L      BUZ338                               *
+*                                                               *
+*                                                               *
+*---------------------------------------------------------------*
+*
+*****************************************************************
+*
+* EPCOS Models
+*
+*Typelist
+*of the SIOV Metal Oxide Varistors       Date: 19.09.96
+*=========================================================
+*
+*     B32K130
+*     B32K150
+*     B32K230
+*     B32K250
+*     B32K275
+*     B32K320
+*     B32K385
+*     B32K420
+*     B32K440
+*     B32K460
+*     B32K550
+*     B32K680
+*     B32K750
+*     B40K75
+*     B40K130
+*     B40K150
+*     B40K230
+*     B40K250
+*     B40K275
+*     B40K320
+*     B40K385
+*     B40K420
+*     B40K440
+*     B40K460
+*     B40K550
+*     B40K680
+*     B40K750
+*     B60K75
+*     B60K130
+*     B60K150
+*     B60K230
+*     B60K250
+*     B60K275
+*     B60K320
+*     B60K385
+*     B60K420
+*     B60K440
+*     B60K460
+*     B60K550
+*     B60K680
+*     B60K750
+*     B60K1000
+*     B80K130
+*     B80K150
+*     B80K230
+*     B80K250
+*     B80K275
+*     B80K320
+*     B80K385
+*     B80K420
+*     B80K440
+*     B80K460
+*     B80K550
+*     B80K680
+*     B80K750
+*     B80K1100
+*     CU3225K11G2
+*     CU3225K14G2
+*     CU3225K14AUTOG2
+*     CU3225K17G2
+*     CU3225K17AUTOG2
+*     CU3225K20G2
+*     CU3225K25G2
+*     CU3225K30G2
+*     CU3225K30AUTOG2
+*     CU3225K35G2
+*     CU3225K40G2
+*     CU3225K50G2
+*     CU3225K60G2
+*     CU3225K75G2
+*     CU3225K95G2
+*     CU3225K115G2
+*     CU3225K130G2
+*     CU3225K140G2
+*     CU3225K150G2
+*     CU3225K175G2
+*     CU3225K230G2
+*     CU3225K250G2
+*     CU3225K275G2
+*     CU3225K300G2
+*     CU4032K11G2
+*     CU4032K14G2
+*     CU4032K14AUTOG2
+*     CU4032K17G2
+*     CU4032K17AUTOG2
+*     CU4032K20G2
+*     CU4032K25G2
+*     CU4032K30G2
+*     CU4032K30AUTOG2
+*     CU4032K35G2
+*     CU4032K40G2
+*     CU4032K50G2
+*     CU4032K60G2
+*     CU4032K75G2
+*     CU4032K95G2
+*     CU4032K115G2
+*     CU4032K130G2
+*     CU4032K140G2
+*     CU4032K150G2
+*     CU4032K175G2
+*     CU4032K230G2
+*     CU4032K250G2
+*     CU4032K275G2
+*     CU4032K300G2
+*     CN0603M4G
+*     CN0603M6G
+*     CN0603K7G
+*     CN0603L8G
+*     CN0603K11G
+*     CN0603K14G
+*     CN0805M4G
+*     CN0805M6G
+*     CN0805L8G
+*     CN0805K11G
+*     CN0805K14G
+*     CN0805S14BAUTOG
+*     CN0805K17G
+*     CN0805K20G
+*     CN0805K25G
+*     CN1206M4G
+*     CN1206M6G
+*     CN1206L8G
+*     CN1206K11G
+*     CN1206K14G
+*     CN1206S14BAUTOG
+*     CN1206K17G
+*     CN1206K20G
+*     CN1206K25G
+*     CN1206K30G
+*     CN1206K35G
+*     CN1206K40G
+*     CN1206K50G
+*     CN1206K60G
+*     CN1210M4G
+*     CN1210M6G
+*     CN1210L8G
+*     CN1210K11G
+*     CN1210K14G
+*     CN1210S14BAUTOG
+*     CN1210K17G
+*     CN1210K20G
+*     CN1210K25G
+*     CN1210K30G
+*     CN1210K35G
+*     CN1210K40G
+*     CN1210K50G
+*     CN1210K60G
+*     CN1812M4G
+*     CN1812M6G
+*     CN1812L8G
+*     CN1812K11G
+*     CN1812K14G
+*     CN1812S14BAUTOG
+*     CN1812K17G
+*     CN1812K20G
+*     CN1812K25G
+*     CN1812K30G
+*     CN1812K35G
+*     CN1812K40G
+*     CN1812K50G
+*     CN1812K60G
+*     CN1812S60AG
+*     CN1812S95AG2
+*     CN2220M4G
+*     CN2220M6G
+*     CN2220L8G
+*     CN2220K11G
+*     CN2220K14G
+*     CN2220S14BAUTOG
+*     CN2220S14BAUTOE2G2
+*     CN2220K17G
+*     CN2220K20G
+*     CN2220K25G
+*     CN2220K30G
+*     CN2220K30AUTOG
+*     CN2220K35G
+*     CN2220K40G
+*     CN2220K50G
+*     CN2220K60G
+*     LS40K130QP
+*     LS40K150QP
+*     LS40K230QP
+*     LS40K250QP
+*     LS40K275QP
+*     LS40K320QP
+*     LS40K385QP
+*     LS40K420QP
+*     LS40K440QP
+*     LS40K460QP
+*     LS40K550QP
+*     LS40K680QP
+*     LS40K750QP
+*     PD80K1100
+*     S05K11
+*     S05K14
+*     S05K14AUTOD1
+*     S05K17
+*     S05K20
+*     S05K25
+*     S05K30
+*     S05K35
+*     S05K40
+*     S05K50
+*     S05K60
+*     S05K75
+*     S05K95
+*     S05K115
+*     S05K130
+*     S05K140
+*     S05K150
+*     S05K175
+*     S05K230
+*     S05K250
+*     S05K275
+*     S05K300
+*     S05K385
+*     S05K420
+*     S05K440
+*     S05K460
+*     S07K11
+*     S07K14
+*     S07K14AUTOD1
+*     S07K17
+*     S07K20
+*     S07K25
+*     S07K30
+*     S07K35
+*     S07K40
+*     S07K50
+*     S07K60
+*     S07S60AGS2
+*     S07K75
+*     S07K95
+*     S07S95AGS2
+*     S07K115
+*     S07K130
+*     S07K140
+*     S07K150
+*     S07K175
+*     S07K230
+*     S07K250
+*     S07K275
+*     S07K300
+*     S07K385
+*     S07K420
+*     S07K440
+*     S07K460
+*     S10K11
+*     S10K14
+*     S10K14AUTO
+*     S10K14AUTOD1
+*     S10K17
+*     S10K17AUTO
+*     S10K20
+*     S10K25
+*     S10K30
+*     S10K35
+*     S10K40
+*     S10K50
+*     S10K60
+*     S10K75
+*     S10K95
+*     S10K115
+*     S10K130
+*     S10K140
+*     S10K150
+*     S10K175
+*     S10K230
+*     S10K250
+*     S10K275
+*     S10K300
+*     S10K320
+*     S10K385
+*     S10K420
+*     S10K440
+*     S10K460
+*     S10K510
+*     S10K550
+*     S10K625
+*     S10K680
+*     S14K11
+*     S14K14
+*     S14K14AUTO
+*     S14K14AUTOD1
+*     S14K17
+*     S14K17AUTO
+*     S14K20
+*     S14K25
+*     S14K30
+*     S14K30AUTO
+*     S14K35
+*     S14K40
+*     S14K50
+*     S14K60
+*     S14K75
+*     S14K95
+*     S14K115
+*     S14K130
+*     S14K140
+*     S14K150
+*     S14K175
+*     S14K230
+*     S14K250
+*     S14K275
+*     S14K300
+*     S14K320
+*     S14K385
+*     S14K420
+*     S14K440
+*     S14K460
+*     S14K510
+*     S14K550
+*     S14K625
+*     S14K680
+*     S14K1000
+*     S18K130
+*     S18K140
+*     S18K150
+*     S18K175
+*     S18K230
+*     S18K250
+*     S18K275
+*     S18K300
+*     S18K320
+*     S18K385
+*     S18K420
+*     S18K440
+*     S18K460
+*     S20K11
+*     S20K14
+*     S20K14AUTO
+*     S20K17
+*     S20K17AUTO
+*     S20K20
+*     S20K25
+*     S20K25AUTO
+*     S20K30
+*     S20K30AUTO
+*     S20K35
+*     S20K40
+*     S20K50
+*     S20K60
+*     S20K75
+*     S20K95
+*     S20K115
+*     S20K130
+*     S20K140
+*     S20K150
+*     S20K175
+*     S20K230
+*     S20K250
+*     S20K275
+*     S20K300
+*     S20K320
+*     S20K385
+*     S20K420
+*     S20K440
+*     S20K460
+*     S20K510
+*     S20K550
+*     S20K625
+*     S20K680
+*     S20K1000
+*     SR1210M4S
+*     SR1210M6S
+*     SR1210L8S
+*     SR1210S14BAUTO
+*     SR1S14BM105Z
+*     SR1S14BM155Z
+*     SR1S14BM474X
+*     SR1K20M105Z
+*     SR1K20M155Z
+*     SR1K20M474X
+*     SR2220M4S
+*     SR2220M6S
+*     SR2220L8S
+*     SR2S14BM105Z
+*     SR2S14BM155Z
+*     SR2S14BM474X
+*     SR2220S14BAUTOS
+*     SR2K20M105Z
+*     SR2K20M155Z
+*     SR2K20M474X
+*
+* SPICE-Library for pspice
+* for EPCOS AG : SIMID.lib
+* Version 2.00
+* assembled on (Tue Dec 14 09:23:05 MET 1999)
+*
+* This SPICE library contains all models for SMD
+* inductances of EPCOS SIMID series from EIA sizes
+* 0402 to 2220.
+*
+* You will get good results regarding the imaginary
+* part of the impedance for all parts. For some parts
+* the accuracy of the real part (e.g. Q-factor) is
+* reduced due to limitations in the model.
+*
+* For most applications the accuracy will be sufficient.
+*
+* We are already working to improve our models and try
+* to make them available for our customers as soon as
+* possible.
+*
+* Library listing of all parts
+* (sorted by part numbers) :
+*
+* B82412-A1102-K SIMID 1210-01 (1 uH +-10%)
+* B82412-A1103-K SIMID 1210-01 (10 uH +-10%)
+* B82412-A1152-K SIMID 1210-01 (1.5 uH +-10%)
+* B82412-A1182-K SIMID 1210-01 (1.8 uH +-10%)
+* B82412-A1222-K SIMID 1210-01 (2.2 uH +-10%)
+* B82412-A1272-K SIMID 1210-01 (2.7 uH +-10%)
+* B82412-A1332-K SIMID 1210-01 (3.3 uH +-10%)
+* B82412-A1392-K SIMID 1210-01 (3.9 uH +-10%)
+* B82412-A1472-K SIMID 1210-01 (4.7 uH +-10%)
+* B82412-A1562-K SIMID 1210-01 (5.6 uH +-10%)
+* B82412-A1682-K SIMID 1210-01 (6.8 uH +-10%)
+* B82412-A1822-K SIMID 1210-01 (8.2 uH +-10%)
+* B82412-A3100-M SIMID 1210-01 (10 nH +-20%)
+* B82412-A3101-K SIMID 1210-01 (100 nH +-10%)
+* B82412-A3120-M SIMID 1210-01 (12 nH +-20%)
+* B82412-A3121-K SIMID 1210-01 (120 nH +-10%)
+* B82412-A3150-M SIMID 1210-01 (15 nH +-20%)
+* B82412-A3151-K SIMID 1210-01 (150 nH +-10%)
+* B82412-A3180-M SIMID 1210-01 (18 nH +-20%)
+* B82412-A3181-K SIMID 1210-01 (180 nH +-10%)
+* B82412-A3220-K SIMID 1210-01 (22 nH +-10%)
+* B82412-A3221-K SIMID 1210-01 (220 nH +-10%)
+* B82412-A3270-K SIMID 1210-01 (27 nH +-10%)
+* B82412-A3271-K SIMID 1210-01 (270 nH +-10%)
+* B82412-A3330-K SIMID 1210-01 (33 nH +-10%)
+* B82412-A3331-K SIMID 1210-01 (330 nH +-10%)
+* B82412-A3390-K SIMID 1210-01 (39 nH +-10%)
+* B82412-A3391-K SIMID 1210-01 (390 nH +-10%)
+* B82412-A3470-K SIMID 1210-01 (47 nH +-10%)
+* B82412-A3471-K SIMID 1210-01 (470 nH +-10%)
+* B82412-A3560-K SIMID 1210-01 (56 nH +-10%)
+* B82412-A3561-K SIMID 1210-01 (560 nH +-10%)
+* B82412-A3680-K SIMID 1210-01 (68 nH +-10%)
+* B82412-A3681-K SIMID 1210-01 (680 nH +-10%)
+* B82412-A3820-K SIMID 1210-01 (82 nH +-10%)
+* B82412-A3821-K SIMID 1210-01 (820 nH +-10%)
+* B82422-A1102-J100 SIMID 1210-100 (1 uH +-5%)
+* B82422-A1102-K SIMID 1210-A (1 uH +-10%)
+* B82422-A1103-J SIMID 1210-A (10 uH +-5%)
+* B82422-A1103-J100 SIMID 1210-100 (10 uH +-5%)
+* B82422-A1104-J SIMID 1210-A (100 uH +-5%)
+* B82422-A1104-K100 SIMID 1210-100 (100 uH +-10%)
+* B82422-A1122-J100 SIMID 1210-100 (1.2 uH +-5%)
+* B82422-A1122-K SIMID 1210-A (1.2 uH +-10%)
+* B82422-A1123-J SIMID 1210-A (12 uH +-5%)
+* B82422-A1123-J100 SIMID 1210-100 (12 uH +-5%)
+* B82422-A1152-J100 SIMID 1210-100 (1.5 uH +-5%)
+* B82422-A1152-K SIMID 1210-A (1.5 uH +-10%)
+* B82422-A1153-J SIMID 1210-A (15 uH +-5%)
+* B82422-A1153-J100 SIMID 1210-100 (15 uH +-5%)
+* B82422-A1182-J100 SIMID 1210-100 (1.8 uH +-5%)
+* B82422-A1182-K SIMID 1210-A (1.8 uH +-10%)
+* B82422-A1183-J SIMID 1210-A (18 uH +-5%)
+* B82422-A1183-J100 SIMID 1210-100 (18 uH +-5%)
+* B82422-A1222-J100 SIMID 1210-100 (2.2 uH +-5%)
+* B82422-A1222-K SIMID 1210-A (2.2 uH +-10%)
+* B82422-A1223-J SIMID 1210-A (22 uH +-5%)
+* B82422-A1223-J100 SIMID 1210-100 (22 uH +-5%)
+* B82422-A1272-J100 SIMID 1210-100 (2.7 uH +-5%)
+* B82422-A1272-K SIMID 1210-A (2.7 uH +-10%)
+* B82422-A1273-J SIMID 1210-A (27 uH +-5%)
+* B82422-A1273-K100 SIMID 1210-100 (27 uH +-10%)
+* B82422-A1332-J100 SIMID 1210-100 (3.3 uH +-5%)
+* B82422-A1332-K SIMID 1210-A (3.3 uH +-10%)
+* B82422-A1333-J SIMID 1210-A (33 uH +-5%)
+* B82422-A1333-J100 SIMID 1210-100 (33 uH +-5%)
+* B82422-A1333-K100 SIMID 1210-100 (33 uH +-10%)
+* B82422-A1392-J100 SIMID 1210-100 (3.9 uH +-5%)
+* B82422-A1392-K SIMID 1210-A (3.9 uH +-10%)
+* B82422-A1393-J SIMID 1210-A (39 uH +-5%)
+* B82422-A1393-K100 SIMID 1210-100 (39 uH +-10%)
+* B82422-A1472-J100 SIMID 1210-100 (4.7 uH +-5%)
+* B82422-A1472-K SIMID 1210-A (4.7 uH +-10%)
+* B82422-A1473-J SIMID 1210-A (47 uH +-5%)
+* B82422-A1473-K100 SIMID 1210-100 (47 uH +-10%)
+* B82422-A1562-J100 SIMID 1210-100 (5.6 uH +-5%)
+* B82422-A1562-K SIMID 1210-A (5.6 uH +-10%)
+* B82422-A1563-J SIMID 1210-A (56 uH +-5%)
+* B82422-A1563-K100 SIMID 1210-100 (56 uH +-10%)
+* B82422-A1682-J100 SIMID 1210-100 (6.8 uH +-5%)
+* B82422-A1682-K SIMID 1210-A (6.8 uH +-10%)
+* B82422-A1683-K SIMID 1210-A (68 uH +-10%)
+* B82422-A1683-K100 SIMID 1210-100 (68 uH +-10%)
+* B82422-A1822-J100 SIMID 1210-100 (8.2 uH +-5%)
+* B82422-A1822-K SIMID 1210-A (8.2 uH +-10%)
+* B82422-A1823-J SIMID 1210-A (82 uH +-5%)
+* B82422-A1823-K100 SIMID 1210-100 (82 uH +-10%)
+* B82422-A3100-J100 SIMID 1210-100 (10 nH +-5%)
+* B82422-A3101-J100 SIMID 1210-100 (100 nH +-5%)
+* B82422-A3101-K SIMID 1210-A (100 nH +-10%)
+* B82422-A3120-J100 SIMID 1210-100 (12 nH +-5%)
+* B82422-A3121-K SIMID 1210-A (120 nH +-10%)
+* B82422-A3121-K100 SIMID 1210-100 (120 nH +-10%)
+* B82422-A3150-J100 SIMID 1210-100 (15 nH +-5%)
+* B82422-A3150-K SIMID 1210-A (15 nH +-10%)
+* B82422-A3151-J100 SIMID 1210-100 (150 nH +-5%)
+* B82422-A3151-K SIMID 1210-A (150 nH +-10%)
+* B82422-A3180-J100 SIMID 1210-100 (18 nH +-5%)
+* B82422-A3181-K SIMID 1210-A (180 nH +-10%)
+* B82422-A3181-K100 SIMID 1210-100 (180 nH +-10%)
+* B82422-A3220-J100 SIMID 1210-100 (22 nH +-5%)
+* B82422-A3220-K SIMID 1210-A (22 nH +-10%)
+* B82422-A3221-J100 SIMID 1210-100 (220 nH +-5%)
+* B82422-A3221-K SIMID 1210-A (220 nH +-10%)
+* B82422-A3270-J100 SIMID 1210-100 (27 nH +-5%)
+* B82422-A3270-K SIMID 1210-A (27 nH +-10%)
+* B82422-A3271-J100 SIMID 1210-100 (270 nH +-5%)
+* B82422-A3271-K SIMID 1210-A (270 nH +-10%)
+* B82422-A3330-J100 SIMID 1210-100 (33 nH +-5%)
+* B82422-A3330-K SIMID 1210-A (33 nH +-10%)
+* B82422-A3331-J100 SIMID 1210-100 (330 nH +-5%)
+* B82422-A3331-K SIMID 1210-A (330 nH +-10%)
+* B82422-A3390-J100 SIMID 1210-100 (39 nH +-5%)
+* B82422-A3390-K SIMID 1210-A (39 nH +-10%)
+* B82422-A3391-K SIMID 1210-A (390 nH +-10%)
+* B82422-A3391-K100 SIMID 1210-100 (390 nH +-10%)
+* B82422-A3470-J100 SIMID 1210-100 (47 nH +-5%)
+* B82422-A3470-K SIMID 1210-A (47 nH +-10%)
+* B82422-A3471-J100 SIMID 1210-100 (470 nH +-5%)
+* B82422-A3471-K SIMID 1210-A (470 nH +-10%)
+* B82422-A3560-J100 SIMID 1210-100 (56 nH +-5%)
+* B82422-A3560-K SIMID 1210-A (56 nH +-10%)
+* B82422-A3561-K SIMID 1210-A (560 nH +-10%)
+* B82422-A3561-K100 SIMID 1210-100 (560 nH +-10%)
+* B82422-A3680-K SIMID 1210-A (68 nH +-10%)
+* B82422-A3680-K100 SIMID 1210-100 (68 nH +-10%)
+* B82422-A3681-K SIMID 1210-A (680 nH +-10%)
+* B82422-A3681-K100 SIMID 1210-100 (680 nH +-10%)
+* B82422-A3820-K SIMID 1210-A (82 nH +-10%)
+* B82422-A3820-K100 SIMID 1210-100 (82 nH +-10%)
+* B82422-A3821-K SIMID 1210-A (820 nH +-10%)
+* B82422-A3821-K100 SIMID 1210-100 (820 nH +-10%)
+* B82422-A3829-J100 SIMID 1210-100 (8.2 nH +-5%)
+* B82422-H1102-K100 SIMID 1210-H-100 (1 uH +-10%)
+* B82422-H1103-K100 SIMID 1210-H-100 (10 uH +-10%)
+* B82422-H1104-K100 SIMID 1210-H-100 (100 uH +-10%)
+* B82422-H1122-K100 SIMID 1210-H-100 (1.2 uH +-10%)
+* B82422-H1123-K100 SIMID 1210-H-100 (12 uH +-10%)
+* B82422-H1152-K100 SIMID 1210-H-100 (1.5 uH +-10%)
+* B82422-H1153-K100 SIMID 1210-H-100 (15 uH +-10%)
+* B82422-H1154-K100 SIMID 1210-H-100 (150 uH +-10%)
+* B82422-H1222-K100 SIMID 1210-H-100 (2.2 uH +-10%)
+* B82422-H1223-K100 SIMID 1210-H-100 (22 uH +-10%)
+* B82422-H1224-K100 SIMID 1210-H-100 (220 uH +-10%)
+* B82422-H1332-K100 SIMID 1210-H-100 (3.3 uH +-10%)
+* B82422-H1333-K100 SIMID 1210-H-100 (33 uH +-10%)
+* B82422-H1334-K100 SIMID 1210-H-100 (330 uH +-10%)
+* B82422-H1393-K100 SIMID 1210-H-100 (39 uH +-10%)
+* B82422-H1472-K100 SIMID 1210-H-100 (4.7 uH +-10%)
+* B82422-H1473-K100 SIMID 1210-H-100 (47 uH +-10%)
+* B82422-H1682-K100 SIMID 1210-H-100 (6.8 uH +-10%)
+* B82422-H1683-K100 SIMID 1210-H-100 (68 uH +-10%)
+* B82422-H1822-K100 SIMID 1210-H-100 (8.2 uH +-10%)
+* B82422-T1102-K SIMID 1210-T (1 uH +-10%)
+* B82422-T1103-J SIMID 1210-T (10 uH +-5%)
+* B82422-T1104-J SIMID 1210-T (100 uH +-5%)
+* B82422-T1121-K SIMID 1210-T (120 nH +-10%)
+* B82422-T1122-K SIMID 1210-T (1.2 uH +-10%)
+* B82422-T1123-J SIMID 1210-T (12 uH +-5%)
+* B82422-T1124-J SIMID 1210-T (120 uH +-5%)
+* B82422-T1151-K SIMID 1210-T (150 nH +-10%)
+* B82422-T1152-K SIMID 1210-T (1.5 uH +-10%)
+* B82422-T1153-J SIMID 1210-T (15 uH +-5%)
+* B82422-T1154-J SIMID 1210-T (150 uH +-5%)
+* B82422-T1181-K SIMID 1210-T (180 nH +-10%)
+* B82422-T1182-K SIMID 1210-T (1.8 uH +-10%)
+* B82422-T1183-J SIMID 1210-T (18 uH +-5%)
+* B82422-T1184-J SIMID 1210-T (180 uH +-5%)
+* B82422-T1221-K SIMID 1210-T (220 nH +-10%)
+* B82422-T1222-K SIMID 1210-T (2.2 uH +-10%)
+* 82422-T1223-J SIMID 1210-T (22 uH +-5%)
+* B82422-T1224-K SIMID 1210-T (220 uH +-10%)
+* B82422-T1271-K SIMID 1210-T (270 nH +-10%)
+* B82422-T1272-K SIMID 1210-T (2.7 uH +-10%)
+* B82422-T1273-J SIMID 1210-T (27 uH +-5%)
+* B82422-T1331-K SIMID 1210-T (330 nH +-10%)
+* B82422-T1332-J SIMID 1210-T (3.3 uH +-5%)
+* B82422-T1333-J SIMID 1210-T (33 uH +-5%)
+* B82422-T1391-K SIMID 1210-T (390 nH +-10%)
+* B82422-T1392-J SIMID 1210-T (3.9 uH +-5%)
+* B82422-T1393-J SIMID 1210-T (39 uH +-5%)
+* B82422-T1471-K SIMID 1210-T (470 nH +-10%)
+* B82422-T1472-J SIMID 1210-T (4.7 uH +-5%)
+* B82422-T1473-J SIMID 1210-T (47 uH +-5%)
+* B82422-T1561-K SIMID 1210-T (560 nH +-10%)
+* B82422-T1562-J SIMID 1210-T (5.6 uH +-5%)
+* B82422-T1563-J SIMID 1210-T (56 uH +-5%)
+* B82422-T1681-K SIMID 1210-T (680 nH +-10%)
+* B82422-T1682-J SIMID 1210-T (6.8 uH +-5%)
+* B82422-T1683-J SIMID 1210-T (68 uH +-5%)
+* B82422-T1821-K SIMID 1210-T (820 nH +-10%)
+* B82422-T1822-J SIMID 1210-T (8.2 uH +-5%)
+* B82422-T1823-J SIMID 1210-T (82 uH +-5%)
+* B82422-T3100-K SIMID 1210-T (10 nH +-10%)
+* B82422-T3101-K SIMID 1210-T (100 nH +-10%)
+* B82422-T3120-K SIMID 1210-T (12 nH +-10%)
+* B82422-T3150-K SIMID 1210-T (15 nH +-10%)
+* B82422-T3180-K SIMID 1210-T (18 nH +-10%)
+* B82422-T3220-K SIMID 1210-T (22 nH +-10%)
+* B82422-T3270-K SIMID 1210-T (27 nH +-10%)
+* B82422-T3330-K SIMID 1210-T (33 nH +-10%)
+* B82422-T3390-K SIMID 1210-T (39 nH +-10%)
+* B82422-T3470-K SIMID 1210-T (47 nH +-10%)
+* B82422-T3560-K SIMID 1210-T (56 nH +-10%)
+* B82422-T3680-K SIMID 1210-T (68 nH +-10%)
+* B82422-T3820-K SIMID 1210-T (82 nH +-10%)
+* B82432-A1102-K SIMID 1812-A (1 uH +-10%)
+* B82432-A1103-K SIMID 1812-A (10 uH +-10%)
+* B82432-A1104-K SIMID 1812-A (100 uH +-10%)
+* B82432-A1105-J SIMID 1812-A (1 mH +-5%)
+* B82432-A1122-K SIMID 1812-A (1.2 uH +-10%)
+* B82432-A1123-K SIMID 1812-A (12 uH +-10%)
+* B82432-A1124-K SIMID 1812-A (120 uH +-10%)
+* B82432-A1152-K SIMID 1812-A (1.5 uH +-10%)
+* B82432-A1153-K SIMID 1812-A (15 uH +-10%)
+* B82432-A1154-K SIMID 1812-A (150 uH +-10%)
+* B82432-A1182-K SIMID 1812-A (1.8 uH +-10%)
+* B82432-A1183-K SIMID 1812-A (18 uH +-10%)
+* B82432-A1184-K SIMID 1812-A (180 uH +-10%)
+* B82432-A1222-K SIMID 1812-A (2.2 uH +-10%)
+* B82432-A1223-K SIMID 1812-A (22 uH +-10%)
+* B82432-A1224-K SIMID 1812-A (220 uH +-10%)
+* B82432-A1272-K SIMID 1812-A (2.7 uH +-10%)
+* B82432-A1273-K SIMID 1812-A (27 uH +-10%)
+* B82432-A1274-K SIMID 1812-A (270 uH +-10%)
+* B82432-A1332-K SIMID 1812-A (3.3 uH +-10%)
+* B82432-A1333-K SIMID 1812-A (33 uH +-10%)
+* B82432-A1334-J SIMID 1812-A (330 uH +-5%)
+* B82432-A1392-K SIMID 1812-A (3.9 uH +-10%)
+* B82432-A1393-K SIMID 1812-A (39 uH +-10%)
+* B82432-A1394-J SIMID 1812-A (390 uH +-5%)
+* B82432-A1472-K SIMID 1812-A (4.7 uH +-10%)
+* B82432-A1473-K SIMID 1812-A (47 uH +-10%)
+* B82432-A1474-K SIMID 1812-A (470 uH +-10%)
+* B82432-A1562-K SIMID 1812-A (5.6 uH +-10%)
+* B82432-A1563-K SIMID 1812-A (56 uH +-10%)
+* B82432-A1564-K SIMID 1812-A (560 uH +-10%)
+* B82432-A1682-K SIMID 1812-A (6.8 uH +-10%)
+* B82432-A1683-K SIMID 1812-A (68 uH +-10%)
+* B82432-A1684-K SIMID 1812-A (680 uH +-10%)
+* B82432-A1822-K SIMID 1812-A (8.2 uH +-10%)
+* B82432-A1823-K SIMID 1812-A (82 uH +-10%)
+* B82432-A1824-K SIMID 1812-A (820 uH +-10%)
+* B82432-H1102-K SIMID 1812-H (1 uH +-10%)
+* B82432-H1103-K SIMID 1812-H (10 uH +-10%)
+* B82432-H1104-K SIMID 1812-H (100 uH +-10%)
+* B82432-H1105-J SIMID 1812-H (1 mH +-5%)
+* B82432-H1122-K SIMID 1812-H (1.2 uH +-10%)
+* B82432-H1123-K SIMID 1812-H (12 uH +-10%)
+* B82432-H1124-K SIMID 1812-H (120 uH +-10%)
+* B82432-H1152-K SIMID 1812-H (1.5 uH +-10%)
+* B82432-H1153-K SIMID 1812-H (15 uH +-10%)
+* B82432-H1154-K SIMID 1812-H (150 uH +-10%)
+* B82432-H1182-K SIMID 1812-H (1.8 uH +-10%)
+* B82432-H1183-K SIMID 1812-H (18 uH +-10%)
+* B82432-H1184-K SIMID 1812-H (180 uH +-10%)
+* B82432-H1222-K SIMID 1812-H (2.2 uH +-10%)
+* B82432-H1223-K SIMID 1812-H (22 uH +-10%)
+* B82432-H1224-K SIMID 1812-H (220 uH +-10%)
+* B82432-H1272-K SIMID 1812-H (2.7 uH +-10%)
+* B82432-H1273-K SIMID 1812-H (27 uH +-10%)
+* B82432-H1274-K SIMID 1812-H (270 uH +-10%)
+* B82432-H1332-K SIMID 1812-H (3.3 uH +-10%)
+* B82432-H1333-K SIMID 1812-H (33 uH +-10%)
+* B82432-H1334-K SIMID 1812-H (330 uH +-10%)
+* B82432-H1392-K SIMID 1812-H (3.9 uH +-10%)
+* B82432-H1393-K SIMID 1812-H (39 uH +-10%)
+* B82432-H1394-J SIMID 1812-H (390 uH +-5%)
+* B82432-H1472-K SIMID 1812-H (4.7 uH +-10%)
+* B82432-H1473-K SIMID 1812-H (47 uH +-10%)
+* B82432-H1474-K SIMID 1812-H (470 uH +-10%)
+* B82432-H1562-K SIMID 1812-H (5.6 uH +-10%)
+* B82432-H1563-K SIMID 1812-H (56 uH +-10%)
+* B82432-H1564-K SIMID 1812-H (560 uH +-10%)
+* B82432-H1682-K SIMID 1812-H (6.8 uH +-10%)
+* B82432-H1683-K SIMID 1812-H (68 uH +-10%)
+* B82432-H1684-K SIMID 1812-H (680 uH +-10%)
+* B82432-H1822-K SIMID 1812-H (8.2 uH +-10%)
+* B82432-H1823-K SIMID 1812-H (82 uH +-10%)
+* B82432-H1824-K SIMID 1812-H (820 uH +-10%)
+* B82442-A1103-K SIMID 2220-A (10 uH +-10%)
+* B82442-A1104-K SIMID 2220-A (100 uH +-10%)
+* B82442-A1105-J SIMID 2220-A (1 mH +-5%)
+* B82442-A1106-J SIMID 2220-A (10 mH +-5%)
+* B82442-A1122-K SIMID 2220-A (1.2 uH +-10%)
+* B82442-A1123-K SIMID 2220-A (12 uH +-10%)
+* B82442-A1124-K SIMID 2220-A (120 uH +-10%)
+* B82442-A1125-J SIMID 2220-A (1.2 mH +-5%)
+* B82442-A1152-K SIMID 2220-A (1.5 uH +-10%)
+* B82442-A1153-K SIMID 2220-A (15 uH +-10%)
+* B82442-A1154-K SIMID 2220-A (150 uH +-10%)
+* B82442-A1155-J SIMID 2220-A (1.5 mH +-5%)
+* B82442-A1182-K SIMID 2220-A (1.8 uH +-10%)
+* B82442-A1184-K SIMID 2220-A (180 uH +-10%)
+* B82442-A1185-J SIMID 2220-A (1.8 mH +-5%)
+* B82442-A1222-K SIMID 2220-A (2.2 uH +-10%)
+* B82442-A1223-K SIMID 2220-A (22 uH +-10%)
+* B82442-A1225-J SIMID 2220-A (2.2 mH +-5%)
+* B82442-A1273-K SIMID 2220-A (27 uH +-10%)
+* B82442-A1274-K SIMID 2220-A (270 uH +-10%)
+* B82442-A1275-J SIMID 2220-A (2.7 mH +-5%)
+* B82442-A1332-K SIMID 2220-A (3.3 uH +-10%)
+* B82442-A1333-K SIMID 2220-A (33 uH +-10%)
+* B82442-A1334-K SIMID 2220-A (330 uH +-10%)
+* B82442-A1335-J SIMID 2220-A (3.3 mH +-5%)
+* B82442-A1393-K SIMID 2220-A (39 uH +-10%)
+* B82442-A1394-K SIMID 2220-A (390 uH +-10%)
+* B82442-A1395-J SIMID 2220-A (3.9 mH +-5%)
+* B82442-A1472-K SIMID 2220-A (4.7 uH +-10%)
+* B82442-A1473-K SIMID 2220-A (47 uH +-10%)
+* B82442-A1474-K SIMID 2220-A (470 uH +-10%)
+* B82442-A1475-J SIMID 2220-A (4.7 mH +-5%)
+* B82442-A1562-K SIMID 2220-A (5.6 uH +-10%)
+* B82442-A1563-K SIMID 2220-A (56 uH +-10%)
+* B82442-A1564-K SIMID 2220-A (560 uH +-10%)
+* B82442-A1565-J SIMID 2220-A (5.6 mH +-5%)
+* B82442-A1682-K SIMID 2220-A (6.8 uH +-10%)
+* B82442-A1683-K SIMID 2220-A (68 uH +-10%)
+* B82442-A1684-J SIMID 2220-A (680 uH +-5%)
+* B82442-A1685-J SIMID 2220-A (6.8 mH +-5%)
+* B82442-A1823-K SIMID 2220-A (82 uH +-10%)
+* B82442-A1824-J SIMID 2220-A (820 uH +-5%)
+* B82442-A1825-J SIMID 2220-A (8.2 mH +-5%)
+* B82442-H1103-K SIMID 2220-H (10 uH +-10%)
+* B82442-H1104-K SIMID 2220-H (100 uH +-10%)
+* B82442-H1105-J SIMID 2220-H (1 mH +-5%)
+* B82442-H1106-J SIMID 2220-H (10 mH +-5%)
+* B82442-H1122-K SIMID 2220-H (1.2 uH +-10%)
+* B82442-H1123-K SIMID 2220-H (12 uH +-10%)
+* B82442-H1124-K SIMID 2220-H (120 uH +-10%)
+* B82442-H1125-J SIMID 2220-H (1.2 mH +-5%)
+* B82442-H1152-K SIMID 2220-H (1.5 uH +-10%)
+* B82442-H1153-K SIMID 2220-H (15 uH +-10%)
+* B82442-H1154-K SIMID 2220-H (150 uH +-10%)
+* B82442-H1155-J SIMID 2220-H (1.5 mH +-5%)
+* B82442-H1182-K SIMID 2220-H (1.8 uH +-10%)
+* B82442-H1183-K SIMID 2220-H (18 uH +-10%)
+* B82442-H1184-K SIMID 2220-H (180 uH +-10%)
+* B82442-H1185-J SIMID 2220-H (1.8 mH +-5%)
+* B82442-H1223-K SIMID 2220-H (22 uH +-10%)
+* B82442-H1224-K SIMID 2220-H (220 uH +-10%)
+* B82442-H1225-J SIMID 2220-H (2.2 mH +-5%)
+* B82442-H1272-K SIMID 2220-H (2.7 uH +-10%)
+* B82442-H1273-K SIMID 2220-H (27 uH +-10%)
+* B82442-H1274-K SIMID 2220-H (270 uH +-10%)
+* B82442-H1275-J SIMID 2220-H (2.7 mH +-5%)
+* B82442-H1332-K SIMID 2220-H (3.3 uH +-10%)
+* B82442-H1333-K SIMID 2220-H (33 uH +-10%)
+* B82442-H1334-K SIMID 2220-H (330 uH +-10%)
+* B82442-H1335-J SIMID 2220-H (3.3 mH +-5%)
+* B82442-H1392-K SIMID 2220-H (3.9 uH +-10%)
+* B82442-H1393-K SIMID 2220-H (39 uH +-10%)
+* B82442-H1394-K SIMID 2220-H (390 uH +-10%)
+* B82442-H1395-J SIMID 2220-H (3.9 mH +-5%)
+* B82442-H1472-K SIMID 2220-H (4.7 uH +-10%)
+* B82442-H1473-K SIMID 2220-H (47 uH +-10%)
+* B82442-H1474-K SIMID 2220-H (470 uH +-10%)
+* B82442-H1475-J SIMID 2220-H (4.7 mH +-5%)
+* B82442-H1562-K SIMID 2220-H (5.6 uH +-10%)
+* B82442-H1563-K SIMID 2220-H (56 uH +-10%)
+* B82442-H1564-K SIMID 2220-H (560 uH +-10%)
+* B82442-H1565-J SIMID 2220-H (5.6 mH +-5%)
+* B82442-H1682-K SIMID 2220-H (6.8 uH +-10%)
+* B82442-H1683-K SIMID 2220-H (68 uH +-10%)
+* B82442-H1684-K SIMID 2220-H (680 uH +-10%)
+* B82442-H1685-K SIMID 2220-H (6.8 mH +-10%)
+* B82442-H1822-K SIMID 2220-H (8.2 uH +-10%)
+* B82442-H1823-K SIMID 2220-H (82 uH +-10%)
+* B82442-H1824-K SIMID 2220-H (820 uH +-10%)
+* B82442-H1825-K SIMID 2220-H (8.2 mH +-10%)
+* B82494-A1102-K SIMID 1008 (1 uH +-10%)
+* B82494-A1103-K SIMID 1008 (10 uH +-10%)
+* B82494-A1104-K SIMID 1008 (100 uH +-10%)
+* B82494-A1122-K SIMID 1008 (1.2 uH +-10%)
+* B82494-A1123-K SIMID 1008 (12 uH +-10%)
+* B82494-A1152-K SIMID 1008 (1.5 uH +-10%)
+* B82494-A1153-K SIMID 1008 (15 uH +-10%)
+* B82494-A1182-K SIMID 1008 (1.8 uH +-10%)
+* B82494-A1183-K SIMID 1008 (18 uH +-10%)
+* B82494-A1221-K SIMID 1008 (220 nH +-10%)
+* B82494-A1222-K SIMID 1008 (2.2 uH +-10%)
+* B82494-A1223-K SIMID 1008 (22 uH +-10%)
+* B82494-A1271-K SIMID 1008 (270 nH +-10%)
+* B82494-A1272-K SIMID 1008 (2.7 uH +-10%)
+* B82494-A1273-K SIMID 1008 (27 uH +-10%)
+* B82494-A1331-K SIMID 1008 (330 nH +-10%)
+* B82494-A1332-K SIMID 1008 (3.3 uH +-10%)
+* B82494-A1333-K SIMID 1008 (33 uH +-10%)
+* B82494-A1391-K SIMID 1008 (390 nH +-10%)
+* B82494-A1392-K SIMID 1008 (3.9 uH +-10%)
+* B82494-A1393-K SIMID 1008 (39 uH +-10%)
+* B82494-A1471-K SIMID 1008 (470 nH +-10%)
+* B82494-A1472-K SIMID 1008 (4.7 uH +-10%)
+* B82494-A1473-K SIMID 1008 (47 uH +-10%)
+* B82494-A1561-K SIMID 1008 (560 nH +-10%)
+* B82494-A1562-K SIMID 1008 (5.6 uH +-10%)
+* B82494-A1563-K SIMID 1008 (56 uH +-10%)
+* B82494-A1681-K SIMID 1008 (680 nH +-10%)
+* B82494-A1682-K SIMID 1008 (6.8 uH +-10%)
+* B82494-A1683-K SIMID 1008 (68 uH +-10%)
+* B82494-A1821-K SIMID 1008 (820 nH +-10%)
+* B82494-A1822-K SIMID 1008 (8.2 uH +-10%)
+* B82494-A1823-K SIMID 1008 (82 uH +-10%)
+* B82496-A3100-J SIMID 0603-A (10 nH +-5%)
+* B82496-A3101-J SIMID 0603-A (100 nH +-5%)
+* B82496-A3109-A SIMID 0603-A (1 nH )
+* B82496-A3120-J SIMID 0603-A (12 nH +-5%)
+* B82496-A3121-J SIMID 0603-A (120 nH +-5%)
+* B82496-A3129-A SIMID 0603-A (1.2 nH )
+* B82496-A3150-J SIMID 0603-A (15 nH +-5%)
+* B82496-A3151-J SIMID 0603-A (150 nH +-5%)
+* B82496-A3159-A SIMID 0603-A (1.5 nH )
+* B82496-A3180-J SIMID 0603-A (18 nH +-5%)
+* B82496-A3181-J SIMID 0603-A (180 nH +-5%)
+* B82496-A3189-A SIMID 0603-A (1.8 nH )
+* B82496-A3220-J SIMID 0603-A (22 nH +-5%)
+* B82496-A3221-J SIMID 0603-A (220 nH +-5%)
+* B82496-A3229-A SIMID 0603-A (2.2 nH )
+* B82496-A3270-J SIMID 0603-A (27 nH +-5%)
+* B82496-A3279-A SIMID 0603-A (2.7 nH )
+* B82496-A3330-J SIMID 0603-A (33 nH +-5%)
+* B82496-A3339-A SIMID 0603-A (3.3 nH )
+* B82496-A3390-J SIMID 0603-A (39 nH +-5%)
+* B82496-A3399-J SIMID 0603-A (3.9 nH +-5%)
+* B82496-A3470-J SIMID 0603-A (47 nH +-5%)
+* B82496-A3479-J SIMID 0603-A (4.7 nH +-5%)
+* B82496-A3560-J SIMID 0603-A (56 nH +-5%)
+* B82496-A3569-J SIMID 0603-A (5.6 nH +-5%)
+* B82496-A3680-J SIMID 0603-A (68 nH +-5%)
+* B82496-A3689-J SIMID 0603-A (6.8 nH +-5%)
+* B82496-A3820-J SIMID 0603-A (82 nH +-5%)
+* B82496-A3829-J SIMID 0603-A (8.2 nH +-5%)
+* B82496-C3100-J SIMID 0603-C (10 nH +-5%)
+* B82496-C3101-J SIMID 0603-C (100 nH +-5%)
+* B82496-C3109-A SIMID 0603-C (1 nH )
+* B82496-C3120-J SIMID 0603-C (12 nH +-5%)
+* B82496-C3121-J SIMID 0603-C (120 nH +-5%)
+* B82496-C3129-A SIMID 0603-C (1.2 nH )
+* B82496-C3150-J SIMID 0603-C (15 nH +-5%)
+* B82496-C3151-J SIMID 0603-C (150 nH +-5%)
+* B82496-C3159-A SIMID 0603-C (1.5 nH )
+* B82496-C3180-J SIMID 0603-C (18 nH +-5%)
+* B82496-C3181-J SIMID 0603-C (180 nH +-5%)
+* B82496-C3189-A SIMID 0603-C (1.8 nH )
+* B82496-C3220-J SIMID 0603-C (22 nH +-5%)
+* B82496-C3221-J SIMID 0603-C (220 nH +-5%)
+* B82496-C3270-J SIMID 0603-C (27 nH +-5%)
+* B82496-C3279-A SIMID 0603-C (2.7 nH )
+* B82496-C3330-J SIMID 0603-C (33 nH +-5%)
+* B82496-C3339-A SIMID 0603-C (3.3 nH )
+* B82496-C3390-J SIMID 0603-C (39 nH +-5%)
+* B82496-C3399-J SIMID 0603-C (3.9 nH +-5%)
+* B82496-C3470-J SIMID 0603-C (47 nH +-5%)
+* B82496-C3479-J SIMID 0603-C (4.7 nH +-5%)
+* B82496-C3560-J SIMID 0603-C (56 nH +-5%)
+* B82496-C3569-J SIMID 0603-C (5.6 nH +-5%)
+* B82496-C3680-J SIMID 0603-C (68 nH +-5%)
+* B82496-C3689-J SIMID 0603-C (6.8 nH +-5%)
+* B82496-C3820-J SIMID 0603-C (82 nH +-5%)
+* B82496-C3829-J SIMID 0603-C (8.2 nH +-5%)
+* B82498-A3100-K SIMID 0805-A (10 nH +-10%)
+* B82498-A3101-K SIMID 0805-A (100 nH +-10%)
+* B82498-A3102-K SIMID 0805-A (1 uH +-10%)
+* B82498-A3120-K SIMID 0805-A (12 nH +-10%)
+* B82498-A3121-K SIMID 0805-A (120 nH +-10%)
+* B82498-A3150-K SIMID 0805-A (15 nH +-10%)
+* B82498-A3151-K SIMID 0805-A (150 nH +-10%)
+* B82498-A3180-K SIMID 0805-A (18 nH +-10%)
+* B82498-A3181-K SIMID 0805-A (180 nH +-10%)
+* B82498-A3220-K SIMID 0805-A (22 nH +-10%)
+* B82498-A3221-K SIMID 0805-A (220 nH +-10%)
+* B82498-A3270-K SIMID 0805-A (27 nH +-10%)
+* B82498-A3271-K SIMID 0805-A (270 nH +-10%)
+* B82498-A3279-K SIMID 0805-A (2.7 nH +-10%)
+* B82498-A3330-K SIMID 0805-A (33 nH +-10%)
+* B82498-A3331-K SIMID 0805-A (330 nH +-10%)
+* B82498-A3390-K SIMID 0805-A (39 nH +-10%)
+* B82498-A3391-K SIMID 0805-A (390 nH +-10%)
+* B82498-A3470-K SIMID 0805-A (47 nH +-10%)
+* B82498-A3471-K SIMID 0805-A (470 nH +-10%)
+* B82498-A3479-K SIMID 0805-A (4.7 nH +-10%)
+* B82498-A3560-K SIMID 0805-A (56 nH +-10%)
+* B82498-A3561-K SIMID 0805-A (560 nH +-10%)
+* B82498-A3569-K SIMID 0805-A (5.6 nH +-10%)
+* B82498-A3680-K SIMID 0805-A (68 nH +-10%)
+* B82498-A3681-K SIMID 0805-A (680 nH +-10%)
+* B82498-A3689-K SIMID 0805-A (6.8 nH +-10%)
+* B82498-A3820-K SIMID 0805-A (82 nH +-10%)
+* B82498-A3821-K SIMID 0805-A (820 nH +-10%)
+* B82498-A3829-K SIMID 0805-A (8.2 nH +-10%)
+* B82498-B1102-K SIMID 0805-B (1 uH +-10%)
+* B82498-B1122-K SIMID 0805-B (1.2 uH +-10%)
+* B82498-B1152-K SIMID 0805-B (1.5 uH +-10%)
+* B82498-B1182-K SIMID 0805-B (1.8 uH +-10%)
+* B82498-B1222-K SIMID 0805-B (2.2 uH +-10%)
+* B82498-B1272-K SIMID 0805-B (2.7 uH +-10%)
+* B82498-B1332-K SIMID 0805-B (3.3 uH +-10%)
+* B82498-B1392-K SIMID 0805-B (3.9 uH +-10%)
+* B82498-B1472-K SIMID 0805-B (4.7 uH +-10%)
+* B82498-B1681-K SIMID 0805-B (680 nH +-10%)
+* B82498-B1821-K SIMID 0805-B (820 nH +-10%)
+* B82498-B3100-K SIMID 0805-B (10 nH +-10%)
+* B82498-B3101-K SIMID 0805-B (100 nH +-10%)
+* B82498-B3120-K SIMID 0805-B (12 nH +-10%)
+* B82498-B3121-K SIMID 0805-B (120 nH +-10%)
+* B82498-B3150-K SIMID 0805-B (15 nH +-10%)
+* B82498-B3151-K SIMID 0805-B (150 nH +-10%)
+* B82498-B3180-K SIMID 0805-B (18 nH +-10%)
+* B82498-B3181-K SIMID 0805-B (180 nH +-10%)
+* B82498-B3220-K SIMID 0805-B (22 nH +-10%)
+* B82498-B3270-K SIMID 0805-B (27 nH +-10%)
+* B82498-B3271-K SIMID 0805-B (270 nH +-10%)
+* B82498-B3279-M SIMID 0805-B (2.7 nH +-20%)
+* B82498-B3330-K SIMID 0805-B (33 nH +-10%)
+* B82498-B3331-K SIMID 0805-B (330 nH +-10%)
+* B82498-B3390-K SIMID 0805-B (39 nH +-10%)
+* B82498-B3391-K SIMID 0805-B (390 nH +-10%)
+* B82498-B3470-K SIMID 0805-B (47 nH +-10%)
+* B82498-B3471-K SIMID 0805-B (470 nH +-10%)
+* B82498-B3479-K SIMID 0805-B (4.7 nH +-10%)
+* B82498-B3560-K SIMID 0805-B (56 nH +-10%)
+* B82498-B3561-K SIMID 0805-B (560 nH +-10%)
+* B82498-B3569-M SIMID 0805-B (5.6 nH +-20%)
+* B82498-B3680-K SIMID 0805-B (68 nH +-10%)
+* B82498-B3689-K SIMID 0805-B (6.8 nH +-10%)
+* B82498-B3820-K SIMID 0805-B (82 nH +-10%)
+* B82498-B3820-K SIMID 0805-B (82 nH +-10%)
+* B82498-B3829-M SIMID 0805-B (8.2 nH +-20%)
+* B82499-A3100-J SIMID 0402-A (10 nH +-5%)
+* B82499-A3101-J SIMID 0402-A (100 nH +-5%)
+* B82499-A3109-A SIMID 0402-A (1 nH )
+* B82499-A3120-J SIMID 0402-A (12 nH +-5%)
+* B82499-A3129-A SIMID 0402-A (1.2 nH )
+* B82499-A3150-J SIMID 0402-A (15 nH +-5%)
+* B82499-A3159-A SIMID 0402-A (1.5 nH )
+* B82499-A3180-J SIMID 0402-A (18 nH +-5%)
+* B82499-A3189-A SIMID 0402-A (1.8 nH )
+* B82499-A3220-J SIMID 0402-A (22 nH +-5%)
+* B82499-A3229-A SIMID 0402-A (2.2 nH )
+* B82499-A3270-J SIMID 0402-A (27 nH +-5%)
+* B82499-A3279-A SIMID 0402-A (2.7 nH )
+* B82499-A3330-J SIMID 0402-A (33 nH +-5%)
+* B82499-A3339-A SIMID 0402-A (3.3 nH )
+* B82499-A3390-J SIMID 0402-A (39 nH +-5%)
+* B82499-A3399-A SIMID 0402-A (3.9 nH )
+* B82499-A3470-J SIMID 0402-A (47 nH +-5%)
+* B82499-A3479-A SIMID 0402-A (4.7 nH )
+* B82499-A3560-J SIMID 0402-A (56 nH +-5%)
+* B82499-A3569-A SIMID 0402-A (5.6 nH )
+* B82499-A3680-J SIMID 0402-A (68 nH +-5%)
+* B82499-A3689-J SIMID 0402-A (6.8 nH +-5%)
+* B82499-A3820-J SIMID 0402-A (82 nH +-5%)
+* B82499-A3829-J SIMID 0402-A (8.2 nH +-5%)
+*
+*
+*
+* Typelist of the NTC Thermistors				Date: 01.03.1998
+*
+* Type	Resistance
+* C619	4,7 k
+* C619	10 k
+* C619	22 k
+* C619	47 k
+* C620	2,2 k
+* C620	4,7 k
+* C620	10 k
+* C620	22 k
+* C620	47 k
+* C620	100 k
+* C620	220 k
+* C621	2,2 k
+* C621	3,3 k
+* C621	4,7 k
+* C621	10 k
+* C621	15 k
+* C621	22 k
+* C621	33 k
+* C621	47 k
+* C621	68 k
+* C621	100 k
+* C621	150 k
+* C621	220 k
+* C621	330 k
+* C621	470 k
+* C621	680 k
+* K150	127,9
+* K220	2, 5 k
+* M820	560,2
+* M820	843,2
+* M820	2052,6
+* M85		4,7 k
+* M85		10 k
+* M85		47 k
+* M85		100,0 k
+* K153	4,7
+* K153	10
+* K164	15
+* K164	22
+* K164	33
+* K164	47
+* K164	68
+* K164	100
+* K164	150
+* K164	220
+* K164	330
+* K164	470
+* K164	680
+* K164	1 k
+* K164	1,5 k
+* K164	2,2 k
+* K164	3,3 k
+* K164	4,7 k
+* K164	6,8 k
+* K164	10 k
+* K164	15 k
+* K164	22 k
+* K164	33 k
+* K164	47 k
+* K164	68 k
+* K164	100 k
+* K164	150 k
+* K164	220 k
+* K164	330k
+* K164	470 k
+* M1891	1 k
+* M1891	10 k
+* M1891	47 k
+* M1891	100 k
+* M891	1 k
+* M891	1,5 k
+* M891	2,2 k
+* M891	3,3 k
+* M891	4,7 k
+* M891	6,8 k
+* M891	10 k
+* M891	15 k
+* M891	22 k
+* M891	33 k
+* M891	47 k
+* M891	68 k
+* M891	100 k
+* M891	150 k
+* M891	220 k
+* M891	330 k
+* M891	470 k
+* S891	2,2 k
+* S891	10 k
+* S891	20 k
+* S891	100 k
+* S861	3 k
+* S861	5 k
+* S861	10 k
+* S861	30 k
+* S861 (C1)	5 k
+* S867	3 k
+* S867	5 k
+* S867	10 k
+* S867	30 k
+* S863	3 k
+* S863	5 k
+* S863	10 k
+* S863	30 k
+* S869	3 k
+* S869	5 k
+* S869	10 k
+* S869	30 k
+* K45		1 k
+* K45		2,2 k
+* K45		4,7 k
+* K45		6,8 k
+* K45		10,0 k
+* K45		33 k
+* K45		47 k
+* K45		68 k
+* K45		100 k
+* K45		150 k
+* M703	10 k
+* K276	11982
+* K277	883,1
+* K227	32,762
+* M831	886,2
+* M2020	5000
+* M912	2,758
+* S153	4,7
+* S153	10
+* S153	15
+* S153	33
+* S234	1
+* S234	2,2
+* S234	2,5
+* S234	4,7
+* S234	5
+* S234	7
+* S234	10
+* S234	15
+* S234	22
+* S234	33
+* S234	40
+* S234	60
+* S235	5
+* S235	6
+* S235	8
+* S235	10
+* S236	2,5
+* S236	5
+* S236	10
+* S236	12
+* S236	16
+* S236	20
+* S236	25
+* S236	50
+* S236	80
+* S237	1
+* S237	2,2
+* S237	2,5
+* S237	4,7
+* S237	5
+* S237	7
+* S237	10
+* S237	15
+* S237	22
+* S237	33
+* S238	2,5
+* S238	3
+* S238	4,7
+* S238	5
+* S238	8
+* S238	10
+* S238	15
+* S238	22
+* S364	1
+* S364	2
+* S364	2,5
+* S364	4
+* S364	5
+* S364	10
+* S464	1
+*
+*
+* EPCOS License warranty and liability agreement
+*
+* License agreement
+* The information and applications connected with this program are
+* subject to the copyright of EPCOS. The user of the program is granted
+* the non-exclusive and non-transferable right to use the software on
+* his computer. It may not, however, be further sold, copied or
+* transferred to another computer without an additional license.
+* Furthermore, it is not permitted to loan, lease or modify the software
+* and the associated documentation in whole or in part, or to integrate
+* it in whole or in part into other applications. The software may,
+* however, be installed on a system or computer to which several users
+* have electronic access.
+*
+* Warranty and liability agreement
+* In the event of any material defects, the user has a right of
+* replacement, and if this is also defective to cancellation or reduction
+* of the purchase price. EPCOS has taken all necessary steps to keep the
+* software and the information correct and free of errors. Damage claims
+* by the user, for whatever legal reason, especially all claims due to
+* damage caused by business interruption, loss of business profits, or
+* loss of information and data, are excluded. This does not apply in
+* cases where liability is obligatory in the event of damage to objects
+* of private use according to the product liability law or in cases of
+* intent, gross negligence or lack of the warranted qualities. This
+* agreement is subject to German law.
+*
+* For questions on technology, prices and delivery please contact our
+* Sales Offices or Representatives. Due to technical requirements
+* components may contain dangerous substances. For information on the
+* type in question please also contact one of our Sales Offices.
+*
+*
+*
+*
+*
+* VARISTOR MODEL
+* ==============
+*
+* The varistor model basically consists of 4 elements:
+*
+*             O
+*             |            The resistance R_SERIES is required for
+*             |            mathematical reasons and has the
+*             |            constant value of R_SERIES = 100 nOHM.
+*           +-+-+
+*           |   |
+*           |   |
+*  R_SERIES |   |          In accordance with the equivalent circuit the
+*           |   |          elements L_SERIES and C_PAR represent
+*           |   |          the lead inductance L and the parallel capacitance C.
+*           +-+-+          The values of L and C differ from type to type and
+*             |            are defined as parameters in file SIOV.LIB.
+*             |
+*             |
+*             |
+*           +-+-+
+*           |XXX|          The "resistance" R_VAR describes the non-linear
+*           |XXX|          characteristic of the varistor and takes into
+*  L_SERIES |XXX|          account the elements R_V, R_Z and R_B of the
+*           |XXX|          equivalent circuit. The voltage-current dependence
+*           |XXX|          is simulated by a current-controlled voltage source
+*           +-+-+          and is described by the following approximation.
+*             |
+*             |
+*    +--------+--------+
+*    |                 |
+*    |                 |             log(u) = P1 + P2 + P3 + P4
+*  +-+-+               |
+*    |                 |                 P1 = b1
+*  |\  |            ---+---
+*  | \ | R_VAR               C_PAR       P2 = b2 * log(i)
+*  |  \|            ---+---
+*  |   \               |                 P3 = b3 * exp(-log(i))
+*  +-+-+\ U            |
+*    |  |              |                 P4 = b4 * exp(log(i))
+*    |                 |
+*    +--------+--------+   b1, b2, b3 and be are parameters of the
+*             |            characteristic defined in file SIOV.LIB.
+*             |
+*             |
+*             |
+*             O
+*
+*$
+*****************************************************************
+* SPICE2G6 MODEL OF THE DIODE BAS16 (SOT-23)                    *
+* REV: 98.1                  DANALYSE GMBH BERLIN (27.07.1998)  *
+*****************************************************************
+* ----
+
+.subckt NTC 1 2 Params:B0=1, B1=1, B2=1, B3=0, B4=0, R25=10, CTH=1, GTH0=1, GTH1=1, T=1, TK = 273.15
+Gthem 1 4  Value={V(1,4)/(R25*T*(exp((((B4/(V(3)+TK+TEMP)+B3)/(V(3)+TK+TEMP)+B2)/(V(3)+TK+TEMP)+B1)/(V(3)+TK+TEMP)+B0)))}
+RP 1 4 1T
+RS 4 2 1n
+Gtmp1 0 3  Value={V(1,4)*V(1,4)/(R25*T*(exp((((B4/(V(3)+TK+TEMP)+B3)/(V(3)+TK+TEMP)+B2)/(V(3)+TK+TEMP)+B1)/(V(3)+TK+TEMP)+B0)))}
+C_par 3 0 {CTH}
+R_par 3 0 1T
+Gpar  3 0 Value={V(3)*(GTH0+(GTH1*(V(3)+TEMP)))}
+.ends

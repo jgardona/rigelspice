@@ -1,0 +1,11 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Manufacturer/TRT-Electronics/2sc3279.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.model Q2SC3279 NPN(Bf=180 Br=1 Is=1.217n  Eg=1.11 Cjc=65p Cje=1p Vaf=100 Tf=1.060n  Tr=10n Mjc=.330  Vjc=.75  Mje=.33  Vje=.75 Cjs=2p )

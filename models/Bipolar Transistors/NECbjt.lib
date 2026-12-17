@@ -1,0 +1,646 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/NECbjt.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* FILENAME:        NE46100.CIR
+* NEC PART NUMBER: NE46100
+* LAST MODIFIED:   9/95
+* BIAS CONDITIONS: Vce=5V to 12.5V, Ic=50mA to 100mA
+* FREQ RANGE:      0.1GHz TO 4.0GHz
+*
+*                    CCB
+*                .---||---.                 CCB=0.03pF
+*                |        |C                CCE=0.5pF
+*                |   /----o---LC----o
+*      o----LB---o--|     |                 LB=0.66nH (QTY 1-25.9mil)
+*                B   \   --                 LC=0.38nH (QTY 1-18.2mil)
+*                    |   -- CCE             LE=0.18nH (QTY 2-22.4mil)
+*                  E o----'                 Bond wire: 0.7mil
+*                    |                                 diameter gold
+*                   LE
+*                    |
+*                    o
+*
+*                   c b e
+* ----
+
+.SUBCKT NE46100/CEL 2 1 3
+Q1  5 4 6 NE46100
+CCB 4 5 0.03E-12
+CCE 5 6 0.5E-12
+LE  6 3 0.18E-9
+LB  1 4 0.66E-9
+LC  5 2 0.38E-9
+.MODEL NE46100 NPN ( IS=8.7e-16    BF=185.0         NF=0.959       VAF=30.0         IKF=0.20 ISE=5.70e-13   NE=1.80          BR=5.0         NR=1.0           VAR=12.4 IKR=0.018      ISC=1.0e-14      NC=1.95        RE=0.630         RB=6.0 RBM=4.0        IRB=0.004        RC=3.0         CJE=4.9e-12      VJE=0.60 MJE=0.450      CJC=2.50e-12     VJC=0.830      MJC=0.330        XCJC=0.20 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=12.9e-12 XTF=1.60       VTF=19.9         ITF=0.40       PTF=0.0          TR=1.70e-8 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE46134/CEL 2 1 3
+Q1 2 6 7 NE46100
+CCB 6 2  0.03E-12
+CCE 2 7  0.5E-12
+LB  4 6  1.2E-9
+LE  7 5  1.2E-9
+TB 1 0 4 0 Z0=60 TD=9.63E-12
+TE 5 0 3 0 Z0=60 TD=9.63E-12
+CCBPKG 4 2 0.18E-12
+CCEPKG 2 5 0.18E-12
+CBEPKG 4 5 0.01E-12
+.MODEL NE46100 NPN ( IS=8.7e-16    BF=185.0         NF=0.959       VAF=30.0         IKF=0.20 ISE=5.70e-13   NE=1.80          BR=5.0         NR=1.0           VAR=12.4 IKR=0.018      ISC=1.0e-14      NC=1.95        RE=0.630         RB=6.0 RBM=4.0        IRB=0.004        RC=3.0         CJE=4.9e-12      VJE=0.60 MJE=0.450      CJC=2.50e-12     VJC=0.830      MJC=0.330        XCJC=0.20 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=12.9e-12 XTF=1.60       VTF=19.9         ITF=0.40       PTF=0.0          TR=1.70e-8 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE662M04/CEL 2 1 3
+Q1  8 7 9 NE662
+CCB 7 8 0.1E-12
+CCE 8 9 0.1E-12
+LE  9 6 0.3E-9
+LB  4 7 1E-9
+LC  8 5 0.45E-9
+CBEPKG 4 6 0.2E-12
+CCBPKG 4 5 0.003E-12
+CCEPKG 5 6 0.2E-12
+LBX 1 4 1.0E-9
+LCX 5 2 0.23E-9
+LEX 6 3 0.001E-9
+.MODEL NE662 NPN (IS=1e-16       BF=92            NF=0.993       VAF=14           IKF=0.15 ISE=4e-11      NE=2.5           BR=6.7         NR=1.20          VAR=13 IKR=0.008      ISC=1e-14        NC=1.21        RE=0.8           RB=3.05 RBM=20         IRB=5e-5         RC=8.75        CJE=7e-13        VJE=0.5 MJE=0.3        CJC=1.1e-13      VJC=0.85       MJC=0.33         XCJC=0.1 CJS=0          VJS=0.75         MJS=0          FC=0.4           TF=2e-12 XTF=.102       VTF=5            ITF=0.1        PTF=23.5         TR=1.0e-11 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68000/CEL 2 1 3
+Q1  5 4 6 NE68000
+CCB 4 5 0.08E-12
+CCE 5 6 0.08E-12
+LE  6 3 0.183E-9
+LB  1 4 0.302E-9
+LC  5 2 0.113E-9
+.MODEL NE68000 NPN (IS=3.84e-16    BF=124.9         NF=1.04        VAF=11.9         IKF=0.027 ISE=1.0e-14    NE=2.17          BR=1.0         NR=1.05          VAR=0.0 IKR=0.0        ISC=0.0          NC=2.0         RE=0.6           RB=17.9 RBM=1.02       IRB=4.01e-4      RC=10.46       CJE=0.358e-12    VJE=0.711 MJE=0.5        CJC=0.162e-12    VJC=0.791      MJC=0.638        XCJC=0.0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=8.7e-12 XTF=18.0       VTF=19.1         ITF=.0818      PTF=0.0          TR=0.635e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.MODEL NE68000 NPN ( IS=5.98e-16   BF=179           NF=1.04        VAF=17           IKF=0.02 ISE=1.0e-6     NE=30            BR=16          NR=1.04          VAR=100 IKR=6.85e-3    ISC=1.5e-9       NC=20          RE=0.50          RB=8.54 RBM=2          IRB=4e-4         RC=10          CJE=0.358e-12    VJE=0.86 MJE=0.50       CJC=0.162e-12    VJC=0.52       MJC=0.15         XCJC=1 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=8.70e-12 XTF=20.0       VTF=0.3          ITF=0.04       PTF=120          TR=0.635e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.SUBCKT NE68018/CEL 2 1 3
+Q1  8 7 9 NE68000
+CCB 7 8 0.08E-12
+CCE 8 9 0.08E-12
+LE  9 6 0.85E-9
+LB  4 7 1.38E-9
+LC  8 5 2.55E-9
+CBEPKG 4 6 0.29E-12
+CCBPKG 4 5 0.14E-12
+CCEPKG 5 6 0.58E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.47E-9
+LEX 6 3 0.09E-9
+.MODEL NE68000 NPN (IS=3.84e-16    BF=124.9         NF=1.04        VAF=11.9         IKF=0.027 ISE=1.0e-14    NE=2.17          BR=1.0         NR=1.05          VAR=0.0 IKR=0.0        ISC=0.0          NC=2.0         RE=0.6           RB=17.9 RBM=1.02       IRB=4.01e-4      RC=10.46       CJE=0.358e-12    VJE=0.711 MJE=0.5        CJC=0.162e-12    VJC=0.791      MJC=0.638        XCJC=0.0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=8.7e-12 XTF=18.0       VTF=19.1         ITF=.0818      PTF=0.0          TR=0.635e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE68019/CEL 2 1 3
+Q1  5 7 8 NE68000
+CCB 7 5 0.08E-12
+CCE 5 8 0.08E-12
+LE  8 6 0.76E-9
+LB  4 7 0.72E-9
+CCBPKG 4 5 0.17E-12
+CCEPKG 5 6 0.21E-12
+LBX 1 4 0.19E-9
+LCX 5 2 0.19E-9
+LEX 6 3 0.19E-9
+.MODEL NE68000 NPN ( IS=3.84e-16   BF=124.9         NF=1.05        VAF=11.87        IKF=0.027 ISE=1.0e-14    NE=2.17          BR=1.0         NR=1.05          VAR=0.0 IKR=0.0        ISC=0.0          NC=2.0         RE=0.60          RB=17.9 RBM=1.02       IRB=4.01e-4      RC=10.5        CJE=0.358e-12    VJE=0.711 MJE=0.50       CJC=0.162e-12    VJC=0.791      MJC=0.638        XCJC=0.0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=8.70e-12 XTF=18.0       VTF=19.1         ITF=0.082      PTF=0.0          TR=0.635e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE68030/CEL 2 1 3
+Q1  5 7 8 NE68000
+CCB 7 5 0.08E-12
+CCE 5 8 0.08E-12
+LE  8 6 1E-9
+LB  4 7 0.7E-9
+CCBPKG 4 5 0.12E-12
+CCEPKG 5 6 0.16E-12
+CBEPKG 4 6 0.04E-12
+LBX 1 4 0.2E-9
+LCX 5 2 0.2E-9
+LEX 6 3 0.2E-9
+.MODEL NE68000 NPN (IS=3.84e-16    BF=124.9         NF=1.04        VAF=11.9         IKF=0.027 ISE=1e-14      NE=2.17          BR=1           NR=1.05          VAR=0 IKR=0          ISC=0            NC=2           RE=0.6           RB=17.9 RBM=1.02       IRB=4.01e-4      RC=10.46       CJE=0.358e-12    VJE=0.711 MJE=0.5        CJC=0.162e-12    VJC=0.791      MJC=0.638        XCJC=0 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=8.7e-12 XTF=18         VTF=19.1         ITF=.0818      PTF=0            TR=0.635e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68033/CEL 2 1 3
+Q1  5 7 8 NE68000
+CCB 7 5 0.08E-12
+CCE 5 8 0.08E-12
+LE  8 6 0.95E-9
+LB  4 7 0.65E-9
+CCBPKG 4 5 0.1E-12
+CCEPKG 5 6 0.1E-12
+CBEPKG 4 6 0.01E-12
+LBX 1 4 0.3E-9
+LCX 5 2 0.5E-9
+LEX 6 3 0.3E-9
+.MODEL NE68000 NPN (IS=3.84e-16    BF=124.9         NF=1.05        VAF=11.9         IKF=0.027 ISE=1e-14      NE=2.17          BR=1           NR=1.05          VAR=0 IKR=0          ISC=0            NC=2           RE=0.6           RB=17.9 RBM=1.02       IRB=4.01e-4      RC=10.5        CJE=0.358e-12    VJE=0.71 MJE=0.5        CJC=0.162e-12    VJC=0.79       MJC=0.64         XCJC=0 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=8.7e-12 XTF=18         VTF=19.1         ITF=0.082      PTF=0            TR=0.635e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68035/CEL 2 1 3
+Q1  11 10 9 NE68000
+CCB 10 11 0.08E-12
+CCE 11  9 0.08E-12
+LB   7 10 0.57E-9
+LC   8 11 0.5E-9
+CBEPKG 7 3 0.05E-12
+CCEPKG 8 3 0.15E-12
+CCBPKG 1 8 0.05E-12
+LBX 4 7 0.15E-9
+LEX 9 6 0.28E-9
+LCX 5 8 0.15E-9
+RBX 1 4 0.1
+REX 6 3 0.1
+RCX 2 5 0.1
+CBEX_PKG 1 3 0.1E-12
+CCEX_PKG 2 3 0.15E-12
+.MODEL NE68000 NPN (IS=3.84e-16    BF=124.9         NF=1.04        VAF=11.9         IKF=0.027 ISE=1e-14      NE=2.17          BR=1           NR=1.05          VAR=0 IKR=0          ISC=0            NC=2           RE=0.6           RB=17.9 RBM=1.02       IRB=4.01e-4      RC=10.46       CJE=0.358e-12    VJE=0.711 MJE=0.5        CJC=0.162e-12    VJC=0.791      MJC=0.638        XCJC=0 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=8.7e-12 XTF=18         VTF=19.1         ITF=.0818      PTF=0            TR=0.635e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68100/CEL 2 1 3
+Q1  5 4 6 NE68100
+CCB 4 5 0.07E-12
+CCE 5 6 0.01E-12
+LE  6 3 0.15E-9
+LB  1 4 0.18E-9
+LC  5 2 0.01E-9
+.MODEL NE68100 NPN ( IS=2.70e-16   BF=185.0         NF=1.02        VAF=15.0         IKF=0.055 ISE=1.77e-11   NE=2.10          BR=1.0         NR=1.0           VAR=0.0 IKR=0.0        ISC=0.0          NC=2.0         RE=0.6           RB=12.0 RBM=3.70       IRB=1.20e-5      RC=8.0         CJE=1.20e-12     VJE=0.770 MJE=0.50       CJC=0.80e-12     VJC=0.270      MJC=0.560        XCJC=0.0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=14.0e-12 XTF=3.0        VTF=25.0         ITF=0.10       PTF=0.0          TR=0.30e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.MODEL NE68100 NPN ( IS=239.6e-18  BF=125           NF=0.9854      VAF=12           IKF=0.2 ISE=1.933e-6   NE=50            BR=18.25       NR=0.9771        VAR=10 IKR=11.81e-3   ISC=1.55e-18     NC=1.86        RE=0.87          RB=4 RBM=5.2        IRB=1e-6         RC=4.635       CJE=1.2e-12      VJE=0.77 MJE=0.4844     CJC=0.4e-12      VJC=0.5275     MJC=0.223        XCJC=0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=10e-12 XTF=25.0       VTF=0.4          ITF=0.13       PTF=43.1         TR=0.3e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.SUBCKT NE68118/CEL 2 1 3
+Q1  8 7 9 NE68100
+CCB 7 8 0.07E-12
+CCE 8 9 0.01E-12
+LE  9 6 0.83E-9
+LB  4 7 1.16E-9
+LC  8 5 1.54E-9
+CBEPKG 4 6 0.25E-12
+CCBPKG 4 5 0.09E-12
+CCEPKG 5 6 0.51E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.8E-9
+LEX 6 3 0.09E-9
+.MODEL NE68100 NPN ( IS=2.70e-16   BF=185.0         NF=1.02        VAF=15.0         IKF=0.055 ISE=1.77e-11   NE=2.10          BR=1.0         NR=1.0           VAR=0.0 IKR=0.0        ISC=0.0          NC=2.0         RE=0.6           RB=12.0 RBM=3.70       IRB=1.20e-5      RC=8.0         CJE=1.20e-12     VJE=0.770 MJE=0.50       CJC=0.80e-12     VJC=0.270      MJC=0.560        XCJC=0.0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=14.0e-12 XTF=3.0        VTF=25.0         ITF=0.10       PTF=0.0          TR=0.30e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE68119/CEL 2 1 3
+Q1  5 7 8 NE68100
+CCB 7 5 0.07E-12
+CCE 5 8 0.01E-12
+LE  8 6 0.85E-9
+LB  4 7 1.13E-9
+CCBPKG 4 5 0.18E-12
+CCEPKG 5 6 0.21E-12
+LBX 1 4 0.19E-9
+LCX 5 2 0.19E-9
+LEX 6 3 0.19E-9
+.MODEL NE68100 NPN ( IS=2.7e-16    BF=185           NF=1.02        VAF=15           IKF=0.055 ISE=1.77e-11   NE=2.1           BR=1           NR=1             VAR=0 IKR=0          ISC=0            NC=2           RE=0.6           RB=12 RBM=3.7        IRB=1.2e-5       RC=8           CJE=1.20e-12     VJE=0.77 MJE=0.5        CJC=0.8e-12      VJC=0.27       MJC=0.560        XCJC=0 CJS=0          VJS=0.75         MJS=0          FC=0.50          TF=14e-12 XTF=3          VTF=25           ITF=0.1        PTF=0            TR=0.3e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1   )
+.ENDS
+.SUBCKT NE68130/CEL 2 1 3
+Q1  5 7 8 NE68100
+CCB 7 5 0.07E-12
+CCE 5 8 0.01E-12
+LE  8 6 1.18E-9
+LB  4 7 0.52E-9
+CCBPKG 4 5 0.12E-12
+CCEPKG 5 6 0.16E-12
+CBEPKG 4 6 0.04E-12
+LBX 1 4 0.2E-9
+LCX 5 2 0.8E-9
+LEX 6 3 0.2E-9
+.MODEL NE68100 NPN ( IS=2.70e-16   BF=185.0         NF=1.02        VAF=15.0         IKF=0.055 ISE=1.77e-11   NE=2.10          BR=1.0         NR=1.0           VAR=0.0 IKR=0.0        ISC=0.0          NC=2.0         RE=0.6           RB=12.0 RBM=3.70       IRB=1.20e-5      RC=8.0         CJE=1.20e-12     VJE=0.770 MJE=0.50       CJC=0.80e-12     VJC=0.270      MJC=0.560        XCJC=0.0 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=14.0e-12 XTF=3.0        VTF=25.0         ITF=0.10       PTF=0.0          TR=0.30e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE68133/CEL 2 1 3
+Q1  5 7 8 NE68100
+CCB 7 5 0.07E-12
+CCE 5 8 0.01E-12
+LE  8 6 1.2E-9
+LB  4 7 0.9E-9
+CCBPKG 4 5 0.2E-12
+CCEPKG 5 6 0.2E-12
+CBEPKG 4 6 0.01E-12
+LBX 1 4 0.3E-9
+LCX 5 2 0.6E-9
+LEX 6 3 0.3E-9
+.MODEL NE68100 NPN ( IS=2.7e-16    BF=185           NF=1.02        VAF=15           IKF=0.055 ISE=1.77e-11   NE=2.1           BR=1           NR=1             VAR=0 IKR=0          ISC=0            NC=2           RE=0.6           RB=12 RBM=3.7        IRB=1.2e-5       RC=8           CJE=1.2e-12      VJE=0.77 MJE=0.5        CJC=0.8e-12      VJC=0.27       MJC=0.56         XCJC=0 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=14e-12 XTF=3          VTF=25           ITF=0.1        PTF=0            TR=0.3e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68135/CEL 2 1 3
+Q1  11 10 9 NE68100
+CCB 10 11 0.07E-12
+CCE 11  9 0.01E-12
+LB   7 10 0.45E-9
+LC   8 11 0.96E-9
+CBEPKG 7 3 0.05E-12
+CCEPKG 8 3 0.2E-12
+CCBPKG 1 8 0.11E-12
+LBX 4 7 0.15E-9
+LEX 9 6 0.38E-9
+LCX 5 8 0.15E-9
+RBX 1 4 0.1
+REX 6 3 0.1
+RCX 2 5 0.1
+CBEX_PKG 1 3 0.1E-12
+CCEX_PKG 2 3 0.2E-12
+.MODEL NE68100 NPN ( IS=2.7e-16    BF=185           NF=1.02        VAF=15           IKF=0.055 ISE=1.77e-11   NE=2.1           BR=1           NR=1             VAR=0 IKR=0          ISC=0            NC=2           RE=0.6           RB=12 RBM=3.7        IRB=1.2e-5       RC=8           CJE=1.2e-12      VJE=0.77 MJE=0.5        CJC=0.8e-12      VJC=0.27       MJC=0.56         XCJC=0 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=14e-12 XTF=3          VTF=25           ITF=0.1        PTF=0            TR=0.3e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68139/CEL 2 1 3
+Q1  8 7 9 NE68100
+CCB 7 8 0.07E-12
+CCE 8 9 0.01E-12
+LE  9 6 0.7E-9
+LB  4 7 0.88E-9
+LC  8 5 0.79E-9
+CBEPKG 4 6 0.01E-12
+CCBPKG 4 5 0.165E-12
+CCEPKG 5 6 0.165E-12
+LBX 1 4 0.39E-9
+LCX 5 2 0.39E-9
+LEX 6 3 0.2E-9
+.MODEL NE68100 NPN ( IS=2.7e-16     BF=185           NF=1.02        VAF=15           IKF=0.055 ISE=1.77e-11    NE=2.1           BR=1           NR=1             VAR=0 IKR=0           ISC=0            NC=2           RE=0.6           RB=12 RBM=3.7         IRB=1.2e-5       RC=8           CJE=1.2e-12      VJE=0.77 MJE=0.5         CJC=0.8e-12      VJC=0.27       MJC=0.56         XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5           TF=14.0e-12 XTF=3           VTF=25           ITF=0.1        PTF=0            TR=0.3e-9 EG=1.11         XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68518/CEL 2 1 3
+Q1  8 7 9 NE68500
+CCB 7 8 0.13E-12
+CCE 8 9 0.14E-12
+LE  9 6 0.94E-9
+LB  4 7 1.55E-9
+LC  8 5 1.25E-9
+CBEPKG 4 6 0.36E-12
+CCBPKG 4 5 0.066E-12
+CCEPKG 5 6 0.44E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.18E-9
+LEX 6 3 0.09E-9
+.MODEL NE68500 NPN ( IS=7.0e-16     BF=109           NF=1           VAF=15           IKF=0.19 ISE=7.90e-13    NE=2.19          BR=1           NR=1.08          VAR=12.4 IKR=0           ISC=0            NC=2           RE=1.3           RB=10 RBM=8.34        IRB=0.009        RC=10          CJE=0.40e-12     VJE=0.812 MJE=0.5         CJC=0.180e-12    VJC=0.75       MJC=0.34         XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5           TF=2.0e-12 XTF=5.2         VTF=4.58         ITF=0.011      PTF=0            TR=1.0e-9 EG=1.11         XTB=0            XTI=3          KF=0             AF=1   )
+.ENDS
+.MODEL NE68500 NPN ( IS=8.98e-17    BF=107.1         NF=0.99        VAF=22           IKF=0.55 ISE=1e-6        NE=31.10         BR=16.06       NR=0.98          VAR=6 IKR=8.02e-3     ISC=0            NC=2           RE=0.6           RB=10 RBM=8.34        IRB=0.009        RC=5.07        CJE=0.50e-12     VJE=0.95 MJE=0.5         CJC=1.10e-13     VJC=0.56       MJC=0.19         XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5           TF=4.0e-12 XTF=12          VTF=1            ITF=0.04       PTF=120          TR=1.0e-9 EG=1.11         XTB=0            XTI=3          KF=0             AF=1   )
+.SUBCKT NE68519/CEL 2 1 3
+Q1  5 7 8 NE68500
+CCB 7 5 0.13E-12
+CCE 5 8 0.14E-12
+LE  8 6 0.9E-9
+LB  4 7 0.9E-9
+CCBPKG 4 5 0.17E-12
+CCEPKG 5 6 0.21E-12
+LBX 1 4 0.19E-9
+LCX 5 2 0.19E-9
+LEX 6 3 0.19E-9
+.MODEL NE68500 NPN ( IS=7.0e-16     BF=109           NF=1           VAF=15           IKF=0.19 ISE=7.90e-13    NE=2.19          BR=1           NR=1.08          VAR=12.4 IKR=0           ISC=0            NC=2           RE=1.3           RB=10 RBM=8.34        IRB=0.009        RC=10          CJE=0.40e-12     VJE=0.812 MJE=0.5         CJC=0.180e-12    VJC=0.75       MJC=0.34         XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5           TF=2.0e-12 XTF=5.2         VTF=4.58         ITF=0.011      PTF=0            TR=1.0e-9 EG=1.11         XTB=0            XTI=3          KF=0             AF=1   )
+.ENDS
+.SUBCKT NE68530/CEL 2 1 3
+Q1  5 7 8 NE68500
+CCB 7 5 0.13E-12
+CCE 5 8 0.14E-12
+LE  8 6 1.43E-9
+LB  4 7 0.41E-9
+CCBPKG 4 5 0.12E-12
+CCEPKG 5 6 0.04E-12
+CBEPKG 4 6 0.04E-12
+LBX 1 4 0.2E-9
+LCX 5 2 0.2E-9
+LEX 6 3 0.2E-9
+.MODEL NE68500 NPN ( IS=7.0e-16     BF=109           NF=1           VAF=15          IKF=0.19 ISE=7.9e-13     NE=2.19          BR=1           NR=1.08         VAR=12.4 IKR=0           ISC=0            NC=2           RE=1.3          RB=10 RBM=8.34        IRB=0.009        RC=10          CJE=0.4e-12     VJE=0.812 MJE=0.5         CJC=0.18e-12     VJC=0.75       MJC=0.34        XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5          TF=2.0e-12 XTF=5.2         VTF=4.58         ITF=0.011      PTF=0.0         TR=1.0e-9 EG=1.11         XTB=0            XTI=3          KF=0            AF=1 )
+.ENDS
+.SUBCKT NE68533/CEL 2 1 3
+Q1  5 7 8 NE68500
+CCB 7 5 0.13E-12
+CCE 5 8 0.14E-12
+LE  8 6 1.15E-9
+LB  4 7 0.85E-9
+CCBPKG 4 5 0.15E-12
+CCEPKG 5 6 0.1E-12
+CBEPKG 4 6 0.05E-12
+LBX 1 4 0.3E-9
+LCX 5 2 0.3E-9
+LEX 6 3 0.3E-9
+.MODEL NE68500 NPN ( IS=7.0e-16     BF=109           NF=1           VAF=15          IKF=0.19 ISE=7.9e-13     NE=2.19          BR=1           NR=1.08         VAR=12.4 IKR=0           ISC=0            NC=2           RE=1.3          RB=10 RBM=8.34        IRB=0.009        RC=10          CJE=0.4e-12     VJE=0.812 MJE=0.5         CJC=0.18e-12     VJC=0.75       MJC=0.34        XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5          TF=2.0e-12 XTF=5.2         VTF=4.58         ITF=0.011      PTF=0.0         TR=1.0e-9 EG=1.11         XTB=0            XTI=3          KF=0            AF=1 )
+.ENDS
+.SUBCKT NE68539/CEL 2 1 3
+Q1  8 7 9 NE68500
+CCB 7 8 0.13E-12
+CCE 8 9 0.14E-12
+LE  9 6 0.99E-9
+LB  4 7 1.34E-9
+LC  8 5 0.7E-9
+CBEPKG 4 6 0.01E-12
+CCBPKG 4 5 0.08E-12
+CCEPKG 5 6 0.08E-12
+LBX 1 4 0.39E-9
+LCX 5 2 0.39E-9
+LEX 6 3 0.2E-9
+.MODEL NE68500 NPN ( IS=7.0e-16     BF=109           NF=1           VAF=15           IKF=0.19 ISE=7.90e-13    NE=2.19          BR=1           NR=1.08          VAR=12.4 IKR=0           ISC=0            NC=2           RE=1.3           RB=10 RBM=8.34        IRB=0.009        RC=10          CJE=0.4e-12      VJE=0.812 MJE=0.5         CJC=0.18e-12     VJC=0.75       MJC=0.34         XCJC=0 CJS=0           VJS=0.75         MJS=0          FC=0.5           TF=2.0e-12 XTF=5.2         VTF=4.58         ITF=0.011      PTF=0            TR=1.0e-9 EG=1.11         XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68618/CEL 2 1 3
+Q1  5 7 8 NE68600
+CCB 7 5 0.18E-12
+CCE 5 8 0.18E-12
+LE  8 6 0.004E-9
+LB  4 7 0.004E-9
+CCBPKG 4 5 0.008E-12
+CCEPKG 5 6 0.15E-12
+CBEPKG 4 6 0.057E-12
+LBX 1 4 1.35E-9
+LCX 5 2 0.95E-9
+LEX 6 3 0.9E-9
+.MODEL NE68600 NPN ( IS=32.7e-18   BF=154.7         NF=0.994       VAF=45           IKF=0.102 ISE=2.52e-13   NE=2.49          BR=1.20        NR=0.998         VAR=2.44 IKR=40         ISC=56.9e-18     NC=1.04        RE=1.6           RB=15 RBM=3          IRB=7.59e-4      RC=8           CJE=0.175e-12    VJE=1.04 MJE=0.322      CJC=0.087e-12    VJC=0.766      MJC=0.59         XCJC=0.1 CJS=0          VJS=0.750        MJS=0          FC=0.5           TF=8.50e-12 XTF=0.39       VTF=0.668        ITF=0.06       PTF=60           TR=0 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68619/CEL 2 1 3
+Q1  5 7 8 NE68600
+CCB 7 5 0.18E-12
+CCE 5 8 0.18E-12
+LE  8 6 0.004E-9
+LB  4 7 0.004E-9
+CCBPKG 4 5 0.01E-12
+CCEPKG 5 6 0.15E-12
+CBEPKG 4 6 0.005E-12
+LBX 1 4 1.25E-9
+LCX 5 2 0.9E-9
+LEX 6 3 1.05E-9
+.MODEL NE68600 NPN ( IS=23.0e-18   BF=147.6         NF=0.984       VAF=45           IKF=0.1 ISE=3.60e-14   NE=2.72          BR=4.41        NR=0.987         VAR=2.54 IKR=1.50e-3    ISC=92.8e-15     NC=8.21        RE=1.7           RB=17 RBM=3          IRB=7.59e-4      RC=10          CJE=0.117e-12    VJE=1.26 MJE=0.62       CJC=0.206e-12    VJC=0.941      MJC=0.267        XCJC=0.1 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=8.0e-12 XTF=0.39       VTF=0.668        ITF=0.06       PTF=60           TR=0 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68630/CEL 2 1 3
+Q1  5 7 8 NE68600
+CCB 7 5 0.18E-12
+CCE 5 8 0.18E-12
+LE  8 6 0.004E-9
+LB  4 7 0.004E-9
+CCBPKG 4 5 0.08E-12
+CCEPKG 5 6 0.08E-12
+CBEPKG 4 6 0.018E-12
+LBX 1 4 0.8E-9
+LCX 5 2 0.35E-9
+LEX 6 3 1.4E-9
+.MODEL NE68600 NPN (IS=30.2e-18    BF=143.5         NF=0.990       VAF=40.0         IKF=0.10 ISE=5.42e-14   NE=2.58          BR=6.95        NR=0.990         VAR=2.66 IKR=1.51       ISC=7.82e-14     NC=4.86        RE=1.75          RB=17.0 RBM=3.0        IRB=7.59e-4      RC=10.0        CJE=0.168e-12    VJE=1.18 MJE=0.368      CJC=0.095e-12    VJC=0.715      MJC=0.512        XCJC=0.10 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.50          TF=8.0e-12 XTF=0.390      VTF=0.668        ITF=0.060      PTF=60.0         TR=0.0 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.ENDS
+.SUBCKT NE68718/CEL 2 1 3
+Q1  8 7 9 NE68700
+CCB 7 8 0.26E-12
+CCE 8 9 0.19E-12
+LE  9 6 0.71E-9
+LB  4 7 1.51E-9
+LC  8 5 1.18E-9
+CBEPKG 4 6 0.361E-12
+CCBPKG 4 5 0.063E-12
+CCEPKG 5 6 0.409E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.18E-9
+LEX 6 3 0.09E-9
+.MODEL NE68700 NPN (IS=8.0e-17     BF=128           NF=1           VAF=17           IKF=0.18 ISE=3.3e-15    NE=1.48          BR=9.05        NR=1.05          VAR=4.3 IKR=0.009      ISC=4.0e-15      NC=1.5         RE=0.8           RB=11.1 RBM=2.46       IRB=0.017        RC=7.5         CJE=0.415e-12    VJE=0.68 MJE=0.53       CJC=0.102e-12    VJC=0.29       MJC=0.53         XCJC=0.27 CJS=0          VJS=0.75         MJS=0          FC=0.37          TF=6.0e-12 XTF=11.9       VTF=9.55         ITF=1.78       PTF=69.1         TR=1.0e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.MODEL NE68700 NPN ( IS=302.3e-18  BF=104           NF=1.038       VAF=10           IKF=0.370 ISE=1e-6       NE=31.19         BR=17.54       NR=1.023         VAR=30 IKR=8.369e-3   ISC=81.93e-12    NC=4.986       RE=0.80          RB=11.10 RBM=2.46       IRB=17e-3        RC=4.477       CJE=0.415e-12    VJE=0.68 MJE=0.53       CJC=0.102e-12    VJC=0.8        MJC=0.53         XCJC=0.27 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.37          TF=5e-12 XTF=8          VTF=0.06         ITF=1.0        PTF=69.1         TR=1e-9 EG=1.11        XTB=0.0          XTI=3.0        KF=0.0           AF=1.0 )
+.SUBCKT NE68719/CEL 2 1 3
+Q1  5 7 8 NE68700
+CCB 7 5 0.26E-12
+CCE 5 8 0.19E-12
+LE  8 6 0.854E-9
+LB  4 7 0.81E-9
+CCBPKG 4 5 0.17E-12
+CCEPKG 5 6 0.21E-12
+LBX 1 4 0.19E-9
+LCX 5 2 0.19E-9
+LEX 6 3 0.19E-9
+.MODEL NE68700 NPN (IS=8.0e-17     BF=128           NF=1           VAF=17           IKF=0.18 ISE=3.3e-15    NE=1.48          BR=9.05        NR=1.05          VAR=4.3 IKR=0.009      ISC=4.0e-15      NC=1.5         RE=0.8           RB=11.1 RBM=2.46       IRB=0.017        RC=7.5         CJE=0.415e-12    VJE=0.68 MJE=0.53       CJC=0.102e-12    VJC=0.29       MJC=0.53         XCJC=0.27 CJS=0          VJS=0.75         MJS=0          FC=0.37          TF=6.0e-12 XTF=11.9       VTF=9.55         ITF=1.78       PTF=69.1         TR=1.0e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68730/CEL 2 1 3
+Q1  5 7 8 NE68700
+CCB 7 5 0.26E-12
+CCE 5 8 0.19E-12
+LE  8 6 1.07E-9
+LB  4 7 0.5E-9
+CCBPKG 4 5 0.08E-12
+CCEPKG 5 6 0.04E-12
+CBEPKG 4 6 0.04E-12
+LBX 1 4 0.2E-9
+LCX 5 2 0.1E-9
+LEX 6 3 0.2E-9
+.MODEL NE68700 NPN (IS=8.0e-17     BF=128           NF=1           VAF=17           IKF=0.18 ISE=3.3e-15    NE=1.48          BR=9.05        NR=1.05          VAR=4.3 IKR=0.009      ISC=4e-15        NC=1.5         RE=0.8           RB=11.1 RBM=2.46       IRB=0.017        RC=7.5         CJE=0.415e-12    VJE=0.68 MJE=0.53       CJC=0.102e-12    VJC=0.29       MJC=0.53         XCJC=0.27 CJS=0          VJS=0.75         MJS=0          FC=0.37          TF=6e-12 XTF=11.9       VTF=9.55         ITF=1.78       PTF=69.1         TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68733/CEL 2 1 3
+Q1  5 7 8 NE68700
+CCB 7 5 0.26E-12
+CCE 5 8 0.19E-12
+LE  8 6 1.05E-9
+LB  4 7 0.96E-9
+CCBPKG 4 5 0.15E-12
+CCEPKG 5 6 0.09E-12
+CBEPKG 4 6 0.09E-12
+LBX 1 4 0.3E-9
+LCX 5 2 0.3E-9
+LEX 6 3 0.3E-9
+.MODEL NE68700 NPN (IS=8.0e-17     BF=128           NF=1           VAF=17           IKF=0.18 ISE=3.3e-15    NE=1.48          BR=9.05        NR=1.05          VAR=4.3 IKR=0.009      ISC=4e-15        NC=1.5         RE=0.8           RB=11.1 RBM=2.46       IRB=0.017        RC=7.5         CJE=0.415e-12    VJE=0.68 MJE=0.53       CJC=0.102e-12    VJC=0.29       MJC=0.53         XCJC=0.27 CJS=0          VJS=0.75         MJS=0          FC=0.37          TF=6e-12 XTF=11.9       VTF=9.55         ITF=1.78       PTF=69.1         TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=0             AF=1 )
+.ENDS
+.SUBCKT NE68800/CEL 2 1 3
+Q1  5 4 6 NE68800
+CCB 4 5 0.24E-12
+CCE 5 6 0.27E-12
+LE  6 3 0.19E-9
+LB  1 4 0.72E-9
+LC  5 2 0.51E-9
+.MODEL NE68800 NPN (IS=3.80e-16  BF=135.7         NF=1         VAF=28         IKF=0.6 ISE=3.8e-15  NE=1.49          BR=12.3      NR=1.1         VAR=3.5 IKR=0.06     ISC=3.5e-16      NC=1.62      RE=0.4         RB=6.14 RBM=3.5      IRB=0.001        RC=4.2       CJE=0.796e-12  VJE=0.71 MJE=0.38     CJC=0.549e-12    VJC=0.65     MJC=0.48       XCJC=0.56 CJS=0        VJS=0.75         MJS=0        FC=0.75        TF=11.0e-12 XTF=0.36     VTF=0.65         ITF=0.61     PTF=50         TR=0.032e-9 EG=1.11      XTB=0            XTI=3        KF=1.5e-14     AF=1.22 )
+.ENDS
+.MODEL NE68800 NPN ( IS=3.8e-16    BF=135.7         NF=1           VAF=28           IKF=0.6 ISE=3.8e-15    NE=1.49          BR=12.3        NR=1.1           VAR=3.5 IKR=0.06       ISC=3.5e-16      NC=1.62        RE=0.40          RB=6.14 RBM=3.5        IRB=0.001        RC=4.2         CJE=0.796e-12    VJE=0.71 MJE=0.38       CJC=0.549e-12    VJC=0.65       MJC=0.48         XCJC=0.56 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.75          TF=11e-12 XTF=0.36       VTF=0.65         ITF=0.61       PTF=50           TR=32e-12 EG=1.11        XTB=0.0          XTI=3.0        KF=1.5e-14       AF=1.22)
+.SUBCKT NE68818/CEL 2 1 3
+Q1  8 7 9 NE68800
+CCB 7 8 0.24E-12
+CCE 8 9 0.27E-12
+LE  9 6 0.7E-9
+LB  4 7 0.9E-9
+LC  8 5 0.52E-9
+CBEPKG 4 6 0.11E-12
+CCBPKG 4 5 0.001E-12
+CCEPKG 5 6 0.07E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.18E-9
+LEX 6 3 0.09E-9
+.MODEL NE68800 NPN (IS=3.80e-16    BF=135.7         NF=1           VAF=28           IKF=0.6 ISE=3.8e-15    NE=1.49          BR=12.3        NR=1.1           VAR=3.5 IKR=0.06       ISC=3.5e-16      NC=1.62        RE=0.4           RB=6.14 RBM=3.5        IRB=0.001        RC=4.2         CJE=0.796e-12    VJE=0.71 MJE=0.38       CJC=0.549e-12    VJC=0.65       MJC=0.48         XCJC=0.56 CJS=0          VJS=0.75         MJS=0          FC=0.75          TF=11.0e-12 XTF=0.36       VTF=0.65         ITF=0.61       PTF=50           TR=0.032e-9 EG=1.11        XTB=0            XTI=3          KF=1.5e-14       AF=1.22 )
+.ENDS
+.SUBCKT NE68819/CEL 2 1 3
+Q1  5 7 8 NE68800
+CCB 7 5 0.24E-12
+CCE 5 8 0.27E-12
+LE  8 6 0.6E-9
+LB  4 7 1.12E-9
+CBEPKG 4 6 0.3E-12
+CCBPKG 4 5 0.08E-12
+CCEPKG 5 6 0.3E-12
+LBX 1 4 0.19E-9
+LCX 5 2 0.5E-9
+LEX 6 3 0.19E-9
+.MODEL NE68800 NPN (IS=3.8e-16     BF=135.7         NF=1           VAF=28           IKF=0.6 ISE=3.8e-15    NE=1.49          BR=12.3        NR=1.1           VAR=3.5 IKR=0.06       ISC=3.5e-16      NC=1.62        RE=0.4           RB=6.14 RBM=3.5        IRB=0.001        RC=4.2         CJE=0.796e-12    VJE=0.71 MJE=0.38       CJC=0.549e-12    VJC=0.65       MJC=0.48         XCJC=0.56 CJS=0.0        VJS=0.750        MJS=0.0        FC=0.75          TF=11e-12 XTF=0.36       VTF=0.65         ITF=0.61       PTF=50.0         TR=0.032e-9 EG=1.11        XTB=0            XTI=3          KF=1.5e-14       AF=1.22 )
+.ENDS
+.SUBCKT NE68830/CEL 2 1 3
+Q1  5 7 8 NE68800
+CCB 7 5 0.24E-12
+CCE 5 8 0.27E-12
+LE  8 6 0.86E-9
+LB  4 7 0.5E-9
+CCBPKG 4 5 0.08E-12
+CCEPKG 5 6 0.04E-12
+CBEPKG 4 6 0.04E-12
+LBX 1 4 0.2E-9
+LCX 5 2 0.1E-9
+LEX 6 3 0.2E-9
+.MODEL NE68800 NPN (IS=3.80e-16    BF=135.7         NF=1           VAF=28           IKF=0.6 ISE=3.8e-15    NE=1.49          BR=12.3        NR=1.1           VAR=3.5 IKR=0.06       ISC=3.5e-16      NC=1.62        RE=0.4           RB=6.14 RBM=3.5        IRB=0.001        RC=4.2         CJE=0.796e-12    VJE=0.71 MJE=0.38       CJC=0.549e-12    VJC=0.65       MJC=0.48         XCJC=0.56 CJS=0          VJS=0.75         MJS=0          FC=0.75          TF=11.0e-12 XTF=0.36       VTF=0.65         ITF=0.61       PTF=50           TR=0.032e-9 EG=1.11        XTB=0            XTI=3          KF=1.5e-14       AF=1.22 )
+.ENDS
+.SUBCKT NE68833/CEL 2 1 3
+Q1  5 7 8 NE68800
+CCB 7 5 0.24E-12
+CCE 5 8 0.27E-12
+LE  8 6 0.95E-9
+LB  4 7 0.77E-9
+CCBPKG 4 5 0.15E-12
+CCEPKG 5 6 0.1E-12
+CBEPKG 4 6 0.1E-12
+LBX 1 4 0.3E-9
+LCX 5 2 0.4E-9
+LEX 6 3 0.3E-9
+.MODEL NE68800 NPN (IS=3.80e-16    BF=135.7         NF=1           VAF=28           IKF=0.6 ISE=3.8e-15    NE=1.49          BR=12.3        NR=1.1           VAR=3.5 IKR=0.06       ISC=3.5e-16      NC=1.62        RE=0.4           RB=6.14 RBM=3.5        IRB=0.001        RC=4.2         CJE=0.796e-12    VJE=0.71 MJE=0.38       CJC=0.549e-12    VJC=0.65       MJC=0.48         XCJC=0.56 CJS=0          VJS=0.75         MJS=0          FC=0.75          TF=11.0e-12 XTF=0.36       VTF=0.65         ITF=0.61       PTF=50           TR=0.032e-9 EG=1.11        XTB=0            XTI=3          KF=1.5e-14       AF=1.22 )
+.ENDS
+.SUBCKT NE68839/CEL 2 1 3
+Q1  8 7 9 NE68800
+CCB 7 8 0.24E-12
+CCE 8 9 0.27E-12
+LE  9 6 0.6E-9
+LB  4 7 0.9E-9
+LC  8 5 0.47E-9
+CBEPKG 4 6 0.01E-12
+CCBPKG 4 5 0.07E-12
+CCEPKG 5 6 0.085E-12
+LBX 1 4 0.39E-9
+LCX 5 2 0.39E-9
+LEX 6 3 0.2E-9
+.MODEL NE68800 NPN (IS=3.80e-16    BF=135.7         NF=1           VAF=28           IKF=0.6 ISE=3.8e-15    NE=1.49          BR=12.3        NR=1.1           VAR=3.5 IKR=0.06       ISC=3.5e-16      NC=1.62        RE=0.4           RB=6.14 RBM=3.5        IRB=0.001        RC=4.2         CJE=0.796e-12    VJE=0.71 MJE=0.38       CJC=0.549e-12    VJC=0.65       MJC=0.48         XCJC=0.56 CJS=0          VJS=0.75         MJS=0          FC=0.75          TF=11.0e-12 XTF=0.36       VTF=0.65         ITF=0.61       PTF=50           TR=0.032e-9 EG=1.11        XTB=0            XTI=3          KF=1.5e-14       AF=1.22 )
+.ENDS
+.SUBCKT NE696M01/CEL 2 1 3
+Q1  8 7 9 NE69600
+CCB 7 8 0.05E-12
+CCE 8 9 0.15E-12
+LB  4 7 1.3E-9
+LE  9 6 0.22E-9
+CBEPKG 4 6 0.13E-12
+CCEPKG 5 6 0.5E-12
+LBX 1 4 0.15E-9
+LEX 6 3 0.15E-9
+LCX 2 5 0.58E-9
+.MODEL NE69600 NPN ( IS=7.0e-16     BF=119           NF=1.06        VAF=20.5         IKF=0.18 ISE=1e-13       NE=2             BR=6.5         NR=1.08          VAR=18 IKR=0.015       ISC=0            NC=2           RE=1.23          RB=11 RBM=2.5         IRB=0.009        RC=5           CJE=0.4e-12      VJE=0.68 MJE=0.5         CJC=0.18e-12     VJC=0.5        MJC=0.34         XCJC=0.6 CJS=0           VJS=0.75         MJS=0          FC=0.5           TF=4e-12 XTF=5.2         VTF=4.58         ITF=0.01       PTF=0            TR=1e-9 EG=1.11         XTB=0            XTI=3          KF=0             AF=1   )
+.ENDS
+.SUBCKT NE85600/CEL 2 1 3
+Q1  5 4 6 NE85600
+CCB 4 5 0.087E-12
+CCE 5 6 0.16E-12
+LE  6 3 0.103E-9
+LB  1 4 0.295E-9
+LC  5 2 0.01E-9
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.978       VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=10e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.MODEL NE85600 NPN ( IS=9.2e-16    BF=110.3         NF=1.01        VAF=18           IKF=1.0 ISE=4.89e-9    NE=4.37          BR=10.08       NR=1.0           VAR=8 IKR=0.03       ISC=3.32e-11     NC=3.95        RE=0.33          RB=1.26 RBM=2          IRB=0.05         RC=6.63        CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=4.0e-12 XTF=30         VTF=0.69         ITF=0.06       PTF=0            TR=1.0e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49)
+.SUBCKT NE85618/CEL 2 1 3
+Q1  8 7 9 NE85600
+CCB 7 8 0.087E-12
+CCE 8 9 0.16E-12
+LE  9 6 0.62E-9
+LB  4 7 1.29E-9
+LC  8 5 1.04E-9
+CBEPKG 4 6 0.33E-12
+CCBPKG 4 5 0.054E-12
+CCEPKG 5 6 0.44E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.41E-9
+LEX 6 3 0.09E-9
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.978       VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=10e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.SUBCKT NE85619/CEL 2 1 3
+Q1  5 7 8 NE85600
+CCB 7 5 0.087E-12
+CCE 5 8 0.16E-12
+LE  8 6 0.564E-9
+LB  4 7 1.84E-9
+CCBPKG 4 5 0.08E-12
+CCEPKG 5 6 0.39E-12
+LBX 1 4 0.19E-9
+LCX 5 2 0.19E-9
+LEX 6 3 0.19E-9
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.98        VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=10e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.SUBCKT NE85630/CEL 2 1 3
+Q1  5 7 8 NE85600
+CCB 7 5 0.09E-12
+CCE 5 8 0.16E-12
+LE  8 6 0.93E-9
+LB  4 7 1.4E-9
+CCBPKG 4 5 0.12E-12
+CCEPKG 5 6 0.16E-12
+CBEPKG 4 6 0.04E-12
+LBX 1 4 0.2E-9
+LCX 5 2 0.2E-9
+LEX 6 3 0.2E-9
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.978       VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=10e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.SUBCKT NE85633/CEL 2 1 3
+Q1  5 7 8 NE85600
+CCB 7 5 0.09E-12
+CCE 5 8 0.16E-12
+LE  8 6 1E-9
+LB  4 7 0.85E-9
+CCBPKG 4 5 0.15E-12
+CCEPKG 5 6 0.15E-12
+CBEPKG 4 6 0.07E-12
+LBX 1 4 0.3E-9
+LCX 5 2 0.4E-9
+LEX 6 3 0.3E-9
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.978       VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=15e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.SUBCKT NE85635/CEL 2 1 3
+Q1  11 10 9 NE85600
+CCB 10 11 0.09E-12
+CCE 11  9 0.16E-12
+LB   7 10 0.77E-9
+LC   8 11 0.45E-9
+CBEPKG 7 3 0.05E-12
+CCEPKG 8 3 0.2E-12
+CCBPKG 1 8 0.05E-12
+LBX 4 7 0.15E-9
+LEX 9 6 0.23E-9
+LCX 5 8 0.15E-9
+RBX 1 4 0.1
+REX 6 3 0.1
+RCX 2 5 0.1
+CBEX_PKG 1 3 0.1E-12
+CCEX_PKG 2 3 0.2E-12
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.978       VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=10e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.SUBCKT NE85639/CEL 2 1 3
+Q1  8 7 9 NE85600
+CCB 7 8 0.087E-12
+CCE 8 9 0.16E-12
+LE  9 6 0.58E-9
+LB  4 7 1.1E-9
+LC  8 5 0.81E-9
+CBEPKG 4 6 0.01E-12
+CCBPKG 4 5 0.02E-12
+CCEPKG 5 6 0.08E-12
+LBX 1 4 0.39E-9
+LCX 5 2 0.39E-9
+LEX 6 3 0.2E-9
+.MODEL NE85600 NPN ( IS=6e-16      BF=120           NF=0.978       VAF=10           IKF=0.08 ISE=32e-16     NE=1.93          BR=12          NR=0.991         VAR=3.9 IKR=0.17       ISC=0            NC=2           RE=0.38          RB=4.16 RBM=3.6        IRB=1.96e-4      RC=2           CJE=2.8e-12      VJE=1.3 MJE=0.5        CJC=1.1e-12      VJC=0.7        MJC=0.55         XCJC=0.3 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=10e-12 XTF=6          VTF=10           ITF=0.2        PTF=0            TR=1e-9 EG=1.11        XTB=0            XTI=3          KF=1.56e-18      AF=1.49 )
+.ENDS
+.SUBCKT NE94430/CEL 2 1 3
+Q1  5 7 8 NE94400
+CCB 7 5 0.08E-12
+CCE 5 8 0.08E-12
+LE  8 6 0.5E-9
+LB  4 7 0.1E-9
+CCBPKG 4 5 0.12E-12
+CCEPKG 5 6 0.12E-12
+CBEPKG 4 6 0.003E-12
+LBX 1 4 0.2E-9
+LCX 5 2 1.6E-9
+LEX 6 3 1E-9
+.MODEL NE94400 NPN ( IS=8.0e-16    BF=128           NF=0.99        VAF=36           IKF=0.06 ISE=1.0e-14    NE=1.48          BR=5           NR=0.99          VAR=10 IKR=0.01       ISC=3.0e-16      NC=1.07        RE=0.33          RB=12 RBM=3          IRB=0.14         RC=5           CJE=1.1e-12      VJE=0.7 MJE=0.5        CJC=5.0e-13      VJC=0.75       MJC=0.3          XCJC=0.8 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=5.5e-11 XTF=30         VTF=3.7          ITF=0.05       PTF=0            TR=8.5e-10 EG=1.11        XTB=0            XTI=3          KF=3.73e-12      AF=1.7 )
+.ENDS
+.SUBCKT NE94433/CEL 2 1 3
+Q1  5 7 8 NE94400
+CCB 7 5 0.08E-12
+CCE 5 8 0.08E-12
+LE  8 6 0.38E-9
+LB  4 7 0.98E-9
+CCBPKG 4 5 0.02E-12
+CCEPKG 5 6 0.19E-12
+CBEPKG 4 6 0.1E-12
+LBX 1 4 0.18E-9
+LCX 5 2 0.61E-9
+LEX 6 3 0.68E-9
+.MODEL NE94400 NPN ( IS=8.0e-16    BF=128           NF=0.99        VAF=36           IKF=0.06 ISE=1.0e-14    NE=1.48          BR=5           NR=0.99          VAR=10 IKR=0.01       ISC=3.0e-16      NC=1.07        RE=0.33          RB=12 RBM=3          IRB=0.14         RC=5           CJE=1.1e-12      VJE=0.7 MJE=0.5        CJC=5.0e-13      VJC=0.75       MJC=0.3          XCJC=0.8 CJS=0          VJS=0.75         MJS=0          FC=0.5           TF=5.5e-11 XTF=30         VTF=3.7          ITF=0.05       PTF=0            TR=8.5e-10 EG=1.11        XTB=0            XTI=3          KF=3.73e-12      AF=1.7 )
+.ENDS

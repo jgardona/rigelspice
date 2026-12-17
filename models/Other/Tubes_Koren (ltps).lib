@@ -1,0 +1,74 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Tubes_Koren.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*TUBE LIBRARY
+*
+* This library was developed by Norman Koren.
+*
+* For details, refer to the article, "Improved Vacuum-Tube Models
+* for SPICE simulations," Glass Audio, Vol. 8, No. 5, 1996,
+* available from Audio Amateur Corporation, 305 Union St.,
+* PO Box 176, Peterborough, NH 03458 USA.  Phone 603-924-9464.
+*
+* All the usual legal disclaimers apply.  The author has made
+* every effort to provide correct information, but assumes no
+* liabilities for errors, misuse of the models,
+* or inevitable changes made by users.
+*
+* The author welcomes your comments, stories, and questions
+* (if they don't require too much effort to answer).  For really
+* BIG stuff, he will consider consulting for a fee.
+* Please contact Norman Koren by Email at kormar@cts.com.
+*
+* Some models are commented out because the evaluation version of
+* Pspice has a maximum of twenty.
+*
+******************
+*
+* 1. modified pentode model to work with native LTspice Tetrode symbols.
+* 2. added the two new pentode models
+* 3. updated the triode model to include the VCT variable (contact potential)
+* 4. modified to use sub circuits to save space.
+* 5. Added loads more valves.
+* 6. JJ valves have their own section
+* 7. Svetlana valves have their own section
+* 8. US and european valves are now in sections of similar types
+* 9. Original Koren models retained with _OLD appended
+* 10. All new data samples from the data sheets where available.
+*
+* All the newer models are generated via a modified version of Norman Koren's
+* matlab solver.
+*
+* Suusi Malcolm-Brown-B May - June 2008
+*
+******************
+*
+*
+*
+**************************
+* Triode Output Pentodes *
+**************************
+*
+******************
+* ----
+
+.SUBCKT PAT-4006-CFB 1 2 3 4 5 6 7 8 9 10 11
+.PARAM PRIML=392.5
+.PARAM LRATIO={5/2000}
+.PARAM QFCTR=400000
+LP1 1 2   {PRIML*.09}
+LP2 2 3   {PRIML*.04}
+LP3 3 4   {PRIML*.04}
+LP4 4 5   {PRIML*.09}
+CP1 1 5   .342NF
+LP5 8 7   {PRIML*LRATIO/4}
+LP6 7 6   {PRIML*LRATIO/4}
+LP7 11 10 {PRIML*LRATIO}
+LP8 10 9  {PRIML*LRATIO}
+KALL LP1 LP2 LP3 LP4 LP5 LP6 LP7 LP8 .9999987
+.ENDS PAT-4006-CFB

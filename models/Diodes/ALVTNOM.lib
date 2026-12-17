@@ -1,0 +1,173 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ALVTNOM.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Intusoft - Philips (Signetics) SPICE Modeling Series
+* ALVT SPICE Models
+* 29 July 1998
+*
+* Source: Intusoft P.O. Box 710 San Pedro, Ca. 90733-0710
+*         Phone: (310) 833-0710 FAX: (310) 833-9658
+*
+* INTUSOFT hereby grants the users of these macromodels a
+* non-exclusive, nontransferrable license to use this macromodel under
+* the following conditions:
+*
+*  These models are provided as is.  INTUSOFT makes no warranty, either
+*  expressed or implied about the suitability or fitness of these models
+*  for any particular purpose.  In no event will INTUSOFT be liable for
+*  special, collateral, incidental or consequential damages in
+*  connection with or arising out of the use of these macromodels.  It
+*  should be remembered that models are a simplification of the actual
+*  circuit.
+*
+*  INTUSOFT reserves the right to change these macromodels without
+*  prior notice.
+*
+* ************************
+*  IsSpice Models        *
+*  Nominal Case(s)       *
+* ************************
+* *********
+* The fastest, high-output drive family is the recently-introduced ALVT family.
+* It is operating from 2.5-volt to 3.6-volt power supply levels with full I/O compatibility
+* up to 5.5 volts. ALVT features a family of 16-bit wide functions, available in 48- and
+* 56-pin SSOP and TSSOP packages. It provides a 20% speed advantage over LVT16.
+* At the same time, output buffers provide 64 mA - capable of handling heavily-loaded
+* backplanes or buses.
+**********
+*SRC=ALVTS240;ALVTS240;BiCMOS;ALVT;I/O Only
+*SYM=ALVT
+* ----
+
+.SUBCKT  NHWDS10X20  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 9.53E-13  RS= 1.49E+01  N= 1.04E+00  CJO= 2.49E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 1.32E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS10X20
+.SUBCKT  NHWDS10X30  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 1.43E-12  RS= 9.95E+00  N= 1.04E+00  CJO= 3.74E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 1.75E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS10X30
+.SUBCKT  NHWDS10X40  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 1.91E-12  RS= 7.46E+00  N= 1.04E+00  CJO= 4.98E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 2.17E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS10X40
+.SUBCKT  NHWDS10X80  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 3.81E-12  RS= 3.73E+00  N= 1.04E+00  CJO= 9.96E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 3.87E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS10X80
+.SUBCKT  NHWDS2X3  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 2.73E-14  RS= 3.13E+02  N= 1.04E+00  CJO= 1.10E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 3.65E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS2X3
+.SUBCKT  NHWDS2X45P2  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM
+.MODEL DIOM D IS= 4.30E-13  RS= 1.97E+01  N= 1.04E+00  CJO= 1.02E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00
+.MODEL JCAPM D CJO= 1.77E-13  VJ= 6.36E-01  M= 3.60E-01
+.ENDS NHWDS2X45P2
+.SUBCKT  NHWDS3X10  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 1.42E-13  RS= 6.72E+01  N= 1.04E+00  CJO= 4.76E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 6.49E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X10
+.SUBCKT  NHWDS3X20  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 2.85E-13  RS= 3.36E+01  N= 1.04E+00  CJO= 9.51E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 1.01E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X20
+.SUBCKT  NHWDS3X23  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 3.28E-13  RS= 2.92E+01  N= 1.04E+00  CJO= 1.09E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 1.12E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X23
+.SUBCKT  NHWDS3X5  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 7.03E-14  RS= 1.34E+02  N= 1.04E+00  CJO= 2.38E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 4.68E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X5
+.SUBCKT  NHWDS3X6  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 8.46E-14  RS= 1.12E+02  N= 1.04E+00  CJO= 2.85E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 5.04E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X6
+.SUBCKT  NHWDS3X7GR  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 9.89E-14  RS= 9.27E+01  N= 1.04E+00  CJO= 4.17E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 6.42E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X7GR
+.SUBCKT  NHWDS3X8  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 1.13E-13  RS= 8.40E+01  N= 1.04E+00  CJO= 3.80E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 5.77E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS3X8
+.SUBCKT  NHWDS4X5  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 9.41E-14  RS= 1.08E+02  N= 1.04E+00  CJO= 2.93E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 4.99E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS4X5
+.SUBCKT  NHWDS4X8  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 1.51E-13  RS= 6.73E+01  N= 1.04E+00  CJO= 4.68E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 6.11E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS4X8
+.SUBCKT  NHWDS6X10  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 2.85E-13  RS= 4.05E+01  N= 1.04E+00  CJO= 8.06E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 7.57E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS6X10
+.SUBCKT  NHWDS6X7GR  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 1.99E-13  RS= 5.46E+01  N= 1.04E+00  CJO= 6.92E-14 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 7.49E-14  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS6X7GR
+.SUBCKT  NHWDS8X17GR  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 6.47E-13  RS= 1.93E+01  N= 1.04E+00  CJO= 1.90E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 1.23E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS8X17GR
+.SUBCKT  NHWDS8X20  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 7.62E-13  RS= 1.69E+01  N= 1.04E+00  CJO= 2.05E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 7.60E-01  XTI= 3.00E+00)
+.MODEL JCAPM D (CJO= 1.24E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDS8X20
+.SUBCKT  NHWDSP20X22P5  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 2.092E-12  RS= 18.8  N= 1.0539  CJO= 4.982E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 0.8633  XTI= 1.001)
+.MODEL JCAPM D (CJO= 2.078E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDSP20X22P5
+.SUBCKT  NHWDSP20X22P  1 2 3
+DDIO 1 2 DIOM
+DCAP 3 2 JCAPM OFF
+.MODEL DIOM D (IS= 2.092E-12  RS= 18.8  N= 1.0539  CJO= 4.982E-13 VJ= 7.00E-01 M= 6.00E-01  EG= 0.8633  XTI= 1.001)
+.MODEL JCAPM D (CJO= 2.078E-13  VJ= 6.36E-01  M= 3.60E-01)
+.ENDS NHWDSP20X22P

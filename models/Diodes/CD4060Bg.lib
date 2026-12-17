@@ -1,0 +1,19 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/CD4060Bg.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*
+* CD4060B model incorporating CD4020B model, with additions/mods by Geoff Western (aka Alec_t)
+*
+* 14-stage Binary Ripple Counter with clock oscillator facility, but with Q1-3 and Q11 outputs not accessible.
+* Clk->Q1 tpd 180ns
+* Qn->Qn+1 tpd=90n
+* Rst->Q tpd=140ns
+* ----
+
+.MODEL CD40DIO1 D(Is=1e-12 Rs=100)
+.MODEL DIO2 D(Is=1e-12 Rs=10)

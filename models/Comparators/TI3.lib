@@ -1,0 +1,61 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/TI3.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*SRC=TLC2252T10;TLC2252T10;Opamps;TI-"TLCxxx";
+*SYM=TIOPAMP
+* TLC2252 OPERATIONAL AMPLIFIER "MACROMODEL" SUBCIRCUIT
+* REV (N/A) 10 VOLT MODEL
+* CONNECTIONS:   NON-INVERTING INPUT
+*                | INVERTING INPUT
+*                | | POSITIVE POWER SUPPLY
+*                | | | NEGATIVE POWER SUPPLY
+*                | | | | OUTPUT
+*                | | | | |
+* ----
+
+.SUBCKT TLV2352IA 1 2 3 4 5
+F1    9  3 V1 1
+IEE   3  7 DC 100.0E-6
+VI1  21  1 DC .75
+VI2  22  2 DC .75
+Q1    9 21  7 QIN
+Q2    8 22  7 QIN
+Q3    9  8  4 QMO
+Q4    8  8  4 QMI
+.MODEL QIN PNP(IS=800.0E-18 BF=7.00E6)
+.MODEL QMI NPN(IS=800.0E-18 BF=1002)
+.MODEL QMO NPN(IS=800.0E-18 BF=1000 CJC=1E-15 TR=397.5E-9)
+E1   10  4  9  4  1
+V1   10 11 DC 0
+Q5    5 11  4 QOC
+.MODEL QOC NPN(IS=800E-18 BF=20.29E3 CJC=1E-15 TF=414.0E-12 TR=267.8E-9)
+DP    4  3 DX
+RP    3  4 -75.00E3
+.MODEL DX  D(IS=800.0E-18)
+.ENDS
+.SUBCKT TLV2354IA 1 2 3 4 5
+F1    9  3 V1 1
+IEE   3  7 DC 100.0E-6
+VI1  21  1 DC .75
+VI2  22  2 DC .75
+Q1    9 21  7 QIN
+Q2    8 22  7 QIN
+Q3    9  8  4 QMO
+Q4    8  8  4 QMI
+.MODEL QIN PNP(IS=800.0E-18 BF=7.00E6)
+.MODEL QMI NPN(IS=800.0E-18 BF=1002)
+.MODEL QMO NPN(IS=800.0E-18 BF=1000 CJC=1E-15 TR=397.5E-9)
+E1   10  4  9  4  1
+V1   10 11 DC 0
+Q5    5 11  4 QOC
+.MODEL QOC NPN(IS=800E-18 BF=20.29E3 CJC=1E-15 TF=414.0E-12 TR=267.8E-9)
+DP    4  3 DX
+RP    3  4 -75.00E3
+.MODEL DX  D(IS=800.0E-18)
+.ENDS

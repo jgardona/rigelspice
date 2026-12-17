@@ -1,0 +1,49 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/ixdd.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* .... changes for LTspice, HS
+* 2 MOS parameter lines removed
+*+ DW =-0.18000E-06 DL =-0.72500E-06
+*+ XQC = 1
+*
+*Capacitor C_C1 changed (220u -> 2200u) to solve a glitch problem with VCC=12V
+*C_C1         VCC N0Zero  220uF
+*
+* Simplified ixys_74ACTxx models added
+*
+* Input current on ENA, ENB, iNA and INB reduced from some mA to uA
+*
+* .... end changes
+*
+* PSpice Model Editor - Version 9.2.1
+*$
+*.SUBCKT IXDD404 ENA INA GND INB ENB OUTA VCC OUTB
+*
+* .... Input current reduced, HS
+* ----
+
+.subckt ixys_74ACT08 in1 in2 out vcc v00
+B1 out1 v00 V=if( ((V(in1,v00)>1.4)&(V(in2,v00)>1.4)), V(vcc,v00), 0 )
+R1 out1 out 10
+C1 out v00 200p
+.ends ixys_74ACT08
+.subckt ixys_74ACT00 in1 in2 out vcc v00
+B1 out1 v00 V=if( ((V(in1,v00)>1.4)&(V(in2,v00)>1.4)), 0, V(vcc,v00) )
+R1 out1 out 10
+C1 out v00 200p
+.ends ixys_74ACT00
+.subckt ixys_74ACT11 in1 in2 in3 out vcc v00
+B1 out1 v00 V=if( ((V(in1,v00)>1.4)&(V(in2,v00)>1.4)&(V(in3,v00)>1.4)), V(vcc,v00), 0 )
+R1 out1 out 10
+C1 out v00 200p
+.ends ixys_74ACT00
+.subckt ixys_74ACT32 in1 in2 out vcc v00
+B1 out1 v00 V=if( ((V(in1,v00)>1.4)|(V(in2,v00)>1.4)), V(vcc,v00), 0 )
+R1 out1 out 10
+C1 out v00 200p
+.ends ixys_74ACT00

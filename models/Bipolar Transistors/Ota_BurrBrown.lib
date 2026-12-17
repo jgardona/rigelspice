@@ -1,0 +1,60 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Ota_BurrBrown.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT MDT/OPA660X1  2 3 4 7 8 13 14
+R23  23 3  90
+C21  21 0  0.06E-12
+C22  22 0  0.06E-12
+C23  23 0  2.00E-12
+C25  25 0  28E-12
+C26  26 0  28E-12
+Q21  21 13  7  PI/OPA660X1  2
+Q22  22 14  4  NI/OPA660X1  2
+Q23   4 23 21  PI/OPA660X1
+Q24   7 23 22  NI/OPA660X1
+Q25  25 21  2  NI/OPA660X1  7
+Q26  26 22  2  PI/OPA660X1  7
+Q27  25 25  7  PIJ/OPA660X1
+Q28  26 26  4  NIJ/OPA660X1
+Q29   8 25  7  PIJ/OPA660X1
+Q30   8 26  4  NIJ/OPA660X1
+.ENDS
+.MODEL NI/OPA660X1  NPN
+.MODEL PI/OPA660X1  PNP
+.MODEL NIJ/OPA660X1  NPN (VAF=100)
+.MODEL PIJ/OPA660X1  PNP (VAF=100)
+.SUBCKT MDT/OPA660X2  2 3 4 7 8 13 14
+R27 27 3 25
+R33 33 7 50
+R34 34 4 50
+R35 35 7 50
+R36 36 4 50
+C38  2 0 2.2E-12
+Q21 24 13  7 7 PI/OPA660X2  2.8
+Q22 23 14  4 4 NI/OPA660X2  2.8
+Q23 23 23  7 7 PIJ/OPA660X2  18
+Q24 24 24  4 4 NIJ/OPA660X2  18
+Q25 29 23  7 7 PIJ/OPA660X2  18
+Q26 30 24  4 4 NIJ/OPA660X2  18
+Q27 24 27 29 7 PIJ/OPA660X2
+Q28 23 27 30 4 NIJ/OPA660X2
+Q29 29 29 28 4 NIJ/OPA660X2  6
+Q30 30 30 28 7 PIJ/OPA660X2  6
+Q31 31 29  2 4 NIJ/OPA660X2  18
+Q32 32 30  2 7 PIJ/OPA660X2  18
+Q33 31 31 33 7 PIJ/OPA660X2  18
+Q34 32 32 34 4 NIJ/OPA660X2  18
+Q35  8 31 35 7 PIJ/OPA660X2  18
+Q36  8 32 36 4 NIJ/OPA660X2  18
+.ENDS
+.MODEL NI/OPA660X2  NPN
+.MODEL PI/OPA660X2  PNP
+.MODEL NIJ/OPA660X2  NPN (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)
+.MODEL PIJ/OPA660X2  PNP (BF  = 110 IS  = 0.1567E-16 CJC = 0.029E-12 AF  = 1.000    NE  = 1.366    XTB = 2.452    BR  = 12.89 CJE = 0.017E-12 EG  = 1.183    NF  = 1.000    XTF = 9.000    IKF = 2.272E-3 CJS = 0.050E-12 FC  = 0.900    NR  = 1.000    XTI = 2.000    IKR = 16.67E-3 RB  = 228.0     IRB = 0.000    PTF = 0.000                   ISC = 5.248E-20 RC  = 48.83     KF  = 0.000    VAR = 1.771                   ISE = 8.040E-18 RE  = 5.065     MJC = 0.190    VJC = 0.526                   ITF = 6.683E-3 TF  = 29.80E-12 MJE = 0.493    VJE = 0.816                   RBM = 60.00 TR  = 65.00E-12 MJS = 0.348    VJS = 0.596                   XCJC= 0.0732 VAF = 39.00     NC  = 1.634    VTF = 2.680)

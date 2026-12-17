@@ -1,0 +1,12 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/HPRF.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* ----
+
+.MODEL DMOD D IS=1E-25 CJO=2.45E-16 VJ=.76 M=.53 BV=45 IBV=1N

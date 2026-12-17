@@ -1,0 +1,79 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Digital Logic/54hctxx.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*********************************************************
+*       HIGH-SPEED (HCT)DIGITAL LIBRARY BASED ON THE    *
+*	         TEXAS INSTRUMENTS DATA BOOK		        *
+*									                    *
+*DEVELOPPED FOR INTUSOFT BY JEAN-CLAUDE MBOLI	    	*
+*Phone:(33) 4 76 44 43 30	    Fax:(33) 4 76 44 43 52  *
+*e-mail:101736.631@compuserve.com				        *
+*									                    *
+*				September 1996			                *
+*				  					                    *
+*********************************************************
+**********************
+*SRC=54HCT00;54HCT00;CMOS;54HCTxx;2 input NAND gate
+*SYM=NAND2
+*54HCT00 QUADRUPLE 2-INPUT POSITIVE-NAND GATES
+***
+* ----
+
+.subckt 54hct00 in1 in2 out
+anand [in1 in2] out ls_nand
+.model ls_nand d_nand(rise_delay=17n fall_delay=17n)
+.ends
+.subckt 54hct02 in1 in2 out
+anor [in1 in2] out ls_nor
+.model ls_nor d_nor(rise_delay=17n fall_delay=17n)
+.ends
+.subckt 54hct04 in out
+ainv in out ls_inv
+.model ls_inv d_inverter(rise_delay=17n fall_delay=17n)
+.ends
+.subckt 54hct08 in1 in2 out
+aand [in1 in2] out ls_and
+.model ls_and d_and(rise_delay=20n fall_delay=20n)
+.ends
+.subckt 54HCT14 in out
+ainv a out ls_inv
+aadc  [in] [a] ls_adc
+.model ls_inv d_inverter(rise_delay=28n fall_delay=28n)
+.model ls_adc adc_bridge(in_low=1.65 in_high=0.92)
+.ends
+.subckt 54hct32 in1 in2 out
+aor [in1 in2] out ls_or
+.model ls_or d_or(rise_delay=20n fall_delay=20n)
+.ends
+.subckt 54hct74 clrbar d clk prebar q qbar
+adff d clk prebar clrbar q qbar ls_dff
+.model ls_dff d_dff(nset_delay=6n nreset_delay=6n rise_delay=24n fall_delay=24n ic=1)
+.ends
+.subckt 54hct125 a gbar y
+atri a g y ls_tri
+ainv gbar g ls_inv
+.model ls_tri d_tristate(delay=2n)
+.model ls_inv d_inverter(rise_delay=32n fall_delay=32n)
+.ends
+.subckt 54HCT139 a b gb y0 y1 y2 y3
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 gb en invmod
+anand0 [ab bb en] iy0 nand
+anand1 [a bb en] iy1 nand
+anand2 [ab b en] iy2 nand
+anand3 [a b en] iy3 nand
+abuf0 iy0 y0 buf
+abuf1 iy1 y1 buf
+abuf2 iy2 y2 buf
+abuf3 iy3 y3 buf
+.model inv d_inverter
+.model buf d_buffer
+.model invmod d_inverter(rise_delay=30n fall_delay=30n)
+.model nand d_nand(rise_delay=30n fall_delay=30n)
+.ends

@@ -1,0 +1,14 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/BIPOLE.CIR
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* file BIPOLE: Schottky TTL edge-triggered register
+*
+*
+* ----
+
+.MODEL   XNPN   NPN(  BF=50     BR=1   RB=70   RC=5   CCS=0.8P TF=0.05E-9   TR=4E-9   IS=1E-14 CJE=0.4P   CJC=0.4P   PC=0.85   VA=40 )

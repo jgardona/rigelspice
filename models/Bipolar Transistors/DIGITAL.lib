@@ -1,0 +1,80 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/DIGITAL.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1992-1997
+* All Rights Reserved
+**********
+**********
+* SRC=BUF;BUF;Digital;Generic;Buffer
+* ----
+
+.SUBCKT ECLGATE 2   4   9
+Q3 0 1 3 QND
+RS1 2 0 50
+Q1 8 0 10 QND
+R1 3 6 60
+R2 6 5 820
+Q2 0 11 10 QND
+RC 8 0 100
+Q4 10 6 7 QND
+Q5 0 13 7 QND
+VEE 5 0 -6
+RE 7 5 280
+R5 16 0 100
+Q6 0 16 11 QND
+R3 5 11 2K
+Q7 0 14 13 QND
+D2 14 15 D1
+R7 15 5 720
+R4 13 5 2K
+D1 16 17 D1
+R6 17 14 60
+Q8 0 8 9 QND
+RL 5 9 560
+RS2 4 1 50
+.MODEL D1 D RS=40 TT=0.1NS CJO=0.9PF
+.MODEL QND NPN BF=50 RB=70 RC=40 CCS=2PF TF=0.1NS TR=10NS CJE=0.9PF CJC=1.5PF PC=0.85 VA=50
+.ENDS
+.SUBCKT MECLIII 1 20
+R1 3 15 2K
+R3 19 15 1958
+RE 8 15 380
+RP2 18 15 560
+RE2 27 15 380
+RP3 5 15 560
+R4 6 15 2K
+R6 12 15 1958
+RP4 25 15 560
+RP5 20 15 560
+Q1 13 1 8 QND
+Q2 13 11 8 QND
+Q3 10 3 8 QND
+Q4 0 9 3 QND
+Q5 0 10 18 QND
+D1 9 4 D1
+D2 4 19 D1
+Q6 0 13 5 QND
+Q7 17 5 27 QND
+Q8 21 6 27 QND
+RC3 0 17 100
+RC4 0 21 112
+RC1 0 13 100
+RC2 0 10 112
+R2 0 9 350
+Q9 0 23 6 QND
+Q10 0 21 25 QND
+Q11 0 17 20 QND
+D3 23 7 D1
+D4 7 12 D1
+R5 0 23 350
+VEE 15 0 -6
+RP1 11 15 50K
+.MODEL QND NPN BF=50 RB=70 RC=40 CCS=2PF TF=0.1NS TR=10NS CJE=0.9PF CJC=1.5PF PC=0.85 VA=50
+.MODEL D1 D RS=40 TT=0.1NS CJO=0.9PF
+.ENDS

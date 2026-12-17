@@ -1,0 +1,13 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/POWAMP.CIR
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.MODEL NONAME1 PNP (IS=1.1P BF=200 NF=1.21 VAF=50 IKF=.1 ISE=13P NE=1.9 BR=6 RC=.6 RB=40 CJE=23P VJE=.85 MJE=1.25 TF=.5N CJC=19P VJC=.5 MJC=.2 TR=34N XTB=1.5 KF=.3F AF=1)
+.MODEL NONAME2 NPN (IS=1.1P BF=200 NF=1.21 VAF=50 IKF=.1 ISE=13P NE=1.9 BR=6 RC=.6 RB=40 CJE=23P VJE=.85 MJE=1.25 TF=.5N CJC=19P VJC=.5 MJC=.2 TR=34N XTB=1.5 KF=.3F AF=1)
+.MODEL NONAME3 PNP (IS=15N BF=75 NF=1.67 VAF=100 IKF=4 BR=4 RC=.06 CJE=520P VJE=1.2 MJE=.5 TF=40N CJC=380P MJC=.45 TR=.8U XTB=1.5)

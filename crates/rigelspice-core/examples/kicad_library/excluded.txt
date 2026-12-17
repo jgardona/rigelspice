@@ -1,0 +1,3 @@
+# Parts the maintainer keeps out of the bundled library (feature 036, contracts/maintainer-tool.md).
+# One entry per line: a source path relative to the library's Models folder, which excludes the
+# whole file, or path:part for one part. The reason follows '#'. Blank lines are ignored.

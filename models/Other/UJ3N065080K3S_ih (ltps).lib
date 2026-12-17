@@ -1,0 +1,58 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/UJ3N065080K3S_ih.txt
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+********************************************************************************
+* UnitedSiC G3 650V-80mohm SiC JFET Spice Circuit Model v2.0
+* Copyright 2018 United Silicon Carbide, Inc.
+* This is a PRELIMINARY Spice Model of UJ3N065080K3S
+*
+*
+* The model does not include all possible conditions and effects,
+* in particular it doesn't include:
+*	Self heating
+*	leakage current in blocking state
+*	Drain to source breakdown is notional only
+*
+********************************************************************************
+*
+*** UJ3N065080K3S ***
+* ----
+
+.subckt Cgs_650V g s params: acgs=0
+.param c0=1n
+.param vsgmin=-2
+.param vsgmax=15
+.param a1={0.25n*{acgs}}
+.param b1=1
+.func Qgs1(u) {- {a1} / {b1} *(exp(- {b1} *u)-1)}
+.param a2={0.35n*{acgs}}
+.param b2=0.5
+.param c2=8.7
+.func Qgs2(u) {if(abs(u)<{vsgmax}, {a2}*u + {a2}*(-{b2})*log(cosh((u-{c2})/-{b2})) -{a2}*(-{b2})*log(cosh(-{c2}/-{b2})), {a2}*{vsgmax} + {a2}*(-{b2})*log(cosh(({vsgmax}-{c2})/-{b2})) -{a2}*(-{b2})*log(cosh(-{c2}/-{b2})))}
+E1 s m1 value={v(s,g)-Qgs1(v(s,g))/{c0}}
+C01 m1 g {c0}
+E2 s m2 value={v(s,g)-Qgs2(limit(v(s,g),-{vsgmax},{vsgmax}))/{c0}}
+C02 m2 g {c0}
+.ends Cgs_650V
+.subckt Cgd_650V g d params:acgd=0
+.param c0=1n
+.param a1={0.2n*{acgd}}
+.param b1=0.6
+.param c1=19
+.param vdgmax1=30
+.func Qgd1(u) {if(abs(u)<{vdgmax1}, {a1}*u + {a1}*(-{b1})*log(cosh((u-{c1})/-{b1})) -{a1}*(-{b1})*log(cosh(-{c1}/-{b1})), {a1}*{vdgmax1} + {a1}*(-{b1})*log(cosh(({vdgmax1}-{c1})/-{b1})) -{a1}*(-{b1})*log(cosh(-{c1}/-{b1})))}
+.param a2={0*{acgd}}
+.param b2=0.5
+.param c2=9.5
+.param vdgmax2=15
+.func Qgd2(u) {if(abs(u)<{vdgmax2}, (-1)*({a2}*u + {a2}*(-{b2})*log(cosh((u-{c2})/-{b2})) -{a2}*(-{b2})*log(cosh(-{c2}/-{b2}))), (-1)*({a2}*{vdgmax2} + {a2}*(-{b2})*log(cosh(({vdgmax2}-{c2})/-{b2})) -{a2}*(-{b2})*log(cosh(-{c2}/-{b2}))))}
+E1 d m1 value={v(d,g)-Qgd1(limit(v(d,g),-{vdgmax1},+{vdgmax1}))/{c0}}
+C01 m1 g {c0}
+E2 d m2 value={v(d,g)-Qgd2(limit(v(d,g),-{vdgmax2},+{vdgmax2}))/{c0}}
+C02 m2 g {c0}
+.ends Cgd_650V

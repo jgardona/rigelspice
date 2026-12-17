@@ -1,0 +1,26 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/FLUO.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1997
+* All Rights Reserved
+**********
+******************
+*SRC=FTUBE;FTUBE;Tubes;Fluorescent;
+*SYM=FLUOR
+* FLUORESCENT TUBE MODEL
+* DEVELOPED BY CHRISTOPHE BASSO
+*
+* LAST MODIFIED: MARCH 9th 97
+*
+* ----
+
+.SUBCKT SWITCH 1 2 3
+R1 1 2 1E10
+G1 1 2 POLY(2) 1 2 3 0 0 0 0 0 1
+.ENDS

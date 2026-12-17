@@ -1,0 +1,231 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/anlg_dev.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Analog Devices Opamps, Transistor Arrays, Analog Multipliers,
+* Buffer, Switches, Voltage References
+*
+* $Revision:   1.25  $
+* $Author:   RPEREZ  $
+* $Date:   27 Jul 1998 13:34:32  $
+*
+*
+*---------------------------------------------------------------------------
+*
+*  Analog Devices SPICE Macro-model Library    Release K, 1/95
+*
+*  Copyright 1995 by Analog Devices, Inc.
+*
+*  LICENSE STATEMENT
+*
+*  The information on this diskette is protected under the
+*  United States copyright laws.  Analog Devices, Inc. ("ADI")
+*  hereby grants users of these macro-models hereto referred
+*  to as licensee, a nonexclusive, nontransferable license to
+*  use these macro-models as long as the licensee abides by
+*  the terms of this agreement.  Before using the macro-
+*  models, the licensee should read this license.  If the
+*  licensee does not accept these terms, this diskette should
+*  be returned to ADI within 30 days.
+*
+*  The licensee may not sell, loan, rent, lease, or license
+*  the macro-models, in whole, in part, or in modified form,
+*  to anyone outside the licensee's company.  The licensee
+*  may modify these macro-models to suit his specific
+*  applications, and the licensee may make copies of this
+*  diskette or macromodels for use within his company only.
+*
+*  These macro-models are provided "AS IS, WHERE IS, AND WITH
+*  NO WARRANTY OF ANY KIND EITHER EXPRESSED OR IMPLIED,
+*  INCLUDING BUT NOT LIMITED TO ANY IMPLIED WARRANTIES OF
+*  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE."
+*
+*  In no event will ADI be liable for special, collateral,
+*  incidental, or consequential damages in connection with or
+*  arising out of the use of these macro-models.  ADI
+*  reserves the right to make changes to the products and the
+*  macro-models without prior notice.
+*
+*
+* APPLICATIONS INFORMATION
+*
+* The SPICE macro-models on this diskette, as of the above
+* release date, are the most current for Analog Devices
+* products.  As more models are completed, new
+* releases of this diskette will be issued.  With Release
+* K, the ADSpice library now has 446 macromodels, which is
+* an increase of 18 models over Release J.
+*
+* The model library contains many types of models in addition
+* to op amps.  The types of models are:  op amps, instrumentation
+* amplifiers, references, switches, variable gain amplifiers,
+* multipliers, matched transistors, buffers, and a balanced line
+* receiver.
+*
+* All the models have an advanced architecture that allows
+* for multiple poles and zeros to model accurately the AC
+* and transient response of the device.  Unique to ADI, the
+* following models contain noise sources, allowing SPICE
+* analysis of the total noise of a circuit:
+*
+*        AD581                    AD584
+*        AD587                    AD588
+*        AD645                    AD680
+*        AD712                    AD743
+*        AD745                    AD780
+*        AD797                    OP113
+*        OP176                    OP177
+*        OP213                    OP27
+*        OP275                    OP285
+*        OP37                      OP413
+*        OP77                      REF01
+*        REF02                    REF05
+*        REF10                    SSM2017
+*        AD795                    OP284
+*        AD603                    SSM2135
+*
+* This diskette contains macro-model net-lists in a single
+* compressed file.  It does NOT contain actual SPICE
+* simulation software which the user must obtain on their own.
+* All model net-lists conform to the standard SPICE format
+* and can be run on most SPICE based simulators.  An example
+* circuit net-list is included in the file "EXAMPLE.CIR", which
+* can be run to check the model on a specific simulator.
+*
+* For more information on the ADSpice models, please contact
+* the ADI literature department and request the following
+* application notes:
+*
+* AN110, AN117, AN120, AN126, AN132, and AN138
+*
+* Contact:   Analog Devices, Inc.
+*                  Literature Dept.
+* 	      One Technology Way
+* 	      PO Box   9106
+* 	      Norwood, MA 02062      USA
+*
+* Phone:   (800) ANALOGD  (262-5643)
+*
+* MODEL REVISIONS
+*
+* Some of the models have been revised since the last release
+* the diskette.  If a model was revised, the release letter
+* on the first line of the file was changed, and the
+* revisions are documented in the comments at the beginning
+* of the net-list file.
+*
+* In addition, the hyphen from the names of the models
+* has been removed to avoid confusion between the file name
+* and the model name.  This was done for almost all of the
+* models.
+*
+* OPEN-LOOP GAIN AND PHASE
+*
+* A common mistake in simulating an amplifier's open-loop
+* gain and phase performance is to run the model open-loop.
+* Like the actual device, without feedback, even a small
+* amount of offset can cause the circuit to saturate to
+* either supply rail.  Because of the saturation, the model
+* gives a much lower open-loop gain.  Thus, the model needs
+* to be run closed-loop.  Typically, the easiest way to do
+* this is to run the model in an inverting op amp
+* configuration and have SPICE plot the log of the output
+* minus the log of the inverting input.
+*
+* TRANSIENT ANALYSIS
+*
+* One of the most difficult problems in using SPICE is
+* convergence.  As the number of nodes increases, so do the
+* calculations needed for convergence.  If the analysis
+* quits due to non-convergence, then adding the following
+* line to the circuit net-list will help in most cases:
+*
+*         .OPTIONS  ITL4=40
+*
+* This increases the number of iterations from the default
+* of 10 to 40.  The SPICE simulator will then make 40
+* iterations to try to find the next point of the transient
+* solution before going to a smaller time step.
+*
+* NEGATIVE CAPACITANCE
+*
+* Some SPICE simulators do not allow the use of a negative
+* capacitor, which is used in some macro-models to properly
+* shape the frequency response.  Those simulators will
+* issue an error message stating that the negative
+* capacitor is not permissible.  When this problem is
+* encountered, change the sign of the negative capacitor to
+* positive.  Then, change the signs of the two resistors in
+* the same stage to negative.
+*
+* POWER DISSIPATION
+*
+* All models accurately model the supply current of the
+* part including the output current.  To calculate the
+* power dissipation of the circuit, the supply current
+* should be multiplied by the supply voltage.  This may
+* give a different number compared to the total power
+* dissipation printed at the end of all SPICE ".OUT" files.
+* The discrepancy is due to higher than normal internal
+* currents, which are not added to the supply current.
+* The noise models are especially affected by this because
+* of the large currents in the internal stages needed to
+* keep the noise low.  Thus, always use the actual supply
+* currents to calculate the total power dissipation and do
+* not use SPICE's printed power dissipation in the ".OUT"
+* file.
+*
+*
+*  -------------------------------------------------------------------------
+*
+* * OP AMP MODEL TEST CIRCUIT
+* *
+* *  This net-list will test the OP-42 model in a simple
+* *  inverting gain of -1 circuit.  Three different types
+* *  of waveforms will be simulated:  DC, AC and transient.
+* *  This file can be used as direct input to your SPICE
+* *  simulator software.
+* *  To look at the output, enter "TYPE EXAMPLE.OUT"
+* *  An output file generated using PSpice 6.0 is saved
+* *  in the file "COMPARE.OUT" to check your output.
+* *
+* X1   0   2   4   5   3   OP42
+* RIN  1   2   2K
+* RF   3   2   2K
+* VP   4   0   DC 15
+* VN   5   0   DC -15
+* VIN  1   0   DC 0 AC 1 PULSE(-100M 100M 0 5N 5N 1U 2U)
+* .DC VIN -10 10 1
+* .PRINT DC V(3)
+* .AC DEC 10 10K 100MEG
+* .PLOT AC VM(3) VP(3)
+* .TRAN 20N 2U
+* .PLOT TRAN V(3)
+* .INC OP42.CIR
+* .END
+*
+* ----------------------------------------------------------------------------
+*
+*$
+*  AD1580 Spice Macro-model   8/96, Rev A
+*
+*  Copyright 1996 by Analog Devices, Inc.
+*
+* Refer to "README.DOC" file for License Statement.
+* Use of this model indicates your acceptance with
+* the terms and provisions in the License Statement.
+*
+* Node assignments
+*                   zener diode cathode
+*                   | zener diode anode
+*                   | |
+*                   | |
+*                   | |
+*                   | |
+* ----
+
+.model qn1_ad8320anad npn()

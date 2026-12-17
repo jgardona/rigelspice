@@ -1,0 +1,103 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Ota.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*//////////////////////////////////////////////////////////////////////
+* (C) National Semiconductor, Inc.
+* Models developed and under copyright by:
+* National Semiconductor, Inc.
+*
+*/////////////////////////////////////////////////////////////////////
+* Legal Notice: This material is intended for free software support.
+* The file may be copied, and distributed; however, reselling the
+*  material is illegal
+*
+*////////////////////////////////////////////////////////////////////
+* For ordering or technical information on these models, contact:
+* National Semiconductor's Customer Response Center
+*                 7:00 A.M.--7:00 P.M.  U.S. Central Time
+*                                (800) 272-9959
+* For Applications support, contact the Internet address:
+*  amps-apps@galaxy.nsc.com
+*
+* \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+* LM13700 Dual Operational Transconductance Amplifier
+* \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+*
+*                   Amplifier Bias Input
+*                   | Diode Bias
+*                   | | Positive Input
+*                   | | | Negative Input
+*                   | | | | Output
+*                   | | | | | Negative power supply
+*                   | | | | | | Buffer Input
+*                   | | | | | | | Buffer Output
+*                   | | | | | | | | Positive power supply
+*                   | | | | | | | | |
+* ----
+
+.subckt ca3080a In+ In- Vcc Vee Out bias
+V1 Vcc 1 0
+F1 Vcc 5 V1 1
+D1 1 2 1v4
+Q1 2 In- 4 0 n1
+Q2 3 In+ 4 0 n1
+Q3 4 bias Vee 0 n1
+D2 bias Vee pn
+D3 6 3 pn
+D4 5 7 pn
+Q4 Out 3 6 0 p1
+Q5 Out 5 7 0 n1
+D5 Vcc 6 1v4
+D6 7 Vee 0v6
+C1 Out Vee 3p
+.model 0v6 D(Ron=20 Vfwd=0.6)
+.model 1v4 D(Ron=20 Vfwd=1.4)
+.model pn d(Is=1f Rs=18 Cjo=1p)
+.model n1 npn(Is=1f Bf=65 Vaf=5k Rb=500 Rc=5 Re=15 Cjc=2p Cje=2p)
+.model p1 pnp(Is=1f Bf=65 Vaf=5k Rb=500 Rc=5 Re=15 Cjc=1p Cje=3p)
+.ends
+.subckt lm3080 in- in+ vee bias out vcc
+Q1 2 3 vcc 0 P
+Q2 4 2 3 0 P
+D1 vcc 3 D
+Q3 2 in- 1 0 N
+Q4 5 in+ 1 0 N
+Q5 5 6 vcc 0 P
+Q6 1 bias vee 0 N
+D2 bias vee D
+Q7 out 5 6 0 P
+D3 vcc 6 D
+Q8 out 4 7 0 N
+Q9 4 7 vee 0 N
+D4 7 vee D
+.model D D(IS=1E-16)
+.model N NPN
+.model P PNP
+.ends
+.subckt ca3080 in- in+ vee bias out vcc
+Q4 1 4 vcc 0 P
+Q6 6 5 4 0 P
+Q5 6 1 5 0 P
+D3 vcc 4 D
+D2 1 5 D
+Q7 3 9 vcc 0 P
+Q1 1 in- 2 0 N
+Q2 3 in+ 2 0 N
+Q3 2 bias vee 0 N
+D1 bias vee D
+Q8 out 3 8 0 P
+D4 3 8 D
+Q9 out 8 9 0 P
+D5 vcc 9 D
+Q10 out 7 10 0 N
+Q11 7 10 vee 0 N
+D6 10 vee D
+.model D D
+.model N NPN
+.model P PNP
+.ends

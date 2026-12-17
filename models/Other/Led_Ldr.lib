@@ -1,0 +1,37 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Led_Ldr.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections:
+*   model QTLP690C: label iave removed
+*   model QTLP690C: label mfg removed
+*   model QTLP690C: label type removed
+*   model QTLP690C: label vpk removed
+*
+* ---- notice of the source file, unchanged ----
+*
+*	VACTROL			Date: 02/07/2004
+* ----
+
+.subckt Nsl32Sr2 A K Ldr1 Ldr2
+R2 Na 0 1
+B1 0 Na I=I(Dled)*1k
+Dled A K QTLP690C
+C1 N1 0 1n
+R3 Nc 0 1
+B2 Ldr1 Ldr2 I=1m*V(Nd)*V(Ldr1,Ldr2)
+C2 Ldr1 Ldr2 10p
+C3 Nd 0 1µ
+R5 Na N1 1k
+R1 N2 Nd {Rf}
+B4 0 Nc I=log(V(Nb)+1)*6
+CjoD1 A K 50p
+Voff Nb N1 33.33µ
+D2 Nc N2 D
+R4 Nc Nd {Rb}
+.model D D(Is=3.5n N=1.9)
+.param Rf=10k
+.param Rb=1/(1/5k-1/Rf)
+.model QTLP690C D(Is=1e-22 Rs=6 N=1.5 Cjo=50p Xti=100)
+.ends

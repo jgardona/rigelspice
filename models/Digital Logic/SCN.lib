@@ -1,0 +1,24 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/SCN.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1987-1997
+* All Rights Reserved
+**********
+**********
+*SRC=ZOH;ZOH;Behavioral;Z Domain;Zero Order Hold
+*SYM=ZOH
+* ----
+
+.SUBCKT LSWITCH 1 2 3
+R1 1 2 1E12
+R3 3 0 1E12
+E1 4 0 POLY(1) 3 0 0 0 0 0 0 0 1
+R4 4 0 1E6
+G1 1 2 POLY(2) 1 2 4 0 0 0 0 0 1M
+.ENDS

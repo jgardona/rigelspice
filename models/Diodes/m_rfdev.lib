@@ -1,0 +1,13 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/m_rfdev.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+********************
+* Version 1.1.0a
+* ----
+
+.MODEL A931BCEX D IS = 2.865E-20 TT = 2E-11 CJO = 2.6E-14 VJ = 0.25 M = 0.18

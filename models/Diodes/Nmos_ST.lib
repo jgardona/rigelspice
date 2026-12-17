@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Nmos_ST.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* MODELLING FOR STB10NK60Z_1
+* ----
+
+.MODEL DGD D IS=0.1E-12 CJO=0.183E-09 VJ=0.899 M=0.345
+.MODEL DBD D IS=0.1E-12 CJO=0.478E-10 VJ=0.757 M=0.339
+.MODEL DBS D IS=0.1E-12 BV=955 N=1 TT=0.922E-06 RS=0.147E-01
+.MODEL DID D IS=0.01E-12 RS=0 BV=965

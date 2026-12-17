@@ -1,0 +1,106 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ECL2.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*Motorola ECL SPICE Models
+*Date:5/4/94
+**********
+*       ECLinPS I/O Modelling Kit - Netlist Schematics         *
+*                                                              *
+*     The purpose of this document is to provide the netlists  *
+* for the various schematics supplied in the ECLinPS I/O SPICE *
+* Modelling Kit Application Note.  This information will save  *
+* design engineers who have no schematic capture tools         *
+* at their disposal the task of producing the SPICE netlists   *
+* for the schematics. To use these netlists it will require    *
+* a copy of the ECLinPS I/O SPICE Modelling Kit application    *
+* note.  This note is required to identify the appropriate     *
+* input and output models for a specific device as well as the *
+* appropriate package model and ESD structure.  In addition a  *
+* copy of this note will help visualize the netlists and ease  *
+* the building of the simulation circuits.  The note also      *
+* provides suggestions on simulating the various ECLinPS and   *
+* ECLinPS Lite devices.                                        *
+************
+*                   Netlist Organization                       *
+*                                                              *
+*     The netlists are organized as a group of subcircuits so  *
+* that the user can simply build a simulation netlist by       *
+* calling the appropriate subcircuit models.  In this way any  *
+* problems associated with commonality in node numbering       *
+* or component naming due to the use of multiple copies of a   *
+* schematic will be eliminated.                                *
+*     There are a group of GLOBAL nodes for the schematics,    *
+* they are as follows:                                         *
+*                                                              *
+*                VCC = Node (100)                              *
+*                VEE = Node (200)                              *
+*                VBB = Node (300)                              *
+*                VCS = Node (400)                              *
+*                                                              *
+* A detailed discussion on these nodes can be found in the     *
+* application note. Notice that the subcircuit models all      *
+* list these nodes in the external node list parameters.       *
+* This will serve to simplify building the individual netlists *
+* into interconnect simulation netlists.                       *
+***********
+*     All of the subcircuits are labeled as to what they rep-  *
+* represent (ie. typical input gate) and are cross referen-    *
+* ced to the figure numbers in the application note.  In       *
+* addition all of the subcircuits list the node numbers for    *
+* the specified inputs and outputs for the cell.  This will    *
+* ease the task of interconnecting the simulation netlist.     *
+* The component labels used in the netlists are identical to   *
+* those on the schematics in the application note.  With the   *
+* simplicity of the models this should allow the user to trace *
+* the netlists back to the schematics.                         *
+*     The output netlists all include the temperature compen-  *
+* sation network circuitry for the 100E style output buffers.  *
+* The components which make up the temperature compensation    *
+* networks  are QT1, QT2 and RTC.  For simulating 10E style    *
+* outputs these components should either be deleted or         *
+* commented out of the subcircuit netlists.                    *
+*   The user may notice that there are four terminals on       *
+* the transistor models.  The fouth terminal represents the    *
+* the connection to the substrate and is always biased to VEE. *
+*                                                              *
+**********
+*                     Subcircuit Netlists                      *
+*                                                              *
+*               Typical Input Gate (Figure 1)                  *
+*                                                              *
+* IN = Node (601) Q = Node (612) QB = Node (611)               *
+**********
+*SRC=TYPIN;TYPIN;ECL;ECLinPS;
+*SYM=TYPIN
+* ----
+
+.SUBCKT TYPIN 100 200 300 400 601 612 611
+Q5 100 2 611 200 TN6
+Q1 2 601 4 200 TN6
+Q9 7 400 8 200 TN6
+Q4 100 3 612 200 TN6
+Q6 611 611 6 200 TN6
+Q8 6 400 9 200 TN6
+Q2 3 300 4 200 TN6
+Q3 4 400 5 200 TN6
+Q7 612 612 7 200 TN6
+RPD 601 200 50K
+R2 1 2 270 RMOD
+.MODEL RMOD R TC1=.405M TC2=2.6U
+R4 5 200 325 RMOD
+R1 100 1 250 RMOD
+R3 1 3 270  RMOD
+R5 9 200 650 RMOD
+R6 8 200 650 RMOD
+.ENDS
+.MODEL TN6         NPN (IS  = 8.56E-18  BF  = 120   NF  = 1    VAF = 30   IKF = 10.5mA ISE = 4.48E-16  BR  = 10    NE  = 2    VAR =  5   IKR = 922uA IRB = 13.2uA    RB  = 291.4 RBM = 95.0 RE  = 13.3 RC  = 62.7 CJE = 29.9fF    VJE = .9    MJE = .4              XTB = 0.73 CJC = 31.2fF    VJC = .67   MJC = .32  XCJC= .3 CJS = 60.9fF    VJS = .6    MJS = .4   FC  = .9 TF  = 8pS       TR  = 1nS   XTF = 10   VTF = 1.4V ITF = 27.6mA ISC=0   EG=1.11   XTI=5.2   PTF=0   KF=0   AF=1   NR=1   NC=2)
+.MODEL TN4         NPN (IS  = 5.27E-18  BF  = 120   NF  = 1    VAF = 30   IKF = 6.48mA ISE = 2.75E-16  BR  = 10    NE  = 2    VAR =  5   IKR = 567uA IRB =  8.1uA    RB  = 461.6 RBM =142.5 RE  = 21.6 RC  = 83.1 CJE = 19.9fF    VJE = .9    MJE = .4              XTB = 0.73 CJC = 25.1fF    VJC = .67   MJC = .32  XCJC= .3 CJS = 49.6fF    VJS = .6    MJS = .4   FC  = .9 TF  = 8pS       TR  = 1nS   XTF = 10   VTF = 1.4V ITF = 17.0mA ISC=0   EG=1.11   XTI=5.2   PTF=0   KF=0   AF=1   NR=1   NC=2)
+.MODEL TN4P75      NPN (IS  = 6.50E-18  BF  = 120   NF  = 1    VAF = 30   IKF = 8.0mA ISE = 3.40E-16  BR  = 10    NE  = 2    VAR =  5   IKR = 700uA IRB = 10.0uA    RB  = 378.5 RBM =120.0 RE  = 17.5 RC  = 74.0 CJE = 23.6fF    VJE = .9    MJE = .4              XTB = 0.73 CJC = 27.4fF    VJC = .67   MJC = .32  XCJC= .3 CJS = 53.8fF    VJS = .6    MJS = .4   FC  = .9 TF  = 8pS       TR  = 1nS   XTF = 10   VTF = 1.4V ITF = 21.0mA ISC=0   EG=1.11   XTI=5.2   PTF=0   KF=0   AF=1   NR=1   NC=2)
+.MODEL TN13P5     NPN (IS  = 2.09E-17  BF  = 120   NF  = 1    VAF = 30   IKF = 25.7mA ISE = 1.09E-15  BR  = 10    NE  = 2    VAR =  5   IKR = 2.25mA IRB = 32.2uA    RB  = 122.6 RBM = 42.2 RE  = 5.44 RC  = 32.8 CJE = 67.4fF    VJE = .9    MJE = .4              XTB = 0.73 CJC = 53.8fF    VJC = .67   MJC = .32  XCJC= .3 CJS = 103fF     VJS = .6    MJS = .4   FC  = .9 TF  = 8pS       TR  = 1nS   XTF = 10   VTF = 1.4V ITF = 67.5mA ISC=0   EG=1.11   XTI=5.2  PTF=0   KF=0   AF=1   NR=1   NC=2)
+.MODEL TNECLIPS   NPN (IS  = 2.27E-16  BF  = 120   NF  = 1    VAF = 30   IKF = 279mA ISE = 1.19E-14  BR  = 10    NE  = 2    VAR =  5   IKR = 24.4mA IRB =  349uA    RB  = 15.98 RBM = 4.17 RE  = .501 RC  = 11.1 CJE = 611fF     VJE = .9    MJE = .4              XTB = 0.73 CJC = 440fF     VJC = .67   MJC = .32  XCJC= .3 CJS = 668fF     VJS = .6    MJS = .4   FC  = .9 TF  = 8pS       TR  = 1nS   XTF = 10   VTF = 1.4V ITF = 733mA ISC=0   EG=1.11   XTI=4.0   PTF=0   KF=0   AF=1   NR=1   NC=2)

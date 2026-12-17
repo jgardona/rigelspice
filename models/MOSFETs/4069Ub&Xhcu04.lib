@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/4069Ub&Xhcu04.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Original Philips model used.
+* ----
+
+.model mhcpen pmos level=3 kp=22.1e-6 vto=-0.71 tox=51.5e-9 nsub=3.3e16 gamma=0.92 phi=0.65 vmax=970e3 rs=80 rd=80 xj=0.63e-6 ld=0.23e-6 delta=2.24 theta=0.108 eta=0.322 kappa=0.0 wd=0.0
+.model mhcnen nmos level=3 kp=45.3e-6 vto=0.72 tox=51.5e-9 nsub=2.8e15 gamma=0.94 phi=0.65 vmax=150e3 rs=40 rd=40 xj=0.11e-6 ld=0.52e-6 delta=0.315 theta=0.054 eta=0.025 kappa=0.0 wd=0.0
+.model HCTN NMOS VTO=.7 W=300u L=.8u TOX=100n KP=25e-6 LAMBDA=.01
+.model HCTP PMOS VTO=-.7 W=300u L=.8u TOX=100n KP=25e-6 LAMBDA=.01

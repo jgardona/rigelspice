@@ -1,0 +1,487 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/cadlab.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+          ****************************************************
+          * CAD-LAB PSpice Library collection - VER. 03.2000 *
+          ****************************************************
+*----------------------------------------------------------------------------
+                                  **********
+                                  * DIODES *
+                                  **********
+*
+* A list from school's catalog *
+********************************
+* LEGEND:
+*          (+) A PSpice library available
+*          (-) A PSpice library not available
+*
+* (+) 1N914     Diode (silicon)
+* (-) 1N34      Diode (germanium)
+* (+) 1N4002    1 Amp rectifier diode (1N4001/2/3/4/5/6/7/8)
+*
+** ZENER DIODES   1 W
+*
+* (+) 1N5226  3.3 Volt «W CASE DO-35 (& 1N4728 1W CASE DO-41) ZENER DIODE
+* (+) 1N5227# 3.6 Volt «W CASE DO-35 (& 1N4729 1W CASE DO-41) ZENER DIODE
+* (+) 1N5228  3.9 Volt «W CASE DO-35 (& 1N4730 1W CASE DO-41) ZENER DIODE
+* (+) 1N5229# 4.3 Volt «W CASE DO-35 (& 1N4731 1W CASE DO-41) ZENER DIODE
+* (+) 1N5230  4.7 Volt «W CASE DO-35 (& 1N4732 1W CASE DO-41) ZENER DIODE
+* (+) 1N5231# 5.1 Volt «W CASE DO-35 (& 1N4733 1W CASE DO-41) ZENER DIODE
+* (+) 1N5232  5.6 Volt «W CASE DO-35 (& 1N4734 1W CASE DO-41) ZENER DIODE
+* (+) 1N5233#   6 Volt «W CASE DO-35
+* (+) 1N5234# 6.2 Volt «W CASE DO-35 (& 1N4735 1W CASE DO-41) ZENER DIODE
+* (+) 1N5235  6.8 Volt «W CASE DO-35 (& 1N4736 1W CASE DO-41) ZENER DIODE
+* (+) 1N5236# 7.5 Volt «W CASE DO-35 (& 1N4737 1W CASE DO-41) ZENER DIODE
+* (+) 1N5237  8.2 Volt «W CASE DO-35 (& 1N4738 1W CASE DO-41) ZENER DIODE
+* (+) 1N5238# 8.7 Volt «W CASE DO-35
+* (+) 1N5239# 9.1 Volt «W CASE DO-35 (& 1N4739 1W CASE DO-41) ZENER DIODE
+* (+) 1N5240   10 Volt «W CASE DO-35 (& 1N4740 1W CASE DO-41) ZENER DIODE
+* (+) 1N5241#  11 Volt «W CASE DO-35 (& 1N4741 1W CASE DO-41) ZENER DIODE
+* (+) 1N5242   12 Volt «W CASE DO-35 (& 1N4742 1W CASE DO-41) ZENER DIODE
+* (+) 1N5243#  13 Volt «W CASE DO-35 (& 1N4743 1W CASE DO-41) ZENER DIODE
+* (+) 1N5244#  14 Volt «W CASE DO-35
+* (+) 1N5245   15 Volt «W CASE DO-35 (& 1N4744 1W CASE DO-41) ZENER DIODE
+* (+) 1N5246#  16 Volt «W CASE DO-35 (& 1N4745 1W CASE DO-41) ZENER DIODE
+* (+) 1N5247#  17 Volt «W CASE DO-35
+* (+) 1N5248   18 Volt «W CASE DO-35 (& 1N4746 1W CASE DO-41) ZENER DIODE
+* (+) 1N5249#  19 Volt «W CASE DO-35
+* (+) 1N5250#  20 Volt «W CASE DO-35 (& 1N4747 1W CASE DO-41) ZENER DIODE
+* (+) 1N5251#  22 Volt «W CASE DO-35 (& 1N4748 1W CASE DO-41) ZENER DIODE
+* (+) 1N5252#  24 Volt «W CASE DO-35 (& 1N4749 1W CASE DO-41) ZENER DIODE
+* (+) 1N5253#  25 Volt «W CASE DO-35
+* (+) 1N5254#  27 Volt «W CASE DO-35 (& 1N4750 1W CASE DO-41) ZENER DIODE
+**---------------------------------------------------------------------
+** ZENER DIODES   0.5 W
+*(+) 1N746     3.3 V  0.5W  CASE DO-35
+*(+) 1N747     3.6 V  0.5W  CASE DO-35
+*(+) 1N748     3.9 V  0.5W  CASE DO-35
+*(+) 1N749     4.3 V  0.5W  CASE DO-35
+*(+) 1N750     4.7 V  0.5W  CASE DO-35
+*(+) 1N751     5.1 V  0.5W  CASE DO-35
+*(+) 1N752     5.6 V  0.5W  CASE DO-35
+*(+) 1N753     6.2 V  0.5W  CASE DO-35
+*(+) 1N754     6.8 V  0.5W  CASE DO-35
+*(+) 1N755     7.5 V  0.5W  CASE DO-35
+*(+) 1N756     8.2 V  0.5W  CASE DO-35
+*(+) 1N757     9.1 V  0.5W  CASE DO-35
+*(+) 1N758    10.0 V  0.5W  CASE DO-35
+*(+) 1N759    12.0 V  0.5W  CASE DO-35
+*(+) 1N757A    6.8 V  0.5W  CASE DO-35
+*(+) 1N758A    7.5 V  0.5W  CASE DO-35
+*(+) 1N759A    8.2 V  0.5W  CASE DO-35
+*(+) 1N760A    9.1 V  0.5W  CASE DO-35
+*(+) 1N761A    10  V  0.5W  CASE DO-35
+*(+) 1N762A    11  V  0.5W  CASE DO-35
+*(+) 1N763A    12  V  0.5W  CASE DO-35
+*(+) 1N764A    13  V  0.5W  CASE DO-35
+*(+) 1N765A    15  V  0.5W  CASE DO-35
+*(+) 1N966A    16  V  0.5W  CASE DO-35
+*(+) 1N767A    18  V  0.5W  CASE DO-35
+*(+) 1N9687A   20  V  0.5W  CASE DO-35
+*(+) 1N969A    22  V  0.5W  CASE DO-35
+*(+) 1N970A    24  V  0.5W  CASE DO-35
+*(+) 1N971A    27  V  0.5W  CASE DO-35
+*
+* general purpose diodes *
+**************************
+**---------------------------------------------------------------------------
+* ----
+
+.subckt LF411    1 2 3 4 5
+c1   11 12 4.196E-12
+c2    6  7 10.00E-12
+css  10 99 1.333E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 31.83E6 -30E6 30E6 30E6 -30E6
+ga    6  0 11 12 251.4E-6
+gcm   0  6 10 99 2.514E-9
+iss  10  4 dc 170.0E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   3 11 3.978E3
+rd2   3 12 3.978E3
+ro1   8  5 50
+ro2   7 99 25
+rp    3  4 15.00E3
+rss  10 99 1.176E6
+vb    9  0 dc 0
+vc    3 53 dc 1.500
+ve   54  4 dc 1.500
+vlim  7  8 dc 0
+vlp  91  0 dc 25
+vln   0 92 dc 25
+.model dx D(Is=800.0E-18 Rs=1)
+.model jx NJF(Is=12.50E-12 Beta=743.3E-6 Vto=-1)
+.ends
+.subckt uA741    1 2 3 4 5
+c1   11 12 8.661E-12
+c2    6  7 30.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 10.61E6 -10E6 10E6 10E6 -10E6
+ga    6  0 11 12 188.5E-6
+gcm   0  6 10 99 5.961E-9
+iee  10  4 dc 15.16E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 5.305E3
+rc2   3 12 5.305E3
+re1  13 10 1.836E3
+re2  14 10 1.836E3
+ree  10 99 13.19E6
+ro1   8  5 50
+ro2   7 99 100
+rp    3  4 18.16E3
+vb    9  0 dc 0
+vc    3 53 dc 1
+ve   54  4 dc 1
+vlim  7  8 dc 0
+vlp  91  0 dc 40
+vln   0 92 dc 40
+.model dx D(Is=800.0E-18 Rs=1)
+.model qx NPN(Is=800.0E-18 Bf=93.75)
+.ends
+.SUBCKT TL081    1 2 3 4 5
+C1   11 12 3.498E-12
+C2    6  7 15.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 4.715E6 -5E6 5E6 5E6 -5E6
+GA    6  0 11 12 282.8E-6
+GCM   0  6 10 99 8.942E-9
+ISS   3 10 DC 195.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 3.536E3
+RD2   4 12 3.536E3
+RO1   8  5 150
+RO2   7 99 150
+RP    3  4 2.143E3
+RSS  10 99 1.026E6
+VB    9  0 DC 0
+VC    3 53 DC 2.200
+VE   54  4 DC 2.200
+VLIM  7  8 DC 0
+VLP  91  0 DC 25
+VLN   0 92 DC 25
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=15.00E-12 BETA=270.1E-6 VTO=-1)
+.ENDS
+.SUBCKT LF351     1   2  99  50  28
+IOS 2 1 25P
+R1 1 3 1E12
+R2 3 2 1E12
+I1 99 4 100U
+J1 5 2 4 JX
+J2 6 7 4 JX
+R3 5 50 20K
+R4 6 50 20K
+C4 5 6 3.31573E-13
+I2 99 50 1.7MA
+EOS 7 1 POLY(1) 16 49 5E-3 1
+R8 99 49 50K
+R9 49 50 50K
+V2 99 8 2.13
+D1 9 8 DX
+D2 10 9 DX
+V3 10 50 2.13
+EH 99 98 99 49 1
+F1 9 98 POLY(1) VA3 0 0 0 1.0985E7
+G1 98 9 5 6 1E-3
+R5 98 9 100MEG
+VA3 9 11 0
+C3 98 11 39.493P
+G3 98 15 9 49 1E-6
+R12 98 15 1MEG
+C5 98 15 3.7894E-15
+G4 98 16 3 49 1E-8
+L2 98 17 31.831M
+R13 17 16 1K
+F6  99 50 VA7 1
+F5  99 23 VA8 1
+D5  21 23 DX
+VA7 99 21 0
+D6  23 99 DX
+E1  99 26 99 15 1
+VA8 26 27 0
+R16 27 28 35
+V5  28 25 0.1V
+D4  25 15 DX
+V4  24 28 0.1V
+D3  15 24 DX
+.MODEL DX D(IS=1E-15)
+.MODEL JX PJF(BETA=1.25E-5 VTO=-2.00 IS=50E-12)
+.ENDS
+.subckt LM318    1 2 3 4 5
+c1   11 12 2.887E-12
+c2    6  7 20.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 636.5E3 -600E3 600E3 600E3 -600E3
+ga    6  0 11 12 12.57E-3
+gcm   0  6 10 99 125.7E-9
+iee  10  4 dc 1.400E-3
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 79.57
+rc2   3 12 79.57
+re1  13 10 42.61
+re2  14 10 42.61
+ree  10 99 142.8E3
+ro1   8  5 50
+ro2   7 99 25
+rp    3  4 9.678E3
+vb    9  0 dc 0
+vc    3 53 dc 2
+ve   54  4 dc 2
+vlim  7  8 dc 0
+vlp  91  0 dc 22
+vln   0 92 dc 22
+.model dx D(Is=800.0E-18 Rs=1)
+.model qx NPN(Is=800.0E-18 Bf=4.667E3)
+.ends
+.subckt OP-27    1 2 3 4 5
+c1   11 12 5.460E-12
+c2    6  7 30.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 39.78E6 -40E6 40E6 40E6 -40E6
+ga    6  0 11 12 1.508E-3
+gcm   0  6 10 99 755.9E-12
+iee  10  4 dc 84.02E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   3 11 663.1
+rc2   3 12 663.1
+re1  13 10 47.24
+re2  14 10 47.24
+ree  10 99 2.380E6
+ro1   8  5 40
+ro2   7 99 30
+rp    3  4 9.233E3
+vb    9  0 dc 0
+vc    3 53 dc 1.200
+ve   54  4 dc 1.200
+vlim  7  8 dc 0
+vlp  91  0 dc 40
+vln   0 92 dc 40
+.model dx D(Is=800.0E-18 Rs=1)
+.model qx NPN(Is=800.0E-18 Bf=4.200E3)
+.ends
+.subckt AD744K  11 14 10 16 13 12 15
+VOS 14 7 DC 0.5E-3
+EC 8 0 (13,0) 1
+C1 5 6 0.33E-12
+GB 12 0 (15,0) 1.67E3
+RD1 5 16 16E3
+RD2 6 16 16E3
+ISS 10 1 DC 100E-6
+GCM 0 15 (0,1) 1.76E-9
+GA 15 0 (6,5) 1.47E-3
+CCE 12 15 0.001E-12
+RE 1 0 2.5E6
+RGM 15 0 1.7E3
+VC 10 2 DC 2.8
+VE 9 16 DC 3.1
+RO1 12 13 25
+CE 1 0 1E-12
+RO2 0 12 30
+RS1 1 3 5.77E3
+RS2 1 4 5.77E3
+CCI 15 12 40E-12
+RP 16 10 7.7E3
+J1 5 11 3 FET
+J2 6 7 4 FET
+DC 13 2 DIODE
+DE 9 13 DIODE
+DP 16 10 DIODE
+D1 8 12 DIODE
+D2 12 8 DIODE
+IOS 14 11 25E-12
+.MODEL DIODE D()
+.MODEL FET PJF(VTO=-1 BETA=1E-3 IS=100E-12)
+.ENDS
+.SUBCKT LF347    1 2 3 4 5
+C1   11 12 3.498E-12
+C2    6  7 15.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 14.15E6 -10E6 10E6 10E6 -10E6
+GA    6  0 11 12 282.8E-6
+GCM   0  6 10 99 1.590E-9
+ISS   3 10 DC 195.0E-6
+HLIM 90  0 VLIM 1K
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   4 11 3.536E3
+RD2   4 12 3.536E3
+RO1   8  5 50
+RO2   7 99 25
+RP    3  4 15.00E3
+RSS  10 99 1.026E6
+VB    9  0 DC 0
+VC    3 53 DC 2.200
+VE   54  4 DC 2.200
+VLIM  7  8 DC 0
+VLP  91  0 DC 25
+VLN   0 92 DC 25
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=25.00E-12 BETA=235.1E-6 VTO=-1)
+.ENDS
+.subckt TL084    1 2 3 4 5
+x_tl084 1 2 3 4 5 TL082
+.ends
+.subckt TL082    1 2 3 4 5
+c1   11 12 2.412E-12
+c2    6  7 18.00E-12
+css  10 99 5.400E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 3.467E6 -3E6 3E6 3E6 -3E6
+ga    6  0 11 12 339.3E-6
+gcm   0  6 10 99 17.01E-9
+iss  10  4 dc 234.0E-6
+hlim 90  0 vlim 1K
+j1   11  2 10 jx
+j2   12  1 10 jx
+r2    6  9 100.0E3
+rd1   3 11 2.947E3
+rd2   3 12 2.947E3
+ro1   8  5 50
+ro2   7 99 170
+rp    3  4 20.00E3
+rss  10 99 854.7E3
+vb    9  0 dc 0
+vc    3 53 dc 1.500
+ve   54  4 dc 1.500
+vlim  7  8 dc 0
+vlp  91  0 dc 50
+vln   0 92 dc 50
+.model dx D(Is=800.0E-18 Rs=1)
+.model jx NJF(Is=2.500E-12 Beta=984.2E-6 Vto=-1)
+.ends
+.subckt LM324    1 2 3 4 5
+c1   11 12 2.887E-12
+c2    6  7 30.00E-12
+dc    5 53 dx
+de   54  5 dx
+dlp  90 91 dx
+dln  92 90 dx
+dp    4  3 dx
+egnd 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+fb    7 99 poly(5) vb vc ve vlp vln 0 21.22E6 -20E6 20E6 20E6 -20E6
+ga    6  0 11 12 188.5E-6
+gcm   0  6 10 99 59.61E-9
+iee   3 10 dc 15.09E-6
+hlim 90  0 vlim 1K
+q1   11  2 13 qx
+q2   12  1 14 qx
+r2    6  9 100.0E3
+rc1   4 11 5.305E3
+rc2   4 12 5.305E3
+re1  13 10 1.845E3
+re2  14 10 1.845E3
+ree  10 99 13.25E6
+ro1   8  5 50
+ro2   7 99 25
+rp    3  4 9.082E3
+vb    9  0 dc 0
+vc    3 53 dc 1.500
+ve   54  4 dc 0.65
+vlim  7  8 dc 0
+vlp  91  0 dc 40
+vln   0 92 dc 40
+.model dx D(Is=800.0E-18 Rs=1)
+.model qx PNP(Is=800.0E-18 Bf=166.7)
+.ends
+.subckt LM119    1 2 3 4 5 6
+f1    3  9 v1 1
+iee   7  4 dc 100.0E-6
+q1    9  2  7 qin
+q2    8  1  7 qin
+q3    9  8  3 qmo
+q4    8  8  3 qmi
+.model qin NPN(Is=800.0E-18 Bf=333.3)
+.model qmi PNP(Is=800.0E-18 Bf=1002)
+.model qmo PNP(Is=800.0E-18 Bf=1000 Cjc=1E-15 Tr=59.42E-9)
+e1   10  6  3  9  1
+v1   10 11 dc 0
+q5    5 11  6 qoc
+.model qoc NPN(Is=800.0E-18 Bf=41.38E3 Cjc=1E-15 Tf=23.91E-12 Tr=24.01E-9)
+dp    4  3 dx
+rp    3  4 5.556E3
+.model dx  D(Is=800.0E-18 Rs=1)
+.ends
+.SUBCKT LM723    2 3 4 5 6 7 9 10 11 12 13
+Rsb 12 7 300k
+Rlnreg 12 13 4meg
+Iee   0 24 1166ua
+RIee 24 0 1 TC=4E-3
+GIee (20,7) (24,0) 1.0
+GIcc (12,13) (24,0) 0.5
+Q5 12 5 20 Npn1
+Q4 13 4 20 Npn1
+HVref 22 7 POLY(1) Vmon 7.15 0.0
+Rref 22 6 15ohm TC=0.01
+Q1 12 13 21 Npn1
+Q2 11 21 23 Npn1
+Vmon 23 10 DC 0.0
+Re 21 10 15k
+.MODEL Npn1 NPN (Bf=55 Is=1E-14)
+Q3 13 2 3 Npn1
+R2 2  7 1.0e12
+R3 3  7 1.0e12
+Dz 9 10 Dz
+Rz 9  7 1.0e12
+.MODEL Dz D (Is=0.05p Rs=4 Bv=5.79 Ibv=0.05u)
+.ENDS
+.subckt OPA  non  inv  out
+Rrin non inv 1meg
+EAol 1 0 non inv 10e5
+Rro  1 out 75
+.ends

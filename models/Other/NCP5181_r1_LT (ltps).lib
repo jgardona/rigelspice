@@ -1,0 +1,95 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/NCP5181_r1_LT.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* PSpice Model Editor - Version 16.3.0
+* Modified for LTspiceXVII - eetech00@yahoo.com
+*$
+* source NCP5183_MODEL_R1
+*.SUBCKT NCP5181 IN_HI IN_LO GND DRV_LO VCC_int Bridge DRV_HI Boot
+* ----
+
+.subckt SCHEMATIC1_S1 1 2 3 4
+S_S1         3 4 1 2 _S1
+RS_S1         1 2 1G
+.MODEL         _S1 VSWITCH Roff=1e7 Ron=100m Voff=20 Von=20.5
+.ends SCHEMATIC1_S1
+.subckt SCHEMATIC1_S2 1 2 3 4
+S_S2         3 4 1 2 _S2
+RS_S2         1 2 1G
+.MODEL         _S2 VSWITCH Roff=1e7 Ron=100m Voff=19.6 Von=20
+.ends SCHEMATIC1_S2
+.subckt SCHEMATIC1_S3 1 2 3 4
+S_S3         3 4 1 2 _S3
+RS_S3         1 2 1G
+.MODEL         _S3 VSWITCH Roff=100m Ron=1e7 Voff=0.42 Von=0.44
+.ends SCHEMATIC1_S3
+.subckt SCHEMATIC1_S4 1 2 3 4
+S_S4         3 4 1 2 _S4
+RS_S4         1 2 1G
+.MODEL         _S4 VSWITCH Roff=900m Ron=1e7 Voff=0.4 Von=1.7
+.ends SCHEMATIC1_S4
+.subckt SCHEMATIC1_S5 1 2 3 4
+S_S5         3 4 1 2 _S5
+RS_S5         1 2 1G
+.MODEL         _S5 VSWITCH Roff=1e7 Ron=1.5 Voff=1.7 Von=3
+.ends SCHEMATIC1_S5
+.subckt SCHEMATIC1_S6 1 2 3 4
+S_S6         3 4 1 2 _S6
+RS_S6         1 2 1G
+.MODEL         _S6 VSWITCH Roff=100m Ron=1e7 Voff=0.415 Von=0.445
+.ends SCHEMATIC1_S6
+.subckt SCHEMATIC1_S7 1 2 3 4
+S_S7         3 4 1 2 _S7
+RS_S7         1 2 1G
+.MODEL         _S7 VSWITCH Roff=10 Ron=1e7 Voff=0.4 Von=1.7
+.ends SCHEMATIC1_S7
+.subckt SCHEMATIC1_S8 1 2 3 4
+S_S8         3 4 1 2 _S8
+RS_S8         1 2 1G
+.MODEL         _S8 VSWITCH Roff=1e7 Ron=30 Voff=1.7 Von=3
+.ends SCHEMATIC1_S8
+.subckt SCHEMATIC1_S11 1 2 3 4
+S_S11         3 4 1 2 _S11
+RS_S11         1 2 1G
+.MODEL         _S11 VSWITCH Roff=1e7 Ron=1.5 Voff=1.7 Von=3
+.ends SCHEMATIC1_S11
+.subckt SCHEMATIC1_S14 1 2 3 4
+S_S14         3 4 1 2 _S14
+RS_S14         1 2 1G
+.MODEL         _S14 VSWITCH Roff=1e7 Ron=20 Voff=1.7 Von=3
+.ends SCHEMATIC1_S14
+.subckt SCHEMATIC1_S9 1 2 3 4
+S_S9         3 4 1 2 _S9
+RS_S9         1 2 1G
+.MODEL         _S9 VSWITCH Roff=100m Ron=1e7 Voff=0.42 Von=0.44
+.ends SCHEMATIC1_S9
+.subckt SCHEMATIC1_S12 1 2 3 4
+S_S12         3 4 1 2 _S12
+RS_S12         1 2 1G
+.MODEL         _S12 VSWITCH Roff=100m Ron=1e7 Voff=0.415 Von=0.445
+.ends SCHEMATIC1_S12
+.subckt SCHEMATIC1_S10 1 2 3 4
+S_S10         3 4 1 2 _S10
+RS_S10         1 2 1G
+.MODEL         _S10 VSWITCH Roff=900m Ron=1e7 Voff=0.4 Von=1.7
+.ends SCHEMATIC1_S10
+.subckt SCHEMATIC1_S13 1 2 3 4
+S_S13         3 4 1 2 _S13
+RS_S13         1 2 1G
+.MODEL         _S13 VSWITCH Roff=5 Ron=1e7 Voff=0.4 Von=1.7
+.ends SCHEMATIC1_S13
+.subckt SCHEMATIC1_S15 1 2 3 4
+S_S15         3 4 1 2 _S15
+RS_S15         1 2 1G
+.MODEL         _S15 VSWITCH Roff=1e7 Ron=100m Voff=20 Von=20.5
+.ends SCHEMATIC1_S15
+.subckt SCHEMATIC1_S16 1 2 3 4
+S_S16         3 4 1 2 _S16
+RS_S16         1 2 1G
+.MODEL         _S16 VSWITCH Roff=1e7 Ron=100m Voff=20 Von=20.5
+.ends SCHEMATIC1_S16

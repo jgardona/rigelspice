@@ -1,0 +1,290 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Xtal.Lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ---------------------------------------------------------------------------
+* The parameters in this model library were derived from:
+*
+*   Quartz-crystal timing accuracy
+*   Electonic Design 2, January 19, 1976; pp. 74-79
+*
+* and:
+*
+*   Electronics Designers' Handbook, Second Edition
+*   edited by L.J. Giacoletto
+*   McGraw-Hill Book Co., 1977, pp. 16-16 to 16-31
+*
+* Example use:  X3 3 4 QZ32768
+*
+* Notes:
+* 1) Temperature variation of resonant frequency for properly cut
+*    crystals is quadratic.  The coefficient depends on the cut used
+*    and is implemented in these subcircuits by giving the equivalent
+*    inductor a temperature coefficient.  The AT cut is an exception,
+*    and has a cubic temperature dependence which is not included in
+*    these models.
+* 2) The values of lqz, cs, and cp do not vary much from one crystal
+*    to the next.  The value of rqz, however, can vary as much as a
+*    factor of 2 up or down.  So the crystal's Q can vary over a
+*    range of 4 to 1.
+* 3) Parallel resonant crystals can be tuned slightly by attaching an
+*    external capacitor in parallel with the crystal.  The crystal's
+*    frequency is built assuming a value of the external capacitor,
+*    called the "calibration capacitance".  Its value is noted in
+*    the comment at the head of each parallel resonant crystal model.
+*$
+* - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+* 32768 hertz watch crystal, XY cut, series resonant, Q=81780
+*
+* ----
+
+.SUBCKT ECS-3X8 1 2 PARAMS: FREQ=32770 RS=30000 C=1.25E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-10-13-1 1 2 PARAMS: FREQ=1E6 RS=600 C=13pf  Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-10-8-14 1 2 PARAMS: FREQ=1E6 RS=350 C=8E-12 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-18-13-1 1 2 PARAMS: FREQ=1.843E6 RS=350 C=13pf  Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-20-20-1 1 2 PARAMS: FREQ=2E6 RS=300 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-21-32-2 1 2 PARAMS: FREQ=2.097E6 RS=250 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-24-32-1 1 2 PARAMS: FREQ=2.458E6 RS=250 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-30-32-2 1 2 PARAMS: FREQ=3E6 RS=150 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-32-17-1 1 2 PARAMS: FREQ=3.277E6 RS=200 C=1.5E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-35-2 1 2 PARAMS: FREQ=3.58E6 RS=100 C=1.6E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-35-17-1 1 2 PARAMS: FREQ=3.58E6 RS=150 C=1.7E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-36-18-1 1 2 PARAMS: FREQ=3.58E6 RS=175 C=1.7E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-37-32-2P 1 2 PARAMS: FREQ=3.7E6 RS=52 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-39-17-1 1 2 PARAMS: FREQ=3.58E6 RS=100 C=1.7E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-40-20-1 1 2 PARAMS: FREQ=4E6 RS=100 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-41-20-1 1 2 PARAMS: FREQ=4.096E6 RS=100 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-42-12-1 1 2 PARAMS: FREQ=4.194E6 RS=100 C=1.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-44-32-2P 1 2 PARAMS: FREQ=4.433E6 RS=45 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-44-20-1 1 2 PARAMS: FREQ=4.434E6 RS=85 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-44-20-4 1 2 PARAMS: FREQ=4.434E6 RS=100 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-49-20-1 1 2 PARAMS: FREQ=4.915E6 RS=55 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-49-20-4 1 2 PARAMS: FREQ=4.915E6 RS=80 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-50-20-1 1 2 PARAMS: FREQ=5E6 RS=70 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-50-20-4 1 2 PARAMS: FREQ=5E6 RS=80 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-51-20-1 1 2 PARAMS: FREQ=5.069E6 RS=50 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-51-20-4 1 2 PARAMS: FREQ=5.069E6 RS=80 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-52-32-1 1 2 PARAMS: FREQ=5.185E6 RS=50 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-52-32-4 1 2 PARAMS: FREQ=5.185E6 RS=80 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-60-32-1 1 2 PARAMS: FREQ=6E6 RS=50 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-61-32-1 1 2 PARAMS: FREQ=6.144E6 RS=50 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-65-20-4 1 2 PARAMS: FREQ=6.5E6 RS=70 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-65-12-1 1 2 PARAMS: FREQ=6.554E6 RS=40 C=1.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-73-20-1 1 2 PARAMS: FREQ=7.373E6 RS=40 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-73-20-4 1 2 PARAMS: FREQ=7.373E6 RS=60 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-80-20-1 1 2 PARAMS: FREQ=8E6 RS=40 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-120-32-1 1 2 PARAMS: FREQ=1.2E7 RS=25 C=3.2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-153-20-4 1 2 PARAMS: FREQ=1.536E7 RS=40 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-200-20-1 1 2 PARAMS: FREQ=2E7 RS=20 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-200-20-4 1 2 PARAMS: FREQ=2E7 RS=30 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-240-20-1 1 2 PARAMS: FREQ=2.4E7 RS=20 C=2E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS
+.SUBCKT ECS-240-16-4 1 2 PARAMS: FREQ=2.4E7 RS=30 C=1.6E-11 Q=1000
+LX 1 3 {((Q*RS)/(6.2831852*FREQ))} IC=0.5M
+CX 3 4 {(1/(Q*6.2831852*FREQ*RS))}
+C0 1 2 {C}
+RS 4 2 {RS}
+.ENDS

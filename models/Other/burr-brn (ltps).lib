@@ -1,0 +1,438 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/burr-brn.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Burr-Brown Opamps
+* $Revision:   1.28  $
+* $Author:   RPEREZ  $
+* $Date:   25 Mar 1998 08:47:36  $
+*
+**************************************************************************
+*
+*                           WELCOME TO
+*
+*                      BURR-BROWN CORPORATION
+*                  SPICE BASED MACROMODEL LIBRARY
+*
+*                       6730 S. TUCSON BLVD.
+*                       TUCSON,  AZ  85706
+*                          800-548-6132
+*
+*
+*
+* INTRODUCTION
+* This library is a collection of SPICE macromodels of BURR-BROWN op amps,
+* difference amps, instrumentation amps, isolation amps, and analog
+* function circuits.
+*
+* The Standard macromodels were derived using standard simulation
+* software. This software uses the common Boyle op amp model structure.
+*
+* The second level of macromodel is an enhanced version of the standard
+* model, which is indicated by the suffix "E" in the model's name.
+* These models offer improved behaviour in terms of input bias current
+* and quiescent power. Also, voltage and current noise as well
+* as input capacitance is added.
+*
+* The Multiple Pole/Zero macromodels uses the same input stage as the
+* standard or enhanced op amp macromodel, but has multiple poles and
+* pole/zero pairs in the mid-section. These models have the designation
+* "M", and are primarily used for wide bandwidth op amps.
+*
+* In some instances, a fourth type of model is available, which are
+* designated by either a "X", "X1" or a "X2" suffix. The models of this
+* level are not a "macromodel", but rather a simplified circuit model
+* at the transistor level.
+*
+* This library is complemented by the application bulletin AB-020F, which
+* contains more information and details on the topologies used. Please write or call
+* BURR-BROWN at the address and number given above in order to obtain one.
+*
+* APPLICATION INFORMATION
+* This library and the application bulletin are revised frequently.
+* To ensure that you have the most current revision, please contact your
+* nearest sales office or BURR-BROWN directly.
+*
+* Each model net-list starts with a header containing the part number and the
+* revision date. The structure of the net-list co
+* Also, the format of the file specification has been changed in order
+* to provide a better and faster overview. The 'date' following the file
+* name now reflects the actual date of creation of each model. The 'time'
+* is now used as an indicator for the revision status of each model.
+* For example:
+* OPA131E.MOD   1-15-95  1:00:00 am   ---> REV.A
+* OPA121E.MOD   3-21-92  2:00:00 am   ---> REV.B    etc.
+*
+* Happy simulation!!
+*
+*  ------------------------------------------------------------------------
+* |  NOTICE: THE INFORMATION PROVIDED HEREIN IS BELIEVED TO BE RELIABLE;   |
+* |  HOWEVER; BURR-BROWN ASSUMES NO RESPONSIBILITY FOR INACCURACIES OR     |
+* |  OMISSIONS.  BURR-BROWN ASSUMES NO RESPONSIBILITY FOR THE USE OF THIS  |
+* |  INFORMATION, AND ALL USE OF SUCH INFORMATION SHALL BE ENTIRELY AT     |
+* |  THE USER'S OWN RISK.  NO PATENT RIGHTS OR LICENSES TO ANY OF THE      |
+* |  CIRCUITS DESCRIBED HEREIN ARE IMPLIED OR GRANTED TO ANY THIRD PARTY.  |
+* |  BURR-BROWN DOES NOT AUTHORIZE OR WARRANT ANY BURR-BROWN PRODUCT FOR   |
+* |  USE IN LIFE-SUPPORT DEVICES AND/OR SYSTEMS.                           |
+*  ------------------------------------------------------------------------
+* While reasonable care has been taken in their preparation, we cannot
+* be responsible for correct application on any and all computer
+* systems.
+*
+* Model users are hereby notified that these models are supplied
+* "as is", with no direct or implied responsibility on the part of
+* Burr-Brown for their operation within a customer circuit or system.
+* Further, Burr-Brown Corporation reserves the right to change these
+* models without prior notice.
+*
+* In all cases, the current data sheet information for a given real
+* device is your final design guideline, and is the only actual
+* performance guarantee.
+*$
+**************************************************************************
+* ACF2101M (switched integrator) MULTIPLE POLE/ZERO MACROMODEL
+* Created 2-14-92 BCB
+* REV.B 3/21/92 BCB input bias current correction circuitry added
+*
+* |-------------------------------------------------------------|
+* |  This macro model is being supplied as an aid to            |
+* |  circuit designs.  While it reflects reasonably close       |
+* |  similarity to the actual device in terms of performance,   |
+* |  it is not suggested as a replacement for breadboarding.    |
+* |  Simulation should be used as a forerunner or a supplement  |
+* |  to traditional lab testing.                                |
+* |                                                             |
+* |  Neither this library nor any part may be copied without    |
+* |  the express written consent of Burr-Brown Corporation.     |
+* |                                                             |
+* |  The users should carefully note the following factors      |
+* |  regarding this model.                                      |
+* |                                                             |
+* |-------------------------------------------------------------|
+*
+* NOTES :
+*    1.  The transient time for the input to the switches (HOLD,
+*        RESET, and SELECT) should be programmed to 6V/usec.
+*        Complying with this requirment will give you greater
+*        success in convergence during transient analysis and
+*        a more accurate simulation of the effect of the 200nsec
+*        switching speed of the actual switching transistors in
+*        the ACF2101.  This is easily implemented with the PULSE
+*        command in Spice.  If your input signal to the switches
+*        is faster than recommended above, the R-C, low-pass filter
+*        on the input of the switch will slow the signal down some-
+*        what, however not enough to comply with the data sheet stated
+*        switching speeds of 200nsec.
+*    2.  To insure proper operation, always establish the initial
+*        bias point for the transient analysis with RESET and
+*        HOLD equal to the potential at COM
+*
+*                   COMMON
+*                   |   SWITCH IN
+*                   |   |   IN
+*                   |   |   |   CAPACITOR
+*                   |   |   |   |   OUTPUT
+*                   |   |   |   |   |   SWITCH OUT
+*                   |   |   |   |   |   |   SWITCH COMMON
+*                   |   |   |   |   |   |   |   RESET
+*                   |   |   |   |   |   |   |   |   HOLD
+*                   |   |   |   |   |   |   |   |   |   SELECT
+*                   |   |   |   |   |   |   |   |   |   |   POSITIVE SUPPLY
+*                   |   |   |   |   |   |   |   |   |   |   |   NEGATIVE SUPPLY
+*                   |   |   |   |   |   |   |   |   |   |   |   |   GROUND
+*                   |   |   |   |   |   |   |   |   |   |   |   |   |
+* ----
+
+.SUBCKT BUF634X/BB   1  80 90 16
+RIN    1   2    200
+R1     6  13    500
+R2     4   9    500
+RO1   15  16    5
+RO2   16  17    5
+R5    20  90    150
+R6    23  90    12E3
+R7    94  90    60
+R8    98  90    40
+R9    80  85    40
+R10   80  86    60
+CP     1   2    1E-10
+C1    13   0    1.5E-12
+C2     9   0    1.5E-12
+CO    16   0    2E-12
+Q1     5   2     3   QN 8
+Q2     8   2     7   QP 8
+Q3     4   8    94   QN 8
+Q4     6   5    86   QP 8
+Q5    90   9    10   QP 8
+Q6    80  13    12   QN 8
+Q7    90  10    17   QP 96
+Q8    80  12    15   QN 96
+Q9    22  21    20   QN 2
+Q10    5  21    20   QN 2
+Q11   22  24    80   QP 4
+Q12    8  22    24   QP 4
+D1     3   4         DX 8
+D2    85   5         DX 8
+D3     8  98         DX 8
+D4     6   7         DX 8
+D5    11  10         DX 2
+D6    12  11         DX 2
+D8    21  23         DX 2
+D9    80  24         DX 4
+D10    7  73         DX 8
+D11   73   3         DX 8
+ISS   80  21    60E-6
+VOS     2  102    30E-3
+IB     80    1    5E-6
+CIN     1    0    6E-12
+R29    2   57  1E3
+R30   16   58  1E3
+Q57   16   57    2   QN  4
+Q58    2   58   16   QN  4
+V1    16   57    3
+V2     2   58    3
+R24   15   14   1.5E3
+R25   14   16   1E3
+R26   16   18   1E3
+R27   18   17   1.5E3
+Q35   86   14   16   QN
+Q36   94   18   16   QP
+.MODEL DX D(IS=8E-16)
+.MODEL QN NPN(IS=1E-15  BF=200)
+.MODEL QP PNP(IS=1E-15  BF=200)
+.ENDS
+.PARAM RVAL:1000
+.SUBCKT   PGA206/BB   1   4   5   8   9   10  11  12  13  14  15  16
+XG1      51      50      14      59      55      NOR_206
+XG4      51      50      14      56      AND_206
+XG2      56      51      14      58      XOR_206
+XG3      56      50      14      57      XOR_206
+XA1      4      31      13      8      1      OPAMP_206
+XA2      5      30      13      8      9      OPAMP_206
+XA3      40      41      13      8      11      OPAMP_206
+R1A      27      26      625
+R2A      26      25      1.25E3
+R3A      25      24      2.5E3
+R4AB      24      23      1.25E3
+R1B      20      21      625
+R2B      21      22      1.25E3
+R3B      22      23      2.5E3
+R1C      27      41      10000
+R2C      41      12      10000
+R3C      20      40      10000.2
+R4C      40      10      10000
+CF3      41      12      3E-12
+CF4      40      10      3E-12
+CF1      31      1      10E-12
+CF2      30      9      10E-12
+RO1      1      27      15
+RO2      9      20      15
+S1      31      27      59      14      SW
+S2      31      26      57      14      SW
+S3      31      25      58      14      SW
+S4      31      24      55      14      SW
+S5      30      23      55      14      SW
+S6      30      22      58      14      SW
+S7      30      21      57      14      SW
+S8      30      20      59      14      SW
+GA0      15      14      15      50      -100
+GA1      16      14      16      51      -100
+RA0      15      50      0.01
+RA1      16      51      0.01
+IVPS      14      13      0.2E-3
+IVMS      8      14      1.5E-3
+.MODEL SW VSWITCH(RON=1 ROFF=1000G VON=0.15 VOFF=0.1)
+.ENDS
+.SUBCKT AND_206  16  15  14  75
+D71    71  16  DX
+D72    71  15  DX
+D73    71  72  DX
+D74    72  73  DX
+Q71    74  73  14  QX
+Q72    75  74  14  QX
+R71    80  71  4E3
+R72    80  74  8E3
+R73    73  76  7E3
+R74    80  75  1E3
+VBIAS  14  76   2
+VSUP   80  14   5
+.MODEL  DX D(IS=1E-15)
+.MODEL  QX  NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT   XOR_206 57 17 14 88
+R52     57      51      450
+R53     57      52      450
+Q50     55      51      14       QX
+Q52     53      52      14       QX
+R56     80      55      2000
+Q51     55      53      14       QX
+Q53     51      54      14       QX
+R54     53      17      450
+R55     54      17      450
+Q54     88   55      14       QX
+R57     80      88   2000
+VSUP    80      14     2.5
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT NOR_206 16 15 14 85 86
+R61     16  61       450
+Q60     85  61        14       QX
+R62     15  63       450
+R60     80  85       3E3
+Q61     85  63        14       QX
+VSUP    80  14         2
+Q62     86  85        14       QX
+R63     86  80      2000
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT OPAMP_206    1 2 3 4 5
+C1   11 12 7.002E-12
+C2    6  7 20.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 265.3E6 -30E6 30E6 30E6 -30E6
+GA    6  0 11 12 754.0E-6
+GCM   0  6 10 99 754.0E-12
+ISS  10  4 DC 600.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   3 11 1.326E3
+RD2   3 12 1.326E3
+RO1   8  5 10
+RO2   7 99 5
+RP    3  4 8.036E3
+RSS  10 99 333.3E3
+VB    9  0 DC 0
+VC    3 53 DC 2.300
+VE   54  4 DC 1.500
+VLIM  7  8 DC 0
+VLP  91  0 DC 10
+VLN   0 92 DC 10
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX NJF(IS=1.000E-12 BETA=947.5E-6 VTO=-1)
+.ENDS
+.SUBCKT   PGA207/BB   1   4   5   8   9   10  11  12  13  14  15  16
+XG1      51      50      14      59      55      NOR_207
+XG4      51      50      14      56              AND_207
+XG2      56      51      14      58              XOR_207
+XG3      56      50      14      57              XOR_207
+XA1      4       31      13      8       1       OPAMP_207
+XA2      5       30      13      8       9       OPAMP_207
+XA3      40      41      13      8       11      OPAMP_207
+R1A      27      26      625
+R2A      26      25      1.875E3
+R3A      25      24      3.125E3
+R4AB     24      23      1.25E3
+R1B      20      21      625
+R2B      21      22      1.875E3
+R3B      22      23      3.125E3
+R1C      27      41      10000
+R2C      41      12      10000
+R3C      20      40      10000.2
+R4C      40      10      10000
+CF3      41      12      3E-12
+CF4      40      10      3E-12
+CF1      31      1       10E-12
+CF2      30      9       10E-12
+RO1      1       27      15
+RO2      9       20      15
+S1       31      27      59      14      SW
+S2       31      26      57      14      SW
+S3       31      25      58      14      SW
+S4       31      24      55      14      SW
+S5       30      23      55      14      SW
+S6       30      22      58      14      SW
+S7       30      21      57      14      SW
+S8       30      20      59      14      SW
+GA0      15      14      15      50      -100
+GA1      16      14      16      51      -100
+RA0      15      50      0.01
+RA1      16      51      0.01
+IVPS     14      13      0.2E-3
+IVMS     8       14      1.5E-3
+.MODEL SW VSWITCH(RON=1 ROFF=1000G VON=0.15 VOFF=0.1)
+.ENDS
+.SUBCKT  AND_207  16  15  14  75
+D71  71 16 DX
+D72  71 15 DX
+D73  71 72 DX
+D74  72 73 DX
+Q71  74 73 14 QX
+Q72  75 74 14 QX
+R71  80 71 4E3
+R72  80 74 8E3
+R73  73 76 7E3
+R74  80 75 1E3
+VBIAS 14 76 2
+VSUP 80 14 5
+.MODEL  DX D(IS=1E-15)
+.MODEL  QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT   XOR_207 57 17 14 88
+R52     57      51      450
+R53     57      52      450
+Q50     55      51      14       QX
+Q52     53      52      14       QX
+R56     80      55      2000
+Q51     55      53      14       QX
+Q53     51      54      14       QX
+R54     53      17      450
+R55     54      17      450
+Q54     88      55      14       QX
+R57     80      88      2000
+VSUP    80      14      2.5
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT NOR_207 16 15 14 85 86
+R61     16      61      450
+Q60     85      61      14       QX
+R62     15      63      450
+R60     80      85      3K
+Q61     85      63      14       QX
+VSUP    80      14      2
+Q62     86      85      14       QX
+R63     86      80      2000
+.MODEL QX NPN(IS=800E-18 BF=500)
+.ENDS
+.SUBCKT OPAMP_207    1 2 3 4 5
+C1   11 12 7.002E-12
+C2    6  7 20.00E-12
+DC    5 53 DX
+DE   54  5 DX
+DLP  90 91 DX
+DLN  92 90 DX
+DP    4  3 DX
+EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+FB    7 99 POLY(5) VB VC VE VLP VLN 0 265.3E6 -30E6 30E6 30E6 -30E6
+GA    6  0 11 12 754.0E-6
+GCM   0  6 10 99 754.0E-12
+ISS  10  4 DC 600.0E-6
+HLIM 90  0 VLIM 1E3
+J1   11  2 10 JX
+J2   12  1 10 JX
+R2    6  9 100.0E3
+RD1   3 11 1.326E3
+RD2   3 12 1.326E3
+RO1   8  5 10
+RO2   7 99 5
+RP    3  4 8.036E3
+RSS  10 99 333.3E3
+VB    9  0 DC 0
+VC    3 53 DC 2.300
+VE   54  4 DC 1.500
+VLIM  7  8 DC 0
+VLP  91  0 DC 10
+VLN   0 92 DC 10
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX NJF(IS=1.000E-12 BETA=947.5E-6 VTO=-1)
+.ENDS

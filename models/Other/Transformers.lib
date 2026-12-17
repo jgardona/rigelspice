@@ -1,0 +1,45 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/Transformers.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.subckt core core Hc=5 Bs=460m Br=100m A=14u Lm=31m Lg=0 Fe=10Meg
+.param u0u={2*Bs*Br/(Bs+Br)/Hc}
+.param L={u0u*A/Lm/(1+u0u*Lg/Lm)}
+.param Rpar={L*2*Pi*Fe}
+L core 0 Hc={Hc} Bs={Bs} Br={Br} A={A} Lm={Lm} Lg={Lg} N=1 Rser=0 Rpar={Rpar}
+.ends core
+.subckt coresat core   params:  IVSEC=0 Ae=14u Lm=31m Lg=0 Bsat=350m ur=2000  Hc=50 Feddy=250k
+.param VSEC=Ae*Bsat
+.param u0=1.25u
+.param u={u0*ur/(1+ur*(lg/lm))}
+.param Lmag={u*Ae/lm}
+.param Lsat={u0*Ae/(lm+lg)}
+.param IHyst={Hc*lm}
+.param Cjo={3*VSEC/(6.28*Feddy*clamp*Lmag)}
+.param clamp=250
+Rdum phi 0 10G
+F1 core 12 VM 1
+Gint 0 phi 12 core  -1
+C1 phi 0 {VSEC/Clamp} IC={IVSEC/VSEC*clamp}
+Ebuf 5 0 phi 0 1
+Rmag 8 0 {Lmag*clamp/VSEC}
+VM 5 8
+D3 2 9 D2mod
+V6 9 0 DC={Clamp}
+R2 2 8 {Lsat*clamp/VSEC}
+V8 0 10 DC={Clamp}
+Vdum 12 0
+D4 10 2 D2mod
+I1 6 core DC={IHYST}
+I6 6 12 DC={IHYST}
+D1 core 6 Dmod
+D2 12 6 Dmod
+.MODEL Dmod D
+.MODEL D2mod D CJO={Cjo} VJ=25
+.ENDS

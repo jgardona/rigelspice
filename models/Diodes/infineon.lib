@@ -1,0 +1,693 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Manufacturer/Infineon Technologies/infineon.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*****************************************************************
+* SIEMENS SIPMOS Power Transistors                              *
+* SPICE Library Version 1.0                                     *
+*                                                               *
+* Models provided by SIEMENS are not warranted by SIEMENS as    *
+* fully representing all of the specifications and operating    *
+* characteristics of the semiconductor product to which the     *
+* model relates. The model describe the characteristics of a    *
+* typical device.                                               *
+* In all cases, the current data sheet information for a given  *
+* device is the final design guideline and the only actual      *
+* performance specification.                                    *
+* Altough models can be a useful tool in evaluating device      *
+* performance, they cannot model exact device performance under *
+* all conditions, nor are they intended to replace bread-       *
+* boarding for final verification. SIEMENS reserves the right   *
+* to change models without prior notice.                        *
+*                                                               *
+* This library contains the following                           *
+* SIEMENS SIPMOS Transistors:                                   *
+*                                                               *
+*  BUZ-342KL    BUZ-51       BUZ-71LGE    BUZ-74A               *
+*               BUZ-91A      BUZ-72       BUZ-45B               *
+*  BUZ-12       BUZ-92       BUZ-311      BUZ-72GE              *
+*  BUZ-323      BUZ-344      BUZ-50B      BUZ-73AGE             *
+*  BUZ-21       BUZ-100_1    BUZ-73       BUZ-173               *
+*  BUZ-10       BUZ-61A      BUZ-345      BUZ-11GE              *
+*  BUZ-40B      BUZ-76                    BUZ-100_2             *
+*  BUZ-81       BUZ-356      BUZ-220      BUZ-101               *
+*  BUZ-20       BUZ-22       BUZ-78       BUZ-102               *
+*  BUZ-11_2     BUZ-30A      BUZ-10M      BUZ-342               *
+*  BUZ-358      BUZ-325      BUZ-305      BUZ-104               *
+*  BUZ-80A      BUZ-60       BUZ-272                            *
+*  BUZ-84A      BUZ-326      BUZ-77A                            *
+*  BUZ-171      BUZ-11       BUZ-341                            *
+*  BUZ-41A      BUZ-346      BUZ-331                            *
+*  BUZ-70       BUZ-53A      BUZ-350                            *
+*  BUZ-71L      BUZ-271      BUZ-310                            *
+*  BUZ-10L      BUZ-334      BUZ-31                             *
+*  BUZ-64       BUZ-12AL     BUZ-90                             *
+*  BUZ-71       BUZ-73L      BUZ-338                            *
+*                                                               *
+*                                                               *
+*---------------------------------------------------------------*
+* connections:    gate                                          *
+*                 | source                                      *
+*                 | | drain                                     *
+*                 | | |                                         *
+*.subckt BUZ-342  1 2 3                                         *
+*---------------------------------------------------------------*
+*
+*
+*n-MOSFET**Add_in_Line
+* ----
+
+.SUBCKT BAS16C_IN 1 2
+D    3 4 BAS16
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAS16 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAR99C_IN 1 2
+D    3 4 BAR99
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAR99 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAV70C_IN 1 2
+D    3 4 BAV70
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAV70 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAV74C_IN 1 2
+D    3 4 BAV74
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAV74 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAV99C_IN 1 2
+D    3 4 BAV99
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAV99 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAW56C_IN 1 2
+D    3 4 BAW56
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAW56 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAW100C_IN 1 2
+D    3 4 BAW100
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAW100 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAL74C_IN 1 2
+D    3 4 BAL74
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAL74 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAL99C_IN 1 2
+D    3 4 BAL99
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAL99 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAR74C_IN 1 2
+D    3 4 BAR74
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAR74 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAS28C_IN 1 2
+D    3 4 BAS28
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAS28 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD914C_IN 1 2
+D    3 4 SMBD914
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD914 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD2835C_IN 1 2
+D    3 4 SMBD2835
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD2835 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD2836C_IN 1 2
+D    3 4 SMBD2836
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD2836 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD2837C_IN 1 2
+D    3 4 SMBD2837
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD2837 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD2838C_IN 1 2
+D    3 4 SMBD2838
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD2838 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD6050C_IN 1 2
+D    3 4 SMBD6050
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD6050 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD6100C_IN 1 2
+D    3 4 SMBD6100
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD6100 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT SMBD7000C_IN 1 2
+D    3 4 SMBD7000
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL SMBD7000 D IS  =  2.7838E-09 N   =  1.8703 RS  =  1.3548 EG  =  1.0637 XTI =  1.5000 CJO =  0.6000E-12 VJ  =  0.2000 M   =  0.1000
+.ENDS
+.SUBCKT BAW101C_IN 1 2
+D    3 4 BAW101
+L1   1 3 0.350N
+L2   4 2 0.350N
+.MODEL BAW101 D IS  =  0.2583E-12 N   =  1.1790 RS  =  3.0000 EG  =  1.1073 XTI =  4.4349 CJO =  6.2000E-12 VJ  =  0.7000 M   =  0.5000
+.ENDS
+.SUBCKT BA592_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+R1 1 3 101.1054m
+R2 3 4 1.7826k
+R4 1 2 700e9
+G1 3 4 POLY(2) 3 4 9 0 0 0 0 0 36.0461m
+C1 3 2 670.0f
+D1 4 2 DIO1
+G2 0 5 4 2 1.0
+D3 0 5 DIO3
+V1 5 6 0.0
+D4 6 0 DIO3
+H1 7 0 V1 1.0
+V2 7 8 0.0
+D2 8 0 DIO2
+F1 0 9 v2 10.0
+R3 9 0 1000.0
+.MODEL DIO1 D(IS=3.8637f N=1.0409 TT=140.0n XTI=3.0 FC=0.5 EG=1.16 BV=69.5 IBV=1.0e-9)
+.MODEL DIO2 D(IS=0.63606f N=1.09748)
+.MODEL DIO3 D(IS=1E-20)
+.ENDS BA592_IN
+.SUBCKT BAR63-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+D2 1 2 D2
+R1 1 2 100e9
+.MODEL D1 D(IS=2.406e-16 N=1.0886 RS=610.2m XTI=4.0 EG=1.16 CJO=224.89f M=0.134846 VJ=0.224 FC=0.5 TT=95.0n)
+.MODEL D2 D(IS=323.2287f N=1.5188 RS=100m XTI=4.0 EG=0.68 BV=84.0 IBV=10.0e-9 TT=170.0n)
+.ENDS BAR63-03w_IN
+.SUBCKT BAR63-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+D2 1 2 D2
+R1 1 2 100e9
+.MODEL D1 D(IS=2.406e-16 N=1.0886 RS=610.2m XTI=4.0 EG=1.16 CJO=224.89f M=0.134846 VJ=0.224 FC=0.5 TT=95.0n)
+.MODEL D2 D(IS=323.2287f N=1.5188 RS=100m XTI=4.0 EG=0.68 BV=84.0 IBV=10.0e-9 TT=170.0n)
+.ENDS BAR63-02w_IN
+.SUBCKT BAR65-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+D2 1 2 D2
+R1 1 2 600e9
+.MODEL D1 D(IS=4.490e-16 N=1.0856 RS=180.0m XTI=2.5 EG=1.16 CJO=451.35f M=0.103494 VJ=0.224 FC=0.5 TT=45.0n)
+.MODEL D2 D(IS=57.3327f N=1.5375 RS=100m XTI=3.0 EG=1.05 BV=74.0 IBV=0.2e-9 TT=2.4u)
+.ENDS BAR65-03w_IN
+.SUBCKT BAR65-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+D2 1 2 D2
+R1 1 2 600e9
+.MODEL D1 D(IS=4.490e-16 N=1.0856 RS=180.0m XTI=2.5 EG=1.16 CJO=451.35f M=0.103494 VJ=0.224 FC=0.5 TT=45.0n)
+.MODEL D2 D(IS=57.3327f N=1.5375 RS=100m XTI=3.0 EG=1.05 BV=74.0 IBV=0.2e-9 TT=2.4u)
+.ENDS BAR65-02w_IN
+.SUBCKT BAT14-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 20e9
+.MODEL D1 D(IS=45.2665p N=1.082 RS=4.9 XTI=2.5 EG=0.73 CJO=161.71f M=0.1397 VJ=0.224 FC=0.5 TT=3.0p BV=7.2 IBV=1.0u)
+.ENDS BAT14-03w_IN
+.SUBCKT BAT15-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 15e6
+.MODEL D1 D(IS=74.0n N=1.07 RS=5.0 XTI=1.5 EG=0.59 CJO=138.5f M=0.138 VJ=0.224 FC=0.5 TT=3.0p BV=7.35 IBV=80.0u)
+.ENDS BAT15-03w_IN
+.SUBCKT BAT165_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 40e6
+.MODEL D1 D(IS=50.19n N=1.0283 RS=260.0m XTI=2.5 EG=0.71 CJO=38.27p M=0.494 VJ=0.471 FC=0.5 TT=10.0p BV=42.95 IBV=10.0u)
+.ENDS BAT165_IN
+.SUBCKT BAT60A_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 3e5
+.MODEL D1 D(IS=109.371u N=1.0853 RS=37.64m XTI=1.5 EG=0.54 CJO=52.1p M=0.241 VJ=0.224 FC=0.5 TT=10.0p BV=13.0 IBV=1.0m)
+.param
+.ENDS BAT60A_IN
+.SUBCKT BAT60B_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 3e7
+.MODEL D1 D(IS=780.0n N=1.043 RS=91.3m XTI=1.1 EG=0.68 CJO=34.0p M=0.122 VJ=0.224 FC=0.5 TT=10.0p BV=19.1 IBV=1.0m)
+.ENDS BAT60B_IN
+.SUBCKT BAT62-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 40e6
+.MODEL D1 D(IS=250.0n N=1.04 RS=190.0 XTI=1.5 EG=0.53 CJO=284.2f M=0.17 VJ=0.224 FC=0.5 TT=25.0p BV=59.3 IBV=10.0u)
+.ENDS BAT62-03w_IN
+.SUBCKT BAT62-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 40e6
+.MODEL D1 D(IS=250.0n N=1.04 RS=190.0 XTI=1.5 EG=0.53 CJO=284.2f M=0.17 VJ=0.224 FC=0.5 TT=25.0p BV=59.3 IBV=10.0u)
+.ENDS BAT62-02w_IN
+.SUBCKT BAT63-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 20e6
+.MODEL D1 D(IS=761.0n N=1.06 RS=2.633 XTI=1.5 EG=0.59 CJO=628.0f M=0.185 VJ=0.224 FC=0.5 TT=25.0p BV=14.4 IBV=100.0u)
+.ENDS BAT63-03w_IN
+.SUBCKT BAT63-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 20e6
+.MODEL D1 D(IS=761.0n N=1.06 RS=2.633 XTI=1.5 EG=0.59 CJO=628.0f M=0.185 VJ=0.224 FC=0.5 TT=25.0p BV=14.4 IBV=100.0u)
+.ENDS BAT63-02w_IN
+.SUBCKT BAT68-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 400e6
+.MODEL D1 D(IS=8.976n N=1.07 RS=1.49 XTI=1.5 EG=0.68 CJO=786.1f M=0.1096 VJ=0.224 FC=0.5 TT=3.0p BV=15.15 IBV=10.0u)
+.ENDS BAT68-03w_IN
+.SUBCKT BB439_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 200e9
+.MODEL D1 D(IS=2.9f N=1.0462 RS=113.0m XTI=4.0 EG=1.16 CJO=56.0p M=1.267 VJ=3.826 FC=0.5 TT=120.0n BV=40.6 IBV=0.3n)
+.ENDS BB439_IN
+.SUBCKT BB535_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 200e9
+.MODEL D1 D(IS=1.05f N=1.02 RS=0.8 XTI=4.0 EG=1.16 CJO=26.05p M=1.2 VJ=3.68 FC=0.5 TT=120.0n BV=37.6 IBV=0.3e-9)
+.ENDS BB535_IN
+.SUBCKT BB555_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 200e9
+.MODEL D1 D(IS=1.05f N=1.02 RS=0.8 XTI=4.0 EG=1.16 CJO=26.05p M=1.2 VJ=3.68 FC=0.5 TT=120.0n BV=37.6 IBV=0.3e-9)
+.ENDS BB555_IN
+.SUBCKT BB545_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 250e9
+.MODEL D1 D(IS=1.2f N=1.03 RS=300.0m XTI=3.5 EG=1.16 CJO=30.96p M=1.089 VJ=1.94 FC=0.5 TT=90.0n BV=33.6 IBV=0.2n)
+.ENDS BB545_IN
+.SUBCKT BB565_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 250e9
+.MODEL D1 D(IS=1.2f N=1.03 RS=300.0m XTI=3.5 EG=1.16 CJO=30.96p M=1.089 VJ=1.94 FC=0.5 TT=90.0n BV=33.6 IBV=0.2n)
+.ENDS BB565_IN
+.SUBCKT BB639_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 150e9
+.MODEL D1 D(IS=2.5f N=1.0327 RS=120.9m XTI=4.0 EG=1.16 CJO=55.24p M=1.608 VJ=4.525 FC=0.5 TT=160.0n BV=36.0 IBV=0.5n)
+.ENDS BB639_IN
+.SUBCKT BB659_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 150e9
+.MODEL D1 D(IS=2.5f N=1.0327 RS=120.9m XTI=4.0 EG=1.16 CJO=55.24p M=1.608 VJ=4.525 FC=0.5 TT=160.0n BV=36.0 IBV=0.5n)
+.ENDS BB659_IN
+.SUBCKT BB639c_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 50e9
+.MODEL D1 D(IS=2.4745f N=1.036 RS=108.58m XTI=3.0 EG=1.16 CJO=57.3p M=1.606 VJ=4.0473 FC=0.5 TT=140.0n BV=37.3 IBV=1.0n)
+.ENDS BB639c_IN
+.SUBCKT BB659c_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 50e9
+.MODEL D1 D(IS=2.4745f N=1.036 RS=108.58m XTI=3.0 EG=1.16 CJO=57.3p M=1.606 VJ=4.0473 FC=0.5 TT=140.0n BV=37.3 IBV=1.0n)
+.ENDS BB659c_IN
+.SUBCKT BB644_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 70e9
+.MODEL D1 D(IS=3.2f N=1.04 RS=119.64m XTI=4.0 EG=1.16 CJO=61.21p M=1.83 VJ=4.64 FC=0.5 TT=80.0n BV=35.3 IBV=1.0n)
+.ENDS BB644_IN
+.SUBCKT BB664_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 70e9
+.MODEL D1 D(IS=3.2f N=1.04 RS=119.64m XTI=4.0 EG=1.16 CJO=61.21p M=1.83 VJ=4.64 FC=0.5 TT=80.0n BV=35.3 IBV=1.0n)
+.ENDS BB664_IN
+.SUBCKT BB669_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 100e9
+.MODEL D1 D(IS=6.0f N=1.04 RS=1.5 XTI=3.5 EG=1.16 CJO=79.64p M=2.167 VJ=6.467 FC=0.5 TT=120.0n BV=37.6 IBV=1.0n)
+.ENDS BB669_IN
+.SUBCKT BB689_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 100e9
+.MODEL D1 D(IS=6.0f N=1.04 RS=1.5 XTI=3.5 EG=1.16 CJO=79.64p M=2.167 VJ=6.467 FC=0.5 TT=120.0n BV=37.6 IBV=1.0n)
+.ENDS BB689_IN
+.SUBCKT BB804_IN 100 200 300
+LIND1     1   10   0.77nH
+LIND2     2   20   0.77nH
+CAP2     10   20   73fF
+CAP3      3   10   120fF
+CAP4      3   20   120fF
+LIND10   10  100   0.56nH
+LIND20   20  200   0.56nH
+LIND30    3  300   0.49nH
+D1 1 3 D1
+D2 2 3 D1
+R1 1 3 120e9
+R2 2 3 120e9
+.MODEL D1 D(IS=2.3251f N=1.01 RS=310.0m XTI=3.0 EG=1.16 CJO=78.5149p M=0.475854 VJ=0.872356 FC=0.5 TT=137.0n BV=22.5 IBV=0.7e-9)
+.ENDS BB804_IN
+.SUBCKT BB814_IN 100 200 300
+LIND1     1   10   0.77nH
+LIND2     2   20   0.77nH
+CAP2     10   20   73fF
+CAP3      3   10   120fF
+CAP4      3   20   120fF
+LIND10   10  100   0.56nH
+LIND20   20  200   0.56nH
+LIND30    3  300   0.49nH
+D1 1 3 D1
+D2 2 3 D1
+R1 1 3 90e9
+R2 2 3 90e9
+.MODEL D1 D(IS=4.1f N=1.0 RS=260.0m XTI=3.5 EG=1.16 CJO=83.9p M=0.775 VJ=1.6 FC=0.5 TT=137.0n BV=33.5 IBV=1.0e-9)
+.ENDS BB814_IN
+.SUBCKT BB831_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 150e9
+.MODEL D1 D(IS=6.942e-16 N=1.0424 RS=150.0m XTI=3.5 EG=1.16 CJO=14.48p M=1.032 VJ=2.0093 FC=0.5 TT=80.0n BV=33.8 IBV=0.3n)
+.ENDS BB831_IN
+.SUBCKT BB833_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 150e9
+.MODEL D1 D(IS=113.2f N=1.22 RS=120.0m XTI=3.0 EG=1.16 CJO=14.79p M=1.464 VJ=2.594 FC=0.5 TT=120.0n BV=43.9 IBV=1.0n)
+.ENDS BB833_IN
+.SUBCKT BB835_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 50e9
+.MODEL D1 D(IS=2.58f N=1.046 RS=220.0m XTI=3.5 EG=1.16 CJO=13.314p M=2.1498 VJ=4.968 FC=0.5 TT=45.0n BV=39.6 IBV=1.0n)
+.ENDS BB835_IN
+.SUBCKT BB837_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 50e9
+.MODEL D1 D(IS=0.7f N=1.0462 RS=200.0m XTI=3.5 EG=1.16 CJO=9.997p M=1.508 VJ=3.334 FC=0.5 TT=70.0n BV=39.6 IBV=1.0n)
+.param
+.ENDS BB837_IN
+.SUBCKT BB857_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 50e9
+.MODEL D1 D(IS=0.7f N=1.0462 RS=200.0m XTI=3.5 EG=1.16 CJO=9.997p M=1.508 VJ=3.334 FC=0.5 TT=70.0n BV=39.6 IBV=1.0n)
+.param
+.ENDS BB857_IN
+.SUBCKT BB914_IN 100 200 300
+LIND1     1   10   0.77nH
+LIND2     2   20   0.77nH
+CAP2     10   20   73fF
+CAP3      3   10   120fF
+CAP4      3   20   120fF
+LIND10   10  100   0.56nH
+LIND20   20  200   0.56nH
+LIND30    3  300   0.49nH
+D1 1 3 D1
+D2 2 3 D1
+R1 1 3 150e9
+R2 2 3 150e9
+.MODEL D1 D(IS=4.8f N=1.01 RS=280.0m XTI=3.0 EG=1.16 CJO=84.7873p M=0.819203 VJ=1.57986 FC=0.5 TT=137n BV=35.5 IBV=0.3e-9)
+.ENDS BB914_IN
+.SUBCKT BBY51-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 70e9
+.MODEL D1 D(IS=0.6f N=1.06 RS=200.0m XTI=3.0 EG=1.16 CJO=7.318p M=0.9256 VJ=2.378 FC=0.5 TT=220.0n BV=10.6 IBV=10.0n)
+.ENDS BBY51-03w_IN
+.SUBCKT BBY51-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 70e9
+.MODEL D1 D(IS=0.6f N=1.06 RS=200.0m XTI=3.0 EG=1.16 CJO=7.318p M=0.9256 VJ=2.378 FC=0.5 TT=220.0n BV=10.6 IBV=10.0n)
+.ENDS BBY51-02w_IN
+.SUBCKT BBY52-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 70e9
+.MODEL D1 D(IS=0.6f N=1.1 RS=430.0m XTI=3.0 EG=1.16 CJO=2.49p M=0.71 VJ=1.559 FC=0.5 TT=220.0n BV=9.6 IBV=50.0n)
+.ENDS BBY52-03w_IN
+.SUBCKT BBY52-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 70e9
+.MODEL D1 D(IS=0.6f N=1.1 RS=430.0m XTI=3.0 EG=1.16 CJO=2.49p M=0.71 VJ=1.559 FC=0.5 TT=220.0n BV=9.6 IBV=50.0n)
+.ENDS BBY52-02w_IN
+.SUBCKT BBY53-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 100e9
+.MODEL D1 D(IS=0.6f N=1.065 RS=200.0m XTI=3.0 EG=1.16 CJO=8.65p M=0.838 VJ=1.025 FC=0.5 TT=290.0n BV=16.5 IBV=10.0n)
+.ENDS BBY53-03w_IN
+.SUBCKT BBY53-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 100e9
+.MODEL D1 D(IS=0.6f N=1.065 RS=200.0m XTI=3.0 EG=1.16 CJO=8.65p M=0.838 VJ=1.025 FC=0.5 TT=290.0n BV=16.5 IBV=10.0n)
+.ENDS BBY53-02w_IN
+.SUBCKT BBY55-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 100e9
+.MODEL D1 D(IS=0.8f N=1.02 RS=120.0m XTI=3.5 EG=1.16 CJO=26.66p M=0.717 VJ=1.573 FC=0.5 TT=100.0n BV=25.8 IBV=0.5n)
+.ENDS BBY55-03w_IN
+.SUBCKT BBY55-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 100e9
+.MODEL D1 D(IS=0.8f N=1.02 RS=120.0m XTI=3.5 EG=1.16 CJO=26.66p M=0.717 VJ=1.573 FC=0.5 TT=100.0n BV=25.8 IBV=0.5n)
+.ENDS BBY55-02w_IN
+.SUBCKT BBY56-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 80e9
+.MODEL D1 D(IS=2.7f N=1.008 RS=80.0m XTI=3.5 EG=1.16 CJO=79.2p M=0.87 VJ=0.746 FC=0.5 TT=45.0n BV=12.5 IBV=100.0n)
+.ENDS BBY56-03w_IN
+.SUBCKT BBY56-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 80e9
+.MODEL D1 D(IS=2.7f N=1.008 RS=80.0m XTI=3.5 EG=1.16 CJO=79.2p M=0.87 VJ=0.746 FC=0.5 TT=45.0n BV=12.5 IBV=100.0n)
+.ENDS BBY56-02w_IN
+.SUBCKT BBY57-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 30e9
+.MODEL D1 D(IS=5.6f N=1.085 RS=95.86m XTI=3.5 EG=1.16 CJO=30.3p M=1.294 VJ=1.524 FC=0.5 TT=150.0n BV=20.0 IBV=100.0n)
+.ENDS BBY57-03w_IN
+.SUBCKT BBY57-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 30e9
+.MODEL D1 D(IS=5.6f N=1.085 RS=95.86m XTI=3.5 EG=1.16 CJO=30.3p M=1.294 VJ=1.524 FC=0.5 TT=150.0n BV=20.0 IBV=100.0n)
+.ENDS BBY57-02w_IN
+.SUBCKT BBY58-03w_IN 100 200
+L1       1   10  0.55nH
+C2      10    2  110fF
+L2      10  100  0.67nH
+L3      2   200  0.55nH
+D1 1 2 D1
+R1 1 2 15e9
+.MODEL D1 D(IS=5.0f N=1.05 RS=160.0m XTI=3.0 EG=1.11 CJO=29.424p M=1.0836 VJ=1.472 FC=0.5 TT=45.0n BV=23.1 IBV=100.0n)
+.ENDS BBY58-03w_IN
+.SUBCKT BBY58-02w_IN 100 200
+LAIL1  1   10    0.45nH
+CACC2 10    2    90fF
+LAOL2 10  100    0.15nH
+LCOL3 2   200    0.1nH
+D1 1 2 D1
+R1 1 2 15e9
+.MODEL D1 D(IS=5.0f N=1.05 RS=160.0m XTI=3.0 EG=1.11 CJO=29.424p M=1.0836 VJ=1.472 FC=0.5 TT=45.0n BV=23.1 IBV=100.0n)
+.ENDS BBY58-02w_IN
+.MODEL D364 D(IS=146N RS=2.18 N=1.07 XTI=4.25 EG=.650 CJO=57.0P M=.495 VJ=.390 FC=.500 BV=240 IBV=5.00U TT=120P)
+.MODEL BA582 D(IS=185F RS=.30 N=1.305 BV=70 IBV=.1N CJO=1.17P VJ=.12 M=.096 TT=125N)
+.MODEL BA595 D(IS=1.355n RS=2.6 N=2.04 BV=50 IBV=5u CJO=0.35P VJ=.8 M=1.2 TT=1.6u)
+.MODEL BAR64 D(IS=880p RS=.9 N=1.305 BV=70 IBV=.1N CJO=0.33P VJ=.8 M=.2 TT=1.25u)
+.MODEL BAS125 D(IS=1.45N RS=12 N=1.03 XTI=1.6 EG=.68 CJO=.95P M=.2 VJ=.24 FC=.5 BV=25 IBV=100n TT=25P)
+.MODEL BAT14-098 D(Is=77p N=1.027 Rs=4 Xti=1.8 Eg=.68 Cjo=270f M=.078 Vj=.25 Fc=.5 Bv=4 Ibv=5u Tt=25p)
+.MODEL BAT15-099R D(Is=150n N=1.04 Rs=2.6 Xti=1.8 Eg=.68 Cjo=365f M=.061 Vj=.12 Fc=.5 Bv=4 Ibv=10u Tt=25p)
+.MODEL BAT15-03W D(Is=130n N=1.08 Rs=4.5 Xti=1.8 Eg=.68 Cjo=260f M=.047 Vj=.11 Fc=.5 Bv=4 Ibv=10u Tt=25p)
+.MODEL BAT15-099 D(Is=130n N=1.08 Rs=4.5 Xti=1.8 Eg=.68 Cjo=285f M=.043 Vj=.11 Fc=.5 Bv=4 Ibv=10u Tt=25p)
+.MODEL BAT15-098 D(Is=130n N=1.08 Rs=4.5 Xti=1.8 Eg=.68 Cjo=285f M=.043 Vj=.11 Fc=.5 Bv=4 Ibv=10u Tt=25p)
+.MODEL BAT15-04 D(Is=130n N=1.08 Rs=4.5 Xti=1.8 Eg=.68 Cjo=260f M=.047 Vj=.11 Fc=.5 Bv=4 Ibv=10u Tt=25p)
+.MODEL BAT62 D(IS=120N RS=200 N=1.04 XTI=1.8 EG=.68 CJO=.35P M=.14 VJ=.4 FC=.5 BV=40 IBV=5U TT=25P)
+.MODEL BAT63 D(IS=656N RS=1.1 N=1.041 XTI=2.8 EG=1.1 CJO=.4814P M=.10 VJ=1.249 FC=.5 BV=4 IBV=5U TT=25P)
+.MODEL BAT65 D(Is=80n N=1.02 Rs=0.2152 Xti=5 Eg=1.11 Cjo=31.4p M=0.6196 Vj=.8 Fc=.5 Bv=40 Ibv=100u TT=60p)
+.MODEL BAT66 D(Is=243.5n N=1.001 Rs=0.1401 Xti=3 Eg=1.11 Cjo=170.5p M=0.548 Vj=.4803 Fc=.5 Bv=30 Ibv=100u TT=30p)
+.MODEL BAT68 D(IS=8N RS=2 N=1.05 XTI=1.8 EG=.68 CJO=.77P M=.075 VJ=.1 FC=.5 BV=8 IBV=1U TT=25P)

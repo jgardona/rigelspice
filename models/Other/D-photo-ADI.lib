@@ -1,0 +1,509 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/D-photo-ADI.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+********************************************************************************
+* http://www.analog.com/designtools/en/photodiode/
+********************************************************************************
+*
+********************************************************************************
+* http://www.analog.com/Analog_Root/static/techSupport/designTools/spiceModels/license/spice_general.html
+********************************************************************************
+*
+* LICENSE AGREEMENT
+*
+* IMPORTANT NOTICE. Read this Agreement carefully before downloading or using this spice model. BY DOWNLOADING OR USING THIS SPICE MODEL IN ANY WAY YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTAND AND AGREE TO THE TERMS OF THIS AGREEMENT. IF YOU DO NOT AGREE TO THESE TERMS OR IF YOU DO NOT HAVE THE AUTHORITY DESCRIBED BELOW, DO NOT DOWNLOAD THIS SPICE MODEL, DO NOT USE THIS SPICE MODEL IN ANY WAY, AND PROMPTLY DELETE OR DESTROY ANY COPIES OF THIS SPICE MODEL IN YOUR POSSESSION
+*
+* If You are entering into this Agreement on behalf of a company or other organization, You represent that You have the authority to bind it to this Agreement and commit funds on its behalf, and the terms "You" and "Your" will refer to that company or organization.
+*
+* Analog Devices SPICE Model Library
+*
+* Copyright 1995-2012 by Analog Devices, Inc.
+*
+* The information in this SPICE Model is protected under United States copyright laws. ADI hereby grants You a nonexclusive, nontransferable license to use this SPICE Model as long as You abide by the terms of this Agreement.
+*
+* You may not sell, loan, rent, lease, or license the SPICE Model, in whole, in part, or in modified form, to anyone outside Your company. You may modify this SPICE Model to suit Your specific applications, and You may make copies of this SPICE Model for use within Your company.
+*
+* You may include copies of Analog Devices' SPICE models with any software you sell or distribute. However, you may not make changes to the redistributed copies of Analog Devices SPICE models other than to:
+*
+*     1. Include comments.
+*     2. Change nomenclature so that it will run on Your company's software. No changes may be made that affect the performance or function of the model.
+*
+* Analog Devices includes SPICE models in its library that have been developed by third parties. These models may not be redistributed.
+*
+* This SPICE Model is provided AS IS, WHERE IS, AND WITH NO WARRANTY OF ANY KIND EITHER EXPRESSED OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+*
+* ADI'S LIABILITY FOR DAMAGES TO YOU FOR ANY CAUSE WHATSOEVER, REGARDLESS OF THE FORM OF ANY CLAIM OR ACTION, SHALL NOT EXCEED ONE HUNDRED US DOLLARS ($100.00 US). IN NO EVENT SHALL ADI BE LIABLE FOR ANY LOSS OF DATA, PROFITS OR USE OF THE SPICE MODEL, OR FOR ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL OR OTHER INDIRECT DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE SPICE MODEL.
+*
+* This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Massachusetts, without regard to its choice of law provisions. The parties agree that the United Nations Convention on Contracts for the International Sale of Goods is hereby excluded in its entirety from this Agreement. The sole jurisdiction and venue for all actions related to the subject matter hereof shall be the state and federal courts located in Suffolk County, Massachusetts.
+*
+********************************************************************************
+* http://www.analog.com/media/en/designtools/photodiode/models/BPV10NF.cir
+********************************************************************************
+*
+* BPV10NF SPICE Macro-model
+* Description: Photodiode
+* Generic Desc: Silicon, PIN type
+* Developed by: P Rako
+* Revision History:
+* 1.0 (8/2012) - PR - initial release
+* 1.1 (8/2012) - PR - correct data and part number
+* 1.2 (9/2012) - PR - put new line before +
+* Copyright 2012 by Analog Devices, Inc.
+*
+* Refer to http://www.analog.com/Analog_Root/static/techSupport/designTools/spiceModels/license/spice_general.html
+* for License Statement. Use of this model indicates your acceptance
+* of the terms and provisions in the License Statement.
+*
+*
+* BEGIN Notes:
+*
+* Not Modeled:
+* Temperature effects
+* Noise
+*
+* Parameters modeled include:
+* Junction capacitance over reverse bias
+* Rise/fall time
+* Accepts external parameter for sensitivity (Sensy)
+* Accepts external parameter for light spectrum (Spec)
+* END Notes
+*
+* Node Assignments
+*                         anode
+*                         |   cathode
+*                         |   |   light input as a voltage
+*                         |   |   |
+*                         |   |   |
+*                         |   |   |
+*                         |   |   |
+* ----
+
+.SUBCKT BPV10NF           A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 1.785k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=10p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPV22NF           A   C   P  PARAMS: Spec=1.0 Sensy=0.6
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPV23F            A   C   P  PARAMS: Spec=1.0 Sensy=0.6
+Rdummy P 0 1G
+Rswt P LP 50k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=48p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPV23NF           A   C   P  PARAMS: Spec=1.0 Sensy=0.6
+Rdummy P 0 1G
+Rswt P LP 50k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=48p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPW34             A   C   P  PARAMS: Spec=1.0 Sensy=0.62
+Rdummy P 0 1G
+Rswt P LP 14.3k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=72p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPW34FA           A   C   P  PARAMS: Spec=1.0 Sensy=0.65
+Rdummy P 0 1G
+Rswt P LP 14.3k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=16 IBV=0.1n CJO=72p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPW34FAS          A   C   P  PARAMS: Spec=1.0 Sensy=0.65
+Rdummy P 0 1G
+Rswt P LP 14.3k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=16 IBV=0.1n CJO=72p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT BPW34FASR         A   C   P  PARAMS: Spec=1.0 Sensy=0.65
+Rdummy P 0 1G
+Rswt P LP 14.3k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=16 IBV=0.1n CJO=72p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT HSDL_5400         A   C   P  PARAMS: Spec=1.0 Sensy=0.5
+Rdummy P 0 1G
+Rswt P LP 5.37k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=40 IBV=0.1n CJO=5p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT HSDL_5420         A   C   P  PARAMS: Spec=1.0 Sensy=0.5
+Rdummy P 0 1G
+Rswt P LP 5.37k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=40 IBV=0.1n CJO=5p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT LTR_516AD         A   C   P  PARAMS: Spec=1.0 Sensy=0.5
+Rdummy P 0 1G
+Rswt P LP 35.7k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=30n RS=0.1 N=1.986196 BV=30 IBV=0.1n CJO=25p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT OP906             A   C   P  PARAMS: Spec=1.0 Sensy=0.5
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=4p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT OP950             A   C   P  PARAMS: Spec=1.0 Sensy=0.5
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=4p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT OP999             A   C   P  PARAMS: Spec=1.0 Sensy=0.5
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=4p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PD15_22B_TR8    A   C   P PARAMS: Spec=1.0 Sensy=0.34
+Rdummy P 0 1G
+Rswt P LP 7.142k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=10n RS=0.1 N=1.986196 BV=32 IBV=0.1n CJO=6p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PD15_22C_TR8    A   C   P PARAMS: Spec=1.0 Sensy=0.34
+Rdummy P 0 1G
+Rswt P LP 7.142k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=10n RS=0.1 N=1.986196 BV=32 IBV=0.1n CJO=6p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PD70_01B_TR7    A   C   P PARAMS: Spec=1.0 Sensy=0.34
+Rdummy P 0 1G
+Rswt P LP 35.7k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5n RS=0.1 N=1.986196 BV=32 IBV=0.1n CJO=25p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PD93_21C_TR8   A   C   P PARAMS: Spec=1.0 Sensy=0.34
+Rdummy P 0 1G
+Rswt P LP 4.285k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=10n RS=0.1 N=1.986196 BV=32 IBV=0.1n CJO=5p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PDB_C134   A   C   P  PARAMS: Spec=1.0 Sensy=0.54
+Rdummy P 0 1G
+Rswt P LP 7.142k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=6p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PDB_C134F   A   C   P  PARAMS: Spec=1.0 Sensy=0.58
+Rdummy P 0 1G
+Rswt P LP 7.142k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=6p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PDB_C139    A   C   P  PARAMS: Spec=1.0 Sensy=0.53
+Rdummy P 0 1G
+Rswt P LP 35.714k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=18p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PDB_C142    A   C   P  PARAMS: Spec=1.0 Sensy=0.53
+Rdummy P 0 1G
+Rswt P LP 35.714k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5n RS=0.1 N=1.986196 BV=15 IBV=0.1n CJO=18p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PDB_C152SM    A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 35.714k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=10n RS=0.1 N=1.986196 BV=15 IBV=0.1n CJO=2.5p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT PDB_C156   A   C   P  PARAMS: Spec=1.0 Sensy=0.54
+Rdummy P 0 1G
+Rswt P LP 10.714k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=30 IBV=0.1n CJO=10p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_1010BQ      A   C   P  PARAMS: Spec=1.0 Sensy=0.36
+Rdummy P 0 1G
+Rswt P LP 5M
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=0.05n RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=3000p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_1010BR      A   C   P  PARAMS: Spec=1.0 Sensy=0.43
+Rdummy P 0 1G
+Rswt P LP 5M
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=0.05n RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=3000p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_16BQ      A   C   P  PARAMS: Spec=1.0 Sensy=0.36
+Rdummy P 0 1G
+Rswt P LP 357k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5p RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=170p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_16BR      A   C   P  PARAMS: Spec=1.0 Sensy=0.43
+Rdummy P 0 1G
+Rswt P LP 357k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5p RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=170p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_33BQ        A   C   P  PARAMS: Spec=1.0 Sensy=0.36
+Rdummy P 0 1G
+Rswt P LP 357k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5p RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=160p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_33BR        A   C   P  PARAMS: Spec=1.0 Sensy=0.43
+Rdummy P 0 1G
+Rswt P LP 357k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=5p RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=160p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT S1227_66BQ        A   C   P  PARAMS: Spec=1.0 Sensy=0.36
+Rdummy P 0 1G
+Rswt P LP 1.428M
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=0.02n RS=0.1 N=1.986196 BV=5 IBV=0.1n CJO=950p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_203_FA        A   C   P  PARAMS: Spec=1.0 Sensy=0.59
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=11p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_205_F         A   C   P  PARAMS: Spec=1.0 Sensy=0.59
+Rdummy P 0 1G
+Rswt P LP 14.28k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=20 IBV=0.1n CJO=72p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_206_K         A   C   P  PARAMS: Spec=1.0 Sensy=0.62
+Rdummy P 0 1G
+Rswt P LP 14.3k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=32 IBV=0.1n CJO=72p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_213           A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=5p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_229_FA        A   C   P  PARAMS: Spec=1.0 Sensy=0.6
+Rdummy P 0 1G
+Rswt P LP 7.14k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=50p RS=0.1 N=1.986196 BV=20 IBV=0.1n CJO=13p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_2400FA        A   C   P  PARAMS: Spec=1.0 Sensy=0.62
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=20 IBV=0.1n CJO=5p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_2500          A   C   P  PARAMS: Spec=1.0 Sensy=0.7
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=0.1n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=11p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT SFH_2505_FA_Z     A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 3.57k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=0.1n RS=0.1 N=1.986196 BV=50 IBV=0.1n CJO=11p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD1000          A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 2.857k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=1.8p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD1020          A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 2.857k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=1.8p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD1030          A   C   P  PARAMS: Spec=1.0 Sensy=0.55
+Rdummy P 0 1G
+Rswt P LP 2.857k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=1n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=1.8p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD5010X01       A   C   P  PARAMS: Spec=1.0 Sensy=0.73
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD5020X01       A   C   P  PARAMS: Spec=1.0 Sensy=0.79
+Rdummy P 0 1G
+Rswt P LP 50k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=48p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD5110X01       A   C   P  PARAMS: Spec=1.0 Sensy=0.73
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD5510FX01      A   C   P  PARAMS: Spec=1.0 Sensy=0.346
+Rdummy P 0 1G
+Rswt P LP 1.428M
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=16 IBV=0.1n CJO=1600p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT TEMD6010FX01      A   C   P  PARAMS: Spec=1.0 Sensy=0.346
+Rdummy P 0 1G
+Rswt P LP 57.14k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=0.1n RS=0.1 N=1.986196 BV=16 IBV=0.1n CJO=60p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT VBP104FAS         A   C   P  PARAMS: Spec=1.0 Sensy=0.79
+Rdummy P 0 1G
+Rswt P LP 50k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=48p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT VBP104FASR        A   C   P  PARAMS: Spec=1.0 Sensy=0.79
+Rdummy P 0 1G
+Rswt P LP 50k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=48p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT VBPW34FAS        A   C   P  PARAMS: Spec=1.0 Sensy=0.73
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT VBPW34FASR       A   C   P  PARAMS: Spec=1.0 Sensy=0.73
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT VBPW34S           A   C   P  PARAMS: Spec=1.0 Sensy=0.79
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends
+.SUBCKT VBPW34SR          A   C   P  PARAMS: Spec=1.0 Sensy=0.79
+Rdummy P 0 1G
+Rswt P LP 71.43k
+Cswt LP 0 1p
+DPD A C PhotoDet
+GPD C A TABLE {V(LP)* Spec * Sensy} (0,0) (1,1)
+.MODEL PhotoDet D IS=2n RS=0.1 N=1.986196 BV=60 IBV=0.1n CJO=70p VJ=0.455536 M=0.418717 TT=500n ISR=6p NR=100
+.ends

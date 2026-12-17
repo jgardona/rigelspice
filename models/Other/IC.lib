@@ -1,0 +1,50 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/IC.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1994-1997
+* All Rights Reserved
+**********
+*SRC=LM555;LM555;Timers;National;Behavioral <2kHz
+*SYM=LM555
+*
+* This version of the LM555 will operate into the low khz (2kHz)
+* region in the astable mode.
+*
+* ----
+
+.SUBCKT SR   1   2     3 4    5
+X1 2 4 3 5 NOR
+X2 3 1 4 5 NOR
+.ENDS
+.SUBCKT NOR  1   2   3   5
+M1 6 2 5 5 PCHANR L=12.5U W=50U
+M2 3 1 6 6 PCHANR L=12.5U W=50U
+M3 3 1 0 0 NCHANR L=12.5U W=12.5U
+M4 3 2 0 0 NCHANR L=12.5U W=12.5U
+.MODEL PCHANR PMOS (LEVEL=1 VTO=-.6 KP=361.2M GAMMA=.6868 PHI=.75 LAMBDA=2.08M RD=8M RS=8M IS=150F PB=.8 MJ=.46 CBD=45.9P CBS=83P CGSO=57N CGDO=37.5N CGBO=100N)
+.MODEL NCHANR NMOS (LEVEL=1 VTO=.5 KP=361.2M GAMMA=.791 PHI=.55 LAMBDA=2.08M RD=8M RS=8M IS=150F PB=.8 MJ=.46 CBD=45.9P CBS=83P CGSO=57N CGDO=37.5N CGBO=100N)
+.ENDS
+.SUBCKT COMP 1   2   3   7
+R1CMP 1 2 1000G
+RGND 2 0 100G
+E1CMP 4 0 1 2 1000
+R3CMP 4 3 100MEG
+R4CMP 3 0 100MEG
+E1CLMP 5 0 POLY(1) 7 0 .8 1
+D1CLMP 0 6 DIODE
+V2CLMP 6 3 DC -.8
+D2CLMP 3 5 DIODE
+.MODEL DIODE D
+.ENDS
+.SUBCKT ICL 6  1   4   3
+M2 1 6 3 3 NMOS L=1U W=1U
+M3 1 6 4 4 PMOS L=1U W=1U
+.MODEL NMOS NMOS (LEVEL=1 VTO=1.9 KP=13.2M GAMMA=.62 PHI=.75 LAMBDA=4.16M RD=1.4 RS=1.4 IS=5F PB=.8 MJ=.46 CBD=2.7P CBS=2.57P CGSO=3.9N CGDO=3.25N CGBO=5.35N)
+.MODEL PMOS PMOS (LEVEL=1 VTO=-2.1 KP=7.75M GAMMA=.62 PHI=.75 LAMBDA=4.16M RD=1.4 RS=1.4 IS=5F PB=.8 MJ=.46 CBD=2.7P CBS=2.57P CGSO=3.9N CGDO=3.25N CGBO=5.35N)
+.ENDS

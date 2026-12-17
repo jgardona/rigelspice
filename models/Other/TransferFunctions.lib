@@ -1,0 +1,15 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LTspiceControlLibrary/TransferFunctions.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+** Transfer Functions
+* ----
+
+.subckt Proportional Y U
+E1 Y 0 U 0 {K}
+.param K=1
+.ends Proportional

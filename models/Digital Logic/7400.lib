@@ -1,0 +1,455 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/Digital Logic/7400.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1997
+* All Rights Reserved
+**********
+*********************************************************
+*    STANDARD TTL DIGITAL LIBRARY BASED ON THE TEXAS    *
+*           INSTRUMENTS DATA BOOK (Volume 1)		    *
+*									  					*
+*DEVELOPPED FOR INTUSOFT BY JEAN-CLAUDE MBOLI			*
+*Phone:(33) 4 76 44 43 30	    Fax:(33) 4 76 44 43 52	*
+*e-mail:101736.631@compuserve.com				  		*
+*									  					*
+*				September 1996							*
+*				  					  					*
+*********************************************************
+**********************
+*SRC=7400;7400;TTL;74xx;2 input NAND gate
+*SYM=NAND2
+*7400 QUADRUPLE 2-INPUT POSITIVE-NAND GATES
+***
+* ----
+
+.subckt 7400 in1 in2 out
+anand [in1 in2] out ls_nand
+.model ls_nand d_nand(rise_delay=11n TOL=5% fall_delay=7n)
+.ends
+.subckt 7402 in1 in2 out
+anor [in1 in2] out ls_nor
+.model ls_nor d_nor(rise_delay=12n fall_delay=8n)
+.ends
+.subckt 7404 in out
+ainv in out ls_inv
+.model ls_inv d_inverter(rise_delay=12n fall_delay=8n)
+.ends
+.subckt 7405 in out
+ainv in outi ls_inv
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_inv d_inverter(rise_delay=40n fall_delay=8n)
+.ends
+.subckt 7406 in out
+ainv in outi ls_inv
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_inv d_inverter(rise_delay=10n fall_delay=15n)
+.ends
+.subckt 7407 in out
+abuf in outi ls_buf
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_buf d_buffer(rise_delay=6n fall_delay=20n)
+.ends
+.subckt 7408 in1 in2 out
+aand [in1 in2] out ls_and
+.model ls_and d_and(rise_delay=17.5n fall_delay=12n)
+.ends
+.subckt 7409 in1 in2 out
+aand [in1 in2] outi ls_and
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_and d_and(rise_delay=21n fall_delay=16n)
+.ends
+.subckt 7410 in1 in2 in3 out
+anand [in1 in2 in3] out ls_nand
+.model ls_nand d_nand(rise_delay=11n fall_delay=7n)
+.ends
+.subckt 7411 in1 in2 in3 out
+aand [in1 in2 in3] out ls_and
+.model ls_and d_and(rise_delay=8n fall_delay=10n)
+.ends
+.subckt 7412 in1 in2 in3 out
+anand [in1 in2 in3] outi ls_nand
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_nand d_nand(rise_delay=35n fall_delay=8n)
+.ends
+.subckt 7413 in1 in2 in3 in4 out
+anand [a b c d] out ls_nand
+aadc  [in1 in2 in3 in4] [a b c d] ls_adc
+.model ls_nand d_nand(rise_delay=18n fall_delay=15n)
+.model ls_adc adc_bridge(in_low=1.7 in_high=0.9)
+.ends
+.subckt 7414 in out
+ainv a out ls_inv
+aadc  [in] [a] ls_adc
+.model ls_inv d_inverter(rise_delay=15n fall_delay=15n)
+.model ls_adc adc_bridge(in_low=1.7 in_high=0.9)
+.ends
+.subckt 7416 in out
+ainv in outi ls_inv
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=5p fall_delay=5p)
+.model ls_inv d_inverter(rise_delay=10n fall_delay=15n)
+.ends
+.subckt 7417 in out
+abuf in outi ls_buf
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_buf d_buffer(rise_delay=6n fall_delay=20n)
+.ends
+.subckt 7420 in1 in2 in3 in4 out
+anand [in1 in2 in3 in4] out ls_nand
+.model ls_nand d_nand(rise_delay=12n fall_delay=8n)
+.ends
+.subckt 7422 in1 in2 in3 in4 out
+anand [in1 in2 in3 in4] outi ls_nand
+aopenc outi out ls_openc
+.model ls_openc d_open_c(open_delay=1p fall_delay=1p)
+.model ls_nand d_nand(rise_delay=35n fall_delay=8n)
+.ends
+.subckt 7425 in1 in2 in3 in4 strobe out
+anor [in1 in2 in3 in4] outi ls_nor
+anand [outi strobe] out ls_nand
+.model ls_nor d_nor(rise_delay=10n fall_delay=10n)
+.model ls_nand d_nand
+.ends
+.subckt 7428 in1 in2 out
+anor [in1 in2] outi ls_nor
+abuf outi out ls_buf
+.model ls_nor d_nor
+.model ls_buf d_buffer(rise_delay=6n fall_delay=8n)
+.ends
+.subckt 7430 in1 in2 in3 in4 in5 in6 in7 in8 out
+anand [in1 in2 in3 in4 in5 in6 in7 in8] out ls_nand
+.model ls_nand d_nand(rise_delay=13n fall_delay=8n)
+.ends
+.subckt 7432 in1 in2 out
+aor [in1 in2] out ls_or
+.model ls_or d_or(rise_delay=10n fall_delay=14n)
+.ends
+.subckt 7437 in1 in2 out
+anor [in1 in2] outi ls_nand
+abuf outi out ls_buf
+.model ls_nand d_nand
+.model ls_buf d_buffer(rise_delay=13n fall_delay=8n)
+.ends
+.subckt 7438 in1 in2 out
+anand [in1 in2] outi ls_nand
+abuf outi outj ls_buf
+aopenc outj out ls_openc
+.model ls_openc d_open_c
+.model ls_nand d_nand
+.model ls_buf d_buffer(rise_delay=14n fall_delay=11n)
+.ends
+.subckt 7439 in1 in2 out
+anand [in1 in2] outi ls_nand
+abuf outi outj ls_buf
+aopenc outj out ls_openc
+.model ls_openc d_open_c
+.model ls_nand d_nand
+.model ls_buf d_buffer(rise_delay=18n fall_delay=22n)
+.ends
+.subckt 7440 in1 in2 in3 in4 out
+anand [in1 in2 in3 in4] outi ls_nand
+abuf outi out ls_buf
+.model ls_nand d_nand
+.model ls_buf d_buffer(rise_delay=13n fall_delay=8n)
+.ends
+.subckt 7443A a b c d y0 y1 y2 y3 y4 y5 y6 y7 y8 y9
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 c cb inv
+ainv4 d db inv
+anand0 [db cb b a] y0 ls_nand
+anand1 [db c bb ab] y1 ls_nand
+anand2 [db c bb a] y2 ls_nand
+anand3 [db c b ab] y3 ls_nand
+anand4 [db c b a] y4 ls_nand
+anand5 [d cb bb ab] y5 ls_nand
+anand6 [d cb bb a] y6 ls_nand
+anand7 [d cb b ab] y7 ls_nand
+anand8 [d cb b a] y8 ls_nand
+anand9 [d c bb ab] y9 ls_nand
+.model inv d_inverter
+.model ls_nand d_nand(rise_delay=15n fall_delay=20n)
+.ends
+.subckt 7444A a b c d y0 y1 y2 y3 y4 y5 y6 y7 y8 y9
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 c cb inv
+ainv4 d db inv
+anand0 [db cb b ab] y0 ls_nand
+anand1 [db c b ab] y1 ls_nand
+anand2 [db c b a] y2 ls_nand
+anand3 [db c bb a] y3 ls_nand
+anand4 [db c bb ab] y4 ls_nand
+anand5 [d c bb ab] y5 ls_nand
+anand6 [d c bb a] y6 ls_nand
+anand7 [d c b a] y7 ls_nand
+anand8 [d c b ab] y8 ls_nand
+anand9 [d cb b ab] y9 ls_nand
+.model inv d_inverter
+.model ls_nand d_nand(rise_delay=15n fall_delay=20n)
+.ends
+.subckt 7445 a b c d y0 y1 y2 y3 y4 y5 y6 y7 y8 y9
+ainv1 a ab inv
+ainv2 b bb inv
+ainv3 c cb inv
+ainv4 d db inv
+anand0 [db cb bb ab] s0 ls_nand
+anand1 [db cb bb a] s1 ls_nand
+anand2 [db cb b ab] s2 ls_nand
+anand3 [db cb b a] s3 ls_nand
+anand4 [db c bb ab] s4 ls_nand
+anand5 [db c bb a] s5 ls_nand
+anand6 [db c b ab] s6 ls_nand
+anand7 [db c b a] s7 ls_nand
+anand8 [d cb bb ab] s8 ls_nand
+anand9 [d cb bb a] s9 ls_nand
+aoc0 s0 y0 openc
+aoc1 s1 y1 openc
+aoc2 s2 y2 openc
+aoc3 s3 y3 openc
+aoc4 s4 y4 openc
+aoc5 s5 y5 openc
+aoc6 s6 y6 openc
+aoc7 s7 y7 openc
+aoc8 s8 y8 openc
+aoc9 s9 y9 openc
+.model openc d_open_c
+.model inv d_inverter
+.model ls_nand d_nand(rise_delay=25n fall_delay=25n)
+.ends
+.subckt 7453 a b c d e f g h x xb y
+ainv xb xbc inv
+aand1 [a b] x1 ls_and
+aand2 [c d] x2 ls_and
+aand3 [e f] x3 ls_and
+aand4 [g h] x4 ls_and
+aand5 [x xbc] x5 ls_and
+anor [x1 x2 x3 x4 x5] y ls_nor
+.model inv d_inverter
+.model ls_and d_and
+.model ls_nor d_nor(rise_delay=13n fall_delay=8n)
+.ends
+.subckt 7460 a b c d x xbar
+aand [a b c d] x ls_and
+ainv x xbar ls_inv
+.model ls_and d_and(rise_delay=10n fall_delay=10n)
+.model ls_inv d_inverter(rise_delay=1n fall_delay=1n)
+.ends
+.subckt 7470 clk prebar clrbar j1 j2 jbar k1 k2 kbar q qbar
+ainv1 jbar j3 inv
+ainv2 kbar k3 inv
+ainv3 clrbar clr inv
+ainv4 prebar pre inv
+aand1 [j1 j2 j3] j and
+aand2 [k1 k2 k3] k and
+ajkff j k clk pre clr q qbar ls_jkff
+.model and d_and
+.model inv d_inverter
+.model ls_jkff d_jkff(clk_delay=28n set_delay=23n reset_delay=4n rise_delay=9n)
+.ends
+.subckt 7472 prebar clrbar clk j1 j2 j3 k1 k2 k3 q qbar
+ainv1 clrbar clr inv
+ainv2 prebar pre inv
+aand1 [j1 j2 j3] j and
+aand2 [k1 k2 k3] k and
+ajkff j k clk pre clr q qbar ls_jkff
+.model and d_and
+.model inv d_inverter
+.model ls_jkff d_jkff(clk_delay=10n set_delay=20n reset_delay=20n rise_delay=6n fall_delay=6n)
+.ends
+.subckt 7473 clk clrbar j k q qbar
+aone pre ls_pldwn
+ainv clrbar clr ls_inv
+ajk j k clk pre clr q qbar ls_jkff
+.model ls_pldwn d_pulldown
+.model ls_jkff d_jkff(clk_delay=1p rise_delay=10n fall_delay=19n)
+.model ls_inv d_inverter
+.ends
+.subckt 7474 clrbar d clk prebar q qbar
+adff d clk prebar clrbar q qbar ls_dff
+.model ls_dff d_dff(clk_delay=1p rise_delay=14n fall_delay=20n ic=1)
+.ends
+.subckt 7476 clk prebar clrbar j k q qbar
+ainv1 prebar pre ls_inv
+ainv2 clrbar clr ls_inv
+ainv3 clk clkbar ls_inv
+ajk j k clkbar pre clr q qbar ls_jkff
+.model ls_jkff d_jkff(clk_delay=1p rise_delay=16n fall_delay=25n)
+.model ls_inv d_inverter
+.ends
+.subckt 7477 1d 2d c 1q 2q
+adl1  1d c sr sr 1q 1qbar ls_dlatch
+adl2  2d c sr sr 2q 2qbar ls_dlatch
+azero1 sr pldwn
+.model ls_dlatch d_dlatch(data_delay=14n enable_delay=7n rise_delay=2n)
+.model pldwn d_pulldown
+.ends
+.subckt 7482 c0 a1 a2 b1 b2 sum1 sum2 c2
+abuf1 a1 ia1 ls_buf1
+abuf2 a2 ia2 ls_buf1
+abuf3 b1 ib1 ls_buf1
+abuf4 b2 ib2 ls_buf1
+abuf5 c0 ic0 ls_buf2
+x1 ia1 ib1 ic0 sum1 c1 add1
+x2 ia2 ib2 c1 sum2 c2 add1
+.subckt add1 a b ci s co
+axor1 [a b] x1 xor
+axor2 [x1 ci] s xor
+aand1 [a b] x2 and
+aand2 [ci x1] x3 and
+aor [x2 x3] co or
+.model xor d_xor
+.model and d_and
+.model or d_or
+.ends add1
+.model ls_buf1 d_buffer(rise_delay=20n fall_delay=20n)
+.model ls_buf2 d_buffer(rise_delay=20n fall_delay=20n)
+.ends
+.subckt 7486 in1 in2 out
+axor [in1 in2] out ls_xor
+.model ls_xor d_xor(rise_delay=16n fall_delay=12n)
+.ends
+.subckt 74125 a gbar y
+atri a g y ls_tri
+ainv gbar g ls_inv
+.model ls_tri d_tristate(delay=3n)
+.model ls_inv d_inverter(rise_delay=8n fall_delay=12n)
+.ends
+.subckt 74126 a g y
+atri a gi y ls_tri
+abuf g gi ls_buf
+.model ls_tri d_tristate(delay=3n)
+.model ls_buf d_buffer(rise_delay=8n fall_delay=12n)
+.ends
+.subckt 74128 a b y
+anor [a b] y ls_nor
+.model ls_nor d_xor(rise_delay=6n fall_delay=8n)
+.ends
+.subckt 74132 in1 in2 y
+anand [a b] y ls_nand
+aadc  [in1 in2] [a b] ls_adc
+.model ls_adc adc_bridge(in_low=1.7 in_high=0.9)
+.model ls_nand d_nand(rise_delay=15n fall_delay=15n)
+.ends
+.subckt 74279 1rb 1s1b 1s2b 2rb 2sb 1q 2q
+anand1a [1rb 1q] 1qb ls_nand
+anand1b [1s1b 1s2b 1qb] 1q ls_nand
+anand2a [2rb 2q] 2qb ls_nand
+anand2b [2sb 2qb] 2q ls_nand
+.model ls_nand d_nand(rise_delay=12n fall_delay=15n)
+.ends
+.SUBCKT SN7406 11 9 8 27
+Q2 3 1 5 QC
+R1 2 8 6K
+D1 4 3 DA
+R2 4 8 1.4K
+R3 4 10 2K
+R4 5 6 100
+Q3 10 6 27 QC
+R5 6 27 1K
+Q4 7 10 27 QC
+Q5 9 7 27 QC
+R6 7 8 1.6K
+D2 27 11 DA
+Q1 1 2 11 QC
+.MODEL QC NPN (IS=5.07F NF=1 BF=100 VAF=161 IKF=30M ISE=3.9P NE=2 BR=4 NR=1 VAR=16 IKR=45M RE=1.03 RB=4.12 RC=.412 XTB=1.5 CJE=5.4P VJE=1.1 MJE=.5 CJC=4.02P VJC=.3 MJC=.3 TF=129P TR=259P)
+.MODEL DA D RS=40 IS=1.0E-14 CJO=1PF
+.ENDS
+.SUBCKT SN7405 6 8 9 5
+R1 9 1 4K
+R2 9 2 1.6K
+Q2 2 3 4 QC
+R3 4 5 1K
+Q3 8 4 5 QC
+D1 5 6 DA
+Q1 3 1 6 QC
+.MODEL QC (NPN BF=20 BR=1 RB=70 RC=40 IS=1.0E-14 VA=50 CJC=2P CJE=2P TF=429P TR=15.7N)
+.MODEL DA D (RS=40 IS=1.0E-14 CJO=1PF)
+.ENDS
+.SUBCKT SN7403 5 4 8 7 9
+Q2 2 1 5 QC
+R1 7 1 4K
+Q3 6 2 3 QC
+R3 3 9 1K
+Q4 8 3 9 QC 12.5
+D1 9 4 DA
+D2 9 5 DA
+R2 7 6 1.6K
+Q1 2 1 4 QC
+.MODEL QC NPN BF=20 BR=1 RB=70 RC=40 IS=1.0E-14 VA=50 CJE=4P
+.MODEL DA D RS=40 IS=1.0E-14 CJO=1PF
+.ENDS
+.SUBCKT SN7401 5 4 8 7 9
+Q2 2 1 5 QC
+R1 7 1 4K
+Q3 6 2 3 QC
+R3 3 9 1K
+Q4 8 3 9 QC 12.5
+D1 9 4 DA
+D2 9 5 DA
+R2 7 6 1.6K
+Q1 2 1 4 QC
+.MODEL QC NPN BF=20 BR=1 RB=70 RC=40 IS=1.0E-14 VA=50 CJE=4P
+.MODEL DA D RS=40 IS=1.0E-14 CJO=1PF
+.ENDS
+.SUBCKT SN7402 13 14 10 11 3
+Q2 6 1 14 QC
+R1 1 11 4K
+R2 11 5 4K
+D1 3 13 DA
+D2 3 14 DA
+Q3 8 7 2 QC
+Q4 8 6 2 QC
+R3 11 8 1.6K
+Q5 12 8 9 QC 5
+D3 9 10 DA
+R4 2 3 1.1K
+Q6 10 2 3 QC 5
+R5 11 12 133
+Q1 7 5 13 QC
+.MODEL QC NPN BF=20 BR=1 RB=70 RC=40 IS=1.0E-14 VA=50 CJE=10P
+.MODEL DA D RS=40 IS=1.0E-14 CJO=1PF
+.ENDS
+.SUBCKT SN7407 7 8 10 11
+R1 1 10 6K
+Q2 3 2 4 QC
+R2 3 10 3.4K
+R3 4 5 100
+R4 5 11 1K
+Q3 6 5 11 QC
+Q4 8 6 11 QC 2
+R5 10 6 1.6K
+D1 11 7 DA
+Q1 2 1 7 QC
+.MODEL QC NPN (IS=5.07F NF=1 BF=100 VAF=161 IKF=30M ISE=3.9P NE=2 BR=4 NR=1 VAR=16 IKR=45M RE=1.03 RB=4.12 RC=.412 XTB=1.5 CJE=5.4P VJE=1.1 MJE=.5 CJC=4.02P VJC=.3 MJC=.3 TF=129P TR=259P)
+.MODEL DA D RS=40 IS=1.0E-14 CJO=1PF
+.ENDS
+.SUBCKT SN7422 4 9 13 14 11 12 15
+Q2 2 1 9 QC
+Q3 2 1 13 QC
+Q4 2 1 14 QC
+Q5 6 2 3 QC
+R1 3 15 1K
+Q6 11 3 15 QC
+R2 12 1 4K
+R3 12 6 1.6K
+D1 15 4 DA
+D2 15 9 DA
+D3 15 13 DA
+D4 15 14 DA
+Q1 2 1 4 QC
+.MODEL QC (NPN BF=20 BR=1 RB=70 RC=30 IS=1.0E-14 VA=50 CJC=2P CJE=2P TF=429P TR=15.7N)
+.MODEL DA D RS=40 IS=1.0E-14 CJO=1PF
+.ENDS

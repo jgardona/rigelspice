@@ -1734,6 +1734,62 @@ fn file_component_scenes() {
     );
 }
 
+/// Feature 036: a library device with the LM555 of the bundled model library.
+#[test]
+fn kicad_model_scene() {
+    let model = repo_path("models/Timers/timers.lib");
+    let mut f = app_sized(900.0, common::settings());
+    let mut schematic = Schematic::new("kicad models");
+    let id = place_component(
+        &mut schematic,
+        ComponentKind::SpiceLibrary,
+        GridPoint::new(10, 10),
+        Orientation::default(),
+    );
+    show(&mut f, schematic);
+    let ctx = f.harness.ctx.clone();
+    // The circuit's folder is the repository, so the path reads `models/Timers/timers.lib`.
+    let root = repo_path("models");
+    let root = root.parent().expect("the repository");
+    f.app_mut().file_component_dialog =
+        FileComponentDialog::open(&f.app().doc.schematic, id, Some(root), &ctx);
+    settle(&mut f);
+    f.dialogs.model.lock().expect("lock").push_back(model);
+    click(&mut f, "Browse…");
+    let start = Instant::now();
+    while f
+        .app()
+        .file_component_dialog
+        .as_ref()
+        .is_some_and(|d| d.is_reading())
+    {
+        assert!(start.elapsed() < Duration::from_secs(30), "file not read");
+        std::thread::sleep(Duration::from_millis(5));
+        f.frames(1);
+    }
+    settle(&mut f);
+    f.harness
+        .get_by_role_and_label(Role::TextInput, "Search parts")
+        .focus();
+    settle(&mut f);
+    f.harness
+        .get_by_role_and_label(Role::TextInput, "Search parts")
+        .type_text("LM555");
+    settle(&mut f);
+    click(&mut f, "LM555");
+    let region = dialog(&f, egui::Id::unique("file_component_dialog"));
+    capture(
+        &mut f,
+        "kicad-device-lm555",
+        &[
+            "models/Timers/timers.lib",
+            "LM555",
+            "1, 2, 3, 4, 5, 6, 7, 8",
+        ],
+        region,
+    );
+}
+
 /// A regulator drawn with named pins, saved where the dialogs can find it.
 fn regulator_symbol(dir: &TempDir) -> PathBuf {
     use rigelspice_core::symbol::{Align, Item, Pin, Point, Symbol, format};

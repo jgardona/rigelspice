@@ -1,0 +1,232 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ECL1.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+*   H124,125,350-352 Translator I/O Modelelling Kit - Netlist  *
+*   Schematics                                                 *
+*                                                              *
+*     The purpose of this document is to provide the netlists  *
+* for the various schematics of the H124,125,350-352 Translator*
+* I/O Modelling Kit Application Note.  This information will   *
+* save design engineers who have no schematic capture tools    *
+* at their disposal the task of producing the SPICE netlists   *
+* for the schematics. To use these netlists it will require    *
+* a copy of the H124,125,350-352 I/o Spice Modelling Kit       *
+* application note.This note is needed to identify appropriate *
+* input and output models for a specific device as well as the *
+* appropriate package model and ESD structure.  In addition a  *
+* copy of this note will help visualize the netlists and ease  *
+* the building of the simulation circuits.                     *
+**************
+*                   Netlist Organization                       *
+*                                                              *
+*     The netlists are organized as a group of subcircuits so  *
+* that the user can simply build a simulation netlist by       *
+* calling the appropriate subcircuit models.  In this way any  *
+* problems associated with commonality in node numbering       *
+* or component naming due to the use of multiple copies of a   *
+* schematic will be eliminated.                                *
+*     There are a group of GLOBAL nodes for the schematics,    *
+* they are as follows:                                         *
+*                                                              *
+*                EVCC = Node (110)                             *
+*                VEE = Node (200)                              *
+*                VBB = Node (300)                              *
+*                VBB' = Node (310)                             *
+*                VBB''= Node (320)                             *
+*                VCS = Node (400)                              *
+*                TVCCI = Node (100)                            *
+*                TVCCO = Node (500)                            *
+*                EVCCO = Node (510)                            *
+*                GNDI = Node (710)                             *
+*                GNDO = Node (700)                             *
+*                                                              *
+* A detailed discussion on these nodes can be found in the     *
+* application note.                                            *
+**************
+*     All of the subcircuits are labeled as to what they rep-  *
+* represent (ie. H124 I/O gate) and are cross referenced       *
+* to the figure numbers in the application note.  In           *
+* addition all of the subcircuits list the node numbers for    *
+* the specified inputs and outputs for the cell.  This will    *
+* ease the task of interconnecting the simulation netlist.     *
+* The component labels used in the netlists are identical to   *
+* those on the schematics in the application note.  With the   *
+* simplicity of the models this should allow the user to trace *
+* the netlists back to the schematics.                         *
+*   The user may notice that there are four terminals on       *
+* the transistor models.  The fourth terminal represents the   *
+* the connection to the substrate and is always biased to the  *
+* most negative voltage in the schematic.                      *
+*                                                              *
+**********
+*                                                              *
+*                     Subcircuit Netlists                      *
+*                                                              *
+*                                                              *
+*                                                              *
+*               H124 I/O Gate  (Figure 1)                      *
+*                                                              *
+*IN =Node(901) OUT =Node(911) INB =Node(902) OUTB =Node(912)   *
+*                                                              *
+**********
+*SRC=H124IO;H124IO;ECL;MECL10KH;Translator I/O
+*SYM=H124IO
+* ----
+
+.SUBCKT FLS001 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=.445M TC2=2.78U
+REPI 4 5 15.3 RMOD
+REXT 5 2 13.7 RMOD
+DS1 1 3 GRS001
+D1 0 5 DSUBS001
+.ENDS
+.MODEL GRS001 D   (IS=4.27E-14 RS=52.8 N=1.044 TT=10PS CJO=54FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS001 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=87.7FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FLS002 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=.445M TC2=2.78U
+REPI 4 5 3.32 RMOD
+REXT 5 2 21.5 RMOD
+DS1 1 3 GRS002
+D1 0 5 DSUBS002
+.ENDS
+.MODEL GRS002 D   (IS=5.43E-13 RS=4.15 N=1.044 TT=10PS CJO=54FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS002 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=593FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FLS006 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=.445M TC2=2.78U
+REPI 4 5 13.1 RMOD
+REXT 5 2 67.6 RMOD
+DS1 1 3 GRS006
+D1 0 5 DSUBS006
+.ENDS
+.MODEL GRS006 D   (IS=6.39E-14 RS=35 N=1.044 TT=10PS CJO=81FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS006 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=149FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FSS002 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=.445M TC2=2.78U
+REPI 4 5 3.32 RMOD
+REXT 5 2 21.5 RMOD
+DS1 1 3 WSS002
+D1 0 5 DSBSS002
+.ENDS
+.MODEL WSS002 D  (IS=7.52E-13 RS=28.3 N=1.044 TT=10PS CJO=100.8FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=35)
+.MODEL DSBSS002 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=97.8FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.MODEL FSS002 D IS=7.56E-13
+.SUBCKT STS002 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=.445M TC2=2.78U
+REPI 4 5 2.83 RMOD
+REXT 5 2 17.4 RMOD
+DS1 1 3 GRTS002
+D1 0 5 DSBTS002
+.ENDS
+.MODEL GRTS002 D  (IS=6.84E-13 RS=3.3 N=1.044 TT=10PS CJO=865FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSBTS002 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=673FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FLD003 1 2
+RSEXT 3 2 43.3 RMOD
+.MODEL RMOD R TC1=.445M TC2=2.78U
+D2 1 3 DIOD003
+D1 0 3 DSUBD003
+.ENDS
+.MODEL DIOD003 D    (IS=5.82E-17 RS=2.92 N=1 TT=500PS CJO=202FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.MODEL DSUBD003 D   (IS=1E-16 RS=0 N=1 TT=500PS CJO=326FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FLS101 1 2
+REXT 3 2 125.3 RMOD
+.MODEL RMOD R TC1=4.45E-4 TC2=2.78E-6
+DS1 1 3 WS101
+D1 0 3 DSUBS101
+.ENDS
+.MODEL WS101 D    (IS=1.9E-13 RS=111 N=1.044 TT=10PS CJO=25.6FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS101 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=63.2FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FLS107 1 2
+REXT 3 2 22.6 RMOD
+.MODEL RMOD R TC1=4.45E-4 TC2=2.78E-6
+DS1 1 3 WS107
+D1 0 3 DSUBS107
+.ENDS
+.MODEL WS107 D    (IS=1.49E-12 RS=14 N=1.044 TT=10PS CJO=200FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS107 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=221FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FPS003 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=4.45E-4 TC2=2.78E-6
+REPI 4 5 15.3 RMOD
+REXT 5 2 22.9 RMOD
+DS1 1 3 GRS003
+D1 0 5 DSUBS003
+.ENDS
+.MODEL GRS003 D     (IS=4.27E-14 RS=53 N=1.044 TT=10PS CJO=54FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS003 D   (IS=1E-16 RS=0 N=1 TT=500PS CJO=127FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FPS001 1 2
+RX 3 4 2 RMOD
+.MODEL RMOD R TC1=4.45E-4 TC2=2.78E-6
+REPI 4 5 15.2 RMOD
+REXT 5 2 13.7 RMOD
+DS1 1 3 GRS001
+D1 0 5 DSUBS001
+.ENDS
+.SUBCKT QPS114 1 2
+D1 0 3 DSUBS114
+DS1 1 3 QPS114
+REXT 3 2 19 RMOD
+.MODEL RMOD R TC1=4.45E-4 TC2=2.78E-6
+.ENDS
+.MODEL DSUBS114 D   (IS=1E-16 RS=0 N=1 TT=500PS CJO=2.75PF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.MODEL QPS114 D     (IS=2.52E-12 RS=1.35 N=1.044 TT=10PS CJO=2.1PF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.SUBCKT FPS102 1 2
+D1 0 3 DSUBS102
+DS1 1 3 WS102
+REXT 3 2 39.1 RMOD
+.MODEL RMOD R TC1= .445M TC2= 2.78U
+.ENDS
+.MODEL WS102 D    (IS=4.64E-13 RS=46 N=1.044 TT=10PS CJO=62.2FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS102 D (IS=1E-16 RS=0 N=1 TT=500PS CJO=85FF VJ=.51 M=.24 EG=1.115 XTI=3 FC=.5 BV=35)
+.SUBCKT FPD003 1 2
+D2 1 3 DIOD003
+D1 0 3 DSUBS003
+RSEXT 3 2 33.6 RMOD
+.MODEL RMOD R TC1= .445M TC2= 2.78U
+.ENDS
+.MODEL DSUB101 D  (CJO=104FF VJ=.51 M=.24)
+.MODEL W101 D     (IS=2.15E-13 RS=123.4 N=1.044 TT=10PS CJO=28.8FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB103 D  (CJO=309.7FF VJ=.51 M=.24)
+.MODEL W103 D     (IS=5.39E-13 RS=49.2 N=1.044 TT=10PS CJO=72.2FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB111 D  (CJO=122FF VJ=.51 M=.24)
+.MODEL W111 D     (IS=4.8E-13 RS=68.2 N=1.044 TT=10PS CJO=64.3FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB113 D  (CJO=182FF VJ=.51 M=.24)
+.MODEL W113 D     (IS=7.41E-13 RS=43 N=1.044 TT=10PS CJO=99FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBN01 D  (CJO=1.785PF VJ=.51 M=.24)
+.MODEL FPN01 D    (IS=8.63E-14 RS=39.4 N=1.044 TT=10PS CJO=72.3FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB001 D  (CJO=105FF VJ=.51 M=.24)
+.MODEL GR001 D    (IS=3.8E-14 RS=88 N=1.044 TT=10PS CJO=48FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBT01 D  (CJO=155FF VJ=.51 M=.24)
+.MODEL DSUBT02 D  (CJO=97.8FF VJ=.51 M=.24)
+.MODEL DSUB106 D  (CJO=149.4FF VJ=.51 M=.24)
+.MODEL W106 D     (IS=3.91E-13 RS=98.9 N=1.044 TT=10PS CJO=52.4FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB108 D (CJO=163FF VJ=.51 M=.24)
+.MODEL W108 D        (IS=5.1E-13 RS=58.8 N=1.044 TT=10PS CJO=68.3FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB1N05 D   (CJO=203FF VJ=.51 M=.24)
+.MODEL DSUB2N05 D   (CJO=388FF VJ=.51 M=.24)
+.MODEL WN05 D       (IS=1.0578E-12 RS=37.6 N=1.044 TT=10PS CJO=141.75FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB022 D    (CJO=214FF VJ=.51 M=.24)
+.MODEL GR022 D      (IS=8.87E-14 RS=52 N=1.044 TT=10PS CJO=112FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB002 D    (CJO=1.53PF VJ=.51 M=.24)
+.MODEL GR002 D      (IS=1.04E-13 RS=7.2 N=1.044 TT=10PS CJO=131FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUBS01 D    (CJO=164FF VJ=.51 M=.24)
+.MODEL FPS01 D      (IS=1.80E-13 RS=0 N=1.044 TT=10PS CJO=151FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB025X D   (CJO=284FF VJ=.51 M=.24)
+.MODEL FP025X D     (IS=1.08E-13 RS=48.3 N=1.044 TT=10PS CJO=90FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB025 D    (CJO=284FF VJ=.51 M=.24)
+.MODEL FP025 D      (IS=1.4E-13 RS=52 N=1.044 TT=10PS CJO=117FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB139 D    (CJO=2.12PF VJ=.51 M=.24)
+.MODEL GR139 D      (IS=7E-14 RS=10 N=1.044 TT=10PS CJO=88FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL DSUB009E D   (CJO=106FF VJ=.51 M=.24)
+.MODEL GR009E D     (IS=5.4E-13 RS=9.57 N=1.044 TT=10PS CJO=683FF VJ=.4 M=.33 EG=.69 XTI=3 FC=.5 BV=30)
+.MODEL RES_DIODE D (IS=1E-16 TT=1NS VJ=.759V M=.333 CJO=50FF )

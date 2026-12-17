@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/other_models/ir_lib/irhna57z60.spi
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT irhna57z60 1 2 3
+M1 9 7 8 8 MM L=100u W=100u
+.MODEL MM NMOS LEVEL=1 IS=1e-32 VTO=4 LAMBDA=0.00570625 KP=173.006 CGSO=8.93725e-05 CGDO=1e-11
+RS 8 3 0.0065066
+D1 3 1 MD
+.MODEL MD D IS=3.86305e-11 RS=0.00666007 N=1.09764 BV=30 IBV=0.001 EG=1 XTI=2.34768 TT=1.99998e-05 CJO=1.51561e-08 VJ=1.71766 M=0.460393 FC=0.1
+RDS 3 1 1e+06
+RD 9 1 0.000938477
+RG 2 7 6
+D2 4 5 MD1
+.MODEL MD1 D IS=1e-32 N=50 CJO=2.95837e-09 VJ=1.06143 M=0.9 FC=1e-08
+D3 0 5 MD2
+.MODEL MD2 D IS=1e-10 N=0.4 RS=3e-06
+RL 5 10 1
+FI2 7 9 VFI2 -1
+VFI2 4 0 0
+EV16 10 0 9 7 1
+CAP 11 10 4.57179e-09
+FI1 7 9 VFI1 -1
+VFI1 11 6 0
+RCAP 6 10 1
+D4 0 6 MD3
+.MODEL MD3 D IS=1e-10 N=0.4
+.ENDS irhna57z60

@@ -1,0 +1,26 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/FRAME.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*****
+*SYM=FRAME
+* ----
+
+.SUBCKT FRAME 1
+.ENDS
+.SUBCKT FRAME2 1
+.ENDS
+.SUBCKT FRAME3 1
+.ENDS
+.SUBCKT FRAME4 1
+.ENDS
+.SUBCKT FRAME5 1
+.ENDS
+.SUBCKT FRAME6 1
+.ENDS
+.SUBCKT FRAME7 1
+.ENDS

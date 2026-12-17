@@ -1,6 +1,6 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.6.11. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.6.12. The **Help** menu shows the version you have installed.
 
 **New in 0.6.10:** the [Symbol Editor](symbol-editor.md), in a tab beside the schematic, and
 symbols from `.rsym` files for [library devices](file-components.md#a-symbol-from-a-file).
@@ -33,6 +33,8 @@ measure.
 - [Components](components.md): every component and its parameters, including transformers, JFETs and transmission lines
 - [Model library](model-library.md): real parts for diodes, transistors and op-amps
 - [File components](file-components.md): manufacturers' models, netlist files and generic devices
+- [KiCad models](kicad-models.md): thousands of checked part models in the `models` folder, and a
+  555 timer example
 - [Paintings](paintings.md): lines, shapes, text and images that annotate a circuit, with
   transparency
 - [Text blocks](text-blocks.md): simulation commands, parameters and models

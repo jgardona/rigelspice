@@ -1,0 +1,49 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/m_ic.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ------------------------------------------------------------ *
+*
+* MOTOROLA Semiconductor Product Sector
+* Semiconductor Component Group
+* MC33363 model developed by Christophe BASSO, Toulouse (FRANCE)
+* email: R38010@email.sps.mot.com
+* MICROSIM's PSpice compatible
+* Requires PSpice 6.2a or higher
+*
+* Last modified: 3/13/99
+*
+* ------------------------------------------------------------ *
+***********
+* ----
+
+.SUBCKT COMPDEL_MC 1 2 3
+E1 4 0 VALUE = { IF( V(1) > V(2), 1V, 0 ) }
+RT 4 5 100
+CT 5 0 3.36NF
+E2 10 0 VALUE = { IF( V(5) > 500M, 5V, 0 ) }
+RD 10 3 100
+CD 3 0 100P
+.ENDS COMPDEL_MC
+.SUBCKT COMPDEL_MC 1 2 3
+E1 4 0 VALUE = { IF ( V(1)>V(2), 1V, 0 ) }
+RT 4 5 100
+CT 5 0 2.6nF
+E2 10 0 VALUE = { IF ( V(5)>500M, 5V, 0 ) }
+RD 10 3 100
+CD 3 0 10P
+.ENDS COMPDEL_MC
+.SUBCKT COMP2_MC 1 2 3
+E1 4 0 VALUE = { IF( (V(1) > V(2)), 5V, 0 ) }
+RD 4 3 100
+CD 3 0 10P
+.ENDS COMP2_MC
+.SUBCKT COMP_MC 1 2 3
+EB1 4 0 VALUE = { IF ( V(1)>V(2), 5V, 0 ) }
+RD 4 3 100
+CD 3 0 10P
+.ENDS COMP_MC

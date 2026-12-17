@@ -1,0 +1,129 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/elantec.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*This library of macromodels is being supplied to users as an  aid
+*to   circuit  designs.    While  it  reflects  reasonably   close
+*similarity  to the actual device in terms of performance,  it  is
+*not  suggested  as a replacement for  breadboarding.   Simulation
+*should be used as a forerunner or a supplement to traditional lab
+*testing.
+*
+*Users  should very carefully note the following factors regarding
+*these models:
+*
+*Model performance in general will reflect typical baseline  specs
+*for a given device, and certain aspects of performance may not be
+*modeled  fully  to  keep  the model as simple  as  possible  thus
+*minimizing  computer running time.  For example,  PSRR  and  CMRR
+*effects,  parametric variation with temperature,  operation under
+*output short circuit conditions,  and input noise sources are not
+*included in the models.
+*
+*While  reasonable  care has been taken in their  preparation,  we
+*cannot  be  responsible for correct application on  any  and  all
+*computer  systems.  Model  users are hereby notified  that  these
+*models  are  supplied  "as  is",   with  no  direct  or   implied
+*responsibility on the part of Elantec,  Inc.  for their operation
+*within  a  customer circuit or  system.   Further,  Elantec  Inc.
+*reserves the right to change these models without prior notice.
+*
+*In all cases, the current data sheet information for a given real
+*device  is  your final design guideline,  and is the only  actual
+*performance guarantee.   For further technical information, refer
+*to individual device data sheets.
+*
+*The  Elantec  Engineering staff is in the  process  of  improving
+*these  models,   and  we  welcome  your  comments  and  feedback.
+*Inquiries should be made to:
+*
+*                  Applications Engineering Manager
+*                  Elantec Semiconductor, Inc.
+*                  675 Trade Zone Boulevard
+*                  Milpitas, CA 95035
+*
+*Voice Telephone:  (888) ELANTEC (356-6832), Extension 311
+*
+*FAX: (408) 945-9305
+*
+*TELEX: 910-997-0649
+*
+*ELH0002 Model
+*
+* Connections     input
+*                   |   V1+
+*                   |    |   V2+
+*                   |    |    |   V1-
+*                   |    |    |    |   V2-
+*                   |    |    |    |    |  output
+*                   |    |    |    |    |    |
+* ----
+
+.subckt el6257_EL IINR IIN2 RFREQ IIN3 IIN4 OUTENR OUTEN2 OUTEN3 OUTEN4 VCC OSCEN ENABLE RAMP IOUT
+.MODEL MS1 VSWITCH VON=0    VOFF=10mV RON=100  ROFF=10MEG
+.MODEL MS2 VSWITCH VON=-0.8 VOFF=-2.4 RON=0.01 ROFF=10MEG
+.MODEL MS3 VSWITCH VON=+1.7 VOFF=+1.6 RON=100  ROFF=10MEG
+.MODEL MS4 VSWITCH VON=-1.6 VOFF=-1.7 RON=0.01 ROFF=10MEG
+C1 N2 0 100pF
+C10 N12 VCC 50pF
+C2  N13   0  7pF
+C3  N16   0  7pF
+C4  N11 VCC  8pF
+C5  N5    0 3.6nF
+C6  N9    0  7pF
+C7  N6    0 3.6nF
+C8  N8    0 3.6nF
+C9  N10   0 3.6nF
+FI21 VCC N4 VFI21 1
+FI22 0   N9 VFI22 95
+FI23 0  N20 VFI23 95
+FI24 0  N13 VFI24 94
+FI25 0  N16 VFI25 95
+HI26 N19 N18 VHI26 775
+L4 N11 IOUT 4n
+R1 N5 IIN4 200
+R10 VCC OSCEN 30K
+R11 N1 N8 1
+R12 N14 N10 1
+R13 N3 N2 6
+R14 VCC ENABLE 400K
+R15 VCC OUTENR 100K
+R16 VCC OUTEN4 30K
+R17 VCC OUTEN3 30K
+R18 VCC OUTEN2 30K
+R2 N8  IIN2 200
+R3 N6  IIN3 200
+R4 N10 IINR 200
+R5 N11 N12 6
+R6 N17 RFREQ 138
+R7 N19 RAMP 22.3
+R8 N15 N6 1
+R9 N7  N5 1
+SS46  0 N20   OUTENR 0 MS3
+SS47 N2 N20 0 OUTENR   MS4
+SS48 N2  N9 0 OUTEN2   MS4
+SS49 0   N9   OUTEN2 0 MS3
+SS50 0   N9 0 ENABLE   MS2
+SS51 0 N13  0 ENABLE   MS2
+SS52 N2 N13 0 OUTEN4   MS4
+SS53  0 N13   OUTEN4 0 MS3
+SS54  0 N16 0 ENABLE   MS2
+SS55 N2 N16 0 OUTEN3   MS4
+SS56  0 N16   OUTEN3 0 MS3
+SS57  0 N20 0 ENABLE   MS2
+SS58 N12 N4  N12 VCC   MS1
+SS59  0  N4  VCC N12   MS1
+VFI21 N3  0 0
+VFI22 N1  0 0
+VFI23 N14 0 0
+VFI24 N7  0 0
+VFI25 N15 0 0
+VHI26 N21 N17 0
+V21 N21 0 910mV
+V18 N18 0 54mV
+.ends
+.param rset=50e3

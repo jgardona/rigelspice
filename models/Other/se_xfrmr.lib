@@ -1,0 +1,22 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/se_xfrmr.sub
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT SE_OUTPUT_XFRMR 1 2 3 4 5 6 PARAMS: LPRIM=68 LLKG=.040 RPRIM=125 CPRIM=1.04NF ZPRIM=5000
+.PARAM QFCTR={LPRIM/LLKG}
+.PARAM LRATIO={4/ZPRIM}
+CS1 1 2    {CPRIM}
+RS1 1 2    300K
+LP1 1 12   {LPRIM}
+RP1 12 2   {RPRIM}
+LP2 4 3    {.34315*LPRIM*LRATIO}
+LP3 5 4    {.17157*LPRIM*LRATIO}
+LP4 6 5    {LPRIM*LRATIO}
+KALL LP1 LP2 LP3 LP4 {1-1/(2*QFCTR)}
+.ENDS SE_OUTPUT_XFRMR

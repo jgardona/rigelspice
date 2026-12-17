@@ -1,0 +1,13 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ABTMBN.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* ----
+
+.MODEL MHS4XNEN NMOS LEVEL=3 TOX=20E-9 UO=436.3 VTO=.64 NFS=1.09E12 NSUB=5.512E16 VMAX=150100 RSH=240 XJ=0.20E-6 LD=0.0 DELTA=0.0 THETA=2.45E-2 ETA=.125 KAPPA=20E-18 PB=.802 CJ=5.99E-4 MJ=.31 CJSW=1.03E-10 MJSW=0.2 CGDO=3.19E-10 CGSO=3.19E-10
+.MODEL MHS4XPEN PMOS LEVEL=3 TOX=20E-9 UO=144.6 VTO=-0.75 NFS=1E11 NSUB=5.504E16 VMAX=152100 RSH=1000 XJ=0.225E-6 LD=0.166E-6 DELTA=.155 THETA=6.24E-2 ETA=.071 KAPPA=20E-18 PB=.470 CJ=3.68E-4 MJ=.213 CJSW=1.76E-10 MJSW=.33 CGDO=3.40E-10 CGSO=3.40E-10

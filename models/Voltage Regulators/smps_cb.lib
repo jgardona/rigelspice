@@ -1,0 +1,94 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/smps_cb.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ---------------------------------------------------------- *
+* Micro-Cap generic models library for PWM controllers working in
+* These models require Micro-Cap Version 6.05 or higher
+* Voltage Mode (PWMVM) or Current Mode (PWMCM)
+* Models developped by Christophe BASSO, Toulouse (FRANCE)
+* Please report any bugs or non-convergence problems to:
+* CBASSO@WANADOO.FR
+* ---------------------------------------------------------- *
+******
+***** Subcircuit List ******
+* Switched Models
+* PWMCM
+* PWMVM
+* PUSH_CM
+* PUSH_VM
+* HALF_CM
+* HALF_VM
+* FULL_CM
+* FULL_VM
+* 2SWITCHCM
+* 608PWM  unused in sample circuits
+* MOC8101 used in A_FLYBACK
+* TL431   used in A_FLYBACK
+*
+* Averaged Models
+* PWMCCM
+* PWMDCM
+* BOOSTDCM
+* BOOSTCCM
+* BUCKCCM
+* BUCKDCM
+* FLYBACKCCM
+* FLYBACKDCM
+* FWDDCM
+* FWDCCM
+* FLYBACKVM
+* FLYBACKCM
+* DEADTIME
+* DEADSYNC
+* DEADDRV
+* BUCKVM
+* BUCKCM
+* FORWARDVM
+* FORWARDCM
+* BOOSTVM
+* BOOSTCM
+* SEPICVM
+* SEPICCM
+* SIM_VM
+* SERPA
+* SERIPA
+* AMPSIMP
+* 308PWMX7
+* ----
+
+.SUBCKT 608PWM 1  2
+RSUPP 1 0 4.3k
+RGAIN1 1 70 20
+XERR 71 70 72 AMP
+VREF 71 0 5V
+XPCH 73 72 70 PCHAN
+RGAIN2 73 0 150
+DCLP 73 74 DCLAMP
+VCLP1 74 0 180mV
+VD 75 0 740mV
+E1 76 0 75 73 1
+RF 76 140 100
+CF 140 0 227nF
+E2 2 0 TABLE {V(140)} =  15M,15M 740m,740m
+.MODEL DCLAMP D (RS=1.5 CJO=4PF IS=7E-09 N=2 VJ=.6V TT=6E-09 M=.45 BV=100V)
+.ENDS 608PWM
+.SUBCKT PCHAN 30 40 50
+M1 30 20 50 50 MOD1 L=1U W=1U
+RG 40 20 167
+RL 30 50 50E6
+.MODEL MOD1 PMOS VTO=-1.709 RS=3.091 RD=0.979 IS=1E-15 KP=0.146 CGSO=26P CGDO=4P CBD=12P PB=1
+.ENDS PCHAN
+.SUBCKT AMP 1 5 2
+G1 0 4 1 5 100u
+R1 4 0 300Meg
+C1 4 0 53pF IC=8.5
+E1 2 0 4 0 1
+V1 3 0 500mV
+D2 3 4 DCLP
+.MODEL DCLP D (BV=8.7 CJO=40PF IS=7E-09 M=.45 N=2 RS=.8 TT=10E-09 VJ=.6V)
+.ENDS AMP

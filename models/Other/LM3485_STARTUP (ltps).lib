@@ -1,0 +1,34 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM3485_STARTUP.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.SUBCKT COMPWDEL_0 1 2 3 PARAMS: TD=190N
+BE1 4 0 V=IF(V(1)>V(2),5,0)
+T1 4 0 5 0 Z0=1 TD={TD}
+R1 5 0 1
+BE2 3 0 V=IF(V(5)<0,0,V(5))
+.ENDS COMPWDEL_0
+.SUBCKT COMPWDEL_2 1 2 3 PARAMS: TD=10N
+BE1 4 0 V=IF(V(1)>V(2),5,0)
+T1 4 0 5 0 Z0=1 TD={TD}
+R1 5 0 1
+BE2 3 0 V=IF(V(5)<0,0,V(5))
+.ENDS COMPWDEL_2
+.SUBCKT RSFF SET RESET Q QN
+BEA1_Q 5 0 V=IF(V(SET)>2.5,5,IF(V(RESET)>2.5&V(SET)<0.1,0.1,V(Q)))
+BEA2_QN 6 0 V=IF(V(SET)>2.5,0.1,IF(V(RESET)>2.5&V(SET)<0.1,5,V(QN)))
+RQ 5 Q 1
+CQ Q 0 1e-15 IC=100m
+RQN 6 QN 1
+CQN QN 0 1e-15 IC=5
+.ENDS
+.SUBCKT SSWITCH 1 2 3 4 PARAMS: RON=1 ROFF=1MEG VON=5 VOFF=0
+S_A1 1 2 3 4 SMOOTH
+.MODEL SMOOTH VSWITCH RON={RON} ROFF={ROFF} VON={VON} VOFF={VOFF}
+.ENDS SSWITCH

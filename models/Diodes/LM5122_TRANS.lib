@@ -1,0 +1,58 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5122_TRANS.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+*$
+* LM5122
+*****************************************************************************
+* (C) Copyright 2013, 2014 Texas Instruments Incorporated. All rights reserved.
+*****************************************************************************
+** This model is designed as an aid for customers of Texas Instruments.
+** TI and its licensors and suppliers make no warranties, either expressed
+** or implied, with respect to this model, including the warranties of
+** merchantability or fitness for a particular purpose.  The model is
+** provided solely on an "as is" basis.  The entire risk as to its quality
+** and performance is with the customer
+*****************************************************************************
+*
+* This model is subject to change without notice. Texas Instruments
+* Incorporated is not responsible for updating this model.
+*
+*****************************************************************************
+*
+** Released by: WEBENCH Design Center, Texas Instruments Inc.
+* Part: LM5122
+* Date: 15SEP2014
+* Model Type: TRANSIENT
+* Simulator: PSPICE
+* Simulator Version: 16.2.0.p001
+* EVM Order Number: LM5122EVM-1PH
+* EVM Users Guide: SNVU197 JANUARY 2013
+* Datasheet: SNVS954D-APRIL 2013-REVISED SEPTEMBER 2013
+*
+* Model Version: Final 1.10
+*
+*****************************************************************************
+*
+* Updates:
+*
+* Final 1.00
+* Release to Web.
+*
+* Final 1.10
+* Bugfix.
+****************************************************************************
+* ----
+
+.subckt d_d1 1 2
+d1 1 2 dd1
+.model dd1 d is=1e-015 tt=1e-011 rs=0.05 n=0.1
+.ends d_d1
+.subckt d_d 1 2
+d1 1 2 dd
+.model dd d is=1e-015 n=0.01 tt=1e-011
+.ends d_d

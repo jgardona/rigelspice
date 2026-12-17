@@ -1,0 +1,21 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/REG.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* Copyright Intusoft 1988-1997
+* All Rights Reserved
+**********
+**********
+*SRC=UA723;UA723;Voltage Reg.;;TI
+*SYM=UA723
+* ----
+
+.SUBCKT LZEN#0 1 2
+D1 1 2 DZEN
+.MODEL DZEN D(RS=4.6846 BV=6.5063 CJO=346.26P TT=50N M=.33 VJ=.75 IS=1E-11 N=1.27 IBV=20MA)
+.ENDS

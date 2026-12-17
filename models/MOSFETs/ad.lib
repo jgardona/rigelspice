@@ -1,0 +1,25 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/ad.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+***************************************************
+* Sample file for Add Part and Import wizards     *
+***************************************************
+* Contains these "sample parts"                   *
+***************************************************
+* AD6         SUBCKT    *
+* IRF5101a    SUBCKT    *
+* 2N2222C     NPN       *
+* LF155_NSa   SUBCKT    *
+* SSM2275_AD1 SUBCKT    *
+*************************
+*
+* 1) This part matches nothing in the library
+* ----
+
+.SUBCKT ODDBALL 1 2 3 5 8 13 21
+.ENDS ODDBALL

@@ -1,0 +1,421 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/comlinr.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* Library of Comlinear op-amps
+*
+* $Revision:   1.16  $
+* $Author:   RPEREZ  $
+* $Date:   17 Apr 1998 11:03:06  $
+*
+*---------------------------------------------------------------
+*Comlinear Corporation
+*SPICE Model Diskette (MMD.06)
+*4800 Wheaton Drive
+*Fort Collins, CO  80525
+*
+*303-226-0500
+*1-800-776-0500
+*
+*Comlinear Corporation is a manufacturer and supplier of high-
+*performance analog signal processing components.  Comlinear's broad
+*signal conditioning product line includes high-speed hybrid and
+*monolithic operational amplifiers, buffers, video amplifiers,
+*multiplexers, automatic gain control integrated circuits, track/hold
+*amplifiers, and analog-to-digital converters.  Comlinear continues as a
+*leader in developing products offering exceptional performance, speed,
+*quality, reliability and service.
+*
+*INTRODUCTION
+*
+*This diskette is a collection of PSpice compatible models
+*for Comlinear amplifiers.  For additional information about SPICE Models
+*supporting existing or new products, Comlinear customers can contact
+*Comlinear Corporation directly at 1-800-776-0500.  The SPICE Models
+*found on this disk are created for use on an IBM compatible computer
+*using analysis programs that accept Spice formats.  Comlinear
+*assumes no responsibility for designs created from these SPICE Models.
+*These SPICE Model files model typical performance at room
+*temperature.  AC Response is dominated by board layout and package parasitics
+*at frequencies above 500MHz.  Before designs are released to production,
+*Comlinear suggests that topologies be verified by prototyping the circuit.
+*The part-to-part and over-temperature performance variations of
+*Comlinear amplifiers are specified in current data sheets (see Reference
+*1).  For more detailed information concerning the use of these SPICE Models,
+*please refer to Comlinear's Application Note OA-18.
+*
+*The changes from the last SPICE Model diskette version are listed in
+*this table:
+*
+*     TABLE I.  UPDATES TO SPICE MODEL DISKETTE
+*      =========================================================
+*      CLC405.CIR  A new SPICE Model.
+*      CLC406.CIR  A revised SPICE Model.
+*      CLC407.CIR  A new SPICE Model.
+*      CLC412.CIR  A new SPICE Model.
+*     CLC430.CIR  A revised SPICE Model that improves disabled output response.
+*      CLC440.CIR  A new SPICE Model.
+*      CLC449.CIR  A new SPICE Model.
+*
+*SPICE Model files found on this disk are:
+*
+*      TABLE II.  SPICE MODEL SUBCIRCUIT FILES ON THIS DISKETTE
+*
+*      File Name   Description
+*      =========================================================
+*      CLC109.CIR  A Low-Power, Wideband, Closed-Loop Buffer.
+*      CLC111.CIR  A Very Wideband, Ultra-High Slew Rate,
+*                  Closed-Loop Buffer.
+*      CLC400.CIR  A Wideband, Low-Gain Monolithic Current
+*                  Feedback Op Amp with Fast Settling, (.05% in 12 ns),
+*                  Low Power and an Input Offset Adjustment Pin.
+*      CLC401.CIR  A Wideband, High-Gain Monolithic Current
+*                  Feedback Op Amp with Fast Settling (.01% in 10 ns)
+*                  and Low Power.
+*      CLC402.CIR  A Low-Gain Monolithic Current Feedback Op
+*                  Amp with Fast 14-bit Settling (.0025% in 25 ns) and
+*                  Low Power.
+*      CLC404.CIR  A Wideband Monolithic Current Feedback Op
+*                  Amp with High Slew Rate.
+*      CLC405.CIR  A Low-Cost, Low-Power, 110MHz Op Amp with
+*                  Disable
+*      CLC406.CIR  A Wideband Low-Cost, Low-Power Monolithic
+*                  Current Feedback Op Amp.
+*      CLC407.CIR  A Low-Cost, Low-Power, Programmable Gain
+*                  Buffer with Disable
+*      CLC409.CIR  A Very Wideband, Low Distortion Monolithic
+*                  Current Feedback Op Amp.
+*      CLC410.CIR  A Video Monolithic Current Feedback Op Amp
+*                  with disable, Fast Settling (0.05% in 12 ns) and an
+*                  Input Offset Adjust Pin.
+*      CLC412.CIR  A Dual Wideband Video Op Amp
+*      CLC414.CIR  A Quad, Low-Power Monolithic Current-Feedback
+*                  Op Amp.
+*      CLC415.CIR  A Quad Wideband Monolithic Current Feedback
+*                  Op Amp.
+*      CLC420.CIR  A High-Speed, Unity Gain Stable Monolithic
+*                  Voltage Feedback Op Amp.
+*      CLC425.CIR  An Ultra Low-Noise, Wideband Monolithic
+*                  Voltage Feedback Op Amp with Current Supply Adjust.
+*      CLC426.CIR  An Ultra Low-Noise, Wideband Monolithic
+*                  Voltage Feedback Op Amp with Current Supply Adjust
+*                  and External Compensation.
+*      CLC428.CIR  An Ultra Low-Noise, Wideband, Dual
+*                  Monolithic Voltage Feedback Op Amp
+*      CLC430.CIR  A Wideband Monolithic Current Feedback Op
+*                  Amp with disable and +/-5V to +/-15V supply
+*                  capability.
+*      CLC431.CIR  A Dual, Wideband Monolithic Current Feedback Op
+*                  Amp with high slew rate.
+*      CLC432.CIR  A Dual, Wideband Monolithic Current Feedback Op
+*                  Amp with disable and +/-5V to +/-15V supply
+*                  capability.
+*      CLC440.CIR  A High-Speed, Low-Power Voltage Feedback Op Amp
+*      CLC449.CIR  A 1.2GHz Ultra-Wideband Monolithic Op Amp
+*      CLC501.CIR  A High-Speed Output Clamping Monolithic
+*                  Current Feedback Op Amp for high gains.
+*      CLC502.CIR  A High-Speed Output Clamping Monolithic
+*                  Current Feedback Op Amp with Fast 14-bit Settling
+*                  (0.0025% in 25 ns) for low gain.
+*      CLC505.CIR  A High-Speed, Programmable-Supply Current,
+*                  Monolithic Current Feedback Op Amp.
+*      CLC520.CIR  A Monolithic Amplifier with Voltage
+*                  Controlled Gain (AGC).
+*      CLC522.CIR  A Monolithic Wideband Variable Gain
+*                  Amplifier.
+*      CLC532.CIR  A High-Speed, 2:1 Analog Multiplexer with fast
+*                  12-bit settling (0.01% in 17 ns), low noise, low
+*                  distortion and adjustable noise bandwidth.
+*
+*SPICE Models are found in the root directory of the
+*data disk supplied.
+*
+*START UP INSTRUCTIONS
+*
+*Make a backup copy of the SPICE files contained on this disk to another
+*floppy.  Copy all SPICE Model files of interest to a library on the hard
+*disk.  If the library directory is not in the SPICE program's path, the
+*user should set that path in the autoexec.bat for easier excess. The .INC
+*statement in PSpice should be used in the simulation file to include the
+*SPICE Models subcircuit.
+*
+*   Example      " .INC CLC400.CIR"
+*
+*AMPLIFIER SPICE MODELS
+*
+*These SPICE Model files are written in ASCII file format for IBM-compatible
+*PC's. They are compatible with PSpice and other Spice 2G simulators.
+*For additional detailed information about using PSpice please contact
+*OrCAD (See Reference 2).   Comlinear amplifier SPICE Models
+*are written in a subcircuit format for easy incorporation
+*into larger circuits.  A listing of any amplifier subcircuit may
+*be obtained by printing its CLC*.CIR file to a local printer.
+*
+*The subcircuit node assignments match the device pin-outs as shown
+*in the individual device data sheets.  An example is an 8 pin op amp.
+*
+*   * Connections:    NON-INVERTING INPUT PIN
+*   *                 | INVERTING INPUT PIN
+*   *                 | | OUTPUT
+*   *                 | | | +Vcc
+*   *                 | | | | -Vcc
+*   *                 | | | | |
+*  .SUBCKT (NAME)    3 2 6 7 4
+*
+*Some schematic capture software packages require a different pin
+*connection order than what Comlinear uses.  Changing the pin
+*order in the .SUBCKT statement will not affect the SPICE Model performance.
+*
+*PERFORMANCE RESULTS
+*
+*When substitutions of current feedback op amps are made for voltage
+*feedback op amps, results may not be acceptable.  Refer to Comlinear's
+*application note OA-13 for a tutorial on current feedback op amp
+*design.
+*
+*PARAMETERS MODELED
+*
+*The following typical performance parameters are modeled by the
+*SPICE Models.
+*
+*   DC Effects
+*
+*   * VIO, IBI, IBN
+*   * Supply current vs. Supply voltages
+*   * Common Mode Input/Output Voltage range
+*   * Load current from supplies
+*   * CMRR
+*
+*   AC Effects < 500MHz
+*
+*   * Frequency response vs. gain & load.
+*   * Open loop gain & phase
+*   * Noise
+*   * Small signal Input/Output Impedance
+*
+*   Time Domain
+*
+*   * Rise / fall times
+*   * Slew Rates
+*
+*   Special Features (where applicable)
+*
+*   * Output Clamping
+*   * Supply Current Adjustment
+*   * Offset voltage adjust
+*   * Disable / Enable times
+*   * External Compensation
+*
+*PARAMETERS NOT MODELED
+*
+*   * Differential gain and phase
+*   * PSRR
+*   * Harmonic distortion
+*   * Fine scale settling performance
+*   * Thermal tail
+*   * Overdrive recovery time (Except for the CLC501 and the CLC502)
+*   * Variation in performance vs. temperature
+*   * Part-to-part performance variation
+*
+*NOTICE
+*
+*The information provided within this file is believed to be reliable.
+*Comlinear assumes no responsibility for alterations, omissions or
+*inaccuracies.  Comlinear also assumes no responsibility for the use of
+*this information, and all use of such information shall be entirely at
+*the user's risk.  Comlinear does not grant licenses or patent rights
+*to any of the circuits described within this document.
+*
+*REFERENCES
+*
+*   1) Comlinear Databook of standard products.
+*
+*   2) OrCAD, Inc., 16275 Laguna Canyon Road, Irvine 92618
+*      USA, (714) 788-6090, (800) 245-3022.
+**********************************************************************************************
+*$
+* CLC109 Macromodel Net List--- Subcircuit Format (MMD.05)
+*
+*    This is a Low-Power, Wideband, Closed-Loop Buffer
+*
+* Version 1, Rev. A, Date 05-05-94, by KEB
+*
+* Connections:    Input
+*                 | Output
+*                 | | +Vcc
+*                 | | | -Vee
+*                 | | | |
+* ----
+
+.SUBCKT CLC109/CL 4 8 1 5
+F1 4 0 POLY(2) V3 V4 0 1.00 1.00
+C1 4 0 1.00P
+E1 12 4 POLY(2) 44 0 45 0 -1.00M 1.00 1.00
+R1 1 10 300
+V1 10 11 750M
+C2 11 31 800F
+C3 11 20 800F
+Q1 11 12 22 QINN
+Q2 13 12 20 QINP
+C4 13 35 400F
+C5 13 22 400F
+V2 13 14 750M
+R2 14 5 300
+G1 1 20 POLY(2) 1 5 1 10 -136U 90.9U 3.30M
+C6 20 0 1.20P
+D1 20 21 DX
+D2 21 22 DX
+C7 22 0 1.20P
+G2 22 5 POLY(2) 1 5 14 5 -136U 90.9U 3.30M
+G3 1 31 POLY(2) 1 5 1 10 -136U 90.9U 3.30M
+E2 1 30 POLY(1) 1 5 514M 28.7M
+D3 31 30 DOR
+Q4 31 8 22 QINN
+Q3 35 8 20 QINP
+D6 36 35 DOR
+E3 36 5 POLY(1) 1 5 514M 28.7M
+G4 35 5 POLY(2) 1 5 14 5 -136U 90.9U 3.30M
+R3 31 32 50.0
+D4 32 33 DX
+C8 32 0 600F
+Q5 1 32 8 QOUTN
+C9 8 0 1.00P
+Q6 5 34 8 QOUTP
+C10 34 0 1.20P
+D5 33 34 DX
+R4 34 35 50.0
+G5 41 40 POLY(1) 1 5 -10.2N 6.79N
+V3 42 0 3.00
+Q7 42 40 0 QNN
+Q8 43 41 0 QNP
+V4 0 43 3.00
+G6 45 44 POLY(1) 1 5 -13.9U 9.29U
+D9 44 0 DN
+D10 0 45 DN
+.MODEL DN D IS=0.166F KF=3.48F AF=1.00
+.MODEL DOR D TT=100N
+.MODEL DX D IS=1.75E-16 RS=1.00
+.MODEL QNN NPN IS=1.00E-15 BF=1.00 KF=1.47F AF=0.66
+.MODEL QNP PNP IS=1.00E-15 BF=1.00 KF=1.47F AF=0.66
+.MODEL QINN NPN IS =1.060E-16 BF =3.239E+02  NF =1.000E+00 VAF=8.457E+01 IKF=1.231E-02 ISE=1.478E-17  NE =1.197E+00 BR =3.467E+01 NR =1.000E+00 VAR=1.696E+00  IKR=1.982E-02 ISC=1.097E-19 NC =1.700E+00 RB =1.359E+02  IRB=0.000E+00 RBM=3.012E+01 RE =5.112E+01 RC =2.069E+01  CJE=7.941E-14 VJE=7.973E-01 MJE=4.950E-01 TF =2.035E-11  XTF=1.873E+01 VTF=2.825E+00 ITF=2.978E-02 PTF=0.000E+00  CJC=1.720E-13 VJC=8.046E-01 MJC=4.931E-01 XCJC=1.130E-01 TR =3.564E-10 CJS=3.938E-13 VJS=5.723E-01 MJS=4.105E-01  KF =0.000E-12 AF =1.000E+00 FC =9.765E-01
+.MODEL QOUTN NPN IS =7.822E-16 BF =3.239E+02  NF =1.000E+00 VAF=8.457E+01 IKF=9.079E-02 ISE=1.090E-16  NE =1.197E+00 BR =3.960E+01 NR =1.000E+00 VAR=1.696E+00  IKR=1.462E-01 ISC=5.656E-19 NC =1.700E+00 RB =1.843E+01  IRB=0.000E+00 RBM=4.083E+00 RE =1.522E-01 RC =6.141E+00  CJE=5.858E-13 VJE=7.973E-01 MJE=4.950E-01 TF =1.874E-11  XTF=1.873E+01 VTF=2.825E+00 ITF=2.196E-01 PTF=0.000E+00  CJC=5.143E-13 VJC=8.046E-01 MJC=4.931E-01 XCJC=1.709E-01 TR =1.069E-09 CJS=8.567E-13 VJS=5.723E-01 MJS=4.105E-01  KF =0.000E+00 AF =1.000E+00 FC =9.765E-01
+.MODEL QINP PNP IS =6.431E-17 BF =7.165E+01  NF =1.000E+00 VAF=3.439E+01 IKF=9.408E-03 ISE=3.190E-16  NE =1.366E+00 BR =1.712E+01 NR =1.000E+00 VAR=1.805E+00  IKR=6.606E-02 ISC=1.882E-18 NC =1.634E+00 RB =5.752E+01  IRB=0.000E+00 RBM=1.514E+01 RE =5.122E+01 RC =2.925E+01  CJE=7.941E-14 VJE=7.975E-01 MJE=5.000E-01 TF =3.253E-11  XTF=5.386E+00 VTF=2.713E+00 ITF=2.542E-02 PTF=0.000E+00  CJC=2.725E-13 VJC=7.130E-01 MJC=4.200E-01 XCJC=1.130E-01 TR =6.500E-11 CJS=7.417E-13 VJS=6.691E-01 MJS=3.950E-01  KF =0.000E-12 AF =1.000E+00 FC =8.803E-01
+.MODEL QOUTP PNP IS =4.744E-16 BF =7.165E+01  NF =1.000E+00 VAF=3.439E+01 IKF=6.940E-02 ISE=2.353E-15  NE =1.366E+00 BR =1.948E+01 NR =1.000E+00 VAR=1.805E+00  IKR=4.873E-01 ISC=1.322E-17 NC =1.634E+00 RB =7.797E+00  IRB=0.000E+00 RBM=2.052E+00 RE =1.659E-01 RC =1.037E+01  CJE=5.858E-13 VJE=7.975E-01 MJE=5.000E-01 TF =3.073E-11  XTF=5.386E+00 VTF=2.713E+00 ITF=1.875E-01 PTF=0.000E+00  CJC=8.147E-13 VJC=7.130E-01 MJC=4.200E-01 XCJC=1.709E-01 TR =2.119E-09 CJS=1.364E-12 VJS=6.691E-01 MJS=3.950E-01  KF =0.000E+00 AF =1.000E+00 FC =8.803E-01
+.ENDS CLC109/CL
+.SUBCKT CLC532/CL 2   4   5   6  7   8   10   11   12   13
+R1 13 20 208
+L1 20 21 215.5N
+C1 21 13 18.28P
+G2 0 31 POLY(1) 13 21 0 1.000
+R5 31 0 1.00
+L3 31 32 1.427N
+C3 32 0 2.197N
+V1 20 22 1.50
+G1 7 0 POLY(1) 27 30 0 64.0M
+R2 7 23 50.0
+Q1 22 23 24 QINN
+R3 13 25 208
+L2 25 26 215.5N
+C2 26 13 18.28P
+G3 0 33 POLY(1) 13 26 0 1.000
+R6 33 0 1.00
+L4 33 34 1.427N
+C4 34 0 2.197N
+Q2 25 27 24 QINN
+R4 27 30 50.0
+E1 13 28 POLY(1) 13 35 0 1.000
+D1 28 30 DZ
+E2 13 29 POLY(1) 13 36 0 1.000
+D2 29 30 DZ
+R11 30 8 6.20K
+I1 24 8 DC 3.14M
+R7 5 35 1.00K
+D3 35 36 DZ
+R8 36 6 2.30K
+R9 6 0 10.0MEG
+V2 36 37 750M
+R10 37 8 5.00K
+G4 2 0 POLY(3) 2 0 52 0 53 0 -50.0U 5.00U 3.00M 3.00M
+C5 2 0 1.00P
+E3 38 0 POLY(4) 2 0 44 0 54 0 55 0 0 1.000 10.00M 1.715 1.715
+R12 38 0 1.00K
+E4 39 0 POLY(1) 4 0 0 100.0
+R13 39 40 10.0
+L5 40 41 3.32N
+R14 41 0 417M
+R15 40 42 1.00K
+L6 42 43 332N
+R16 43 0 41.7
+R17 42 44 100K
+L7 44 0 31.8U
+G5 4 0 POLY(3) 4 0 52 0 53 0 -52.0U 5.00U 3.00M 3.00M
+C6 4 0 1.00P
+E5 45 0 POLY(4) 4 0 51 0 54 0 55 0 200U 1.000 10.00M 1.715 1.715
+R18 45 0 1.00K
+E6 46  0 POLY(1) 2 0 0 100.0
+R19 46 47 10.0
+L8 47 48 4.32N
+R20 48 0 334M
+R21 47 49 1.00K
+L9 49 50 432N
+R22 50  0 33.4
+R23 49 51 100K
+L10 51  0 39.8U
+I2 53 52 DC 846.0U
+D4 52 0 DN1
+D5 0 53 DN1
+I3 55 54 DC 846.0U
+D6 54 0 DN2
+D7 0 55 DN2
+G6 13 8 POLY(1) 13 8 -14.8M 2.70M
+E7 57 0 POLY(4) 32 0 34 0 45 0 38 0 0 0 0 0 0 0 0 0 1.538 0 1.538
+R25 57 58 50.0
+V3 56 0 2.50
+D8 58 56 DX
+V4 59 0 -2.50
+D9 59 58 DX
+Q3 60 58 61 QINN 2.00
+R27 61 62 57.0
+Q5 12 67 66 QINN 2.00
+R29 62 66 57.0
+G8 62 8 POLY(2) 62 8 13 8 -439.0U 10.0U 302.5U
+C8 62 0 2.00P
+Q4 65 58 64 QINP 2.00
+R28 64 63 57.0
+Q6 10 67 68 QINP 2.00
+R30 68 63 57.0
+G7 13 63 POLY(2) 13 63 13 8 -439.0U 10.0U 302.5U
+C7 63 0 2.00P
+R24 13 60 136
+C9 60 0 1.00P
+C10 60 12 125F
+C11 12 0 1.75P
+G9 13 12 POLY(3) 13 12 13 8 13 60 -236U 10N 83.33U 7.353M
+R26 65 8 136
+C12 65 0 2.00P
+C13 65 10 250F
+C14 10 0 2.50P
+G10 10 8 POLY(3) 10 8 13 8 65 8 -236U 10N 83.33U 7.353M
+R31 12 69 50.0
+D11 69 70 DY
+Q7 13 69 71 QOUTN
+R32 67 71 200
+C15 71 0 1.00P
+R34 71 11 800M
+R33 10 72 50.0
+D12 70 72 DY
+Q8 8 72 71 QOUTP
+.MODEL DN1 D IS=0.166F RS=15.2 KF=80.0F AF=1.00
+.MODEL DN2 D IS=0.166F RS=15.2 KF=10.0F AF=1.00
+.MODEL DX D TT=200N
+.MODEL DY D IS=0.609F
+.MODEL DZ D IS=0.166F
+.MODEL QINN NPN IS =0.166F     BF  =3.239E+02  NF =1.000E+00 IKF=2.462E-02  ISE =2.956E-17  NE =1.197E+00  BR=3.719E+01 NR =1.000E+00  IKR =3.964E-02  ISC=1.835E-19 NC =1.700E+00  RB  =68         IRB=0.000E+00  RBM=15.1 RC =2.645E+01  CJE =1.632E-13  VJE=7.973E-01 MJE=4.950E-01  TF  =56.1P      XTF=1.873E+01  VTF=2.825E+00 ITF=5.955E-02  PTF =12.0       CJC=1.720E-13  VJC=8.046E-01 MJC=4.931E-01  XCJC=171M       TR =4.212E-10  CJS=629F MJS=0          KF  =10.0F      AF =1.000E+00  FC =9.765E-01
+.MODEL QOUTN NPN IS =1.880E-15  BF  =3.239E+02  NF =1.000E+00  VAF=8.457E+01 IKF=2.182E-01  ISE =2.620E-16  NE =1.197E+00  BR =3.971E+01 NR =1.000E+00  VAR =1.696E+00  IKR=3.513E-01  ISC=1.348E-18 NC =1.700E+00  RB  =57.7       IRB=0.000E+00  RBM=51.7 RC =3.738E+00  CJE =1.408E-12  VJE=7.973E-01 MJE=4.950E-01  TF  =1.871E-11  XTF=1.873E+01  VTF=2.825E+00 ITF=5.278E-01  PTF =12.0       CJC=1.224E-12  VJC=8.046E-01 MJC=4.931E-01  XCJC=800M       TR =1.296E-09  CJS=1.496E-12 MJS=4.105E-01  KF  =10.0F      AF =1.000E+00  FC =9.765E-01
+.MODEL QINP PNP IS =0.166F     BF  =7.165E+01  NF =1.000E+00 IKF=1.882E-02  ISE =6.380E-16  NE =1.366E+00  BR =1.833E+01 NR =1.000E+00  IKR =1.321E-01  ISC=3.666E-18 NC =1.634E+00  RB  =28.8       IRB=0.000E+00  RBM=7.6 RC =3.739E+01  CJE =1.588E-13  VJE=7.975E-01 MJE=5.000E-01  TF  =92.1P      XTF=5.386E+00  VTF=2.713E+00 ITF=5.084E-02  PTF =12.0       CJC=2.725E-13  VJC=7.130E-01 MJC=4.200E-01  XCJC=170M       TR =7.500E-11  CJS=515F MJS=0          KF  =10.0F      AF =1.000E+00  FC =8.803E-01
+.MODEL QOUTP PNP IS =1.140E-15  BF  =7.165E+01  NF =1.000E+00  VAF= 3.439E+01 IKF=1.668E-01  ISE =5.655E-15  NE =1.366E+00  BR = 1.953E+01 NR =1.000E+00  VAR =1.805E+00  IKR=1.171E+00  ISC= 3.173E-17 NC =1.634E+00  RB  =53.2       IRB=0.000E+00  RBM= 50.9 RC =6.213E+00  CJE =1.408E-12  VJE=7.975E-01 MJE=5.000E-01  TF  =3.070E-11  XTF=5.386E+00  VTF= 2.713E+00 ITF=4.506E-01  PTF =12.0       CJC=1.939E-12  VJC= 7.130E-01 MJC=4.200E-01  XCJC=900M       TR =1.850E-10  CJS= 2.351E-12 MJS=3.950E-01  KF  =10.0F      AF =1.000E+00  FC =8.803E-01
+.ENDS

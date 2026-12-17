@@ -1,0 +1,87 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/speaker.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: ltps
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* generic speaker simulation (8 ohm)
+* as published in Stereophile Magazine.
+*
+* Donated by Jaime Arbona, converted to subcircuit form
+* ----
+
+.Subckt SPEAKER G $N_0002
+R_R29         $N_0002 $N_0001  8
+R_R30         $N_0003 $N_0002  5
+R_R31         $N_0004 $N_0002  5.6
+C_C9         $N_0001 $N_0005  4.7uf
+C_C10         G $N_0003  3.3uf
+R_R32         $N_0006 $N_0005  0.5
+L_L16         $N_0004 $N_0007  0.5mH
+R_R33         $N_0009 $N_0008  100
+R_R34         $N_0008 G  39
+R_R35         $N_0008 $N_0010  0.6
+R_R36         $N_0008 $N_0011  0.9
+L_L17         $N_0011 $N_0009  1mH
+L_L18         G $N_0010  10mH
+R_R37         $N_0009 $N_0007  0.7
+L_L19         G $N_0006  0.3mH
+C_C11         G $N_0008  500uf
+.ENDS
+.Subckt VINT30 A B
+R_RL          A       $N_0002  7.5
+R_RD1         $N_0002 $N_0003  12.5
+L_LD1         $N_0003 $N_0002  20mH
+C_CD1         $N_0002 $N_0003  250u
+R_RD2         $N_0003 $N_0004  0.5
+C_CD2         $N_0003 $N_0004  50u
+L_LD2         $N_0004 $N_0003  100uH
+L_LD3         B       $N_0004  100uH
+R_RD3	      B       $N_0004  20
+.ENDS
+.Subckt VINT10 A B
+R_RL          A       $N_0002  7.5
+R_RD1         $N_0002 $N_0003  12.5
+L_LD1         $N_0003 $N_0002  20mH
+C_CD1         $N_0002 $N_0003  195u
+R_RD2         $N_0003 $N_0004  0.5
+C_CD2         $N_0003 $N_0004  50u
+L_LD2         $N_0004 $N_0003  100uH
+L_LD3         B       $N_0004  120uH
+R_RD3	      B       $N_0004  20
+.ENDS
+.Subckt G12T75 A B
+R_RL          A       $N_0002  7.5
+R_RD1         $N_0002 $N_0003  15
+L_LD1         $N_0003 $N_0002  20mH
+C_CD1         $N_0002 $N_0003  190u
+R_RD2         $N_0003 $N_0004  0.5
+C_CD2         $N_0003 $N_0004  50u
+L_LD2         $N_0004 $N_0003  100uH
+L_LD3         B       $N_0004  100uH
+R_RD3	      B       $N_0004  20
+.ENDS
+.Subckt G12M A B
+R_RL          A       $N_0002  7.5
+R_RD1         $N_0002 $N_0003  12
+L_LD1         $N_0003 $N_0002  20mH
+C_CD1         $N_0002 $N_0003  225u
+R_RD2         $N_0003 $N_0004  0.5
+C_CD2         $N_0003 $N_0004  50u
+L_LD2         $N_0004 $N_0003  100uH
+L_LD3         B       $N_0004  100uH
+R_RD3	      B       $N_0004  20
+.ENDS
+.Subckt G12H100 A B
+R_RL          A       $N_0002  6.5
+R_RD1         $N_0002 $N_0003  13
+L_LD1         $N_0003 $N_0002  20mH
+C_CD1         $N_0002 $N_0003  190u
+R_RD2         $N_0003 $N_0004  1
+C_CD2         $N_0003 $N_0004  50u
+L_LD2         $N_0004 $N_0003  100uH
+L_LD3         B       $N_0004  100uH
+R_RD3	      B       $N_0004  20
+.ENDS

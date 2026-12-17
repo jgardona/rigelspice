@@ -1,0 +1,64 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/spice_complete/COUPLED.LIB
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+**********
+* ----
+
+.subckt O2LINE 1 2 3 4
+x1 1 2 5 6 m_test
+o1 5 0 7 0 mod1_test
+o2 6 0 8 0 mod2_test
+x2 3 4 7 8 m_test
+.model mod1_test ltra rel=1.2 nocontrol r=0.1 l=1.5e-008 g=0 c=1.892e-012 len=50
+.model mod2_test ltra rel=1.2 nocontrol r=0.1 l=2.5e-008 g=0 c=1e-012 len=50
+.ends
+.subckt m_test 1 2 3 4
+v1 5 0 0v
+v2 6 0 0v
+f1 0 3 v1 0.707106781187
+f2 0 3 v2 -0.707106781187
+f3 0 4 v1 0.707106781187
+f4 0 4 v2 0.707106781187
+e1 7 5 3 0 0.707106781187
+e2 1 7 4 0 0.707106781187
+e3 8 6 3 0 -0.707106781187
+e4 2 8 4 0 0.707106781187
+.ends
+.subckt O3line 1 2 3 4 5 6
+x1 1 2 3 7 8 9 m_3line
+o1 7 0 10 0 mod1_3line
+o2 8 0 11 0 mod2_3line
+o3 9 0 12 0 mod3_3line
+x2 4 5 6 10 11 12 m_3line
+.model mod1_3line ltra rel=1.2 nocontrol r=0.1 l=1.29289321881e-008 g=0 c=2.52273924882e-012 len=50
+.model mod2_3line ltra rel=1.2 nocontrol r=0.1 l=2e-008 g=0 c=1.892e-012 len=50
+.model mod3_3line ltra rel=1.2 nocontrol r=0.1 l=2.70710678119e-008 g=0 c=1.26126075118e-012 len=50
+.ends
+.subckt m_3line 1 2 3 4 5 6
+v1 7 0 0v
+v2 8 0 0v
+v3 9 0 0v
+f1 0 4 v1 0.5
+f2 0 4 v2 -0.707106781187
+f3 0 4 v3 0.5
+f4 0 5 v1 0.707106781187
+f5 0 5 v2 -2.22044604925e-016
+f6 0 5 v3 -0.707106781187
+f7 0 6 v1 0.5
+f8 0 6 v2 0.707106781187
+f9 0 6 v3 0.5
+e1 10 7 4 0 0.5
+e2 11 10 5 0 0.707106781187
+e3 1 11 6 0 0.5
+e4 12 8 4 0 -0.707106781187
+e5 13 12 5 0 -8.65927457072e-017
+e6 2 13 6 0 0.707106781187
+e7 14 9 4 0 0.5
+e8 15 14 5 0 -0.707106781187
+e9 3 15 6 0 0.5
+.ends

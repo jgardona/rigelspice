@@ -1,0 +1,12 @@
+* RigelSpice model library (feature 036): generated, do not edit.
+* Source: KiCad SPICE Library, Models/uncategorized/Bordodynovs Electronics Lib/sub/LM5113.lib
+* Source revision: 3d7c89f
+* Verified: ngspice-47
+* Compatibility mode: none
+* Corrections: none
+*
+* ---- notice of the source file, unchanged ----
+* ----
+
+.model PMOS01 pmos vto=-2 kp=1.11 lambda=0.001
+.model NMOS01 nmos vto=2 kp=0.267 lambda=0.001

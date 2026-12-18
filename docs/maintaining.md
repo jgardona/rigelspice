@@ -77,11 +77,11 @@ tests state the number of parts and the corrected values. The rules are in
 [specs/010-qucs-component-library/](../specs/010-qucs-component-library/research.md); a part with
 unclear terms needs the maintainer's approval, recorded in that feature's plan.
 
-## Generating the KiCad model library
+## Generating the bundled model library
 
 The folder `models/` holds the parts of the
-[KiCad SPICE Library](https://github.com/kicad-spice-library/KiCad-Spice-Library) that run in
-ngspice 47, sorted by category, with `README.md` and `REPORT.csv`. It is generated; do not edit it.
+[KiCad SPICE Library](https://github.com/kicad-spice-library/KiCad-Spice-Library) (the source of
+the models; keep its notices) that run in ngspice 47, sorted by category, with `README.md` and `REPORT.csv`. It is generated; do not edit it.
 To generate it again, clone the KiCad SPICE Library beside the Rust root folder
 (`../../KiCad-Spice-Library` from this repository) and have ngspice 47 on `PATH`:
 

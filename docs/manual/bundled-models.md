@@ -1,9 +1,8 @@
-# KiCad models
+# Bundled models
 
 [← Table of contents](README.md)
 
-RigelSpice comes with tens of thousands of models of real parts, taken from the community
-[KiCad SPICE Library](https://github.com/kicad-spice-library/KiCad-Spice-Library): diodes,
+RigelSpice comes with tens of thousands of models of real parts: diodes,
 transistors, op-amps, comparators, timers, voltage regulators, optocouplers and more. They are
 files in the folder `models` of the RigelSpice folder you cloned, and you use them with
 [file components](file-components.md) or with an `.include` line in a [text block](text-blocks.md).
@@ -31,7 +30,7 @@ were left out. The parts are sorted by kind:
 | `Thyristors and Switches` | thyristors, triacs, switch models |
 | `Other` | parts that fit none of the above |
 
-Within a folder, each file holds the parts of one file of the KiCad SPICE Library and has its name.
+Within a folder, each file holds the parts of one source file and has its name.
 The top of every file names the file it came from, how it was checked and what was corrected, and
 keeps the copyright notice of the original. `models/README.md` counts the parts of each folder.
 
@@ -90,7 +89,7 @@ operating point was computed by ngspice 47. A part passed when ngspice reported 
 that the model loads and can be solved; it does not show that it matches its datasheet in every
 circuit. The parts used on this page and in the tests were also checked in working circuits.
 
-`models/REPORT.csv` lists every part of the KiCad SPICE Library, one per line: its file, its
+`models/REPORT.csv` lists every candidate part, one per line: its file, its
 category and mode when it was included, or why it was left out. The reasons are:
 
 | Reason | Meaning |
@@ -109,8 +108,8 @@ editing.
 ## Example: a 555 astable oscillator
 
 This example builds the classic 555 oscillator with the `LM555` of `models/Timers/timers.lib`. The
-NE555 and the LM555 are the same chip with the same pins. The three `NE555` models of the KiCad
-SPICE Library use devices that only LTspice knows, so they are not in the folder; the `LM555` is a
+NE555 and the LM555 are the same chip with the same pins. The three `NE555` models of the source
+library use devices that only LTspice knows, so they are not in the folder; the `LM555` is a
 transistor-level model that ngspice runs without a compatibility mode.
 
 ![Schematic of the astable circuit: a 9 V supply on pins 8 and 4 of the LM555; RA of 1 kΩ from the supply to pin 7, RB of 10 kΩ from pin 7 to pins 6 and 2, which are joined; 100 nF from that node to ground; 10 nF from pin 5 to ground; pin 1 to ground; pin 3 driving a 1 kΩ load](images/kicad-555-astable.svg)

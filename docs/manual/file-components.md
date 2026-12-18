@@ -34,8 +34,7 @@ The example uses [a demonstration file](examples/regulator-models.lib).
 no library device: include it in a [text block](text-blocks.md) and set a diode or transistor to
 **External**.
 
-**Browse…** opens in the `models` folder of RigelSpice, which holds thousands of checked parts of the
-KiCad SPICE Library; see [KiCad models](kicad-models.md). Once a file is chosen, it opens in that
+**Browse…** opens in the `models` folder of RigelSpice, which holds thousands of checked parts; see [bundled models](bundled-models.md). Once a file is chosen, it opens in that
 file's folder.
 
 ### The circuit keeps its own copy

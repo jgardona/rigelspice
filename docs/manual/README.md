@@ -33,7 +33,7 @@ measure.
 - [Components](components.md): every component and its parameters, including transformers, JFETs and transmission lines
 - [Model library](model-library.md): real parts for diodes, transistors and op-amps
 - [File components](file-components.md): manufacturers' models, netlist files and generic devices
-- [KiCad models](kicad-models.md): thousands of checked part models in the `models` folder, and a
+- [Bundled models](bundled-models.md): thousands of checked part models in the `models` folder, and a
   555 timer example
 - [Paintings](paintings.md): lines, shapes, text and images that annotate a circuit, with
   transparency

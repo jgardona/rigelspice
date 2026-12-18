@@ -96,7 +96,7 @@ Some parts may fail to find an operating point in a difficult circuit.
 
 ## What is not included
 
-For a part that is not here, look in the [KiCad models](kicad-models.md) of the `models` folder,
+For a part that is not here, look in the [bundled models](bundled-models.md) of the `models` folder,
 which include 555 timers, JFETs and regulators, or use the maker's model file with a
 [library device](file-components.md).
 

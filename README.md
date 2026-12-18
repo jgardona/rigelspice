@@ -40,9 +40,9 @@ page [Example circuits](docs/manual/example-circuits.md) says how to read the re
 - **File components**: use a manufacturer's `.subckt` model, with a generated or gallery symbol;
   wrap a netlist file as a block; place generic SPICE and XSPICE devices. See
   [the manual](docs/manual/file-components.md).
-- **KiCad models**: the parts of the KiCad SPICE Library that run in ngspice 47, checked one by
+- **Bundled models**: real parts that run in ngspice 47, checked one by
   one and sorted by category in [`models`](models/README.md), for file components and `.include`
-  lines; with a 555 timer example. See [the manual](docs/manual/kicad-models.md).
+  lines; with a 555 timer example. See [the manual](docs/manual/bundled-models.md).
 - **Model library**: about 3,200 real diodes, transistors and op-amps, searched and chosen in the
   component popup, with their model code on show. A circuit file holds the definitions of the
   parts it uses. See [the manual](docs/manual/model-library.md).

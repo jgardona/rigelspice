@@ -403,6 +403,58 @@ fn walkthrough_schematic_scenes() {
     );
 }
 
+/// A series loop with an ammeter, whose name finds room beside the wire that enters it, and a
+/// node label on a corner (feature 037).
+fn labeled_loop() -> Schematic {
+    let p = GridPoint::new;
+    let upright = Orientation::default().rotated();
+    let mut s = Schematic::new("labels");
+    place_component(&mut s, ComponentKind::Ammeter, p(0, 6), upright);
+    place_component(
+        &mut s,
+        ComponentKind::Resistor,
+        p(5, 0),
+        Orientation::default(),
+    );
+    place_component(&mut s, ComponentKind::Resistor, p(10, 6), upright);
+    place_component(
+        &mut s,
+        ComponentKind::Ground,
+        p(0, 12),
+        Orientation::default(),
+    );
+    for wire in [
+        vec![p(0, 4), p(0, 0), p(3, 0)],
+        vec![p(7, 0), p(10, 0), p(10, 4)],
+        vec![p(10, 8), p(10, 12), p(0, 12), p(0, 8)],
+    ] {
+        add_wire(&mut s, &wire).expect("wire");
+    }
+    add_label(&mut s, p(10, 0), NodeName::new("out").expect("name"));
+    s
+}
+
+#[test]
+fn label_scene() {
+    let mut f = app();
+    show(&mut f, labeled_loop());
+    f.app_mut().canvas.view.zoom = 24.0;
+    f.app_mut().canvas.view.offset = vec2(240.0, 180.0);
+    settle(&mut f);
+    let canvas = f.app().canvas.canvas_rect.expect("drawn");
+    let view = f.app().canvas.view;
+    let region = Rect::from_min_max(
+        view.to_screen(canvas, vec2(-5.0, -5.0)),
+        view.to_screen(canvas, vec2(16.0, 15.0)),
+    );
+    capture(
+        &mut f,
+        "editing-labels",
+        &["AM1", "R2", "out"],
+        Region::Part(region),
+    );
+}
+
 #[test]
 fn editing_scenes() {
     let mut f = app();

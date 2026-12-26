@@ -20,6 +20,7 @@ use rigelspice::ui::painting::FontMetrics;
 use rigelspice_core::document::io::load;
 use rigelspice_core::painting::hit::{TextMetrics, bounds};
 use rigelspice_core::painting::{Shape, UNITS_PER_GRID};
+use rigelspice_core::schematic::label_layout::Area;
 use rigelspice_core::schematic::{ComponentKind, Schematic};
 
 /// How far two boxes may reach into each other, in grid units.
@@ -296,4 +297,57 @@ fn render_the_examples() {
             .unwrap_or_default();
         println!("{name}: {plots:?}");
     }
+}
+
+/// Feature 037, SC-002: no label of an example covers a wire, a symbol, a text block or another
+/// label, unless none of its places was free.
+#[test]
+fn no_label_of_an_example_covers_anything() {
+    let mut f = fixture();
+    f.frames(2);
+    let mut failures = Vec::new();
+    let mut checked = 0;
+    for path in examples() {
+        let name = path.strip_prefix(root()).expect("below the folder");
+        let loaded = load(&path).unwrap_or_else(|e| panic!("{}: {e}", name.display()));
+        f.app_mut().doc.schematic = loaded.document.schematic;
+        f.frames(2);
+        let layout = &f.app().canvas.labels;
+        let obstacles = layout.obstacles();
+        let mut blocks: Vec<Area> = obstacles
+            .symbols
+            .iter()
+            .chain(&obstacles.boxes)
+            .copied()
+            .collect();
+        blocks.extend(obstacles.wires.iter().map(|w| {
+            let (a, b) = (w.a(), w.b());
+            Area {
+                min: (a.x.min(b.x) as f32 - 0.05, a.y.min(b.y) as f32 - 0.05),
+                max: (a.x.max(b.x) as f32 + 0.05, a.y.max(b.y) as f32 + 0.05),
+            }
+        }));
+        for label in layout.placements() {
+            checked += 1;
+            let request = layout.request(label.owner).expect("requested");
+            let free = |area: &Area| {
+                request.ink(*area).all(|part| {
+                    blocks.iter().all(|b| part.overlap(b) == 0.0)
+                        && layout
+                            .placements()
+                            .iter()
+                            .filter(|o| o.owner != label.owner)
+                            .all(|o| {
+                                let other = layout.request(o.owner).expect("requested");
+                                other.ink(o.area).all(|b| part.overlap(&b) == 0.0)
+                            })
+                })
+            };
+            if !free(&label.area) && request.candidates.iter().any(free) {
+                failures.push(format!("{}: {}", name.display(), request.order_key.3));
+            }
+        }
+    }
+    assert!(checked > 0);
+    assert!(failures.is_empty(), "\n{}", failures.join("\n"));
 }

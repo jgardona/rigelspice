@@ -294,7 +294,7 @@ pub(super) fn header(ui: &mut Ui, view: &mut PlotView) {
         ] {
             let placed = state.y_cursors[i].is_some();
             if cursor_button(ui, label, placed, hover) {
-                state.y_cursors[i] = (!placed).then(|| cy + offset * h / 6.0);
+                state.y_cursors[i] = (!placed).then_some(cy + offset * h / 6.0);
                 state.dragging = state.dragging.filter(|d| *d != CursorRef::Y(i));
             }
         }

@@ -1,12 +1,10 @@
 //! The voltmeter and the ammeter: a circle with a letter between two straight leads, a `+` at
 //! the first pin and a box for the value under the circle (spec 018).
 
-use eframe::egui::{Align2, Color32, FontFamily, Painter, Rect, Vec2, vec2};
+use eframe::egui::{Rect, Vec2, vec2};
 use rigelspice_core::geometry::Orientation;
-use rigelspice_core::schematic::Component;
 
-use super::{CIRCLE_RADIUS, COMPONENT_TEXT, Pen, orient};
-use crate::ui::canvas::{View, gv, text};
+use super::{CIRCLE_RADIUS, Pen, orient};
 
 /// The radius of the circle, in grid units: that of the sources.
 const RADIUS: f32 = CIRCLE_RADIUS;
@@ -31,7 +29,7 @@ pub fn value_area(o: Orientation) -> Rect {
 
 /// The box around the symbol without its value area, relative to its origin: what the component
 /// panel centers in a button.
-pub(super) fn body_extent(o: Orientation) -> Rect {
+pub(crate) fn body_extent(o: Orientation) -> Rect {
     let a = orient(o, vec2(-2.0, -BODY_HALF_HEIGHT)).to_pos2();
     let b = orient(o, vec2(2.0, BODY_HALF_HEIGHT)).to_pos2();
     Rect::from_two_pos(a, b)
@@ -39,7 +37,7 @@ pub(super) fn body_extent(o: Orientation) -> Rect {
 
 /// The box around the whole symbol and its value area, relative to its origin: what the canvas
 /// uses to select the meter.
-pub(super) fn extent(o: Orientation) -> Rect {
+pub(crate) fn extent(o: Orientation) -> Rect {
     body_extent(o).union(value_area(o))
 }
 
@@ -52,28 +50,9 @@ pub(super) fn draw(pen: &Pen<'_>, letter: &str) {
     pen.text((PLUS.x, PLUS.y), 0.9, "+");
 }
 
-/// Writes the name of the meter above the symbol.
-pub(super) fn name(painter: &Painter, view: View, canvas: Rect, c: &Component, color: Color32) {
-    let area = extent(c.orientation);
-    let top = gv(c.position) + vec2(0.0, area.top() - 0.2);
-    let designator = c
-        .designator
-        .as_ref()
-        .map_or_else(String::new, ToString::to_string);
-    text::draw(
-        painter,
-        view.to_screen(canvas, top),
-        Align2::CENTER_BOTTOM,
-        &designator,
-        FontFamily::Proportional,
-        view.zoom * COMPONENT_TEXT,
-        color,
-    );
-}
-
 #[cfg(test)]
 mod tests {
-    use eframe::egui::{Pos2, pos2};
+    use eframe::egui::{Color32, Pos2, pos2};
     use rigelspice_core::geometry::Rotation;
 
     use super::*;

@@ -8,6 +8,9 @@ any part. They are saved with the circuit. To look at a net or a part without pl
 
 ![A voltage divider after an operating point: an ammeter in series shows its current and a voltmeter across a resistor shows its voltage, both in bold](images/meter-values.png)
 
+The name of a meter is written above it, or beside it when a wire is in the way; see
+[where the text goes](editing.md#where-the-text-goes).
+
 ## Placing and wiring
 
 Choose **Voltmeter** or **Ammeter** in the component panel and click the canvas, or drag the icon

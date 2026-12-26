@@ -65,6 +65,7 @@ pub fn place(
         let position = grid_position(origin, index, n);
         let id = ComponentId(s.allocate_id());
         let component = Component {
+            label_offset: None,
             id,
             designator: Some(element.designator),
             position,
@@ -87,6 +88,7 @@ pub fn place(
             if is_ground_name(&node) {
                 let gid = ComponentId(s.allocate_id());
                 s.components.push(Component {
+                    label_offset: None,
                     id: gid,
                     designator: None,
                     position: end,

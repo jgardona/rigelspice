@@ -465,8 +465,9 @@ fn pointing_at_the_trace_itself_makes_its_net_glow() {
 
 // --- Node labels (spec 035) ------------------------------------------------------------------
 
-/// Inside the node label `Vin`, which sits over the left pin of the resistor.
-const LABEL: GridPoint = GridPoint::new(-1, -1);
+/// Inside the name of the node label `Vin`, on the left pin of the resistor: up and to the left
+/// of the pin, since up and to the right lies the resistor (feature 037).
+const LABEL: GridPoint = GridPoint::new(-3, -1);
 const LABEL_ANCHOR: GridPoint = GridPoint::new(-2, 0);
 
 fn label_glowing(f: &Fixture) -> Option<eframe::egui::Color32> {

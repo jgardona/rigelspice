@@ -16,10 +16,13 @@ use rigelspice_core::painting::{PaintPoint, PaintingId, Shape};
 use rigelspice_core::schematic::edit::{
     self, Selection, add_junction, add_label, add_text_block, add_wire, place_component,
 };
+use rigelspice_core::schematic::label_layout::LabelOwner;
 use rigelspice_core::schematic::{
-    ComponentId, ComponentKind, LabelId, NodeName, Schematic, TextBlockId, TextOrigin, WireId,
+    ComponentId, ComponentKind, LabelId, LabelOffset, NodeName, Schematic, TextBlockId, TextOrigin,
+    WireId,
 };
 
+use super::labels::{self, LabelLayout};
 use super::meter::{self, MeterOverlay};
 use super::symbols::{self, Palette, symbol_center, symbol_half_extent, text_block_size};
 use super::text::{self as canvas_text, ZoomMotion};
@@ -109,6 +112,15 @@ enum Drag {
         before: Box<Schematic>,
     },
     Pan,
+    /// The text of a label is being dragged.
+    MoveText {
+        owner: LabelOwner,
+        /// The pointer when the drag began, in grid units.
+        grab: Vec2,
+        /// The center of the text then, from its owner, in grid units.
+        center: Vec2,
+        before: Box<Schematic>,
+    },
 }
 
 /// Pending node label name prompt.
@@ -142,6 +154,8 @@ pub struct CanvasState {
     pub fit_request: bool,
     /// Screen rectangle of the canvas in the last frame.
     pub canvas_rect: Option<Rect>,
+    /// Where the labels of the drawing are.
+    pub labels: LabelLayout,
     /// Set while another part of the window, such as an open list, has the keyboard.
     pub keyboard_taken: bool,
     /// The textures of the paintings.
@@ -328,16 +342,39 @@ fn dist_to_segment(p: Vec2, seg: &Segment) -> f32 {
     (a + ab * t - p).length()
 }
 
-/// Finds the topmost item at grid position `g`.
-pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
-    for l in s.labels.iter().rev() {
-        let a = gv(l.anchor);
-        let width = l.name.as_str().chars().count() as f32 * 0.6 + 0.6;
-        let in_text =
-            g.x >= a.x - 0.4 && g.x <= a.x + width && g.y >= a.y - 1.4 && g.y <= a.y + 0.4;
-        if in_text {
-            return Some(Item::Label(l.id));
-        }
+/// The label text at grid position `g`, unless the anchor dot of a node label is there, which
+/// comes first.
+fn text_at(s: &Schematic, labels: &LabelLayout, g: Vec2) -> Option<LabelOwner> {
+    if anchor_at(s, g).is_some() {
+        return None;
+    }
+    labels
+        .placements()
+        .iter()
+        .rev()
+        .find(|p| labels.is_on(p.owner, (g.x, g.y)))
+        .map(|p| p.owner)
+}
+
+/// The node label whose anchor dot is at grid position `g`.
+fn anchor_at(s: &Schematic, g: Vec2) -> Option<LabelId> {
+    s.labels
+        .iter()
+        .rev()
+        .find(|l| (g - gv(l.anchor)).length() <= 0.4)
+        .map(|l| l.id)
+}
+
+/// Finds the topmost item at grid position `g`: a node label by its dot or name, a component by
+/// its label or symbol, then junctions, wires and text blocks.
+pub fn hit_test(s: &Schematic, labels: &LabelLayout, g: Vec2) -> Option<Item> {
+    if let Some(id) = anchor_at(s, g) {
+        return Some(Item::Label(id));
+    }
+    match text_at(s, labels, g) {
+        Some(LabelOwner::Node(id)) => return Some(Item::Label(id)),
+        Some(LabelOwner::Component(id)) => return Some(Item::Component(id)),
+        None => {}
     }
     for c in s.components.iter().rev() {
         let half = symbol_half_extent(&c.params, c.orientation) + vec2(0.2, 0.2);
@@ -372,9 +409,14 @@ pub fn hit_test(s: &Schematic, g: Vec2) -> Option<Item> {
 
 /// Finds what a click at grid position `g` selects: a circuit item, or else the topmost
 /// painting.
-fn item_at(s: &Schematic, g: Vec2, metrics: &dyn TextMetrics) -> Option<Item> {
+fn item_at(
+    s: &Schematic,
+    labels: &LabelLayout,
+    g: Vec2,
+    metrics: &dyn TextMetrics,
+) -> Option<Item> {
     let units = g * rigelspice_core::painting::UNITS_PER_GRID as f32;
-    hit_test(s, g)
+    hit_test(s, labels, g)
         .or_else(|| painting_at(&s.paintings, (units.x, units.y), metrics).map(Item::Painting))
 }
 
@@ -508,6 +550,7 @@ pub fn show(
         }
     }
     let view_before = state.view;
+    state.labels.update(&painter, &doc.schematic, junction_dots);
 
     // --- Input -----------------------------------------------------------------------------
     let pointer = response.hover_pos();
@@ -597,7 +640,12 @@ pub fn show(
         && !space
         && let Some(p) = pointer
     {
-        let hit = item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics);
+        let g = state.view.to_grid(rect, p);
+        let on_text = matches!(
+            text_at(&doc.schematic, &state.labels, g),
+            Some(LabelOwner::Component(_))
+        );
+        let hit = item_at(&doc.schematic, &state.labels, g, &metrics).filter(|_| !on_text);
         let meter = match hit {
             Some(Item::Component(id)) => doc
                 .schematic
@@ -675,7 +723,7 @@ pub fn show(
                     rect,
                     origin,
                 );
-                let hit = item_at(&doc.schematic, g_exact, &metrics);
+                let hit = item_at(&doc.schematic, &state.labels, g_exact, &metrics);
                 let on_terminal =
                     (g_exact - gv(g_snap)).length() < 0.45 && terminal_at(&doc.schematic, g_snap);
                 let hit_selected = hit.is_some_and(|h| is_selected(&state.selection, h));
@@ -693,9 +741,13 @@ pub fn show(
                     if !hit_selected {
                         state.selection = item_selection(h);
                     }
-                    state.drag = Some(Drag::Move {
-                        before: Box::new(doc.schematic.clone()),
-                        last: g_snap,
+                    let text = text_at(&doc.schematic, &state.labels, g_exact)
+                        .and_then(|owner| text_drag(&doc.schematic, &state.labels, owner, g_exact));
+                    state.drag = text.or_else(|| {
+                        Some(Drag::Move {
+                            before: Box::new(doc.schematic.clone()),
+                            last: g_snap,
+                        })
                     });
                 } else {
                     state.drag = Some(Drag::RubberBand { start: origin });
@@ -725,9 +777,25 @@ pub fn show(
                 let to = grid_of(p, &state.view);
                 painting_tools::resize(&mut doc.schematic, *id, *handle, original, to);
             }
+            if (response.dragged_by(PointerButton::Primary) || response.drag_stopped())
+                && let Some(Drag::MoveText {
+                    owner,
+                    grab,
+                    center,
+                    before,
+                }) = &state.drag
+                && let Some(p) = pointer.or(ui.input(|i| i.pointer.latest_pos()))
+            {
+                let moved = state.view.to_grid(rect, p) - *grab;
+                move_text(&mut doc.schematic, before, *owner, *center, moved);
+            }
             if response.drag_stopped() {
                 match state.drag.take() {
-                    Some(Drag::Move { before, .. } | Drag::Resize { before, .. }) => {
+                    Some(
+                        Drag::Move { before, .. }
+                        | Drag::Resize { before, .. }
+                        | Drag::MoveText { before, .. },
+                    ) => {
                         doc.commit_snapshot(*before);
                     }
                     Some(Drag::RubberBand { start }) => {
@@ -768,7 +836,12 @@ pub fn show(
             } else if response.double_clicked()
                 && let Some(p) = pointer
             {
-                match item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics) {
+                match item_at(
+                    &doc.schematic,
+                    &state.labels,
+                    state.view.to_grid(rect, p),
+                    &metrics,
+                ) {
                     Some(Item::Component(id)) => {
                         // Ground has nothing to set.
                         let is_ground = doc
@@ -790,7 +863,12 @@ pub fn show(
             } else if response.clicked_by(PointerButton::Primary)
                 && let Some(p) = pointer
             {
-                match item_at(&doc.schematic, state.view.to_grid(rect, p), &metrics) {
+                match item_at(
+                    &doc.schematic,
+                    &state.labels,
+                    state.view.to_grid(rect, p),
+                    &metrics,
+                ) {
                     Some(h) if shift => {
                         let mut sel = state.selection.clone();
                         sel.extend(&item_selection(h));
@@ -815,6 +893,8 @@ pub fn show(
         // Another frame draws the text at its exact size once the zoom rests.
         ctx.request_repaint_after(Duration::from_secs_f64(canvas_text::SETTLE));
     }
+    // Again, after the edits of this frame.
+    state.labels.update(&painter, &doc.schematic, junction_dots);
     draw_grid(&painter, &state.view, rect, palette);
     let view = state.view;
     let s = &doc.schematic;
@@ -836,10 +916,7 @@ pub fn show(
     for w in &s.wires {
         symbols::draw_wire(&painter, view, rect, w, palette, sel.wires.contains(&w.id));
     }
-    for j in implicit_junctions(s)
-        .into_iter()
-        .chain(s.junctions.iter().copied())
-    {
+    for j in junction_dots(s) {
         let color = if sel.junctions.contains(&j) {
             palette.selected
         } else {
@@ -862,14 +939,26 @@ pub fn show(
             sel.components.contains(&c.id),
             &connected,
         );
+        if let Some(area) = state.labels.area(LabelOwner::Component(c.id)) {
+            let color = if sel.components.contains(&c.id) {
+                palette.selected
+            } else {
+                palette.text
+            };
+            symbols::draw_component_label(&painter, view, rect, c, area, color);
+        }
     }
     meter::draw_values(&painter, view, rect, s, &state.meters, palette.text);
     for l in &s.labels {
+        let Some(area) = state.labels.area(LabelOwner::Node(l.id)) else {
+            continue;
+        };
         symbols::draw_label(
             &painter,
             view,
             rect,
             l,
+            area,
             palette,
             sel.labels.contains(&l.id),
             state.meters.label_color(l.anchor),
@@ -911,6 +1000,7 @@ pub fn show(
             Some(at),
         ) => {
             let ghost = rigelspice_core::schematic::Component {
+                label_offset: None,
                 id: ComponentId(0),
                 designator: None,
                 position: at,
@@ -1062,6 +1152,54 @@ fn implicit_junctions(s: &Schematic) -> Vec<GridPoint> {
         .collect();
     out.sort_unstable();
     out
+}
+
+/// Every junction dot of the drawing, joined implicitly or placed.
+fn junction_dots(s: &Schematic) -> Vec<GridPoint> {
+    let mut dots = implicit_junctions(s);
+    dots.extend(s.junctions.iter().copied());
+    dots
+}
+
+/// The start of a drag of the text of `owner`, with the pointer at `grab`.
+fn text_drag(s: &Schematic, labels: &LabelLayout, owner: LabelOwner, grab: Vec2) -> Option<Drag> {
+    let (x, y) = labels.area(owner)?.center();
+    let origin = owner_origin(s, owner)?;
+    Some(Drag::MoveText {
+        owner,
+        grab,
+        center: vec2(x, y) - origin,
+        before: Box::new(s.clone()),
+    })
+}
+
+/// The point that the offset of a label is counted from.
+fn owner_origin(s: &Schematic, owner: LabelOwner) -> Option<Vec2> {
+    match owner {
+        LabelOwner::Component(id) => s.component(id).map(|c| gv(c.position)),
+        LabelOwner::Node(id) => s.labels.iter().find(|l| l.id == id).map(|l| gv(l.anchor)),
+    }
+}
+
+/// Puts the text of `owner`, whose center was `center` from it, `moved` farther, in tenths of a
+/// grid unit. A move of nothing restores what was there before, so that it records no step.
+fn move_text(s: &mut Schematic, before: &Schematic, owner: LabelOwner, center: Vec2, moved: Vec2) {
+    let units = LabelOffset::UNITS_PER_GRID as f32;
+    if (moved * units).round() == Vec2::ZERO {
+        s.clone_from(before);
+        return;
+    }
+    let mut to = center + moved;
+    if let LabelOwner::Component(id) = owner
+        && let Some(c) = s.component(id)
+    {
+        to = labels::unorient(c.orientation, to);
+    }
+    let offset = LabelOffset {
+        x: (to.x * units).round() as i32,
+        y: (to.y * units).round() as i32,
+    };
+    edit::set_label_offset(s, owner, offset);
 }
 
 /// The component pins that something is attached to: a wire ending on or passing through the
@@ -1241,6 +1379,8 @@ mod tests {
             Orientation::default(),
         );
         add_wire(&mut s, &[p(2, 0), p(8, 0)]).unwrap();
+        let labels = LabelLayout::default();
+        let hit_test = |s: &Schematic, g| hit_test(s, &labels, g);
         assert_eq!(hit_test(&s, vec2(0.3, 0.2)), Some(Item::Component(r)));
         assert!(matches!(hit_test(&s, vec2(6.0, 0.1)), Some(Item::Wire(_))));
         assert_eq!(hit_test(&s, vec2(20.0, 20.0)), None);

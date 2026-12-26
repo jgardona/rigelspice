@@ -10,6 +10,7 @@ mod semiconductor;
 mod source;
 
 pub use meter::value_area;
+pub(crate) use meter::{body_extent as meter_body_extent, extent as meter_extent};
 
 use std::collections::HashSet;
 
@@ -18,20 +19,21 @@ use eframe::egui::{
 };
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
 use rigelspice_core::schematic::component::OpAmpModel;
+use rigelspice_core::schematic::label_layout::Area;
 use rigelspice_core::schematic::{
-    Component, ComponentKind, ComponentParams, NodeLabel, TextBlock, TextOrigin, Wire,
+    Component, ComponentParams, NodeLabel, TextBlock, TextOrigin, Wire,
 };
 use rigelspice_core::symbol::Align;
 
-use super::{View, gv, text};
+use super::{View, gv, labels, text};
 
 // The size of each kind of text in grid units. Text follows the zoom without a smallest or a
 // largest size, so that it keeps its proportion to the drawing and never covers more of it than
 // at any other zoom.
 /// Designators and values of components.
-const COMPONENT_TEXT: f32 = 0.95;
+pub(crate) const COMPONENT_TEXT: f32 = 0.95;
 /// Names of node labels.
-const LABEL_TEXT: f32 = 0.9;
+pub(crate) const LABEL_TEXT: f32 = 0.9;
 /// Lines of text blocks.
 const BLOCK_TEXT: f32 = 0.95;
 /// The mark on imported text blocks.
@@ -360,15 +362,40 @@ pub fn icon_center(params: &ComponentParams, o: Orientation) -> Vec2 {
     symbol_center(params, o)
 }
 
+/// Half extent and center, from the symbol origin, of what a symbol draws, which labels keep
+/// clear of. Ground, and a two-terminal part with a flat body, draw less than their hit boxes hold.
+pub(crate) fn drawn_extent(params: &ComponentParams, o: Orientation) -> (Vec2, Vec2) {
+    if matches!(params, ComponentParams::Ground) {
+        let half = orient(o, vec2(0.7, 0.6));
+        return (vec2(half.x.abs(), half.y.abs()), orient(o, vec2(0.0, 0.6)));
+    }
+    let flat = match params {
+        ComponentParams::Resistor(_) | ComponentParams::Inductor(_) => Some(0.55),
+        ComponentParams::Capacitor(_)
+        | ComponentParams::PolarizedCapacitor(_)
+        | ComponentParams::Diode(_)
+        | ComponentParams::ZenerDiode(_)
+        | ComponentParams::SchottkyDiode(_) => Some(0.8),
+        _ => None,
+    };
+    match flat {
+        Some(half_height) => {
+            let half = orient(o, vec2(2.0, half_height));
+            (vec2(half.x.abs(), half.y.abs()), Vec2::ZERO)
+        }
+        None => (symbol_half_extent(params, o), symbol_center(params, o)),
+    }
+}
+
 /// Whether the designator and value go above a symbol, which suits leads along the x axis;
 /// otherwise they go to its right. A box that is only slightly wider than tall, as a waveform
 /// mark makes a source, still counts as upright.
-fn text_above(params: &ComponentParams, o: Orientation) -> bool {
+pub(crate) fn text_above(params: &ComponentParams, o: Orientation) -> bool {
     let half = symbol_half_extent(params, o);
     half.x > half.y + 0.25
 }
 
-/// Draws a component with its designator and main value. Pins in `connected` get no marker.
+/// Draws the symbol of a placed component; its label is drawn by [`draw_component_label`]. Pins in `connected` get no marker.
 pub fn draw_component(
     painter: &Painter,
     view: View,
@@ -403,42 +430,29 @@ pub fn draw_component(
             Stroke::new(1.0, color),
         );
     }
-    if c.kind() == ComponentKind::Ground {
+}
+
+/// Writes the label of a component in the area it was given.
+pub fn draw_component_label(
+    painter: &Painter,
+    view: View,
+    canvas: Rect,
+    c: &Component,
+    area: Area,
+    color: Color32,
+) {
+    let Some(text) = labels::component_text(c) else {
         return;
-    }
-    if c.kind().is_meter() {
-        let color = if selected {
-            palette.selected
-        } else {
-            palette.text
-        };
-        meter::name(painter, view, canvas, c, color);
-        return;
-    }
-    let half = symbol_half_extent(&c.params, c.orientation);
-    let center = gv(c.position) + symbol_center(&c.params, c.orientation);
-    let (anchor_pos, align) = if text_above(&c.params, c.orientation) {
-        (center - vec2(0.0, half.y + 0.3), Align2::CENTER_BOTTOM)
-    } else {
-        (center + vec2(half.x + 0.4, 0.0), Align2::LEFT_CENTER)
     };
-    let designator = c
-        .designator
-        .as_ref()
-        .map_or_else(String::new, ToString::to_string);
-    let lines = format!("{designator}\n{}", c.params.main_value());
     text::draw(
         painter,
-        view.to_screen(canvas, anchor_pos),
-        align,
-        &lines,
+        // The area holds what is inked; the line box starts a little higher.
+        view.to_screen(canvas, vec2(area.min.0, area.min.1 - labels::LINE_INSET)),
+        Align2::LEFT_TOP,
+        &text,
         FontFamily::Proportional,
         view.zoom * COMPONENT_TEXT,
-        if selected {
-            palette.selected
-        } else {
-            palette.text
-        },
+        color,
     );
 }
 
@@ -546,12 +560,14 @@ pub fn draw_junction(painter: &Painter, view: View, canvas: Rect, p: GridPoint, 
     );
 }
 
-/// Draws a node label.
+/// Draws a node label: the dot at its anchor and its name in the area it was given.
+#[allow(clippy::too_many_arguments)] // reason: the same drawing context as the other items.
 pub fn draw_label(
     painter: &Painter,
     view: View,
     canvas: Rect,
     l: &NodeLabel,
+    area: Area,
     palette: &Palette,
     selected: bool,
     glow: Option<Color32>,
@@ -563,12 +579,30 @@ pub fn draw_label(
     };
     let at = view.point_to_screen(canvas, l.anchor);
     painter.circle_filled(at, (view.zoom * 0.18).max(2.0), color);
+    // A name far from its dot is tied to it by a line.
+    let dot = Area {
+        min: (l.anchor.x as f32, l.anchor.y as f32),
+        max: (l.anchor.x as f32, l.anchor.y as f32),
+    };
+    if area.distance(&dot) > 1.0 {
+        let near = vec2(
+            (l.anchor.x as f32).clamp(area.min.0, area.max.0),
+            (l.anchor.y as f32).clamp(area.min.1, area.max.1),
+        );
+        painter.line_segment(
+            [at, view.to_screen(canvas, near)],
+            Stroke::new(1.0, color.gamma_multiply(0.6)),
+        );
+    }
     // Reserved now so that the fill lies under the text it is measured from.
     let fill = painter.add(Shape::Noop);
     let rect = text::draw(
         painter,
-        at + vec2(view.zoom * 0.3, -view.zoom * 0.3),
-        Align2::LEFT_BOTTOM,
+        view.to_screen(
+            canvas,
+            vec2(area.min.0, area.min.1) + Vec2::splat(labels::NODE_PAD),
+        ),
+        Align2::LEFT_TOP,
         l.name.as_str(),
         FontFamily::Monospace,
         view.zoom * LABEL_TEXT,
@@ -665,6 +699,7 @@ mod tests {
     }
 
     use super::*;
+    use rigelspice_core::schematic::ComponentKind;
 
     #[test]
     fn orient_matches_core_orientation() {

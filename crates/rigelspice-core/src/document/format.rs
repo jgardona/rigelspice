@@ -22,13 +22,17 @@ use crate::netlist::writer::{generate_lenient, meter_element_names};
 use crate::painting::{Painting, Shape, UNITS_PER_GRID, geometry as painting_geometry};
 use crate::schematic::edit::{add_junction, add_label, add_painting, add_text_block, add_wire};
 use crate::schematic::{
-    Component, ComponentId, ComponentKind, ComponentParams, Designator, NodeName, Schematic,
-    TextOrigin,
+    Component, ComponentId, ComponentKind, ComponentParams, Designator, LabelOffset, NodeName,
+    Schematic, TextOrigin,
 };
 
 /// Highest file format version this build reads. It is written only for files with a symbol
 /// from a symbol file.
-pub const FORMAT_VERSION: u64 = 9;
+pub const FORMAT_VERSION: u64 = 10;
+
+/// The version written for a file with a label placed by hand, which earlier versions would
+/// lose.
+const VERSION_WITH_LABEL_OFFSETS: u64 = 10;
 
 /// The version written for a file with a symbol from a symbol file, which earlier versions would
 /// draw as a box.
@@ -215,7 +219,11 @@ pub fn to_text(s: &Schematic) -> String {
     let file_symbols = s.components.iter().any(
         |c| matches!(&c.params, ComponentParams::SpiceLibrary(d) if d.file_symbol().is_some()),
     );
-    let version = if file_symbols {
+    let label_offsets = s.components.iter().any(|c| c.label_offset.is_some())
+        || s.labels.iter().any(|l| l.text_offset.is_some());
+    let version = if label_offsets {
+        VERSION_WITH_LABEL_OFFSETS
+    } else if file_symbols {
         VERSION_WITH_FILE_SYMBOLS
     } else if polarized {
         VERSION_WITH_POLARIZED
@@ -276,6 +284,9 @@ pub fn to_text(s: &Schematic) -> String {
         {
             placement[key] = value;
         }
+        if let Some(offset) = c.label_offset {
+            placement["lb"] = json!([offset.x, offset.y]);
+        }
         if let Some(reading) = netlist.meters.iter().find(|m| m.component == c.id)
             && reading.elements != meter_element_names(c.kind(), &reading.designator)
         {
@@ -319,9 +330,11 @@ pub fn to_text(s: &Schematic) -> String {
         out.push(annotation(&json!({ "j": point(j) })));
     }
     for l in &s.labels {
-        out.push(annotation(
-            &json!({ "l": l.name.as_str(), "at": point(l.anchor) }),
-        ));
+        let mut label = json!({ "l": l.name.as_str(), "at": point(l.anchor) });
+        if let Some(offset) = l.text_offset {
+            label["lb"] = json!([offset.x, offset.y]);
+        }
+        out.push(annotation(&label));
     }
     for e in &netlist.elements {
         out.push(e.line.clone());
@@ -371,6 +384,8 @@ struct Placement {
     orientation: Orientation,
     hint: PlacementHint,
     line_no: usize,
+    /// Where the label was put by hand.
+    label_offset: Option<LabelOffset>,
     /// The library part of the component, when it uses one.
     part: Option<PartPlacement>,
     /// What a meter's placement holds.
@@ -385,6 +400,24 @@ struct MeterPlacement {
     designator: String,
     /// The names of its element lines.
     elements: Vec<String>,
+}
+
+/// Where a label was put by hand: `None` when the annotation holds no place.
+///
+/// Returns an error when it holds one that is malformed or out of range.
+fn parse_offset(obj: &Json) -> Result<Option<LabelOffset>, ()> {
+    let Some(value) = obj.get("lb") else {
+        return Ok(None);
+    };
+    let axis = |v: &Json| v.as_i64().and_then(|v| i32::try_from(v).ok());
+    let offset = match value.as_array().map(Vec::as_slice) {
+        Some([x, y]) => axis(x).zip(axis(y)).map(|(x, y)| LabelOffset { x, y }),
+        _ => None,
+    };
+    match offset {
+        Some(offset) if offset == offset.clamped() => Ok(Some(offset)),
+        _ => Err(()),
+    }
 }
 
 fn parse_meter(obj: &Json) -> Option<MeterPlacement> {
@@ -425,6 +458,7 @@ fn parse_placement(obj: &Json, line_no: usize) -> Option<Placement> {
             temp: obj.get("temp").and_then(Json::as_str).map(str::to_owned),
         },
         line_no,
+        label_offset: parse_offset(obj).unwrap_or_default(),
         meter: parse_meter(obj),
         external: obj
             .get("k")
@@ -492,6 +526,7 @@ fn restore_meters(
         restored.insert(key);
         let id = ComponentId(schematic.allocate_id());
         schematic.components.push(Component {
+            label_offset: placement.label_offset,
             id,
             designator: Some(designator),
             position: placement.at,
@@ -552,6 +587,7 @@ fn restore_externals(
         restored.insert(key);
         let id = ComponentId(schematic.allocate_id());
         schematic.components.push(Component {
+            label_offset: placement.label_offset,
             id,
             designator: Some(designator),
             position: placement.at,
@@ -637,7 +673,11 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         };
         if v.get("format").is_some() || paintings.accept(line_no, &v) {
             continue;
-        } else if let Some(name) = v.get("c").and_then(Json::as_str) {
+        }
+        if parse_offset(&v).is_err() {
+            warnings.push(bad("label place"));
+        }
+        if let Some(name) = v.get("c").and_then(Json::as_str) {
             match parse_placement(&v, line_no) {
                 Some(mut p) => {
                     let meter = p.meter.is_some() || p.external.is_some();
@@ -668,7 +708,11 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         } else if let Some(name) = v.get("l").and_then(Json::as_str) {
             match (NodeName::new(name), v.get("at").and_then(parse_point)) {
                 (Ok(name), Some(at)) => {
-                    add_label(&mut schematic, at, name);
+                    let id = add_label(&mut schematic, at, name);
+                    let offset = parse_offset(&v).unwrap_or_default();
+                    if let Some(l) = schematic.labels.iter_mut().find(|l| l.id == id) {
+                        l.text_offset = offset;
+                    }
                 }
                 _ => warnings.push(bad("label")),
             }
@@ -716,6 +760,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         let p = &placements[key];
         let id = ComponentId(schematic.allocate_id());
         schematic.components.push(Component {
+            label_offset: None,
             id,
             designator: None,
             position: p.at,
@@ -753,13 +798,18 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     for (_, placement) in with_part {
         if let Some(part) = placement.part {
             asked.push(part);
-            at.push((placement.at, placement.orientation, placement.line_no));
+            at.push((
+                placement.at,
+                placement.orientation,
+                placement.label_offset,
+                placement.line_no,
+            ));
         }
     }
     let resolution = part_format::resolve(&part_reader.finish(), &asked, &mut body);
     let mut part_designators = meter_designators;
     part_designators.extend(external_designators);
-    for ((restored, placement), (position, orientation, line_no)) in
+    for ((restored, placement), (position, orientation, label_offset, line_no)) in
         resolution.components.into_iter().zip(&asked).zip(at)
     {
         let Some(restored) = restored else {
@@ -776,6 +826,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
         part_designators.insert(restored.designator.as_str().to_ascii_lowercase());
         let id = ComponentId(schematic.allocate_id());
         schematic.components.push(Component {
+            label_offset,
             id,
             designator: Some(restored.designator),
             position,
@@ -808,6 +859,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
                 used.insert(key);
                 let id = ComponentId(schematic.allocate_id());
                 schematic.components.push(Component {
+                    label_offset: p.label_offset,
                     id,
                     designator: Some(el.designator),
                     position: p.at,

@@ -3,6 +3,7 @@
 pub mod component;
 pub mod designator;
 pub mod edit;
+pub mod label_layout;
 pub mod validate;
 
 use crate::geometry::{GeometryError, GridPoint, Orientation, Segment};
@@ -41,6 +42,32 @@ id_type!(
     TextBlockId
 );
 
+/// How far from its owner a label was put by hand: the center of its text, in tenths of a grid
+/// unit (feature 037).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct LabelOffset {
+    /// To the right of the owner.
+    pub x: i32,
+    /// Below the owner.
+    pub y: i32,
+}
+
+impl LabelOffset {
+    /// Tenths of a grid unit in one grid unit.
+    pub const UNITS_PER_GRID: i32 = 10;
+    /// The largest offset on each axis: 200 grid units.
+    pub const LIMIT: i32 = 200 * Self::UNITS_PER_GRID;
+
+    /// The offset with each axis brought within [`Self::LIMIT`].
+    pub fn clamped(self) -> Self {
+        let clamp = |v: i32| v.clamp(-Self::LIMIT, Self::LIMIT);
+        Self {
+            x: clamp(self.x),
+            y: clamp(self.y),
+        }
+    }
+}
+
 /// A placed circuit element.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Component {
@@ -54,6 +81,9 @@ pub struct Component {
     pub orientation: Orientation,
     /// Parameters; their variant determines the kind.
     pub params: ComponentParams,
+    /// Where the designator and value were put by hand, before orientation, so that the place
+    /// turns with the part. `None`: they are placed automatically. Always `None` for ground.
+    pub label_offset: Option<LabelOffset>,
 }
 
 impl Component {
@@ -156,6 +186,8 @@ pub struct NodeLabel {
     pub anchor: GridPoint,
     /// Node name.
     pub name: NodeName,
+    /// Where the name was put by hand, from the anchor. `None`: it is placed automatically.
+    pub text_offset: Option<LabelOffset>,
 }
 
 /// Where a text block came from.
@@ -290,8 +322,8 @@ impl Schematic {
                 .iter()
                 .map(|c| {
                     format!(
-                        "{:?}|{:?}|{:?}|{:?}",
-                        c.designator, c.position, c.orientation, c.params
+                        "{:?}|{:?}|{:?}|{:?}|{:?}",
+                        c.designator, c.position, c.orientation, c.params, c.label_offset
                     )
                 })
                 .collect();
@@ -313,11 +345,11 @@ impl Schematic {
             v.sort();
             v
         }
-        fn labels(s: &Schematic) -> Vec<(GridPoint, String)> {
+        fn labels(s: &Schematic) -> Vec<(GridPoint, String, Option<LabelOffset>)> {
             let mut v: Vec<_> = s
                 .labels
                 .iter()
-                .map(|l| (l.anchor, l.name.to_string()))
+                .map(|l| (l.anchor, l.name.to_string(), l.text_offset))
                 .collect();
             v.sort();
             v
@@ -401,6 +433,7 @@ mod tests {
         let mut s = Schematic::default();
         let id = ComponentId(s.allocate_id());
         let c = Component {
+            label_offset: None,
             id,
             designator: Some(Designator::new("R1", 'R').unwrap()),
             position: p(10, 10),

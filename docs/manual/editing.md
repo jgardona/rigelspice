@@ -42,6 +42,26 @@ them. Two different names on one node are an error, reported when you run the si
 To see the voltage of a node that has no label, you do not need to name it: wire a
 [voltmeter](meters.md) to it.
 
+## Where the text goes
+
+RigelSpice places the name and value of each part, the name of each meter and the name of each
+node label where it covers no wire, symbol, text block or other name. A name stays in its usual
+place while that place is free, and moves to another side when you draw something through it. In a
+very crowded drawing with no free place, it goes where it covers least.
+
+![A series circuit in which the name of the ammeter stands beside the meter, clear of the wire that enters it from above](images/editing-labels.png)
+
+To put a text somewhere else, drag it with the **Select** tool. Only the text moves: the part and
+its connections stay as they are. The text then keeps that place relative to its part, turns with
+it, and is saved with the circuit, even if a wire is later drawn through it. `Ctrl+Z` undoes the
+move and `Ctrl+Y` redoes it. There is no command to make a text automatic again once the move can
+no longer be undone.
+
+A node label has two handles: drag its **name** to move only the text, or its **dot** to move the
+label to another point, which can change what it connects.
+
+A circuit with a text that you placed cannot be opened by RigelSpice 0.6.12 or earlier.
+
 ## Selecting and changing
 
 With the **Select** tool:

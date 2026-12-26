@@ -1050,3 +1050,69 @@ fn a_labeled_meter_round_trips_and_may_not_take_a_node_name() {
         Err(GenerateError::MeterNamedAsNode(name)) if name == "Output"
     ));
 }
+
+/// A drawing with a resistor, a meter and a node label, and no hand-placed text.
+fn labeled_drawing() -> rigelspice_core::schematic::Schematic {
+    use rigelspice_core::geometry::{GridPoint, Orientation};
+    use rigelspice_core::schematic::edit::{add_label, add_wire, place_component};
+    use rigelspice_core::schematic::{ComponentKind, NodeName, Schematic};
+
+    let p = GridPoint::new;
+    let mut s = Schematic::new("labels");
+    place_component(
+        &mut s,
+        ComponentKind::Resistor,
+        p(0, 0),
+        Orientation::default(),
+    );
+    place_component(
+        &mut s,
+        ComponentKind::Ammeter,
+        p(10, 0),
+        Orientation::default(),
+    );
+    add_wire(&mut s, &[p(2, 0), p(8, 0)]).expect("wire");
+    add_label(&mut s, p(5, 0), NodeName::new("out").expect("name"));
+    s
+}
+
+#[test]
+fn hand_placed_labels_round_trip() {
+    use rigelspice_core::document::format::{from_text, to_text};
+    use rigelspice_core::schematic::LabelOffset;
+
+    let mut s = labeled_drawing();
+    let plain = to_text(&s);
+    assert!(!plain.contains("\"lb\""), "{plain}");
+    assert!(!plain.contains("\"version\":10"), "{plain}");
+
+    s.components[0].label_offset = Some(LabelOffset { x: 0, y: -25 });
+    s.components[1].label_offset = Some(LabelOffset { x: 31, y: 4 });
+    s.labels[0].text_offset = Some(LabelOffset { x: 20, y: -10 });
+    let text = to_text(&s);
+    assert!(text.contains("\"version\":10"), "{text}");
+    for lb in ["\"lb\":[0,-25]", "\"lb\":[31,4]", "\"lb\":[20,-10]"] {
+        assert!(text.contains(lb), "{lb} in {text}");
+    }
+    let loaded = from_text(&text).expect("readable");
+    assert!(loaded.warnings.is_empty(), "{:?}", loaded.warnings);
+    assert!(loaded.schematic.content_eq(&s));
+    assert!(!loaded.schematic.content_eq(&labeled_drawing()));
+}
+
+#[test]
+fn a_bad_label_place_is_ignored_with_a_warning() {
+    use rigelspice_core::document::format::{from_text, to_text};
+    use rigelspice_core::schematic::LabelOffset;
+
+    let mut s = labeled_drawing();
+    s.components[0].label_offset = Some(LabelOffset { x: 7, y: 7 });
+    s.labels[0].text_offset = Some(LabelOffset { x: 9, y: 9 });
+    let text = to_text(&s);
+    for bad in ["[7]", "\"up\"", "[2001,0]", "[0,-2001]"] {
+        let broken = text.replace("[7,7]", bad).replace("[9,9]", bad);
+        let loaded = from_text(&broken).expect("readable");
+        assert_eq!(loaded.warnings.len(), 2, "{bad}: {:?}", loaded.warnings);
+        assert!(loaded.schematic.content_eq(&labeled_drawing()), "{bad}");
+    }
+}

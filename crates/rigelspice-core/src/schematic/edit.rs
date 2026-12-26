@@ -9,9 +9,10 @@ use crate::geometry::{GeometryError, GridPoint, Orientation};
 use crate::painting::{PaintPoint, Painting, PaintingError, PaintingId, Shape, geometry};
 use crate::units::Value;
 
+use super::label_layout::LabelOwner;
 use super::{
-    Component, ComponentId, ComponentKind, ComponentParams, Designator, LabelId, NodeLabel,
-    NodeName, Schematic, TextBlock, TextBlockId, TextOrigin, Wire, WireId, simplify,
+    Component, ComponentId, ComponentKind, ComponentParams, Designator, LabelId, LabelOffset,
+    NodeLabel, NodeName, Schematic, TextBlock, TextBlockId, TextOrigin, Wire, WireId, simplify,
 };
 
 /// Places a new component with default parameters and the lowest unused designator (FR-009).
@@ -26,6 +27,7 @@ pub fn place_component(
         .map(|prefix| Designator::next_free(prefix, s.taken_designators()));
     let id = ComponentId(s.allocate_id());
     s.components.push(Component {
+        label_offset: None,
         id,
         designator,
         position: at,
@@ -58,6 +60,7 @@ pub fn add_junction(s: &mut Schematic, at: GridPoint) {
 pub fn add_label(s: &mut Schematic, at: GridPoint, name: NodeName) -> LabelId {
     let id = LabelId(s.allocate_id());
     s.labels.push(NodeLabel {
+        text_offset: None,
         id,
         anchor: at,
         name,
@@ -147,6 +150,26 @@ pub fn set_text(s: &mut Schematic, id: TextBlockId, text: impl Into<String>) -> 
             true
         }
         None => false,
+    }
+}
+
+/// Puts the text of a label by hand, `offset` from its owner, brought within the limit.
+///
+/// Returns `false` when there is no such owner or it has no text, as a ground.
+pub fn set_label_offset(s: &mut Schematic, owner: LabelOwner, offset: LabelOffset) -> bool {
+    let offset = Some(offset.clamped());
+    match owner {
+        LabelOwner::Component(id) => s
+            .component_mut(id)
+            .filter(|c| c.kind() != ComponentKind::Ground)
+            .map(|c| c.label_offset = offset)
+            .is_some(),
+        LabelOwner::Node(id) => s
+            .labels
+            .iter_mut()
+            .find(|l| l.id == id)
+            .map(|l| l.text_offset = offset)
+            .is_some(),
     }
 }
 
@@ -479,6 +502,29 @@ mod tests {
 
     fn p(x: i32, y: i32) -> GridPoint {
         GridPoint::new(x, y)
+    }
+
+    #[test]
+    fn a_label_offset_is_clamped_and_ground_has_no_label() {
+        let mut s = Schematic::default();
+        let at = GridPoint::new(0, 0);
+        let r = place_component(&mut s, ComponentKind::Resistor, at, Orientation::default());
+        let g = place_component(&mut s, ComponentKind::Ground, at, Orientation::default());
+        let far = LabelOffset { x: 5000, y: -5000 };
+        assert!(set_label_offset(&mut s, LabelOwner::Component(r), far));
+        assert_eq!(
+            s.components[0].label_offset,
+            Some(LabelOffset {
+                x: LabelOffset::LIMIT,
+                y: -LabelOffset::LIMIT
+            })
+        );
+        assert!(!set_label_offset(&mut s, LabelOwner::Component(g), far));
+        assert!(!set_label_offset(
+            &mut s,
+            LabelOwner::Node(LabelId(99)),
+            far
+        ));
     }
 
     #[test]

@@ -44,8 +44,20 @@ write it in braces: `{rload}`.
 | **Polarized Capacitor** | C | the same as the capacitor |
 | **Inductor** | L | **Inductance**; optional initial current **IC** |
 | **Ground** | — | none; it marks node `0` |
+| **Chassis Ground** | — | none; it marks node `0` |
+| **Digital Ground** | — | none; it marks node `0` |
 
 Initial values are used by a transient analysis written with `uic`.
+
+![The three ground symbols on the canvas: the ground with three bars, the chassis ground with slanted strokes and the digital ground with a triangle](images/grounds.png)
+
+The three grounds are the same node to the simulator: **Chassis Ground** and **Digital Ground**
+only show what a connection is for, so a circuit simulates the same whichever you draw. They do
+not separate the grounds; to model the path between them, give one side a node label and wire a
+part from it to ground. Press `G` once, twice or three times to attach the ground, the chassis
+ground or the digital ground. To change one kind into another, delete the symbol and place the
+other. Versions of RigelSpice before 0.6.14 do not open a circuit that holds a chassis or digital
+ground.
 
 The **Polarized Capacitor** is drawn as electrolytic and tantalum capacitors are in schematics: a
 straight plate, a curved plate, and a `+` beside the straight plate, which is the positive pin

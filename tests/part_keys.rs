@@ -248,3 +248,29 @@ fn the_tooltips_name_the_keys() {
     assert_eq!(tooltip("Ammeter"), "Ammeter (P, press 2 times)");
     assert_eq!(tooltip("Text Block"), "Text Block");
 }
+
+/// Feature 038: `G` cycles through the ground kinds, and a click places the kind shown.
+#[test]
+fn g_cycles_through_the_ground_kinds() {
+    use ComponentKind::{ChassisGround, DigitalGround, Ground};
+    let mut f = fixture();
+    press(&mut f, Key::R);
+    let mut seen = Vec::new();
+    for _ in 0..4 {
+        press(&mut f, Key::G);
+        seen.push(attached(&f).unwrap());
+    }
+    assert_eq!(seen, [Ground, ChassisGround, DigitalGround, Ground]);
+    assert!(
+        common::drawn_texts(&f)
+            .iter()
+            .any(|(t, _)| t.contains("G again for the next"))
+    );
+    press(&mut f, Key::G);
+    for x in [20, 30] {
+        let at = f.grid_to_screen(p(x, 20));
+        f.click_at(at);
+    }
+    assert_eq!(count(&f, ChassisGround), 2);
+    assert_eq!(attached(&f), Some(ChassisGround), "still attached");
+}

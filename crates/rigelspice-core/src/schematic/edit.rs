@@ -161,7 +161,7 @@ pub fn set_label_offset(s: &mut Schematic, owner: LabelOwner, offset: LabelOffse
     match owner {
         LabelOwner::Component(id) => s
             .component_mut(id)
-            .filter(|c| c.kind() != ComponentKind::Ground)
+            .filter(|c| !c.kind().is_ground())
             .map(|c| c.label_offset = offset)
             .is_some(),
         LabelOwner::Node(id) => s
@@ -499,6 +499,7 @@ pub fn paste(s: &mut Schematic, clip: &ClipboardContent, offset: GridPoint) -> S
 mod tests {
     use super::*;
     use crate::connectivity::Connectivity;
+    use crate::document::Document;
 
     fn p(x: i32, y: i32) -> GridPoint {
         GridPoint::new(x, y)
@@ -525,6 +526,30 @@ mod tests {
             LabelOwner::Node(LabelId(99)),
             far
         ));
+    }
+
+    #[test]
+    fn copies_and_undo_keep_each_ground_kind() {
+        for kind in ComponentKind::ALL.into_iter().filter(|k| k.is_ground()) {
+            let mut doc = Document::default();
+            let id = doc.apply(|s| place_component(s, kind, p(0, 0), Orientation::default()));
+            let sel = Selection {
+                components: [id].into(),
+                ..Selection::default()
+            };
+            let clip = copy_items(&doc.schematic, &sel);
+            doc.apply(|s| paste(s, &clip, p(5, 0)));
+            let kinds: Vec<_> = doc.schematic.components.iter().map(|c| c.kind()).collect();
+            assert_eq!(kinds, [kind, kind]);
+            assert!(doc.undo());
+            assert_eq!(doc.schematic.components[0].kind(), kind);
+            let far = LabelOffset { x: 1, y: 1 };
+            assert!(!set_label_offset(
+                &mut doc.schematic,
+                LabelOwner::Component(id),
+                far
+            ));
+        }
     }
 
     #[test]

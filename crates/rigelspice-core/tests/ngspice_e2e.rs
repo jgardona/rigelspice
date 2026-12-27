@@ -174,6 +174,8 @@ fn working_dir_with_spaces_and_non_ascii_include() {
 struct Builder {
     s: Schematic,
     x: i32,
+    /// The symbol drawn for node `0`.
+    ground: ComponentKind,
 }
 
 impl Builder {
@@ -181,6 +183,7 @@ impl Builder {
         Self {
             s: Schematic::new("generated"),
             x: 0,
+            ground: ComponentKind::Ground,
         }
     }
 
@@ -213,12 +216,7 @@ impl Builder {
         let points = self.s.component(id).unwrap().terminal_points();
         for (point, node) in points.into_iter().zip(nodes) {
             if *node == "0" {
-                place_component(
-                    &mut self.s,
-                    ComponentKind::Ground,
-                    point,
-                    Orientation::default(),
-                );
+                place_component(&mut self.s, self.ground, point, Orientation::default());
             } else {
                 add_label(&mut self.s, point, NodeName::new(node).unwrap());
             }
@@ -437,7 +435,8 @@ fn every_kind_circuit() -> Schematic {
         let (a, c) = (a.as_str(), c.as_str());
         // A resistor feeds the node of each component from the supply.
         match kind {
-            Ground => continue,
+            // Grounds are drawn where a node is `0`.
+            _ if kind.is_ground() => continue,
             // They need a file or a model of their own; `external_sim` runs them.
             _ if kind.is_file_component() => continue,
             VoltageSwitch => {
@@ -502,6 +501,11 @@ fn every_kind_circuit() -> Schematic {
     // Gear integration: with the ideal lines and coupled windings of feature 024 in one circuit,
     // the default trapezoidal method fails on a few nodes for lack of damping (observed with
     // ngspice-47); each part runs alone under the default method in `missing_parts_sim`.
+    // One load on each of the other ground symbols.
+    for kind in [ChassisGround, DigitalGround] {
+        b.ground = kind;
+        b.add(Resistor, &["sup", "0"], &[]);
+    }
     b.analysis(".options method=gear\n.tran 10u 2m")
 }
 
@@ -1735,4 +1739,27 @@ fn a_running_simulation_gives_its_output_as_it_arrives() {
         !log.iter().any(|l| l.text.contains("Reference value")),
         "{log:?}"
     );
+}
+
+/// Feature 038: every ground symbol is node `0`.
+#[test]
+fn every_ground_kind_gives_the_same_operating_point() {
+    for kind in ComponentKind::ALL.into_iter().filter(|k| k.is_ground()) {
+        let mut b = Builder::new();
+        b.ground = kind;
+        b.add(
+            ComponentKind::DcVoltageSource,
+            &["in", "0"],
+            &[("dc", "10")],
+        );
+        b.add(ComponentKind::Resistor, &["in", "mid"], &[("r", "3k")]);
+        b.add(ComponentKind::Resistor, &["mid", "0"], &[("r", "1k")]);
+        let schematic = b.analysis(".op");
+        let rs = run_ok(&generate(&schematic).unwrap().text());
+        let VectorData::Real(v) = &rs.plots[0].vector("v(mid)").unwrap().data else {
+            panic!("v(mid) is not real");
+        };
+        // Analytical: 10 V × 1k / (3k + 1k).
+        assert!((v[0] - 2.5).abs() < 1e-9, "{kind:?}: {}", v[0]);
+    }
 }

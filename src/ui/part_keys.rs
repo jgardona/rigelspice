@@ -15,7 +15,7 @@ pub const FAMILIES: [(Key, &[ComponentKind]); 17] = [
     (Key::R, &[Resistor]),
     (Key::C, &[Capacitor, PolarizedCapacitor]),
     (Key::L, &[Inductor]),
-    (Key::G, &[Ground]),
+    (Key::G, &[Ground, ChassisGround, DigitalGround]),
     (Key::E, &[Vcvs, Vccs, Cccs, Ccvs]),
     (Key::S, &[VoltageSwitch, CurrentSwitch]),
     (Key::O, &[OpAmp]),
@@ -105,7 +105,6 @@ mod tests {
     #[test]
     fn a_family_of_one_keeps_its_kind() {
         assert_eq!(next(Key::R, Some(Resistor)), Some(Resistor));
-        assert_eq!(next(Key::G, Some(Ground)), Some(Ground));
     }
 
     #[test]
@@ -153,6 +152,7 @@ mod tests {
         assert_eq!(key_of(Ammeter), Some((Key::P, 2)));
         assert_eq!(key_of(XspiceGeneric), Some((Key::X, 4)));
         assert_eq!(key_of(Ground), Some((Key::G, 1)));
+        assert_eq!(key_of(DigitalGround), Some((Key::G, 3)));
     }
 
     #[test]

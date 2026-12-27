@@ -1,6 +1,9 @@
 # RigelSpice User Manual
 
-Describes RigelSpice 0.6.13. The **Help** menu shows the version you have installed.
+Describes RigelSpice 0.6.14. The **Help** menu shows the version you have installed.
+
+**New in 0.6.14:** [chassis and digital ground symbols](components.md); press `G` again to choose
+one.
 
 **New in 0.6.10:** the [Symbol Editor](symbol-editor.md), in a tab beside the schematic, and
 symbols from `.rsym` files for [library devices](file-components.md#a-symbol-from-a-file).

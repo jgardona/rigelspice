@@ -4,7 +4,7 @@ mod common;
 
 use common::TempDir;
 use rigelspice_core::document::Document;
-use rigelspice_core::document::format::FormatError;
+use rigelspice_core::document::format::{FormatError, from_text, to_text};
 use rigelspice_core::document::io::{DocumentIoError, load, save};
 use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
 use rigelspice_core::netlist::{GenerateError, generate};
@@ -30,7 +30,12 @@ fn full_schematic() -> Schematic {
     let mut x = 0;
     // The meters raise the file version, so they have their own tests.
     for kind in ComponentKind::ALL.into_iter().filter(|k| {
-        !k.is_meter() && !k.is_file_component() && !k.needs_format_7() && !k.needs_format_8()
+        // The other ground kinds raise it too.
+        !k.is_meter()
+            && !k.is_file_component()
+            && !k.needs_format_7()
+            && !k.needs_format_8()
+            && (!k.is_ground() || *k == ComponentKind::Ground)
     }) {
         let id = place_component(
             &mut s,
@@ -1115,4 +1120,64 @@ fn a_bad_label_place_is_ignored_with_a_warning() {
         assert_eq!(loaded.warnings.len(), 2, "{bad}: {:?}", loaded.warnings);
         assert!(loaded.schematic.content_eq(&labeled_drawing()), "{bad}");
     }
+}
+
+/// Feature 038, `contracts/circuit-file.md`: one ground of each kind.
+fn grounds() -> Schematic {
+    use ComponentKind::{ChassisGround, DigitalGround, Ground};
+    let mut s = Schematic::new("grounds");
+    for (kind, x, rotation, mirrored) in [
+        (Ground, 0, Rotation::R0, false),
+        (ChassisGround, 10, Rotation::R90, true),
+        (DigitalGround, 20, Rotation::R180, false),
+    ] {
+        place_component(&mut s, kind, p(x, 0), Orientation { rotation, mirrored });
+    }
+    s
+}
+
+/// What a reload must preserve of the grounds.
+fn placed_grounds(s: &Schematic) -> Vec<(ComponentKind, GridPoint, Orientation)> {
+    s.components
+        .iter()
+        .map(|c| (c.kind(), c.position, c.orientation))
+        .collect()
+}
+
+#[test]
+fn every_ground_kind_is_saved_and_read_back() {
+    let s = grounds();
+    let text = to_text(&s);
+    assert!(text.contains("\"version\":11"), "{text}");
+    assert!(text.contains("\"k\":\"chassis\""), "{text}");
+    assert!(text.contains("\"k\":\"digital\""), "{text}");
+    let parsed = from_text(&text).unwrap();
+    assert!(parsed.warnings.is_empty(), "{:?}", parsed.warnings);
+    assert_eq!(placed_grounds(&parsed.schematic), placed_grounds(&s));
+}
+
+#[test]
+fn an_ordinary_ground_is_written_as_before() {
+    let mut s = Schematic::new("grounds");
+    place_component(
+        &mut s,
+        ComponentKind::Ground,
+        p(0, 0),
+        Orientation::default(),
+    );
+    let text = to_text(&s);
+    assert!(text.contains("\"version\":2"), "{text}");
+    assert!(!text.contains("\"k\""), "{text}");
+}
+
+#[test]
+fn an_unknown_ground_kind_loads_as_ordinary_with_a_warning() {
+    let text = to_text(&grounds()).replace("\"chassis\"", "\"earth\"");
+    let parsed = from_text(&text).unwrap();
+    assert_eq!(parsed.schematic.components[1].kind(), ComponentKind::Ground);
+    assert!(
+        parsed.warnings.iter().any(|w| w.message.contains("earth")),
+        "{:?}",
+        parsed.warnings
+    );
 }

@@ -678,7 +678,9 @@ pub fn component_lines(
                 ))
             }
         }
-        ComponentParams::Ground => ComponentLines::default(),
+        ComponentParams::Ground
+        | ComponentParams::ChassisGround
+        | ComponentParams::DigitalGround => ComponentLines::default(),
         ComponentParams::Diode(_)
         | ComponentParams::ZenerDiode(_)
         | ComponentParams::SchottkyDiode(_)

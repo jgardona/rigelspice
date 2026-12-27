@@ -847,7 +847,7 @@ pub fn show(
                         let is_ground = doc
                             .schematic
                             .component(id)
-                            .is_some_and(|c| c.kind() == ComponentKind::Ground);
+                            .is_some_and(|c| c.kind().is_ground());
                         if !is_ground {
                             out.open_params = Some(id);
                         }

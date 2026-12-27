@@ -28,7 +28,11 @@ use crate::schematic::{
 
 /// Highest file format version this build reads. It is written only for files with a symbol
 /// from a symbol file.
-pub const FORMAT_VERSION: u64 = 10;
+pub const FORMAT_VERSION: u64 = 11;
+
+/// The version of a file with a chassis or digital ground, which earlier versions would turn
+/// into an ordinary one.
+const VERSION_WITH_GROUND_KINDS: u64 = 11;
 
 /// The version written for a file with a label placed by hand, which earlier versions would
 /// lose.
@@ -126,6 +130,8 @@ fn placement_extras(c: &Component) -> Vec<(&'static str, Json)> {
         | ComponentParams::VoltageSwitch(..)
         | ComponentParams::CurrentSwitch(..)
         | ComponentParams::Ground
+        | ComponentParams::ChassisGround
+        | ComponentParams::DigitalGround
         | ComponentParams::PulseVoltageSource(_)
         | ComponentParams::PwlVoltageSource(_)
         | ComponentParams::DcCurrentSource(_)
@@ -201,9 +207,20 @@ fn kind_fits(designator: &str, kind: &str) -> bool {
         Some('K') => &["mutual2", "mutual3"],
         Some('J') => &["njfet", "pjfet"],
         Some('T') => &["tline", "tline4"],
+        // A ground line; an unknown ground kind is reported where grounds are read.
+        Some('#') => return true,
         _ => &[],
     };
     allowed.contains(&kind)
+}
+
+/// The `k` of a ground line; an ordinary ground has none.
+fn ground_hint(kind: ComponentKind) -> Option<&'static str> {
+    match kind {
+        ComponentKind::ChassisGround => Some("chassis"),
+        ComponentKind::DigitalGround => Some("digital"),
+        _ => None,
+    }
 }
 
 /// Serializes a schematic (rule 6 of the file format contract).
@@ -221,7 +238,10 @@ pub fn to_text(s: &Schematic) -> String {
     );
     let label_offsets = s.components.iter().any(|c| c.label_offset.is_some())
         || s.labels.iter().any(|l| l.text_offset.is_some());
-    let version = if label_offsets {
+    let ground_kinds = s.components.iter().any(|c| ground_hint(c.kind()).is_some());
+    let version = if ground_kinds {
+        VERSION_WITH_GROUND_KINDS
+    } else if label_offsets {
         VERSION_WITH_LABEL_OFFSETS
     } else if file_symbols {
         VERSION_WITH_FILE_SYMBOLS
@@ -313,14 +333,18 @@ pub fn to_text(s: &Schematic) -> String {
     let mut grounds: Vec<&Component> = s
         .components
         .iter()
-        .filter(|c| c.kind() == ComponentKind::Ground)
+        .filter(|c| c.kind().is_ground())
         .collect();
     grounds.sort_by_key(|c| (c.position.y, c.position.x));
     for (k, c) in grounds.iter().enumerate() {
         let (rot, mir) = orientation(c.orientation);
-        out.push(annotation(&json!({
+        let mut placement = json!({
             "c": format!("#gnd{}", k + 1), "at": point(c.position), "rot": rot, "mir": mir
-        })));
+        });
+        if let Some(hint) = ground_hint(c.kind()) {
+            placement["k"] = json!(hint);
+        }
+        out.push(annotation(&placement));
     }
     for w in &s.wires {
         let pts: Vec<Json> = w.points().iter().map(|&p| point(p)).collect();
@@ -758,6 +782,19 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
     ground_keys.sort();
     for key in ground_keys {
         let p = &placements[key];
+        let kind = match p.hint.kind.as_deref() {
+            None => ComponentKind::Ground,
+            Some(hint) => ComponentKind::ALL
+                .into_iter()
+                .find(|&kind| ground_hint(kind) == Some(hint))
+                .unwrap_or_else(|| {
+                    warnings.push(LoadWarning {
+                        line_no: Some(p.line_no),
+                        message: format!("unknown ground kind `{hint}` read as an ordinary ground"),
+                    });
+                    ComponentKind::Ground
+                }),
+        };
         let id = ComponentId(schematic.allocate_id());
         schematic.components.push(Component {
             label_offset: None,
@@ -765,7 +802,7 @@ pub fn from_text(text: &str) -> Result<ParsedDocument, FormatError> {
             designator: None,
             position: p.at,
             orientation: p.orientation,
-            params: ComponentParams::defaults(ComponentKind::Ground),
+            params: ComponentParams::defaults(kind),
         });
     }
 

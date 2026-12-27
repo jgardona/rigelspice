@@ -33,6 +33,10 @@ pub enum ComponentKind {
     CurrentSwitch,
     /// Ground symbol; its terminal is node `0`.
     Ground,
+    /// Chassis ground symbol; electrically the same node `0` as `Ground`.
+    ChassisGround,
+    /// Digital ground symbol; electrically the same node `0` as `Ground`.
+    DigitalGround,
     /// General-purpose diode (`D`).
     Diode,
     /// Zener diode (`D`).
@@ -107,7 +111,7 @@ pub enum ComponentKind {
 
 impl ComponentKind {
     /// Every kind, in component bar order.
-    pub const ALL: [ComponentKind; 44] = [
+    pub const ALL: [ComponentKind; 46] = [
         ComponentKind::Resistor,
         ComponentKind::Capacitor,
         ComponentKind::PolarizedCapacitor,
@@ -117,6 +121,8 @@ impl ComponentKind {
         ComponentKind::VoltageSwitch,
         ComponentKind::CurrentSwitch,
         ComponentKind::Ground,
+        ComponentKind::ChassisGround,
+        ComponentKind::DigitalGround,
         ComponentKind::Diode,
         ComponentKind::ZenerDiode,
         ComponentKind::SchottkyDiode,
@@ -238,7 +244,11 @@ impl ComponentKind {
             }
             ComponentKind::VoltageSwitch => Some('S'),
             ComponentKind::CurrentSwitch => Some('W'),
-            ComponentKind::Ground | ComponentKind::Voltmeter | ComponentKind::Ammeter => None,
+            ComponentKind::Ground
+            | ComponentKind::ChassisGround
+            | ComponentKind::DigitalGround
+            | ComponentKind::Voltmeter
+            | ComponentKind::Ammeter => None,
             ComponentKind::Diode
             | ComponentKind::ZenerDiode
             | ComponentKind::SchottkyDiode
@@ -276,6 +286,14 @@ impl ComponentKind {
         self.part_symbol().is_some()
     }
 
+    /// Whether this is a ground symbol of any kind: all of them are node `0`.
+    pub fn is_ground(self) -> bool {
+        matches!(
+            self,
+            ComponentKind::Ground | ComponentKind::ChassisGround | ComponentKind::DigitalGround
+        )
+    }
+
     /// Returns a human-readable name.
     pub fn display_name(self) -> &'static str {
         match self {
@@ -288,6 +306,8 @@ impl ComponentKind {
             ComponentKind::VoltageSwitch => "Voltage-Controlled Switch",
             ComponentKind::CurrentSwitch => "Current-Controlled Switch",
             ComponentKind::Ground => "Ground",
+            ComponentKind::ChassisGround => "Chassis Ground",
+            ComponentKind::DigitalGround => "Digital Ground",
             ComponentKind::Diode => "Diode",
             ComponentKind::ZenerDiode => "Zener Diode",
             ComponentKind::SchottkyDiode => "Schottky Diode",
@@ -500,6 +520,10 @@ pub enum ComponentParams {
     CurrentSwitch(CurrentSwitchParams, SwitchState),
     /// Ground has no parameters.
     Ground,
+    /// Chassis ground has no parameters.
+    ChassisGround,
+    /// Digital ground has no parameters.
+    DigitalGround,
     /// General-purpose diode model.
     Diode(DeviceModel<DiodeParams>),
     /// Zener diode model.
@@ -591,6 +615,8 @@ impl ComponentParams {
                 Self::CurrentSwitch(CurrentSwitchParams::default(), SwitchState::Off)
             }
             ComponentKind::Ground => Self::Ground,
+            ComponentKind::ChassisGround => Self::ChassisGround,
+            ComponentKind::DigitalGround => Self::DigitalGround,
             ComponentKind::Diode => Self::Diode(DeviceModel::default()),
             ComponentKind::ZenerDiode => Self::ZenerDiode(DeviceModel::default()),
             ComponentKind::SchottkyDiode => {
@@ -649,6 +675,8 @@ impl ComponentParams {
             Self::VoltageSwitch(..) => ComponentKind::VoltageSwitch,
             Self::CurrentSwitch(..) => ComponentKind::CurrentSwitch,
             Self::Ground => ComponentKind::Ground,
+            Self::ChassisGround => ComponentKind::ChassisGround,
+            Self::DigitalGround => ComponentKind::DigitalGround,
             Self::Diode(_) => ComponentKind::Diode,
             Self::ZenerDiode(_) => ComponentKind::ZenerDiode,
             Self::SchottkyDiode(_) => ComponentKind::SchottkyDiode,
@@ -799,7 +827,7 @@ impl ComponentParams {
             Self::OpAmp(OpAmpModel::Library(_)) => &SUPPLIED_OPAMP,
             Self::VoltageSwitch(..) => &SWITCH,
             Self::CurrentSwitch(..) => &TWO_H,
-            Self::Ground => &GROUND,
+            Self::Ground | Self::ChassisGround | Self::DigitalGround => &GROUND,
             Self::Voltmeter | Self::Ammeter => &METER,
             Self::SpiceLibrary(d) => d.terminals(),
             Self::SpiceNetlist(d) => d.terminals(),
@@ -832,7 +860,11 @@ impl ComponentParams {
             }
             Self::VoltageSwitch(..) => VoltageSwitchParams::META,
             Self::CurrentSwitch(..) => CurrentSwitchParams::META,
-            Self::Ground | Self::Voltmeter | Self::Ammeter => &[],
+            Self::Ground
+            | Self::ChassisGround
+            | Self::DigitalGround
+            | Self::Voltmeter
+            | Self::Ammeter => &[],
             Self::SpiceLibrary(_)
             | Self::SpiceNetlist(_)
             | Self::SpiceGeneric(_)
@@ -876,7 +908,11 @@ impl ComponentParams {
             Self::BehavioralVoltageSource(p) | Self::BehavioralCurrentSource(p) => p.values(),
             Self::VoltageSwitch(p, _) => p.values(),
             Self::CurrentSwitch(p, _) => p.values(),
-            Self::Ground | Self::Voltmeter | Self::Ammeter => Vec::new(),
+            Self::Ground
+            | Self::ChassisGround
+            | Self::DigitalGround
+            | Self::Voltmeter
+            | Self::Ammeter => Vec::new(),
             Self::SpiceLibrary(_)
             | Self::SpiceNetlist(_)
             | Self::SpiceGeneric(_)
@@ -920,7 +956,11 @@ impl ComponentParams {
             Self::BehavioralVoltageSource(p) | Self::BehavioralCurrentSource(p) => p.values_mut(),
             Self::VoltageSwitch(p, _) => p.values_mut(),
             Self::CurrentSwitch(p, _) => p.values_mut(),
-            Self::Ground | Self::Voltmeter | Self::Ammeter => Vec::new(),
+            Self::Ground
+            | Self::ChassisGround
+            | Self::DigitalGround
+            | Self::Voltmeter
+            | Self::Ammeter => Vec::new(),
             Self::SpiceLibrary(_)
             | Self::SpiceNetlist(_)
             | Self::SpiceGeneric(_)
@@ -1189,7 +1229,11 @@ impl ComponentParams {
             Self::BehavioralCurrentSource(p) => shorten(&format!("I={}", p.expr)),
             Self::VoltageSwitch(p, s) => format!("Vt={} {}", p.vt, s.keyword()),
             Self::CurrentSwitch(p, s) => format!("{} It={} {}", p.control, p.it, s.keyword()),
-            Self::Ground | Self::Voltmeter | Self::Ammeter => String::new(),
+            Self::Ground
+            | Self::ChassisGround
+            | Self::DigitalGround
+            | Self::Voltmeter
+            | Self::Ammeter => String::new(),
             Self::SpiceLibrary(d) => d
                 .definition()
                 .map_or_else(|| "no part".to_owned(), |d| d.part().to_owned()),
@@ -1306,7 +1350,9 @@ mod tests {
                 | ComponentKind::TransmissionLine4 => 4,
                 ComponentKind::SymmetricTransformer | ComponentKind::MutualInductors3 => 6,
                 ComponentKind::OpAmp | ComponentKind::Njfet | ComponentKind::Pjfet => 3,
-                ComponentKind::Ground => 1,
+                ComponentKind::Ground
+                | ComponentKind::ChassisGround
+                | ComponentKind::DigitalGround => 1,
                 // Without a file there are no pins.
                 ComponentKind::SpiceLibrary | ComponentKind::SpiceNetlist => 0,
                 ComponentKind::SpiceGeneric

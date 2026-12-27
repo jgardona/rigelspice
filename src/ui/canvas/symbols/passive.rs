@@ -96,3 +96,18 @@ pub(super) fn ground(pen: &Pen<'_>) {
     pen.line((-0.45, 0.9), (0.45, 0.9));
     pen.line((-0.2, 1.2), (0.2, 1.2));
 }
+
+pub(super) fn chassis_ground(pen: &Pen<'_>) {
+    pen.line((0.0, 0.0), (0.0, 0.6));
+    pen.line((-0.7, 0.6), (0.7, 0.6));
+    for x in [-0.35, 0.2, 0.7] {
+        pen.line((x, 0.6), (x - 0.35, 1.1));
+    }
+}
+
+pub(super) fn digital_ground(pen: &Pen<'_>) {
+    pen.line((0.0, 0.0), (0.0, 0.6));
+    pen.line((-0.7, 0.6), (0.7, 0.6));
+    pen.line((0.7, 0.6), (0.0, 1.3));
+    pen.line((0.0, 1.3), (-0.7, 0.6));
+}

@@ -69,7 +69,7 @@ is open, and with `Ctrl`, `Alt` or `Shift` held.
 | `R` | resistor |
 | `C` | capacitor, then polarized capacitor |
 | `L` | inductor |
-| `G` | ground |
+| `G` | ground, then chassis ground, digital ground |
 | `D` | diode, then Zener, Schottky, LED |
 | `Q` | NPN transistor, then PNP |
 | `M` | N-channel MOSFET, then P-channel |

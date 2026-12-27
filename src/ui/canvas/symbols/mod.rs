@@ -300,7 +300,9 @@ fn bounds(params: &ComponentParams) -> (Vec2, Vec2) {
         | ComponentParams::SpiceNetlist(_)
         | ComponentParams::SpiceGeneric(_)
         | ComponentParams::XspiceGeneric(_) => boxed::bounds(params),
-        ComponentParams::Ground => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
+        ComponentParams::Ground
+        | ComponentParams::ChassisGround
+        | ComponentParams::DigitalGround => (vec2(0.8, 1.3), vec2(0.0, 0.7)),
         // The body; the value box, which stays horizontal, is added by `meter::extent`.
         ComponentParams::Voltmeter | ComponentParams::Ammeter => {
             centered(2.0, meter::BODY_HALF_HEIGHT)
@@ -365,9 +367,10 @@ pub fn icon_center(params: &ComponentParams, o: Orientation) -> Vec2 {
 /// Half extent and center, from the symbol origin, of what a symbol draws, which labels keep
 /// clear of. Ground, and a two-terminal part with a flat body, draw less than their hit boxes hold.
 pub(crate) fn drawn_extent(params: &ComponentParams, o: Orientation) -> (Vec2, Vec2) {
-    if matches!(params, ComponentParams::Ground) {
-        let half = orient(o, vec2(0.7, 0.6));
-        return (vec2(half.x.abs(), half.y.abs()), orient(o, vec2(0.0, 0.6)));
+    if params.kind().is_ground() {
+        // Down to y = 1.3, where the digital ground's triangle ends.
+        let half = orient(o, vec2(0.7, 0.65));
+        return (vec2(half.x.abs(), half.y.abs()), orient(o, vec2(0.0, 0.65)));
     }
     let flat = match params {
         ComponentParams::Resistor(_) | ComponentParams::Inductor(_) => Some(0.55),
@@ -468,6 +471,8 @@ pub fn draw_shape(pen: &Pen<'_>, params: &ComponentParams) {
         ComponentParams::VoltageSwitch(..) => passive::voltage_switch(pen),
         ComponentParams::CurrentSwitch(..) => passive::current_switch(pen),
         ComponentParams::Ground => passive::ground(pen),
+        ComponentParams::ChassisGround => passive::chassis_ground(pen),
+        ComponentParams::DigitalGround => passive::digital_ground(pen),
         ComponentParams::Diode(_) => semiconductor::diode(pen),
         ComponentParams::ZenerDiode(_) => semiconductor::zener(pen),
         ComponentParams::SchottkyDiode(_) => semiconductor::schottky(pen),

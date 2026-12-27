@@ -96,13 +96,13 @@ fn groups_are_in_order_and_items_wrap_six_per_row() {
     // Six to a row: the six tools share one row.
     assert!(tops.iter().all(|&y| y == tops[0]), "one row: {tops:?}");
     assert!(rect_of(&f, "Resistor").top() > tops[0]);
-    // The eleven passives wrap after the sixth.
+    // The thirteen passives wrap after the sixth.
     let passives: Vec<f32> = PanelGroup::Passives
         .items()
         .into_iter()
         .map(|item| rect_of(&f, item.name()).top())
         .collect();
-    assert_eq!(passives.len(), 11);
+    assert_eq!(passives.len(), 13);
     assert!(
         passives[..6].iter().all(|&y| y == passives[0]),
         "one row: {passives:?}"
@@ -169,7 +169,7 @@ fn components_and_tools_are_visible_without_scrolling_at_1280_by_720() {
         .filter(|g| *g != PanelGroup::Paintings)
         .flat_map(PanelGroup::items)
         .collect();
-    assert_eq!(items.len(), 48, "44 components and 4 tools");
+    assert_eq!(items.len(), 50, "46 components and 4 tools");
     for item in items {
         let rect = rect_of(&f, item.name());
         assert!(window.contains_rect(rect), "{}: {rect:?}", item.name());
@@ -332,4 +332,39 @@ fn the_meters_replace_the_probe_tool() {
             .component_by_designator("VM1")
             .is_some()
     );
+}
+
+/// Feature 038, `contracts/ui.md`: the three grounds, their tooltips and what a click attaches.
+#[test]
+fn the_three_grounds_are_offered_side_by_side() {
+    let wanted = [
+        (ComponentKind::Ground, "Ground", "Ground (G)"),
+        (
+            ComponentKind::ChassisGround,
+            "Chassis Ground",
+            "Chassis Ground (G, press 2 times)",
+        ),
+        (
+            ComponentKind::DigitalGround,
+            "Digital Ground",
+            "Digital Ground (G, press 3 times)",
+        ),
+    ];
+    let items: Vec<PanelItem> = PanelGroup::Passives.items()[4..7].to_vec();
+    for (item, (_, name, tooltip)) in items.iter().zip(wanted) {
+        assert_eq!(item.name(), name);
+        assert_eq!(item.tooltip(), tooltip);
+    }
+    let mut f = fixture();
+    for (kind, name, _) in wanted {
+        click_item(&mut f, name);
+        assert_eq!(selected(&f), [name]);
+        assert!(
+            matches!(
+                f.app().canvas.tool.0,
+                Tool::Place { kind: PlaceKind::Component(k), .. } if k == kind
+            ),
+            "{name}"
+        );
+    }
 }

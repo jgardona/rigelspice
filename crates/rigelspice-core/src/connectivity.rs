@@ -3,7 +3,7 @@
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 use crate::geometry::{GridPoint, Segment};
-use crate::schematic::{ComponentId, ComponentKind, Schematic};
+use crate::schematic::{ComponentId, Schematic};
 
 /// Two different node labels on one net (a netlist generation error).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -106,7 +106,7 @@ impl Connectivity {
         let mut attach_points: Vec<GridPoint> = Vec::new();
         let mut terminal_points: Vec<(ComponentId, usize, GridPoint, bool)> = Vec::new();
         for c in &s.components {
-            let ground = c.kind() == ComponentKind::Ground;
+            let ground = c.kind().is_ground();
             for (i, p) in c.terminal_points().into_iter().enumerate() {
                 node(&mut uf, p);
                 attach_points.push(p);
@@ -276,7 +276,7 @@ mod tests {
     use super::*;
     use crate::geometry::Orientation;
     use crate::schematic::edit::{add_junction, add_label, add_wire, place_component};
-    use crate::schematic::{NodeName, Schematic};
+    use crate::schematic::{ComponentKind, NodeName, Schematic};
 
     fn p(x: i32, y: i32) -> GridPoint {
         GridPoint::new(x, y)

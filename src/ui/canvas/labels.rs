@@ -11,9 +11,7 @@ use rigelspice_core::geometry::{GridPoint, Orientation, Rotation};
 use rigelspice_core::schematic::label_layout::{
     Area, LabelOwner, LabelRequest, Obstacles, Placement, place,
 };
-use rigelspice_core::schematic::{
-    Component, ComponentKind, LabelOffset, NodeLabel, Schematic, TextBlock, Wire,
-};
+use rigelspice_core::schematic::{Component, LabelOffset, NodeLabel, Schematic, TextBlock, Wire};
 
 use super::gv;
 use super::symbols::{
@@ -47,7 +45,7 @@ const STEPS: [f32; 3] = [0.0, 1.0, 2.0];
 /// The text of a component's label: the name of a meter, or designator and value. `None` for a
 /// ground.
 pub fn component_text(c: &Component) -> Option<String> {
-    if c.kind() == ComponentKind::Ground {
+    if c.kind().is_ground() {
         return None;
     }
     let designator = c

@@ -7,7 +7,7 @@ use crate::connectivity::Connectivity;
 use crate::netlist::names::model_names;
 use crate::netlist::writer::default_sense_name;
 use crate::schematic::designator::is_ground_name;
-use crate::schematic::{ComponentKind, ComponentParams, Schematic};
+use crate::schematic::{ComponentParams, Schematic};
 
 /// A problem found before simulation.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -308,11 +308,7 @@ fn value_warnings(designator: &str, params: &ComponentParams) -> Vec<CheckWarnin
 /// Runs every check.
 pub fn check(s: &Schematic, conn: &Connectivity) -> Vec<CheckWarning> {
     let mut warnings = Vec::new();
-    if !s
-        .components
-        .iter()
-        .any(|c| c.kind() == ComponentKind::Ground)
-    {
+    if !s.components.iter().any(|c| c.kind().is_ground()) {
         warnings.push(CheckWarning::NoGround);
     }
     for c in &s.components {
@@ -425,7 +421,7 @@ mod tests {
     use crate::schematic::TextOrigin;
     use crate::schematic::edit::add_label;
     use crate::schematic::edit::{add_text_block, place_component, set_param};
-    use crate::schematic::{ComponentId, NodeName};
+    use crate::schematic::{ComponentId, ComponentKind, NodeName};
     use crate::units::Value;
 
     fn p(x: i32, y: i32) -> GridPoint {

@@ -544,6 +544,13 @@ fn symbols(name: &str, kinds: &[ComponentKind], columns: i32, step: i32, require
 fn symbol_scenes() {
     use ComponentKind::*;
     symbols(
+        "grounds",
+        &[Ground, ChassisGround, DigitalGround],
+        3,
+        6,
+        &[],
+    );
+    symbols(
         "sources",
         &[
             DcVoltageSource,
